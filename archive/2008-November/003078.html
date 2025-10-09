@@ -1,0 +1,185 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+    <head>
+        <title>Rich text inline editing</title>
+        <link rel="Index" href="index.html" />
+        <link
+            rel="made"
+            href="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Rich%20text%20inline%20editing&In-Reply-To=%3CD2308DD4-9BE7-489E-A028-532EF1E6935C%40utoronto.ca%3E"
+        />
+        <meta name="robots" content="index,nofollow" />
+        <style type="text/css">
+            pre {
+                white-space: pre-wrap; /* css-2.1, curent FF, Opera, Safari */
+            }
+        </style>
+        <meta http-equiv="Content-Type" content="text/html; charset=us-ascii" />
+        <link rel="Previous" href="003059.html" />
+        <link rel="Next" href="003079.html" />
+    </head>
+    <body bgcolor="#ffffff">
+        <h1>Rich text inline editing</h1>
+        <b>Colin Clark</b>
+        <a
+            href="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Rich%20text%20inline%20editing&In-Reply-To=%3CD2308DD4-9BE7-489E-A028-532EF1E6935C%40utoronto.ca%3E"
+            title="Rich text inline editing"
+            >colin.clark at utoronto.ca </a
+        ><br />
+        <i>Wed Nov 12 15:08:21 UTC 2008</i>
+        <p></p>
+        <ul>
+            <li>
+                Previous message:
+                <a href="003059.html">Rich text inline editing </a>
+            </li>
+            <li>
+                Next message:
+                <a href="003079.html">Rich text inline editing </a>
+            </li>
+            <li>
+                <b>Messages sorted by:</b>
+                <a href="date.html#3078">[ date ]</a>
+                <a href="thread.html#3078">[ thread ]</a>
+                <a href="subject.html#3078">[ subject ]</a>
+                <a href="author.html#3078">[ author ]</a>
+            </li>
+        </ul>
+        <hr />
+        <!--beginarticle-->
+        <pre>Hey Lovemore,
+
+On 7-Nov-08, at 4:50 AM, Lovemore Nalube wrote:
+&gt;<i> Thanks to Colin, I have hope that having an accessible Fluid Rich
+</I>&gt;<i> Inline Editor will be a reality sooner than later.
+</I>
+We're making progress on this front. There's still some design and
+development that needs to be done, but hopefully you can lend us a
+hand as we go. Antranig has picked up some of the refactoring that I
+suggested when I made my proof-of-concept. He's working in a branch
+here:
+
+<A HREF="https://source.fluidproject.org/svn/fluid/components/branches/FLUID-1694/">https://source.fluidproject.org/svn/fluid/components/branches/FLUID-1694/</A>
+
+You can keep track of things by watching the issue:
+
+<A HREF="http://issues.fluidproject.org/browse/FLUID-1694">http://issues.fluidproject.org/browse/FLUID-1694</A>
+
+&gt;<i> I ran a test of the patch you provided and it's fantastic. I had a
+</I>&gt;<i> little trouble with the following;
+</I>&gt;<i>
+</I>&gt;<i> 	&#8226;  The finish() and cancel() functions aren't called properly and
+</I>&gt;<i> hence were not working the way they should. Instead, clicking either
+</I>&gt;<i> of them would reload the page as though a form had been submitted.
+</I>
+This sounds familiar, but I can't reproduce it in my version. Maybe I
+tweaked the implementation post-patch?
+
+The save and cancel buttons are just normal event handlers bound to
+the buttons. Double-check that they are preventing the default action
+from occurring. It should look something like this:
+
+         $(&quot;#save&quot;).click(function (){
+             richEditor.finish();
+             return false;
+         });
+
+&gt;<i> 	&#8226; Calling fluid.inlineEdits for multiple textareas will only
+</I>&gt;<i> tranform the first textarea and not the rest.
+</I>
+I didn't add support for this in the patch. You could roll it yourself
+fairly easily...
+
+fluid.inlineEdits() returns an array of Inline Edit instances. This
+patch overrides a couple of methods on an specific instance to make it
+work with TinyMCE. To get a whole set of textareas working, you'd have
+to turn each one into a rich text editor by calling the .tinymce()
+plugin function, then call fluid.inlineEdits(), then loop through each
+new Inline Edit instance and override the set.. and get... functions.
+
+I think you could probably whip something up in a fairly short amount
+of time, but if you don't feel like mucking around with this, let me
+know. Obviously, this will be possible with a single function call in
+the release version.
+
+&gt;<i> 	&#8226; Is there any reason to why TinyMCE was used as opposed to
+</I>&gt;<i> FCKEditor? How complex would it be to plugin the latter?
+</I>
+I chose to experiment with TinyMCE because it's a fair bit more
+accessible than the others. I'm still not fully sold on it, but it
+works nicely and is being used by others in the Sakai community at
+this point. It's a good option until a really great rich text editor
+comes along.
+
+I don't see why you couldn't easily plug FCKEditor in as an
+alternative. We can walk you through the process if you're interested.
+
+&gt;<i> BTW, how can I contribute to the Fluid project :) ?
+</I>
+
+Your feedback on Inline Edit has already been a useful contribution.
+It'd be great to have you get involved in code for Inline Edit or
+other components. If there are features you're particularly interested
+in, let's dive in and work on them. Or, starting with bug fixes and
+patches is a good way to get your bearings.
+
+A few suggestions off the top of my head:
+
+* We're working on a dropdown version of Inline Edit, and I think
+we're going to need a decent jQuery Menu plugin for this. We don't
+need nested menus or flyouts, just a simple list menu that has
+configurable markup and can be made accessible. Any suggestions?
+
+* There are a handful of prominent bugs that might be fairly easy to
+sink your teeth into:
+
+FLUID-1310: Tooltip displayed when in edit mode
+<A HREF="http://issues.fluidproject.org/browse/FLUID-1310">http://issues.fluidproject.org/browse/FLUID-1310</A>
+FLUID-1301: Entire container is &quot;hot&quot;, not just the interesting part
+(the editable unit)
+<A HREF="http://issues.fluidproject.org/browse/FLUID-1301">http://issues.fluidproject.org/browse/FLUID-1301</A>
+FLUID-1630:
+Right border of focus styling for unedited inline edit fields are
+missing
+<A HREF="http://issues.fluidproject.org/browse/FLUID-1630">http://issues.fluidproject.org/browse/FLUID-1630</A>
+
+* Try integrating, extending, and customizing some of our components
+in new ways. We need more information about the integration
+experience. We try to build them so that they can be really easily
+changed to suit your needs, but I'm sure there are areas we can improve.
+
+I hope this helps,
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+        <!--endarticle-->
+        <hr />
+        <p></p>
+        <ul>
+            <!--threads-->
+            <li>
+                Previous message:
+                <a href="003059.html">Rich text inline editing </a>
+            </li>
+            <li>
+                Next message:
+                <a href="003079.html">Rich text inline editing </a>
+            </li>
+            <li>
+                <b>Messages sorted by:</b>
+                <a href="date.html#3078">[ date ]</a>
+                <a href="thread.html#3078">[ thread ]</a>
+                <a href="subject.html#3078">[ subject ]</a>
+                <a href="author.html#3078">[ author ]</a>
+            </li>
+        </ul>
+    </body>
+</html>

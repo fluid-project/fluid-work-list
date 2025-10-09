@@ -1,0 +1,136 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Where I'm at with My Collection integration
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Where%20I%27m%20at%20with%20My%20Collection%20integration&In-Reply-To=%3C7CD1F6DE-A10E-4D87-91FA-5F68E32470FF%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="006378.html">
+   <LINK REL="Next"  HREF="006398.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Where I'm at with My Collection integration</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Where%20I%27m%20at%20with%20My%20Collection%20integration&In-Reply-To=%3C7CD1F6DE-A10E-4D87-91FA-5F68E32470FF%40gmail.com%3E"
+       TITLE="Where I'm at with My Collection integration">colinbdclark at gmail.com
+       </A><BR>
+    <I>Wed Feb 10 05:18:12 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="006378.html">Where I'm at with My Collection integration
+</A></li>
+        <LI>Next message: <A HREF="006398.html">Where I'm at with My Collection integration
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6394">[ date ]</a>
+              <a href="thread.html#6394">[ thread ]</a>
+              <a href="subject.html#6394">[ subject ]</a>
+              <a href="author.html#6394">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi again Sveto,
+
+Another late night, and still no luck getting My Collection working. It really does appear that the branch hasn't been functioning properly for a quite awhile, so I've been trying to systematically peel back each issue one at a time. I just committed a large number of fixes to the myCollection-tryout branch.
+	
+I integrated a few of the fixes from your patch into my commit, but several of the other changes weren't working. In particular, your changes to the path segments weren't quite right. I can't shake the feeling that I'm missing something here. There isn't some secret, more up to date My Collection branch somewhere, is there?
+
+Anyway, we're getting pretty close. The last lingering issue is documented here, assuming I've understood the problem correctly:
+
+<A HREF="http://issues.fluidproject.org/browse/ENGAGE-364">http://issues.fluidproject.org/browse/ENGAGE-364</A>
+
+Can you take a look at this tomorrow and see if it makes sense to you? You may also want to take a look at the views I set up for My Collection and see if they're correct:
+
+<A HREF="http://issues.fluidproject.org/browse/ENGAGE-346">http://issues.fluidproject.org/browse/ENGAGE-346</A>
+
+My commit this evening was pretty substantial, so I recommend you take a look through it to see what I've done. There are probably a few errors to catch, and hopefully you'll pick up a few useful techniques too.
+
+Colin
+
+On 2010-02-09, at 8:59 AM, Svetoslav Nedkov wrote:
+
+&gt;<i> Hi Colin,
+</I>&gt;<i> 
+</I>&gt;<i> To answer the question - I haven't tested My Collection before my last commit, which is mainly because I redirected the URLs to CouchDB, but then before commit I introduced some small changes that didn't look too harmful but proved to be at least time consuming to fix. I took the opportunity to correct them and submitted a patch to the same issue you attached your patch to:
+</I>&gt;<i> 
+</I>&gt;<i> <A HREF="http://issues.fluidproject.org/browse/ENGAGE-345">http://issues.fluidproject.org/browse/ENGAGE-345</A>
+</I>&gt;<i> 
+</I>&gt;<i> I managed to get the artifact view to work and the artifact collect view to some extent. The main problem with the latter is that after rendering the attempt to attach a handler to a DOM element found with jQuery.find fails. However I'm short of ideas how to fix this as the collection markup belongs logically inside the render scope. I've seen something about &quot;ignored&quot; selectors being passed to the createRenderer function, but here we are calling selfRender directly.
+</I>&gt;<i> 
+</I>&gt;<i> Two more notes:
+</I>&gt;<i> 
+</I>&gt;<i> - the artifact view should be accessed with an UUID parameter so that its service can perform a check for the current status of the artifact in the user collection. Maybe there is a better solution though.
+</I>&gt;<i> 
+</I>&gt;<i> - at the moment there are no CouchDB views in the users database, so I was unable to test the My Collection page and see if I've tackled all the problems. Maybe we should upload the original ones to see that the view works and then change them as we spoke.
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> Regards,
+</I>&gt;<i> 
+</I>&gt;<i> Svetoslav
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> Colin Clark wrote:
+</I>&gt;&gt;<i> I should also say that this is shaping up pretty nicely even if it's not quite working properly yet. It'll be great to have this in the app, and I expect it should be ready to go tomorrow.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Sveto, feel free to hack away at this patch if you want as well.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Colin
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> On 2010-02-08, at 8:44 PM, Colin Clark wrote:
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i>   
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> It's getting late here and I haven't yet successfully integrated My Collection into the application. It looks like there are a lot of little details scattered throughout the code that is causing it to not actually function properly, even in your branch. Have you been able to test it fully in the last week or so with any success?
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> I'm going through systematically and addressing these issues while doing minimal amounts of refactoring along the way. After this release, I can talk you through a more comprehensive code review that I think can address a few lingering design and implementation issues.
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> In the meantime, I've posted my not-quite-working changes to this JIRA ticket:
+</I>&gt;&gt;&gt;<i>     
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> ---
+</I>&gt;&gt;<i> Colin Clark
+</I>&gt;&gt;<i> Technical Lead, Fluid Project
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i>   
+</I>&gt;&gt;<i> 
+</I>&gt;<i> 
+</I>
+---
+Colin Clark
+Technical Lead, Fluid Project
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="006378.html">Where I'm at with My Collection integration
+</A></li>
+	<LI>Next message: <A HREF="006398.html">Where I'm at with My Collection integration
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6394">[ date ]</a>
+              <a href="thread.html#6394">[ thread ]</a>
+              <a href="subject.html#6394">[ subject ]</a>
+              <a href="author.html#6394">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

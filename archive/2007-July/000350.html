@@ -1,0 +1,295 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Draft drag and drop UI design pattern
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Draft%20drag%20and%20drop%20UI%20design%20pattern&In-Reply-To=%3COF136C5DDD.BD23E62B-ON8625731D.0056533A-8625731D.0056CE8C%40us.ibm.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="000347.html">
+   <LINK REL="Next"  HREF="000351.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Draft drag and drop UI design pattern</H1>
+    <B>Richard Schwerdtfeger</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Draft%20drag%20and%20drop%20UI%20design%20pattern&In-Reply-To=%3COF136C5DDD.BD23E62B-ON8625731D.0056533A-8625731D.0056CE8C%40us.ibm.com%3E"
+       TITLE="Draft drag and drop UI design pattern">schwer at us.ibm.com
+       </A><BR>
+    <I>Thu Jul 19 15:48:27 UTC 2007</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="000347.html">Draft drag and drop UI design pattern
+</A></li>
+        <LI>Next message: <A HREF="000351.html">Draft drag and drop UI design pattern
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#350">[ date ]</a>
+              <a href="thread.html#350">[ thread ]</a>
+              <a href="subject.html#350">[ subject ]</a>
+              <a href="author.html#350">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>
+
+
+
+
+Hi Colin,
+
+&gt;<i>From a user experience we have the opportunity, with ARIA, to visually show
+</I>to the user what drag and drop targets are available. The current design,
+unnecessarily, requires the user to make guesses on what UI objects meet
+the criteria. This impacts productivity and usability for a broad range of
+abilities. Putting aside the technical aspects we have the ability to show
+identify this information, ... even if you are blind.
+
+At the very least, since we are producing an personalized system, this
+should be an option and one which we could support at the client rather
+than the server.
+
+Rich
+
+
+Rich Schwerdtfeger
+Distinguished Engineer, SWG Accessibility Architect/Strategist
+Chair, IBM Accessibility Architecture Review  Board
+blog: <A HREF="http://www.ibm.com/developerworks/blogs/page/schwer">http://www.ibm.com/developerworks/blogs/page/schwer</A>
+
+
+                                                                           
+             Colin Clark                                                   
+             &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">colin.clark at utor</A>                                             
+             onto.ca&gt;                                                   To 
+                                       Richard                             
+             07/18/2007 05:53          Schwerdtfeger/Austin/<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">IBM at IBMUS</A>      
+             PM                                                         cc 
+                                       &quot;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>&quot;       
+                                       &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>&gt;       
+                                                                   Subject 
+                                       Re: Draft drag and drop UI design   
+                                       pattern                             
+                                                                           
+                                                                           
+                                                                           
+                                                                           
+                                                                           
+                                                                           
+
+
+
+
+Hi Rich,
+
+We chatted about your questions by IM, but I thought I'd follow up
+on-list just to keep the thread alive.
+
+As I mentioned, the purpose of a UI Design Pattern is to provide broad
+information and advice about the *interaction*, rather than the
+technical implementation. Shaw-Han's done a nice job of outlining the
+various user-visible states or &quot;moments&quot; for drag and drop within his
+pattern.
+
+Your technical advice about ARIA is right on, and is exactly the kind of
+behaviour we support in the Lightbox. I'm looking forward to having a
+daily build ready shortly so everyone can play around with the Lightbox
+and see the kinds of affordances that you mention in action, as well as
+give us feedback.
+
+You've provided a lot detail here, much of which is probably more
+appropriately suited within the component implementation itself, rather
+than a design pattern which describes in a general sense how to apply or
+use the Lightbox and/or Reorderer. But it's great to have your feedback;
+keep it coming!
+
+Colin
+
+Richard Schwerdtfeger wrote:
+&gt;<i>
+</I>&gt;<i> Hi Colin,
+</I>&gt;<i>
+</I>&gt;<i> Once an object is selected for drag also knowns as a &quot;grab?&quot;  Doesn't
+</I>&gt;<i> the application already know what objects can receive the drag object?
+</I>&gt;<i>
+</I>&gt;<i> You need the ARIA states and properties for drag drop.
+</I>&gt;<i> <A HREF="http://www.w3.org/TR/aria-state/#dragdrop">http://www.w3.org/TR/aria-state/#dragdrop</A>
+</I>&gt;<i>
+</I>&gt;<i> This informatio can be used to style designated drag and drop targets.
+</I>&gt;<i>
+</I>&gt;<i> Looking at this table: It seems like you are trying to figure out
+</I>&gt;<i> whether an dragover is invalid if in fact at the time you select an
+</I>&gt;<i> object for drag you already know the targets that can receive the drop.
+</I>&gt;<i> This, to me, is a usability problem. Using ARIA:
+</I>&gt;<i>
+</I>&gt;<i> select an object to drag using the keyboard ( this is all objects that
+</I>&gt;<i> have aaa:grab=&quot;supportered&quot;
+</I>&gt;<i>
+</I>&gt;<i> upon a grab
+</I>&gt;<i>
+</I>&gt;<i> change the aaa:grab=&quot;true&quot; on the objec to drag
+</I>&gt;<i> mark all objects with aaa:dropeffect=&quot; copy | move | reference &quot;
+</I>&gt;<i> depending on your drag operation.
+</I>&gt;<i> Optionally have CSS be triggered to highlight the targets which can
+</I>&gt;<i> receive the grabbed object for the operation.
+</I>&gt;<i> use keyboard to navigate to the drop targets or let the AT do it.
+</I>&gt;<i> If the user hits escape, cancel the drag operation and move the user
+</I>&gt;<i> back to the source and reset the grab and dropeffect properties
+</I>&gt;<i> (original state of the system).
+</I>&gt;<i> Upon completion of the drag set the source and target drag operations
+</I>&gt;<i> based on the state of the application.
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> *Interesting Moment*         *Mouse*           *Keyboard*
+</I>&gt;<i> *Page Loaded*          Items shown as a list or grid. It is also a good
+</I>idea to
+&gt;<i> provide textual description of the 'drag action' or graphic drag
+</I>&gt;<i> affordances that tell the user dragging is possible.             Same as
+</I>mouse
+&gt;<i> *Mouse Hover*          Container border highlighted              N/a
+</I>&gt;<i> *Keyboard select*            N/a         User tabs to the draggable
+</I>section, and the
+&gt;<i> first item is selected. This is equivalent to the mouse &quot;hover&quot; action.
+</I>&gt;<i> *Mouse Down*           Enter &quot;drag&quot; mode. Some visual indication that you
+</I>are in
+&gt;<i> a new mode should happen here. Cursor changes to '4-way arrow'
+</I>N/a
+&gt;<i> *Control-Key Down*           N/a         This is equivalent to the mouse
+</I>down. While the
+&gt;<i> user is holding down ctrl, they are in drag mode. The same visual cue as
+</I>&gt;<i> mousedown should be visible.
+</I>&gt;<i> *Mouse Up*             If we are in drag mode, this completes a drag
+</I>action             N/a
+&gt;<i> *Spacebar/Enter*             N/a
+</I>&gt;<i> *Drag Initiated*             The user drags the item using the mouse to
+</I>it's new
+&gt;<i> desired location.            While holding ctrl, the user uses the arrow
+</I>keys to
+&gt;<i> move the item to a new location.
+</I>&gt;<i> *Drag Over Valid*            Preview the new placement by showing a
+</I>half-alpha
+&gt;<i> version of the currently dragged item in it's new position. The other
+</I>&gt;<i> images on the page will re-arrange to form the new order.
+</I>Same as mouse
+&gt;<i> *Drag Over Invalid*          We will &quot;snap&quot; to the closest valid position
+</I>
+&gt;<i> (??).            there are no &quot;invalid targets&quot; for a keyboard user
+</I>&gt;<i> *Drag Over Original*         Same as 'drag over valid'           same as
+</I>mouse
+&gt;<i> *Drop Accepted*              Half-alpha preview becomes full-alpha. New
+</I>order saved
+&gt;<i> in database.           same as mouse
+</I>&gt;<i> *Drop Rejected*              Return to the original state (i.e. original
+</I>ordering)
+&gt;<i> Return to the original state, additionally the original item is in hover
+</I>&gt;<i> mode.
+</I>&gt;<i> *Drop on Original*           Return to the original state
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> Rich Schwerdtfeger
+</I>&gt;<i> Distinguished Engineer, SWG Accessibility Architect/Strategist
+</I>&gt;<i> Chair, IBM Accessibility Architecture Review  Board
+</I>&gt;<i> blog: <A HREF="http://www.ibm.com/developerworks/blogs/page/schwer">http://www.ibm.com/developerworks/blogs/page/schwer</A>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> *Colin Clark &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">colin.clark at utoronto.ca</A>&gt;*
+</I>&gt;<i> Sent by: <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work-bounces at fluidproject.org</A>
+</I>&gt;<i>
+</I>&gt;<i> 07/17/2007 09:27 AM
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> To
+</I>&gt;<i>            &quot;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>&quot; &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>&gt;
+</I>&gt;<i> cc
+</I>&gt;<i>
+</I>&gt;<i> Subject
+</I>&gt;<i>            Draft drag and drop UI design pattern
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> Hi everyone,
+</I>&gt;<i>
+</I>&gt;<i> Shaw-Han has been working on a UI design pattern for Sakai about drag
+</I>&gt;<i> and drop. It's a work in progress, but take a look and tell him what you
+</I>&gt;<i> think. Much of this material was inspired by our experience working on
+</I>&gt;<i> the Lightbox.
+</I>&gt;<i>
+</I>&gt;<i> <A HREF="http://issues.sakaiproject.org/confluence/display/DESPAT/Drag+and+Drop">http://issues.sakaiproject.org/confluence/display/DESPAT/Drag+and+Drop</A>
+</I>&gt;<i>
+</I>&gt;<i> We'll do a version of this pattern for Moodle and uPortal, too.
+</I>&gt;<i>
+</I>&gt;<i> Colin
+</I>&gt;<i>
+</I>&gt;<i> --
+</I>&gt;<i> Colin Clark
+</I>&gt;<i> Technical Lead, Fluid Project
+</I>&gt;<i> Adaptive Technology Resource Centre, University of Toronto
+</I>&gt;<i> <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+</I>&gt;<i> _______________________________________________
+</I>&gt;<i> fluid-work mailing list
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>
+--
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20070719/b71c7766/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20070719/b71c7766/attachment.html</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: graycol.gif
+Type: image/gif
+Size: 105 bytes
+Desc: not available
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20070719/b71c7766/attachment.gif">http://fluidproject.org/pipermail/fluid-work/attachments/20070719/b71c7766/attachment.gif</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: pic06474.gif
+Type: image/gif
+Size: 1255 bytes
+Desc: not available
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20070719/b71c7766/attachment-0001.gif">http://fluidproject.org/pipermail/fluid-work/attachments/20070719/b71c7766/attachment-0001.gif</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: ecblank.gif
+Type: image/gif
+Size: 45 bytes
+Desc: not available
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20070719/b71c7766/attachment-0002.gif">http://fluidproject.org/pipermail/fluid-work/attachments/20070719/b71c7766/attachment-0002.gif</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="000347.html">Draft drag and drop UI design pattern
+</A></li>
+	<LI>Next message: <A HREF="000351.html">Draft drag and drop UI design pattern
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#350">[ date ]</a>
+              <a href="thread.html#350">[ thread ]</a>
+              <a href="subject.html#350">[ subject ]</a>
+              <a href="author.html#350">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

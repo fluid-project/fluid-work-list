@@ -1,0 +1,116 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> FLUID-3305 bug parade component | patch review
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-3305%20bug%20parade%20component%20%7C%20patch%20review&In-Reply-To=%3C7C63DED3-1F12-46BF-B2D3-87C783AF76EC%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="006021.html">
+   <LINK REL="Next"  HREF="006092.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>FLUID-3305 bug parade component | patch review</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-3305%20bug%20parade%20component%20%7C%20patch%20review&In-Reply-To=%3C7C63DED3-1F12-46BF-B2D3-87C783AF76EC%40gmail.com%3E"
+       TITLE="FLUID-3305 bug parade component | patch review">colinbdclark at gmail.com
+       </A><BR>
+    <I>Mon Jan 11 22:01:05 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="006021.html">FLUID-3305 bug parade component | patch review
+</A></li>
+        <LI>Next message: <A HREF="006092.html">FLUID-3305 bug parade component | patch review
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6085">[ date ]</a>
+              <a href="thread.html#6085">[ thread ]</a>
+              <a href="subject.html#6085">[ subject ]</a>
+              <a href="author.html#6085">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Andrea,
+
+Nice work on this! I've committed your patch at r8971. One thing I  
+noticed was that the infusion external wasn't set up correctly,  
+causing paths not to work, so I also corrected this.
+
+Some further feedback:
+
+* I noticed that this code only works from a Web server, even in  
+standalone mode. This is because Joan is using jQuery's $.get()  
+convenience method, which doesn't allow you to specify a content type  
+for the data returned. When loaded off the file system, the XML  
+document is returned as a string, not a real jQuery instance. Using  
+$.ajax() and setting the dataType option should do the trick.
+
+* Once you've got it working straight off the file system, you can  
+probably remove the explicit standaloneMode option and just check  
+window.location.protocol to see if it's &quot;file:&quot;
+
+* Joan has some duplicate code to make Ajax calls to the server, which  
+required you to write the same boilerplate checks for the  
+standaloneMode option in duplicate as well. Perhaps you can factor  
+these out so they use the same underlying function instead?	
+
+Other than that, I think this is shaping up pretty nicely. We've still  
+got a blocking issue before we can actually start using this  
+component: the work Michelle was doing to generalize Kettle so that it  
+can be used for non-Engage code. Here's the JIRA ticket she was  
+working against:
+
+<A HREF="http://issues.fluidproject.org/browse/ENGAGE-208">http://issues.fluidproject.org/browse/ENGAGE-208</A>
+
+Perhaps she can update us on the status of this--I think she had to  
+set it aside to work on more immediate concerns, but it may be close  
+to done.
+
+Colin
+
+On 5-Jan-10, at 5:30 AM, Andrea Leutgoeb . wrote:
+
+&gt;<i> <A HREF="http://issues.fluidproject.org/browse/FLUID-3305?focusedCommentId=16896&amp;page=com.atlassian.jira.plugin.system.issuetabpanels%3Acomment-tabpanel#action_16896">http://issues.fluidproject.org/browse/FLUID-3305?focusedCommentId=16896&amp;page=com.atlassian.jira.plugin.system.issuetabpanels%3Acomment-tabpanel#action_16896</A>
+</I>&gt;<i>
+</I>&gt;<i> Changes to be reviewed please:
+</I>&gt;<i>
+</I>&gt;<i> 1. Load local demo data by setting connectivity mode to standalone:
+</I>&gt;<i>   <A HREF="http://[...">http://[...</A>]/parade.html?mode=standalone
+</I>&gt;<i> 2. Structural issues addressed &amp; jslinted.
+</I>&gt;<i>
+</I>&gt;<i> Thanks in advance!
+</I>
+---
+Colin Clark
+Technical Lead, Fluid Project
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="006021.html">FLUID-3305 bug parade component | patch review
+</A></li>
+	<LI>Next message: <A HREF="006092.html">FLUID-3305 bug parade component | patch review
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6085">[ date ]</a>
+              <a href="thread.html#6085">[ thread ]</a>
+              <a href="subject.html#6085">[ subject ]</a>
+              <a href="author.html#6085">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

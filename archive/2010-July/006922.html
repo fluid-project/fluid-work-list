@@ -1,0 +1,92 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> FLUID-3658 update
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-3658%20update&In-Reply-To=%3C4C324C73.3040206%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   
+   <LINK REL="Next"  HREF="006923.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>FLUID-3658 update</H1>
+    <B>Anastasia Cheetham</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-3658%20update&In-Reply-To=%3C4C324C73.3040206%40utoronto.ca%3E"
+       TITLE="FLUID-3658 update">a.cheetham at utoronto.ca
+       </A><BR>
+    <I>Mon Jul  5 21:19:47 UTC 2010</I>
+    <P><UL>
+        
+        <LI>Next message: <A HREF="006923.html">e-mail address changes
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6922">[ date ]</a>
+              <a href="thread.html#6922">[ thread ]</a>
+              <a href="subject.html#6922">[ subject ]</a>
+              <a href="author.html#6922">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>
+Antranig, I'm testing Yura's application of your FLUID-3658 branch to 
+the CollectionSpace code. It's doing a perfect job of rendering the 
+radio buttons, and we're also able to take advantage of your fix to 
+FLUID-3663, which is great!
+
+I'm running across a problem using the protoExpander to create the tree 
+for components decorated with our cspace.makeRepeatable() function. I 
+haven't yet figured out just what the problem is, but it seems as though 
+it *might* be related to the combination of
+  a) including a protoTree in the options to the decorator and
+  b) providing a model as an option to makeProtoExpander().
+If the protoTree is not in the options, the error doesn't occur, and if 
+a model is not supplied as an option to makeProtoExpander(), the error 
+doesn't occur either (even with the protoTree option to the decorator).
+
+The actual error is the ever-popular &quot;pen is undefined&quot; in 
+getBeanValue() :-) somewhere deep inside several recursions of 
+expandLight(), I think.
+
+In case it helps, I've attached the work to date to the relevant CSpace 
+JIRA:
+   <A HREF="http://issues.collectionspace.org/browse/CSPACE-1376">http://issues.collectionspace.org/browse/CSPACE-1376</A>
+I've only started trying this out on the Acquisitions page so far.
+
+FYI, we're working with a custom build of Infusion, built from r9907 of 
+the FLUID-3658 branch. Yura can confirm this, but I believe we're 
+avoiding the head because some tests are still failing?
+
+-- 
+Anastasia Cheetham                       <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">a.cheetham at utoronto.ca</A>
+Interface Developer, Fluid Project      <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+Adaptive Technology Resource Centre   /   University of Toronto
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	
+	<LI>Next message: <A HREF="006923.html">e-mail address changes
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6922">[ date ]</a>
+              <a href="thread.html#6922">[ thread ]</a>
+              <a href="subject.html#6922">[ subject ]</a>
+              <a href="author.html#6922">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

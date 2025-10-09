@@ -1,0 +1,92 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> FLUID-3728: Accessibility of the demo portal
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-3728%3A%20Accessibility%20of%20the%20demo%20portal&In-Reply-To=%3CC8BE01F4-5561-4FD9-81C9-A505318B3DBC%40ocad.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007135.html">
+   <LINK REL="Next"  HREF="007131.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>FLUID-3728: Accessibility of the demo portal</H1>
+    <B>Cheetham, Anastasia</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-3728%3A%20Accessibility%20of%20the%20demo%20portal&In-Reply-To=%3CC8BE01F4-5561-4FD9-81C9-A505318B3DBC%40ocad.ca%3E"
+       TITLE="FLUID-3728: Accessibility of the demo portal">acheetham at ocad.ca
+       </A><BR>
+    <I>Wed Oct 13 16:37:31 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007135.html">Keyboard Accessibility Plugin Demo Idea #1 - Picture matching game
+</A></li>
+        <LI>Next message: <A HREF="007131.html">Documentation update
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7130">[ date ]</a>
+              <a href="thread.html#7130">[ thread ]</a>
+              <a href="subject.html#7130">[ subject ]</a>
+              <a href="author.html#7130">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>
+FLUID-3728 started out as a JIRA to add an ARIA role of 'application' to the contents of the source-code tabs on the right side of the demo pages. Looking into what would be required to do this, it turns out that the task of making the demo portal more accessible is a bit bigger than that.
+
+I've updated the description of the JIRA to &quot;Improve the accessibility of the demo portal infrastructure&quot; and added comments describing what I've discovered so far. For convenience, these comments are duplicated below.
+
+We need to figure out how much work this task really is and how its priority fits in with other tasks we have on our plate for 1.3.
+
+
+Comments:
+
+
+This task turns out to be more involved that simply adding an application role to the tabpanels. There are several deficiencies in the ARIA markup of the page, as well as other issues:
+
+- The &quot;Code View / Plain Text&quot; buttons have no ARIA markup. Semantically, they function as radio buttons and could be marked as such. They are not currently keyboard-accessible as a single set of radio buttons, though they are keyboard accessible as regular links.
+- The  &quot;Code View / Plain Text&quot; buttons are currently not actually inside the tab panels (despite the fact that they appear to be). There is a single set of buttons which must work with whichever tab currently happens to be active. This results in some messy code to figure out which tab is active. This could probably be simplified by actually having one set of radio buttons per tab panel, contained within the panel.
+- The container of the right side of the page should have a role of application
+- With the radio buttons inside the tab panel, the panel itself should have a role of application, and the containers of the actual text themselves should have a role of document
+- The various demo 'assets' (i.e. js, html, css files) are loaded separately and independently, requiring some messy code to determine when all of the files are finished loading so that setup can be completed. This would be vastly simplified with fluid.fetchResources() with a single callback.
+- There are many hard-coded selectors scattered throughout the code. A DOM binder would make the code easier to work with.
+- Event handling code is not well centralized, leading to duplication
+
+Recommended changes:
+- Load the assets using fluid.fetchResources() (I've implemented this in my local copy, works fine).
+- Restructure the mark-up so that the &quot;Code View / Plain Text&quot; buttons are contained within the tab panels
+- Refactor the code to take advantages of more framework features, centralize event handlers, etc.
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">acheetham at ocad.ca</A>            Inclusive Design Institute
+                                        OCAD University
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007135.html">Keyboard Accessibility Plugin Demo Idea #1 - Picture matching game
+</A></li>
+	<LI>Next message: <A HREF="007131.html">Documentation update
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7130">[ date ]</a>
+              <a href="thread.html#7130">[ thread ]</a>
+              <a href="subject.html#7130">[ subject ]</a>
+              <a href="author.html#7130">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

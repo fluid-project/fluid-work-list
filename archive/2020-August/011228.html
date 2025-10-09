@@ -1,0 +1,79 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Storytelling tool:  decoupling editing and viewing stories
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Storytelling%20tool%3A%20%20decoupling%20editing%20and%20viewing%20stories&In-Reply-To=%3C7F9EEFE5-E7CE-4B4C-BAC3-05ED9B49F0D8%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   
+   <LINK REL="Next"  HREF="011229.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Storytelling tool:  decoupling editing and viewing stories</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Storytelling%20tool%3A%20%20decoupling%20editing%20and%20viewing%20stories&In-Reply-To=%3C7F9EEFE5-E7CE-4B4C-BAC3-05ED9B49F0D8%40gmail.com%3E"
+       TITLE="Storytelling tool:  decoupling editing and viewing stories">obara.justin at gmail.com
+       </A><BR>
+    <I>Wed Aug  5 11:58:42 UTC 2020</I>
+    <P><UL>
+        
+        <LI>Next message: <A HREF="011229.html">Storytelling tool:  decoupling editing and viewing stories
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#11228">[ date ]</a>
+              <a href="thread.html#11228">[ thread ]</a>
+              <a href="subject.html#11228">[ subject ]</a>
+              <a href="author.html#11228">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Gregor and Dana,
+
+I was reading over the Branches &lt;<A HREF="https://github.com/fluid-project/sjrk-story-telling/blob/master/docs/BRANCHES.md">https://github.com/fluid-project/sjrk-story-telling/blob/master/docs/BRANCHES.md</A>&gt; doc for Storytelling this morning and also reflecting on the testing work that was needed following the 0.3.0 release last week. If I&#8217;m understanding things correctly, only the AIHEC &lt;<A HREF="https://aihec.inclusivedesign.ca/">https://aihec.inclusivedesign.ca/</A>&gt; (currently in production use) and staging &lt;<A HREF="https://staging-stories.floeproject.org/">https://staging-stories.floeproject.org/</A>&gt; sites allow for authoring stories. During the &#8220;Storytelling Tool long-term technical road map discussion &lt;<A HREF="https://docs.google.com/document/d/1Y7nXxUeCt9qcLQbjYoblzsrKLKpeLA2H6kFyu-EsIl4/edit#heading=h.wn80pjfkqwr2">https://docs.google.com/document/d/1Y7nXxUeCt9qcLQbjYoblzsrKLKpeLA2H6kFyu-EsIl4/edit#heading=h.wn80pjfkqwr2</A>&gt;&#8221; we spoke about the possibility of integrating with a SSG like 11ty &lt;<A HREF="https://www.11ty.dev/">https://www.11ty.dev/</A>&gt;. I don&#8217;t think I fully grasped, and may still not, the distinction between the authoring of stories and viewing stories on the site. At the moment it appears that these are coupled together into a single system which can be set to enable story authoring/editing. In the case where editing is disabled there is still a server and database backing the browsing/viewing of stories.
+
+If our end goal is to decouple the authoring/editing from the story viewing/browsing, we should revisit this along with the login and authentication. It will probably depend on how things are actually implemented so I&#8217;ll just illustrate one possible scenario below. We should consider how we actually want this to work, what the benefits and tradeoffs are, and etc.
+
+Possibile scenario:
+
+The deployed story site is always a static site. When a story is authored/edited, the server triggers the site to redeploy at which point the static site is regenerated with the content stored in the database. When story authoring/editing is enabled, an instance of the storytelling tool is deployed alongside it. The storytelling tool being just an authoring interface which stores stories to the database. When login/authentication is provided, it will also provide a view into the users' stories for editing/deleting. When story authoring/editing is disabled we only deploy the static site; the storytelling tool does not need to be deployed. Additionally the backend database can be archived and disabled if the stories are intended for view only and are effectively archived.
+
+Points of configuration between the systems would include configuration for the SSG to enable/disable the link to the storytelling tool, linking from the storytelling tool to the published story on the static site, and styling for preview in the storytelling tool to match the output in the static site. 
+
+Please let me know what you think and if I&#8217;m misunderstanding anything.
+
+Thanks
+Justin
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20200805/c6b832e5/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20200805/c6b832e5/attachment.html</A>&gt;
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	
+	<LI>Next message: <A HREF="011229.html">Storytelling tool:  decoupling editing and viewing stories
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#11228">[ date ]</a>
+              <a href="thread.html#11228">[ thread ]</a>
+              <a href="subject.html#11228">[ subject ]</a>
+              <a href="author.html#11228">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

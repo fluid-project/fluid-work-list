@@ -1,0 +1,257 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Infusion dev numbering proposal
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Infusion%20dev%20numbering%20proposal&In-Reply-To=%3CCAE9TW9AEZxEQZ9c%2B7yE0iaN1QsZYVBkuddNTaL3RBqfDi-uoeA%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010208.html">
+   <LINK REL="Next"  HREF="010210.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Infusion dev numbering proposal</H1>
+    <B>Tony Atkins</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Infusion%20dev%20numbering%20proposal&In-Reply-To=%3CCAE9TW9AEZxEQZ9c%2B7yE0iaN1QsZYVBkuddNTaL3RBqfDi-uoeA%40mail.gmail.com%3E"
+       TITLE="Infusion dev numbering proposal">tony at raisingthefloor.org
+       </A><BR>
+    <I>Mon Jan  9 16:41:15 UTC 2017</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010208.html">Infusion dev numbering proposal
+</A></li>
+        <LI>Next message: <A HREF="010210.html">Infusion dev numbering proposal
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10209">[ date ]</a>
+              <a href="thread.html#10209">[ thread ]</a>
+              <a href="subject.html#10209">[ subject ]</a>
+              <a href="author.html#10209">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi, Justin:
+
+I will wait for others to way in further on the branching strategy, but I
+wanted to respond to this point:
+
+
+&gt;<i>    - Potentially clean up the erroneous dev builds by deleting them ( if
+</I>&gt;<i>    we can get away with that ), just the ones post 2.0 that were wrong.
+</I>&gt;<i>
+</I>&gt;<i>
+</I>Deleting dev releases is a bad practice, and much more trouble than
+confusing semver ordering.  Builds that rely on the version would break on
+the next commit or test run, for starters.  Package authors would have to
+update before they can resume even testing their own work.  This kind of
+unplanned disruption can cause chaos even if you're just talking about the
+handful of people who use dev builds within our community.  It's better to
+warn everyone and move forward than to potentially and confusingly break
+work in progress.  Even npm themselves strongly discourage unpublishing
+versions &lt;<A HREF="https://docs.npmjs.com/cli/unpublish">https://docs.npmjs.com/cli/unpublish</A>&gt; in the documentation for
+the command used to do so.
+
+I can see a lot of other strategies here that would accomplish the major
+goal (avoiding confusion between pre and post release), for example,
+flagging the pre-2.0 releases as deprecated (which is what npm suggests).
+
+Cheers,
+
+
+Tony
+
+On Mon, Jan 9, 2017 at 4:13 PM, Justin Obara &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">obara.justin at gmail.com</A>&gt; wrote:
+
+&gt;<i> Hi Everyone,
+</I>&gt;<i>
+</I>&gt;<i> *In regards to Antranig&#8217;s proposal:*
+</I>&gt;<i>
+</I>&gt;<i> If I&#8217;m reading Semver spec point 9 &lt;<A HREF="http://semver.org/#spec-item-9">http://semver.org/#spec-item-9</A>&gt; correctly,
+</I>&gt;<i> using 2.0.0-dev.xxxxxxxxx would actually be a pre-release of 2.0.0 as
+</I>&gt;<i> opposed to a pre-release of whatever version comes next. This means that
+</I>&gt;<i> someone following semver would see these as coming before the 2.0.0 release
+</I>&gt;<i> instead of after it.
+</I>&gt;<i>
+</I>&gt;<i> Also, from point 10 &lt;<A HREF="http://semver.org/#spec-item-10">http://semver.org/#spec-item-10</A>&gt;, it seems we should
+</I>&gt;<i> have actually put the release as 2.0.0-dev+xxxxxxxxx regardless of what
+</I>&gt;<i> approach we take. The &#8220;+&#8221; indicates that the rest is build meta data. In
+</I>&gt;<i> our case it&#8217;s the date and revision hash. I&#8217;ve filed a JIRA for this (
+</I>&gt;<i> <A HREF="https://issues.fluidproject.org/browse/FLUID-6104">https://issues.fluidproject.org/browse/FLUID-6104</A> )
+</I>&gt;<i>
+</I>&gt;<i> *In regards to Tony&#8217;s proposal:*
+</I>&gt;<i>
+</I>&gt;<i> We currently have a notion of creating a .x branch to create patch
+</I>&gt;<i> releases from. We currently have 1.4.x
+</I>&gt;<i> &lt;<A HREF="https://github.com/fluid-project/infusion/tree/infusion-1.4.x">https://github.com/fluid-project/infusion/tree/infusion-1.4.x</A>&gt;, 1.5.x
+</I>&gt;<i> &lt;<A HREF="https://github.com/fluid-project/infusion/tree/infusion-1.5.x">https://github.com/fluid-project/infusion/tree/infusion-1.5.x</A>&gt; and 1.9.x
+</I>&gt;<i> &lt;<A HREF="https://github.com/fluid-project/infusion/tree/1.9.x">https://github.com/fluid-project/infusion/tree/1.9.x</A>&gt;. We could extend
+</I>&gt;<i> this and have a 2.0.x and 2.x.x lines. I think it would be a lot of work
+</I>&gt;<i> though to be making commits to 3 branches ( 2.0.x 2.x.x and master ) for
+</I>&gt;<i> one change.
+</I>&gt;<i>
+</I>&gt;<i> *My counter proposal:*
+</I>&gt;<i>
+</I>&gt;<i>    - Potentially clean up the erroneous dev builds by deleting them ( if
+</I>&gt;<i>    we can get away with that ), just the ones post 2.0 that were wrong.
+</I>&gt;<i>    - Increment master based on the commits that are merged. That is start
+</I>&gt;<i>    by changing it to 2.0.1, if a commit is going to have something that
+</I>&gt;<i>    warrants a minor release, create a 2.0.1 patch release first ( if there
+</I>&gt;<i>    were changes ). Then bump the release up to 2.1.0, and so on.
+</I>&gt;<i>    - The tricky part comes with a major change, and for that we&#8217;d have to
+</I>&gt;<i>    bump the version number up to 3.0.0. We could either carry on from here as
+</I>&gt;<i>    Tony suggested and make a new branch for 2.x work, or we could just assume
+</I>&gt;<i>    everything else will be part of the next major release.
+</I>&gt;<i>
+</I>&gt;<i> I wouldn&#8217;t say this is the ideal solution, but it might be easiest.
+</I>&gt;<i>
+</I>&gt;<i> Thanks
+</I>&gt;<i> Justin
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> On January 6, 2017 at 7:35:43 AM, Tony Atkins (<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">tony at raisingthefloor.org</A>)
+</I>&gt;<i> wrote:
+</I>&gt;<i>
+</I>&gt;<i> Hi, All.
+</I>&gt;<i>
+</I>&gt;<i> I was thinking about this very thing yesterday.  For the near future, I
+</I>&gt;<i> think Antranig's suggestion is fine.
+</I>&gt;<i>
+</I>&gt;<i> As our community continues to grow, I would argue that we need to adopt a
+</I>&gt;<i> strategy that better supports minor and/or patch releases between major
+</I>&gt;<i> releases.  Although we cannot know whether our next release is major,
+</I>&gt;<i> minor, or a patch, we do know that there will be another release, and it
+</I>&gt;<i> would be good for us to discipline ourselves and learn to at least estimate
+</I>&gt;<i> how big each change we make is.
+</I>&gt;<i>
+</I>&gt;<i> My initial thought is that we would create a branch for the next presumed
+</I>&gt;<i> patch and minor release and leave master for the next major release.  When
+</I>&gt;<i> submitting new work, we would start with whichever branch most closely
+</I>&gt;<i> matches the scope of the change we are making. In choosing a starting
+</I>&gt;<i> branch, each of us implicitly has to think about and discuss the scope of a
+</I>&gt;<i> change with others.
+</I>&gt;<i>
+</I>&gt;<i> So, for example, we have just release 2.0.0 and have not released any
+</I>&gt;<i> later versions.  We could create a 2.0.1 branch, and a 2.1.0 branch, each
+</I>&gt;<i> of which has that version in their package.json.  The version in master
+</I>&gt;<i> would be updated to 3.0.0.   Bug fixes that are backward compatible would
+</I>&gt;<i> be submitted against the 2.0.1 branch.  New features that do not break
+</I>&gt;<i> previous functionality would be submitted against the 2.1.0 branch.
+</I>&gt;<i> Breaking changes would be submitted against master.
+</I>&gt;<i>
+</I>&gt;<i> This requires a bit of extra work when cutting a release.  When we release
+</I>&gt;<i> 2.0.1, we create a 2.0.2 branch.  When we release 2.1.0, we create a 2.2.0
+</I>&gt;<i> branch and a 2.1.1 branch.  When we release 3.0.0, we create a 3.0.1
+</I>&gt;<i> branch, and a 3.1.0 branch, and update the master version to 4.0.0.  There
+</I>&gt;<i> are existing tools that manage this for you, we could also modify the
+</I>&gt;<i> fluid-publish script to take care of much of this.
+</I>&gt;<i>
+</I>&gt;<i> The branch structure would require some extra work in preparing for a
+</I>&gt;<i> minor or major release, i. e. we would have to make sure to merge upward,
+</I>&gt;<i> merging changes made to the 2.0.1 branch that we want to preserve in 2.1,
+</I>&gt;<i> for example.  This in theory could be largely automatic for patch and minor
+</I>&gt;<i> releases, but would need to be more of a manual process for major releases.
+</I>&gt;<i>
+</I>&gt;<i> As a simpler alternative, I could see us adopting this incrementally, by
+</I>&gt;<i> having a 2.1 branch and master, and at least dividing work according to
+</I>&gt;<i> whether it's appropriate for a minor or major release.  That would
+</I>&gt;<i> represent less additional work in managing branches, but would at least get
+</I>&gt;<i> us started in the important practice of drawing a clear line between
+</I>&gt;<i> breaking and non-breaking changes in future releases.
+</I>&gt;<i>
+</I>&gt;<i> Cheers,
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> Tony
+</I>&gt;<i>
+</I>&gt;<i> On Thu, Jan 5, 2017 at 8:13 PM, Antranig Basman &lt;
+</I>&gt;<i> <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">antranig.basman at colorado.edu</A>&gt; wrote:
+</I>&gt;<i>
+</I>&gt;&gt;<i> One outcome from our community meeting on 21st Dec 2016 looking forward
+</I>&gt;&gt;<i> to Infusion beyond the 2.0 release was a proposal that we change our system
+</I>&gt;&gt;<i> for numbering dev releases of Infusion. Until now we have operated a policy
+</I>&gt;&gt;<i> that the version number of Infusion in trunk is derived from the *next*
+</I>&gt;&gt;<i> version of Infusion to be released - for example, our package.json has
+</I>&gt;&gt;<i> shown a version of 2.0.0 for many months, and our &quot;in-code&quot; namespace
+</I>&gt;&gt;<i> version has been fluid_2_0_0.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> This also implies that all dev releases made to date via the
+</I>&gt;&gt;<i> fluid-publish module have been of the form 2.0.0-dev.xxxxxxxxx
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> The proposal (currently enjoying the status of &quot;silent acceptance&quot; by
+</I>&gt;&gt;<i> virtue of this still being the condition of trunk after the release) is
+</I>&gt;&gt;<i> that we leave all these versions just as they are, and flip our policy so
+</I>&gt;&gt;<i> that the versions shown in trunk will from henceforth always represent the
+</I>&gt;&gt;<i> *previous* release rather than the upcoming release.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> The reasons for this are primarily driven by semver semantics
+</I>&gt;&gt;<i> <A HREF="http://semver.org/">http://semver.org/</A> - it would seem impossible to anticipate before the
+</I>&gt;&gt;<i> fact whether the upcoming release will be a major, minor, or patch version
+</I>&gt;&gt;<i> - this status could change on the basis of a single commit, and it seems
+</I>&gt;&gt;<i> too much of a burden, as well as highly noisy, to expect that anyone
+</I>&gt;&gt;<i> merging a pull request which in effect changes the status of the upcoming
+</I>&gt;&gt;<i> release to do the work of renumbering all the versions in trunk.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> There had been a further driver in the form of a bug in fluid-publish
+</I>&gt;&gt;<i> which has since been fixed in the branch currently in review -
+</I>&gt;&gt;<i> <A HREF="https://github.com/fluid-project/fluid-publish/pull/5">https://github.com/fluid-project/fluid-publish/pull/5</A> - that the &quot;most
+</I>&gt;&gt;<i> recently published dev release&quot; would supersede all previous proper
+</I>&gt;&gt;<i> releases. This is no longer relevant since the bug has been fixed. However,
+</I>&gt;&gt;<i> adopting this policy will create the oddity that pre-2.0 release and
+</I>&gt;&gt;<i> post-2.0 (but pre next official) release dev releases of Infusion will be
+</I>&gt;&gt;<i> somewhat indistinguishable in that they will all have versions of the form
+</I>&gt;&gt;<i> 2.0.0-dev.xxxxxxxxx - however, this is where our dev release numbering
+</I>&gt;&gt;<i> policy comes in handy in that we can still refer to the date field to note
+</I>&gt;&gt;<i> that any of these dated after Dec 6th 2016 (e.g.
+</I>&gt;&gt;<i> 2.0.0-dev.20161219T170555Z.5778f7e) must be post-2.0 release dev
+</I>&gt;&gt;<i> releases.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Any comments/suggestions?
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Cheers,
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Antranig
+</I>&gt;&gt;<i> _______________________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>
+</I>&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170109/47862669/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170109/47862669/attachment.html</A>&gt;
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010208.html">Infusion dev numbering proposal
+</A></li>
+	<LI>Next message: <A HREF="010210.html">Infusion dev numbering proposal
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10209">[ date ]</a>
+              <a href="thread.html#10209">[ thread ]</a>
+              <a href="subject.html#10209">[ subject ]</a>
+              <a href="author.html#10209">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

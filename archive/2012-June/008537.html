@@ -1,0 +1,102 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> another neat IoC framework
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20another%20neat%20IoC%20framework&In-Reply-To=%3C4FE3E1D1.8000809%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008536.html">
+   <LINK REL="Next"  HREF="008538.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>another neat IoC framework</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20another%20neat%20IoC%20framework&In-Reply-To=%3C4FE3E1D1.8000809%40colorado.edu%3E"
+       TITLE="another neat IoC framework">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Fri Jun 22 03:09:05 UTC 2012</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008536.html">another neat IoC framework
+</A></li>
+        <LI>Next message: <A HREF="008538.html">another neat IoC framework
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8537">[ date ]</a>
+              <a href="thread.html#8537">[ thread ]</a>
+              <a href="subject.html#8537">[ subject ]</a>
+              <a href="author.html#8537">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Yes, it is interesting - it solves a different, somewhat more coarsely-grained problem than our IoC 
+framework. require.js is only is prepared to deal with dependency statically, that is at the unit of blocks 
+of code forming implementation modules, rather than that which arises in amongst the implementation 
+structure of a particular application - and also it makes no attempt to deal with the &quot;context&quot; problem, 
+that is, those contextual features of the user's needs which may require a different implementation for the 
+same function in different contexts. Cast in OO terms, there is no potential for &quot;polymorphism&quot; in a 
+standard require.js module structure.
+
+Actually the problem it solves is somewhat complementary to ours, and is not one that we have made any 
+attempt to address so far, which is the issue of how application code and other needed resources are located 
+and loaded. So it is not impossible that at some point we might move over to require.js or something like it 
+in order as a base framework to manage our implementation modules and resources, especially since we now 
+seem to have pretty much figured out how the node/commons module loading system is meant to interact with 
+the code loading requirements of code operating Fluid IoC (see our GPII work for the use of what is being 
+called the &quot;Fluid module convention&quot;).
+
+In this model, you would imagine that the Fluid IoC system, from an inspection of the dependency structure 
+between the JSON configuration blocks held in some defaults/demands, would issue a set of directives to 
+require.js of the form in section 1.2.3 of its docs <A HREF="http://requirejs.org/docs/api.html#defdep">http://requirejs.org/docs/api.html#defdep</A> - which would 
+then operate the actual code load required.
+
+Right now the only loss we face is the loading of potentially unnecessary modules which might end up not 
+used in a particular context - this cost is small right now but as our architecture scales and faces 
+stronger performance demands will become more significant. So we'll need to address this issue in due time - 
+direct use of require.js might in theory be attractive, so long as we could persuade it to defer to the use 
+of fluid.require rather than the platform's vanilla &quot;require&quot; when it did any loading - this is necessary 
+since Fluid IoC-aware code all needs to be loaded into the same global namespace held in a distinguished 
+module, rather than all ending up in separate, unnamed namespaces as happens by default in the standard 
+node/commons module loading idiom.
+
+
+
+On 21/06/2012 18:43, Novak, Alexey wrote:
+&gt;<i> Did you guys see this one before?
+</I>&gt;<i> <A HREF="http://requirejs.org/">http://requirejs.org/</A>
+</I>&gt;<i>
+</I>&gt;<i> Pretty interesting with lots of documentation about it.
+</I>&gt;<i>
+</I>&gt;<i>
+</I>
+
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008536.html">another neat IoC framework
+</A></li>
+	<LI>Next message: <A HREF="008538.html">another neat IoC framework
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8537">[ date ]</a>
+              <a href="thread.html#8537">[ thread ]</a>
+              <a href="subject.html#8537">[ subject ]</a>
+              <a href="author.html#8537">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

@@ -1,0 +1,151 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Captionator
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Captionator&In-Reply-To=%3CF2F3A911-C973-4BC1-AF55-9847936A330A%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008368.html">
+   <LINK REL="Next"  HREF="008370.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Captionator</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Captionator&In-Reply-To=%3CF2F3A911-C973-4BC1-AF55-9847936A330A%40gmail.com%3E"
+       TITLE="Captionator">colinbdclark at gmail.com
+       </A><BR>
+    <I>Thu Feb 16 15:53:22 UTC 2012</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008368.html">Captionator
+</A></li>
+        <LI>Next message: <A HREF="008370.html">Captionator
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8369">[ date ]</a>
+              <a href="thread.html#8369">[ thread ]</a>
+              <a href="subject.html#8369">[ subject ]</a>
+              <a href="author.html#8369">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>This looks pretty sensible to me.
+
+Colin
+
+On 2012-02-16, at 10:52 AM, Novak, Alexey wrote:
+
+&gt;<i> I'm a little bit confused here...
+</I>&gt;<i> It is pretty interesting how the topic of making captions an array instead of hash got diverged into complete uispec change for the videoPlayer :)  But from what you are saying it sound reasonable that neither sources not captions should be modified during the lifetime of the component.
+</I>&gt;<i> 
+</I>&gt;<i> Here is my understanding of how videoPlayer uispec should look like. Correct me If I'm wrong since I might not get ALL the ideas of what exactly should be changed.
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> var vp = fluid.videoPlayer(&quot;.videoPlayer&quot;, {
+</I>&gt;<i> 	video: {
+</I>&gt;<i> 		sources: [
+</I>&gt;<i> 			{
+</I>&gt;<i>                                src: &quot;ReorganizeFuture.mp4&quot;,
+</I>&gt;<i>                                type: &quot;video/mp4&quot;
+</I>&gt;<i>                        },
+</I>&gt;<i>                        {
+</I>&gt;<i>                                src: &quot;ReorganizeFuture.webm&quot;,
+</I>&gt;<i>                                type: &quot;video/webm&quot;
+</I>&gt;<i>                        },
+</I>&gt;<i>                        {
+</I>&gt;<i>                                src: &quot;<A HREF="http://www.youtube.com/v/_VxQEPw1x9E&amp;hl=en&amp;fs=1">http://www.youtube.com/v/_VxQEPw1x9E&amp;hl=en&amp;fs=1</A>&quot;,
+</I>&gt;<i>                                type: &quot;youtube&quot;
+</I>&gt;<i>                       }
+</I>&gt;<i> 		],
+</I>&gt;<i> 		captions: [
+</I>&gt;<i> 			{
+</I>&gt;<i>                                src: &quot;ReorganizeFuture.en.vtt&quot;,
+</I>&gt;<i>                                type: &quot;text/vtt&quot;,
+</I>&gt;<i>                                srclang: &quot;en&quot;,
+</I>&gt;<i>                                label: &quot;English Subtitles&quot;,
+</I>&gt;<i>                                kind: &quot;subtitles&quot;
+</I>&gt;<i>                        },
+</I>&gt;<i>                        {
+</I>&gt;<i>                                src: &quot;ReorganizeFuture.fr.vtt&quot;,
+</I>&gt;<i>                                type: &quot;text/vtt&quot;,
+</I>&gt;<i>                                srclang: &quot;fr&quot;,
+</I>&gt;<i>                                label: &quot;French Subtitles&quot;,
+</I>&gt;<i>                                kind: &quot;subtitles&quot;
+</I>&gt;<i>                        }
+</I>&gt;<i> 		],
+</I>&gt;<i> 		model : {
+</I>&gt;<i> 			currentTrack: 0
+</I>&gt;<i> 		}	        
+</I>&gt;<i>        }
+</I>&gt;<i> });
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> So this is my understanding of the proposed changes to the uispec where any other component would be able listening only to the changes of the currentTrack only.
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> Alex
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> On 2012-02-16, at 2:42 AM, Antranig Basman wrote:
+</I>&gt;<i> 
+</I>&gt;&gt;<i> Unfortunately we didn't get round to our architecture chat re. the captionator in the last couple of days... shamefully for open source morals, michelled and I had a private chat yesterday in which we considered that returning the  captions.sources option to being an array to match video.sources was a sound idea, especially bearing in mind that the authoritative representation of the caption language is now present as the &quot;srcland&quot; property inside the structure.
+</I>&gt;&gt;<i> That change being done I'm happy we can push, but thought we should have a final check for any objections since it is a significant API change to the component. This would let us simplify the implementation moderately.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> For reference, a sample defaults structure appears at
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> <A HREF="https://github.com/xOZx/videoPlayer/blob/FLUID-4554/demos/VideoPlayer.html">https://github.com/xOZx/videoPlayer/blob/FLUID-4554/demos/VideoPlayer.html</A>
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> I have a suggestion that both &quot;video&quot; and &quot;captions&quot; structures (except for &quot;currentTrack&quot;, etc.) be moved out of the model area of this component's options to top level, since they are &quot;not ordinarily modifiable&quot; during the lifetime of the component. Actually, this may be an error in the current implementation since this seems to be the position that parts of the implementation are expecting to find the captions - e.g. 
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> var captions = that.options.captions || {};
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Antranig
+</I>&gt;&gt;<i> _______________________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;<i> 
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>
+---
+Colin Clark
+Technical Lead, Fluid Project
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+</PRE>
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008368.html">Captionator
+</A></li>
+	<LI>Next message: <A HREF="008370.html">Captionator
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8369">[ date ]</a>
+              <a href="thread.html#8369">[ thread ]</a>
+              <a href="subject.html#8369">[ subject ]</a>
+              <a href="author.html#8369">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

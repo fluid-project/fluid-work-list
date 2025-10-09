@@ -1,0 +1,150 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> jQuery pattern for DOM building (from strings)?
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20jQuery%20pattern%20for%20DOM%20building%20%28from%20strings%29%3F&In-Reply-To=%3C65449.169.229.212.72.1221083541.squirrel%40calmail.berkeley.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002676.html">
+   <LINK REL="Next"  HREF="002705.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>jQuery pattern for DOM building (from strings)?</H1>
+    <B>eli at media.berkeley.edu</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20jQuery%20pattern%20for%20DOM%20building%20%28from%20strings%29%3F&In-Reply-To=%3C65449.169.229.212.72.1221083541.squirrel%40calmail.berkeley.edu%3E"
+       TITLE="jQuery pattern for DOM building (from strings)?">eli at media.berkeley.edu
+       </A><BR>
+    <I>Wed Sep 10 21:52:21 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002676.html">jQuery pattern for DOM building (from strings)?
+</A></li>
+        <LI>Next message: <A HREF="002705.html">jQuery pattern for DOM building (from strings)?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2679">[ date ]</a>
+              <a href="thread.html#2679">[ thread ]</a>
+              <a href="subject.html#2679">[ subject ]</a>
+              <a href="author.html#2679">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Noah,
+I think that the pattern you want is this:
+
+    // build some HTML into a jquery object
+    var someDOM = $(&quot;&lt;div&gt;&lt;span&gt;&quot; +
+        &quot;This is a div with a click on it.&quot; +
+        &quot;&lt;/span&gt;&lt;/div&gt;&quot;);
+
+    // bind events to elements, note the (element, container) syntax
+    $(&quot;span&quot;, someDOM).click(function(){
+        alert(&quot;foo&quot;);
+    })
+
+    // append the new object into the body
+    $('body').append(someDOM);
+
+By the way, I know it seems totally clunky and unprogrammery. But it's
+often easier and almost always more performant to build HTML as strings
+and then inject it into the DOM.
+
+Did I _get_ the question?
+
+- Eli
+
+&gt;<i> Hi folks,
+</I>&gt;<i>
+</I>&gt;<i> I can't think of a more qualified group to offer insight here.  When
+</I>&gt;<i> doing some modular DOM building, I hit an interesting jQuery thing.
+</I>&gt;<i> Specifically, I'm building up small chunks of DOM (from string) and
+</I>&gt;<i> returning them where they are being dropped in a larger chunk of DOM,
+</I>&gt;<i> etc.  I'm wondering if I'm what I'm doing is halfway clean, naive, or
+</I>&gt;<i> ill-advised.
+</I>&gt;<i>
+</I>&gt;<i> It's roughly like a decorator pattern.  What I'm running into is
+</I>&gt;<i> that, when I build up a given DOM chunk, it's at the top level in the
+</I>&gt;<i> jQuery object.  This forces me to make a decision between find() and
+</I>&gt;<i> filter() to attach events and so on.  It also makes append() / after
+</I>&gt;<i> () seem a little flaky.  So, I hacked it...
+</I>&gt;<i>
+</I>&gt;<i> My simple hack around this has been to start with something like var
+</I>&gt;<i> dom = $('&lt;div&gt;&lt;/div&gt;'); and then doing append()s to that.  I can then
+</I>&gt;<i> do find() unconditionally, but I end up returning dom.children().
+</I>&gt;<i> Included p.s. is a contrived example of my technique, with respectful
+</I>&gt;<i> nods to Steve G.
+</I>&gt;<i>
+</I>&gt;<i> Does anyone have any particular opinion about this?  Are the Fluid
+</I>&gt;<i> components handling this in some super elegant way?
+</I>&gt;<i>
+</I>&gt;<i> Also, can someone advise about the warning about escaping slashes in
+</I>&gt;<i> strings going to DOM/jQuery objects: $('...markup...')? <A HREF="http://">http://</A>
+</I>&gt;<i> docs.jquery.com/Core/jQuery#jQuery.28.C2.A0html_.29
+</I>&gt;<i>
+</I>&gt;<i> Thanks,
+</I>&gt;<i> -Noah
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> $(document).ready(function() { $('body').append(buildPanel
+</I>&gt;<i> ('awesome!')); });
+</I>&gt;<i>
+</I>&gt;<i> function buildPanel(someParam) {
+</I>&gt;<i>    var dom = $('&lt;div&gt;&lt;/div&gt;');
+</I>&gt;<i>    dom.append('&lt;div class=&quot;awesomePanel&quot;&gt;&lt;/div&gt;');
+</I>&gt;<i>    dom.find('div.awesomePanel').append(buildTitleBar());
+</I>&gt;<i>    var awesomeData = {};  //go get some awesome data based on someParam
+</I>&gt;<i>    dom.find('div.awesomePanel').append(buildPanelBody(awesomeData));
+</I>&gt;<i>    return dom.children();
+</I>&gt;<i> }
+</I>&gt;<i>
+</I>&gt;<i> function buildTitleBar() {
+</I>&gt;<i>    var dom = $('&lt;div&gt;&lt;/div&gt;');
+</I>&gt;<i>    dom.append('&lt;div class=&quot;awesomeTitle&quot;&gt;&lt;/div&gt;');
+</I>&gt;<i>    dom.find('div.awesomeTitle').hover(...);
+</I>&gt;<i>    return dom.children();
+</I>&gt;<i> }
+</I>&gt;<i>
+</I>&gt;<i> function buildPanelBody(data) {
+</I>&gt;<i>    var dom = $('&lt;div&gt;&lt;/div&gt;');
+</I>&gt;<i>    //make a table of the awesome data
+</I>&gt;<i>    dom.append('&lt;table class=&quot;awesomeTable&quot;&gt;...&lt;/table&gt;');
+</I>&gt;<i>    return dom.children();
+</I>&gt;<i> }
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________
+</I>&gt;<i> fluid-work mailing list
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002676.html">jQuery pattern for DOM building (from strings)?
+</A></li>
+	<LI>Next message: <A HREF="002705.html">jQuery pattern for DOM building (from strings)?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2679">[ date ]</a>
+              <a href="thread.html#2679">[ thread ]</a>
+              <a href="subject.html#2679">[ subject ]</a>
+              <a href="author.html#2679">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

@@ -1,0 +1,140 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Some server-side JavaScript prospects
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Some%20server-side%20JavaScript%20prospects&In-Reply-To=%3C9282C2B0-27D4-4882-BDAD-63B435E9DD65%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="004596.html">
+   <LINK REL="Next"  HREF="004598.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Some server-side JavaScript prospects</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Some%20server-side%20JavaScript%20prospects&In-Reply-To=%3C9282C2B0-27D4-4882-BDAD-63B435E9DD65%40utoronto.ca%3E"
+       TITLE="Some server-side JavaScript prospects">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Thu Jun  4 14:48:00 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="004596.html">Chatting about mobile FSS &amp; Artifact component (June 5, 10am EDT)
+</A></li>
+        <LI>Next message: <A HREF="004598.html">www or not?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4597">[ date ]</a>
+              <a href="thread.html#4597">[ thread ]</a>
+              <a href="subject.html#4597">[ subject ]</a>
+              <a href="author.html#4597">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi all,
+
+As you know, we're still in the midst of evaluating technologies for  
+the Fluid Engage services layer. The services layer is the part of  
+Engage that is concerned with managing and sharing data throughout the  
+system. It will import and share data from collections and content  
+management systems, and will also provide connections to the social  
+networking and collaborative features of Engage. In short, the  
+services layer is the place where we share information about exhibits,  
+offering features such as search, tagging, commentary, and so on.
+
+Our goal is to build a system that is lightweight and approachable,  
+using a familiar dynamic language that is well-suited to the  
+functional and declarative approach we've used with Infusion. At this  
+point, I've pretty much narrowed the choice of programming language  
+down to two: Python and server-side JavaScript.
+
+As many of you will remember from recent architecture meetings, we've  
+had some concerns about the prospect of server-side JavaScript;  
+namely, the lack of existing web container infrastructure and issues  
+around performance and threading. On the other hand, using JavaScript  
+on the server would allow us to reuse many of the features in  
+Infusion--particularly the Renderer and ChangeApplier--to build rich  
+applications quickly.
+
+I recently stumbled across a few tools that appear to make JavaScript  
+on the server more viable. It all starts with the ServerJS group at  
+Mozilla, a team working to define a base set of specifications for  
+server-side JavaScript environments:
+
+<A HREF="https://wiki.mozilla.org/ServerJS">https://wiki.mozilla.org/ServerJS</A>
+
+Among other things, this group has developed a standard for loading  
+JavaScript code as self-contained, packaged modules:
+
+<A HREF="http://askawizard.blogspot.com/2009/03/interoperable-javascript-modules.html">http://askawizard.blogspot.com/2009/03/interoperable-javascript-modules.html</A>
+
+They've also defined a standard library for doing things like  
+accessing files, making HTTP requests, and so on. A promising  
+implementation of this standard library and module system is Narwhal:
+
+<A HREF="http://narwhaljs.org/">http://narwhaljs.org/</A>
+
+Most importantly, they've also developed a standard web container  
+contract called JSGI. It provides a simple, low-level API for how  
+requests and responses are processed in JavaScript. It is analogous to  
+standards in other languages--WSGI for Python and Rack for Ruby. JSGI  
+ensures that we'll have a viable model for porting code between  
+JavaScript runtimes:
+
+<A HREF="http://jackjs.org/jsgi-spec.html">http://jackjs.org/jsgi-spec.html</A>
+
+Jack is an implementation of the JSGI spec, providing adaptors for  
+several prominent servlet containers using Rhino, as well as the v8cgi  
+project, a FastCGI adaptor for Google's V8 engine. Jack promises to  
+get us up and running fast with JavaScript on the server, starting  
+with the JVM for simplicity:
+
+<A HREF="http://jackjs.org/getting-started-with-jack.html">http://jackjs.org/getting-started-with-jack.html</A>
+
+To be clear, this stuff is still incredibly new, but it represents our  
+most viable option for running JavaScript on the server. I've been  
+doing some early experiments with Jack, and Michelle has picked up  
+this work and is starting to run performance benchmarks on the  
+platform. From there, we'll sync up with David's work writing a data  
+importer for McCord's XML in JavaScript, and get a better sense of how  
+viable this is. At the same time, Yura is cooking up a Python  
+implementation of the data importer service for comparison. Antranig  
+and I have also joined the #jack-js and #serverjs channels on  
+freenode, and have introduced ourselves to the community.
+
+Exciting stuff, and I'd love to hear your thoughts about it.
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="004596.html">Chatting about mobile FSS &amp; Artifact component (June 5, 10am EDT)
+</A></li>
+	<LI>Next message: <A HREF="004598.html">www or not?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4597">[ date ]</a>
+              <a href="thread.html#4597">[ thread ]</a>
+              <a href="subject.html#4597">[ subject ]</a>
+              <a href="author.html#4597">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

@@ -1,0 +1,129 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Final kick in the nuts re. focus - keyboard-a11y plugin
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Final%20kick%20in%20the%20nuts%20re.%20focus%20-%20keyboard-a11y%20plugin&In-Reply-To=%3C52F44BCC.1020204%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009272.html">
+   <LINK REL="Next"  HREF="009274.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Final kick in the nuts re. focus - keyboard-a11y plugin</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Final%20kick%20in%20the%20nuts%20re.%20focus%20-%20keyboard-a11y%20plugin&In-Reply-To=%3C52F44BCC.1020204%40colorado.edu%3E"
+       TITLE="Final kick in the nuts re. focus - keyboard-a11y plugin">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Thu Feb  6 21:58:20 EST 2014</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009272.html">Query on use of Fluid Pager
+</A></li>
+        <LI>Next message: <A HREF="009274.html">Final kick in the ouch-that-hurt-stop-kicking-me re. focus -	keyboard-a11y plugin
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9273">[ date ]</a>
+              <a href="thread.html#9273">[ thread ]</a>
+              <a href="subject.html#9273">[ subject ]</a>
+              <a href="author.html#9273">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Following on from my previous posting reporting on focus handling issues provoked by our recent jQuery 
+upgrade that I reported on at 
+<A HREF="http://fluid.2324889.n4.nabble.com/Breaking-changes-in-recent-versions-of-jQuery-focus-handling-td8867.html">http://fluid.2324889.n4.nabble.com/Breaking-changes-in-recent-versions-of-jQuery-focus-handling-td8867.html</A> 
+I have what is hopefully a final round of reports and also in this case queries.
+
+After the merge of both <A HREF="https://github.com/fluid-project/infusion/pull/448">https://github.com/fluid-project/infusion/pull/448</A> and 
+<A HREF="https://github.com/fluid-project/infusion/pull/437">https://github.com/fluid-project/infusion/pull/437</A> for <A HREF="http://issues.fluidproject.org/browse/FLUID-5241">http://issues.fluidproject.org/browse/FLUID-5241</A> and 
+<A HREF="http://issues.fluidproject.org/browse/FLUID-5204">http://issues.fluidproject.org/browse/FLUID-5204</A> <A HREF="http://issues.fluidproject.org/browse/FLUID-5185">http://issues.fluidproject.org/browse/FLUID-5185</A> we have a 
+framework image which is basically up to date and working, but the combination of the two pull requests have 
+precipitated a failure in our test cases for keyboard-a11y-tests.js on all versions of IE.
+
+In some sense the failures are &quot;benign&quot; in that the real implementation is working on this platform, but 
+they raise a few philosophical and practical issues that we would need to talk through. This is following on 
+from an end-of-day conversation archived at <A HREF="https://botbot.me/freenode/fluid-work/2014-02-06/?tz=America/Denver">https://botbot.me/freenode/fluid-work/2014-02-06/?tz=America/Denver</A>
+
+The root cause is a familiar one, just better understood - the recent version of jQuery now only relays 
+&quot;faithful&quot; focus messages resulting from the browser rather than &quot;fake&quot; ones as it has for many years, which 
+used to synchronously relay attempts to trigger focus events into listeners for them.
+
+This creates particular problems for our keyboard accessibility tests, since these rely on focus triggering 
+not only in the test cases, but also in the implementation. To recap, the &quot;selectable&quot; widget, when 
+receiving focus on a &quot;container&quot; node, responds my immediately throwing focus onto the first of a set of 
+managed container elements - this shortcut saves one interaction cycle for those using the keyboard or other 
+equivalent.
+
+Part of the work for FLUID-5185 involved progressively rewriting our tests in the new &quot;asynchronous style&quot; 
+for which there seems now little alternative for keyboard-a11y. Our alternatives for the other tests might 
+have involved the use of jQuery.triggerHandler which was jQuery's recommendation for restoring the old 
+framework behaviour - and is the approach used, for example, in the jquery.simulate plugin: 
+<A HREF="https://github.com/jquery/jquery-simulate/blob/master/jquery.simulate.js">https://github.com/jquery/jquery-simulate/blob/master/jquery.simulate.js</A> - however, it would seem 
+inappropriate to import this whole plugin as part of the implementation strategy of another widget, and it 
+even seems inappropriate (to me) to try to restore the old &quot;event fakery&quot; by calling $.triggerHandler() as 
+part of the implementation of keyboard-a11y - if for no other reason that this will restore odd pathologies 
+such as being notified of focus events twice (once for the fake handler trigger, and once for the real focus 
+event). However, I'm open to, say, improving our existing jqUnit.simulateFocus method (currently in 
+jqUnit-browser.js, as part of the FLUID-5185 work) to being a first-class core framework method which would 
+restore the old jQuery behaviour and allow us to retain our old tests.
+
+The other option is to accept the variability of focus relay across browsers as &quot;part of the environment&quot; 
+and rewrite all the tests in keyboard-a11y-tests.js to use the IoC testing framework which was designed 
+precisely to abstract over asynchrony issues of this kind. This will further reduce the viability of these 
+tests from the point of non-Infusion users but I believe this counts for very little at this point (see below).
+
+So either A) upgrade jqUnit.simulateFocus to a standard core utility which we use everywhere, OR B) fall 
+back on standard $.focus() everywhere and rewrite the keyboard-a11y tests to use IoC testing.
+
+The philosophical issue relates to what we believe our tests assure... and how &quot;portable&quot; we expect their 
+effects to be. I think there are good grounds for wanting tests of our browser widgets to be &quot;as faithful as 
+possible&quot; wrt their browser environment, given part of their purpose is to reduce the burden of acceptance 
+testing. However, tests which have environmental dependencies are philosophically dubious, and it might be 
+worth starting to think more clearly about the roles of our different tests and perhaps separating out those 
+tests into a different area which are expected to execute differently (whilst still passing) on different 
+browser platforms.
+
+The other issue relates to our keyboard-a11y plugin itself. I think it's fair to say that if we were to 
+write this today, we would not write it in the way we did in 2008. I think it's become clear to us that the 
+&quot;instance-free, model-free&quot; idiom for jQuery UI plugins doesn't meet our goals as a community, and one sense 
+in which this became apparent just now was the way in which our plugin doesn't expose the events and model 
+state that we now expect from a Fluid component makes it harder to write credible and reliable tests for it. 
+I propose that for Infusion 2.0 we eliminate both the &quot;special status&quot; of jquery.keyboard-11y.js itself 
+(since it's perfectly clear after 5 years that it remains of no interest to anyone in the wider jQuery 
+community) and its implementation in favour of producing a standard model-based and framework-aware version 
+of it. I think this will become even more important as with the merging of the FLUID-3674 branch and 
+subsequent work we will be working in a more and more &quot;model-driven&quot; idiom.
+
+Cheers,
+A.
+
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009272.html">Query on use of Fluid Pager
+</A></li>
+	<LI>Next message: <A HREF="009274.html">Final kick in the ouch-that-hurt-stop-kicking-me re. focus -	keyboard-a11y plugin
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9273">[ date ]</a>
+              <a href="thread.html#9273">[ thread ]</a>
+              <a href="subject.html#9273">[ subject ]</a>
+              <a href="author.html#9273">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

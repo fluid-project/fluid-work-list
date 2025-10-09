@@ -1,0 +1,169 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Object Entry Code Review
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Object%20Entry%20Code%20Review&In-Reply-To=%3Cd113ee51002161152w1f839251qfb66f4b357a7897%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="006453.html">
+   <LINK REL="Next"  HREF="006439.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Object Entry Code Review</H1>
+    <B>Sambhavi Chandrashekar</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Object%20Entry%20Code%20Review&In-Reply-To=%3Cd113ee51002161152w1f839251qfb66f4b357a7897%40mail.gmail.com%3E"
+       TITLE="Object Entry Code Review">sambhavic at gmail.com
+       </A><BR>
+    <I>Tue Feb 16 19:52:55 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="006453.html">Object Entry Code Review
+</A></li>
+        <LI>Next message: <A HREF="006439.html">FE logo colour
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6459">[ date ]</a>
+              <a href="thread.html#6459">[ thread ]</a>
+              <a href="subject.html#6459">[ subject ]</a>
+              <a href="author.html#6459">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Just to update ...
+
+Automatic transfer to the artifact page upon entering the second digit of
+the object code on the iPhone is happening now in all the situations
+mentioned below.
+
+Sam
+
+On Fri, Feb 12, 2010 at 1:50 PM, Sambhavi Chandrashekar &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">sambhavic at gmail.com</A>
+&gt;<i> wrote:
+</I>
+&gt;<i> An issue I found while trying out object code entry on iPhone (both as an
+</I>&gt;<i> app and through Safari without VoiceOver and with VoiceOver) is that I am
+</I>&gt;<i> not transferred automatically to the artifact screen upon entering the
+</I>&gt;<i> second digit. Whereas with Safari on Mac, upon entering the second digit I
+</I>&gt;<i> get a message 'Opening artifact page' and the page opens up.
+</I>&gt;<i>
+</I>&gt;<i> Sam
+</I>&gt;<i>
+</I>&gt;<i> On Fri, Feb 12, 2010 at 12:33 PM, Justin Obara &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">obara.justin at gmail.com</A>&gt;wrote:
+</I>&gt;<i>
+</I>&gt;&gt;<i> Hi Sveto,
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> So I've committed your latest patch. I've assigned it to colin to take
+</I>&gt;&gt;<i> another look at it though so he may have some more comments coming.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> I noticed that you worked in some of the changes that I had mentioned,
+</I>&gt;&gt;<i> that's great.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> One more thing to add though is for the unit  tests, it looks like you
+</I>&gt;&gt;<i> could do some refactoring to get rid of some of the repeated code. This is a
+</I>&gt;&gt;<i> mistake that I often make with unit tests.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Thanks
+</I>&gt;&gt;<i> Justin
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> On 2010-02-11, at 8:19 PM, Justin Obara wrote:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> &gt; Hey Sveto,
+</I>&gt;&gt;<i> &gt;
+</I>&gt;&gt;<i> &gt; So I've taken  a look at your Object Entry Code patch and general code.
+</I>&gt;&gt;<i> I have committed it into the repository with some changes.
+</I>&gt;&gt;<i> &gt;
+</I>&gt;&gt;<i> &gt; Please see below for some thoughts. Hope it all makes sense.
+</I>&gt;&gt;<i> &gt;
+</I>&gt;&gt;<i> &gt; Thanks
+</I>&gt;&gt;<i> &gt; Justin
+</I>&gt;&gt;<i> &gt;
+</I>&gt;&gt;<i> &gt; Here are a few comments.
+</I>&gt;&gt;<i> &gt; ------------------------------------
+</I>&gt;&gt;<i> &gt;
+</I>&gt;&gt;<i> &gt; 1) You should always try to run jslint (<A HREF="http://www.jslint.com/">http://www.jslint.com/</A>) before
+</I>&gt;&gt;<i> committing/patching. There was a bunch of changes that I needed to make
+</I>&gt;&gt;<i> because of this, mostly due to tabs instead of spaces (we use 4 spaces) and
+</I>&gt;&gt;<i> probably other things that were caused by eclipse's auto-formatting.
+</I>&gt;&gt;<i> &gt;
+</I>&gt;&gt;<i> &gt; 2) We have a convention for our selectors. All css (styling related
+</I>&gt;&gt;<i> selectors) begin with &quot;fl-&quot;, all DOM selectors begin with &quot;flc-&quot; if you need
+</I>&gt;&gt;<i> to both find and style an element you should use two class names. Also here
+</I>&gt;&gt;<i> is the format we use &quot;flc-componentName-thing&quot; and &quot;fl-componentName-thing&quot;
+</I>&gt;&gt;<i> &gt;
+</I>&gt;&gt;<i> &gt; Some changes I made.
+</I>&gt;&gt;<i> &gt; ---------------------------------
+</I>&gt;&gt;<i> &gt;
+</I>&gt;&gt;<i> &gt; You should probably take a look at the current code to see all the
+</I>&gt;&gt;<i> changes, but I'll mention a couple here.
+</I>&gt;&gt;<i> &gt;
+</I>&gt;&gt;<i> &gt; 1) Internationalized the alt text for the delete button
+</I>&gt;&gt;<i> &gt;
+</I>&gt;&gt;<i> &gt; 2) Disabled the delete button while checking the validity of the code
+</I>&gt;&gt;<i> &gt;
+</I>&gt;&gt;<i> &gt; 3) Changed the selector for the buttons, to have one for all the digits
+</I>&gt;&gt;<i> and another one for the delete button
+</I>&gt;&gt;<i> &gt;
+</I>&gt;&gt;<i> &gt; 4) Removed some js files that were included but never used
+</I>&gt;&gt;<i> &gt;
+</I>&gt;&gt;<i> &gt; Things that still need to be done.
+</I>&gt;&gt;<i> &gt; --------------------------------------------
+</I>&gt;&gt;<i> &gt;
+</I>&gt;&gt;<i> &gt; (Note that these don't necessarily have to be done for 0.3b)
+</I>&gt;&gt;<i> &gt;
+</I>&gt;&gt;<i> &gt; 1) The atDigit logic seems a bit complex/confusing there may be a better
+</I>&gt;&gt;<i> way to do this.
+</I>&gt;&gt;<i> &gt;
+</I>&gt;&gt;<i> &gt; 2) The service should be converted to use our new &quot;spout&quot; method. You
+</I>&gt;&gt;<i> can see a demonstration of this in Colin's refactoring of My Collection
+</I>&gt;&gt;<i> &gt;
+</I>&gt;&gt;<i> &gt; 3) The unit tests are broken. (note: i wasn't able to apply your second
+</I>&gt;&gt;<i> patch because i had already made too many changes, but did remove the test
+</I>&gt;&gt;<i> code manually. A new patch for the unit tests may bring them back to life).
+</I>&gt;&gt;<i> &gt;
+</I>&gt;&gt;<i> &gt; 4) In the service you are returning whether or not an artifact was
+</I>&gt;&gt;<i> found. Instead you should only return the necessary data (the URL) on
+</I>&gt;&gt;<i> success and return an appropriate error message on failure to find an
+</I>&gt;&gt;<i> artifact. The client side code should receive this error and act upon it.
+</I>&gt;&gt;<i> That way for your ajax call, success would be the transition to the correct
+</I>&gt;&gt;<i> artifact page, and the error would be the invalid code message and resetting
+</I>&gt;&gt;<i> of the necessary parts.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> _______________________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20100216/897100e7/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20100216/897100e7/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="006453.html">Object Entry Code Review
+</A></li>
+	<LI>Next message: <A HREF="006439.html">FE logo colour
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6459">[ date ]</a>
+              <a href="thread.html#6459">[ thread ]</a>
+              <a href="subject.html#6459">[ subject ]</a>
+              <a href="author.html#6459">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

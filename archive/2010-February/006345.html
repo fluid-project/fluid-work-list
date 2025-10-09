@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Engage: Handing in My Collection
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Engage%3A%20Handing%20in%20My%20Collection&In-Reply-To=%3C4B6C6B8D.50803%40asteasolutions.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="006363.html">
+   <LINK REL="Next"  HREF="006351.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Engage: Handing in My Collection</H1>
+    <B>Svetoslav Nedkov</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Engage%3A%20Handing%20in%20My%20Collection&In-Reply-To=%3C4B6C6B8D.50803%40asteasolutions.com%3E"
+       TITLE="Engage: Handing in My Collection">snedkov at asteasolutions.com
+       </A><BR>
+    <I>Fri Feb  5 19:03:41 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="006363.html">iPhone app from the American Museum of Natural History
+</A></li>
+        <LI>Next message: <A HREF="006351.html">Engage 0.3 Bug Parade
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6345">[ date ]</a>
+              <a href="thread.html#6345">[ thread ]</a>
+              <a href="subject.html#6345">[ subject ]</a>
+              <a href="author.html#6345">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>
+Hi Colin,
+
+My branch should be not too much trouble to merge now, there are some 
+changes I've done to artifact service and client side and also in 
+Engage.js adding the couch id to the model.
+
+To get things running first the database server needs to be updated with 
+a new database &quot;users&quot;. For this database I've used the following views:
+
+{
+   &quot;by_user_collection&quot;: {
+       &quot;defaults&quot;: {
+           &quot;store&quot;: &quot;no&quot;
+       },
+       &quot;index&quot;: &quot;function(doc) {var ret=new Document();  
+ret.add(doc.type); ret.add(doc._id); return ret;}&quot;
+   },
+   &quot;by_user_artifact&quot;: {
+       &quot;defaults&quot;: {
+           &quot;store&quot;: &quot;no&quot;
+       },
+       &quot;index&quot;: &quot;function(doc) {var ret=new Document();  
+ret.add(doc.type); ret.add(doc._id); for (var idx in 
+doc.collection.artifacts) {ret.add(doc.collection.artifacts[idx].id)} 
+return ret;}&quot;
+   }
+}
+
+
+The first one could possibly be replaced by a simple query that 
+addresses one single document in the database, because the only thing 
+that it does beside that is look for a type field.
+
+The second one I use to look up the collection based on an artifact id 
+and is used in the artifact service to check if there is a collection 
+for the current user containing the current artifact.
+
+
+Then I've added a query in the museum database:
+
+   &quot;by_id&quot;: {
+       &quot;defaults&quot;: {
+           &quot;store&quot;: &quot;no&quot;
+       },
+       &quot;index&quot;: &quot;function(doc) {var ret=new Document(); 
+ret.add(doc._id); return ret;}&quot;
+   },
+
+that I use to retrieve an &quot;OR&quot;-ed list of artifacts with lucene.
+
+
+Hope this helps.
+
+
+Regards,
+
+Svetoslav
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="006363.html">iPhone app from the American Museum of Natural History
+</A></li>
+	<LI>Next message: <A HREF="006351.html">Engage 0.3 Bug Parade
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6345">[ date ]</a>
+              <a href="thread.html#6345">[ thread ]</a>
+              <a href="subject.html#6345">[ subject ]</a>
+              <a href="author.html#6345">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

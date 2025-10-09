@@ -1,0 +1,140 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Update on modularisation of Infusion and other projects conversation
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Update%20on%20modularisation%20of%20Infusion%20and%20other%20projects%0A%20conversation&In-Reply-To=%3CD44900C5.1000C%25aharnum%40ocadu.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010165.html">
+   <LINK REL="Next"  HREF="010169.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Update on modularisation of Infusion and other projects conversation</H1>
+    <B>Harnum, Alan</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Update%20on%20modularisation%20of%20Infusion%20and%20other%20projects%0A%20conversation&In-Reply-To=%3CD44900C5.1000C%25aharnum%40ocadu.ca%3E"
+       TITLE="Update on modularisation of Infusion and other projects conversation">aharnum at ocadu.ca
+       </A><BR>
+    <I>Thu Nov 10 14:41:56 UTC 2016</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010165.html">Update on modularisation of Infusion and other projects conversation
+</A></li>
+        <LI>Next message: <A HREF="010169.html">Update on modularisation of Infusion and other projects conversation
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10168">[ date ]</a>
+              <a href="thread.html#10168">[ thread ]</a>
+              <a href="subject.html#10168">[ subject ]</a>
+              <a href="author.html#10168">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Thank you Antranig - a quick note on a related piece of this that's on that wiki page (reading it spurred me to try this late yesterday) - in trying to understand the &quot;monorepo&quot; pattern better, I worked a little trying to use Lerna to make a monorepo containing Kettle and Infusion.
+
+&gt;<i>From reading the docs this workflow should look like the following:
+</I>
+- follow the &quot;Getting Started&quot; instructions at <A HREF="https://github.com/lerna/lerna#getting-started">https://github.com/lerna/lerna#getting-started</A>
+- use &quot;lerna import&quot; on local copies of the Infusion and Kettle repos (Lerna will not import from a repo at a URL) to bring them under the Lerna repo with their commit histories
+
+I immediately ran into the issues described at <A HREF="https://github.com/lerna/lerna/issues/272">https://github.com/lerna/lerna/issues/272</A> for both repos. Specifically:
+
+&quot;lerna import ../lerna-imports/infusion&quot; fails as follows:
+
+Errored while running ImportCommand.execute
+Failed to apply commit 029adc5.
+Error: Command failed: /bin/sh -c git am -3
+fatal: sha1 information is lacking or useless (packages/infusion/src/webapp/demos/html/2InlineEdit.html).
+error: could not build fake ancestor
+
+&quot;lerna import ../lerna-imports/kettle/&quot; fails as follows:
+
+Errored while running ImportCommand.execute
+Failed to apply commit 8e58cd7.
+Error: Command failed: /bin/sh -c git am -3
+error: Failed to merge in the changes.
+
+Preliminary conclusion: converting to a monorepo style with Lerna will require either some evolution in Lerna's tooling or some massaging of our existing repos. The suggested &quot;git rebase --interactive&quot; workaround mentioned at <A HREF="https://github.com/lerna/lerna/issues/272#issuecomment-255486762">https://github.com/lerna/lerna/issues/272#issuecomment-255486762</A> did not work for either repo.
+
+I don't think I unearthed anything spectacularly useful here, but wanted to note what I tried &amp; the immediate roadblock in case it saves others time in the future.
+
+ALAN HARNUM
+SENIOR INCLUSIVE DEVELOPER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+E <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">aharnum at ocadu.ca</A>&lt;<A HREF="mailto://aharnum@ocadu.ca">mailto://aharnum@ocadu.ca</A>&gt;
+
+OCAD UNIVERSITY
+100 McCaul Street, Toronto, Canada, M5T 1W1
+www.ocadu.ca&lt;<A HREF="http://ocadu.ca/">http://ocadu.ca/</A>&gt;
+
+On 2016-11-08, 2:31 PM, &quot;fluid-work on behalf of Antranig Basman&quot; &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work-bounces at lists.idrc.ocad.ca</A>&lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work-bounces at lists.idrc.ocad.ca</A>&gt; on behalf of <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">antranig.basman at colorado.edu</A>&lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">antranig.basman at colorado.edu</A>&gt;&gt; wrote:
+
+Last month a few of us had an updated conversation about where our
+thinking about how to modularise our repositories had reached. The notes
+were taken in a &quot;GPII pad&quot; and weren't more widely circulated - so I
+took the opportunity now to wikify them and update our ancient page on
+Modularisation of Infusion from 2014 -
+
+<A HREF="https://wiki.fluidproject.org/display/fluid/Notes+on+Modularisation+of+Infusion#NotesonModularisationofInfusion-UpdatestothisDiscussionasofOctober2016">https://wiki.fluidproject.org/display/fluid/Notes+on+Modularisation+of+Infusion#NotesonModularisationofInfusion-UpdatestothisDiscussionasofOctober2016</A>
+
+It looks like there might be some pretty straightforward things we could
+do by harmonising our existing fluid-publish and grunt-modulefiles
+workflows, together with the basic file/module layout that we already
+established in our GPII projects (e.g. universal) to get most of what we
+need. Please circulate further discussion or thoughts - this looks like
+a good task to tackle after the Infusion 2.0 release, as well as looking
+at the mechanics of moving the GPII itself to being a &quot;larger monorepo&quot;
+- (but what could be larger than something which is already &quot;universal&quot;?
+:<i> P )
+</I>
+Cheers,
+
+A BOZZ
+_______________________________________________________
+fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&gt;
+To unsubscribe, change settings or access archives,
+see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20161110/057dac72/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20161110/057dac72/attachment.html</A>&gt;
+</PRE>
+
+
+
+
+
+
+
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010165.html">Update on modularisation of Infusion and other projects conversation
+</A></li>
+	<LI>Next message: <A HREF="010169.html">Update on modularisation of Infusion and other projects conversation
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10168">[ date ]</a>
+              <a href="thread.html#10168">[ thread ]</a>
+              <a href="subject.html#10168">[ subject ]</a>
+              <a href="author.html#10168">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

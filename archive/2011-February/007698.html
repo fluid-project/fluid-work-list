@@ -1,0 +1,167 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Pager &amp; Event Handlers
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Pager%20%26%20Event%20Handlers&In-Reply-To=%3C4D5CCE9D.7030001%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007697.html">
+   <LINK REL="Next"  HREF="007699.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Pager &amp; Event Handlers</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Pager%20%26%20Event%20Handlers&In-Reply-To=%3C4D5CCE9D.7030001%40colorado.edu%3E"
+       TITLE="Pager &amp; Event Handlers">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Thu Feb 17 07:30:37 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007697.html">Pager &amp; Event Handlers
+</A></li>
+        <LI>Next message: <A HREF="007699.html">Infusion 1.3.1 Testing - Results for Layout Reorderer and Uploader	Windows 7 FF3.6, IE8
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7698">[ date ]</a>
+              <a href="thread.html#7698">[ thread ]</a>
+              <a href="subject.html#7698">[ subject ]</a>
+              <a href="author.html#7698">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Eric - thanks for this question, which I imagine is something comes up a lot. I guess it's best to start 
+with a few physical and philosophical points.... firstly, that the action of the renderer is to slap a large 
+markup string which it has carefully pre-formed, into the &quot;innerHTML&quot; of a DOM node. This is for performance 
+reasons, amongst others - even in modern browsers, long sequences of primitive DOM manipulations become a 
+serious performance risk, because of the global locks which each operation must take out. So, there is no 
+possibility for any DOM state and event handlers to survive this process since there is no &quot;stripping&quot; 
+process - the entire block of DOM state is destroyed and recreated.
+
+This puts a premium on trying to work together with the renderer rather than trying to pick up its products 
+after the fact (although the latter approach could probably be made to work). Unfortunately the Pager is not 
+a fully baked component and doesn't expose quite all the workflow that you might be interested in - however, 
+I think you are at least partially in luck that the piece that you are interested probably exposes enough to 
+help you. In particular, the &quot;fluid.pager.renderedPageList&quot; component fires an event
+
+                 events.onRenderPageLinks.fire(pageTree, newModel);
+
+of which the first argument is actually the renderer's component tree for the upcoming operation of 
+rendering the page links area for the pager. It may not be perfectly obvious from the documentation, but 
+actually the implementor is warmly invited to process and modify this first argument (in place) to add any 
+additional material they require to the upcoming rendering activity. The &quot;page links tooltip&quot; component 
+actually uses this method in order to decorate the page links area with tooltips describing the ranges 
+covered by each of the pages - but there is no reason that you should add completely new components for 
+example dealing with the paycheck amount etc. (of course adding suitable extra markup to the template for 
+this area - it may require a bit of &quot;fiddling&quot; to make this interact nicely with the rather rigid hierarchy 
+required by the HTML table layout - give Jen a shout since she has done this and knows how).
+
+Your second point is interesting and highlights an important design point underlying the Fluid components. 
+In general, we consider using the DOM itself as a source and repository of state (as in the case of your 
+checkbox) to be somewhat dangerous and undesirable - it takes a long time to train ourselves and our users 
+out of this habit because it is so prevalent in client-side programming. You will be familiar with the MVC 
+pattern from the server-side and we believe that it isn't just for Christmas... all of the components in the 
+Fluid set (except for those designed right at the start of the project and not yet reformed) keep a 
+well-defined &quot;model&quot; as a top-level member, holding the pure state which they will use for their rendering. 
+It would be a great exercise to convert your piece of functionality you describe into a Fluid component of 
+this type, and arrange to attach a listener from it to the event handler I mention above. Here are some 
+helpful links to get you started  -
+
+<A HREF="http://wiki.fluidproject.org/display/fluid/Fluid+Component+API">http://wiki.fluidproject.org/display/fluid/Fluid+Component+API</A>
+<A HREF="http://wiki.fluidproject.org/display/fluid/Getting+Started+Creating+Infusion+Components">http://wiki.fluidproject.org/display/fluid/Getting+Started+Creating+Infusion+Components</A>
+<A HREF="http://wiki.fluidproject.org/display/fluid/How+to+Create+a+Fluid+Component">http://wiki.fluidproject.org/display/fluid/How+to+Create+a+Fluid+Component</A>
+<A HREF="http://wiki.fluidproject.org/display/fluid/Component+Model+Interactions+and+API">http://wiki.fluidproject.org/display/fluid/Component+Model+Interactions+and+API</A> (this one very old)
+<A HREF="http://wiki.fluidproject.org/display/fluid/How+to+Define+a+Unit">http://wiki.fluidproject.org/display/fluid/How+to+Define+a+Unit</A> (the word &quot;Unit&quot; is no longer used, we 
+simply say &quot;component&quot; even though it is ambiguous)
+
+Give us a shout on-list or in IRC if you need a hand - it isn't as daunting as it looks
+
+On 16/02/2011 19:08, Eric Dalquist wrote:
+&gt;<i> I keep running into this same problem and am hoping someone has a suggestion or two. The problem is with the
+</I>&gt;<i> pager it appears to strip all state and event handlers from all elements within the pager div every time it
+</I>&gt;<i> re-renders. In most cases I've been able to work around it but in this case I'm not sure what to do. Our UI
+</I>&gt;<i> design calls for two table header rows, one with a checkbox that lets the user toggle if their paycheck
+</I>&gt;<i> amount is visible and a second with the actual table headers. I attach a jQuery event handler to the
+</I>&gt;<i> checkbox using the live() function to deal with the fact that any time the user sorts or pages normal event
+</I>&gt;<i> handlers on the input are removed. The bigger problem is the state of the checkbox is also reset. If the
+</I>&gt;<i> user checks the box then pages or sorts the box unchecks. Is there some way to get the renderer to not strip
+</I>&gt;<i> state (and even better event handlers) from elements when it is redrawing the page? Especially elements like
+</I>&gt;<i> this which have no rsf:id attributes and have no real need to be touched by the renderer code.
+</I>&gt;<i>
+</I>&gt;<i> Another thing that would be useful that wasn't obvious from the docs is a postRender() callback. That way I
+</I>&gt;<i> could at least re-attach event handlers to all of the new elements when paging or sorting happened instead
+</I>&gt;<i> of using the live() feature of jQuery.
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> &lt;div class=&quot;fl-pager&quot;&gt;
+</I>&gt;<i> &lt;div class=&quot;fl-container-flex hrs-pager-table-data fl-pager-data&quot;&gt;
+</I>&gt;<i> &lt;table class=&quot;hrs-table&quot;&gt;
+</I>&gt;<i> &lt;thead&gt;
+</I>&gt;<i> &lt;tr&gt;
+</I>&gt;<i> &lt;th colspan=&quot;3&quot; class=&quot;hrs-earnings-ammount-toggle&quot;&gt;
+</I>&gt;<i> &lt;form action=&quot;#&quot;&gt;
+</I>&gt;<i> &lt;input id=&quot;Pluto_35_n40_16_n40_hrs-earnings-ammount-toggle&quot; name=&quot;hrs-earnings-ammount-toggle&quot;
+</I>&gt;<i> type=&quot;checkbox&quot;/&gt;
+</I>&gt;<i> &lt;label for=&quot;Pluto_35_n40_16_n40_hrs-earnings-ammount-toggle&quot;&gt; Show earnings dollar amounts&lt;/label&gt;
+</I>&gt;<i> &lt;/form&gt;
+</I>&gt;<i> &lt;/th&gt;
+</I>&gt;<i> &lt;/tr&gt;
+</I>&gt;<i> &lt;tr rsf:id=&quot;header:&quot;&gt;
+</I>&gt;<i> &lt;th class=&quot;flc-pager-sort-header&quot; rsf:id=&quot;paid&quot;&gt;&lt;a href=&quot;javascript:;&quot;&gt;Paid&lt;/a&gt;&lt;/th&gt;
+</I>&gt;<i> &lt;th class=&quot;flc-pager-sort-header&quot; rsf:id=&quot;earned&quot;&gt;&lt;a href=&quot;javascript:;&quot;&gt;Earned&lt;/a&gt;&lt;/th&gt;
+</I>&gt;<i> &lt;th class=&quot;flc-pager-sort-header&quot; rsf:id=&quot;ammount&quot;&gt;&lt;a href=&quot;javascript:;&quot;&gt;Ammount&lt;/a&gt;&lt;/th&gt;
+</I>&gt;<i> &lt;/tr&gt;
+</I>&gt;<i> &lt;/thead&gt;
+</I>&gt;<i> &lt;tbody&gt;
+</I>&gt;<i>
+</I>&gt;<i> &lt;tr rsf:id=&quot;row:&quot; class=&quot;hrs-clickable&quot;&gt;
+</I>&gt;<i> &lt;td class=&quot;hrs-data-text&quot;&gt;&lt;a class=&quot;todo&quot; href=&quot;#&quot; target=&quot;_blank&quot; rsf:id=&quot;paid&quot;&gt;&lt;/a&gt;&lt;/td&gt;
+</I>&gt;<i> &lt;td class=&quot;hrs-data-text&quot;&gt;&lt;a class=&quot;todo&quot; href=&quot;#&quot; target=&quot;_blank&quot; rsf:id=&quot;earned&quot;&gt;&lt;/a&gt;&lt;/td&gt;
+</I>&gt;<i> &lt;td class=&quot;hrs-data-number&quot;&gt;&lt;a class=&quot;todo hrs-earning-ammount&quot; href=&quot;#&quot; target=&quot;_blank&quot;
+</I>&gt;<i> rsf:id=&quot;ammount&quot;&gt;&lt;/a&gt;&lt;/td&gt;
+</I>&gt;<i> &lt;/tr&gt;
+</I>&gt;<i> &lt;/tbody&gt;
+</I>&gt;<i> &lt;/table&gt;
+</I>&gt;<i> &lt;/div&gt;
+</I>&gt;<i> &lt;/div&gt;
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> Script:
+</I>&gt;<i> $(&quot;#Pluto_35_n40_16_n40_hrs-earnings-ammount-toggle&quot;).change(function() {
+</I>&gt;<i> if ($(this).is(':checked')) {
+</I>&gt;<i> $(&quot;#Pluto_35_n40_16_n40_hrs-payroll-information table.hrs-table a.hrs-earning-ammount&quot;).show();
+</I>&gt;<i> }
+</I>&gt;<i> else {
+</I>&gt;<i> $(&quot;#Pluto_35_n40_16_n40_hrs-payroll-information table.hrs-table a.hrs-earning-ammount&quot;).hide();
+</I>&gt;<i> }
+</I>&gt;<i> });
+</I>&gt;<i>
+</I>
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007697.html">Pager &amp; Event Handlers
+</A></li>
+	<LI>Next message: <A HREF="007699.html">Infusion 1.3.1 Testing - Results for Layout Reorderer and Uploader	Windows 7 FF3.6, IE8
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7698">[ date ]</a>
+              <a href="thread.html#7698">[ thread ]</a>
+              <a href="subject.html#7698">[ subject ]</a>
+              <a href="author.html#7698">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

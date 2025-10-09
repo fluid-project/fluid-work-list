@@ -1,0 +1,105 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Infusion Builder bug parade request for review
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Infusion%20Builder%20bug%20parade%20request%20for%20review&In-Reply-To=%3C4B1D769C.5060400%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005889.html">
+   <LINK REL="Next"  HREF="005892.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Infusion Builder bug parade request for review</H1>
+    <B>Laurel A. Williams</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Infusion%20Builder%20bug%20parade%20request%20for%20review&In-Reply-To=%3C4B1D769C.5060400%40utoronto.ca%3E"
+       TITLE="Infusion Builder bug parade request for review">laurel.williams at utoronto.ca
+       </A><BR>
+    <I>Mon Dec  7 21:41:48 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005889.html">Jasig 2010: Registration is Open
+</A></li>
+        <LI>Next message: <A HREF="005892.html">Thumbnail generation + layout
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5890">[ date ]</a>
+              <a href="thread.html#5890">[ thread ]</a>
+              <a href="subject.html#5890">[ subject ]</a>
+              <a href="author.html#5890">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi all,
+
+I've been working pretty steadily on InfusionBuilder tasks for the last 
+week. Here is a Jira filter with changes that could do with some review.
+
+<A HREF="http://issues.fluidproject.org/secure/IssueNavigator.jspa?mode=hide&amp;requestId=10265">http://issues.fluidproject.org/secure/IssueNavigator.jspa?mode=hide&amp;requestId=10265</A>
+
+FLUID-3360 - I wrote a small shell script to remove old files from the 
+temporary directories on a 24 hr schedule - this should be a really 
+quick review.
+
+FLUID-3404 is the task to move the minification step of the build 
+process from the build stage to the deploy stage - not complete but some 
+subtasks are:
+
+    FLUID-3407 - large changes to the build script in order to create 
+two new targets. One target &quot;deployInfusionBuilder&quot; performs the 
+minification tasks required for the builder. The second target 
+&quot;infusionBuilder&quot; is a modification of the customBuild target, but the 
+files are taken from the minified and src versions created in the deploy 
+target. This is a big change and required parameterization and changes 
+to dependencies in many other ant targets. I've attached a patch to the 
+JIRA even though I haven't fully tested it on non-Windows machines...so 
+that others can get a look at it asap. If this is released, it will 
+break the Infusion Builder as noted in the JIRA, but I think we will 
+have to make these changes and then fix the builder in a two stage process.
+
+    FLUID-3405 - changed version of YUI compressor - This was already 
+reviewed by Colin. I've followed up and its ready to release anytime 
+someone has a moment.
+
+    FLUID-3406 - checked minification/concatanation order in ant script. 
+Did nothing, since it was already correct.
+   
+
+Please feel free to close 3360, 3405 and 3406 if they are acceptable.
+
+Laurel
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: laurel_williams.vcf
+Type: text/x-vcard
+Size: 269 bytes
+Desc: not available
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20091207/bad6422f/attachment.vcf">http://fluidproject.org/pipermail/fluid-work/attachments/20091207/bad6422f/attachment.vcf</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005889.html">Jasig 2010: Registration is Open
+</A></li>
+	<LI>Next message: <A HREF="005892.html">Thumbnail generation + layout
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5890">[ date ]</a>
+              <a href="thread.html#5890">[ thread ]</a>
+              <a href="subject.html#5890">[ subject ]</a>
+              <a href="author.html#5890">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

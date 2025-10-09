@@ -1,0 +1,44 @@
+<tt>
+Hi&nbsp;Michelle!&lt;br&gt;&lt;br&gt;Thanks&nbsp;for&nbsp;the&nbsp;feedback.&nbsp;Please&nbsp;see&nbsp;my&nbsp;comments&nbsp;inline&nbsp;below.&lt;br&gt;&lt;br&gt;&lt;div&nbsp;class=&quot;gmail_quote&quot;&gt;2010/1/14&nbsp;Michelle&nbsp;D&#39;Souza&nbsp;&lt;span&nbsp;dir=&quot;ltr&quot;&gt;&lt;&lt;a&nbsp;href=&quot;mailto:michelle.dsouza@utoronto.ca&quot;&gt;michelle.dsouza@utoronto.ca&lt;/a&gt;&gt;&lt;/span&gt;&lt;br&gt;<br>
+<br>
+&lt;blockquote&nbsp;class=&quot;gmail_quote&quot;&nbsp;style=&quot;border-left:&nbsp;1px&nbsp;solid&nbsp;rgb(204,&nbsp;204,&nbsp;204);&nbsp;margin:&nbsp;0pt&nbsp;0pt&nbsp;0pt&nbsp;0.8ex;&nbsp;padding-left:&nbsp;1ex;&quot;&gt;Hi&nbsp;Boyan,&lt;br&gt;<br>
+&lt;br&gt;<br>
+I&#39;ve&nbsp;been&nbsp;taking&nbsp;a&nbsp;closer&nbsp;look&nbsp;at&nbsp;your&nbsp;work&nbsp;in&nbsp;Capture&nbsp;and&nbsp;I&nbsp;thought&nbsp;I&#39;d&nbsp;send&nbsp;along&nbsp;a&nbsp;few&nbsp;notes&nbsp;that&nbsp;may&nbsp;help&nbsp;in&nbsp;improving&nbsp;the&nbsp;code.&lt;br&gt;<br>
+&lt;br&gt;<br>
+I&nbsp;noticed&nbsp;that&nbsp;you&nbsp;were&nbsp;able&nbsp;to&nbsp;remove&nbsp;the&nbsp;use&nbsp;of&nbsp;&#39;find&#39;&nbsp;on&nbsp;line&nbsp;89&nbsp;which&nbsp;released&nbsp;the&nbsp;API&nbsp;restriction&nbsp;of&nbsp;the&nbsp;selector&nbsp;for&nbsp;the&nbsp;deleteButton.&nbsp;However,&nbsp;on&nbsp;line&nbsp;182&nbsp;the&nbsp;issue&nbsp;is&nbsp;reintroduced.&nbsp;After&nbsp;looking&nbsp;at&nbsp;it&nbsp;a&nbsp;bit&nbsp;longer,&nbsp;I&#39;m&nbsp;feeling&nbsp;like&nbsp;the&nbsp;handling&nbsp;of&nbsp;the&nbsp;delete&nbsp;button&nbsp;is&nbsp;more&nbsp;complicated&nbsp;then&nbsp;it&nbsp;needs&nbsp;to&nbsp;be.&nbsp;Instead&nbsp;of&nbsp;using&nbsp;show&nbsp;and&nbsp;hide&nbsp;like&nbsp;I&nbsp;suggested,&nbsp;you&nbsp;could&nbsp;simply&nbsp;use&nbsp;CSS&nbsp;to&nbsp;deal&nbsp;with&nbsp;the&nbsp;styling.&nbsp;This&nbsp;should&nbsp;do&nbsp;the&nbsp;trick:&lt;br&gt;<br>
+<br>
+<br>
+&lt;br&gt;<br>
+.fl-reorderer-movable-default&nbsp;.flc-capture-button-delete&nbsp;{&lt;br&gt;<br>
+&nbsp; &nbsp;display:&nbsp;none;&lt;br&gt;<br>
+}&lt;br&gt;&lt;/blockquote&gt;&lt;div&gt;&lt;br&gt;I&nbsp;already&nbsp;thought&nbsp;about&nbsp;that&nbsp;-&nbsp;will&nbsp;implement&nbsp;it&nbsp;this&nbsp;way&nbsp;-&nbsp;will&nbsp;be&nbsp;much&nbsp;simpler.&lt;br&gt; &lt;/div&gt;&lt;blockquote&nbsp;class=&quot;gmail_quote&quot;&nbsp;style=&quot;border-left:&nbsp;1px&nbsp;solid&nbsp;rgb(204,&nbsp;204,&nbsp;204);&nbsp;margin:&nbsp;0pt&nbsp;0pt&nbsp;0pt&nbsp;0.8ex;&nbsp;padding-left:&nbsp;1ex;&quot;&gt;<br>
+<br>
+<br>
+&lt;br&gt;<br>
+I&nbsp;might&nbsp;be&nbsp;missing&nbsp;something&nbsp;here,&nbsp;but&nbsp;I&nbsp;think&nbsp;the&nbsp;actual&nbsp;click&nbsp;handling&nbsp;of&nbsp;the&nbsp;button&nbsp;could&nbsp;be&nbsp;handled&nbsp;by&nbsp;adding&nbsp;the&nbsp;click&nbsp;handler&nbsp;at&nbsp;the&nbsp;time&nbsp;of&nbsp;rendering&nbsp;using&nbsp;a&nbsp;jQuery&nbsp;decorator.&nbsp;At&nbsp;that&nbsp;time&nbsp;you&nbsp;should&nbsp;know&nbsp;which&nbsp;item&nbsp;you&nbsp;are&nbsp;rendering&nbsp;so&nbsp;your&nbsp;click&nbsp;handler&nbsp;would&nbsp;know&nbsp;which&nbsp;item&nbsp;to&nbsp;delete.&lt;br&gt;<br>
+<br>
+&lt;/blockquote&gt;&lt;div&gt;&lt;br&gt;Well,&nbsp;I&nbsp;have&nbsp;done&nbsp;something&nbsp;really&nbsp;stupid&nbsp;here.&nbsp;Of&nbsp;course&nbsp;the&nbsp;binding&nbsp;should&nbsp;not&nbsp;be&nbsp;performed&nbsp;in&nbsp;the&nbsp;onSelect&nbsp;listener&nbsp;but&nbsp;when&nbsp;the&nbsp;item&nbsp;is&nbsp;added&nbsp;to&nbsp;the&nbsp;markup.&nbsp;Another&nbsp;thing&nbsp;that&nbsp;will&nbsp;simplify&nbsp;the&nbsp;code.&nbsp;&lt;br&gt;<br>
+<br>
+ &lt;/div&gt;&lt;blockquote&nbsp;class=&quot;gmail_quote&quot;&nbsp;style=&quot;border-left:&nbsp;1px&nbsp;solid&nbsp;rgb(204,&nbsp;204,&nbsp;204);&nbsp;margin:&nbsp;0pt&nbsp;0pt&nbsp;0pt&nbsp;0.8ex;&nbsp;padding-left:&nbsp;1ex;&quot;&gt;<br>
+&lt;br&gt;<br>
+It&nbsp;seems&nbsp;to&nbsp;me&nbsp;that&nbsp;we&nbsp;could&nbsp;find&nbsp;a&nbsp;better&nbsp;name&nbsp;for&nbsp;&#39;initialModel&#39;.&nbsp;The&nbsp;word&nbsp;model&nbsp;implies&nbsp;the&nbsp;data&nbsp;for&nbsp;the&nbsp;component&nbsp;that&nbsp;is&nbsp;abstracted&nbsp;from&nbsp;the&nbsp;DOM&nbsp;where&nbsp;as&nbsp;in&nbsp;this&nbsp;case&nbsp;we&nbsp;are&nbsp;talking&nbsp;about&nbsp;a&nbsp;DOM&nbsp;element.&nbsp;Is&nbsp;that&nbsp;actually&nbsp;a&nbsp;thumb&nbsp;template&nbsp;perhaps?&nbsp;I&#39;m&nbsp;really&nbsp;not&nbsp;good&nbsp;at&nbsp;naming&nbsp;so&nbsp;hopefully&nbsp;you&#39;ll&nbsp;find&nbsp;a&nbsp;better&nbsp;name.&lt;br&gt;<br>
+<br>
+&lt;/blockquote&gt;&lt;div&gt;&lt;br&gt;I&nbsp;also&nbsp;had&nbsp;difficulties&nbsp;with&nbsp;making&nbsp;up&nbsp;the&nbsp;name.&nbsp;&#39;itemTemplate&#39;&nbsp;is&nbsp;probably&nbsp;good,&nbsp;but&nbsp;will&nbsp;try&nbsp;to&nbsp;think&nbsp;of&nbsp;something&nbsp;better.&lt;br&gt; &lt;/div&gt;&lt;blockquote&nbsp;class=&quot;gmail_quote&quot;&nbsp;style=&quot;border-left:&nbsp;1px&nbsp;solid&nbsp;rgb(204,&nbsp;204,&nbsp;204);&nbsp;margin:&nbsp;0pt&nbsp;0pt&nbsp;0pt&nbsp;0.8ex;&nbsp;padding-left:&nbsp;1ex;&quot;&gt;<br>
+<br>
+<br>
+&lt;br&gt;<br>
+There&nbsp;is&nbsp;some&nbsp;repeated&nbsp;code&nbsp;in&nbsp;the&nbsp;&#39;if&#39;&nbsp;and&nbsp;&#39;else&#39;&nbsp;blocks&nbsp;starting&nbsp;on&nbsp;line&nbsp;243&nbsp;-&nbsp;perhaps&nbsp;there&nbsp;is&nbsp;a&nbsp;better&nbsp;way&nbsp;to&nbsp;factor&nbsp;this&nbsp;code.&nbsp;At&nbsp;the&nbsp;very&nbsp;least&nbsp;the&nbsp;3&nbsp;identical&nbsp;lines&nbsp;could&nbsp;be&nbsp;pulled&nbsp;out&nbsp;of&nbsp;the&nbsp;if&nbsp;and&nbsp;else&nbsp;blocks.&lt;br&gt;<br>
+<br>
+&lt;/blockquote&gt;&lt;div&gt;&lt;br&gt;Oh,&nbsp;it&nbsp;seems&nbsp;these&nbsp;have&nbsp;come&nbsp;after&nbsp;introducing&nbsp;the&nbsp;serverOn&nbsp;option.&nbsp;It&nbsp;would&nbsp;be&nbsp;pretty&nbsp;simple&nbsp;to&nbsp;move&nbsp;them&nbsp;after&nbsp;the&nbsp;block.&lt;br&gt; &lt;/div&gt;&lt;blockquote&nbsp;class=&quot;gmail_quote&quot;&nbsp;style=&quot;border-left:&nbsp;1px&nbsp;solid&nbsp;rgb(204,&nbsp;204,&nbsp;204);&nbsp;margin:&nbsp;0pt&nbsp;0pt&nbsp;0pt&nbsp;0.8ex;&nbsp;padding-left:&nbsp;1ex;&quot;&gt;<br>
+<br>
+<br>
+&lt;br&gt;<br>
+I&#39;ll&nbsp;be&nbsp;looking&nbsp;at&nbsp;your&nbsp;code&nbsp;regularly&nbsp;so&nbsp;expect&nbsp;more&nbsp;of&nbsp;these&nbsp;messages&nbsp;as&nbsp;you&nbsp;progress.&lt;br&gt;<br>
+&lt;br&gt;<br>
+Hope&nbsp;this&nbsp;is&nbsp;useful,&lt;br&gt;&lt;font&nbsp;color=&quot;#888888&quot;&gt;<br>
+&lt;br&gt;<br>
+Michelle&lt;br&gt;&lt;/font&gt;&lt;/blockquote&gt;&lt;div&gt;&lt;br&gt;Seems&nbsp;like&nbsp;another&nbsp;pair&nbsp;of&nbsp;eyes&nbsp;are&nbsp;very&nbsp;useful&nbsp;for&nbsp;spotting&nbsp;obvious&nbsp;problems.&nbsp;These&nbsp;all&nbsp;are&nbsp;sensible&nbsp;and&nbsp;I&nbsp;will&nbsp;work&nbsp;on&nbsp;eliminating&nbsp;them.&nbsp;It&nbsp;will&nbsp;be&nbsp;great&nbsp;to&nbsp;have&nbsp;more&nbsp;notes&nbsp;like&nbsp;this.&lt;br&gt;<br>
+<br>
+&lt;br&gt;Thanks,&lt;br&gt;&lt;br&gt;Boyan&nbsp;&lt;br&gt;&lt;/div&gt;&lt;/div&gt;&lt;br&gt;<br>
+
+</tt>

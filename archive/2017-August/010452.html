@@ -1,0 +1,209 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Fwd: Infusion questions
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Fwd%3A%20Infusion%20questions&In-Reply-To=%3Cabc3df02-7cff-2ab7-d326-ae851672a1b5%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010451.html">
+   <LINK REL="Next"  HREF="010454.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Fwd: Infusion questions</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Fwd%3A%20Infusion%20questions&In-Reply-To=%3Cabc3df02-7cff-2ab7-d326-ae851672a1b5%40colorado.edu%3E"
+       TITLE="Fwd: Infusion questions">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Wed Aug 30 12:57:03 UTC 2017</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010451.html">Fwd: Infusion questions
+</A></li>
+        <LI>Next message: <A HREF="010454.html">Upgrade normalize.css in Infusion
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10452">[ date ]</a>
+              <a href="thread.html#10452">[ thread ]</a>
+              <a href="subject.html#10452">[ subject ]</a>
+              <a href="author.html#10452">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Thanks for these questions Georgi - we'll try to discuss this a bit further with Justin later today but here 
+are some answers to these specific questions.
+The Infusion renderer has been deprecated for a while, since it was designed some time ago in a rather 
+different technological environment and it has some significant limitations. However, there is still a fair 
+amount of use of it in the codebase, and it hasn't yet been replaced with a single preferred approach.
+
+In terms of your Approach 1, there are a couple of problems - firstly, the renderer does not naturally 
+recurse through child components when accumulating protoTrees - the renderer predates the Infusion component 
+system and expects the renderer prototree to be returned complete in a single pass. You can either do this 
+iteration yourself by querying your child components on startup (e.g. with fluid.queryIoCSelector) or by 
+distributing a listener down to your children which they all notify when they are created.
+Secondly, the renderer doesn't permit two components to share the same id - in this case &quot;controlName&quot;. To 
+repeat a component it is necessary to emit an id with a colon, e.g. controlName:1 etc. which is something 
+that the repetition expander will do for you automatically.
+
+In terms of Approach 2, this is close to working - there are a few points which have slipped -
+i) the selectors which relate to repeating material need to be registered in &quot;repeatingSelectors&quot; in the 
+rendererComponent's options
+ii) there is a missing layer of quoting in the repeated component tree - it should read 
+&quot;${{controlItemInfo}}&quot; rather than just &quot;${controlItemInfo}&quot; (you could probably have written valuebinding 
+rather than value with just the one level of quoting, but I haven't tested this), and
+iii) the repeatID needs to match the selector name of &quot;controlItem&quot;
+iv) since you have no extra level of containment in your markup, the repeating tree needs to consist simply 
+of a leaf component (UIBound) itself, and so its key should be &quot;value&quot; rather than &quot;controlId&quot; -
+compare with the example in the docs at 
+<A HREF="http://docs.fluidproject.org/infusion/development/RendererComponentTreeExpanders.html">http://docs.fluidproject.org/infusion/development/RendererComponentTreeExpanders.html</A>
+
+Adjusting your component defaults to read as follows:
+
+     fluid.defaults(&quot;gpii.app.settings.controls&quot;, {
+         gradeNames: [&quot;fluid.rendererComponent&quot;],
+         model: {
+             controlItems: [
+                 &quot;Setting One&quot;,
+                 &quot;Setting Two&quot;,
+                 &quot;Setting Three&quot;
+             ]
+         },
+         selectors: {
+             controlItem: &quot;.flc-controlItem&quot;
+         },
+         repeatingSelectors: [&quot;controlItem&quot;],
+         protoTree: {
+             expander: {
+                 type: &quot;fluid.renderer.repeat&quot;,
+                 repeatID: &quot;controlItem&quot;,
+                 controlledBy: &quot;controlItems&quot;,
+                 pathAs: &quot;controlItemInfo&quot;,
+                 tree: {
+                     value: &quot;${{controlItemInfo}}&quot;
+                 }
+             }
+         },
+         renderOnInit: true
+     });
+
+will let it work.
+
+
+Although the renderer is pretty cumbersome to use, it might be helpful to be able to share code with the 
+&quot;adjusters&quot; already written as part of the preferences framework, as for example seen in &quot;UIOptions&quot; or the 
+browser plugin which Justin Obara is currently working on for the APCP, named &quot;UIO+&quot;. So it might be worth 
+trying to make this approach work, together with the use of the template fetching scheme that we currently 
+use in UIO - let's talk further today.
+
+Cheers,
+
+Antranig
+
+On 29/08/2017 15:07, Georgi Todorov wrote:
+&gt;<i> Hi everyone,
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> As you know, we have currently focused on visual tasks until the changes to the PCP API are finalized. We 
+</I>&gt;<i> were wondering what would be the best way (in terms of Infusion) to display the user&#8217;s settings in the PCP 
+</I>&gt;<i> window. Below you can find the two approaches with which we experimented along with some questions about 
+</I>&gt;<i> them. Please let us know which of them is better or if we should use something else. Any other comments or 
+</I>&gt;<i> suggestions will also be greatly appreciated.
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> Approach 1: Using rendererComponents and dynamic subcomponents
+</I>&gt;<i> 
+</I>&gt;<i> Branch url: <A HREF="https://github.com/danailbd/gpii-app/tree/poc/dynamicSubcomponent">https://github.com/danailbd/gpii-app/tree/poc/dynamicSubcomponent</A> 
+</I>&gt;<i> &lt;<A HREF="https://github.com/danailbd/gpii-app/tree/poc/dynamicSubcomponent">https://github.com/danailbd/gpii-app/tree/poc/dynamicSubcomponent</A>&gt;
+</I>&gt;<i> 
+</I>&gt;<i> HTML file url: <A HREF="https://github.com/danailbd/gpii-app/blob/poc/dynamicSubcomponent/src/html/settings.html">https://github.com/danailbd/gpii-app/blob/poc/dynamicSubcomponent/src/html/settings.html</A> 
+</I>&gt;<i> &lt;<A HREF="https://github.com/danailbd/gpii-app/blob/poc/dynamicSubcomponent/src/html/settings.html">https://github.com/danailbd/gpii-app/blob/poc/dynamicSubcomponent/src/html/settings.html</A>&gt;
+</I>&gt;<i> 
+</I>&gt;<i> JavaScript file url: <A HREF="https://github.com/danailbd/gpii-app/blob/poc/dynamicSubcomponent/src/settings.js">https://github.com/danailbd/gpii-app/blob/poc/dynamicSubcomponent/src/settings.js</A> 
+</I>&gt;<i> &lt;<A HREF="https://github.com/danailbd/gpii-app/blob/poc/dynamicSubcomponent/src/settings.js">https://github.com/danailbd/gpii-app/blob/poc/dynamicSubcomponent/src/settings.js</A>&gt;
+</I>&gt;<i> 
+</I>&gt;<i> Description: Our idea was to have a viewComponent(gpii.app.settings.mainWindow) which will have several 
+</I>&gt;<i> dynamic subcomponents. Each of them will be a rendererComponentrepresenting a single user setting. For 
+</I>&gt;<i> reference, please refer to HTML and JavaScript files whose links are provided above.
+</I>&gt;<i> 
+</I>&gt;<i> Problem: As you can see, there are 3 settings to be displayed (defined in the 
+</I>&gt;<i> gpii.app.settings.controlscomponent). However, only the last setting is shown to the user even though a 
+</I>&gt;<i> total of 3 dynamic subcomponents are created and rendered. Do we need to place some additional markup or 
+</I>&gt;<i> provide other options to the components&#8217; configurations?
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> Approach 2: Using rendererComponent with a repeat expander
+</I>&gt;<i> 
+</I>&gt;<i> Branch url: <A HREF="https://github.com/danailbd/gpii-app/tree/poc/repeatExpander">https://github.com/danailbd/gpii-app/tree/poc/repeatExpander</A> 
+</I>&gt;<i> &lt;<A HREF="https://github.com/danailbd/gpii-app/tree/poc/repeatExpander">https://github.com/danailbd/gpii-app/tree/poc/repeatExpander</A>&gt;
+</I>&gt;<i> 
+</I>&gt;<i> HTML file url: <A HREF="https://github.com/danailbd/gpii-app/blob/poc/repeatExpander/src/html/settings.html">https://github.com/danailbd/gpii-app/blob/poc/repeatExpander/src/html/settings.html</A> 
+</I>&gt;<i> &lt;<A HREF="https://github.com/danailbd/gpii-app/blob/poc/repeatExpander/src/html/settings.html">https://github.com/danailbd/gpii-app/blob/poc/repeatExpander/src/html/settings.html</A>&gt;
+</I>&gt;<i> 
+</I>&gt;<i> JavaScript file url: <A HREF="https://github.com/danailbd/gpii-app/blob/poc/repeatExpander/src/settings.js">https://github.com/danailbd/gpii-app/blob/poc/repeatExpander/src/settings.js</A> 
+</I>&gt;<i> &lt;<A HREF="https://github.com/danailbd/gpii-app/blob/poc/repeatExpander/src/settings.js">https://github.com/danailbd/gpii-app/blob/poc/repeatExpander/src/settings.js</A>&gt;
+</I>&gt;<i> 
+</I>&gt;<i> Description: The idea here was to have a single rendererComponentwhich will use a 
+</I>&gt;<i> fluid.renderer.repeatexpander to generate the markup for all of the user&#8217;s settings.
+</I>&gt;<i> 
+</I>&gt;<i> Problem: Nothing is shown in the browser window. Upon inspection of the DOM tree, one can see that the 
+</I>&gt;<i> element whose class is flc-controlItemis not present at all. What else do we need to specify in the 
+</I>&gt;<i> components&#8217; configurations or in the HTML in order for the expander to produce the expected results? Does 
+</I>&gt;<i> using an expander make sense in this case as each individual setting can be a complicated unit which may 
+</I>&gt;<i> require to have a separate Infusion component for itself?
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> And one more thing - where can we post such questions (which include code snippets or links to code) in the 
+</I>&gt;<i> future?
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> Best regards,
+</I>&gt;<i> 
+</I>&gt;<i> The Astea Team
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> /The information in this e-mail and any accompanying files is intended only for the recipients named above. 
+</I>&gt;<i> This message may contain CONFIDENTIAL INFORMATION THAT IS LEGALLY PRIVILEGED. If you are not an intended 
+</I>&gt;<i> recipient, you may not download, copy, disseminate, distribute or use in any way the information in this 
+</I>&gt;<i> e-mail. Any of these actions can be a criminal offense. If you have received this e-mail in error, please 
+</I>&gt;<i> notify *Astea Solutions AD*immediately by reply e-mail, and delete this e-mail and any copies of it./
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;<i> 
+</I>
+</PRE>
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010451.html">Fwd: Infusion questions
+</A></li>
+	<LI>Next message: <A HREF="010454.html">Upgrade normalize.css in Infusion
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10452">[ date ]</a>
+              <a href="thread.html#10452">[ thread ]</a>
+              <a href="subject.html#10452">[ subject ]</a>
+              <a href="author.html#10452">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

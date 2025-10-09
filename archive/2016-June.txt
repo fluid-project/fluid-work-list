@@ -1,0 +1,705 @@
+From cli at ocadu.ca  Thu Jun  2 20:17:58 2016
+From: cli at ocadu.ca (Li, Cindy)
+Date: Thu, 2 Jun 2016 20:17:58 +0000
+Subject: Infusion has been upgraded to use grunt 1.0.1
+Message-ID: <8392AD3D-029F-4282-8FD8-97A8475058D3@ocad.ca>
+
+Hi,
+
+Thanks to Antranig?s good work<https://github.com/fluid-project/infusion/pull/716> that has been merged into the master today, Infusion has been upgraded to:
+
+1. Use the latest grunt 1.0.1 version;
+2. Use newer versions of grunt plugins;
+3. Use ESLint<http://eslint.org/> as the linting tool. For those who are interested, read this<https://issues.fluidproject.org/browse/FLUID-5909> to find out why JSHint<http://jshint.com/> is abandoned.
+
+What does this change mean to all developers is, please redo your infusion ?npm install? once you sync up your local infusion with the project repo. Steps if you are using a command terminal:
+
+1. Go to your local infusion folder and sync up;
+2. rm -rf node_modules/
+3. npm install
+
+SET and Enjoy!
+
+Cindy
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160602/3be8b3e7/attachment.html>
+
+From obara.justin at gmail.com  Fri Jun 10 12:02:35 2016
+From: obara.justin at gmail.com (Justin Obara)
+Date: Fri, 10 Jun 2016 08:02:35 -0400
+Subject: CSS optimization
+Message-ID: <CAG0oyYLjB3S-KYPFOZo=LVMWkpPrbyY+gRoeP2f_QAo9Es2=Qg@mail.gmail.com>
+
+I?m not a CSS expert, which is partly why I wonder if our CSS is as clean
+as it can be. I?m sometimes worried that we get into the case where we
+provide overrides for styles, but a simpler set of styles in general could
+have provided the desired effect in a more straightforward manner.
+
+Recently I came across CSS Purge <http://www.csspurge.com>, which has
+inspired me to think about this again. To that end, I?ve filed FLUID-5195
+<https://issues.fluidproject.org/browse/FLUID-5915>. I?m hoping that we?ll
+be able to tackle this for the Infusion 2.0 release. We have more tools and
+better browser support for CSS at our disposal today than we?ve had in the
+past.
+
+Please feel free to contribute ideas of where and how we can improve on
+this.
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160610/a5ea271d/attachment.html>
+
+From jhung at ocadu.ca  Fri Jun 10 13:29:41 2016
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Fri, 10 Jun 2016 13:29:41 +0000
+Subject: CSS optimization
+In-Reply-To: <CAG0oyYLjB3S-KYPFOZo=LVMWkpPrbyY+gRoeP2f_QAo9Es2=Qg@mail.gmail.com>
+References: <CAG0oyYLjB3S-KYPFOZo=LVMWkpPrbyY+gRoeP2f_QAo9Es2=Qg@mail.gmail.com>
+Message-ID: <etPan.575ac0c4.6aa192a0.1bf5@ocadu.ca>
+
+I think in general this is a good idea. I know there are instances where we have very long nesting of CSS rules which can be simplified.
+
+However I wonder how such tools deal with cases where the CSS may be identified as sub-optimal, but was actually done on purpose? For example, we use Foundation in a few of our projects. Foundation specifies it?s own line-height which prevents UIO?s line-spacing adjuster from working properly. So we often have to use something like this in our implementations to fix that:
+
+/* override foundation, so UIO's line-spacing will work */
+.docs-template h1, .docs-template h2, .docs-template h3, .docs-template h4, .docs-template h5, .docs-template h6,
+.docs-template p,
+.docs-template table tbody tr td,
+.docs-template table tr td,
+.docs-template ul,
+.docs-template dl {
+   line-height: inherit;
+}
+
+If you look there, you will see that the ?tr td? rule is styled twice. This would be identified as being inefficient, but is needed to override the effect?s of Foundation?s line spacing. How would something like CSSPurge help in that case?
+
+- Jon.
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+
+
+On June 10, 2016 at 8:03:10 AM, Justin Obara (obara.justin at gmail.com<mailto:obara.justin at gmail.com>) wrote:
+
+
+I?m not a CSS expert, which is partly why I wonder if our CSS is as clean as it can be. I?m sometimes worried that we get into the case where we provide overrides for styles, but a simpler set of styles in general could have provided the desired effect in a more straightforward manner.
+
+Recently I came across CSS Purge<http://www.csspurge.com>, which has inspired me to think about this again. To that end, I?ve filed FLUID-5195<https://issues.fluidproject.org/browse/FLUID-5915>. I?m hoping that we?ll be able to tackle this for the Infusion 2.0 release. We have more tools and better browser support for CSS at our disposal today than we?ve had in the past.
+
+Please feel free to contribute ideas of where and how we can improve on this.
+
+Thanks
+Justin
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160610/fc5aac96/attachment.html>
+
+From obara.justin at gmail.com  Fri Jun 10 13:46:35 2016
+From: obara.justin at gmail.com (Justin Obara)
+Date: Fri, 10 Jun 2016 09:46:35 -0400
+Subject: CSS optimization
+In-Reply-To: <etPan.575ac0c4.6aa192a0.1bf5@ocadu.ca>
+References: <CAG0oyYLjB3S-KYPFOZo=LVMWkpPrbyY+gRoeP2f_QAo9Es2=Qg@mail.gmail.com>
+ <etPan.575ac0c4.6aa192a0.1bf5@ocadu.ca>
+Message-ID: <CAG0oyYLQ4q_394io_HstXskkY2uT2SxZHorYPtGVUTAYJ1vwZw@mail.gmail.com>
+
+I believe CSS Purge is really a set of guidelines and CSS Stats is an
+analysis tool. I don?t believe that they do any automatic optimizations.
+They are just things to help you construct yours better.
+
+Here?s an example of running CSS Stats against build.fluidproject.org
+http://cssstats.com/stats?url=http%3A%2F%2Fbuild.fluidproject.org&ua=Browser%20Default
+
+
+And here is an example of how they reduced unsplash.com?s score from 252 to
+61. Including a file size drop from 114KB to 6KB.
+http://www.csspurge.com/unsplash.html
+
+For things like our websites, we may want to explore tools to strip out
+styles that we don?t use, particularly from the frameworks we employ. It
+might also be useful to see if we could do a custom build of Foundation
+that doesn?t include the line-heights, but I?m not sure if this is
+possible. Considering that Foundation is something that we don?t actually
+?ship? with Infusion, these kinds of optimizations aren?t too unreasonable,
+provided it doesn?t add a lot of maintenance overhead ( e.g. when upgrading
+Foundation ).
+
+Thanks
+Justin
+
+
+
+On June 10, 2016 at 9:29:42 AM, Hung, Jonathan (jhung at ocadu.ca) wrote:
+
+I think in general this is a good idea. I know there are instances where we
+have very long nesting of CSS rules which can be simplified.
+
+However I wonder how such tools deal with cases where the CSS may be
+identified as sub-optimal, but was actually done on purpose? For example,
+we use Foundation in a few of our projects. Foundation specifies it?s own
+line-height which prevents UIO?s line-spacing adjuster from working
+properly. So we often have to use something like this in our
+implementations to fix that:
+
+/* override foundation, so UIO's line-spacing will work */
+.docs-template h1, .docs-template h2, .docs-template h3, .docs-template h4,
+.docs-template h5, .docs-template h6,
+.docs-template p,
+.docs-template table tbody tr td,
+.docs-template table tr td,
+.docs-template ul,
+.docs-template dl {
+line-height: inherit;
+}
+
+If you look there, you will see that the ?tr td? rule is styled twice. This
+would be identified as being inefficient, but is needed to override the
+effect?s of Foundation?s line spacing. How would something like CSSPurge
+help in that case?
+
+- Jon.
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+
+
+On June 10, 2016 at 8:03:10 AM, Justin Obara (obara.justin at gmail.com<mailto:
+obara.justin at gmail.com>) wrote:
+
+
+I?m not a CSS expert, which is partly why I wonder if our CSS is as clean
+as it can be. I?m sometimes worried that we get into the case where we
+provide overrides for styles, but a simpler set of styles in general could
+have provided the desired effect in a more straightforward manner.
+
+Recently I came across CSS Purge<http://www.csspurge.com>, which has
+inspired me to think about this again. To that end, I?ve filed FLUID-5195<
+https://issues.fluidproject.org/browse/FLUID-5915>. I?m hoping that we?ll
+be able to tackle this for the Infusion 2.0 release. We have more tools and
+better browser support for CSS at our disposal today than we?ve had in the
+past.
+
+Please feel free to contribute ideas of where and how we can improve on
+this.
+
+Thanks
+Justin
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160610/cc4d637b/attachment.html>
+
+From obara.justin at gmail.com  Mon Jun 13 15:00:10 2016
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 13 Jun 2016 08:00:10 -0700
+Subject: Community Meeting ( June 15 ): Case Studies of User Creativity in
+ Computing: "Self: The Movie"
+Message-ID: <CAG0oyYJ-2N5cRWDd=S=hPrzxzr+Tg52PeX=tHKuti5BOd=ovcg@mail.gmail.com>
+
+At this weeks Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> we?ll be
+continuing our "Case Studies of User Creativity in Computing? series by
+watching ?Self: The Movie?. ?Self: The Movie? is about the Self programming
+language.
+
+Join:
+Locally: IDRC Office<http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup<
+https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo video conference
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160613/6d3bb1e1/attachment.html>
+
+From sparshpaliwal123 at gmail.com  Wed Jun 15 15:53:25 2016
+From: sparshpaliwal123 at gmail.com (sparsh paliwal)
+Date: Wed, 15 Jun 2016 21:23:25 +0530
+Subject: Blog for the GSoC project - Discovery Cats
+Message-ID: <CAJHDvuw8he0dMd4oHKHGRW=PXuPE9emWWYfSXpxkoxk7_AMRog@mail.gmail.com>
+
+Hi,
+
+I am working on a game to help users with their first discovery of
+preferences as my Google Summer of Code project. I would love to share the
+blog that I have been writing from the start of the project, it contains
+all the things that I learned every week while working on the project. Hope
+it proves to be productive for you.
+
+Week 2:
+https://medium.com/@PaliwalSparsh/gsoc-2016-week-3-5497b215aa4c#.um4633pdj
+Week 3:
+https://medium.com/@PaliwalSparsh/gsoc-2016-week-3-8534bfc5838d#.9sba0rn4r
+
+Wiki for the project:
+https://wiki.fluidproject.org/display/fluid/Google+Summer+of+Code+%28GSoC%29+2016+Project+Progress+Repository
+
+Regards,
+Sparsh Paliwal
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160615/1907a4ca/attachment.html>
+
+From antranig.basman at colorado.edu  Thu Jun 16 20:23:55 2016
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Thu, 16 Jun 2016 21:23:55 +0100
+Subject: Answers to questions from Mike Skirpan
+Message-ID: <0cf257b3-d18a-e143-db84-de7ddc541ea1@colorado.edu>
+
+At his blog at https://github.com/wannabeCitizen/data-dashboard/blob/master/docs/journal/06-15-2016.md our 
+GSoC student Mike Skirpan has asked some chartAuthoring and Infusion-related questions which I will answer 
+inline here:
+
+> Registering the component's namespace. When to use it? [eg, https://github.com/fluid-project/chartAuthoring/blob/master/src/js/transformations.js ].
+> It seems like it is mostly useful for creating simple helper-type components that aren't part of your main component tree.
+
+Yes, that's correct. A call to "fluid.defaults" automatically registers the namespace of the component - 
+that is, it creates a function object with that global name, and creates all the parent objects necessary to 
+house it. You only need an explicit call to registerNamespace when
+i) You have a helper function whose immediate parent name has not already been registered in the global 
+namespace tree
+OR
+ii) You want to get access to an existing registration in an infusion system that is not visible in your own 
+JavaScript global object (this is primarily useful in node.js applications which insulate the global objects 
+visible in different files from one another)
+
+> Use of "container" a lot without css ref, but some kind of IoC ref.
+ > EG, https://github.com/fluid-project/chartAuthoring/blob/master/src/js/transformations.js] How should
+> one usethis keyword in infusion?
+ > Does it automatically refer to the container div of the given component; if so, where are you meant to 
+specify it?
+
+I guess you meant a site like: 
+https://github.com/fluid-project/chartAuthoring/blob/master/src/js/chartAuthoring.js#L76 - this shows 
+setting up the selector/element from which the container of a viewComponent will be constructed. On 
+construction, the actually resolved container is assigned to that.container as a jQuery element - it can 
+then be referred to by configuration or code like any other member, e.g. 
+https://github.com/fluid-project/chartAuthoring/blob/master/src/js/pie.js#L211
+
+See references to the role of the container at http://docs.fluidproject.org/infusion/development/DOMBinder.html
+
+> Would highly recommend a full example at bottom, here: http://docs.fluidproject.org/infusion/development/UnderstandingInfusionComponents.html
+
+Yes, absolutely
+
+> So styles for a ViewComponent is only used as a sort of documentation tool?
+
+Essentially, yes - there is no code in the framework which depends on or operates this - it is a convention 
+between users and implementors of the component. A similar convention is the use of a block named "markup" 
+to hold short-ish HTML template strings which might be passed in to fluid.stringTemplate before being slung 
+into the DOM via $()
+
+> ? Example of crucial documentation that's confusing? --> "Note that as a result of growing power in the
+> IoC framework toperform most actions "in place" with respect to an existing component in its original
+ > location without having to inject it elsewhere."
+
+Agreed - highly confusing as well as being ungrammatical. It could better read something like "In many 
+cases, you will not need to inject components elsewhere in the tree since they can be effectively used in 
+their original position by means of IoC references (for reading) or options distributions (for modifying)".
+
+Often you will inject components *down* the tree in order to have handy (and substitutable) references to 
+them via shorter paths, or inject them *up* the tree in order to promote a component to higher visibility 
+that is part of the implementation of some other assembly (the latter is rare)
+
+> Renderer vs. View components -- which should I be using? I feel like I remember hearing that you're phasing
+ > out renderer components?
+
+Yes, that's right. The renderer is still available for the intrepid, but in general we recommend the use of 
+simple schemes like string templating (as via fluid.stringTemplate mentioned above), or slightly more 
+complex libraries like handlebars, together with something like https://github.com/GPII/gpii-binder/pull/1 
+for data binding - I note that chartAuthoring has its own "micro-binding" framework at 
+https://github.com/fluid-project/chartAuthoring/blob/master/src/js/valueBinding.js
+
+> This is a bad set of examples: http://docs.fluidproject.org/infusion/development/SubcomponentDeclaration.html#injected-subcomponent-declaration
+
+Yes, they are terrible - much of the material isn't even relevant, as well as being inadequately explained.
+
+> Do you recommend using dynamic components for the Fields Component in the Data Dashboard spec?
+
+Yes, they are a stable and indispensable facility, even they are still a little clunky to use. The "far 
+future" framework will allow us to image components into existence and nonexistence by a model-relay-like 
+facility.
+
+> Can't find good info on templates... templateLoader
+
+We had a Skype chat with Cindy and confirmed that this was an implementation detail of the prefs framework 
+that had "accidentally" leaked into public use. This should be split out into a self-contained file and 
+documented properly. In our call we traced through the implementation workflow involving the deprecated 
+fluid.fetchResources in 
+https://github.com/fluid-project/infusion/blob/master/src/framework/core/js/FluidRequests.js#L53 and the 
+chartAuthoring https://github.com/fluid-project/chartAuthoring/blob/master/src/js/templateInjection.js 
+implementation
+
+> In the chartAuthoring demo component, how does initialData get taken from the demo component and
+ > rendered? Can't follow this trail and its crucial to understanding everything...
+
+In our Skype chat and the following discussion on IRC 
+https://botbot.me/freenode/fluid-tech/2016-06-16/?msg=68049015&page=1 we established that the chartAuthoring 
+component's workflow this is currently rather wacky, in that it reuses in the demo what should be an 
+implementation detail of the dataEntry component in order to round-trip the model data through the DOM in 
+order to get it into the model. That is,
+https://github.com/fluid-project/chartAuthoring/blob/master/src/js/chartAuthoring.js#L279 loads the data 
+into the entry UI from where the data binding facilities in 
+https://github.com/fluid-project/chartAuthoring/blob/master/src/js/valueBinding.js fish it back out into the 
+dataEntry component's model. We agreed that this should be refactored in chartAuthoring but this will take a 
+little while (need to get Alan's big pull in first). You're free to try using the component's changeApplier 
+directly to update its model - if you run into any problems, we will straighten them out.
+
+Thanks for this excellent set of questions and observations - this is code that we're keen to make highly 
+usable and greatly appreciate anything which might flatten out the learning curve for others. Looking 
+forward to developments -
+
+Cheers,
+
+Antranig
+
+
+
+From obara.justin at gmail.com  Tue Jun 21 13:27:36 2016
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 21 Jun 2016 09:27:36 -0400
+Subject: Community Meeting ( June 22 ): Discussion of use cases for built-in
+ a11y features on Windows and Mac
+Message-ID: <CAG0oyY+jFTCAsXv7BewwnsbpvqYwuG-1_PmohoAP_g2VVO-Xow@mail.gmail.com>
+
+At this weeks Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> Julia
+Foster will be leading a discussion on use cases for built-in a11y features
+on Windows and Mac.
+
+Join:
+Locally: IDRC Office<http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup<
+https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo video conference
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160621/982ebf00/attachment.html>
+
+From gtirloni at ocadu.ca  Tue Jun 21 17:17:35 2016
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Tue, 21 Jun 2016 17:17:35 +0000
+Subject: FLUID-5922 - Upgrade to Fedora 24
+Message-ID: <B33B5A49961EDF49A04A4FCBE5F578557DEDF134@ocadmail-maildb.ocad.ca>
+
+Hello,
+
+ Fedora 24 was released today [1] and includes GNOME 3.20, KDE 5.6, among other updates [2].
+
+ A new Vagrant box named "inclusivedesign/fedora24" was released [3]. To start using edit, edit the Vagrantfile of your project and change the config.vm.box variable accordingly.
+
+ As it has passes all tests in fluid-project/infusion, I would like to propose we make this version our default target [4].
+ 
+1 - https://lists.fedoraproject.org/archives/list/announce at lists.fedoraproject.org/message/E465E4KYQB2ETREQLDOL5KMAZEKDN2Z4/
+2 - https://fedoraproject.org/wiki/Releases/24
+3 - https://atlas.hashicorp.com/inclusivedesign/boxes/fedora24
+4 - https://github.com/fluid-project/infusion/pull/722
+
+Regards,
+Giovanni
+
+From obara.justin at gmail.com  Fri Jun 24 11:23:32 2016
+From: obara.justin at gmail.com (Justin Obara)
+Date: Fri, 24 Jun 2016 07:23:32 -0400
+Subject: Community Meeting ( June 29 ): Discussion: Working with students with
+ Developmental Disabilities and how they use technology
+Message-ID: <CAG0oyYLgoyU4eAPap0P_8x8YKsB_OLjt_qTJQ7qNYBXbYhV0Pw@mail.gmail.com>
+
+At next week?s Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( June 29
+), Dragan Pausak, from Applewood School
+<http://www.peelschools.org/schools/Pages/profile.aspx?sid=2367>,  will be
+joining us to discuss working with students with Developmental Disabilities
+and how they use technology. It will also be a time where we can discuss
+projects we are working on and how they may be useful for their students.
+
+Time:
+2:30 - 4pm EDT
+
+Join:
+Locally: IDRC Office<http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup<
+https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo video conference
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160624/0e27def2/attachment.html>
+
+From jhung at ocadu.ca  Mon Jun 27 17:04:26 2016
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 27 Jun 2016 17:04:26 +0000
+Subject: Proposal to move community Design Critiques to Tuesday 10am ET
+Message-ID: <etPan.57715c96.34939fbf.5ccf@ocadu.ca>
+
+Hi everyone,
+
+I would like to propose to move the community Design Critiques from the current Monday 1pm ET time, to Tuesday 10am ET. The reason for this proposal is to better accommodate schedules and timezones of collaborators on current projects.
+
+I also propose to reduce the scheduled time from 1.5 hours to 1 hour (traditionally we have rarely gone over 1 hour).
+
+See the community Design Critiques wiki page<https://wiki.fluidproject.org/display/fluid/Community+Design+Critiques> for more information about these meetings and for past notes.
+
+Please share your input.
+
+
+- Jon.
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160627/be745b86/attachment.html>
+
+From gtirloni at ocadu.ca  Mon Jun 27 18:47:31 2016
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Mon, 27 Jun 2016 18:47:31 +0000
+Subject: Planned outage: Security Updates - 2016-06-28 17:00 EDT / 21:00 UTC
+Message-ID: <B33B5A49961EDF49A04A4FCBE5F578557DEEDE25@ocadmail-maildb.ocad.ca>
+
+START: 2016-06-28 17:00 EDT / 21:00 UTC
+
+EXPECTED DURATION: 30 minutes
+
+REASON FOR OUTAGE: Apply Linux security updates
+
+AFFECTED SERVICES: All applications currently hosted at the IDRC datacenter will be unavailable, except Vidyo conferencing.
+
+CONTACT INFORMATION: Please join #fluid-work on irc.freenode.net or reply to this e-mail with any concerns.
+
+From jessmitchell at gmail.com  Wed Jun 29 14:44:19 2016
+From: jessmitchell at gmail.com (Jess Mitchell)
+Date: Wed, 29 Jun 2016 10:44:19 -0400
+Subject: Proposal to move community Design Critiques to Tuesday 10am ET
+In-Reply-To: <etPan.57715c96.34939fbf.5ccf@ocadu.ca>
+References: <etPan.57715c96.34939fbf.5ccf@ocadu.ca>
+Message-ID: <80B22339-ACC7-431B-92DD-23EE0E7F7486@gmail.com>
+
++1
+
+
+Jess Mitchell
+jessmitchell at gmail.com
+
+
+
+> On Jun 27, 2016, at 1:04 PM, Hung, Jonathan <jhung at ocadu.ca> wrote:
+> 
+> Hi everyone,
+> 
+> I would like to propose to move the community Design Critiques from the current Monday 1pm ET time, to Tuesday 10am ET. The reason for this proposal is to better accommodate schedules and timezones of collaborators on current projects.
+> 
+> I also propose to reduce the scheduled time from 1.5 hours to 1 hour (traditionally we have rarely gone over 1 hour).
+> 
+> See the community Design Critiques wiki page for more information about these meetings and for past notes.
+> 
+> Please share your input.
+> 
+> 
+> - Jon.
+> 
+> ---
+> Jonathan Hung, Inclusive Designer
+> Email: jhung at ocadu.ca
+> OCAD University
+> Inclusive Design Research Centre
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From dayotte at ocadu.ca  Wed Jun 29 15:12:34 2016
+From: dayotte at ocadu.ca (Ayotte, Dana)
+Date: Wed, 29 Jun 2016 15:12:34 +0000
+Subject: Proposal to move community Design Critiques to Tuesday 10am ET
+In-Reply-To: <etPan.57715c96.34939fbf.5ccf@ocadu.ca>
+References: <etPan.57715c96.34939fbf.5ccf@ocadu.ca>
+Message-ID: <8274D32E-7A6E-4686-B4E4-E23AF758AB68@ocadu.ca>
+
+sounds great to me, thanks.
+
+
+On Jun 27, 2016, at 11:04 AM, Hung, Jonathan <jhung at ocadu.ca<mailto:jhung at ocadu.ca>> wrote:
+
+Hi everyone,
+
+I would like to propose to move the community Design Critiques from the current Monday 1pm ET time, to Tuesday 10am ET. The reason for this proposal is to better accommodate schedules and timezones of collaborators on current projects.
+
+I also propose to reduce the scheduled time from 1.5 hours to 1 hour (traditionally we have rarely gone over 1 hour).
+
+See the community Design Critiques wiki page<https://wiki.fluidproject.org/display/fluid/Community+Design+Critiques> for more information about these meetings and for past notes.
+
+Please share your input.
+
+
+- Jon.
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160629/e1d4ac2d/attachment.html>
+
+From antranig.basman at colorado.edu  Wed Jun 29 16:01:35 2016
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Wed, 29 Jun 2016 17:01:35 +0100
+Subject: More answers to questions from Mike Skirpan
+Message-ID: <a27d739e-cc3c-d96e-ed30-df13ed94ecc3@colorado.edu>
+
+This week's Infusion-related questions from Mike Skirpan at
+https://github.com/wannabeCitizen/data-dashboard/blob/master/docs/journal/06-28-2016.md
+
+ > When you register a listener, does the function it calls by
+ > default pass the component that is listening for the event? I'm
+ > noticing that often in examples functions take in things like:
+ > myListenerTrigger = function (that) {} without the listener
+ > explicitly passing an argument. However, you can also write
+ > listeners that have explicit functions with declared arguments.
+ > I'm guessing you only do that when you're writing a
+ > "library-like" component where you don't know which component will
+ > use listeners from that grade. Is that right?
+
+What's going on here is that the built-in lifecycle events onCreate, 
+onDestroy and afterDestroy all have a standard signature which just 
+consists of ({that}).
+http://docs.fluidproject.org/infusion/development/ComponentLifecycle.html
+Any listener which makes no entry in "args" simply receives the original 
+firing signature - this is true in all situations. Many events fired 
+from a component will indeed fire the component reference in the first 
+argument position (in addition to others) but this is a general 
+convention rather than a hard and fast rule. Any listener which 
+explicitly wants a different signature can request it in "args" 
+(including requesting original arguments via {arguments}) but this 
+always completely replaces the original signature.
+
+ > How does fluid.each() work normally? I thought it was similar to
+ > jQuery.each() however, how does this work given that I don't see
+ > other components in chart authoring with a bindings block that has
+ > explicit modelPath and selector options. I think I don't understand
+ > bindings blocks because .each() should be fairly standard.
+
+We looked over this issue in our chat and verified that there's nothing 
+special about the operation of fluid.each -
+http://docs.fluidproject.org/infusion/development/CoreAPI.html#fluid-each-source-func-
+and verified that the convention in the "bindings" block in the various 
+binders is indeed for the key to represent a selector name and the value 
+to represent a model path - e.g.
+https://github.com/fluid-project/chartAuthoring/blob/master/src/js/pie.js#L42 
+- see 
+https://github.com/the-t-in-rtf/gpii-binder/tree/GPII-1579#short-notation
+
+ > Is it recommended to have selectors and declared components use the
+ > same key names? Often you're selectors correspond to containers of
+ > components, but I'm not sure if this is bad for namespacing?
+
+Yes, it is perfectly reasonable and indeed desirable for components to 
+have a member name which corresponds to a selector name.
+
+ > In which scopes should sub-components be declared? I take it there is 
+ > a difference between writing a parent declaration meant to wrap up a 
+ > few components vs. defining a fresh grade for a component. In my
+ > case, I'm wondering if my graph canvas (ie, Representation Component) 
+ > which needs several sub-components should have those sub-components
+ > declared in the file that creates the grade or only in the parent
+ > declaration. For an example look at src/js/dataDashboard.js vs.
+ > 'src/js/graphCanvas'. The graphCanvas component will have sub
+ > components, but I'm unsure whether I should be declaring that
+ > relationship in dataDashboard or not?
+
+This is a pretty interesting issue. A few years past, our standard 
+recommendation was for grade definitions to be self-contained - that is, 
+to not include any IoC references which could not resolve within the 
+scope of the "patch of component tree" being defined. However, more 
+recently we realised that this recommendation inhibits many valuable use 
+cases for reuse - which could be called cases of "interactional reuse". 
+This new understanding is reflected in some wording at the head of our 
+"Understanding Components" page: 
+http://docs.fluidproject.org/infusion/development/UnderstandingInfusionComponents.html 
+- where it reads "or relationships between other components".
+
+So our new recommendation is to support grade definitions which include 
+unbound references, where this leads to definitions which are more 
+compact and readable, and where there is some conceivable use case where 
+instances of the grade could bind within a variety of contexts.
+
+ > Given that I'm ready to go ahead and kick off milestone 1 since I'm
+ > actually starting to do far more than that milestone, I'm wondering
+ > if I can expect components to actually render even if I haven't used 
+ > all the selectors I've defined yet?
+
+Yes, superfluous configuration in components is always harmless. Well, 
+perhaps we could say "mostly harmless" : P
+
+ > For my Representation Component, if I need both a graph type
+ > selection and some parsed data in order to generate it, what is the
+ > best event system to verify this? Should I have two events that each 
+ > check if the other has fired yet? Or is there a better way to handle 
+ > this logical flow?
+
+In our call, we discussed that issues of this kind are always improved 
+by being pushed into the model layer of the application. This allows one 
+to express logical constraints between instants of time, instead, as 
+mappings between values. Then you can rely on Infusion's model relay 
+system to "lift" the constraint into the equivalent relationship between 
+"signals" (in the FRP sense) by observing the output model state using a 
+modelListener. In this case you would write a modelRelay definition that 
+checks whether both of two input values are defined (perhaps using the 
+"&&" binop rule) and then outputs "true" if they are.
+
+https://github.com/kaspermarkus/infusion-docs/blob/FLUID-4030/src/documents/ModelTransformationAPI.md#binary-operation-fluidtransformsbinaryop
+
+ > We discussed an issue the other week about field selections for
+ > graphing. The problem was how to decide whether a user wants to graph 
+ > all the rows for a particular column or whether they want to pluck
+ > certain values from within a column.
+[]
+
+In our call we talked over some UX design workflows, wireframing, etc. 
+and how these might work on a project that had dedicated design staff. 
+We decided to explore this issue in more detail with some wireframes and 
+interaction diagrams over the next week or two.
+
+Cheers,
+
+Antranig
+
+
+

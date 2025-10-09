@@ -1,0 +1,184 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Lightbox Component and IE 6 &amp; 7 Compatibility
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Lightbox%20Component%20and%20IE%206%20%26%207%20Compatibility&In-Reply-To=%3Cee4dcf0b0706201057i20091aa8l754f3ba1367f9df4%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="000209.html">
+   <LINK REL="Next"  HREF="000231.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Lightbox Component and IE 6 &amp; 7 Compatibility</H1>
+    <B>Jonathan Hung</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Lightbox%20Component%20and%20IE%206%20%26%207%20Compatibility&In-Reply-To=%3Cee4dcf0b0706201057i20091aa8l754f3ba1367f9df4%40mail.gmail.com%3E"
+       TITLE="Lightbox Component and IE 6 &amp; 7 Compatibility">jonathan.hung at utoronto.ca
+       </A><BR>
+    <I>Wed Jun 20 17:57:08 UTC 2007</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="000209.html">Lightbox Component and IE 6 &amp; 7 Compatibility
+</A></li>
+        <LI>Next message: <A HREF="000231.html">Lightbox Component and IE 6 &amp; 7 Compatibility
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#230">[ date ]</a>
+              <a href="thread.html#230">[ thread ]</a>
+              <a href="subject.html#230">[ subject ]</a>
+              <a href="author.html#230">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hello everyone,
+
+We've continued our investigation into IE compatibility with the Lightbox
+component focusing on some of the problem areas we experienced earlier:
+
+1. DIV focus doesn't work on IE
+2. JSUnit 2.2a may not be compatible with Dojo
+
+
+#1 Div Focus:
+
+IE 6 &amp; 7 follows the DOM 1.0 and 2.0 spec in that it will not focus any
+element that is not a form element (checkbox, radio button etc.) or an
+anchor. With this in mind, we changed the Lightbox Javascript to put focus
+on the anchor inside the first thumbnail by using tabindex. This required
+dynamically changing the tabindex each time the user moved around the
+Lightbox so that onblur returning to the Lightbox would maintain what was
+last selected.
+
+However dynamically changing the tabindex via Javascript would create
+unexpected tabbing orders if the user first focuses on another component on
+the UI. Also Firefox created some strange behaviour by not styling
+components properly after we modified tab index.
+
+All of this experimentation stems from the fact that IE does not allow
+focusing of DIVs (as per DOM spec). In a quick experiment, we tried the
+MochiKit Javascript Toolkit and it appears that MochiKit's event handling
+captures DIV focus event, even if the Browser does not. So it's a
+possibility that we can use MochiKit instead.
+
+We will continue investigating Dojo's event handling to see if it is capable
+of capturing DIV focus events in a browser independent manner.
+
+!! None of this code has been committed to SVN since it was all experimental
+and the tests did not pass.
+
+
+
+#2 JSUnit 2.2a may not be compatible with Dojo
+
+JSUnit 2.2a now works with Dojo in IE. This is no longer an issue.
+
+
+Feel free to post questions/comments to this thread!
+
+- Jonathan.
+
+
+On 13/06/07, Jonathan Hung &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">jonathan.hung at utoronto.ca</A>&gt; wrote:
+&gt;<i>
+</I>&gt;<i> During some recent testing, we have discovered that the Lightbox component
+</I>&gt;<i> is not completely functional in Internet Explorer. From a User Experience
+</I>&gt;<i> perspective the component is buggy in IE, though in certain circumstances it
+</I>&gt;<i> can work the way we expect,
+</I>&gt;<i>
+</I>&gt;<i> The following are the issues we've encountered in the past week:
+</I>&gt;<i>
+</I>&gt;<i> 1. DIV focus
+</I>&gt;<i> Currently in Firefox 2+, when you tab to the Lightbox component the first
+</I>&gt;<i> thumbnail would become selected to indicate that the user can perform
+</I>&gt;<i> actions on the thumbnails. However in IE 6 &amp; 7 focusing on that DIV is
+</I>&gt;<i> inconsistent and therefore causing the resulting arrow and CTRL key actions
+</I>&gt;<i> to not work.
+</I>&gt;<i>
+</I>&gt;<i> If you're interested in more detail and how to get the component to work
+</I>&gt;<i> in IE before we get a fix in place, please let me know. This is a UX problem
+</I>&gt;<i> in IE and we are currently investigating solutions.
+</I>&gt;<i>
+</I>&gt;<i> 2. JSUnit tests do not run in IE 6 &amp; 7 if Javascript test code is located
+</I>&gt;<i> in a seperate file.
+</I>&gt;<i> Currently the Lightbox unit test is separated into two files:
+</I>&gt;<i> LightboxTests.html and LightboxTests.js. With all the test Javascript code
+</I>&gt;<i> in the LightboxTests.js file, JSUnit will not execute the tests in
+</I>&gt;<i> Internet Explorer 6 &amp; 7.
+</I>&gt;<i>
+</I>&gt;<i> One way to overcome this is to copy the contents of LightboxTests.js into
+</I>&gt;<i> LightboxTests.html. There may be another solution, but more research is
+</I>&gt;<i> required. Ideally we would like to have our test Javascripts residing in a
+</I>&gt;<i> separate file for maintainability and separation of function.
+</I>&gt;<i>
+</I>&gt;<i> 3. JSUnit 2.2a may be incompatible with Dojo
+</I>&gt;<i> During our testing, we discovered that JSUnit 2.2 Alpha (latest
+</I>&gt;<i> downloadable release) is not compatible with IE 7. Attempting to run the
+</I>&gt;<i> tests will yield &quot;dijit is undefined&quot; or &quot;fluid is undefined&quot; errors. JSUnit
+</I>&gt;<i> 2.1 (the last stable release) appears to work as expected with IE7. A
+</I>&gt;<i> solution would be to use version JSUnit 2.1 instead of JSUnit 2.2 for our
+</I>&gt;<i> testing.
+</I>&gt;<i>
+</I>&gt;<i> 4. Lightbox component will only work for IE 7 if served from Tomcat
+</I>&gt;<i> IE 7's security features prevent our component from being loaded directly
+</I>&gt;<i> from the hard drive. Therefore the component needs to be deployed into
+</I>&gt;<i> Tomcat and served up. The obvious disadvantage to this is that IE 7 testing
+</I>&gt;<i> will require users to have Tomcat installed. Luckily if you are testing just
+</I>&gt;<i> the component, you don't need to have any Sakai running which can speed
+</I>&gt;<i> things up considerably.
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> With this in mind, if you are planning on demoing the component, try to
+</I>&gt;<i> use Firefox 2.0+ if possible. If using IE 6 or 7 is absolutely critical,
+</I>&gt;<i> please let me know and I'll walk you through the process to get it working.
+</I>&gt;<i>
+</I>&gt;<i> We are currently doing research and testing various solutions. Getting
+</I>&gt;<i> Lightbox working in IE is very important (goes without saying) so we hope to
+</I>&gt;<i> get the most critical issues resolved soon.
+</I>&gt;<i>
+</I>&gt;<i> Questions? Comments? Need more detail? Let us know!
+</I>&gt;<i>
+</I>&gt;<i> Take care,
+</I>&gt;<i>
+</I>&gt;<i> - Jonathan.
+</I>&gt;<i>
+</I>&gt;<i> --
+</I>&gt;<i> Jonathan Hung / <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">jonathan.hung at utoronto.ca</A>
+</I>&gt;<i> University of Toronto - ATRC
+</I>&gt;<i> Tel: (416) 946-8312
+</I>
+
+
+
+-- 
+Jonathan Hung / <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">jonathan.hung at utoronto.ca</A>
+University of Toronto - ATRC
+Tel: (416) 946-8312
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20070620/8686f024/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20070620/8686f024/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="000209.html">Lightbox Component and IE 6 &amp; 7 Compatibility
+</A></li>
+	<LI>Next message: <A HREF="000231.html">Lightbox Component and IE 6 &amp; 7 Compatibility
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#230">[ date ]</a>
+              <a href="thread.html#230">[ thread ]</a>
+              <a href="subject.html#230">[ subject ]</a>
+              <a href="author.html#230">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

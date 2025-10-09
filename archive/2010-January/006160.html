@@ -1,0 +1,344 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> My Collection update
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20My%20Collection%20update&In-Reply-To=%3C4B588574.9000109%40asteasolutions.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="006148.html">
+   <LINK REL="Next"  HREF="006065.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>My Collection update</H1>
+    <B>Svetoslav Nedkov</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20My%20Collection%20update&In-Reply-To=%3C4B588574.9000109%40asteasolutions.com%3E"
+       TITLE="My Collection update">snedkov at asteasolutions.com
+       </A><BR>
+    <I>Thu Jan 21 16:48:52 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="006148.html">My Collection update
+</A></li>
+        <LI>Next message: <A HREF="006065.html">Kiosk meeting - re-group and next steps
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6160">[ date ]</a>
+              <a href="thread.html#6160">[ thread ]</a>
+              <a href="subject.html#6160">[ subject ]</a>
+              <a href="author.html#6160">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>
+Hi Colin,
+
+Just a quick update - I've implemented the collect/uncollect service 
+using restful urls, the format is:
+
+<A HREF="http://server.org/users/xyz/collection/abc/artifacts/efg">http://server.org/users/xyz/collection/abc/artifacts/efg</A>
+
+where xyz is the user unique id, abc is the database name and efg is the 
+artifact id.
+POST collects the artifact, DELETE removes it from the collection.
+
+Regards,
+
+Svetoslav
+
+Svetoslav Nedkov wrote:
+&gt;<i>
+</I>&gt;<i> Hello Colin,
+</I>&gt;<i>
+</I>&gt;<i> The last couple of days I'm cleaning up my code and fixing the issues 
+</I>&gt;<i> you mentioned. I want to finish with the functionality for My 
+</I>&gt;<i> Collection and take on the object code entry (we split work with 
+</I>&gt;<i> Andrea) this week.
+</I>&gt;<i>
+</I>&gt;<i> I've added some comments inline:
+</I>&gt;<i>
+</I>&gt;<i> Colin Clark wrote:
+</I>&gt;&gt;<i> Sveto,
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Huge apologies for the delay in getting back to you with advice and 
+</I>&gt;&gt;<i> some code review. I've had a chance to take a look at your code, and 
+</I>&gt;&gt;<i> I think things are coming together nicely.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> I've included some comments and suggestions below. I'm wondering if 
+</I>&gt;&gt;<i> you'd also be willing to give us a code tour some time this week? 
+</I>&gt;&gt;<i> That will help me better understand your intentions with the code.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> On 7-Jan-10, at 12:12 PM, Svetoslav Nedkov wrote:
+</I>&gt;&gt;&gt;<i> 1. The integration of the user collection with the artifact view is 
+</I>&gt;&gt;&gt;<i> quite ready, I'm currently having an issue with a selected dom 
+</I>&gt;&gt;&gt;<i> element that doesn't seem to accept click events when passed to 
+</I>&gt;&gt;&gt;<i> another component, but I hope that I'll be able to fix that for a 
+</I>&gt;&gt;&gt;<i> short time tomorrow that's why I won't fill in the details.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Were you able to fix the issue? If not, tell us more. It sounds 
+</I>&gt;&gt;<i> interesting.
+</I>&gt;&gt;&gt;<i> 2. To provide a better way of testing this, tomorrow I will create a 
+</I>&gt;&gt;&gt;<i> script that generates empty shadow documents for the artifacts that 
+</I>&gt;&gt;&gt;<i> are seen in the browse page. This way we will be able to add/remove 
+</I>&gt;&gt;&gt;<i> all the artifacts that we currently see.
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> 3. Also another concern I have is regarding the data structure we 
+</I>&gt;&gt;&gt;<i> use. Last talk on the subject we had we settled for a centralized 
+</I>&gt;&gt;&gt;<i> user database, but I understand that this is not planned and intend 
+</I>&gt;&gt;&gt;<i> to remove it completely, replacing it with a suitable CouchDB view 
+</I>&gt;&gt;&gt;<i> that will be used only for getting data. This will eliminate the 
+</I>&gt;&gt;&gt;<i> problem with redundancy I've mentioned in my previous email.
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> I'd like to hear your opinion on the subject.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> I'm afraid I've cause terrible confusion around the issue of shadow 
+</I>&gt;&gt;<i> databases and how collections should relate to artifacts. This was 
+</I>&gt;&gt;<i> undoubtedly inspired by some bad code I sketched out while talking 
+</I>&gt;&gt;<i> about the idea of shadows at the dev meeting back in November, and 
+</I>&gt;&gt;<i> I'm really sorry for the confusion. Let's see if I can try to clear 
+</I>&gt;&gt;<i> this up.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Justin is right, the point of shadow documents is to maintain two 
+</I>&gt;&gt;<i> different &quot;namespaces&quot; for writing data. The first contains data 
+</I>&gt;&gt;<i> sourced from the museum directly, in its original format. Everything 
+</I>&gt;&gt;<i> in the database from Engage 0.1 fits within this category, since it's 
+</I>&gt;&gt;<i> all read-only.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> The second document, or shadow, stores any contributions from users 
+</I>&gt;&gt;<i> that apply to a particular museum-sourced entity. So, for example, if 
+</I>&gt;&gt;<i> we wanted to add an array of user tags to each artifact, we'd write 
+</I>&gt;&gt;<i> them to the shadow database instead of modifying the museum-derived 
+</I>&gt;&gt;<i> document directly. That way we can clearly identify where data 
+</I>&gt;&gt;<i> originated so it can move freely move back upstream to the museum if 
+</I>&gt;&gt;<i> needed.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> In trying to illustrating this at the dev meeting awhile ago, I 
+</I>&gt;&gt;<i> incorrectly suggested that pointers to the collection should be 
+</I>&gt;&gt;<i> located within the artifact itself. That's not necessary, and it's 
+</I>&gt;&gt;<i> much simpler just to have collection documents refer to artifacts. 
+</I>&gt;&gt;<i> You had it right the first time.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Circular references are, as you pointed out in your last email, 
+</I>&gt;&gt;<i> problematic. Having the artifact/collection &quot;relationship&quot; stored in 
+</I>&gt;&gt;<i> both documents is unnecessary and does raise the sorts of 
+</I>&gt;&gt;<i> transactional issues that a well-designed Couch database needn't 
+</I>&gt;&gt;<i> ordinarily be too concerned with.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> So, I'd suggest getting rid of any references to collections within 
+</I>&gt;&gt;<i> artifact documents. That way, you won't even need to maintain a 
+</I>&gt;&gt;<i> shadow artifact document at all, and you can simply write to the 
+</I>&gt;&gt;<i> collection document without concern for shadows or mapping from a 
+</I>&gt;&gt;<i> museum schema. Just write to your collection document and you're 
+</I>&gt;&gt;<i> done; this should simplify your code a fair bit.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> As for your specific question, I agree that we'll probably often have 
+</I>&gt;&gt;<i> views in Couch that will provide a merged, read-only view of an 
+</I>&gt;&gt;<i> entity containing data from both the main document and its shadow. 
+</I>&gt;&gt;<i> We'll also have some infrastructure in our data access layer on the 
+</I>&gt;&gt;<i> server that takes care of writing to the shadow. It's not something 
+</I>&gt;&gt;<i> we've worked out yet, but your suggestion of creating shadows on the 
+</I>&gt;&gt;<i> fly when they're not there sounds like a reasonable approach.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> The good news is that so far we don't really have a need for shadow 
+</I>&gt;&gt;<i> documents, so we can sidestep this complexity. I expect in the future 
+</I>&gt;&gt;<i> we'll probably have to tackle these issues, but for now we needn't 
+</I>&gt;&gt;<i> sweat it. Sorry for the confusion.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> 4. I think that the idea to generate a CouchDB unique id for the 
+</I>&gt;&gt;&gt;<i> user session is a good idea, just to clarify - will we create a 
+</I>&gt;&gt;&gt;<i> document for the session that can be expanded in the future or for 
+</I>&gt;&gt;&gt;<i> now just use the functionality that allows us to generate uuids.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Not wanting to risk any ambiguity, I think we should treat these as 
+</I>&gt;&gt;<i> user IDs, rather than session IDs. They won't correspond to any 
+</I>&gt;&gt;<i> formal session state on the server-side (we don't have session 
+</I>&gt;&gt;<i> state), and they are really a way for us to keep track of a 
+</I>&gt;&gt;<i> particular user. Once the designers have resolved how logins will 
+</I>&gt;&gt;<i> work, I assume that we'll keep track of user login/password 
+</I>&gt;&gt;<i> information via these ids as well. So, inspired by how you've 
+</I>&gt;&gt;<i> designed collection documents in the &quot;users&quot; database, here's how I'm 
+</I>&gt;&gt;<i> thinking we might represent it all:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> {
+</I>&gt;&gt;<i>   type: &quot;user&quot;
+</I>&gt;&gt;<i>   _id: &lt;crazy-long-couch-uuid-here&gt;
+</I>&gt;&gt;<i>   email: &lt;not used at first, but perhaps eventually filled in by the 
+</I>&gt;&gt;<i> user&gt;
+</I>&gt;&gt;<i>   collection: {
+</I>&gt;&gt;<i>     artifacts: [
+</I>&gt;&gt;<i>       {
+</I>&gt;&gt;<i>         museumId: &quot;mmi&quot;,
+</I>&gt;&gt;<i>         id: &lt;crazy-long-couch-artifact-id-here&gt;
+</I>&gt;&gt;<i>     ]
+</I>&gt;&gt;<i>   }
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> In effect, it's the same structure that you've laid out, except that 
+</I>&gt;&gt;<i> the document represents the whole user rather than just the 
+</I>&gt;&gt;<i> collection. Does this seem like a reasonable approach, or am I 
+</I>&gt;&gt;<i> missing anything obvious?
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> So, onto some code review:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> * Standalone previewability: Sometimes it's really nice to test a 
+</I>&gt;&gt;<i> component without needing the server or database running. I couldn't 
+</I>&gt;&gt;<i> get the MyCollection component to run standalone due to some path 
+</I>&gt;&gt;<i> problems. I also didn't see any sample data, so you'll probably want 
+</I>&gt;&gt;<i> to implement that as well. Take a look at the other component or the 
+</I>&gt;&gt;<i> work Boyan has done with Capture for reference. It's a bit of extra 
+</I>&gt;&gt;<i> work, but really helpful.
+</I>&gt;&gt;<i>
+</I>&gt;<i> I've added some test data and it is possible to open the collection 
+</I>&gt;<i> page without a server. Hope this is enough (no need to simulate the 
+</I>&gt;<i> collect/uncollect functionality in offline mode).
+</I>&gt;<i>
+</I>&gt;&gt;<i> * Minor path issue: when I checked out your code, you've got Infusion 
+</I>&gt;&gt;<i> in a directory called &quot;infusion,&quot; but your paths refer to 
+</I>&gt;&gt;<i> &quot;fluid-infusion.&quot; I renamed the directory and it worked fine. To 
+</I>&gt;&gt;<i> simplify things, I'd suggest just bringing in Infusion as an 
+</I>&gt;&gt;<i> external. We still need a better way for non-committers to work on 
+</I>&gt;&gt;<i> release-level code (branching is all we've got at the moment--wish we 
+</I>&gt;&gt;<i> were using Git), so it's something we'll try to talk about at the dev 
+</I>&gt;&gt;<i> meeting next week.
+</I>&gt;&gt;<i>
+</I>&gt;<i> Fixed.
+</I>&gt;&gt;<i> * You mount your myCollection data feed and template inside the 
+</I>&gt;&gt;<i> &quot;/artifacts&quot; URL space. I'm thinking that since these documents may 
+</I>&gt;&gt;<i> actually represent users, we should mount them as a top level 
+</I>&gt;&gt;<i> resource. Here's a sketch for now, and then we can consider a more 
+</I>&gt;&gt;<i> resource-oriented (rather than view-oriented) approach later:
+</I>&gt;&gt;<i>    User data feed: <A HREF="http://server.org/users/collection.json">http://server.org/users/collection.json</A>
+</I>&gt;&gt;<i>    MyCollection template: <A HREF="http://server.org/users/collection.html">http://server.org/users/collection.html</A>
+</I>&gt;&gt;<i>
+</I>&gt;<i> I changed the mount point to your suggestion. Will this be enough for 
+</I>&gt;<i> the 0.3 release?
+</I>&gt;&gt;<i> * I'm not fully clear on what's happening in your render() method in 
+</I>&gt;&gt;<i> the MyCollection.js component. I'm confused about the block where you 
+</I>&gt;&gt;<i> call fetchTemplates() around lines 122-133. If you're calling 
+</I>&gt;&gt;<i> reRender(), you should already have the parsed templates and don't 
+</I>&gt;&gt;<i> need to fetch the raw HTML template again, right?
+</I>&gt;&gt;<i>
+</I>&gt;<i> This was my mistake and my lack of comprehension of how the code 
+</I>&gt;<i> works, now it is fixed.
+</I>&gt;<i>
+</I>&gt;&gt;<i> * Could some of the code in your component--such as getArtifactIds() 
+</I>&gt;&gt;<i> and the other get...() functions--be implemented as Couch views or 
+</I>&gt;&gt;<i> model mapping functions instead?
+</I>&gt;&gt;<i>
+</I>&gt;<i> I need your further clarification on this point.
+</I>&gt;<i> I think that if we use a view for retrieving the artifact ids this 
+</I>&gt;<i> will make the overall loading of the collection page slower. I looked 
+</I>&gt;<i> at the code and couldn't find a way to optimize it too much, beside 
+</I>&gt;<i> creating an object out of the raw data that will contain the data that 
+</I>&gt;<i> is currently collected at two passes from the raw data. The steps I 
+</I>&gt;<i> take to assemble a collection for a specific user are:
+</I>&gt;<i>
+</I>&gt;<i> - get the user record from couch that contains an array of artifacts 
+</I>&gt;<i> that consist of museum and artifact id
+</I>&gt;<i> - extract the artifact ids so to restore the original order at the end 
+</I>&gt;<i> (the order of artifacts in the database is the order to display in the 
+</I>&gt;<i> page)
+</I>&gt;<i> - organize the artifacts by museum in an associative array
+</I>&gt;<i> - compile couchdb query urls for each museum - those urls have a list 
+</I>&gt;<i> of artifacts that we need to retrieve
+</I>&gt;<i> - use the originally extracted artifact ids with the retrieved data to 
+</I>&gt;<i> restore the original order
+</I>&gt;<i>
+</I>&gt;<i> This sequence is complicated, some of the functions are missnamed, but 
+</I>&gt;<i> I couldn't find a simpler way.
+</I>&gt;<i>
+</I>&gt;&gt;<i> I noticed that the code in your updateDatabase.js file could use some 
+</I>&gt;&gt;<i> work. Here are a few issues I noticed:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> * There's a fair bit of code duplication here. If you take a look at 
+</I>&gt;&gt;<i> your getCollection(), getCollectionById(), and getShadowArtifact() 
+</I>&gt;&gt;<i> functions, they share a fair bit of boilerplate code. It should get 
+</I>&gt;&gt;<i> simpler without shadow artifacts, but perhaps you can factor some of 
+</I>&gt;&gt;<i> this code out into a single, reusable function? collection() and 
+</I>&gt;&gt;<i> uncollect() also share a pattern. As an aside, this sort of data 
+</I>&gt;&gt;<i> access is now pretty common across all services, so Yura and I are 
+</I>&gt;&gt;<i> going to dig into some framework code to reduce this code redundancy 
+</I>&gt;&gt;<i> significantly.
+</I>&gt;&gt;<i>
+</I>&gt;<i> I've merged collect() and uncollect() into one function, removed 
+</I>&gt;<i> getCollectionById() and getShadowArtifact() as they were linked to 
+</I>&gt;<i> shadow artifacts.
+</I>&gt;<i> About data access I plan to switch to jquery.couch.js at some point, I 
+</I>&gt;<i> see that there is still debug code in there, so when it is ready for 
+</I>&gt;<i> our use I will.
+</I>&gt;&gt;<i> * I think we could be a bit more resource-oriented in our URL design 
+</I>&gt;&gt;<i> here. Generally, we want mounted handlers to represent a real thing 
+</I>&gt;&gt;<i> in the system--resources such as artifacts and collections--and then 
+</I>&gt;&gt;<i> use HTTP methods for operating on those resources. In particular, I 
+</I>&gt;&gt;<i> wonder if there's a way to implement your collection operations 
+</I>&gt;&gt;<i> differently. Here's a sketch off the top of my head, but it will need 
+</I>&gt;&gt;<i> a bit work to think through before implementing:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>    <A HREF="http://server.org/users/xyz/collection/artifacts/abc">http://server.org/users/xyz/collection/artifacts/abc</A>
+</I>&gt;&gt;<i>      POST adds the artifact identified by the id &quot;abc&quot; to the &quot;xyz&quot; 
+</I>&gt;&gt;<i> user's personal collection
+</I>&gt;&gt;<i>      DELETE uncollects the artifact from the user's personal collection
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> I realize there's an asymmetry between this more resource-oriented 
+</I>&gt;&gt;<i> style of URL and some of our existing conventions. I'd like to move 
+</I>&gt;&gt;<i> towards a more resource-oriented way over time, but I realize it make 
+</I>&gt;&gt;<i> take some new infrastructure in Kettle as well as a bit of design. 
+</I>&gt;&gt;<i> Another topic for the dev meeting.
+</I>&gt;<i> This is a great idea. I was on my way of implementing it when I 
+</I>&gt;<i> realized that I needed the museum beside the artifact to perform the 
+</I>&gt;<i> collect/uncollect operations. So one obvious solution is to encode the 
+</I>&gt;<i> museum in the url too, but this will break the mapping between the url 
+</I>&gt;<i> and the couch document. The other is to add a parameter which is 
+</I>&gt;<i> neither too great. So I'll give it another thought and try to come up 
+</I>&gt;<i> with a solution. Of course suggestions are welcome.
+</I>&gt;<i> I think that we also need to change a bit the acceptor logic so that 
+</I>&gt;<i> it handles such URLs.
+</I>&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Whew, super long email. Hopefully it's not too much to digest and 
+</I>&gt;&gt;<i> that it's helpful. Don't hesitate to keep up the thread if you have 
+</I>&gt;&gt;<i> any questions or if there are things I'm missing here. I'm really 
+</I>&gt;&gt;<i> interested in your ideas, suggestions, and alternative designs for 
+</I>&gt;&gt;<i> any of these issues, too!
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Colin
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> ---
+</I>&gt;&gt;<i> Colin Clark
+</I>&gt;&gt;<i> Technical Lead, Fluid Project
+</I>&gt;&gt;<i> <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+</I>&gt;&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="006148.html">My Collection update
+</A></li>
+	<LI>Next message: <A HREF="006065.html">Kiosk meeting - re-group and next steps
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6160">[ date ]</a>
+              <a href="thread.html#6160">[ thread ]</a>
+              <a href="subject.html#6160">[ subject ]</a>
+              <a href="author.html#6160">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

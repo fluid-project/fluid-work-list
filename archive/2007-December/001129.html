@@ -1,0 +1,258 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+    <head>
+        <title>
+            Getting the tabindex value with JavaScript on elements without a
+            tabindex attribute
+        </title>
+        <link rel="Index" href="index.html" />
+        <link
+            rel="made"
+            href="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Getting%20the%20tabindex%20value%20with%20JavaScript%20on%20elements%20without%20a%0A%09tabindex%20attribute&In-Reply-To=%3C46F14944-76F5-4FF5-8B5D-E6616962D069%40utoronto.ca%3E"
+        />
+        <meta name="robots" content="index,nofollow" />
+        <style type="text/css">
+            pre {
+                white-space: pre-wrap; /* css-2.1, curent FF, Opera, Safari */
+            }
+        </style>
+        <meta http-equiv="Content-Type" content="text/html; charset=us-ascii" />
+        <link rel="Previous" href="001126.html" />
+        <link rel="Next" href="001127.html" />
+    </head>
+    <body bgcolor="#ffffff">
+        <h1>
+            Getting the tabindex value with JavaScript on elements without a
+            tabindex attribute
+        </h1>
+        <b>Simon Bates</b>
+        <a
+            href="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Getting%20the%20tabindex%20value%20with%20JavaScript%20on%20elements%20without%20a%0A%09tabindex%20attribute&In-Reply-To=%3C46F14944-76F5-4FF5-8B5D-E6616962D069%40utoronto.ca%3E"
+            title="Getting the tabindex value with JavaScript on elements without a	tabindex attribute"
+            >simon.bates at utoronto.ca </a
+        ><br />
+        <i>Mon Dec 17 14:14:36 UTC 2007</i>
+        <p></p>
+        <ul>
+            <li>
+                Previous message:
+                <a href="001126.html"
+                    >Getting the tabindex value with JavaScript on elements
+                    without a tabindex attribute
+                </a>
+            </li>
+            <li>
+                Next message:
+                <a href="001127.html">Sakai UX Lead Interview Team </a>
+            </li>
+            <li>
+                <b>Messages sorted by:</b>
+                <a href="date.html#1129">[ date ]</a>
+                <a href="thread.html#1129">[ thread ]</a>
+                <a href="subject.html#1129">[ subject ]</a>
+                <a href="author.html#1129">[ author ]</a>
+            </li>
+        </ul>
+        <hr />
+        <!--beginarticle-->
+        <pre>Hi Chris,
+
+Thank you very much for your note on your AOL implementation.
+Checking for specified on the attribute node is a great solution for IE.
+
+I've updated my test page to include a test for specified:
+
+<A HREF="http://trac.bitstructures.com/browser/collected/trunk/html-test-cases/">http://trac.bitstructures.com/browser/collected/trunk/html-test-cases/</A>
+getting-tabindex.html?format=raw
+
+Simon
+
+On 15-Dec-07, at 3:06 PM, Chris Blouch wrote:
+
+&gt;<i>
+</I>&gt;<i> I wrote a focus moving function for our Axs library which you can
+</I>&gt;<i> find here:
+</I>&gt;<i>
+</I>&gt;<i> <A HREF="http://dev.aol.com/axs">http://dev.aol.com/axs</A>
+</I>&gt;<i>
+</I>&gt;<i> If you look at the comments in JS around line 27 you can see the
+</I>&gt;<i> work I did to try and discover whether something is tabbable or not
+</I>&gt;<i> and if that item already has a tabindex set or not. In particular I
+</I>&gt;<i> have this comment:
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>        //4. IE check
+</I>&gt;<i>        //In IE getAttribute(&quot;tabIndex&quot;) returns a 0 even when there
+</I>&gt;<i> is no tabIndex so we don't know if tabIndex DNE or
+</I>&gt;<i>        //if it was previously set to 0. So getAttribute should fail
+</I>&gt;<i> in IE because 0!=null. The getAttributeNode checks whether the
+</I>&gt;<i>        //tabIndex value was specified or is just a default value.
+</I>&gt;<i> We first have to check if the getAttributeNode method exists
+</I>&gt;<i>        //because IE5.5 and below lack this. If the method exists we
+</I>&gt;<i> use it to check if tabIndex is not specified.
+</I>&gt;<i>        //If true we go ahead and add a tabIndex.
+</I>&gt;<i>        //Also note that &quot;tabIndex&quot; must have the capital I to work
+</I>&gt;<i> in IE, even though the html is specified as &quot;tabindex&quot;
+</I>&gt;<i>
+</I>&gt;<i> So the functioning JS is this:
+</I>&gt;<i>
+</I>&gt;<i>    //Move focus to any item in the DOM passed in.
+</I>&gt;<i>    // obj-DOM node to focus on
+</I>&gt;<i>    // tv-tabindex value to set on the object. Default is -1.
+</I>&gt;<i>    focus:function(obj,tv){
+</I>&gt;<i>        //These items don't need tabindex added. It first checks to
+</I>&gt;<i> make sure we don't need to bother modifying attributes
+</I>&gt;<i>        var focus_exceptions={A:1,AREA:1,BUTTON:1,INPUT:1,OBJECT:
+</I>&gt;<i> 1,SELECT:1,TEXTAREA:1};
+</I>&gt;<i>        if(
+</I>&gt;<i>            tv ||
+</I>&gt;<i>            !focus_exceptions[obj.nodeName] &amp;&amp;
+</I>&gt;<i>            (obj.getAttribute(&quot;tabIndex&quot;)==null ||
+</I>&gt;<i>            (obj.getAttributeNode &amp;&amp; !obj.getAttributeNode
+</I>&gt;<i> (&quot;tabIndex&quot;).specified))
+</I>&gt;<i>        )
+</I>&gt;<i>        {
+</I>&gt;<i>            //If we aren't passed in a value to set tabindex to then
+</I>&gt;<i> default to -1
+</I>&gt;<i>            if(!tv)tv=-1;
+</I>&gt;<i>            obj.setAttribute(&quot;tabIndex&quot;,tv);
+</I>&gt;<i>        }
+</I>&gt;<i>        //We check that the .focus method is available before
+</I>&gt;<i> invoking it to protect older browser from JS errors
+</I>&gt;<i>        if(obj.focus)obj.focus();
+</I>&gt;<i>    }
+</I>&gt;<i>
+</I>&gt;<i> I think the key snippet you're hunting for is
+</I>&gt;<i>
+</I>&gt;<i> !obj.getAttributeNode(&quot;tabIndex&quot;).specified
+</I>&gt;<i>
+</I>&gt;<i> where we check in IE to make sure that tabIndex was not actually
+</I>&gt;<i> specified since getAttribute lies to you in IE by saying a tabindex
+</I>&gt;<i> was always set.
+</I>&gt;<i>
+</I>&gt;<i> AFAIK Safari does not honor the tabindex=-1 hack to allow focusing
+</I>&gt;<i> on non-form objects like DIVs.
+</I>&gt;<i>
+</I>&gt;<i> Hope this helps.
+</I>&gt;<i>
+</I>&gt;<i> CB
+</I>&gt;<i>
+</I>&gt;<i> Simon Bates wrote:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> I have been writing a function for Dojo's DHTML accessibility
+</I>&gt;&gt;<i> support that determines if an element is tab-navigable. The
+</I>&gt;&gt;<i> function will use the extended tabindex usage defined by the
+</I>&gt;&gt;<i> current ARIA and HTML5 drafts. That is, tabindex on all elements,
+</I>&gt;&gt;<i> and tabindex=&quot;-1&quot; for removal from tab order. I have discovered
+</I>&gt;&gt;<i> that there is some variation across browsers in the value that one
+</I>&gt;&gt;<i> gets when retrieving the tabindex value on an element without a
+</I>&gt;&gt;<i> tabindex attribute. This note summaries what I have seen.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> I have looked at two elements: div and input. I am using div as an
+</I>&gt;&gt;<i> example of an element that did not have a tabindex attribute in
+</I>&gt;&gt;<i> HTML4 and input as an example of one that did. I document here two
+</I>&gt;&gt;<i> mechanisms for retrieving the tabindex: getAttribute(), and the
+</I>&gt;&gt;<i> tabIndex property. Please see below for a link to my test file and
+</I>&gt;&gt;<i> a link to the full results.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Firefox 2.0.0.11 Windows XP
+</I>&gt;&gt;<i> and Minefield nightly 3.0b3pre 2007121405 Windows XP
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> div with no tabindex:
+</I>&gt;&gt;<i>    elem.getAttribute(&quot;tabindex&quot;) = null
+</I>&gt;&gt;<i>    elem.tabIndex = -1
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> input with no tabindex:
+</I>&gt;&gt;<i>    elem.getAttribute(&quot;tabindex&quot;) = null
+</I>&gt;&gt;<i>    elem.tabIndex = 0
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Internet Explorer 7.0.5730.11 Windows XP
+</I>&gt;&gt;<i> and Internet Explorer 6 Windows XP
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> div with no tabindex:
+</I>&gt;&gt;<i>    elem.getAttribute(&quot;tabindex&quot;) = 0
+</I>&gt;&gt;<i>    elem.getAttribute(&quot;tabindex&quot;, 2) = 32768
+</I>&gt;&gt;<i>    elem.tabIndex = 0
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> input with no tabindex:
+</I>&gt;&gt;<i>    elem.getAttribute(&quot;tabindex&quot;) = 0
+</I>&gt;&gt;<i>    elem.getAttribute(&quot;tabindex&quot;, 2) = 32768
+</I>&gt;&gt;<i>    elem.tabIndex = 0
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> On IE it is not possible to determine whether a div has no
+</I>&gt;&gt;<i> tabindex or tabindex=&quot;0&quot; using elem.getAttribute(&quot;tabindex&quot;) or
+</I>&gt;&gt;<i> elem.tabIndex because a default value of 0 is returned. Microsoft
+</I>&gt;&gt;<i> provides an extension to getAttribute() that can be used to
+</I>&gt;&gt;<i> determine if the tabindex is unset. If a second parameter of value
+</I>&gt;&gt;<i> &quot;2&quot; is passed to getAttribute(), a value of 32768 is returned
+</I>&gt;&gt;<i> whenever tabindex is not set. See Microsoft's documentation on
+</I>&gt;&gt;<i> getAttribute:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> <A HREF="http://msdn2.microsoft.com/en-us/library/ms536429.aspx">http://msdn2.microsoft.com/en-us/library/ms536429.aspx</A>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> I have been unable to find documentation on the value of 32768 as
+</I>&gt;&gt;<i> used for tabIndex but it is outside of the range of 0 to 32767
+</I>&gt;&gt;<i> specified by HTML 4:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> <A HREF="http://www.w3.org/TR/html401/interact/forms.html#adef-tabindex">http://www.w3.org/TR/html401/interact/forms.html#adef-tabindex</A>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Safari 3.0.4 Mac
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> div with no tabindex:
+</I>&gt;&gt;<i>    elem.getAttribute(&quot;tabindex&quot;) = null
+</I>&gt;&gt;<i>    elem.tabIndex = undefined
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> input with no tabindex:
+</I>&gt;&gt;<i>    elem.getAttribute(&quot;tabindex&quot;) = null
+</I>&gt;&gt;<i>    elem.tabIndex = 0
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Test file used to gather results:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> <A HREF="http://trac.bitstructures.com/browser/collected/trunk/html-test-">http://trac.bitstructures.com/browser/collected/trunk/html-test-</A>
+</I>&gt;&gt;<i> cases/getting-tabindex.html?format=raw
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Collected test results:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> <A HREF="http://trac.bitstructures.com/browser/collected/trunk/html-test-">http://trac.bitstructures.com/browser/collected/trunk/html-test-</A>
+</I>&gt;&gt;<i> cases/getting-tabindex-results.html?format=raw
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Please let me know if you see any shortcomings in the test file or
+</I>&gt;&gt;<i> results.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Simon Bates
+</I>&gt;&gt;<i> Adaptive Technology Resource Centre
+</I>&gt;&gt;<i> University of Toronto
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;<i>
+</I>
+
+</PRE>
+
+        <!--endarticle-->
+        <hr />
+        <p></p>
+        <ul>
+            <!--threads-->
+            <li>
+                Previous message:
+                <a href="001126.html"
+                    >Getting the tabindex value with JavaScript on elements
+                    without a tabindex attribute
+                </a>
+            </li>
+            <li>
+                Next message:
+                <a href="001127.html">Sakai UX Lead Interview Team </a>
+            </li>
+            <li>
+                <b>Messages sorted by:</b>
+                <a href="date.html#1129">[ date ]</a>
+                <a href="thread.html#1129">[ thread ]</a>
+                <a href="subject.html#1129">[ subject ]</a>
+                <a href="author.html#1129">[ author ]</a>
+            </li>
+        </ul>
+    </body>
+</html>

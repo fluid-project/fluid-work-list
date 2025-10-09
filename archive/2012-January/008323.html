@@ -1,0 +1,82 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Integrate the upgraded infusion into Video Player
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Integrate%20the%20upgraded%20infusion%20into%20Video%20Player&In-Reply-To=%3C3FF5C528-E8CD-440B-B492-7024AEB1DB39%40ocad.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008322.html">
+   <LINK REL="Next"  HREF="008340.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Integrate the upgraded infusion into Video Player</H1>
+    <B>Li, Cindy</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Integrate%20the%20upgraded%20infusion%20into%20Video%20Player&In-Reply-To=%3C3FF5C528-E8CD-440B-B492-7024AEB1DB39%40ocad.ca%3E"
+       TITLE="Integrate the upgraded infusion into Video Player">cli at ocadu.ca
+       </A><BR>
+    <I>Mon Jan 23 21:48:29 UTC 2012</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008322.html">Framework changes in master
+</A></li>
+        <LI>Next message: <A HREF="008340.html">Improved diagnostic for listener resolution
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8323">[ date ]</a>
+              <a href="thread.html#8323">[ thread ]</a>
+              <a href="subject.html#8323">[ subject ]</a>
+              <a href="author.html#8323">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Antranig,
+
+During the process of integrating the upgraded infusion into the video player, one issue is that the new infusion no longer works with the video player master branch that uses the combination of pulling in sub-components with decorators and referring to these sub-components using our magic curly brackets, which probably is not a proper scenario that IoC is happy with. The stopper in this case is that the video player throws javascript error: &quot;listener is undefined&quot; @ line 693 from &quot;FluidIoC.js&quot; at parsing a listener reference of &quot;{videoPlayer}.refresh&quot; as well as this type of other declarations.
+
+However, the new infusion works well with the re-constructed video player which replaces the decorators with the &quot;component&quot; declarations in the default block of the parent component.
+
+So, the question is same as the 'applyChange' discussion that was ongoing earlier this morning: should we maintain the backwards compatibility to continue supporting the sub-component referencing to the components that are declared via decorators?
+
+Two branches in case you need a demonstration of the problem:
+
+* The branch with the new infusion that branches off the video player master and throws js error:
+<A HREF="https://github.com/cindyli/videoPlayer/tree/FLUID-master-withNewInfusion">https://github.com/cindyli/videoPlayer/tree/FLUID-master-withNewInfusion</A>
+
+* The branch with the new infusion that branches off the re-constructed video player and works well:
+<A HREF="https://github.com/cindyli/videoPlayer/tree/FLUID-4559-withNewInfusion">https://github.com/cindyli/videoPlayer/tree/FLUID-4559-withNewInfusion</A>
+
+Thanks
+
+Cindy
+</PRE>
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008322.html">Framework changes in master
+</A></li>
+	<LI>Next message: <A HREF="008340.html">Improved diagnostic for listener resolution
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8323">[ date ]</a>
+              <a href="thread.html#8323">[ thread ]</a>
+              <a href="subject.html#8323">[ subject ]</a>
+              <a href="author.html#8323">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

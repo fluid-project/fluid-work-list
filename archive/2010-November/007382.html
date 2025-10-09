@@ -1,0 +1,107 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Keyboard-A11y Plugin demo: Screen Reader experience problems
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Keyboard-A11y%20Plugin%20demo%3A%20Screen%20Reader%20experience%20problems&In-Reply-To=%3C4CF3EA36.8000506%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007383.html">
+   <LINK REL="Next"  HREF="007385.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Keyboard-A11y Plugin demo: Screen Reader experience problems</H1>
+    <B>Joseph Scheuhammer</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Keyboard-A11y%20Plugin%20demo%3A%20Screen%20Reader%20experience%20problems&In-Reply-To=%3C4CF3EA36.8000506%40gmail.com%3E"
+       TITLE="Keyboard-A11y Plugin demo: Screen Reader experience problems">clown.idi at gmail.com
+       </A><BR>
+    <I>Mon Nov 29 18:00:22 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007383.html">Keyboard-A11y Plugin demo: Screen Reader experience problems
+</A></li>
+        <LI>Next message: <A HREF="007385.html">Xerte Open Source E-Learning Tools for Authors/Content Creators
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7382">[ date ]</a>
+              <a href="thread.html#7382">[ thread ]</a>
+              <a href="subject.html#7382">[ subject ]</a>
+              <a href="author.html#7382">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Anastasia,
+
+This is discouraging.  After thinking about it, I have my doubts that 
+any dhtml/aria slider works with a screen reader.  I suspect the browser 
+is not updating a11y api properly.
+
+You wrote:
+
+&gt;<i> Semantically, it is a slider, but the markup I'm using (five images inside a div) does not conform to the markup that the ARIA slider role and attributes work with (a single &quot;thumb&quot; element that gets moved).
+</I>
+Yes, typically sliders have a thumb for users to interact with to change 
+the slider's value.  They either move the thumb using a mouse, or put 
+keyboard focus on it and reposition it with arrow keys.  Since it is the 
+thumb that is associated with the events (mouse, focus, keyboard), 
+that's the element that is appropriate for the aria markup, and for the 
+a11y information.
+
+Based on that, I would assume that even if one doesn't have a thumb, 
+then the situation requires some other element that emits the events; 
+and that the aria information would be associated with that element.  I 
+had hopes for the mindtrove slider example [1] since it doesn't have a 
+thumb, but it handles the events appropriately in that, for example, it 
+keeps focus on the slider container even as one clicks on a star, or 
+uses arrow keys to increase or decrease the slider value.  It also puts 
+the aria slider markup on that container, and updates it appropriately 
+(e.g., aria-valuenow).
+
+I take it that you tried it, but it doesn't work with a screen reader.  
+Oddly, that leads me to conclude that a slider with a thumb doesn't work 
+either, because at an abstract level, they have the same aria 
+properties.  The browser can't tell that there is a thumb present or 
+absent -- it doesn't have eyes.  All it knows is there is an element 
+with the role slider that is emitting various events, and it should 
+publish that information accordingly the the a11y API.
+
+Howver, if a thumb-based aria slider does in fact work, but the 
+thumb-less doesn't, what's the difference?  Something for me to look into.
+
+[1] <A HREF="http://mindtrove.info/html/rating-tutorial.html">http://mindtrove.info/html/rating-tutorial.html</A>
+
+-- 
+;;;;joseph
+
+'Clown control to Mao Tse Tung.'
+  - D. Bowie (misheard lyric) -
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007383.html">Keyboard-A11y Plugin demo: Screen Reader experience problems
+</A></li>
+	<LI>Next message: <A HREF="007385.html">Xerte Open Source E-Learning Tools for Authors/Content Creators
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7382">[ date ]</a>
+              <a href="thread.html#7382">[ thread ]</a>
+              <a href="subject.html#7382">[ subject ]</a>
+              <a href="author.html#7382">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

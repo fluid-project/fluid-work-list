@@ -1,0 +1,133 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Fwd: Community status of jqUnit.js
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Fwd%3A%20Community%20status%20of%20jqUnit.js&In-Reply-To=%3C2ABACE49-474D-46EB-80CE-395CAD9E0E5E%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008750.html">
+   <LINK REL="Next"  HREF="008753.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Fwd: Community status of jqUnit.js</H1>
+    <B>Michelle D'Souza</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Fwd%3A%20Community%20status%20of%20jqUnit.js&In-Reply-To=%3C2ABACE49-474D-46EB-80CE-395CAD9E0E5E%40gmail.com%3E"
+       TITLE="Fwd: Community status of jqUnit.js">michelled33 at gmail.com
+       </A><BR>
+    <I>Wed Jan 23 14:32:01 EST 2013</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008750.html">iOpenVULab launched
+</A></li>
+        <LI>Next message: <A HREF="008753.html">Community status of jqUnit.js
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8752">[ date ]</a>
+              <a href="thread.html#8752">[ thread ]</a>
+              <a href="subject.html#8752">[ subject ]</a>
+              <a href="author.html#8752">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Oops - forgot to CC the list
+
+
+
+Begin forwarded message:
+
+&gt;<i> From: Michelle D'Souza &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">michelled33 at gmail.com</A>&gt;
+</I>&gt;<i> Subject: Re: Community status of jqUnit.js
+</I>&gt;<i> Date: 22 January, 2013 4:52:52 PM EST
+</I>&gt;<i> To: Antranig Basman &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">Antranig.Basman at colorado.edu</A>&gt;
+</I>&gt;<i> 
+</I>&gt;<i> The fact that there are tests covering the basic functionality of the framework and don't depend on the framework makes me very happy. I think we should all be careful to maintain these tests so that they remain simple and continue to provide us the safety net we need when modifying the framework. 
+</I>&gt;<i> 
+</I>&gt;<i> Justin, do you feel that this addresses your concerns?
+</I>&gt;<i> 
+</I>&gt;<i> Michelle
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> ------------------------------------------------------------------------
+</I>&gt;<i> Michelle D'Souza
+</I>&gt;<i> Senior Inclusive Developer
+</I>&gt;<i> Inclusive Design Research Centre, OCAD University
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> On 2013-01-22, at 12:00 AM, Antranig Basman wrote:
+</I>&gt;<i> 
+</I>&gt;&gt;<i> To me, I think the economics of the issue are about the following -
+</I>&gt;&gt;<i> i) what are tests FOR -
+</I>&gt;&gt;<i>   to which the answer is - tests are for failing as often (early) as possible, in order to show up implementation errors
+</I>&gt;&gt;<i> ii) what do we do when they fail -
+</I>&gt;&gt;<i>   to which the answer isn't quite so clear - although generally involves going hunting for what the cause is that made them fail. The tests are valuable if the cost of hunting down the failure in a test case is considerably less than the cost of hunting down the failure in real use.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> That said, we have to balance our efforts wisely, since errors are likely to occur at any level of the framework... I feel it's best if tests are spread between all levels, starting with unit tests to test elementary functionality, more complex test to test compound functionality, and higher and higher levels of integration tests ending up with integration tests for entire applications.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> What we hope will happen is that on encountering a test failure at any level, we'll be able to rule out failures at any lower level by checking for failures in simpler tests first. What happens when finding a panel full of randomly failing tests (as I frequently do this week!) is to home in on fixing the tests which fail at the lowest level first, and then progressively work up to higher level test failures - very often most if not all of these will be resolved by fixing the lower level tests. We expect there to be a constant effort at characterising the underlying reason for failures in higher level tests, if these can actually be explained in terms of a framework failure for which there is no existing lower level test, and writing that corresponding lower level test - although this is all naturally controlled by what time budget we have available overall....
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> So what do I think this means for this particular dependency?
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> In terms of point i) - is there any reasonable chance that our tests may fail less often - I think there almost certainly isn't - changes in code which had previously passing tests are overwhelmingly likely to make tests fail, rather than the other way round. Also, the parts of the framework which jqUnit now depends on are extremely simple and already have good tests - these only consist of a few simple functional programming utilities and fluid.registerNamespace.
+</I>&gt;&gt;<i> The IoC testing framework is another matter - but I think we already conceded that it would be impossible to have an IoC testing framework that didn't depend on the IoC infrastructure. But under the terms of point ii), again, we have moderately good tests for IoC itself, which so far do NOT themselves depend on IoC - that is, our IoC tests depend on plain jqUnit, which in turn depends only on the simple parts of Fluid.js, which themselves have adequate tests, etc.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> So my assessment is that the &quot;onion of testing&quot; which we necessarily depend on in case ii) isn't dangerously prejudiced by this new dependency. We can always stand to have better tests, but the area we most urgently need them isn't here - it's in the area of having more plain IoC tests - but this can wait until the implementation stabilises some more and we have a firm idea of what the IoC system is meant to do in each situation.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> On 21/01/2013 09:56, Justin Obara wrote:
+</I>&gt;&gt;&gt;&gt;&gt;<i> 	&#8226; Will this make our tests more brittle, since changes to the framework could potentially affect it?
+</I>&gt;&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;&gt;<i> Can you elaborate on the kinds of brittleness that you're concerned about? Perhaps some examples?
+</I>&gt;&gt;&gt;&gt;<i> How, specifically, is it a big issue?
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> I'm not sure I have any specific concrete examples. I probably don't know enough about the inner workings of either the framework or the jqUnit extension to really be able to do that. I can try to make some hypothetical ones, hopefully they  may lead to further thoughts and start to tease out some actual potential issues, or prove that the fear is unwarranted.
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> I suppose the everything is broken cases should be pretty obvious to someone making a change to the framework, so those should be less of an issue. I'd be more worried about the more subtle ones that may cause some tests to appear to work or not just because of some framework issue. Maybe a change in the framework might affect the jqunit extensions sequencing of tests, merging of options, or instantiation of components, component creation order or something else.
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> The obvious worry is that because the debugging is so difficult right now, if something does arise, it will be hard to track. At the end of the day I just want to make sure that we have thought things through and have our bases covered so that we can prevent our tests from becoming unreliable. If we can do that, I'm fine with this dependency.
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> Thanks
+</I>&gt;&gt;&gt;<i> Justin
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;<i> _______________________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;<i> 
+</I>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20130123/02b2a16d/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20130123/02b2a16d/attachment.html</A>&gt;
+</PRE>
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008750.html">iOpenVULab launched
+</A></li>
+	<LI>Next message: <A HREF="008753.html">Community status of jqUnit.js
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8752">[ date ]</a>
+              <a href="thread.html#8752">[ thread ]</a>
+              <a href="subject.html#8752">[ subject ]</a>
+              <a href="author.html#8752">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

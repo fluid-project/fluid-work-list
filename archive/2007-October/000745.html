@@ -1,0 +1,132 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> A problem with jQuery UI's drag-and-drop
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20A%20problem%20with%20jQuery%20UI%27s%20drag-and-drop&In-Reply-To=%3C4718E948.60805%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="000771.html">
+   <LINK REL="Next"  HREF="000746.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>A problem with jQuery UI's drag-and-drop</H1>
+    <B>Joseph Scheuhammer</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20A%20problem%20with%20jQuery%20UI%27s%20drag-and-drop&In-Reply-To=%3C4718E948.60805%40utoronto.ca%3E"
+       TITLE="A problem with jQuery UI's drag-and-drop">clown at utoronto.ca
+       </A><BR>
+    <I>Fri Oct 19 17:28:40 UTC 2007</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="000771.html">Heuristic evaluation of Sakai's &quot;Resources&quot;
+</A></li>
+        <LI>Next message: <A HREF="000746.html">A problem with jQuery UI's drag-and-drop
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#745">[ date ]</a>
+              <a href="thread.html#745">[ thread ]</a>
+              <a href="subject.html#745">[ subject ]</a>
+              <a href="author.html#745">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>At today's standup, I mentioned that Anastasia and I were investigating 
+a problem with jQuery UI drag-and-drop (&quot;jQuiDnD&quot;) with respect to 
+Shaw-Han's uportal tabbed-navigation mockup.
+
+The mockup is located here:
+<A HREF="https://source.fluidproject.org/svn/fluid/components/trunk/src/webapp/component-templates/test/markupExamples/reorderer/concrete/uportal-unordered-list-tabs/">https://source.fluidproject.org/svn/fluid/components/trunk/src/webapp/component-templates/test/markupExamples/reorderer/concrete/uportal-unordered-list-tabs/</A>
+
+As it stands, we have not committed the changes needed to run the 
+Reorderer using jQuiDnD with this mockup.  I'll try to describe the 
+issue, below.
+
+The Reorderer's keyboard drag-and-drop works as expected (of course it 
+does... :-)).  Dragging and dropping a tab with the mouse does not.  The 
+item dragged correctly disappears from its original location among the 
+tabs, and its avatar moves around as the mouse moves, but:
+- no spot &quot;opens up&quot; to indicate a drop region, and  ...
+- the tab returns to its original location when the mouse button is 
+released.
+
+I've traced the problem to a style in &quot;spring_standard.css&quot;:
+<A HREF="https://source.fluidproject.org/svn/fluid/components/trunk/src/webapp/component-templates/test/markupExamples/reorderer/concrete/uportal-unordered-list-tabs/render.userLayoutRootNode.uP_files/spring_standard.css">https://source.fluidproject.org/svn/fluid/components/trunk/src/webapp/component-templates/test/markupExamples/reorderer/concrete/uportal-unordered-list-tabs/render.userLayoutRootNode.uP_files/spring_standard.css</A>
+
+There are three relevant identifiers that define a &quot;float: left;&quot; style 
+rule, namely:
+#tabs
+#tabs a
+#tab a span
+
+If I remove the &quot;float: left;&quot; from the &quot;#tabs a&quot;' selector, jQuiDnD 
+works (however, the display of the tabs is dreadful).
+
+Anastasia found some documentation (I don't have the url) that noted 
+that jQuiDnD has some problems with floating elements.  The suggestion 
+is to:
+1. define a css class that has the same float rule.
+2. add that class to the html class attribute of the objects to be dragged,
+3. add the name of the class as the value of the 'helperclass' option in 
+the JavaScript invocation of jQuiDnD.
+
+That last point needs some unpacking.  The Reorderer enables dnd via:
+jQuery (containerElement).sortable (items, {options});
+
+where {options} is a set of name/value pairs.  One of the options is 
+'helperclass', where one can pass in the name of a css class, for example:
+...
+helperclass: 'extrafloatclass',
+...
+
+We've tried this and it works.  The problem is that it requires clients 
+to create this extra css class, and place it in their markup; and only 
+if they are using a float rule.  But, the idea is that clients can give 
+the Reorderer arbitrary html/css, and it will reorder elements 
+appropriately.
+
+Anastasia and I started to work on a way that would automatically do 
+steps 1-3 in the Reorderer's dnd enabling code.  The idea is to examine 
+the styles of the reorderable items, looking for any &quot;float&quot; rules.  If 
+there are any, create the requisite css helper class on-the-fly, add it 
+to the elements' class attribute, and pass it as the 'helperclass' 
+optional parameter to jQuery.sortable().
+
+I'm not thrilled with this solution, but I'm going to give it a try just 
+to see if it can be done.  Maybe it's okay for a 0.1 release, but I'm 
+not certain of that.  If anyone knows of a better approach, I'm all ears.
+
+-- 
+;;;;joseph
+
+'Oozy rat in a sanitary zoo'
+ - &quot;Bob&quot;, W. A. Yankovic -
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="000771.html">Heuristic evaluation of Sakai's &quot;Resources&quot;
+</A></li>
+	<LI>Next message: <A HREF="000746.html">A problem with jQuery UI's drag-and-drop
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#745">[ date ]</a>
+              <a href="thread.html#745">[ thread ]</a>
+              <a href="subject.html#745">[ subject ]</a>
+              <a href="author.html#745">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

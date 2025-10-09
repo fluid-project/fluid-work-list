@@ -1,0 +1,105 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Regarding FLUID-3824, preserve policy
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Regarding%20FLUID-3824%2C%20preserve%20policy&In-Reply-To=%3CF2C77FB59A1A4840A01EF5F59B1826E20A27D39DE0%40ocadmail.ocad.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007302.html">
+   <LINK REL="Next"  HREF="007309.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Regarding FLUID-3824, preserve policy</H1>
+    <B>Wong, Harris</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Regarding%20FLUID-3824%2C%20preserve%20policy&In-Reply-To=%3CF2C77FB59A1A4840A01EF5F59B1826E20A27D39DE0%40ocadmail.ocad.ca%3E"
+       TITLE="Regarding FLUID-3824, preserve policy">hwong at ocad.ca
+       </A><BR>
+    <I>Thu Nov 11 16:04:53 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007302.html">FLUID-3827: Reopened and a new patch is attached
+</A></li>
+        <LI>Next message: <A HREF="007309.html">Regarding FLUID-3824, preserve policy
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7303">[ date ]</a>
+              <a href="thread.html#7303">[ thread ]</a>
+              <a href="subject.html#7303">[ subject ]</a>
+              <a href="author.html#7303">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi,
+
+I was working on FLUID-3824 (<A HREF="http://issues.fluidproject.org/browse/FLUID-3824">http://issues.fluidproject.org/browse/FLUID-3824</A>) and I came across one problem with the preserve policy
+
+After some debugging, the Sakai demo (infusion/src/webapp/integration-demos/sakai/html/pager-site-setting.html) fails to run because the pageSize is not set.  I found that it's not set because the default values from Pager.js line 765-769 didn't get merged with the demo's constructor model.
+
+Pager.js line 765-769
+ model: {
+            pageIndex: undefined,
+            pageSize: 10,
+            totalRange: undefined
+        },
+
+site_setting_members.js line 86-88
+model: {
+            pageIndex: 3
+        },
+
+
+The merge should become
+ model: {
+            pageIndex: 3,
+            pageSize: 10,
+            totalRange: undefined
+        },
+
+but is actually returning
+ model: {
+            pageIndex: 3
+        },
+
+I think this is caused by the preserve policy which Fluid.js condition going false on line 536.
+
+Should I fix this by changing:
+site_setting_members.js line 86-88
+model: {
+            pageSize: 10,
+            pageIndex: 3
+        },
+or is there another way to do it regarding to the preserve policy?
+
+
+Thanks,
+Harris
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007302.html">FLUID-3827: Reopened and a new patch is attached
+</A></li>
+	<LI>Next message: <A HREF="007309.html">Regarding FLUID-3824, preserve policy
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7303">[ date ]</a>
+              <a href="thread.html#7303">[ thread ]</a>
+              <a href="subject.html#7303">[ subject ]</a>
+              <a href="author.html#7303">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

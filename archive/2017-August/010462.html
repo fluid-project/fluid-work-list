@@ -1,0 +1,210 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Additional Infusion questions
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Additional%20Infusion%20questions&In-Reply-To=%3Cee2b8243-3fbf-bbf2-bbeb-daa471bac7ca%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010460.html">
+   
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Additional Infusion questions</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Additional%20Infusion%20questions&In-Reply-To=%3Cee2b8243-3fbf-bbf2-bbeb-daa471bac7ca%40colorado.edu%3E"
+       TITLE="Additional Infusion questions">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Thu Aug 31 23:01:54 UTC 2017</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010460.html">Additional Infusion questions
+</A></li>
+        
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10462">[ date ]</a>
+              <a href="thread.html#10462">[ thread ]</a>
+              <a href="subject.html#10462">[ subject ]</a>
+              <a href="author.html#10462">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Cheers for these good questions, Danail.
+
+For the first question(s), we generally favour having markup in its own file when i) there are more than a 
+couple of tags involved, ii) the markup may be worked on by different teams with different skills, iii) 
+there seems to be some reuse potential for the markup/component at different sites in an application or an 
+overall architecture.
+
+Your approach in the code snippet you have pasted looks good. In practice, you will want to consolidate all 
+resource loading into a single component at the top of the component tree, in order to avoid multiple 
+fetches for the same template. Compare with the way that an Infusion &quot;prefsEditor&quot; is held within a tree 
+rooted at a &quot;prefsEditorLoader&quot;:
+<A HREF="https://github.com/fluid-project/infusion/blob/master/src/framework/preferences/js/PrefsEditor.js#L31">https://github.com/fluid-project/infusion/blob/master/src/framework/preferences/js/PrefsEditor.js#L31</A>
+
+You will want to split up responsibility for loading from responsibility for injecting the markup - but this 
+will happen naturally as you build a larger design which renders multiple widgets.
+
+Other comments on the code -
+
+i) You have a race on lines 22 between the different listeners to the &quot;onResourcesLoaded&quot; event - the 
+ordering of JSON keys can't be depended on to be stable, and so the sequencing right now is just happening 
+by accident. You can add at line 24 an annotation
+
+priority: &quot;before:render&quot;
+
+to ensure that the sequence will always be as you want.
+
+ii) There's a problem with the model binding of the dropdown component. Although it would be nice if 
+expressions like &quot;${{dropDown}.model.selection}&quot; established the appropriate bi-directional linkage (there's 
+no reason why this couldn't be the case), in practice the renderer is too dim. Fully-qualified IoC 
+references like this as they appear in renderer trees are read-only. You'll instead need to write here, 
+&quot;${selection}&quot; - the renderer is only intelligent enough to set up synchronisation with a component's own 
+model. You can then get rid of the event binding at line 47 (as well as the onOptionChanged event) and 
+replace it with an implicit model relay between the component models - e.g. on line 47 you will instead write
+
+model: {
+     selection: &quot;{dropDown}.model.selection&quot;
+}
+<A HREF="http://docs.fluidproject.org/infusion/development/ModelRelay.html#implicit-model-relay-style">http://docs.fluidproject.org/infusion/development/ModelRelay.html#implicit-model-relay-style</A>
+
+You can then respond to any changes at the top-level model by writing the listener there - e.g.
+
+modelListeners: {
+     &quot;&quot;: &quot;{that}.events.doSomething&quot;...
+}
+
+ii) a) expanding on what this will require in your full design - when &quot;dropDownHolder&quot; is some kind of 
+dynamic component, the model relay will itself have to be dynamic. There is some limited scope for direct 
+dynamism in a relay definition - for example, you can arrange for a single path segment element to be 
+interpolated by an IoC reference as in
+
+<A HREF="https://github.com/fluid-project/infusion/blob/master/tests/framework-tests/core/js/DataBindingTests.js#L872">https://github.com/fluid-project/infusion/blob/master/tests/framework-tests/core/js/DataBindingTests.js#L872</A>
+
+
+however, I imagine you will want more free-form dynamism than this since you will want to bind each widget's 
+update directly onto the root model holding the user's preference set. This is what these rather cumbersome 
+and hard-wired pieces of code in the preferences framework achieve here -
+
+<A HREF="https://github.com/fluid-project/infusion/blob/master/src/framework/preferences/js/Panels.js#L183">https://github.com/fluid-project/infusion/blob/master/src/framework/preferences/js/Panels.js#L183</A>
+and here
+<A HREF="https://github.com/fluid-project/infusion/blob/master/src/framework/preferences/js/Panels.js#L549">https://github.com/fluid-project/infusion/blob/master/src/framework/preferences/js/Panels.js#L549</A>
+horrible!
+
+but instead I recommend you use a more modern approach and synthesise the model relay options at the point 
+you generate the dynamic component. This implies that you will need to hide all the &quot;static&quot; configuration 
+for the holder component in its grade list, and write a definition like this:
+
+<A HREF="https://github.com/fluid-project/kettle/blob/master/lib/KettleRequest.js#L27">https://github.com/fluid-project/kettle/blob/master/lib/KettleRequest.js#L27</A>
+
+This approach allows you total dynamic control over the dynamic component's options. In this case you would 
+arrange, e.g. that arguments.0 holds something like
+{
+     type: &quot;gpii.app.widgets.dropDownHolder&quot;,
+     model: {
+         selection: &quot;{rootModelHolder}.model.&lt;any path you like here&gt;&quot;
+     }
+}
+
+You can see another example of this approach here:
+<A HREF="https://github.com/GPII/gpii-express/blob/master/src/js/handler.js#L192">https://github.com/GPII/gpii-express/blob/master/src/js/handler.js#L192</A>
+and here
+<A HREF="https://github.com/amb26/fluid-authoring/blob/FLUID-4884/src/client/js/ComponentGraph.js#L152">https://github.com/amb26/fluid-authoring/blob/FLUID-4884/src/client/js/ComponentGraph.js#L152</A>
+
+it seems to arise quite regularly than a certain kind of Infusion application centres itself around a 
+certain &quot;heart of dynamism&quot; where a component of an essentially arbitrary type and configuration gets 
+constructed, and yours is clearly one of this kind.
+
+Good luck and I look forward to talking with you more about your design tomorrow. Unforunately I've burned 
+through all the time I might have used to work on the rendering sample for you, but it looks like you're 
+making progress in the right direction with your own sample already.
+
+Cheers,
+
+Antranig.
+
+
+On 31/08/2017 16:44, Danail Dimitrov wrote:
+&gt;<i> *
+</I>&gt;<i> 
+</I>&gt;<i> Hi everyone,
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> As it was mentioned on the Architecture meeting yesterday, we've been engaged in adding multiple components, 
+</I>&gt;<i> based on an array input with unknown length - a list of user settings' metadata. Every setting specifies 
+</I>&gt;<i> which adjuster (widget) to be used for it. There are a few more questions we'd like to ask your opinion 
+</I>&gt;<i> about in addition to what we discussed today.
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> Firstly, as the PCP is not aware of the number and type of the adjusters (the same adjuster may appear 
+</I>&gt;<i> multiple times) which are to be shown, a static approach seems to not be applicable for us. Having that in 
+</I>&gt;<i> mind, we expect our components (adjusters) to have their own template (markup) which is to be injected with 
+</I>&gt;<i> their initialization. Does this make sense?
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> We'd also like to know what convention you follow for keeping such markups. When do you favor using inline 
+</I>&gt;<i> definition like in <A HREF="https://github.com/amb26/fluid-authoring/blob/FLUID-4884/src/client/js/ComponentGraph.js#L43">https://github.com/amb26/fluid-authoring/blob/FLUID-4884/src/client/js/ComponentGraph.js#L43</A>
+</I>&gt;<i> 
+</I>&gt;<i> versus using an external file?
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> On a similar note, keeping related markup in an external file (an `.html` file) led to another question: 
+</I>&gt;<i> What is the proper way of loading the markup and injecting it within a given container? We followed the 
+</I>&gt;<i> example supplied here - 
+</I>&gt;<i> <A HREF="http://docs.fluidproject.org/infusion/development/ResourceLoader.html#using-fluid-resourceloader">http://docs.fluidproject.org/infusion/development/ResourceLoader.html#using-fluid-resourceloader</A> 
+</I>&gt;<i> &lt;<A HREF="http://docs.fluidproject.org/infusion/development/ResourceLoader.html#using-fluid-resourceloader-">http://docs.fluidproject.org/infusion/development/ResourceLoader.html#using-fluid-resourceloader-</A>&gt;- but 
+</I>&gt;<i> we're not sure if this is the best way of accomplishing this. Here's a draft of our idea - 
+</I>&gt;<i> <A HREF="https://github.com/danailbd/gpii-app/blob/widgets/drop_down/src/widgets.js#L13.">https://github.com/danailbd/gpii-app/blob/widgets/drop_down/src/widgets.js#L13.</A> Are we on the right path?
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> Any comments would be helpful!
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> Best regards,
+</I>&gt;<i> 
+</I>&gt;<i> The Astea Team
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> *
+</I>&gt;<i> 
+</I>&gt;<i> /The information in this e-mail and any accompanying files is intended only for the recipients named above. 
+</I>&gt;<i> This message may contain CONFIDENTIAL INFORMATION THAT IS LEGALLY PRIVILEGED. If you are not an intended 
+</I>&gt;<i> recipient, you may not download, copy, disseminate, distribute or use in any way the information in this 
+</I>&gt;<i> e-mail. Any of these actions can be a criminal offense. If you have received this e-mail in error, please 
+</I>&gt;<i> notify *Astea Solutions AD*immediately by reply e-mail, and delete this e-mail and any copies of it./
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;<i> 
+</I>
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010460.html">Additional Infusion questions
+</A></li>
+	
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10462">[ date ]</a>
+              <a href="thread.html#10462">[ thread ]</a>
+              <a href="subject.html#10462">[ subject ]</a>
+              <a href="author.html#10462">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

@@ -1,0 +1,202 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> .htaccess/index.php fix? - Re: refreshed website soft launched
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20.htaccess/index.php%20fix%3F%20-%20Re%3A%20refreshed%20website%20soft%20launched&In-Reply-To=%3CF7FE7F57-CE1D-44E6-B457-84FF0EB1B747%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="003769.html">
+   <LINK REL="Next"  HREF="003783.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>.htaccess/index.php fix? - Re: refreshed website soft launched</H1>
+    <B>electBlake</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20.htaccess/index.php%20fix%3F%20-%20Re%3A%20refreshed%20website%20soft%20launched&In-Reply-To=%3CF7FE7F57-CE1D-44E6-B457-84FF0EB1B747%40gmail.com%3E"
+       TITLE=".htaccess/index.php fix? - Re: refreshed website soft launched">electblake at gmail.com
+       </A><BR>
+    <I>Mon Feb 23 22:28:18 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="003769.html">refreshed website soft launched
+</A></li>
+        <LI>Next message: <A HREF="003783.html">.htaccess/index.php fix? - Re: refreshed website soft launched
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3780">[ date ]</a>
+              <a href="thread.html#3780">[ thread ]</a>
+              <a href="subject.html#3780">[ subject ]</a>
+              <a href="author.html#3780">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Alo Alo,
+
+First off, VERY nice. I love that initial landing page, its clean,  
+calm and collective. Its fun and inviting and is exactly what it needs  
+to be :)
+
+Anyway,
+I did have one little suggestion.
+
+
+fluidproject.org/index.php/pages
+
+
+
+This was the first thing I noticed about the site (after those sexy  
+icons), and I was curious about it.
+
+ From what I can tell this was written from scratch right? (or at  
+least I can't spot any framework/cms clues) so I'd like to suggest we  
+rewrite the urls using .htaccess to take out that index.php.
+If we are going to consider this, we should think about it sooner then  
+later - for SEO purposes (among other problems down the line) changing  
+our link structure should be handled upfront.
+
+My Solution Offering
+
+For my personal experiments I often use codeigniter.com - a cool but  
+not suitable for open source distribution php framework. By default  
+codeigniter uses this sort of method for browsing pages.
+Because of this, I have a standard .htaccess file that I find works  
+great (I've included the link and code below)
+
+from: <A HREF="http://codeigniter.com/wiki/mod_rewrite/">http://codeigniter.com/wiki/mod_rewrite/</A>
+
+&lt;IfModule mod_rewrite.c&gt;
+     RewriteEngine On
+     RewriteBase /
+
+     #Removes access to the system folder by users.
+     #Additionally this will allow you to create a System.php  
+controller,
+     #previously this would not have been possible.
+     #'system' can be replaced if you have renamed your system folder.
+     RewriteCond %{REQUEST_URI} ^system.*
+     RewriteRule ^(.*)$ /index.php?/$1 [L]
+
+     #Checks to see if the user is attempting to access a valid file,
+     #such as an image or css document, if this isn't true it sends the
+     #request to index.php
+     RewriteCond %{REQUEST_FILENAME} !-f
+     RewriteCond %{REQUEST_FILENAME} !-d
+     #This last condition enables access to the images and css  
+folders, and the robots.txt file
+     #Submitted by Michael Radlmaier (mradlmaier)
+     RewriteCond $1 !^(index\.php|images|robots\.txt|css)
+     RewriteRule ^(.*)$ index.php?/$1 [L]
+&lt;/IfModule&gt;
+
+
+As you can see there are some leftovers I've included that are  
+specific to codeigniter (the disallowing of access to the /system  
+folder), but I feel that they are worthy of inclusion in this email as  
+we may find a use for them.
+
+
+Problems from a Programming Standpoint?
+Well, depending on how the page keys are passed into index.php we may  
+need to do a little rewriting. If we are using the URI then we have to  
+adjust to work with NOT having the index.php in there.
+Something to note is that the php can be written that old links will  
+work as well, that is, index.php/page driven links
+
+I'd give any help thats needed, as I do have experience with this  
+situation.
+
+I don't mean to step on any toes, and I don't know if this is  
+schedule, I just want the fluidproject site to be the best it can be  
+(and you asked for feedback :))
+
+:<i>D
+</I>
+Great work Fluidees,
+
+Blake
+
+On 21-Feb-09, at 12:26 AM, Jess Mitchell wrote:
+
+&gt;<i> Hey All,
+</I>&gt;<i>
+</I>&gt;<i> I just wanted to send a note out to let the list know that we &quot;soft  
+</I>&gt;<i> launched&quot; the Fluid website today.
+</I>&gt;<i> <A HREF="http://fluidproject.org/">http://fluidproject.org/</A>
+</I>&gt;<i> Soft launched means we're still working on it, we know there are a  
+</I>&gt;<i> lot of opportunities for improvement and we want feedback.
+</I>&gt;<i>
+</I>&gt;<i> I want to thank Laurel, Erin, and Jacob for all their hard work on  
+</I>&gt;<i> (in no particular order) creating, moving, and polishing the site.   
+</I>&gt;<i> I'd also like to encourage you to chew on this site with us, help us  
+</I>&gt;<i> improve it, and give us a hand in doing that.  This is a great  
+</I>&gt;<i> moment in Fluid for us all to have a web impact -- it's as simple as  
+</I>&gt;<i> submitting ideas or code or chatting with the community about your  
+</I>&gt;<i> ideas.
+</I>&gt;<i>
+</I>&gt;<i> Ideas that we'd like to work on:
+</I>&gt;<i> 1. info architecture -- did we get it right?
+</I>&gt;<i> 2. jumping off the site -- we have a lot of links that bounce to  
+</I>&gt;<i> other places -- how can we best handle that?
+</I>&gt;<i> 3. related to 2. how do we keep the website clean and light and not  
+</I>&gt;<i> too deep and meaningfully link to the content in the wiki, where it  
+</I>&gt;<i> is most updated?
+</I>&gt;<i> 4. I see a number of opportunities for Fluid components -- what a  
+</I>&gt;<i> wonderful way to showcase our work!
+</I>&gt;<i> 5. I've made some effort to clarify what Fluid is and what our  
+</I>&gt;<i> projects are -- is this clear?  (I'm sure it can be clearer).
+</I>&gt;<i> 6. code beautification -- it's time to iterate!  We're artists with  
+</I>&gt;<i> a real interest in the aesthetic...  so we'll keep tweaking.
+</I>&gt;<i>
+</I>&gt;<i> What else?
+</I>&gt;<i>
+</I>&gt;<i> Best,
+</I>&gt;<i>
+</I>&gt;<i> Jess
+</I>&gt;<i>
+</I>&gt;<i> ~~~~~~~~~~~~~~~~~~~~~~
+</I>&gt;<i> Jess Mitchell
+</I>&gt;<i> Boston, MA, USA
+</I>&gt;<i> Project Manager / Fluid Project
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">jess at jessmitchell.com</A>
+</I>&gt;<i> / w / 617.326.7753  / c / 919.599.5378
+</I>&gt;<i> jabber: <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">jessmitchell at gmail.com</A>
+</I>&gt;<i> <A HREF="http://www.fluidproject.org">http://www.fluidproject.org</A>
+</I>&gt;<i> ~~~~~~~~~~~~~~~~~~~~~~
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20090223/699effcc/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20090223/699effcc/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="003769.html">refreshed website soft launched
+</A></li>
+	<LI>Next message: <A HREF="003783.html">.htaccess/index.php fix? - Re: refreshed website soft launched
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3780">[ date ]</a>
+              <a href="thread.html#3780">[ thread ]</a>
+              <a href="subject.html#3780">[ subject ]</a>
+              <a href="author.html#3780">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

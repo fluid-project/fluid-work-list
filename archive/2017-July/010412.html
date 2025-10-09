@@ -1,0 +1,90 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Serve frontend projects on macOS using an nginx Docker container
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Serve%20frontend%20projects%20on%20macOS%20using%20an%20nginx%20Docker%20container&In-Reply-To=%3CYQBPR01MB014684F811AEE2EF36CA6135C5A00%40YQBPR01MB0146.CANPRD01.PROD.OUTLOOK.COM%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010408.html">
+   <LINK REL="Next"  HREF="010413.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Serve frontend projects on macOS using an nginx Docker container</H1>
+    <B>Gill, Avtar</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Serve%20frontend%20projects%20on%20macOS%20using%20an%20nginx%20Docker%20container&In-Reply-To=%3CYQBPR01MB014684F811AEE2EF36CA6135C5A00%40YQBPR01MB0146.CANPRD01.PROD.OUTLOOK.COM%3E"
+       TITLE="Serve frontend projects on macOS using an nginx Docker container">agill at ocadu.ca
+       </A><BR>
+    <I>Mon Jul 17 21:05:24 UTC 2017</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010408.html">Community Meeting ( July 12 ): Inclusive Wayfinding
+</A></li>
+        <LI>Next message: <A HREF="010413.html">Community Design Crit - July 18
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10412">[ date ]</a>
+              <a href="thread.html#10412">[ thread ]</a>
+              <a href="subject.html#10412">[ subject ]</a>
+              <a href="author.html#10412">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi all,
+
+You can use the following steps on macOS to serve a directory tree, as an alternative to using MAMP or managing a web server manually:
+
+1. Pick a location in your filesystem that is going to be served by nginx, e.g. /Users/avtar/Projects
+
+2. Select an unused port on your computer, e.g. 9999
+
+3. Install Docker for Mac <A HREF="https://download.docker.com/mac/stable/Docker.dmg">https://download.docker.com/mac/stable/Docker.dmg</A>
+
+4. Download and start a fork [1] of the official nginx Docker image:
+
+docker run -d \
+--name web-server \
+-v /Users/avtar/Projects:/usr/share/nginx/html:ro \
+-p 9999:80 \
+--restart always \
+jrelva/nginx-autoindex
+
+5. Visit <A HREF="http://localhost:9999/">http://localhost:9999/</A>
+
+The container will start automatically when your computer boots up.
+
+Avtar
+
+
+[1] A fork of the official nginx image is being used because it modifies the nginx config to enable autoindexing of directories <A HREF="https://bitbucket.org/jrelva/docker-nginx-index/raw/505d6a2f9fad1b63c4bf348b2635257ee9ced9d5/Dockerfile">https://bitbucket.org/jrelva/docker-nginx-index/raw/505d6a2f9fad1b63c4bf348b2635257ee9ced9d5/Dockerfile</A>
+
+
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010408.html">Community Meeting ( July 12 ): Inclusive Wayfinding
+</A></li>
+	<LI>Next message: <A HREF="010413.html">Community Design Crit - July 18
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10412">[ date ]</a>
+              <a href="thread.html#10412">[ thread ]</a>
+              <a href="subject.html#10412">[ subject ]</a>
+              <a href="author.html#10412">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

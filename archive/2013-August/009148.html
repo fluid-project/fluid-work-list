@@ -1,0 +1,113 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> How to specify container element for textSlze/lineHeight enactors?
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20How%20to%20specify%20container%20element%20for%20textSlze/lineHeight%20enactors%3F&In-Reply-To=%3C1892A4A4-A57A-4E10-83B9-C7A284CD7925%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009147.html">
+   <LINK REL="Next"  HREF="009150.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>How to specify container element for textSlze/lineHeight enactors?</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20How%20to%20specify%20container%20element%20for%20textSlze/lineHeight%20enactors%3F&In-Reply-To=%3C1892A4A4-A57A-4E10-83B9-C7A284CD7925%40gmail.com%3E"
+       TITLE="How to specify container element for textSlze/lineHeight enactors?">obara.justin at gmail.com
+       </A><BR>
+    <I>Wed Aug  7 07:50:24 EDT 2013</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009147.html">How to specify container element for textSlze/lineHeight enactors?
+</A></li>
+        <LI>Next message: <A HREF="009150.html">Re: How to specify container element for textSlze/lineHeight enactors?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9148">[ date ]</a>
+              <a href="thread.html#9148">[ thread ]</a>
+              <a href="subject.html#9148">[ subject ]</a>
+              <a href="author.html#9148">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>You should just need to change the container for those enactors. Currently they are set to the enhancer's container, which is the body.
+
+<A HREF="https://github.com/jobara/infusion/blob/FLUID-4907/src/components/uiOptions/js/StarterGrades.js#L108">https://github.com/jobara/infusion/blob/FLUID-4907/src/components/uiOptions/js/StarterGrades.js#L108</A>
+<A HREF="https://github.com/jobara/infusion/blob/FLUID-4907/src/components/uiOptions/js/StarterGrades.js#L136">https://github.com/jobara/infusion/blob/FLUID-4907/src/components/uiOptions/js/StarterGrades.js#L136</A>
+
+The &quot;gpii.discoverTool.enactorSet&quot; makes use of the &quot;fluid.uiEnhancer.starterEnactors&quot;.
+<A HREF="https://github.com/jobara/infusion/blob/FLUID-4907/src/components/uiOptions/js/StarterGrades.js#L136">https://github.com/jobara/infusion/blob/FLUID-4907/src/components/uiOptions/js/StarterGrades.js#L136</A>
+
+You can override this with something like the following.
+
+fluid.defaults(&quot;my.enactorSet&quot;, {
+    gradeNames: [&quot;gpii.discoveryTool.enactorSet&quot;, &quot;autoInit&quot;],
+    components: {
+        textSize: {
+            container: &quot;newContainer&quot; // replace with the container you'd want to use
+        }
+        lineSpace: {
+            container: &quot;newContainer&quot; // replace with the container you'd want to use
+        }
+    }
+});
+
+Thanks
+Justin
+
+On 2013-08-07, at 4:59 AM, Andrey Fedoseev &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">andrey.fedoseev at zojax.com</A>&gt; wrote:
+
+&gt;<i> Hello,
+</I>&gt;<i> 
+</I>&gt;<i> I'm trying to use the Discovery Tool (<A HREF="https://github.com/fluid-project/prefsEditors">https://github.com/fluid-project/prefsEditors</A>) on this page <A HREF="http://staging.oercommons.org/authoring/3159-open-author/view">http://staging.oercommons.org/authoring/3159-open-author/view</A>
+</I>&gt;<i> 
+</I>&gt;<i> My goal now is to modify only the actual content (i.e. text contained inside &quot;article#content&quot; element) when &quot;Enlarge&quot; mode is active, and leave other sections of the page (such as navigation on top) untouched.
+</I>&gt;<i> 
+</I>&gt;<i> I see that text is enlarged by applying &quot;font-size&quot; and &quot;line-height&quot; styles to the &lt;body&gt; element. Is it possible to specify an element that should be used instead of &lt;body&gt; for textSize / lineHeight enactors?
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> Thanks
+</I>&gt;<i> 
+</I>&gt;<i> -- 
+</I>&gt;<i> Andrey Fedoseev
+</I>&gt;<i> 
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20130807/9e60a618/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20130807/9e60a618/attachment.html</A>&gt;
+</PRE>
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009147.html">How to specify container element for textSlze/lineHeight enactors?
+</A></li>
+	<LI>Next message: <A HREF="009150.html">Re: How to specify container element for textSlze/lineHeight enactors?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9148">[ date ]</a>
+              <a href="thread.html#9148">[ thread ]</a>
+              <a href="subject.html#9148">[ subject ]</a>
+              <a href="author.html#9148">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

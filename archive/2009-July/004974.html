@@ -1,0 +1,155 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Inline Edit Samples?
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Inline%20Edit%20Samples%3F&In-Reply-To=%3C27C1AD52-C12E-4673-A6DB-905BF7EED5A3%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="004968.html">
+   <LINK REL="Next"  HREF="004978.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Inline Edit Samples?</H1>
+    <B>Anastasia Cheetham</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Inline%20Edit%20Samples%3F&In-Reply-To=%3C27C1AD52-C12E-4673-A6DB-905BF7EED5A3%40utoronto.ca%3E"
+       TITLE="Inline Edit Samples?">a.cheetham at utoronto.ca
+       </A><BR>
+    <I>Thu Jul 30 14:50:28 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="004968.html">Inline Edit Samples?
+</A></li>
+        <LI>Next message: <A HREF="004978.html">Inline Edit Samples?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4974">[ date ]</a>
+              <a href="thread.html#4974">[ thread ]</a>
+              <a href="subject.html#4974">[ subject ]</a>
+              <a href="author.html#4974">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>
+[Side comment: I am so pleased to have someone looking at our  
+documentation and asking questions! It is making the holes in the  
+documentation very apparent, and I'm looking forward to plugging them.]
+
+On 30-Jul-09, at 8:53 AM, Aaron Zeckoski wrote:
+
+&gt;<i> I was actually hoping for something a little like jquery does with
+</I>&gt;<i> their docs where they show simple usage. The tutorial seems to mostly
+</I>&gt;<i> just talk about the markup and how it needs to be changed to work with
+</I>&gt;<i> the inline edit stuff. That was somewhat helpful but it did not
+</I>&gt;<i> actually include the sample JS I was looking for.
+</I>
+Aaron, this is a good point regarding our docs. We do need some very  
+straightforward, complete examples along the line of &quot;If you want to  
+do this, write that.&quot; And our tutorials and samples are definitely  
+lacking information about the event handlers.
+
+&gt;<i> 1) I mark all my things I want to be editable with an id like
+</I>&gt;<i> &quot;some-thing_date_111&quot; (where 111 is the id of the thing to be edited)
+</I>&gt;<i> and a class &quot;fluidInlineEdit&quot;.
+</I>
+Another hole in the documentation... We don't really explain the  
+various parts of markup that the InlineEdit component is interested  
+in, and how they relate to each other, and which  parts are required  
+and which are optional.
+
+What is the basic markup that you want to make editable? If you  
+provide a snippet, I can clarify which bits will need to have some  
+kind of id or class on them.
+
+But basically:
+Yes, what you've described should work: On the container of each  
+editable text, you could attach an id or a class, and use that id or  
+class to identify the first parameter to fluid.inlineEdit() (see  
+comment A below for more).
+
+&gt;<i> 2) I use jquery to get all the thing elements and then call (where
+</I>&gt;<i> thingElement is my componentContainer which holds the text to be
+</I>&gt;<i> edited):
+</I>&gt;<i> fluid.inlineEdit(thingElement, {
+</I>&gt;<i>    useTooltip : true,
+</I>&gt;<i>    tooltipDelay : 500,
+</I>&gt;<i>    listeners: {
+</I>&gt;<i>       onFinishEdit: saveThing
+</I>&gt;<i>    }
+</I>&gt;<i> });
+</I>
+This is basically right, but with a few tweaks.
+
+A) You don't need to &quot;use jQuery to get all the thing elements&quot;  
+yourself. The first parameter to fluid.inlineEdit() can be a jQuery  
+object, but it could alternatively be a selector (e.g. &quot;#some- 
+thing_date_111&quot;) or a DOM element. If you don't pass a jQuery object,  
+the component will create one for you.
+
+B) If you have multiple things that you would like to have configured  
+as inline-editable in the same fashion, there is a convenience method  
+that will do all of them for you in one go:
+
+     fluid.inlineEdits(editables, options)
+
+In this form, the editables parameter is an *array* of the elements/ 
+selectors/jQuery objects that you want to be editable. The return  
+value will be an *array* of the InlineEdit components.
+
+C) There are two events associated with the 'finish edit':  
+onFinishEdit and afterFinishEdit. The difference between 'on' and  
+'after' events is *when* they are fired in relation to the thing they  
+are referring to. 'on' events fire *before* the action in question  
+actually happens, and 'after' events are fire *after*. In your case,  
+since you want to trigger a save, you should use the 'afterFinishEdit'  
+event. The 'on' event is more suitable for validation-type handlers  
+that might want to actually prevent the action from happening. In  
+fact, in this particular case, the 'onFinishEdit' is fired before the  
+new value is even stored in the model, so if you save then, you  
+wouldn't be saving the new value.
+
+
+&gt;<i> 3) I get the id from the viewNode and do the save in my saveThing  
+</I>&gt;<i> function.
+</I>
+You do not need to access the element to retrieve the new value. Your  
+afterFinishEdit event handler, saveThing(), will be passed four  
+parameters: newValue, oldValue, editNode, viewNode. (This is described  
+in the Supported Events section of the API documentation.) You can  
+simply save the newValue, if you like.
+
+
+I hope this helps. Please keep the questions coming!
+
+-- 
+Anastasia Cheetham                   <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">a.cheetham at utoronto.ca</A>
+Software Designer, Fluid Project    <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+Adaptive Technology Resource Centre / University of Toronto
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="004968.html">Inline Edit Samples?
+</A></li>
+	<LI>Next message: <A HREF="004978.html">Inline Edit Samples?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4974">[ date ]</a>
+              <a href="thread.html#4974">[ thread ]</a>
+              <a href="subject.html#4974">[ subject ]</a>
+              <a href="author.html#4974">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

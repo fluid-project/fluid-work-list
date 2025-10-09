@@ -1,0 +1,153 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> FW: Fetching templates in tests using jqUnit
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FW%3A%20Fetching%20templates%20in%20tests%20using%20jqUnit&In-Reply-To=%3C2B938A27BB91494EA4223733C3DA13FC2D70A90987%40ARBOREXCH01.UTORARBOR.UTORAD.Utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="004874.html">
+   <LINK REL="Next"  HREF="004879.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>FW: Fetching templates in tests using jqUnit</H1>
+    <B>Jacob Farber</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FW%3A%20Fetching%20templates%20in%20tests%20using%20jqUnit&In-Reply-To=%3C2B938A27BB91494EA4223733C3DA13FC2D70A90987%40ARBOREXCH01.UTORARBOR.UTORAD.Utoronto.ca%3E"
+       TITLE="FW: Fetching templates in tests using jqUnit">jacob.farber at utoronto.ca
+       </A><BR>
+    <I>Tue Jul 21 19:36:48 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="004874.html">[FE Design] Mobile hi-fi mockups: Jul, 21 version available
+</A></li>
+        <LI>Next message: <A HREF="004879.html">[Decapod] New designs posted.
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4877">[ date ]</a>
+              <a href="thread.html#4877">[ thread ]</a>
+              <a href="subject.html#4877">[ subject ]</a>
+              <a href="author.html#4877">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>We've also found that you can use stop() anywhere before the async stuff fires, so
+function setup () {
+            stop();
+            foo();
+            var ajaxCallback = function () {
+                        blah();
+                        var secondAjaxCallback = function ()
+                                    start();
+                        }
+                        ajax(secondAjaxCallback);
+            };
+            ajax(ajaxCallback);
+            bar();
+}
+
+Could look like
+function setup () {
+            foo();
+            var ajaxCallback = function () {
+                        blah();
+                        var secondAjaxCallback = function ()
+                                    start();
+                        }
+                        ajax(secondAjaxCallback);
+            };
+            stop();
+            ajax(ajaxCallback);
+            bar();
+}
+
+...if this helps make code flow clearer. So, to reiterate what Michelle said previously, all of setup() will fire, the results will be stored, ajaxCallback() will fire whenever its supposed to and its results will also be stored, and then secondAjaxCallback() will fire - once this last callback fires, the test will move on to the next phase and evaluate the tests results that it has been storing all at once.
+
+
+
+From: <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work-bounces at fluidproject.org</A> [mailto:<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work-bounces at fluidproject.org</A>] On Behalf Of Michelle D'Souza
+Sent: Thursday, July 16, 2009 5:03 PM
+To: fluid-work List
+Subject: Re: Fetching templates in tests using jqUnit
+
+
+If you look at the code for 'fetchTemplate' you'll notice the use of 'stop' and 'start'. These are QUnit functions that pause the test runner while waiting for the AJAX response. The way to use them is to call 'stop' prior to your ajax call and call 'start' in the ajax callback.
+
+Thought I'd give a little more information on using 'stop' and 'start'. There are 4 lifecycle phases in the test: setup, testbody, teardown, reset. If stop is called in one of the lifecycle phases, that lifecycle phase continues until it is done but the next lifecycle phase will not begin until 'start' has been called. In the following example foo and bar will be run before the ajax call returns but baz will only run after the 'start' call in the ajax callback.
+
+function setup () {
+            stop();
+            foo();
+            var ajaxCallback = function () {
+                        start();
+            };
+            ajax(ajaxCallback);
+            bar();
+}
+
+function testBody () {
+            baz();
+}
+
+The implication here is that if you want to run some tests after the ajax call has returned, you need to put those tests into the callback. If you want to do another ajax call after running those tests, you need to put the ajax call into the callback also like this:
+
+function setup () {
+            stop();
+            foo();
+            var ajaxCallback = function () {
+                        blah();
+                        var secondAjaxCallback = function ()
+                                    start();
+                        }
+                        ajax(secondAjaxCallback);
+            };
+            ajax(ajaxCallback);
+            bar();
+}
+
+function testBody () {
+            baz();
+}
+
+In the second example, foo and bar run before any ajax calls return. 'blah' runs after the first ajax call and 'baz' runs after the second (nested) ajax call.
+
+Hope this helps.
+
+Michelle
+
+------------------------------------------------------
+Michelle D'Souza
+Software Developer, Fluid Project
+Adaptive Technology Resource Centre
+University of Toronto
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20090721/7ac8ddee/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20090721/7ac8ddee/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="004874.html">[FE Design] Mobile hi-fi mockups: Jul, 21 version available
+</A></li>
+	<LI>Next message: <A HREF="004879.html">[Decapod] New designs posted.
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4877">[ date ]</a>
+              <a href="thread.html#4877">[ thread ]</a>
+              <a href="subject.html#4877">[ subject ]</a>
+              <a href="author.html#4877">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

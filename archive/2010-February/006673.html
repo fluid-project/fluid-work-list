@@ -1,0 +1,83 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Multiple key query to CouchDB
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Multiple%20key%20query%20to%20CouchDB&In-Reply-To=%3C4B87DB7B.9090502%40asteasolutions.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="006672.html">
+   <LINK REL="Next"  HREF="006676.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Multiple key query to CouchDB</H1>
+    <B>Svetoslav Nedkov</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Multiple%20key%20query%20to%20CouchDB&In-Reply-To=%3C4B87DB7B.9090502%40asteasolutions.com%3E"
+       TITLE="Multiple key query to CouchDB">snedkov at asteasolutions.com
+       </A><BR>
+    <I>Fri Feb 26 14:32:27 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="006672.html">[Decapod] Image scaling and transformation of mixed content
+</A></li>
+        <LI>Next message: <A HREF="006676.html">Multiple key query to CouchDB
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6673">[ date ]</a>
+              <a href="thread.html#6673">[ thread ]</a>
+              <a href="subject.html#6673">[ subject ]</a>
+              <a href="author.html#6673">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Colin,
+
+While looking for other information I stumbled upon a way to supply 
+multiple keys to a CouchDB view and retrieve multiple results respectively.
+
+In short the solution is to make a POST request to the view and as data 
+supply keys in the format {&quot;keys&quot;: [&quot;key1&quot;, &quot;key2&quot;...&quot;keyn&quot;]}.
+
+Here is an example:
+
+    curl -X POST 
+<A HREF="http://142.150.154.59:5984/mccord/_design/artifacts/_view/viewByObjectCode">http://142.150.154.59:5984/mccord/_design/artifacts/_view/viewByObjectCode</A> \
+        -d 
+'{&quot;keys&quot;:[{&quot;objectCode&quot;:&quot;01&quot;,&quot;lang&quot;:&quot;en&quot;},{&quot;objectCode&quot;:&quot;09&quot;,&quot;lang&quot;:&quot;en&quot;},{&quot;objectCode&quot;:&quot;05&quot;,&quot;lang&quot;:&quot;en&quot;}]}'
+
+
+I hope this will allow us to remove the Lucene view completely.
+
+
+Regards,
+
+Svetoslav
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="006672.html">[Decapod] Image scaling and transformation of mixed content
+</A></li>
+	<LI>Next message: <A HREF="006676.html">Multiple key query to CouchDB
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6673">[ date ]</a>
+              <a href="thread.html#6673">[ thread ]</a>
+              <a href="subject.html#6673">[ subject ]</a>
+              <a href="author.html#6673">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

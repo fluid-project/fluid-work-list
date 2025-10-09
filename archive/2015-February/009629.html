@@ -1,0 +1,105 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Documentation for &quot;Adding a Basic Preferences Editor to a Site&quot;
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Documentation%20for%20%22Adding%20a%20Basic%20Preferences%20Editor%20to%20a%20Site%22&In-Reply-To=%3CB63FF900-3F15-492B-ACC4-6C5872297400%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009628.html">
+   <LINK REL="Next"  HREF="009630.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Documentation for &quot;Adding a Basic Preferences Editor to a Site&quot;</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Documentation%20for%20%22Adding%20a%20Basic%20Preferences%20Editor%20to%20a%20Site%22&In-Reply-To=%3CB63FF900-3F15-492B-ACC4-6C5872297400%40gmail.com%3E"
+       TITLE="Documentation for &quot;Adding a Basic Preferences Editor to a Site&quot;">obara.justin at gmail.com
+       </A><BR>
+    <I>Mon Feb  9 12:26:48 EST 2015</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009628.html">Documentation for &quot;Adding a Basic Preferences Editor to a Site&quot;
+</A></li>
+        <LI>Next message: <A HREF="009630.html">Not Impossible Labs
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9629">[ date ]</a>
+              <a href="thread.html#9629">[ thread ]</a>
+              <a href="subject.html#9629">[ subject ]</a>
+              <a href="author.html#9629">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Aaron,
+
+Comments inline below.
+
+Thanks
+Justin
+
+
+&gt;<i> On Feb 9, 2015, at 11:33 AM, Aaron S Davis &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">Aaron.S.Davis at Colorado.EDU</A>&gt; wrote:
+</I>&gt;<i> 
+</I>&gt;<i> Hello,
+</I>&gt;<i> 
+</I>&gt;<i> I am attempting to add a preferences editor to a site I am working on. My intention is to add an editor like the one on <A HREF="http://www.floeproject.org">http://www.floeproject.org</A> &lt;<A HREF="http://www.floeproject.org/">http://www.floeproject.org/</A>&gt;. I've followed the instructions here: <A HREF="http://wiki.fluidproject.org/display/docs/Tutorial+-+Adding+a+Basic+Preferences+Editor+to+a+Site">http://wiki.fluidproject.org/display/docs/Tutorial+-+Adding+a+Basic+Preferences+Editor+to+a+Site</A> &lt;<A HREF="http://wiki.fluidproject.org/display/docs/Tutorial+-+Adding+a+Basic+Preferences+Editor+to+a+Site">http://wiki.fluidproject.org/display/docs/Tutorial+-+Adding+a+Basic+Preferences+Editor+to+a+Site</A>&gt; because this is still a TODO in the github documentation.
+</I>
+Sorry about the confusion, we are in the process of moving our documentation over to a new site. There is some additional documentation in github, <A HREF="https://github.com/fluid-project/infusion-docs/blob/master/src/documents/tutorial-userInterfaceOptions/UserInterfaceOptions.md">https://github.com/fluid-project/infusion-docs/blob/master/src/documents/tutorial-userInterfaceOptions/UserInterfaceOptions.md</A> ; however this has also not yet been updated for the changes made in master. 
+
+But judging by a quick look at the site you linked to, it seems you are on the right track.
+
+&gt;<i> 
+</I>&gt;<i> However, it seems like this documentation is out of sync with the current master. Notably, the fss package seems to have been deprecated.
+</I>
+Yes, FSS was removed after the 1.5 release and will not be included in the 2.0 release. As mentioned, the docs have not yet been updated for the current work in master.
+
+&gt;<i> 
+</I>&gt;<i> I've got the editor to show up by changing some paths and adding some other css files, but most of the functions don't appear to do anything, or do the wrong thing. For instance, right now, changing the text size or text style changes things in preferences editor, but not on the page itself (though you need to hide and show the editor for these changes to take effect). You can see what I've attempted on our dev server here: <A HREF="http://phet-dev.colorado.edu/">http://phet-dev.colorado.edu/</A> &lt;<A HREF="http://phet-dev.colorado.edu/">http://phet-dev.colorado.edu/</A>&gt;
+</I>Part of the trick may be in understanding how the changes are made. For text-size we change the font-size set on the HTML element. For this to change your page, you'll need to have sizes set in units bound to the font-size such as &quot;em&quot; or &quot;rem&quot;. You could also create your own enactor if you'd prefer a different way for modifying the text-size on your page. I did a quick look, and it seems the text-size you have specified is in &quot;px&quot;, which won't change. Here's a simple tool that would help you convert those to em values if you'd like, <A HREF="http://pxtoem.com.">http://pxtoem.com.</A>
+
+The editor itself will not show any changes until it is re-opened. This is to prevent the interface from changing on a users as they are interacting with it. This prevents issues where a user puts it into a state where they can no longer interact with it (e.g. making the font too large, setting a contrast that they can no longer distinguish the items on the screen, or just having items move under their mouse). 
+
+&gt;<i> I haven't spent too much time debugging this, but I wanted to see if there is an easy answer first before spending a lot of time on it. Thanks! Also, if this is the wrong place to send questions like this, please let me know. I couldn't seem to find a help email address to send this to.
+</I>
+Hope that helps. You can also send questions to the infusion-users list &lt;<A HREF="http://lists.idrc.ocad.ca/cgi-bin/mailman/listinfo/infusion-users">http://lists.idrc.ocad.ca/cgi-bin/mailman/listinfo/infusion-users</A>&gt;.
+
+&gt;<i> 
+</I>&gt;<i> Warmly,
+</I>&gt;<i> Aaron
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150209/3c7a4821/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150209/3c7a4821/attachment.html</A>&gt;
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009628.html">Documentation for &quot;Adding a Basic Preferences Editor to a Site&quot;
+</A></li>
+	<LI>Next message: <A HREF="009630.html">Not Impossible Labs
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9629">[ date ]</a>
+              <a href="thread.html#9629">[ thread ]</a>
+              <a href="subject.html#9629">[ subject ]</a>
+              <a href="author.html#9629">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

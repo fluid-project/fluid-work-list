@@ -1,0 +1,95 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Demands block observation
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Demands%20block%20observation&In-Reply-To=%3CA773C185-9E64-4554-8932-BCC2D186CEB4%40ocad.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008926.html">
+   <LINK REL="Next"  HREF="008929.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Demands block observation</H1>
+    <B>Zenevich, Yura</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Demands%20block%20observation&In-Reply-To=%3CA773C185-9E64-4554-8932-BCC2D186CEB4%40ocad.ca%3E"
+       TITLE="Demands block observation">yzenevich at ocadu.ca
+       </A><BR>
+    <I>Fri Mar 15 12:26:29 EDT 2013</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008926.html">PGA wireframes updated
+</A></li>
+        <LI>Next message: <A HREF="008929.html">Demands block observation
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8928">[ date ]</a>
+              <a href="thread.html#8928">[ thread ]</a>
+              <a href="subject.html#8928">[ subject ]</a>
+              <a href="author.html#8928">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi all,
+
+Today Alex, Michelle and I were looking into an issue of component options not propagating from a parent to a child component when trying to configure them. It seemed like child component options would get ignored at some point during initialization and when the component was being created, they would be nowhere to be found.
+
+Turns out the issue was in the format that the demands block for the child component was written in. It looked like this:
+
+fluid.demands(&quot;childComponent&quot;, &quot;parent&quot;, {
+	funcName: &quot;childComponentImpl&quot;,
+	args: [&quot;someContainer&quot;, {/*Demands options*/}]
+});
+
+It looks like whenever we use args inside the demands block, they and only they get merged in with the component defaults, and options from the parent to the child would be ignored.
+
+I believe (Antranig, correct me if I'm wrong) in the older version of the framework &quot;args&quot; was the only other directive other than funcName that the framework would respond to when we wanted to specify the funcName in demands.
+
+However, it looks like the new framework now also supports directives like container, options etc in the demands block alongside the funcName. So our demands block can now look like this:
+
+fluid.demands(&quot;childComponent&quot;, &quot;parent&quot;, {
+	funcName: &quot;childComponentImpl&quot;,
+	container: &quot;someContainer&quot;,
+	options: {/*Demands options*/}
+});
+
+Antranig, if my assumption is correct, does it mean that in order for us to preserve options from all possible sources we should avoid using &quot;args&quot; wherever possible and use the more appropriate options instead?
+
+Thanks,
+
+Yura
+</PRE>
+
+
+
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008926.html">PGA wireframes updated
+</A></li>
+	<LI>Next message: <A HREF="008929.html">Demands block observation
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8928">[ date ]</a>
+              <a href="thread.html#8928">[ thread ]</a>
+              <a href="subject.html#8928">[ subject ]</a>
+              <a href="author.html#8928">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

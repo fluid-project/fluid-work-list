@@ -1,0 +1,3491 @@
+From antranig.basman at colorado.edu  Wed Jun  1 01:02:09 2011
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Tue, 31 May 2011 19:02:09 -0600
+Subject: FLUID-4132
+Message-ID: <4DE58F91.9030507@colorado.edu>
+
+Hi there - Justin has asked me to review the pull branch at
+https://github.com/fluid-project/infusion/pull/22 - in particular the regexp which on line 67 of 
+InlineEditIntegrations.js has been changed from /\<(\S+)[^\>\s]*\>/g to /\<([a-z0-9A-Z\/]+)\>/g to head off 
+a JSLint error.
+
+ From what I can see, the error JSLint is reporting is
+
+Problem at line 67 character 38: Insecure '^'.
+
+This seems like a pretty subtle issue... hunting around, I find this fairly clear explanation at 
+stackOverflow of what Crockford's intent might have been when issuing this error.
+
+http://stackoverflow.com/questions/4109214/jslint-insecure-in-regular-expression
+
+I can think of a few ways of approaching this issue...
+
+Firstly, I think an important angle is that this regular expression is being used for canonicalization, 
+rather than for validation. The purpose of the "normalizeHTML" function is to fold different expressions of 
+essentially the same markup into a canonical string form, so that it is possible to tell whether, by 
+operating the rich text control, the user really made a substantial change to the markup or not, by simply 
+comparing the mapped string for equality. Or more accurately, the user experience we want is NOT for the 
+user to open the rich text control, issue a "save" without making any changes whatsoever, but for the 
+control to have considered there has been a change.
+
+So - it is not necessary for the canonicalizer to be particularly "aggressive", or accurate - but we need to 
+make sure that there are no false positives of the kind just described.
+
+Carrying on, the particular regexp that was put there was not terribly "well-attested" - this falls into 
+that grey area of functionality that is very hard to address with unit tests since it involves actually 
+taking the particular rich text control in question through its lifecycle and seeing what happens. That 
+said, it is not certainly impossible to construct a test for this function as it is for focus/blur issues, 
+just probably rather difficult. The "acid test" for this regexp consists of taking our "demo" page for the 
+rich text control through the cycle of triggering edit, saving immediately, and seeing if the "undo" widget 
+appears or not.
+
+Some further things we could say about the regexp - if its domain were intended to be all of XML, it would 
+be no good - http://www.w3.org/TR/2004/REC-xml11-20040204/ - there are numerous characters in "NameChar" and 
+"NameStartChar" that aren't covered. However, given it is only intended to operate on the standard dialect 
+of HTML tags, it is probably good enough - http://www.w3.org/TR/html401/sgml/dtd.html .
+
+Another thing to say about the regexp.... it looks like it is trying to "do that thing which should never be 
+done", which is, "to parse HTML using a regexp" -
+http://stackoverflow.com/questions/1732348/regex-match-open-tags-except-xhtml-self-contained-tags
+
+All we can say here is to fall back on the role of the regexp precisely - just as it is not intended for 
+"validation", it is also not intended for "parsing" - all we need is "good enough canonicalisation for this 
+purpose" which I think that Cindy's regexp achieves - so long as it passes the manual test. This concept of 
+"good enough" does depend on the exact rich text controls that we are supporting - the task may have got 
+easier since we ditched FCKEditor.
+
+The final thing we could say about the regexp - this dates from an era where our community standards for 
+these kinds of things were lower than they are now, otherwise the author (in this instance, me) would have 
+put a comment linking to a JIRA explaining at least some of these issues which are listed above :)
+
+=========
+The bottom line - since the regexp is used for canonicalisation rather than validation, I don't think 
+Crockford's warning needs to be taken seriously - however, we may as well get rid of it by rewriting the 
+expression if we can, as long as we can verify that the expression is still good for its original purpose by 
+running manual tests on our integrations demo for the rich text widgets we are intending to support.
+
+
+
+From cli at ocad.ca  Thu Jun  2 19:02:26 2011
+From: cli at ocad.ca (Li, Cindy)
+Date: Thu, 2 Jun 2011 15:02:26 -0400
+Subject: FLUID-4132
+In-Reply-To: <4DE58F91.9030507@colorado.edu>
+References: <4DE58F91.9030507@colorado.edu>
+Message-ID: <F2C77FB59A1A4840A01EF5F59B1826E20A3EF41915@ocadmail.ocad.ca>
+
+Hi Antranig,
+
+Following up yesterday's dev meeting, I'm helping with testing the regex that was modified in this jira.
+
+What I've done:
+
+1. I came up with a string that contains all the keyboard characters and letters in lower & upper case
+2. input the string into inline edit fields of these demos:
+
+src/webapp/demos/inlineEdit/simple/html/inlineEdit.html
+src/webapp/demos/inlineEdit/rich/html/inlineEdit.html
+
+3. ensure none of the characters in the string was lost during edit, save, undo, redo.
+
+So far so good.
+
+Do you think this test is decent enough? Anything else I should test? Thanks.
+
+Cindy
+________________________________________
+From: Antranig Basman [antranig.basman at colorado.edu]
+Sent: 31 May 2011 21:02
+To: Fluid Work; Li, Cindy
+Subject: FLUID-4132
+
+Hi there - Justin has asked me to review the pull branch at
+https://github.com/fluid-project/infusion/pull/22 - in particular the regexp which on line 67 of
+InlineEditIntegrations.js has been changed from /\<(\S+)[^\>\s]*\>/g to /\<([a-z0-9A-Z\/]+)\>/g to head off
+a JSLint error.
+
+ From what I can see, the error JSLint is reporting is
+
+Problem at line 67 character 38: Insecure '^'.
+
+This seems like a pretty subtle issue... hunting around, I find this fairly clear explanation at
+stackOverflow of what Crockford's intent might have been when issuing this error.
+
+http://stackoverflow.com/questions/4109214/jslint-insecure-in-regular-expression
+
+I can think of a few ways of approaching this issue...
+
+Firstly, I think an important angle is that this regular expression is being used for canonicalization,
+rather than for validation. The purpose of the "normalizeHTML" function is to fold different expressions of
+essentially the same markup into a canonical string form, so that it is possible to tell whether, by
+operating the rich text control, the user really made a substantial change to the markup or not, by simply
+comparing the mapped string for equality. Or more accurately, the user experience we want is NOT for the
+user to open the rich text control, issue a "save" without making any changes whatsoever, but for the
+control to have considered there has been a change.
+
+So - it is not necessary for the canonicalizer to be particularly "aggressive", or accurate - but we need to
+make sure that there are no false positives of the kind just described.
+
+Carrying on, the particular regexp that was put there was not terribly "well-attested" - this falls into
+that grey area of functionality that is very hard to address with unit tests since it involves actually
+taking the particular rich text control in question through its lifecycle and seeing what happens. That
+said, it is not certainly impossible to construct a test for this function as it is for focus/blur issues,
+just probably rather difficult. The "acid test" for this regexp consists of taking our "demo" page for the
+rich text control through the cycle of triggering edit, saving immediately, and seeing if the "undo" widget
+appears or not.
+
+Some further things we could say about the regexp - if its domain were intended to be all of XML, it would
+be no good - http://www.w3.org/TR/2004/REC-xml11-20040204/ - there are numerous characters in "NameChar" and
+"NameStartChar" that aren't covered. However, given it is only intended to operate on the standard dialect
+of HTML tags, it is probably good enough - http://www.w3.org/TR/html401/sgml/dtd.html .
+
+Another thing to say about the regexp.... it looks like it is trying to "do that thing which should never be
+done", which is, "to parse HTML using a regexp" -
+http://stackoverflow.com/questions/1732348/regex-match-open-tags-except-xhtml-self-contained-tags
+
+All we can say here is to fall back on the role of the regexp precisely - just as it is not intended for
+"validation", it is also not intended for "parsing" - all we need is "good enough canonicalisation for this
+purpose" which I think that Cindy's regexp achieves - so long as it passes the manual test. This concept of
+"good enough" does depend on the exact rich text controls that we are supporting - the task may have got
+easier since we ditched FCKEditor.
+
+The final thing we could say about the regexp - this dates from an era where our community standards for
+these kinds of things were lower than they are now, otherwise the author (in this instance, me) would have
+put a comment linking to a JIRA explaining at least some of these issues which are listed above :)
+
+=========
+The bottom line - since the regexp is used for canonicalisation rather than validation, I don't think
+Crockford's warning needs to be taken seriously - however, we may as well get rid of it by rewriting the
+expression if we can, as long as we can verify that the expression is still good for its original purpose by
+running manual tests on our integrations demo for the rich text widgets we are intending to support.
+
+
+
+From antranig.basman at colorado.edu  Thu Jun  2 19:11:45 2011
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Thu, 02 Jun 2011 13:11:45 -0600
+Subject: FLUID-4132
+In-Reply-To: <F2C77FB59A1A4840A01EF5F59B1826E20A3EF41915@ocadmail.ocad.ca>
+References: <4DE58F91.9030507@colorado.edu>
+	<F2C77FB59A1A4840A01EF5F59B1826E20A3EF41915@ocadmail.ocad.ca>
+Message-ID: <4DE7E071.8090000@colorado.edu>
+
+Hi Cindy - the purpose of the regex is actually to canonicalise HTML tag names rather than user text, so 
+your test should include editing a field which contains an initial value which is some markup. THe issue is 
+not so much that of "loss" as of false detection of change - so the acid test is to ensure that a field with 
+an ORIGINAL rich text value can be edited, and immediately saved without triggering change detection. The 
+tests you have performed are useful too - but those can actually be done in automated tests rather than 
+needing to be done manually.
+
+Cheers,
+Antranig
+
+On 02/06/2011 13:02, Li, Cindy wrote:
+> Hi Antranig,
+>
+> Following up yesterday's dev meeting, I'm helping with testing the regex that was modified in this jira.
+>
+> What I've done:
+>
+> 1. I came up with a string that contains all the keyboard characters and letters in lower&  upper case
+> 2. input the string into inline edit fields of these demos:
+>
+> src/webapp/demos/inlineEdit/simple/html/inlineEdit.html
+> src/webapp/demos/inlineEdit/rich/html/inlineEdit.html
+>
+> 3. ensure none of the characters in the string was lost during edit, save, undo, redo.
+>
+> So far so good.
+>
+> Do you think this test is decent enough? Anything else I should test? Thanks.
+>
+> Cindy
+> ________________________________________
+> From: Antranig Basman [antranig.basman at colorado.edu]
+> Sent: 31 May 2011 21:02
+> To: Fluid Work; Li, Cindy
+> Subject: FLUID-4132
+>
+> Hi there - Justin has asked me to review the pull branch at
+> https://github.com/fluid-project/infusion/pull/22 - in particular the regexp which on line 67 of
+> InlineEditIntegrations.js has been changed from /\<(\S+)[^\>\s]*\>/g to /\<([a-z0-9A-Z\/]+)\>/g to head off
+> a JSLint error.
+>
+>   From what I can see, the error JSLint is reporting is
+>
+> Problem at line 67 character 38: Insecure '^'.
+>
+> This seems like a pretty subtle issue... hunting around, I find this fairly clear explanation at
+> stackOverflow of what Crockford's intent might have been when issuing this error.
+>
+> http://stackoverflow.com/questions/4109214/jslint-insecure-in-regular-expression
+>
+> I can think of a few ways of approaching this issue...
+>
+> Firstly, I think an important angle is that this regular expression is being used for canonicalization,
+> rather than for validation. The purpose of the "normalizeHTML" function is to fold different expressions of
+> essentially the same markup into a canonical string form, so that it is possible to tell whether, by
+> operating the rich text control, the user really made a substantial change to the markup or not, by simply
+> comparing the mapped string for equality. Or more accurately, the user experience we want is NOT for the
+> user to open the rich text control, issue a "save" without making any changes whatsoever, but for the
+> control to have considered there has been a change.
+>
+> So - it is not necessary for the canonicalizer to be particularly "aggressive", or accurate - but we need to
+> make sure that there are no false positives of the kind just described.
+>
+> Carrying on, the particular regexp that was put there was not terribly "well-attested" - this falls into
+> that grey area of functionality that is very hard to address with unit tests since it involves actually
+> taking the particular rich text control in question through its lifecycle and seeing what happens. That
+> said, it is not certainly impossible to construct a test for this function as it is for focus/blur issues,
+> just probably rather difficult. The "acid test" for this regexp consists of taking our "demo" page for the
+> rich text control through the cycle of triggering edit, saving immediately, and seeing if the "undo" widget
+> appears or not.
+>
+> Some further things we could say about the regexp - if its domain were intended to be all of XML, it would
+> be no good - http://www.w3.org/TR/2004/REC-xml11-20040204/ - there are numerous characters in "NameChar" and
+> "NameStartChar" that aren't covered. However, given it is only intended to operate on the standard dialect
+> of HTML tags, it is probably good enough - http://www.w3.org/TR/html401/sgml/dtd.html .
+>
+> Another thing to say about the regexp.... it looks like it is trying to "do that thing which should never be
+> done", which is, "to parse HTML using a regexp" -
+> http://stackoverflow.com/questions/1732348/regex-match-open-tags-except-xhtml-self-contained-tags
+>
+> All we can say here is to fall back on the role of the regexp precisely - just as it is not intended for
+> "validation", it is also not intended for "parsing" - all we need is "good enough canonicalisation for this
+> purpose" which I think that Cindy's regexp achieves - so long as it passes the manual test. This concept of
+> "good enough" does depend on the exact rich text controls that we are supporting - the task may have got
+> easier since we ditched FCKEditor.
+>
+> The final thing we could say about the regexp - this dates from an era where our community standards for
+> these kinds of things were lower than they are now, otherwise the author (in this instance, me) would have
+> put a comment linking to a JIRA explaining at least some of these issues which are listed above :)
+>
+> =========
+> The bottom line - since the regexp is used for canonicalisation rather than validation, I don't think
+> Crockford's warning needs to be taken seriously - however, we may as well get rid of it by rewriting the
+> expression if we can, as long as we can verify that the expression is still good for its original purpose by
+> running manual tests on our integrations demo for the rich text widgets we are intending to support.
+>
+
+
+
+From jhung at ocad.ca  Thu Jun  2 20:27:01 2011
+From: jhung at ocad.ca (Jonathan Hung)
+Date: Thu, 2 Jun 2011 16:27:01 -0400
+Subject: Component idea: The string collapser (does this exist?)
+Message-ID: <BANLkTimRovMwCwrw0A4cMB5LUP+HVH1r6A@mail.gmail.com>
+
+Hi everyone,
+
+In designing the new Image Uploader demo, I realized that adding a filename
+as a caption to the uploaded images would not be possible because the string
+may be too long. This issue is similar to FLUID 962 (
+http://issues.fluidproject.org/browse/FLUID-962) where long filenames in the
+file queue create unwanted disappearance of text.
+
+It would be nice to have a component that handles the expanding and
+collapsing of text.
+
+Features:
+- Specify the splitting of long strings of text after X chracters.
+- Specify the appearance of an ellipsis at the middle or end of the string.
+- Expand or contract the string to fit within a container.
+- Resize the string as the container is resized
+- Hovering / focusing truncated text could reveal complete text (maybe as an
+accessible tooltip?)
+
+Does a similar component already exist? If not, perhaps this can be a
+component worth considering for development.
+
+- Jonathan.
+
+---
+Jonathan Hung / jhung at ocad.ca <jhung.utoronto at gmail.com>
+IDRC - Interaction Designer / Researcher
+Tel: (416) 977-6000 x3959
+Fax: (416) 977-9844
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20110602/4c6c516b/attachment.html>
+
+From jhung at ocad.ca  Thu Jun  2 20:09:55 2011
+From: jhung at ocad.ca (Jonathan Hung)
+Date: Thu, 2 Jun 2011 16:09:55 -0400
+Subject: New crop of Uploader JIRAs.
+Message-ID: <BANLkTinHmVFNtaF+t55Ht_0ukvpLYLzS5w@mail.gmail.com>
+
+Hi everyone,
+
+Having worked with Cindy in implementing the new Image Uploader demo, I have
+created some new Jiras for issues I've discovered.
+
+FLUID-4281: http://issues.fluidproject.org/browse/FLUID-4281
+- Ability to specify the fixed / relative dimensions of the uploader
+
+FLUID-4278: http://issues.fluidproject.org/browse/FLUID-4278
+- Uploader error messages should be more descriptive.
+
+
+Demo Specific Issues:
+
+FLUID-4280: http://issues.fluidproject.org/browse/FLUID-4280
+- Changing supported file types causes the Uploader to reset in the Image
+Uploader (may not be a bug, see the comment attached to the jira).
+
+FLUID-4279: http://issues.fluidproject.org/browse/FLUID-4279
+- Demo should group error messages and display them at the end of the upload
+process.
+
+
+- Jonathan.
+
+---
+Jonathan Hung / jhung at ocad.ca <jhung.utoronto at gmail.com>
+IDRC - Interaction Designer / Researcher
+Tel: (416) 977-6000 x3959
+Fax: (416) 977-9844
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20110602/c728cc86/attachment.html>
+
+From antranig.basman at colorado.edu  Fri Jun  3 08:56:37 2011
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Fri, 03 Jun 2011 02:56:37 -0600
+Subject: FLUID-4132
+In-Reply-To: <4DE7E071.8090000@colorado.edu>
+References: <4DE58F91.9030507@colorado.edu>	<F2C77FB59A1A4840A01EF5F59B1826E20A3EF41915@ocadmail.ocad.ca>
+	<4DE7E071.8090000@colorado.edu>
+Message-ID: <4DE8A1C5.1020607@colorado.edu>
+
+Hi Cindy - I tested your branch just now and it doesn't pass the test I mentioned. If you navigate to
+src/webapp/demos/inlineEdit/rich/demo.html , operate the CKEditor 3 instance of the rich widget, and then 
+save it, you will see "Undo edit" appear. In fact the original regexp doesn't pass this test either, 
+suggesting that this issue was not checked when the FCKEditor integration was upgraded to CKEditor. Could 
+you look into what change is caused by CKEditor during this roundtrip and adjust your regexp so that it 
+tolerates it?
+
+Thanks,
+Antranig.
+
+
+PS - the issue appears to be caused by the mysterious appearance (and then disappearance) of an empty attribute
+
+title=""
+
+on some randomly chosen element in the rich text material, either on editing, or on saving, which actually 
+afflicts both of the controls - I thought I saw it work once, but TinyMCE seems to fail consistently for me 
+too. I am testing on FF 3.6 on Windows. I don't remember seeing anything like this on the original demo and 
+so am wondering whether this is something caused by some of the other JS on the page, e.g. chili, since it 
+is somewhat mysterious that it affects both of the widgets in the same way. Please look into this :)
+
+Here are some sampled values to get you started:
+
+http://pastebin.com/rRmsNW7L
+
+
+
+On 02/06/2011 13:11, Antranig Basman wrote:
+> Hi Cindy - the purpose of the regex is actually to canonicalise HTML tag names rather than user text, so
+> your test should include editing a field which contains an initial value which is some markup. THe issue is
+> not so much that of "loss" as of false detection of change - so the acid test is to ensure that a field with
+> an ORIGINAL rich text value can be edited, and immediately saved without triggering change detection. The
+> tests you have performed are useful too - but those can actually be done in automated tests rather than
+> needing to be done manually.
+>
+> Cheers,
+> Antranig
+>
+> On 02/06/2011 13:02, Li, Cindy wrote:
+>> Hi Antranig,
+>>
+>> Following up yesterday's dev meeting, I'm helping with testing the regex that was modified in this jira.
+>>
+>> What I've done:
+>>
+>> 1. I came up with a string that contains all the keyboard characters and letters in lower& upper case
+>> 2. input the string into inline edit fields of these demos:
+>>
+>> src/webapp/demos/inlineEdit/simple/html/inlineEdit.html
+>> src/webapp/demos/inlineEdit/rich/html/inlineEdit.html
+>>
+>> 3. ensure none of the characters in the string was lost during edit, save, undo, redo.
+>>
+>> So far so good.
+>>
+>> Do you think this test is decent enough? Anything else I should test? Thanks.
+>>
+
+
+From obara.justin at gmail.com  Fri Jun  3 13:08:25 2011
+From: obara.justin at gmail.com (Justin Obara)
+Date: Fri, 3 Jun 2011 09:08:25 -0400
+Subject: [infusion] FLUID-3953: Revert throughout the framework to the use
+	of $(el).prop("id" (#57)
+In-Reply-To: <4DE48468.4030103@colorado.edu>
+References: <fluid-project/infusion/pull/57@github.com>
+	<fluid-project/infusion/pull/57/c1262847@github.com>
+	<4DE48468.4030103@colorado.edu>
+Message-ID: <95C10863-6A8B-498C-884B-D5C74276F6C1@gmail.com>
+
+Hi Antranig,
+
+I've merged your changes into the project repo at https://github.com/fluid-project/infusion/commit/ca843c2cffac362c095ffdf00f8e6529336b9a6d 
+
+Do you know if jQuery and IE9 have been made aware, as you recommended?
+
+Thanks
+Justin
+
+On 2011-05-31, at 2:02 AM, Antranig Basman wrote:
+
+> On 30/05/2011 12:34, jobara wrote:
+>> In the jquery 1.6.1 change log ( http://blog.jquery.com/2011/05/12/jquery-1-6-1-released/ ) they have a chart that shows the recommened uses of attr and prop. It seems like they suggest that you use attr for "id". Things seem to be working so it might be fine, but I suppose we should be careful about this.
+>> 
+>> Also it seems like not all of the uses of .attr("id") were switched to .prop.. not sure if this was intentional or if the were just missed. Here's the list of files where I found uses of attr ( Reorderer.js, InlineEditTests.js, Scheduler.js, SchedulerTests.js, TableOfContentsTests.js, FileQueueViewTests.js, SWFUploadManagerTests.js ). Also the same for getAttribute, ( portal.js, GeometricManagerTest.js )
+>> 
+>> I think we should have a proper unit test for  this in the framework unit tests..
+>> 
+>> I've tested this in IE6, IE7, IE8, safari and FF4 and it seems to have worked.
+>> 
+> 
+> Thanks for this review, O KINGGG, and for catching these remaining uses in your characteristically thorough manner. The remaining use in Reorderer.js cannot safely be removed since this is a place where, for performance reasons, we are doing raw DOM iteration and trying to REMOVE the "attribute" for which there is not any particularly safe portable idiom (jQuery themselves say that in this case they try to "set the attribute value to undefined and catch any errors" which doesn't sound like something we want to experiment with right now). I have added the core unit test you suggested.
+> 
+> We should make sure that both the jQuery and IE9 communities are made aware of this issue - I would imagine that jQuery would change their recommendation for attr("id") based on this report - although see comment below - they may simply consider this issue as their bug.
+> 
+> Further experimentation showed that the call
+> 
+> element.getAttributeNS("", "id")
+> 
+> is also an acceptable replacement in this case for element.id on IE9 - if jQuery considered the IE9 behaviour a bug and also insists that we should continue with the use of element.attr("id"), perhaps this would be an acceptable replacement implementation for them in their framework code for jQuery.attr(). There may be portability issues on older browsers however.
+
+
+
+From obara.justin at gmail.com  Fri Jun  3 13:49:15 2011
+From: obara.justin at gmail.com (Justin Obara)
+Date: Fri, 3 Jun 2011 09:49:15 -0400
+Subject: Image Gallery
+Message-ID: <93A9BE6B-BD28-469D-AE88-3717690F0E66@gmail.com>
+
+Hello,
+
+I've forked the Image-gallery into the fluid-project space. Could you please delete any forks that you may have and re-fork off the one from the project-repo space. This is to make sure that the fluid-project/image-gallery is recognized as the main repo. I'll be removing the image-gallery2 and  sakai-master repos shortly. 
+
+As I understand most of this code was worked on collaboratively, so has already sort of undergone 1 or more code reviews. I took a quick glance over it and it seemed to be pretty good. I think what we might want to look at later though is to make sure conventions are being properly followed and/or defined. I think across our demos in general we should come up with proper namespace conventions for both the code and the styles. Simillarly with the naming of the finalInit functions, which is something that Antranig has brought up previously. 
+
+Another bit that is interesting is the use of ":" in the selector name, rather than using the "repeatingSelectors" option in the defaults for the rendererComponent. I think this is done a bunch in cspace too. We should probably evaluate which is the correct approach and standardize on one or the other. 
+
+From obara.justin at gmail.com  Fri Jun  3 13:56:57 2011
+From: obara.justin at gmail.com (Justin Obara)
+Date: Fri, 3 Jun 2011 09:56:57 -0400
+Subject: removing sakai-master and image-gallery2 repos
+Message-ID: <1799BAD4-7CC7-41FA-8700-77B26FD7CD13@gmail.com>
+
+Now that we have a new image-gallery for uploader server testing, I'll be removing the old image-gallery2 and sakai-master repos. 
+
+For archival purposes they can still be found in the old svn repo. https://source.fluidproject.org/svn/!svn/bc/10488
+
+Thanks
+Justin
+
+From greggay at rogers.com  Fri Jun  3 14:00:32 2011
+From: greggay at rogers.com (Greg Gay)
+Date: Fri, 03 Jun 2011 10:00:32 -0400
+Subject: Component idea: The string collapser (does this exist?)
+In-Reply-To: <BANLkTimRovMwCwrw0A4cMB5LUP+HVH1r6A@mail.gmail.com>
+References: <BANLkTimRovMwCwrw0A4cMB5LUP+HVH1r6A@mail.gmail.com>
+Message-ID: <4DE8E900.5010705@rogers.com>
+
+Hi Jon
+I second that idea.
+
+This is exactly what we've been looking for for ATutor, for doing things 
+like truncating page titles in our content navigation menu, expanding 
+and contracting page descriptions, and a few other spots where text 
+doesn't quite fit in the space available.
+
+greg
+
+
+On 11-06-02 04:27 PM, Jonathan Hung wrote:
+> Hi everyone,
+>
+> In designing the new Image Uploader demo, I realized that adding a 
+> filename as a caption to the uploaded images would not be possible 
+> because the string may be too long. This issue is similar to FLUID 962 
+> (http://issues.fluidproject.org/browse/FLUID-962) where long filenames 
+> in the file queue create unwanted disappearance of text.
+>
+> It would be nice to have a component that handles the expanding and 
+> collapsing of text.
+>
+> Features:
+> - Specify the splitting of long strings of text after X chracters.
+> - Specify the appearance of an ellipsis at the middle or end of the 
+> string.
+> - Expand or contract the string to fit within a container.
+> - Resize the string as the container is resized
+> - Hovering / focusing truncated text could reveal complete text (maybe 
+> as an accessible tooltip?)
+>
+> Does a similar component already exist? If not, perhaps this can be a 
+> component worth considering for development.
+>
+> - Jonathan.
+>
+> ---
+> Jonathan Hung / jhung at ocad.ca <mailto:jhung.utoronto at gmail.com>
+> IDRC - Interaction Designer / Researcher
+> Tel: (416) 977-6000 x3959
+> Fax: (416) 977-9844
+>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://fluidproject.org/mailman/listinfo/fluid-work
+
+
+-- 
+Greg Gay
+Project Manager
+Inclusive Design Research Centre
+OCAD University
+416 977-6000 #3956
+
+
+
+From jhung at ocad.ca  Fri Jun  3 16:03:52 2011
+From: jhung at ocad.ca (Jonathan Hung)
+Date: Fri, 3 Jun 2011 12:03:52 -0400
+Subject: Component idea: The string collapser (does this exist?)
+In-Reply-To: <4DE8E900.5010705@rogers.com>
+References: <BANLkTimRovMwCwrw0A4cMB5LUP+HVH1r6A@mail.gmail.com>
+	<4DE8E900.5010705@rogers.com>
+Message-ID: <BANLkTik5qeMJH_HXU=1qPseBkjfZqtz-LQ@mail.gmail.com>
+
+Hi Greg,
+
+I did some searching (thanks to a tip from our friend Joel), and discovered
+this which summarizes the issue pretty well:
+http://mattsnider.com/css/css-string-truncation-with-ellipsis/
+
+Basically there's a CSS3 attribute called text-overflow, but it's not
+implemented in Firefox. To see an example of this in action, see:
+http://www.w3schools.com/css3/tryit.asp?filename=trycss3_text-overflow_hover
+
+<http://mattsnider.com/css/css-string-truncation-with-ellipsis/>Also,
+there's a jQuery plugin that does this but supported in Firefox only:
+http://devongovett.wordpress.com/2009/04/06/text-overflow-ellipsis-for-firefox-via-jquery/
+
+However, the CSS solution lacks the ability to specify where the ellipsis
+appears in the string, and possibly less flexibility of handling the
+revealing of overflowed text. Also I don't know what the behaviour is like
+in a screen reader, so maybe this is worth investigating?
+
+- Jonathan.
+
+---
+Jonathan Hung / jhung at ocad.ca <jhung.utoronto at gmail.com>
+IDRC - Interaction Designer / Researcher
+Tel: (416) 977-6000 x3959
+Fax: (416) 977-9844
+
+
+
+On Fri, Jun 3, 2011 at 10:00 AM, Greg Gay <greggay at rogers.com> wrote:
+
+> Hi Jon
+> I second that idea.
+>
+> This is exactly what we've been looking for for ATutor, for doing things
+> like truncating page titles in our content navigation menu, expanding and
+> contracting page descriptions, and a few other spots where text doesn't
+> quite fit in the space available.
+>
+> greg
+>
+>
+>
+> On 11-06-02 04:27 PM, Jonathan Hung wrote:
+>
+>> Hi everyone,
+>>
+>> In designing the new Image Uploader demo, I realized that adding a
+>> filename as a caption to the uploaded images would not be possible because
+>> the string may be too long. This issue is similar to FLUID 962 (
+>> http://issues.fluidproject.org/browse/FLUID-962) where long filenames in
+>> the file queue create unwanted disappearance of text.
+>>
+>> It would be nice to have a component that handles the expanding and
+>> collapsing of text.
+>>
+>> Features:
+>> - Specify the splitting of long strings of text after X chracters.
+>> - Specify the appearance of an ellipsis at the middle or end of the
+>> string.
+>> - Expand or contract the string to fit within a container.
+>> - Resize the string as the container is resized
+>> - Hovering / focusing truncated text could reveal complete text (maybe as
+>> an accessible tooltip?)
+>>
+>> Does a similar component already exist? If not, perhaps this can be a
+>> component worth considering for development.
+>>
+>> - Jonathan.
+>>
+>> ---
+>> Jonathan Hung / jhung at ocad.ca <mailto:jhung.utoronto at gmail.com>
+>>
+>> IDRC - Interaction Designer / Researcher
+>> Tel: (416) 977-6000 x3959
+>> Fax: (416) 977-9844
+>>
+>>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at fluidproject.org
+>> To unsubscribe, change settings or access archives,
+>> see http://fluidproject.org/mailman/listinfo/fluid-work
+>>
+>
+>
+> --
+> Greg Gay
+> Project Manager
+> Inclusive Design Research Centre
+> OCAD University
+> 416 977-6000 #3956
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://fluidproject.org/mailman/listinfo/fluid-work
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20110603/3e1cd8a5/attachment.html>
+
+From greggay at rogers.com  Fri Jun  3 16:25:54 2011
+From: greggay at rogers.com (Greg Gay)
+Date: Fri, 03 Jun 2011 12:25:54 -0400
+Subject: Component idea: The string collapser (does this exist?)
+In-Reply-To: <BANLkTik5qeMJH_HXU=1qPseBkjfZqtz-LQ@mail.gmail.com>
+References: <BANLkTimRovMwCwrw0A4cMB5LUP+HVH1r6A@mail.gmail.com>
+	<4DE8E900.5010705@rogers.com>
+	<BANLkTik5qeMJH_HXU=1qPseBkjfZqtz-LQ@mail.gmail.com>
+Message-ID: <4DE90B12.1030301@rogers.com>
+
+Hi Jon
+Currently we manually set the character width of text to 23 characters 
+for example, to fit the content navigation menu, and increment the value 
+for sub menu items so they get truncated to 21 characters, 19 
+characters, etc. But, we do set the width of the menu to an absolute 
+value, which works fine with this strategy, but is not ideal from an 
+accessibility perspective.
+
+What we would like to do is have the truncation resize automatically 
+when the width of the menu changes, so on wider windows more of the text 
+is visible, or less when the window size decreases. Ideally we'd like to 
+set the menu size to a relative measure, so its width expands and 
+contracts at the same rate as the rest of the content on the screen when 
+a window is resized.
+
+In terms of screen reader behaviour, my guess is that if the title text 
+remains the untruncated text, by default JAWS for instance, will pick up 
+the longer of the two, text or title. At least that's how it works with 
+the current strategy we use. Not sure if that would be the same with 
+dynamic truncating, so yes it would probably be worth testing with at 
+least JAWS, and probably NVDA and Window Eyes to see how they behave.
+
+greg
+
+
+On 11-06-03 12:03 PM, Jonathan Hung wrote:
+> Hi Greg,
+>
+> I did some searching (thanks to a tip from our friend Joel), and 
+> discovered this which summarizes the issue pretty well:
+> http://mattsnider.com/css/css-string-truncation-with-ellipsis/
+>
+> Basically there's a CSS3 attribute called text-overflow, but it's not 
+> implemented in Firefox. To see an example of this in action, see:
+> http://www.w3schools.com/css3/tryit.asp?filename=trycss3_text-overflow_hover
+>
+> Also, there's a jQuery plugin that does this but supported in Firefox 
+> only:
+> http://devongovett.wordpress.com/2009/04/06/text-overflow-ellipsis-for-firefox-via-jquery/
+>
+> However, the CSS solution lacks the ability to specify where the 
+> ellipsis appears in the string, and possibly less flexibility of 
+> handling the revealing of overflowed text. Also I don't know what the 
+> behaviour is like in a screen reader, so maybe this is worth 
+> investigating?
+>
+> - Jonathan.
+>
+> ---
+> Jonathan Hung / jhung at ocad.ca <mailto:jhung.utoronto at gmail.com>
+> IDRC - Interaction Designer / Researcher
+> Tel: (416) 977-6000 x3959
+> Fax: (416) 977-9844
+>
+>
+>
+> On Fri, Jun 3, 2011 at 10:00 AM, Greg Gay <greggay at rogers.com 
+> <mailto:greggay at rogers.com>> wrote:
+>
+>     Hi Jon
+>     I second that idea.
+>
+>     This is exactly what we've been looking for for ATutor, for doing
+>     things like truncating page titles in our content navigation menu,
+>     expanding and contracting page descriptions, and a few other spots
+>     where text doesn't quite fit in the space available.
+>
+>     greg
+>
+>
+>
+>     On 11-06-02 04:27 PM, Jonathan Hung wrote:
+>
+>         Hi everyone,
+>
+>         In designing the new Image Uploader demo, I realized that
+>         adding a filename as a caption to the uploaded images would
+>         not be possible because the string may be too long. This issue
+>         is similar to FLUID 962
+>         (http://issues.fluidproject.org/browse/FLUID-962) where long
+>         filenames in the file queue create unwanted disappearance of text.
+>
+>         It would be nice to have a component that handles the
+>         expanding and collapsing of text.
+>
+>         Features:
+>         - Specify the splitting of long strings of text after X chracters.
+>         - Specify the appearance of an ellipsis at the middle or end
+>         of the string.
+>         - Expand or contract the string to fit within a container.
+>         - Resize the string as the container is resized
+>         - Hovering / focusing truncated text could reveal complete
+>         text (maybe as an accessible tooltip?)
+>
+>         Does a similar component already exist? If not, perhaps this
+>         can be a component worth considering for development.
+>
+>         - Jonathan.
+>
+>         ---
+>         Jonathan Hung / jhung at ocad.ca <mailto:jhung at ocad.ca>
+>         <mailto:jhung.utoronto at gmail.com
+>         <mailto:jhung.utoronto at gmail.com>>
+>
+>         IDRC - Interaction Designer / Researcher
+>         Tel: (416) 977-6000 x3959 <tel:%28416%29%20977-6000%20x3959>
+>         Fax: (416) 977-9844 <tel:%28416%29%20977-9844>
+>
+>
+>         _______________________________________________________
+>         fluid-work mailing list - fluid-work at fluidproject.org
+>         <mailto:fluid-work at fluidproject.org>
+>         To unsubscribe, change settings or access archives,
+>         see http://fluidproject.org/mailman/listinfo/fluid-work
+>
+>
+>
+>     -- 
+>     Greg Gay
+>     Project Manager
+>     Inclusive Design Research Centre
+>     OCAD University
+>     416 977-6000 #3956 <tel:416%20977-6000%20%233956>
+>
+>     _______________________________________________________
+>     fluid-work mailing list - fluid-work at fluidproject.org
+>     <mailto:fluid-work at fluidproject.org>
+>     To unsubscribe, change settings or access archives,
+>     see http://fluidproject.org/mailman/listinfo/fluid-work
+>
+>
+
+
+-- 
+Greg Gay
+Project Manager
+Inclusive Design Research Centre
+OCAD University
+416 977-6000 #3956
+
+
+
+From michelled33 at gmail.com  Fri Jun  3 22:17:20 2011
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Fri, 3 Jun 2011 18:17:20 -0400
+Subject: UI Options merge branch 4267 now in project repo master!
+Message-ID: <60EE3BB1-DDF6-456C-B57A-523D1CCECDF6@gmail.com>
+
+Hi everyone,
+
+We've reached an exciting moment - the UIOptions merge branch has now out lived its usefulness.  Most things are now integrated and working better then what we had in the project repo. Antranig and I have just merged the branch into the project repository master. This means that our build site will soon be showing the current state of the code. 
+
+There are two things that are currently broken and we will address them on Monday:
+
+1. the Sakai integration demo
+2. the standalone demo
+
+I also noticed when I did the merge that the jquery tabs was changed but I didn't see a modification to the Readme file. Anyone know details about this change?
+
+If you are working on UI Options you should now be working on a branch of the project repo master and do pull requests for your work. 
+
+Everything in UI Options will need a code review which we will be doing on Tuesday at 2:00 pm Eastern. Bring your laser eyes! :)
+
+We didn't preserve all the log messages in the final merge commit. Since the individual commits are all still there we decided it wasn't worth updating the repo just for one log message. If you don't agree let us know soon because it will be a pain to deal with once there are more commits in. I've included the full list of commits below for the curious. 
+
+Whew - this has truly been a community effort!
+
+Michelle
+
+
+
+
+    Merge branch 'FLUID-4267'
+    
+    * FLUID-4267:
+      FLUID-4277: Sloved the async template loading issue that causes the ui options tests fail on firefox.
+      FLUID-4262: Fixing the integration demo to work with the new settings.
+      FLUID-4262: Reviving the uiEnhancer.updateModel
+      FLUID-4229: Removed preview image dir from demo
+      FLUID-4229: Added full no preview component and added to demo
+      FLUID-4265: Split the store tests out from UIEnhancer. Added Store.js to the demos and tests.  Moved the demands block for set
+      FLUID-4228: De-tabbed, linted js file
+      FLUID-4228: Created js file for Full with Preview version of UIO and added to demo
+      FLUID-4267: Refactored the textfieldSlider tests slightly.  More tests to be added in the FLUID-4208 branch.
+      FLUID-4230: fixed path to ariaTabs in demo
+      FLUID-4265: Pulling the storage strategy for settings out of UIEnhancer. Moving defaultSiteSettings into uiOptions.store.
+      FLUID-4230: style clean up, removed fat demo js file (not used)
+      FLUID-4267:  Move validateValue() tests out of UIOptions and into TextFieldSlider tests
+      FLUID-4230: Fixed save button check
+      FLUID-4230: Dependency updates
+      FLUID-4230: Reverted UIO amalgateClasses work, moved tabs to be subcomponent of UIO instead of FPanel, moved ariaTabs and adde
+      FLUID-4267:  Make validateValue() function of the textSlider public and add unit tests for this function
+      FLUID-4230: Added almalgateClass to fetchResources in UIOptions.js, so it waits for control templates to load as well. Add pri
+      FLUID-4267: Added UIO component unit tests.  Much more to follow.
+      FLUID-4216: Implemented a component to apply specific css styles to the options on the dropdown list of "text style" and "colo
+      FLUID-4230: Fat panel js, commenting out enhancer to debug
+      FLUID-4230: Fat panel js, UIOptions as subcomponent
+      FLUID-4235: Fixing a bug in the UIEnhancer which references 'container' instead of 'that.container'. Updating FullPreviewUIOpt
+      FLUID-4235: Created the pageEnhancer and moved the global UIEnhancer into the static environment. Started to remove UIOptions 
+      FLUID-4230: Fat Panel js
+      FLUID-4216: 1. implemented the multiplier for font size and line spacing; 2. modified the textfield slider to increment in 0.1
+      FLUID_4267:  Auto-save component option
+      FLUID-4229: Clean up for control templates, affecting full with and without preview UIOptions layouts
+      FLUID-4267: removed the comment on event bindings that was introduced by mistake.
+      FLUID-4230: Uncommented bindhandler line
+      FLUID-4229: Cleaning up css for control templates and full UIOptions
+      FLUID-4203: Adding UIOptions test page.
+      FLUID-4229: Styling control templates for full no preview. Cleaning up css in general
+      FLUID-4229: Added control templates to Full no preview
+      FLUID-4217: Linting
+      FLUID-4217: Fixing up unit tests and component code with Justin
+      FLUID-4217: Converted the animation to invokers
+      FLUID-4217: Fixing up unit tests and component code with Justin
+      FLUID-4230: Fat Panel styling
+      FLUID-4230: Fat Panel styling
+      FLUID-4216: Replaced all {controls}s with {uiOptions}s and fixed unit tests.
+      FLUID-4230: Adding control templates to fat panel
+      FLUID-4230: Adding JQ UI tabs to fat panel layout
+      FLUID-4230: Moving jq UI tabs from /demos/lib to /lib
+      FLUID-4230: Moving jq UI tabs from /demos/lib to /lib
+      FLUID-4230: Merging, adding JQ UI tabs to fat panel layout
+      FLUID-4217: Added events to Sliding Panel component. Unit tests need tweaking
+      FLUID-4217: Added events to Sliding Panel component. Unit tests need tweaking
+      FLUID-4203: Re-adding test file after graph-flip fix caused reversion.
+      FLUID-4217: Refactored Sliding Panel component and started unit tests
+      FLUID-3782: Removed tabs js, to be replaced with jQuery UI tabs
+      FLUID-3782: Getting live preview basically working
+      FLUID-3782: Fixed vertical alignment of columns
+      FLUID-4217: Start of the SlidingPanel component
+      FLUID-3782: Fixing column styling in full page no preview UIO
+      FLUID-3782: Tabs component in the works
+      FLUID-3782: Sliding panel component almost done, tab component half done
+      FLUID-3782: Separated out full page UIO styles
+      FLUID-3782: Refactoring CSS to separate out full page UIO styles
+      FLUID-3782: Removed standalone demos, moved into regular demo area; created new demo for no preview UIO
+      FLUID-3782: Starting the tabs component
+      FLUID-3782: Creating new full page without preview template
+      FLUID-3782: Fat Panel styling
+      FLUID-3782: Separated full page with preview configuration out, and made UIOptions.css a global stylesheet for all configurati
+      FLUID-3782: Fixed paths in full preview demo, continued work on fat panel
+      FLUID-3782: Styling and markup tweaks to the full page UI options to match wireframes
+      FLUID-3782: Fat panel work, tabs
+      FLUID-3782: Tweaking layout styles and adding cancel and save icons
+      FLUID-3782: Restructuring UIO demos to include different layouts, adding Fat Panel version
+      FLUID-3782: Modified slider styling.
+      FLUID-3782: Clean up of UIO for 1.4 styling
+      FLUID-3782: UIO 1.4 styling
+      FLUID-3782: Backed-out the rich dropdown
+      FLUID-3782: Adding in rich dropdown jquery ui plugin
+      FLUID-3782: Adding in rich dropdown jquery ui plugin
+      Starting changes to UIO for 1.4, based on James's mockups
+      Starting changes to UIO for 1.4, based on James's mockups
+
+
+------------------------------------------------------
+Michelle D'Souza
+Inclusive Software Developer Researcher
+Inclusive Design Research Centre
+
+
+
+From antranig.basman at colorado.edu  Sat Jun  4 07:09:31 2011
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Sat, 04 Jun 2011 01:09:31 -0600
+Subject: The End of Exceptions
+Message-ID: <4DE9DA2B.5060801@colorado.edu>
+
+Confirming a chat with Colin that I had after my posting a few weeks ago about the unusability of exceptions 
+in browser JavaScript, I came across this posting which reports another angle of the this issue, which is 
+the serious devaluation which exceptions face in event-driven programming:
+
+http://neversaw.us/2010/9/8/javascript-and-nodejs-gotchas/
+
+I can't say I agree with the first two points of the author's 5-point summary, but halfway down the article 
+is a useful commentary on "Where does that error go?". This points out that in heavily callback-driven 
+programming, try-catch blocks are largely worthless anyway since they can very rarely in practice succeed in 
+bracketing the source of the error. To relay some of the discussion with Colin, this established that under 
+the model that exceptions are reserved for "truly exceptional conditions", these could only ever arise from 
+an interaction with the outside world - which implies that some form of I/O has taken place. And since under 
+the node.js as well as browser model, all I/O is asynchronous, the site of the actual I/O could never be 
+bracketed with try/catch. This leaves the only remaining role for exceptions as *assertions* representing an 
+error by the developer. In this restricted case, destroying the current stack and displaying a reasonably 
+intelligible error trace is the right disposition.
+
+"Events are the new exceptions" - I found this confirmed when dealing with getting Kettle working once more 
+in node.js and found that the up-to-date version of jsdom which we are using to provide a thin simulation of 
+a browser environment for getting jQuery to boot up insists on reporting all script loading errors with an 
+"onerror" event on the "document", rather than by throwing an exception. Any attempt to rethrow an exception 
+simply leads to an infinite recursion as this is converted back into an "onerror" event :)
+
+Cheers,
+Antranig.
+
+
+From obara.justin at gmail.com  Sat Jun  4 15:11:10 2011
+From: obara.justin at gmail.com (Justin Obara)
+Date: Sat, 4 Jun 2011 11:11:10 -0400
+Subject: UI Options merge branch 4267 now in project repo master!
+In-Reply-To: <60EE3BB1-DDF6-456C-B57A-523D1CCECDF6@gmail.com>
+References: <60EE3BB1-DDF6-456C-B57A-523D1CCECDF6@gmail.com>
+Message-ID: <653D7D7C-5686-4ACB-B08C-FD6EC6E2F0D6@gmail.com>
+
+Thanks for doing this merge, there were a lot of commits.
+
+Maybe you can comment on the merge commit in github, with the full list of commits or a link to this thread.
+
+Thanks
+Justin
+
+On 2011-06-03, at 6:17 PM, Michelle D'Souza wrote:
+
+> Hi everyone,
+> 
+> We've reached an exciting moment - the UIOptions merge branch has now out lived its usefulness.  Most things are now integrated and working better then what we had in the project repo. Antranig and I have just merged the branch into the project repository master. This means that our build site will soon be showing the current state of the code. 
+> 
+> There are two things that are currently broken and we will address them on Monday:
+> 
+> 1. the Sakai integration demo
+> 2. the standalone demo
+> 
+> I also noticed when I did the merge that the jquery tabs was changed but I didn't see a modification to the Readme file. Anyone know details about this change?
+> 
+> If you are working on UI Options you should now be working on a branch of the project repo master and do pull requests for your work. 
+> 
+> Everything in UI Options will need a code review which we will be doing on Tuesday at 2:00 pm Eastern. Bring your laser eyes! :)
+> 
+> We didn't preserve all the log messages in the final merge commit. Since the individual commits are all still there we decided it wasn't worth updating the repo just for one log message. If you don't agree let us know soon because it will be a pain to deal with once there are more commits in. I've included the full list of commits below for the curious. 
+> 
+> Whew - this has truly been a community effort!
+> 
+> Michelle
+> 
+> 
+> 
+> 
+>    Merge branch 'FLUID-4267'
+> 
+>    * FLUID-4267:
+>      FLUID-4277: Sloved the async template loading issue that causes the ui options tests fail on firefox.
+>      FLUID-4262: Fixing the integration demo to work with the new settings.
+>      FLUID-4262: Reviving the uiEnhancer.updateModel
+>      FLUID-4229: Removed preview image dir from demo
+>      FLUID-4229: Added full no preview component and added to demo
+>      FLUID-4265: Split the store tests out from UIEnhancer. Added Store.js to the demos and tests.  Moved the demands block for set
+>      FLUID-4228: De-tabbed, linted js file
+>      FLUID-4228: Created js file for Full with Preview version of UIO and added to demo
+>      FLUID-4267: Refactored the textfieldSlider tests slightly.  More tests to be added in the FLUID-4208 branch.
+>      FLUID-4230: fixed path to ariaTabs in demo
+>      FLUID-4265: Pulling the storage strategy for settings out of UIEnhancer. Moving defaultSiteSettings into uiOptions.store.
+>      FLUID-4230: style clean up, removed fat demo js file (not used)
+>      FLUID-4267:  Move validateValue() tests out of UIOptions and into TextFieldSlider tests
+>      FLUID-4230: Fixed save button check
+>      FLUID-4230: Dependency updates
+>      FLUID-4230: Reverted UIO amalgateClasses work, moved tabs to be subcomponent of UIO instead of FPanel, moved ariaTabs and adde
+>      FLUID-4267:  Make validateValue() function of the textSlider public and add unit tests for this function
+>      FLUID-4230: Added almalgateClass to fetchResources in UIOptions.js, so it waits for control templates to load as well. Add pri
+>      FLUID-4267: Added UIO component unit tests.  Much more to follow.
+>      FLUID-4216: Implemented a component to apply specific css styles to the options on the dropdown list of "text style" and "colo
+>      FLUID-4230: Fat panel js, commenting out enhancer to debug
+>      FLUID-4230: Fat panel js, UIOptions as subcomponent
+>      FLUID-4235: Fixing a bug in the UIEnhancer which references 'container' instead of 'that.container'. Updating FullPreviewUIOpt
+>      FLUID-4235: Created the pageEnhancer and moved the global UIEnhancer into the static environment. Started to remove UIOptions 
+>      FLUID-4230: Fat Panel js
+>      FLUID-4216: 1. implemented the multiplier for font size and line spacing; 2. modified the textfield slider to increment in 0.1
+>      FLUID_4267:  Auto-save component option
+>      FLUID-4229: Clean up for control templates, affecting full with and without preview UIOptions layouts
+>      FLUID-4267: removed the comment on event bindings that was introduced by mistake.
+>      FLUID-4230: Uncommented bindhandler line
+>      FLUID-4229: Cleaning up css for control templates and full UIOptions
+>      FLUID-4203: Adding UIOptions test page.
+>      FLUID-4229: Styling control templates for full no preview. Cleaning up css in general
+>      FLUID-4229: Added control templates to Full no preview
+>      FLUID-4217: Linting
+>      FLUID-4217: Fixing up unit tests and component code with Justin
+>      FLUID-4217: Converted the animation to invokers
+>      FLUID-4217: Fixing up unit tests and component code with Justin
+>      FLUID-4230: Fat Panel styling
+>      FLUID-4230: Fat Panel styling
+>      FLUID-4216: Replaced all {controls}s with {uiOptions}s and fixed unit tests.
+>      FLUID-4230: Adding control templates to fat panel
+>      FLUID-4230: Adding JQ UI tabs to fat panel layout
+>      FLUID-4230: Moving jq UI tabs from /demos/lib to /lib
+>      FLUID-4230: Moving jq UI tabs from /demos/lib to /lib
+>      FLUID-4230: Merging, adding JQ UI tabs to fat panel layout
+>      FLUID-4217: Added events to Sliding Panel component. Unit tests need tweaking
+>      FLUID-4217: Added events to Sliding Panel component. Unit tests need tweaking
+>      FLUID-4203: Re-adding test file after graph-flip fix caused reversion.
+>      FLUID-4217: Refactored Sliding Panel component and started unit tests
+>      FLUID-3782: Removed tabs js, to be replaced with jQuery UI tabs
+>      FLUID-3782: Getting live preview basically working
+>      FLUID-3782: Fixed vertical alignment of columns
+>      FLUID-4217: Start of the SlidingPanel component
+>      FLUID-3782: Fixing column styling in full page no preview UIO
+>      FLUID-3782: Tabs component in the works
+>      FLUID-3782: Sliding panel component almost done, tab component half done
+>      FLUID-3782: Separated out full page UIO styles
+>      FLUID-3782: Refactoring CSS to separate out full page UIO styles
+>      FLUID-3782: Removed standalone demos, moved into regular demo area; created new demo for no preview UIO
+>      FLUID-3782: Starting the tabs component
+>      FLUID-3782: Creating new full page without preview template
+>      FLUID-3782: Fat Panel styling
+>      FLUID-3782: Separated full page with preview configuration out, and made UIOptions.css a global stylesheet for all configurati
+>      FLUID-3782: Fixed paths in full preview demo, continued work on fat panel
+>      FLUID-3782: Styling and markup tweaks to the full page UI options to match wireframes
+>      FLUID-3782: Fat panel work, tabs
+>      FLUID-3782: Tweaking layout styles and adding cancel and save icons
+>      FLUID-3782: Restructuring UIO demos to include different layouts, adding Fat Panel version
+>      FLUID-3782: Modified slider styling.
+>      FLUID-3782: Clean up of UIO for 1.4 styling
+>      FLUID-3782: UIO 1.4 styling
+>      FLUID-3782: Backed-out the rich dropdown
+>      FLUID-3782: Adding in rich dropdown jquery ui plugin
+>      FLUID-3782: Adding in rich dropdown jquery ui plugin
+>      Starting changes to UIO for 1.4, based on James's mockups
+>      Starting changes to UIO for 1.4, based on James's mockups
+> 
+> 
+> ------------------------------------------------------
+> Michelle D'Souza
+> Inclusive Software Developer Researcher
+> Inclusive Design Research Centre
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://fluidproject.org/mailman/listinfo/fluid-work
+
+
+
+From obara.justin at gmail.com  Mon Jun  6 13:00:49 2011
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 6 Jun 2011 09:00:49 -0400
+Subject: Component idea: The string collapser (does this exist?)
+In-Reply-To: <BANLkTik5qeMJH_HXU=1qPseBkjfZqtz-LQ@mail.gmail.com>
+References: <BANLkTimRovMwCwrw0A4cMB5LUP+HVH1r6A@mail.gmail.com>
+	<4DE8E900.5010705@rogers.com>
+	<BANLkTik5qeMJH_HXU=1qPseBkjfZqtz-LQ@mail.gmail.com>
+Message-ID: <FF0A3FDC-CA26-46C7-B8DA-9B5B56C125AA@gmail.com>
+
+In regards to the css approach, we used that for Fluid Engage. 
+
+You can check it out in a webkit based browser:
+http://fluidengage.org/engage/home/home.html#app/home.html
+
+If I remember correctly, voiceover would read out the entire untruncated text, since the ellipses were purely stylistic. Although, as you mention, they can only be placed at the end and have some requirements on the type of container they are in.
+
+Thanks
+Justin
+
+On 2011-06-03, at 12:03 PM, Jonathan Hung wrote:
+
+> Hi Greg,
+> 
+> I did some searching (thanks to a tip from our friend Joel), and discovered this which summarizes the issue pretty well:
+> http://mattsnider.com/css/css-string-truncation-with-ellipsis/
+> 
+> Basically there's a CSS3 attribute called text-overflow, but it's not implemented in Firefox. To see an example of this in action, see:
+> http://www.w3schools.com/css3/tryit.asp?filename=trycss3_text-overflow_hover
+> 
+> Also, there's a jQuery plugin that does this but supported in Firefox only:
+> http://devongovett.wordpress.com/2009/04/06/text-overflow-ellipsis-for-firefox-via-jquery/
+> 
+> However, the CSS solution lacks the ability to specify where the ellipsis appears in the string, and possibly less flexibility of handling the revealing of overflowed text. Also I don't know what the behaviour is like in a screen reader, so maybe this is worth investigating?
+> 
+> - Jonathan.
+> 
+> ---
+> Jonathan Hung / jhung at ocad.ca
+> IDRC - Interaction Designer / Researcher
+> Tel: (416) 977-6000 x3959
+> Fax: (416) 977-9844
+> 
+> 
+> 
+> On Fri, Jun 3, 2011 at 10:00 AM, Greg Gay <greggay at rogers.com> wrote:
+> Hi Jon
+> I second that idea.
+> 
+> This is exactly what we've been looking for for ATutor, for doing things like truncating page titles in our content navigation menu, expanding and contracting page descriptions, and a few other spots where text doesn't quite fit in the space available.
+> 
+> greg
+> 
+> 
+> 
+> On 11-06-02 04:27 PM, Jonathan Hung wrote:
+> Hi everyone,
+> 
+> In designing the new Image Uploader demo, I realized that adding a filename as a caption to the uploaded images would not be possible because the string may be too long. This issue is similar to FLUID 962 (http://issues.fluidproject.org/browse/FLUID-962) where long filenames in the file queue create unwanted disappearance of text.
+> 
+> It would be nice to have a component that handles the expanding and collapsing of text.
+> 
+> Features:
+> - Specify the splitting of long strings of text after X chracters.
+> - Specify the appearance of an ellipsis at the middle or end of the string.
+> - Expand or contract the string to fit within a container.
+> - Resize the string as the container is resized
+> - Hovering / focusing truncated text could reveal complete text (maybe as an accessible tooltip?)
+> 
+> Does a similar component already exist? If not, perhaps this can be a component worth considering for development.
+> 
+> - Jonathan.
+> 
+> ---
+> Jonathan Hung / jhung at ocad.ca <mailto:jhung.utoronto at gmail.com>
+> 
+> IDRC - Interaction Designer / Researcher
+> Tel: (416) 977-6000 x3959
+> Fax: (416) 977-9844
+> 
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://fluidproject.org/mailman/listinfo/fluid-work
+> 
+> 
+> -- 
+> Greg Gay
+> Project Manager
+> Inclusive Design Research Centre
+> OCAD University
+> 416 977-6000 #3956
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://fluidproject.org/mailman/listinfo/fluid-work
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://fluidproject.org/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20110606/423162cf/attachment.html>
+
+From acheetham at ocad.ca  Mon Jun  6 13:11:03 2011
+From: acheetham at ocad.ca (Cheetham, Anastasia)
+Date: Mon, 6 Jun 2011 09:11:03 -0400
+Subject: UI Options merge branch 4267 now in project repo master!
+In-Reply-To: <60EE3BB1-DDF6-456C-B57A-523D1CCECDF6@gmail.com>
+References: <60EE3BB1-DDF6-456C-B57A-523D1CCECDF6@gmail.com>
+Message-ID: <F2C77FB59A1A4840A01EF5F59B1826E20A3EE27DE0@ocadmail.ocad.ca>
+
+
+Michelle et al.,
+
+I've posted a pull request for FLUID-4218, the yellow/black themes:
+    https://github.com/fluid-project/infusion/pull/64
+
+This also gets the fat-panel UI Options working in the new standalone test page, with interesting results.
+
+--
+Anastasia Cheetham           acheetham at ocad.ca
+Inclusive Design Institute  /  OCAD University
+
+
+
+From colinbdclark at gmail.com  Tue Jun  7 17:30:03 2011
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Tue, 7 Jun 2011 13:30:03 -0400
+Subject: Quick review of Video Player FLUID-3416
+Message-ID: <1FC40535-B32E-4D3B-ADA4-A2ECBAA5346E@gmail.com>
+
+Hi Charly,
+
+Sorry for the delay in getting back to you about the work you've done on the Video Player's FLUID-3416:
+
+  http://issues.fluidproject.org/browse/FLUID-3416
+
+The fork with your changes is here:
+
+  https://github.com/lahabana/videoPlayer
+
+First off, nice work! It's working and looking really good. I even tried it in IE and it still degrades gracefully to Flash.
+
+Here are some code review suggestions:
+
+ * I think your formatTime() function should probably be publicly visible so that you can write some unit tests for it. It provides very useful behaviour, and I can imagine that we'll want to use it in lots of places. The Video Player in general tends to hide too much useful functionality--you'll notice that more recently we've started to try to make useful code public. That lets us and our users take advantage of the functionality in multiple spots, override it if necessary, and allows us to more easily test the code in isolation. So, I'd suggest you name the function fluid.videoPlayer.formatTime().
+
+* I notice that the code at lines 412-416 and 426-430 is pretty much identical. The only difference is the class name injected into the markup for the time display element. I'd suggest we factor that logic out into a more usable form. When I was working on the Uploader's Image Gallery demo, I created a small component called the "simpleRenderer." It should do everything you need. Perhaps you'd like to take that code and prepare it for inclusion in the framework? It shouldn't be much work at all, and I'm happy to help you with the process. Here's the code I'm referring to:
+
+  https://github.com/fluid-project/image-gallery/blob/master/js/image-gallery.js#L188-206
+
+* I've found one minor bug: for the first ten seconds, the time is missing a padding zero. So, it displays "0:0" instead of "0:00" That should be pretty easy to fix.
+
+* Try running your code through JSLint to catch a few minor stylistic and syntax errors:
+
+http://swarm.fluidproject.org/jslint/
+
+Really, really nice first feature. Congratulations! If you fix up these issues, I'd be happy to push this to the project repo. And I promise I won't take so long to get back to you next time. :)
+
+Keep up the good work,
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+http://fluidproject.org
+
+
+
+From obara.justin at gmail.com  Tue Jun  7 20:37:48 2011
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 7 Jun 2011 16:37:48 -0400
+Subject: ToC rendering Issue
+In-Reply-To: <44E14EB2-1D9E-4AB2-A337-28DF5A1FE45A@gmail.com>
+References: <2B38E300-AC83-4156-9DFD-E36D3FB64AF1@utoronto.ca>
+	<4DDDE8D8.9040501@colorado.edu>
+	<44E14EB2-1D9E-4AB2-A337-28DF5A1FE45A@gmail.com>
+Message-ID: <8C81C2C0-E773-41F9-97F3-533648150200@gmail.com>
+
+Hi Antranig,
+
+Could you please take a quick look to see what's up with this. Sorry that I don't have any proper unit tests yet. I've been quite distracted and haven't had a chance to come back to this in a while. 
+
+The branch:
+https://github.com/jobara/infusion/tree/FLUID-4209
+
+So the issue is that for the ToC if there is a level that gets skipped, instead of being blank it is filled in by the parent content.
+
+so you would get something like
+
+Humans
+- Humans
+- - Catts
+
+Instead of 
+
+Humans
+-- Catts
+
+You can run the demo to see this in action.
+https://github.com/jobara/infusion/blob/FLUID-4209/src/webapp/standalone-demos/table-of-contents/html/TableOfContents.html
+
+If you also have time to do another general review that would  be great too.
+
+Thanks
+Justin
+On 2011-05-26, at 3:11 PM, Justin Obara wrote:
+
+> Thanks for the in depth code review. I'll reply to both e-mails here. Sorry about the e-mail mix up, by the way.  I think that's a good reason why I shouldn't be sending out e-mails late at night :) Another reason for not sending e-mails late at night is that I forgot to cc the list, which I'm doing this time. 
+> 
+> Please see my replies inline below.
+> 
+> Also, I'm still having the problem with the skipped level being filled by the parent heading. See the bottom of the e-mail for an example.
+> 
+> I've pushed up lots of refactoring to my github branch, but didn't get to the unit tests yet. :( this is very sad. I'll try to get to them asap. Probably should have started with them.
+> 
+> https://github.com/jobara/infusion/tree/FLUID-4209
+> 
+> Thanks
+> Justin
+> 
+> 
+> On 2011-05-26, at 1:44 AM, Antranig Basman wrote:
+> 
+>> Thanks for sending along your TOCCK for review, here are my comments:
+>> 
+>> Line 43: This should be a call to fluid.transform rather than fluid.each.
+> 
+> I should have spotted that one. This seems so obvious now that you've mentioned it. I suppose my reasoning would have been along the lines of the fact that it was also performing DOM manipulation to insert the anchor. 
+> 
+>> 
+>> Line 44: Factor this out as a "headingTextToAnchor" function. Should probably distinguish throughout that "anchors" is an array of anchor URLs rather than just the names of them. Perhaps better to operate on a list of {url: url, id: id} rather than just a plain list of strings even though it seems a bit petty to do this just for the sake of a present or missing "#" :P This at least would enable you get the "insertAnchor" operation out of the loop which at present is an undesirable side-effect.
+>> 
+>> The component entry "tocAnchors" doesn't seem to serve a clear function to component users as it stands... at the least, it might be better for it to take a form that might help users to find these controls in the DOM. By the sheerest accident, the selector which they would use is textually identical to the anchor URL, but it would be sleazy to exploit this explicitly :)
+> 
+> I've removed the potential sleaze by using the object structure you recommended above. I've also pulled out the code from within the loop into a function called "headingTextToAnchor" and move the sanitization code into an invoker. Also renamed tocAnchors to anchorInfo.
+> 
+>> 
+>> Line 60, etc. - there's no real benefit using the long form "{fluid.tableOfContents}" here since you are SURE that the short form also matches and there is nothing intervening.
+> 
+> I think I understand what you mean here.. basically I just converted anything that was {fluid.tableOfContents} to {tableOfContents}. I'm not sure i fully understand when you can and cannot use the short vs long form.
+> 
+>> 
+>> Line 91: It would be better if this could be expressed as a "pure function", that is, one that doesn't depend on the DOM existing, since it is so close to this condition already. If the user has "prepared" the headings argument by ensuring it is just a list of strings, this function could be more reusable (as well as on the server).
+>> 
+>> Further:
+>> 
+>> Line 91: Any particular reason for this function to consume its argument, "headings"? I think it is probably positively immoral and might cause trouble by consuming an upstream value in the caller. This did happen once before :) Then you can just save on lines 131-132. Functions which destroy their arguments are "unexpected" and best not to provide for. See previous comment on reforming "headings" in any case. Now I read this function more closely I realise the previous comment needs some refinement. It may seem heretical, but this might be a function which is more clearly expressed non-recursively :) I recommend splitting into two functions as a non-recursive 2-step process:
+>> 
+>> step 1) transform DOM headings + anchors into a flat structure [{text: text, url: url, level: level}]
+> 
+> This is funny, I actually had a function that produced a structure that looked identical to this. However I just merged it into the current function to save looping through the data. I'll just resurrect the code, but make some adjustments to it.
+> 
+> https://github.com/jobara/infusion/commit/74b9097aa659a9f128eb1a0fb9a5a80350ba86d6#L0L117
+> 
+>> step 2) hierarchicalise this structure as a pure "model transformation", scanning through it looking for upticks and downticks in the value of "level"
+>> 
+>> What happens in the case that the sequence in the document is something perverse like
+>> <h3>
+>> <h4>
+>> <h1>
+>> ?
+> 
+> This case actually worked in the current state. This was handled by the while loop and recursion. So the while loop would handle all headings at a give level, with and recursion to handle lower levels. I tried, but couldn't conceptualize how to do this without recursion. I've settled on basically keeping the same function but moving it down a level so that it is an internal function called within the main toModel method. This way I can provide a buffer in between to preserve the incoming array. I did also make some other refinements here and there.
+> 
+>> 
+>> The advantage of the refactoring I describe is that lots of test cases can be issued against the "step 2" function in isolation.
+> 
+> It should need a DOM anymore and should  be usable to run tests against. 
+> 
+>> 
+>> Line 95: Slight inconsistency of style here - on this line you check >0 whereas on 106 you simply use falsity for what is really the case - you should centralise on one form (I would prefer the former)
+> 
+> I switched to checking if it was > 0.
+> 
+>> Line 121: any particular reason to avoid returning []? I think it is a reasonable encoding of a condition of "having no headings".
+> 
+> I've gotten rid of that bit.
+> 
+>> 
+>> Line 124: Probably better expressed as "micro-component" with the literal array in defaults. You never know when someone might want to customise it (even though it is just 2 lines, they would probably be more comfortable just seeing data)
+> 
+> Converted this to a component.
+> 
+>> 
+>> Line 158: I can only heartily regret this necessity as a result of framework deficiencies :P It is a really excellent effort at making the best of a bad job... line 195 is just awful though, I recommended to JURA that he not tried to manipulate unexpanded trees but I guess there is just not very much to be done. It will just have to stand as an incentive to implement ANTIGENS as fast as possible...
+>> 
+>> Line 207: The constant 6 should not be coded here but derived from the same configuration we put into the headingLevel component.
+> 
+> So I thought about this a bit, and I don't think it quite fits. At least not the way I've structured the headingLevel component (which i now call headingCalculator). All it's concerned with is telling what level a given heading has. Also if someone were to swap in a different component here, there could be a totally different means of calculating the level that may not show up like an array in the configuration. Actually I might have to write another function if we want to support HTML5 headings. Which are based on nesting level within sections on the page, rather that specifically by heading tag. 
+> 
+> It tried to think of a way to calculate this, but could really think of anything really desirable. Please let me know if you have more suggestions about this. For the timebeing. I've set a "maxLevel" option in the levels componet's defaults. Figure this is at least a bit better.
+> 
+>> 
+>> Line 225: Presumably the vestigial "events" can go
+> 
+> oops yes.. removed that one.
+>> 
+>> The component is hugely improved over its previous implementation and should be much less work to convert over to its final form once the framework is improved.
+>> 
+>> Cheers,
+>> Boz
+>> 
+>> 
+>> On 25/05/2011 20:24, Justin Obara wrote:
+>>> Hi Antranig,
+>>> 
+>>> Hope you had a good day JA-SIGing.
+>>> 
+>>> So I'm wondering if you will have some time to take a quick look at the work I've done so far for the tableOfContents component.
+>>> 
+>>> I've tried to rewrite it in the new IoC and protocomponent style, and fixing up markup and etc. along the way. Please feel free to let me know of any irrational, insane, and/or immoral aspects of it.
+>>> 
+>>> code:
+>>> https://github.com/jobara/infusion/blob/FLUID-4209/src/webapp/components/tableOfContents/js/TableOfContents.js
+>>> 
+>>> template:
+>>> https://github.com/jobara/infusion/blob/FLUID-4209/src/webapp/components/tableOfContents/html/TableOfContents.html
+>>> 
+>>> A demo you can try.
+>>> https://github.com/jobara/infusion/blob/FLUID-4209/src/webapp/standalone-demos/table-of-contents/html/TableOfContents.html
+>>> 
+>>> I have yet to fix up and expand the unit tests, but this will be done before I make an official pull request. The reason for this, which admittedly may not be a good one, is that from the start I had been experimenting and had not really settled on anything. I've actually gone back and rewritten the model builder, the prototree, and even the template several times. I suppose better unit tests may have helped some of these rewrites.
+>>> 
+>>> Anyways, the major issue that I'm having now, is that when I have a case where the headings are not in consecutive order I get one repeated to fill in the gap. You can see this if you run the demo.
+>>> 
+>>> example from demo:
+>>> 
+>>> - Mammals
+>>> 	- Humans
+>>> 		- Humans
+>>> 			- CATTS
+>>> 
+>>> should have been:
+>>> 
+>>> - Mammals
+>>> 	- Humans
+>>> 			-CATTS
+>>> 
+>>> I think that both the model and the prototree are correct. Although I could have missed something. However, I'm a bit stumped as to why the one Heading gets repeated to fill in the missing level.
+>>> 
+>>> I'm hoping you can point me in the right direction to solve this issue, as well as providing some guidance on the architecture of the component, or more correctly collection of components, as a whole.
+>>> 
+>>> Thanks
+>>> Justin
+>> 
+> 
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20110607/091eaa30/attachment.html>
+
+From antranig.basman at colorado.edu  Wed Jun  8 08:10:36 2011
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Wed, 08 Jun 2011 09:10:36 +0100
+Subject: Code formatting in JIRAs
+Message-ID: <4DEF2E7C.6060500@colorado.edu>
+
+According to this JIRA documentation, these syntaxes should work, but 
+they don't (at least in the main issue body - I think they do in comments)
+
+https://jira.atlassian.com/secure/WikiRendererHelpAction.jspa?section=all
+
+For example, writing
+{code}
+stuff
+{code}
+
+as on http://issues.fluidproject.org/browse/FLUID-4285 just leaves the 
+stuff stuck in the formatting.
+
+Do we have some kind of plugin installed on our JIRA that defeats this 
+formatting?
+
+Cheers,
+A
+
+
+From antranig.basman at colorado.edu  Wed Jun  8 12:04:41 2011
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Wed, 08 Jun 2011 13:04:41 +0100
+Subject: New Framework and Renderer functionality: need documentation?
+In-Reply-To: <3AC15817-99EB-4521-ABCE-AA086A4FAE9B@ocad.ca>
+References: <3AC15817-99EB-4521-ABCE-AA086A4FAE9B@ocad.ca>
+Message-ID: <4DEF6559.9050506@colorado.edu>
+
+Thanks, Anastasia - I've replied inline where there are any changes or 
+additions needed
+
+On 24/05/2011 18:53, Cheetham, Anastasia wrote:
+>
+> I'm putting together an overview of new functionality and functions present in the Framework and Renderer that currently don't have documentation (or have inadequate docs), and I'm assuming need it for 1.4. I'd appreciate a review of this list to see if
+>    a) I've missed anything, or
+>    b) I've included anything that should not be documented yet (or at all)
+>
+>
+> Functionality
+> -------------
+>
+> static environment
+> model transformation
+> progressive enhancement
+> instantiators
+> event priorities
+Also, component priorities (these use the same set of values as event 
+priorities)
+> extensions to model accessors (now accepting JSON)
+> changes to produceTree configuration
+> renderOnInit configuration flag
+> new handling of decorators, including
+> 	clearDecorators()
+> 	visitDecorators()
+also getDecoratorComponents() which is probably more useful
+
+> protoTree expansion (current docs incomplete)
+> 	slight change of semantic with the "deferredFetcher" expander
+Including both repetition and condition expander
+> support for contextual reference {styles} in renderer trees
+These are not really supported - clarity is needed here that {} 
+references in renderer trees only refer to RENDERER variables, of the 
+kind instantiated by the repeating expander. If IoC references are 
+required, this must be done via demands or defaults blocks as before.
+
+> downgrading rendererComponent to non-ioc via configuration
+
+* A page is needed on "pseudoarguments" and explaining both how to use 
+them, and how to define them using the "argumentMap" option.
+
+* A page on fluid.fetchResources, as well as the use of "fetchClass" to 
+enable "Proleptic Joinsets"
+
+* A page explaining the kind of logging you (currently) get from IoC if 
+you enable it, as well as the "extended stack traces" would probably be 
+helpful
+
+* A page on the use of "mergeOptions" and "mergeAllOptions" for giving 
+fine-grained policy on the merge priority of options contributed via 
+demands, defaults and direct arguments as well as any combinations thereof
+
+> Specific Functions
+> ------------------
+>
+> Fluid.js:
+> fluid.applyHostFunction
+This should be non-API
+> fluid.filterKeys
+> fluid.censorKeys
+> fluid.clearLifecycleFunctions
+Non-API
+> fluid.checkTryCatchParameter
+Non-API
+> fluid.composePath
+> fluid.contains
+> fluid.event.addListenerToFirer
+> fluid.event.getEventFirer
+> fluid.event.listenerComparator
+Non-API
+> fluid.event.mapPriority
+Non-API
+> fluid.event.sortListeners
+Non-API
+> fluid.expectFilledSelector
+Non-API
+> fluid.hasGrade
+> fluid.identity
+> fluid.initDomBinder
+> fluid.isDOMNode
+> fluid.isLogging
+> fluid.isValue
+> fluid.findKeyInObject
+> fluid.keyForValue
+> fluid.keys
+> fluid.makeArray
+> fluid.makeComponent
+> fluid.makeComponents
+> fluid.mergeListeners
+non-API
+> fluid.mergeListenersPolicy
+non-API
+> fluid.mergePolicyIs
+non-API
+> fluid.model.copyModel
+> fluid.model.defaultCreatorStrategy
+> fluid.model.defaultFetchStrategy
+> fluid.model.defaultGetConfig
+> fluid.model.defaultSetConfig
+> fluid.model.environmentStrategy
+> fluid.model.funcResolverStrategy
+> fluid.model.getPenultimate
+> fluid.model.parseEL
+> fluid.tryCatch
+> fluid.notrycatch
+> fluid.path
+> fluid.composePath
+> fluid.preInitModelComponent
+> fluid.pushSoftFailure
+> fluid.registerGlobalFunction
+> fluid.setGlobalValue
+> fluid.renderTimestamp
+> fluid.rootMergePolicy
+non-API
+> fluid.typeFount
+> fluid.typeTag
+> fluid.VALUE
+> fluid.NO_VALUE
+> fluid.EXPAND
+non_API
+> fluid.EXPAND_NOW
+non-API
+>
+> FluidDocument.js:
+> fluid.enabled
+> fluid.getLastFocusedElement
+> fluid.getScopedData, fluid.setScopedData
+> fluid.initEnablement
+>
+> DataBinding.js:
+> fluid.attachModel
+> fluid.findData
+> fluid.findForm
+> fluid.makeSuperApplier
+> fluid.model.isNullChange
+> fluid.model.mergeModel
+> fluid.pathUtil.*
+> fluid.value
+>
+> FluidDOMUtilities.js:
+All of FluidDOMUtilities should be considered non-API
+> fluid.dom.getElementText
+> fluid.dom.isContainer
+> fluid.dom.iterateDom
+>
+> FluidView.js:
+> fluid.ariaLabeller
+> fluid.ariaLabeller.generateLiveElement
+> fluid.deadMansBlur
+> fluid.getAriaLabeller
+> fluid.updateAriaLabeller
+>
+> FluidRequests.js:
+> fluid.expander.deferredFetcher
+> fluid.expander.makeFetchExpander
+> fluid.fetchResources
+> fluid.fetchResources.clearResourceCache
+> fluid.fetchResources.fetchResourcesImpl
+non-API
+> fluid.fetchResources.primeCacheFromResources
+>
+> FluidIoC.js:
+> fluid.alias
+This has dubious status... we had an IRC chat about this but I can't 
+remember what we decided
+> fluid.deferredCall
+> fluid.deferredInvokeCall
+> fluid.expander.deferredCall
+> fluid.expander.noexpand
+> fluid.expandOptions
+> fluid.fetchContextReference
+> fluid.freeInstantiator
+non-API
+> fluid.locateTransformationRecord
+non-API
+> fluid.makeFreeInvoker
+> fluid.makeInvoker
+> fluid.noexpand
+> fluid.parseContextReference
+> fluid.renderContextReference
+> fluid.resolveEnvironment
+> fluid.singleThreadLocal
+> fluid.staticEnvironment
+> fluid.staticEnvironment.environmentClass
+> fluid.threadLocal
+>
+> fluidRenderer.js:
+> fluid.explode
+> fluid.explodeSelectionToInputs
+> fluid.extractTemplate
+> fluid.NULL_STRING
+> fluid.render
+> fluid.renderer
+> fluid.renderTemplates
+> fluid.reRender
+> fluid.resolveMessageSource
+> fluid.selfRender
+>
+> RendererUtilities.js:
+> fluid.renderer.clearDecorators
+> fluid.renderer.getDecoratorComponents
+> fluid.renderer.visitDecorators
+> fluid.renderer.condition
+> fluid.renderer.makeProtoExpander
+> fluid.renderer.mergeComponents
+> fluid.renderer.modeliseOptions
+non-API
+> fluid.renderer.NO_COMPONENT
+non-API
+> fluid.renderer.repeat
+> fluid.renderer.reverseMerge
+non-API
+> fluid.renderer.selection.inputs
+> fluid.renderer.selectorsToCutpoints
+>
+>
+> FluidDebugging.js:
+> fluid.decodeStack
+> fluid.detectStackStyle
+> fluid.dumpEl
+> fluid.exceptionDecoders.firefox
+> fluid.getCallerInfo
+> fluid.obtainException
+> fluid.prettyPrintJSON
+> fluid.renderTimestamp
+>
+>
+>
+
+
+
+From antranig.basman at colorado.edu  Wed Jun  8 12:11:48 2011
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Wed, 08 Jun 2011 13:11:48 +0100
+Subject: ToC rendering Issue
+In-Reply-To: <8C81C2C0-E773-41F9-97F3-533648150200@gmail.com>
+References: <2B38E300-AC83-4156-9DFD-E36D3FB64AF1@utoronto.ca>
+	<4DDDE8D8.9040501@colorado.edu>
+	<44E14EB2-1D9E-4AB2-A337-28DF5A1FE45A@gmail.com>
+	<8C81C2C0-E773-41F9-97F3-533648150200@gmail.com>
+Message-ID: <4DEF6704.6030805@colorado.edu>
+
+Hi Justin - sorry not to get to this until now. I've had a general look 
+over the code and it is looking pretty good, especially the use of the 
+new "anchorInfo" structure. Perhaps we should just put a comment on the 
+component tree generation code to explain that it is the way it is 
+waiting for framework support for antigens and a reference to 
+FLUID-4261. Unfortunately the code responsible for the level skipping is 
+a bit too intricate for me to parse right now since I am heading out, 
+but I will try to have a look at it whilst on holiday. Hopefully I will 
+have some kind of email contact over the next couple of days -
+Cheers,
+Antranig.
+
+On 07/06/2011 21:37, Justin Obara wrote:
+> Hi Antranig,
+>
+> Could you please take a quick look to see what's up with this. Sorry
+> that I don't have any proper unit tests yet. I've been quite distracted
+> and haven't had a chance to come back to this in a while.
+>
+> The branch:
+> https://github.com/jobara/infusion/tree/FLUID-4209
+>
+> So the issue is that for the ToC if there is a level that gets skipped,
+> instead of being blank it is filled in by the parent content.
+>
+> so you would get something like
+>
+> Humans
+> - Humans
+> - - Catts
+>
+> Instead of
+>
+> Humans
+> -- Catts
+>
+> You can run the demo to see this in action.
+> https://github.com/jobara/infusion/blob/FLUID-4209/src/webapp/standalone-demos/table-of-contents/html/TableOfContents.html
+>
+> If you also have time to do another general review that would be great too.
+>
+> Thanks
+> Justin
+> On 2011-05-26, at 3:11 PM, Justin Obara wrote:
+>
+
+
+From acheetham at ocad.ca  Wed Jun  8 14:01:38 2011
+From: acheetham at ocad.ca (Cheetham, Anastasia)
+Date: Wed, 8 Jun 2011 10:01:38 -0400
+Subject: New Framework and Renderer functionality: need documentation?
+In-Reply-To: <4DEF6559.9050506@colorado.edu>
+References: <3AC15817-99EB-4521-ABCE-AA086A4FAE9B@ocad.ca>,
+	<4DEF6559.9050506@colorado.edu>
+Message-ID: <F2C77FB59A1A4840A01EF5F59B1826E20A3EE27DE2@ocadmail.ocad.ca>
+
+
+Antranig, thanks so much for going through this. We're planning to have a two-day Docs Sprint after QA, and your comments and suggestions will be very helpful in ensuring that our work is focussed on the highest priority tasks.
+
+--
+Anastasia Cheetham           acheetham at ocad.ca
+Inclusive Design Institute  /  OCAD University
+
+________________________________________
+From: Antranig Basman [antranig.basman at colorado.edu]
+Sent: June 8, 2011 8:04 AM
+To: Cheetham, Anastasia
+Cc: Fluid Work
+Subject: Re: New Framework and Renderer functionality: need documentation?
+
+Thanks, Anastasia - I've replied inline where there are any changes or
+additions needed
+
+
+[ ... snip ... ]
+
+
+
+From ed at jasig.org  Wed Jun  8 16:55:56 2011
+From: ed at jasig.org (Patty Gertz)
+Date: Wed, 08 Jun 2011 12:55:56 -0400
+Subject: Jasig Conference Highlights
+Message-ID: <017001cc25fc$efa73200$cef59600$@jasig.org>
+
+Jasig celebrates successful annual conference in Denver.
+
+Jasig, the higher-ed open source consortium of educational institutions and
+commercial affiliates, held its annual conference in Denver the week of May
+22.  A broad range of attendees participated in a successful week of
+collaboration, innovation, and learning. Highlights of the conference
+included:
+
+.         Announcing uMobile
+<http://www.jasig.org/sites/jasig.webchuckhosting.com/files/uMobile_brochure
+_0.pdf>  , the latest sponsored Jasig project
+
+.         Previews of the upcoming uPortal 4
+<http://www.jasig.org/sites/jasig.webchuckhosting.com/files/uPortal4_brochur
+e.pdf>  release
+
+.         The success of our incubation process, shepherding new projects
+from concept to production 
+
+.         Continued progress on bringing the Jasig <http://www.jasig.org>
+and Sakai <http://www.sakaiproject.org>  communities together
+
+.         New efforts to partner with Kuali <http://www.kuali.org> , I2
+<http://www.internet2.edu>  and Sakai in the area of Identity and Access
+Management
+
+.         Engaging conversations with the 2-3-98 Project
+<https://wiki.jasig.org/display/2398/Welcome+To+The+2-3-98+Project>  on the
+strategic role of open source in higher education, from development to
+awareness and adoption
+
+Please visit the conference site
+<https://wiki.jasig.org/display/JCON/Spring+2011+Conference+Presentation+Mat
+erials>  to see the wide range of presentation materials.
+
+Thanks again to our sponsors, Vasco <http://www.vasco.com/>  and Unicon
+<http://www.unicon.net/> .  For more information about Vasco products please
+send email to David Nayes at dna at vasco.com.  For more information about
+Unicon please send email to David Lipari at dlipari at unicon.net .
+
+ 
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20110608/b2885c93/attachment.html>
+
+From obara.justin at gmail.com  Thu Jun  9 12:55:58 2011
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 9 Jun 2011 08:55:58 -0400
+Subject: ToC rendering Issue
+In-Reply-To: <4DEF6704.6030805@colorado.edu>
+References: <2B38E300-AC83-4156-9DFD-E36D3FB64AF1@utoronto.ca>
+	<4DDDE8D8.9040501@colorado.edu>
+	<44E14EB2-1D9E-4AB2-A337-28DF5A1FE45A@gmail.com>
+	<8C81C2C0-E773-41F9-97F3-533648150200@gmail.com>
+	<4DEF6704.6030805@colorado.edu>
+Message-ID: <9F0CCB12-86D2-4110-83EC-CAC9BA29DA53@gmail.com>
+
+Hi Antranig, 
+
+Thanks for looking at this. I've added the comment, as you suggested. I'll be pairing up with Harris to try to get the remaining unit tests in place, fix up some other issues, and try to debug this problem as well.
+
+Have a good vacation.
+
+Thanks
+Justin
+On 2011-06-08, at 8:11 AM, Antranig Basman wrote:
+
+> Hi Justin - sorry not to get to this until now. I've had a general look over the code and it is looking pretty good, especially the use of the new "anchorInfo" structure. Perhaps we should just put a comment on the component tree generation code to explain that it is the way it is waiting for framework support for antigens and a reference to FLUID-4261. Unfortunately the code responsible for the level skipping is a bit too intricate for me to parse right now since I am heading out, but I will try to have a look at it whilst on holiday. Hopefully I will have some kind of email contact over the next couple of days -
+> Cheers,
+> Antranig.
+> 
+> On 07/06/2011 21:37, Justin Obara wrote:
+>> Hi Antranig,
+>> 
+>> Could you please take a quick look to see what's up with this. Sorry
+>> that I don't have any proper unit tests yet. I've been quite distracted
+>> and haven't had a chance to come back to this in a while.
+>> 
+>> The branch:
+>> https://github.com/jobara/infusion/tree/FLUID-4209
+>> 
+>> So the issue is that for the ToC if there is a level that gets skipped,
+>> instead of being blank it is filled in by the parent content.
+>> 
+>> so you would get something like
+>> 
+>> Humans
+>> - Humans
+>> - - Catts
+>> 
+>> Instead of
+>> 
+>> Humans
+>> -- Catts
+>> 
+>> You can run the demo to see this in action.
+>> https://github.com/jobara/infusion/blob/FLUID-4209/src/webapp/standalone-demos/table-of-contents/html/TableOfContents.html
+>> 
+>> If you also have time to do another general review that would be great too.
+>> 
+>> Thanks
+>> Justin
+>> On 2011-05-26, at 3:11 PM, Justin Obara wrote:
+>> 
+
+
+
+From obara.justin at gmail.com  Fri Jun 10 20:13:08 2011
+From: obara.justin at gmail.com (Justin Obara)
+Date: Fri, 10 Jun 2011 16:13:08 -0400
+Subject: Infusion 1.4 Release timeline
+In-Reply-To: <CDA3E494-2D35-41A9-AFF8-548E714DD8AC@gmail.com>
+References: <CDA3E494-2D35-41A9-AFF8-548E714DD8AC@gmail.com>
+Message-ID: <DB4F339F-A947-44DB-8C1B-7B57175D1684@gmail.com>
+
+We've been making great strides in providing some nice improvements to Infusion for the 1.4 release. As part of this, we are completely overhauling UI Options, including new designs and layouts. We want to make this great, and have been putting in lots of effort for that. However, it means there is still more that we want to get done, and unfortunately that likely means we'll be slipping a bit passed our proposed release date of June 15. We'll keep you posted on when the new release date will be. 
+
+Thanks for your patience.
+Justin
+On 2011-04-26, at 11:01 AM, Justin Obara wrote:
+
+> We're projecting a mid-June release for Infusion 1.4.  We'll have a couple weeks of targeted bug fixes followed by a full week of testing before the release comes out on June 15.
+> 
+> Pre-Testing: May 19 - 20
+> Bug Parade: May 23 - June 3
+> Testing: June 6 - 10
+> Release: June 13 - 15
+> 
+> Infusion 1.4 will contain Framework updates, Uploader bug fixes, an overhaul of UI Options, and improvements to FSS.
+> 
+> You can keep track of the Infusion 1.4 release status on the fluid wiki:
+> http://wiki.fluidproject.org/display/fluid/Infusion+1.4+Release+Status
+> 
+> Thanks
+> Justin
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20110610/49218763/attachment.html>
+
+From obara.justin at gmail.com  Fri Jun 10 20:14:54 2011
+From: obara.justin at gmail.com (Justin Obara)
+Date: Fri, 10 Jun 2011 16:14:54 -0400
+Subject: Infusion 1.4 Release timeline
+In-Reply-To: <DB4F339F-A947-44DB-8C1B-7B57175D1684@gmail.com>
+References: <CDA3E494-2D35-41A9-AFF8-548E714DD8AC@gmail.com>
+	<DB4F339F-A947-44DB-8C1B-7B57175D1684@gmail.com>
+Message-ID: <86107F1A-44FC-441A-9C85-D27686DACB2E@gmail.com>
+
+We've made a ton of progress and we're getting really close to having our code wrapped up for the Infusion 1.4 release. Let's aim for code freeze at the end of day next friday ( 17 June 11).
+
+Thanks
+Justin
+On 2011-06-10, at 4:13 PM, Justin Obara wrote:
+
+> We've been making great strides in providing some nice improvements to Infusion for the 1.4 release. As part of this, we are completely overhauling UI Options, including new designs and layouts. We want to make this great, and have been putting in lots of effort for that. However, it means there is still more that we want to get done, and unfortunately that likely means we'll be slipping a bit passed our proposed release date of June 15. We'll keep you posted on when the new release date will be. 
+> 
+> Thanks for your patience.
+> Justin
+> On 2011-04-26, at 11:01 AM, Justin Obara wrote:
+> 
+>> We're projecting a mid-June release for Infusion 1.4.  We'll have a couple weeks of targeted bug fixes followed by a full week of testing before the release comes out on June 15.
+>> 
+>> Pre-Testing: May 19 - 20
+>> Bug Parade: May 23 - June 3
+>> Testing: June 6 - 10
+>> Release: June 13 - 15
+>> 
+>> Infusion 1.4 will contain Framework updates, Uploader bug fixes, an overhaul of UI Options, and improvements to FSS.
+>> 
+>> You can keep track of the Infusion 1.4 release status on the fluid wiki:
+>> http://wiki.fluidproject.org/display/fluid/Infusion+1.4+Release+Status
+>> 
+>> Thanks
+>> Justin
+> 
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20110610/452453f6/attachment.html>
+
+From jyoon at ocad.ca  Mon Jun 13 14:29:42 2011
+From: jyoon at ocad.ca (James William Yoon)
+Date: Mon, 13 Jun 2011 10:29:42 -0400
+Subject: Preliminary testing/review of UIO
+Message-ID: <BANLkTim1xCzt=qecFwUmhMRo50Ba+YYx3A@mail.gmail.com>
+
+Hi Heidi and Jon,
+
+I've done a run-through of UIO with and without preview (all testing through
+Safari 5), and have come up with the following list of tweaks to be made:
+
+FullPreviewUIOptions
+- Focus highlight on slider when using mouse shouldn't be there
+- When using keyboard to move slider, it affects the preview window if the
+slider is at the very end
+- A bit more room (about 6 pixels) between the section headers ("Text and
+display", etc.) and the controls would be good
+- Vertical-center alignment of control labels with drop-down menus
+- Once min-width is reached (~960px), introduce scrollbars, not wrapping
+- Buttons should have a light-grey (say, F0F0F0) background
+- Buttons should be left-aligned with the preview
+
+FullNoPreviewUIOptions
+- Section headers ("Text and display", etc.) and controls should line up
+(currently, controls are lower than the headers)
+- Vertical-center alignment of control labels and controls
+- Once min-width is reached (~960px), introduce scrollbars, not wrapping
+
+"Make inputs larger"
+- Double the dimensions of the checkboxes
+- Could we make the drop-downs bigger too? (until we get the rich ones
+working fully)
+
+"Simplify layout"
+- Yikes... this needs a bit of work on the FullPreview and FullNoPreview
+versions.
+
+"Show table of contents"
+- Add space between end of TOC and header (say, 24px)
+
+I'll do another run-through with the fat panel when you give me the heads
+up.
+
+You guys are doing awesome. This is really great stuff!
+
+James
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20110613/dcaa60f7/attachment.html>
+
+From acheetham at ocad.ca  Mon Jun 13 20:53:07 2011
+From: acheetham at ocad.ca (Cheetham, Anastasia)
+Date: Mon, 13 Jun 2011 16:53:07 -0400
+Subject: Extending UIOptions with new controls
+Message-ID: <12AA2BE2-E12A-4198-BBD1-8ADD959FB108@ocad.ca>
+
+
+In case anyone is curious what it takes to add new controls to UIOptions right now, I've pushed a small demo to my github repo, in the FLUID-4145-instructionalDemos branch, in the demos/instructional folder:
+
+  https://github.com/acheetham/infusion/tree/FLUID-4145-instructionalDemos/src/webapp/demos/instructional/uiOptions
+
+(look for files with "added controls" in their names)
+
+This branch is up-to-date with the master repo as of about noon today.
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocad.ca            Inclusive Design Institute
+                                        OCAD University
+
+
+
+From obara.justin at gmail.com  Wed Jun 15 13:05:35 2011
+From: obara.justin at gmail.com (Justin Obara)
+Date: Wed, 15 Jun 2011 09:05:35 -0400
+Subject: github's new help page
+Message-ID: <D4AF620D-7910-484F-B60E-FAECD5581290@gmail.com>
+
+Hi Anastasia,
+
+Thought you might be interested in this, as you continue to work on the Fluid Doc's. Github has recently restructured their help documentation.
+
+Documentation: 
+http://help.github.com/
+
+Blog post about the new design:
+https://github.com/blog/873-learning-is-sexy
+
+Thanks
+Justin
+
+From jyoon at ocad.ca  Wed Jun 15 14:27:38 2011
+From: jyoon at ocad.ca (James William Yoon)
+Date: Wed, 15 Jun 2011 10:27:38 -0400
+Subject: github's new help page
+In-Reply-To: <D4AF620D-7910-484F-B60E-FAECD5581290@gmail.com>
+References: <D4AF620D-7910-484F-B60E-FAECD5581290@gmail.com>
+Message-ID: <BANLkTinsE7Cch_yRMuUm3_Y5hfyMo2rLNQ@mail.gmail.com>
+
+I like this.
+
+On Wed, Jun 15, 2011 at 9:05 AM, Justin Obara <obara.justin at gmail.com>wrote:
+
+> Hi Anastasia,
+>
+> Thought you might be interested in this, as you continue to work on the
+> Fluid Doc's. Github has recently restructured their help documentation.
+>
+> Documentation:
+> http://help.github.com/
+>
+> Blog post about the new design:
+> https://github.com/blog/873-learning-is-sexy
+>
+> Thanks
+> Justin
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://fluidproject.org/mailman/listinfo/fluid-work
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20110615/9af42a15/attachment.html>
+
+From eric.dalquist at doit.wisc.edu  Wed Jun 15 14:22:00 2011
+From: eric.dalquist at doit.wisc.edu (Eric Dalquist)
+Date: Wed, 15 Jun 2011 09:22:00 -0500
+Subject: Perspectives on Git
+Message-ID: <4DF8C008.3050509@doit.wisc.edu>
+
+A bit off topic but since Fluid made the change from Subversion to Git 
+I'm wondering if folks here can share their views on the switch to git 
+and their likes/dislikes. I'm going to be proposing that uPortal 
+consider moving to github and want some real perspectives first.
+
+Thanks,
+-Eric
+
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: smime.p7s
+Type: application/pkcs7-signature
+Size: 3397 bytes
+Desc: S/MIME Cryptographic Signature
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20110615/fb890b53/attachment.bin>
+
+From antranig.basman at colorado.edu  Wed Jun 15 15:28:59 2011
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Wed, 15 Jun 2011 16:28:59 +0100
+Subject: Perspectives on Git
+In-Reply-To: <4DF8C008.3050509@doit.wisc.edu>
+References: <4DF8C008.3050509@doit.wisc.edu>
+Message-ID: <4DF8CFBB.8030601@colorado.edu>
+
+Personally, I found git an unmitigated success... there are all kinds of 
+workflows it makes enormously smoother (accepting and reviewing 
+"patches", branching for long or short-term work, coordinating 
+multi-person contributions) that I think it has already amply repaid the 
+investment we had to make in it. Added to that is the fact it is simply 
+so much more RELIABLE than SVN which will corrupt working copies at the 
+drop of a hat. git is often faster to check out a complete repository 
+with full history than SVN is to do a simple update...
+
+Even the famous "learning curve" for git was a lot smoother than it was 
+feared to be - certainly it operates a quite different model to SVN but 
+generally one which has a fathomable kind of internal logic - as well as 
+the command set being generally simpler to use, and offering much better 
+feedback in the case of bogus commands or operations which risk losing 
+data.
+
+To be honest, I can't say anything against it :P I need to remember not 
+to type "git pull" when I am pulling in branches, and remember that 
+HEAD^1 and HEAD~1 were sadly defined to be the "illogical way round"... 
+just niggles.
+
+Cheers,
+Antranig.
+
+On 15/06/2011 15:22, Eric Dalquist wrote:
+> A bit off topic but since Fluid made the change from Subversion to Git
+> I'm wondering if folks here can share their views on the switch to git
+> and their likes/dislikes. I'm going to be proposing that uPortal
+> consider moving to github and want some real perspectives first.
+>
+> Thanks,
+> -Eric
+
+
+From hwong at ocad.ca  Wed Jun 15 16:03:23 2011
+From: hwong at ocad.ca (Wong, Harris)
+Date: Wed, 15 Jun 2011 12:03:23 -0400
+Subject: Perspectives on Git
+In-Reply-To: <4DF8C008.3050509@doit.wisc.edu>
+References: <4DF8C008.3050509@doit.wisc.edu>
+Message-ID: <F2C77FB59A1A4840A01EF5F59B1826E20A3EF07BD6@ocadmail.ocad.ca>
+
+Things I really like about git are:
+- allows me to have multiple branches in one folder and i can switch between by typing in "git switch"; i would have to checkout multiple folders from svn
+- you don't have to maintain svn server, setting up ssh, user passwd and authz, etc, github does it for you
+- you can quickly show others what you did by showing them links on github (github even allows you to specify line numbers!)
+- github has a social aspect to coding, great for opensource
+- github makes collaboration much, much easier.
+
+Things i don't like about git in comparison to svn (could be just me not being familiar with it):
+- there was a bit of a learning curve coming from svn/cvs.
+- once you committed locally, it's not easy to change your commit comments
+- i used tortoiseSVN and i really liked it; i couldn't find anything like that for git, i now use command line and liking it
+- I liked incremental svn revision number; git uses hash
+
+Overall, i like git :).  Just my 2cents
+
+
+cheers,
+harris
+________________________________________
+From: fluid-work-bounces at fluidproject.org [fluid-work-bounces at fluidproject.org] On Behalf Of Eric Dalquist [eric.dalquist at doit.wisc.edu]
+Sent: Wednesday, June 15, 2011 10:22 AM
+To: Fluid Work
+Subject: Perspectives on Git
+
+A bit off topic but since Fluid made the change from Subversion to Git
+I'm wondering if folks here can share their views on the switch to git
+and their likes/dislikes. I'm going to be proposing that uPortal
+consider moving to github and want some real perspectives first.
+
+Thanks,
+-Eric
+
+
+
+From michelled33 at gmail.com  Wed Jun 15 16:34:14 2011
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Wed, 15 Jun 2011 12:34:14 -0400
+Subject: Perspectives on Git
+In-Reply-To: <4DF8C008.3050509@doit.wisc.edu>
+References: <4DF8C008.3050509@doit.wisc.edu>
+Message-ID: <D693B521-55DA-4047-B757-3BCFCF52DFDA@gmail.com>
+
+The move to git has been amazing. I recently had the task of merging and managing several branches of code that mostly touch two files. There were conflicts to be sure but if we were still using svn I think I would have pulled out all my hair. 
+
+The thing I expected to miss from svn was revision numbers but once I got used to hashes that's been fine too. Slightly less information about the order of commits relative to each other when I'm reading commit list e-mail but it hasn't been an issue. 
+
+Github has been so good for collaboration that Yura is mirroring the collection space UI layer svn on github so that he can more easily work with other people in the community. It removes a lot of the question of commit access and allows an easier entry into the community. 
+
+I think my favourite thing about git is the quantity and quality of documentation - it's really easy to find the answers to any questions I've had about using git. 
+
+Michelle
+
+
+On 2011-06-15, at 10:22 AM, Eric Dalquist wrote:
+
+> A bit off topic but since Fluid made the change from Subversion to Git I'm wondering if folks here can share their views on the switch to git and their likes/dislikes. I'm going to be proposing that uPortal consider moving to github and want some real perspectives first.
+> 
+> Thanks,
+> -Eric
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://fluidproject.org/mailman/listinfo/fluid-work
+
+------------------------------------------------------
+Michelle D'Souza
+Inclusive Software Developer Researcher
+Inclusive Design Research Centre
+
+
+
+From acheetham at ocad.ca  Thu Jun 16 14:10:07 2011
+From: acheetham at ocad.ca (Cheetham, Anastasia)
+Date: Thu, 16 Jun 2011 10:10:07 -0400
+Subject: No 'need help?' or 'get involved' in new docs designs
+Message-ID: <15D7F454-CA4F-4B46-9FE6-E07FCE8D1405@ocad.ca>
+
+
+Hey, Jon,
+
+I'm looking at the UI designs for the new documentation space, at
+
+    http://wiki.fluidproject.org/display/fluid/Infusion+documentation+redesign+%28April+2011%29
+
+I'm only just now realising that there are no links anywhere to our mailing lists, or to the IRC channel. I'm wondering where these might fit in - probably in the Developer Guide section, but where within that? Part of the Development Process stuff? It's own space?
+
+Any thoughts?
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocad.ca            Inclusive Design Institute
+                                        OCAD University
+
+
+
+From jyoon at ocad.ca  Thu Jun 16 15:54:37 2011
+From: jyoon at ocad.ca (James William Yoon)
+Date: Thu, 16 Jun 2011 11:54:37 -0400
+Subject: Preliminary testing/review of UIO
+In-Reply-To: <BANLkTim1xCzt=qecFwUmhMRo50Ba+YYx3A@mail.gmail.com>
+References: <BANLkTim1xCzt=qecFwUmhMRo50Ba+YYx3A@mail.gmail.com>
+Message-ID: <BANLkTikBUy9a0GTXDj6JaM_B_UZkG_jvNA@mail.gmail.com>
+
+Continued, for FatPanelUIOptions:
+
+Fat panel, generally
+- Increase height of tab bar (by ~12px/?em)
+- Global increase in default text size, including text fields and drop-downs
+(by ~.2em? 3pt?)
+- Increase distance between tab/reset text and icons slightly (by ~2px/?em)
+- Increase distance between text fields (Text Size, Line Spacing) and text
+(by ~4px/?em)
+- Underlining of tab text (to better indicate its clickability)
+- Increase distance between tabs (by ~20px/?em)
+- Increase left margin (by ~18px/?em)
+
+Text & Display
+- Spacing between control sets (Text Size, Text Style, etc.) should be
+equidistant (at ~60px/?em)
+- On increase of text size, spacing between control sets should remain
+constant (right now, the spaces decrease at different rates)
+
+Layout & Navigation / Links & Buttons
+- Increase vertical spacing between controls (at ~24px/?em)
+- Increase text size of control labels, on top of global text size increase
+from above (by ~.2em)
+- Control descriptions should be in a lighter grey (#6d6d6d)
+
+Yellow on Black
+- Text field borders should be yellow
+
+Links & Buttons
+- "Emphasize links" should have no effect on tabs
+- "Make inputs larger" should have an effect on checkboxes
+
+James
+
+On Mon, Jun 13, 2011 at 10:29 AM, James William Yoon <jyoon at ocad.ca> wrote:
+
+> Hi Heidi and Jon,
+>
+> I've done a run-through of UIO with and without preview (all testing
+> through Safari 5), and have come up with the following list of tweaks to be
+> made:
+>
+> FullPreviewUIOptions
+> - Focus highlight on slider when using mouse shouldn't be there
+> - When using keyboard to move slider, it affects the preview window if the
+> slider is at the very end
+> - A bit more room (about 6 pixels) between the section headers ("Text and
+> display", etc.) and the controls would be good
+> - Vertical-center alignment of control labels with drop-down menus
+> - Once min-width is reached (~960px), introduce scrollbars, not wrapping
+> - Buttons should have a light-grey (say, F0F0F0) background
+> - Buttons should be left-aligned with the preview
+>
+> FullNoPreviewUIOptions
+> - Section headers ("Text and display", etc.) and controls should line up
+> (currently, controls are lower than the headers)
+> - Vertical-center alignment of control labels and controls
+> - Once min-width is reached (~960px), introduce scrollbars, not wrapping
+>
+> "Make inputs larger"
+> - Double the dimensions of the checkboxes
+> - Could we make the drop-downs bigger too? (until we get the rich ones
+> working fully)
+>
+> "Simplify layout"
+> - Yikes... this needs a bit of work on the FullPreview and FullNoPreview
+> versions.
+>
+> "Show table of contents"
+> - Add space between end of TOC and header (say, 24px)
+>
+> I'll do another run-through with the fat panel when you give me the heads
+> up.
+>
+> You guys are doing awesome. This is really great stuff!
+>
+> James
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20110616/4365af04/attachment.html>
+
+From obara.justin at gmail.com  Thu Jun 16 20:28:04 2011
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 16 Jun 2011 16:28:04 -0400
+Subject: UIOptions live preview update
+Message-ID: <FF283FDF-AC41-48AA-88F0-79A5B8FCB67A@gmail.com>
+
+Hello,
+
+So I've spent most of today working on trying to get UI Options' live preview working, with our iframe scheme. Please take a look at my FLUID-3761 branch in my github repo.
+
+https://github.com/jobara/infusion/tree/FLUID-3761
+
+I believe I have it basically working, although it's a bit buggy at the moment and needs a ton of cleanup. The main issue I'm having right now is that UI Options itself will update at the wrong time, seemingly randomly. It should only update after the panel has hidden, however sometimes it will update right away. 
+
+Please let me know if you have any thoughts on this issue and the rest of the code in general.
+
+Thanks
+Justin
+
+From jhung at ocad.ca  Thu Jun 16 20:30:13 2011
+From: jhung at ocad.ca (Jonathan Hung)
+Date: Thu, 16 Jun 2011 16:30:13 -0400
+Subject: Preliminary testing/review of UIO
+In-Reply-To: <BANLkTikBUy9a0GTXDj6JaM_B_UZkG_jvNA@mail.gmail.com>
+References: <BANLkTim1xCzt=qecFwUmhMRo50Ba+YYx3A@mail.gmail.com>
+	<BANLkTikBUy9a0GTXDj6JaM_B_UZkG_jvNA@mail.gmail.com>
+Message-ID: <BANLkTinTpwjTV2Nau53HOO4OFd=jcEDq-A@mail.gmail.com>
+
+Did some testing of UIO in:
+- Windows 7: FF4, Chrome 12, IE8
+- Windows XP: IE6
+
+Here are the issues (not sure if there are Jiras for some of these):
+
+*Fat Panel*
+- Increasing font size does not expand input selectors to accommodate text
+in IE8 (FLUID-4292)
+- Increasing the text size causes the tab icons to remain small and aligned
+to top-left. Should be vertically centred and increased in size.
+- Preview website does not have an input field to demonstrate the effect.
+- Default style has no link styling, thus the preview content does not
+distinguish between plain text and the link.
+- Increase font size causes a gap to appear in selected tab-content border.
+Affects Chrome 12 at 1.2 size, IE8 at 1.1 size.
+
+*Full No Preview*
+- Increasing font size does not increase the size of text inside text fields
+after save & apply.
+- Linearizing has undesired effects in Chrome 12 - header text overlaid on
+top of input fields.
+
+*Full with Preview*
+- Changing theme has no affect on the preview background image.
+- Linearizing causes the table in the preview to have a large first column
+causing a horizontal scroll bar to appear in the Preview container.
+- Preview does not have any inputs to preview the effect of making inputs
+larger
+
+*All*
+- Type face style not appearing in Text Style drop-down. i.e. "Comic Sans"
+appears in default style and not in Comic Sans.
+- Can not disable Table of Contents once enabled.
+- Make inputs larger has no affect on input selector or text field in UIO
+panel.
+- Appears broken in IE6? Can't reveal the Fat Panel (even if served from a
+server), and the UIO panel doesn't render in other layouts. States "There is
+an error on the page".
+
+
+*Questions:*
+- Should pressing up and down on text input field increase/decrease the
+value?
+
+
+---
+Jonathan Hung / jhung at ocad.ca <jhung.utoronto at gmail.com>
+IDRC - Interaction Designer / Researcher
+Tel: (416) 977-6000 x3959
+Fax: (416) 977-9844
+
+
+
+On Thu, Jun 16, 2011 at 11:54 AM, James William Yoon <jyoon at ocad.ca> wrote:
+
+> Continued, for FatPanelUIOptions:
+>
+> Fat panel, generally
+> - Increase height of tab bar (by ~12px/?em)
+> - Global increase in default text size, including text fields and
+> drop-downs (by ~.2em? 3pt?)
+> - Increase distance between tab/reset text and icons slightly (by ~2px/?em)
+> - Increase distance between text fields (Text Size, Line Spacing) and text
+> (by ~4px/?em)
+> - Underlining of tab text (to better indicate its clickability)
+> - Increase distance between tabs (by ~20px/?em)
+> - Increase left margin (by ~18px/?em)
+>
+> Text & Display
+> - Spacing between control sets (Text Size, Text Style, etc.) should be
+> equidistant (at ~60px/?em)
+> - On increase of text size, spacing between control sets should remain
+> constant (right now, the spaces decrease at different rates)
+>
+> Layout & Navigation / Links & Buttons
+> - Increase vertical spacing between controls (at ~24px/?em)
+> - Increase text size of control labels, on top of global text size increase
+> from above (by ~.2em)
+> - Control descriptions should be in a lighter grey (#6d6d6d)
+>
+> Yellow on Black
+> - Text field borders should be yellow
+>
+> Links & Buttons
+> - "Emphasize links" should have no effect on tabs
+> - "Make inputs larger" should have an effect on checkboxes
+>
+> James
+>
+>
+> On Mon, Jun 13, 2011 at 10:29 AM, James William Yoon <jyoon at ocad.ca>wrote:
+>
+>> Hi Heidi and Jon,
+>>
+>> I've done a run-through of UIO with and without preview (all testing
+>> through Safari 5), and have come up with the following list of tweaks to be
+>> made:
+>>
+>> FullPreviewUIOptions
+>> - Focus highlight on slider when using mouse shouldn't be there
+>> - When using keyboard to move slider, it affects the preview window if the
+>> slider is at the very end
+>> - A bit more room (about 6 pixels) between the section headers ("Text and
+>> display", etc.) and the controls would be good
+>> - Vertical-center alignment of control labels with drop-down menus
+>> - Once min-width is reached (~960px), introduce scrollbars, not wrapping
+>> - Buttons should have a light-grey (say, F0F0F0) background
+>> - Buttons should be left-aligned with the preview
+>>
+>> FullNoPreviewUIOptions
+>> - Section headers ("Text and display", etc.) and controls should line up
+>> (currently, controls are lower than the headers)
+>> - Vertical-center alignment of control labels and controls
+>> - Once min-width is reached (~960px), introduce scrollbars, not wrapping
+>>
+>> "Make inputs larger"
+>> - Double the dimensions of the checkboxes
+>> - Could we make the drop-downs bigger too? (until we get the rich ones
+>> working fully)
+>>
+>> "Simplify layout"
+>> - Yikes... this needs a bit of work on the FullPreview and FullNoPreview
+>> versions.
+>>
+>> "Show table of contents"
+>> - Add space between end of TOC and header (say, 24px)
+>>
+>> I'll do another run-through with the fat panel when you give me the heads
+>> up.
+>>
+>> You guys are doing awesome. This is really great stuff!
+>>
+>> James
+>>
+>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20110616/1c5375d1/attachment.html>
+
+From charly.molter at gmail.com  Thu Jun 16 23:27:10 2011
+From: charly.molter at gmail.com (charly molter)
+Date: Fri, 17 Jun 2011 01:27:10 +0200
+Subject: fluid.stringTemplate and multiple replacement
+Message-ID: <BANLkTi=LJ=QxexVAEwyqUpy9q_HxQVpB3g@mail.gmail.com>
+
+Hello,
+I'm currently using the stringTemplate function on a template like
+that "<%tag %classes %attributes >%content </%tag >" my problem is
+that it doesn't do the multiple replacement of %tag after checking the
+code:
+    fluid.stringTemplate = function (template, values) {
+        var newString = template;
+        for (var key in values) {
+            var searchStr = "%" + key;
+            newString = newString.replace(searchStr, values[key]);
+        }
+        return newString;
+    };
+It seems quite obvious that it doesn't do it. However I think this is
+a lack, you expect from this kind of function to replace every
+occurrences of a similar token.
+So please tell me if there's something I've missed to use it that way...
+Otherwise after looking for a little bit I've found that enhancement
+that would enable to do that:
+
+    fluid.stringTemplate = function (template, values) {
+        var newString;
+        var tmpString = template;
+        for (var key in values) {
+            var searchStr = "%" + key;
+            do {
+                newString = tmpString;
+                tmpString = newString.replace(searchStr, values[key]);
+            } while(tmpString !== newString);
+        }
+        return newString;
+    };
+
+So what do you think about it? Am I the only one thinking that the
+replacement in a template should be repetitive?
+
+-- 
+Charly Molter
+
+
+From antranig.basman at colorado.edu  Fri Jun 17 01:09:27 2011
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Fri, 17 Jun 2011 02:09:27 +0100
+Subject: fluid.stringTemplate and multiple replacement
+In-Reply-To: <BANLkTi=LJ=QxexVAEwyqUpy9q_HxQVpB3g@mail.gmail.com>
+References: <BANLkTi=LJ=QxexVAEwyqUpy9q_HxQVpB3g@mail.gmail.com>
+Message-ID: <4DFAA947.7070803@colorado.edu>
+
+Hi Charly - you are quite right in your expectations for this function - 
+the issue had been previously noted in this IRC chat from earlier this 
+month:
+
+http://wiki.fluidproject.org/display/fluid/fluid-work+IRC+Logs-2011-06-01
+
+As the transcript shows, one jhung had been actioned as producing a JIRA 
+for this issue - which I do invite him or anyone else to do :) I would 
+do it myself but I am on holiday this week -
+
+More soon,
+Cheers,
+Antranig
+
+On 17/06/2011 00:27, charly molter wrote:
+> Hello,
+> I'm currently using the stringTemplate function on a template like
+> that "<%tag %classes %attributes>%content</%tag>" my problem is
+> that it doesn't do the multiple replacement of %tag after checking the
+> code:
+>      fluid.stringTemplate = function (template, values) {
+>          var newString = template;
+>          for (var key in values) {
+>              var searchStr = "%" + key;
+>              newString = newString.replace(searchStr, values[key]);
+>          }
+>          return newString;
+>      };
+> It seems quite obvious that it doesn't do it. However I think this is
+> a lack, you expect from this kind of function to replace every
+> occurrences of a similar token.
+> So please tell me if there's something I've missed to use it that way...
+> Otherwise after looking for a little bit I've found that enhancement
+> that would enable to do that:
+>
+>      fluid.stringTemplate = function (template, values) {
+>          var newString;
+>          var tmpString = template;
+>          for (var key in values) {
+>              var searchStr = "%" + key;
+>              do {
+>                  newString = tmpString;
+>                  tmpString = newString.replace(searchStr, values[key]);
+>              } while(tmpString !== newString);
+>          }
+>          return newString;
+>      };
+>
+> So what do you think about it? Am I the only one thinking that the
+> replacement in a template should be repetitive?
+>
+
+
+
+From charly.molter at gmail.com  Fri Jun 17 10:06:17 2011
+From: charly.molter at gmail.com (charly molter)
+Date: Fri, 17 Jun 2011 12:06:17 +0200
+Subject: simpleRenderer Component
+Message-ID: <BANLkTimQL=LyivFG+PsWLnVxc-mHb+zPnw@mail.gmail.com>
+
+Hi there,
+I've been working on a really quick component that Colin Clark suggested me:
+"I notice that the code at lines 412-416 and 426-430 is pretty much
+identical. The only difference is the class name injected into the
+markup for the time display element. I'd suggest we factor that logic
+out into a more usable form. When I was working on the Uploader's
+Image Gallery demo, I created a small component called the
+"simpleRenderer." It should do everything you need. Perhaps you'd like
+to take that code and prepare it for inclusion in the framework? It
+shouldn't be much work at all, and I'm happy to help you with the
+process. Here's the code I'm referring to:
+
+ https://github.com/fluid-project/image-gallery/blob/master/js/image-gallery.js#L188-206
+"
+here are the original files:  https://github.com/lahabana/videoPlayer.
+
+So I've worked from his code to develop a little component that will
+from an object create a whole html or XML hierarchy here is this
+component: https://github.com/lahabana/videoPlayer/blob/b0fa67ca449fabe0b0d6f230164fd9d845706e46/js/simpleRenderer.js
+
+the idea is to have a simple hierarchy like that:
+<div class="myContainer">
+</div>
+            var sr = fluid.simpleRenderer(".myContainer", {});
+
+            sr.render({
+                tag : "div",
+                attributes: {alt: "1",
+                            id: "first"},
+                content: [{tag : "div",
+                            classes: ["ab","bc","cd"],
+                            attributes: {alt: "11"},
+                            content: "This the first child"},
+
+                            {tag : "div",
+                            classes: "one",
+                            attributes: {alt: "12"},
+                            content:  {tag : "span",
+                                        classes: ["two"],
+                                        attributes: {alt: "121"},
+                                        content: "Here is an example text"}
+                             }]
+            });
+
+and end up with that:
+
+<div class="myContainer">
+    <div alt="1" id="first">
+        <div class=" ab bc cd" alt="11">This the first child </div>
+        <div class="one" alt="12">
+            <span class=" two" alt="121">Here is an example text </span>
+        </div>
+     </div>
+</div>
+
+As you'll see that renderer is really flexible and I tried to do it as
+much flexible as I could.
+However,
+The fact that it is a component seems a bit of a waste... I explain
+myself: there's a really limited number of options (currently one),
+and the bigger use case will be the one I just shown and that could be
+solved with a single function... Maybe adding more stuffs and
+possibilities would make that component more of a component.
+Also do you think I should make a separated field for the selector so
+I could check if it already exists and things like that...
+Please feel free to suggest thing or critic anything it's pretty much
+the first component I make from scratch so I might have been clumsy on
+some points.
+
+Thanks
+
+-- 
+Charly Molter
+
+
+From jyoon at ocad.ca  Mon Jun 20 19:48:19 2011
+From: jyoon at ocad.ca (James William Yoon)
+Date: Mon, 20 Jun 2011 15:48:19 -0400
+Subject: Image Editor
+In-Reply-To: <33CF8328-1F84-4BB0-8521-2EF6A2B2085F@gmail.com>
+References: <BANLkTin=pHBN1cwtbf8+kqy7H7+LLazkiA@mail.gmail.com>
+	<33CF8328-1F84-4BB0-8521-2EF6A2B2085F@gmail.com>
+Message-ID: <BANLkTi=gmvJgcvnr3WLvUTuyTaCL=8fxgA@mail.gmail.com>
+
+Hi Michelle and Pulkit,
+
+Joanna's been working on some wireframes for Pulkit's GSOC image editor
+project with the three functions (crop, resize, tag). Jon and I got a sneak
+peak today and they're really fantastic.
+
+Do you have time to chat this Thursday at 3 PM EDT around the design ideas?
+
+James
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20110620/d97c0ca0/attachment.html>
+
+From pulkit110 at gmail.com  Mon Jun 20 20:30:46 2011
+From: pulkit110 at gmail.com (Pulkit Goyal)
+Date: Mon, 20 Jun 2011 22:30:46 +0200
+Subject: Image Editor
+In-Reply-To: <BANLkTi=gmvJgcvnr3WLvUTuyTaCL=8fxgA@mail.gmail.com>
+References: <BANLkTin=pHBN1cwtbf8+kqy7H7+LLazkiA@mail.gmail.com>
+	<33CF8328-1F84-4BB0-8521-2EF6A2B2085F@gmail.com>
+	<BANLkTi=gmvJgcvnr3WLvUTuyTaCL=8fxgA@mail.gmail.com>
+Message-ID: <BANLkTikSqGrczQ3zH2jEzUBXo2TC-dCC5A@mail.gmail.com>
+
+Hi,
+
+That works for me.
+
+--
+Regards
+Pulkit
+
+
+On Mon, Jun 20, 2011 at 9:48 PM, James William Yoon <jyoon at ocad.ca> wrote:
+
+> Hi Michelle and Pulkit,
+>
+> Joanna's been working on some wireframes for Pulkit's GSOC image editor
+> project with the three functions (crop, resize, tag). Jon and I got a sneak
+> peak today and they're really fantastic.
+>
+> Do you have time to chat this Thursday at 3 PM EDT around the design ideas?
+>
+> James
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20110620/0e4053f4/attachment.html>
+
+From michelled33 at gmail.com  Mon Jun 20 20:52:31 2011
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Mon, 20 Jun 2011 16:52:31 -0400
+Subject: Image Editor
+In-Reply-To: <BANLkTikSqGrczQ3zH2jEzUBXo2TC-dCC5A@mail.gmail.com>
+References: <BANLkTin=pHBN1cwtbf8+kqy7H7+LLazkiA@mail.gmail.com>
+	<33CF8328-1F84-4BB0-8521-2EF6A2B2085F@gmail.com>
+	<BANLkTi=gmvJgcvnr3WLvUTuyTaCL=8fxgA@mail.gmail.com>
+	<BANLkTikSqGrczQ3zH2jEzUBXo2TC-dCC5A@mail.gmail.com>
+Message-ID: <4AE8A95B-42F6-4583-A340-173C5B9F37E1@gmail.com>
+
+Fine for me too.
+
+Michelle
+
+On 2011-06-20, at 4:30 PM, Pulkit Goyal wrote:
+
+> Hi,
+> 
+> That works for me. 
+> 
+> --
+> Regards
+> Pulkit
+> 
+> 
+> On Mon, Jun 20, 2011 at 9:48 PM, James William Yoon <jyoon at ocad.ca> wrote:
+> Hi Michelle and Pulkit,
+> 
+> Joanna's been working on some wireframes for Pulkit's GSOC image editor project with the three functions (crop, resize, tag). Jon and I got a sneak peak today and they're really fantastic.
+> 
+> Do you have time to chat this Thursday at 3 PM EDT around the design ideas?
+> 
+> James
+> 
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20110620/14ecaefe/attachment.html>
+
+From pulkit110 at gmail.com  Tue Jun 21 14:20:04 2011
+From: pulkit110 at gmail.com (Pulkit Goyal)
+Date: Tue, 21 Jun 2011 16:20:04 +0200
+Subject: GSoC Image Editor Project
+Message-ID: <BANLkTinO+1i3Rq0q_KeOhv6g4AszgSkbTA@mail.gmail.com>
+
+Hello,
+
+I have been working on building an ImageEditor component for Fluid project
+as a part of my Google Summer of Code project . For now, it supports basic
+image editing functions like resize, crop and tag. The code for imageEditor
+can be found on github <https://github.com/pulkit110/ImageEditor>. It also
+depends on two more components, CropperUI
+<https://github.com/pulkit110/CropperUI>and
+TaggerUI<https://github.com/pulkit110/TaggerUI>
+.
+
+To deploy the Image Editor, follow the following steps:
+
+1. Get the fluid infusion source from
+https://github.com/fluid-project/infusion
+2. Add imageEditor as a component to the infusion/src/webapp/components/
+directory
+3. Get CropperUI and TaggerUI code and add them to the
+infusion/src/webapp/components/
+directory as well.
+4. Deploy on web server.
+5. The demo page is ImageEditor/html/ImageEditorDemo.html
+
+
+There are a few bugs currently with imageEditor and I hope to fix them as
+soon as possible. I will be glad to hear suggestions and comments on the
+project.
+
+Thanks.
+
+ --
+Regards
+Pulkit Goyal
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20110621/5d65c9c7/attachment.html>
+
+From hvalles at ocad.ca  Wed Jun 22 18:55:02 2011
+From: hvalles at ocad.ca (Valles, Heidi)
+Date: Wed, 22 Jun 2011 14:55:02 -0400
+Subject: linearizing components
+Message-ID: <3D74BF68-38A4-4889-8552-B4CA83746E4E@ocad.ca>
+
+hi folks,
+
+In our last dev meeting we talked about how our components should be "UI Option-able" - i.e. the changes one can make to a layout via UIO shouldn't break our components.
+
+I went through and checked out how they did with linearizing and these were my findings. Some stuff breaks (uploader, progress) and some stuff is fine. Thoughts on this issue for 1.4?
+
+best,
+heidi
+
+
+
+Layout Reorderer
+expected: 
+	-one column
+	-locked items moved to very top
+	-rest of items behave like list reorderer
+actual: 
+	-one column
+	-locked items scattered throughout
+	-unable to reorder via kb because first tab-able element is between two locked items
+	-some strange limitations on what items can move where - perhaps because of locked items
+	
+List Reorderer
+	-no change, works fine
+	
+Grid Reorderer
+expected:
+	-a row would become a column, first row/second/third on top of each other
+actual:
+	-grid changes into one vertical row
+	-item size gets smaller
+	-reordering works fine
+	
+Image Reorderer
+expected
+	-one column
+	-label below image
+actual:
+	-all the images get huge (100% width)
+	-image label background is very small, white text illegible
+	-some strange limitations on what can move where (can put some images right to top, but not all)
+	
+Simple Inline Edit
+expected:
+	-no change
+actual: 
+	-padding for bg image of pencil is removed so pencil under text
+	-works fine
+	
+Pager
+expected:
+	-page numbers in column
+actual:
+	-works fine, just hover tool tip is now in wrong spot (under number, but should be to the right of it)
+	
+Uploader
+expected:
+	-table remain as is
+	-buttons aligned left
+actual:
+	-table width not quite right
+	-browse/add more button no longer works
+	-upload works well
+	
+Progress
+expected:
+	-green box contents to align left
+actual:
+	-add fss-layout.css to header
+	-width of contents goes outside black container
+	-progress bar fills immediately (ie. broken)
+	
+UIO
+-tweaked w/ custom linearizing styles, looks good
+-sliders un-linearized, heights of things set to auto
+
+Rich Inline Edit
+expected:
+	-no change except align buttons left?
+actual:
+	-ck editor's buttons become a column
+	-tiny's stay as a table (better) but are spread out strangely
+	
+
+From obara.justin at gmail.com  Wed Jun 22 20:55:10 2011
+From: obara.justin at gmail.com (Justin Obara)
+Date: Wed, 22 Jun 2011 16:55:10 -0400
+Subject: proposed browser support for Infusion 1.4
+Message-ID: <5294B4C4-8032-462B-B5A2-B100EC6A94B0@gmail.com>
+
+Traditionally Infusion has followed yahoo's a-grade support, for out browser support. We're in a bit of an odd situation at this point. We're nearing a release. Yahoo has yet to update to update their a-grade support this year, but promise to some time in Q2. Mozilla just released Firefox 5 which is set to replace Firefox 4.
+
+It seems like we'll have to diverge from Yahoo's a-grade browser support, at least for one release. Here's an example of the proposed new browser support.
+
+Chrome - latest (Win XP)
+Firefox 5 (Win XP, Win 7, Mac OS 10.6)
+Firefox 3.6 (Win XP)
+IE 9 (Win 7)
+IE 8 (Win XP, Win 7)
+IE 7 (Win XP)
+IE 6 (Win XP)
+Safari (Mac OS 10.6)
+
+Infusion's current browser support can be seen on the wiki:
+http://wiki.fluidproject.org/display/fluid/Browser+Support
+
+Please let us know what you think about this proposal and cast your vote.
+
+Thanks
+Justin
+
+From obara.justin at gmail.com  Wed Jun 22 23:37:28 2011
+From: obara.justin at gmail.com (Justin Obara)
+Date: Wed, 22 Jun 2011 19:37:28 -0400
+Subject: github for mac
+Message-ID: <35D5F89F-32D5-44FC-8DC2-2D457A6EEF1C@gmail.com>
+
+github has just released a mac client which provides a nice gui interface for using git on your mac.
+
+https://github.com/blog/878-announcing-github-for-mac
+
+Thanks
+Justin
+
+From jyoon at ocad.ca  Thu Jun 23 11:43:48 2011
+From: jyoon at ocad.ca (James William Yoon)
+Date: Thu, 23 Jun 2011 07:43:48 -0400
+Subject: GitHub client for Mac
+Message-ID: <BANLkTimGdpbEQxTu7yF8QmohfXzOTdbDcg@mail.gmail.com>
+
+Hi all,
+
+In case folks haven't already heard, GitHub released a Mac-only client
+yesterday: http://mac.github.com
+
+Cheers,
+James
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20110623/a712abd4/attachment.html>
+
+From jyoon at ocad.ca  Thu Jun 23 11:44:53 2011
+From: jyoon at ocad.ca (James William Yoon)
+Date: Thu, 23 Jun 2011 07:44:53 -0400
+Subject: GitHub client for Mac
+In-Reply-To: <BANLkTimGdpbEQxTu7yF8QmohfXzOTdbDcg@mail.gmail.com>
+References: <BANLkTimGdpbEQxTu7yF8QmohfXzOTdbDcg@mail.gmail.com>
+Message-ID: <BANLkTim=RKJjGipQtTHt+hoso0fJcjt3mg@mail.gmail.com>
+
+Woops, just saw Justin's email about it from last night, :)
+
+On Thu, Jun 23, 2011 at 7:43 AM, James William Yoon <jyoon at ocad.ca> wrote:
+
+> Hi all,
+>
+> In case folks haven't already heard, GitHub released a Mac-only client
+> yesterday: http://mac.github.com
+>
+> Cheers,
+> James
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20110623/6a25995f/attachment.html>
+
+From acheetham at ocad.ca  Thu Jun 23 14:59:51 2011
+From: acheetham at ocad.ca (Cheetham, Anastasia)
+Date: Thu, 23 Jun 2011 14:59:51 +0000
+Subject: Docs Sprint Planning
+Message-ID: <87C1BB15-6F22-4787-B7D3-8E1A6B16CAEE@ocad.ca>
+
+
+Come one, come all! Take a break from coding and flex your writing muscles!
+
+Since our first two Infusion Docs Sprints were such a success, we will be holding another one in preparation for the 1.4 release. Writing about Infusion is a great way to solidify and expand your knowledge of the Framework and components, so: Join us, contribute to the community, and learn something along the way!
+
+This will be a two-day Docs Sprint immediately following our week of testing, before we actually cut and release. As before, coordination will be in the channel.
+
+I've started a planning page on the wiki, at:
+
+    http://wiki.fluidproject.org/display/fluid/Docs+Sprint+June+2011
+
+This page lists topics we need written and suggestions for who might be able to contribute to them. Please have a look, and if you have any further suggestions, comments or ideas, please add them. I will be continuing to update this page as the sprint draws nearer.
+
+The specific dates of the Sprint will be determined by the dates of code freeze and testing. I'll let you know as soon as I know.
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocad.ca            Inclusive Design Institute
+                                        OCAD University
+
+
+
+From michelled33 at gmail.com  Fri Jun 24 13:45:20 2011
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Fri, 24 Jun 2011 09:45:20 -0400
+Subject: proposed browser support for Infusion 1.4
+In-Reply-To: <5294B4C4-8032-462B-B5A2-B100EC6A94B0@gmail.com>
+References: <5294B4C4-8032-462B-B5A2-B100EC6A94B0@gmail.com>
+Message-ID: <8976A44A-71B9-4BEB-9C8E-DA2B4F5946E6@gmail.com>
+
+This looks good to me. The only thing I'm wondering if whether we can downgrade our support of IE 6. The number of versions of IE that we are supporting is going to lead to a longer and longer QA cycle. Is there a way we can get some numbers on whether or not our users are using IE6?
+
+Michelle
+
+
+On 2011-06-22, at 4:55 PM, Justin Obara wrote:
+
+> Traditionally Infusion has followed yahoo's a-grade support, for out browser support. We're in a bit of an odd situation at this point. We're nearing a release. Yahoo has yet to update to update their a-grade support this year, but promise to some time in Q2. Mozilla just released Firefox 5 which is set to replace Firefox 4.
+> 
+> It seems like we'll have to diverge from Yahoo's a-grade browser support, at least for one release. Here's an example of the proposed new browser support.
+> 
+> Chrome - latest (Win XP)
+> Firefox 5 (Win XP, Win 7, Mac OS 10.6)
+> Firefox 3.6 (Win XP)
+> IE 9 (Win 7)
+> IE 8 (Win XP, Win 7)
+> IE 7 (Win XP)
+> IE 6 (Win XP)
+> Safari (Mac OS 10.6)
+> 
+> Infusion's current browser support can be seen on the wiki:
+> http://wiki.fluidproject.org/display/fluid/Browser+Support
+> 
+> Please let us know what you think about this proposal and cast your vote.
+> 
+> Thanks
+> Justin
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://fluidproject.org/mailman/listinfo/fluid-work
+
+------------------------------------------------------
+Michelle D'Souza
+Inclusive Software Developer Researcher
+Inclusive Design Research Centre
+
+
+
+From obara.justin at gmail.com  Fri Jun 24 13:52:53 2011
+From: obara.justin at gmail.com (Justin Obara)
+Date: Fri, 24 Jun 2011 09:52:53 -0400
+Subject: proposed browser support for Infusion 1.4
+In-Reply-To: <8976A44A-71B9-4BEB-9C8E-DA2B4F5946E6@gmail.com>
+References: <5294B4C4-8032-462B-B5A2-B100EC6A94B0@gmail.com>
+	<8976A44A-71B9-4BEB-9C8E-DA2B4F5946E6@gmail.com>
+Message-ID: <1B71A763-4B82-442B-A9F9-8EC7306E1B34@gmail.com>
+
+That's a good point Michelle. Here's Microsoft's stats on IE6 so far http://www.theie6countdown.com/default.aspx
+
+Thanks
+Justin
+
+On 2011-06-24, at 9:45 AM, Michelle D'Souza wrote:
+
+> This looks good to me. The only thing I'm wondering if whether we can downgrade our support of IE 6. The number of versions of IE that we are supporting is going to lead to a longer and longer QA cycle. Is there a way we can get some numbers on whether or not our users are using IE6?
+> 
+> Michelle
+> 
+> 
+> On 2011-06-22, at 4:55 PM, Justin Obara wrote:
+> 
+>> Traditionally Infusion has followed yahoo's a-grade support, for out browser support. We're in a bit of an odd situation at this point. We're nearing a release. Yahoo has yet to update to update their a-grade support this year, but promise to some time in Q2. Mozilla just released Firefox 5 which is set to replace Firefox 4.
+>> 
+>> It seems like we'll have to diverge from Yahoo's a-grade browser support, at least for one release. Here's an example of the proposed new browser support.
+>> 
+>> Chrome - latest (Win XP)
+>> Firefox 5 (Win XP, Win 7, Mac OS 10.6)
+>> Firefox 3.6 (Win XP)
+>> IE 9 (Win 7)
+>> IE 8 (Win XP, Win 7)
+>> IE 7 (Win XP)
+>> IE 6 (Win XP)
+>> Safari (Mac OS 10.6)
+>> 
+>> Infusion's current browser support can be seen on the wiki:
+>> http://wiki.fluidproject.org/display/fluid/Browser+Support
+>> 
+>> Please let us know what you think about this proposal and cast your vote.
+>> 
+>> Thanks
+>> Justin
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at fluidproject.org
+>> To unsubscribe, change settings or access archives,
+>> see http://fluidproject.org/mailman/listinfo/fluid-work
+> 
+> ------------------------------------------------------
+> Michelle D'Souza
+> Inclusive Software Developer Researcher
+> Inclusive Design Research Centre
+> 
+
+
+
+From jhung at ocad.ca  Fri Jun 24 16:28:46 2011
+From: jhung at ocad.ca (Jonathan Hung)
+Date: Fri, 24 Jun 2011 12:28:46 -0400
+Subject: Image Editor
+In-Reply-To: <BANLkTik7oF2J0_tNh=uV+VEghK+jm4fVMQ@mail.gmail.com>
+References: <BANLkTin=pHBN1cwtbf8+kqy7H7+LLazkiA@mail.gmail.com>
+	<33CF8328-1F84-4BB0-8521-2EF6A2B2085F@gmail.com>
+	<BANLkTi=gmvJgcvnr3WLvUTuyTaCL=8fxgA@mail.gmail.com>
+	<BANLkTikSqGrczQ3zH2jEzUBXo2TC-dCC5A@mail.gmail.com>
+	<4AE8A95B-42F6-4583-A340-173C5B9F37E1@gmail.com>
+	<BANLkTinkXVB6LwKuPkqr43pAzrv6iCFgzA@mail.gmail.com>
+	<BANLkTik7oF2J0_tNh=uV+VEghK+jm4fVMQ@mail.gmail.com>
+Message-ID: <BANLkTim6Y6=5UavfG16H-4J7724T7=yo=A@mail.gmail.com>
+
+Thanks Joanna!
+
+I've uploaded PNG versions and the original AI file here:
+http://wiki.fluidproject.org/display/fluid/Image+Editor+Design+-+Draft+1
+
+- Jonathan.
+---
+Jonathan Hung / jhung at ocad.ca <jhung.utoronto at gmail.com>
+IDRC - Interaction Designer / Researcher
+Tel: (416) 977-6000 x3959
+Fax: (416) 977-9844
+
+
+
+On Fri, Jun 24, 2011 at 10:44 AM, Joanna Vass <vass.joanna at gmail.com> wrote:
+
+> Here is the Illustrator file of the Image Editor designs:
+> http://dl.dropbox.com/u/23942114/imageeditor.ai
+> The updated version from our discussion yesterday is on the bottom row.
+> :)
+>
+> Joanna
+>
+>
+> On Thu, Jun 23, 2011 at 3:05 PM, Joanna Vass <vass.joanna at gmail.com>wrote:
+>
+>> I attached a pdf of the image editor design.
+>>
+>>
+>> On Mon, Jun 20, 2011 at 4:52 PM, Michelle D'Souza <michelled33 at gmail.com>wrote:
+>>
+>>> Fine for me too.
+>>>
+>>> Michelle
+>>>
+>>> On 2011-06-20, at 4:30 PM, Pulkit Goyal wrote:
+>>>
+>>> Hi,
+>>>
+>>> That works for me.
+>>>
+>>> --
+>>> Regards
+>>> Pulkit
+>>>
+>>>
+>>> On Mon, Jun 20, 2011 at 9:48 PM, James William Yoon <jyoon at ocad.ca>wrote:
+>>>
+>>>> Hi Michelle and Pulkit,
+>>>>
+>>>> Joanna's been working on some wireframes for Pulkit's GSOC image editor
+>>>> project with the three functions (crop, resize, tag). Jon and I got a sneak
+>>>> peak today and they're really fantastic.
+>>>>
+>>>> Do you have time to chat this Thursday at 3 PM EDT around the design
+>>>> ideas?
+>>>>
+>>>> James
+>>>>
+>>>
+>>>
+>>>
+>>>
+>>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20110624/dee32b98/attachment.html>
+
+From colinbdclark at gmail.com  Fri Jun 24 16:55:01 2011
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Fri, 24 Jun 2011 12:55:01 -0400
+Subject: proposed browser support for Infusion 1.4
+In-Reply-To: <1B71A763-4B82-442B-A9F9-8EC7306E1B34@gmail.com>
+References: <5294B4C4-8032-462B-B5A2-B100EC6A94B0@gmail.com>
+	<8976A44A-71B9-4BEB-9C8E-DA2B4F5946E6@gmail.com>
+	<1B71A763-4B82-442B-A9F9-8EC7306E1B34@gmail.com>
+Message-ID: <62D09EF8-CB8D-4D4C-9555-95704371D616@gmail.com>
+
++1 for the browser support list Justin proposed.
+
+As much as it pains me, I'm still a -1 for dropping IE6 until its market share drops in corporate and edu environments a bit more. I wonder, though, if there is an opportunity to let IE7 go?
+
+Colin
+
+On 2011-06-24, at 9:52 AM, Justin Obara wrote:
+
+> That's a good point Michelle. Here's Microsoft's stats on IE6 so far http://www.theie6countdown.com/default.aspx
+> 
+> Thanks
+> Justin
+> 
+> On 2011-06-24, at 9:45 AM, Michelle D'Souza wrote:
+> 
+>> This looks good to me. The only thing I'm wondering if whether we can downgrade our support of IE 6. The number of versions of IE that we are supporting is going to lead to a longer and longer QA cycle. Is there a way we can get some numbers on whether or not our users are using IE6?
+>> 
+>> Michelle
+>> 
+>> 
+>> On 2011-06-22, at 4:55 PM, Justin Obara wrote:
+>> 
+>>> Traditionally Infusion has followed yahoo's a-grade support, for out browser support. We're in a bit of an odd situation at this point. We're nearing a release. Yahoo has yet to update to update their a-grade support this year, but promise to some time in Q2. Mozilla just released Firefox 5 which is set to replace Firefox 4.
+>>> 
+>>> It seems like we'll have to diverge from Yahoo's a-grade browser support, at least for one release. Here's an example of the proposed new browser support.
+>>> 
+>>> Chrome - latest (Win XP)
+>>> Firefox 5 (Win XP, Win 7, Mac OS 10.6)
+>>> Firefox 3.6 (Win XP)
+>>> IE 9 (Win 7)
+>>> IE 8 (Win XP, Win 7)
+>>> IE 7 (Win XP)
+>>> IE 6 (Win XP)
+>>> Safari (Mac OS 10.6)
+>>> 
+>>> Infusion's current browser support can be seen on the wiki:
+>>> http://wiki.fluidproject.org/display/fluid/Browser+Support
+>>> 
+>>> Please let us know what you think about this proposal and cast your vote.
+>>> 
+>>> Thanks
+>>> Justin
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at fluidproject.org
+>>> To unsubscribe, change settings or access archives,
+>>> see http://fluidproject.org/mailman/listinfo/fluid-work
+>> 
+>> ------------------------------------------------------
+>> Michelle D'Souza
+>> Inclusive Software Developer Researcher
+>> Inclusive Design Research Centre
+>> 
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://fluidproject.org/mailman/listinfo/fluid-work
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+http://fluidproject.org
+
+
+
+From eli at media.berkeley.edu  Sat Jun 25 00:19:43 2011
+From: eli at media.berkeley.edu (Eli Cochran)
+Date: Sat, 25 Jun 2011 08:19:43 +0800
+Subject: proposed browser support for Infusion 1.4
+In-Reply-To: <62D09EF8-CB8D-4D4C-9555-95704371D616@gmail.com>
+References: <5294B4C4-8032-462B-B5A2-B100EC6A94B0@gmail.com>
+	<8976A44A-71B9-4BEB-9C8E-DA2B4F5946E6@gmail.com>
+	<1B71A763-4B82-442B-A9F9-8EC7306E1B34@gmail.com>
+	<62D09EF8-CB8D-4D4C-9555-95704371D616@gmail.com>
+Message-ID: <0B68487A-025C-4845-AB3E-C1BD8BC25548@media.berkeley.edu>
+
+Just a point if info. For the Sakai OAE product, Sakai is dropping IE6 and 7 support. 
+
+Sent from my iPhone
+Please excuse any spelling errors and the brevity of my reply. 
+
+On Jun 25, 2011, at 12:55 AM, Colin Clark <colinbdclark at gmail.com> wrote:
+
+> +1 for the browser support list Justin proposed.
+> 
+> As much as it pains me, I'm still a -1 for dropping IE6 until its market share drops in corporate and edu environments a bit more. I wonder, though, if there is an opportunity to let IE7 go?
+> 
+> Colin
+> 
+> On 2011-06-24, at 9:52 AM, Justin Obara wrote:
+> 
+>> That's a good point Michelle. Here's Microsoft's stats on IE6 so far http://www.theie6countdown.com/default.aspx
+>> 
+>> Thanks
+>> Justin
+>> 
+>> On 2011-06-24, at 9:45 AM, Michelle D'Souza wrote:
+>> 
+>>> This looks good to me. The only thing I'm wondering if whether we can downgrade our support of IE 6. The number of versions of IE that we are supporting is going to lead to a longer and longer QA cycle. Is there a way we can get some numbers on whether or not our users are using IE6?
+>>> 
+>>> Michelle
+>>> 
+>>> 
+>>> On 2011-06-22, at 4:55 PM, Justin Obara wrote:
+>>> 
+>>>> Traditionally Infusion has followed yahoo's a-grade support, for out browser support. We're in a bit of an odd situation at this point. We're nearing a release. Yahoo has yet to update to update their a-grade support this year, but promise to some time in Q2. Mozilla just released Firefox 5 which is set to replace Firefox 4.
+>>>> 
+>>>> It seems like we'll have to diverge from Yahoo's a-grade browser support, at least for one release. Here's an example of the proposed new browser support.
+>>>> 
+>>>> Chrome - latest (Win XP)
+>>>> Firefox 5 (Win XP, Win 7, Mac OS 10.6)
+>>>> Firefox 3.6 (Win XP)
+>>>> IE 9 (Win 7)
+>>>> IE 8 (Win XP, Win 7)
+>>>> IE 7 (Win XP)
+>>>> IE 6 (Win XP)
+>>>> Safari (Mac OS 10.6)
+>>>> 
+>>>> Infusion's current browser support can be seen on the wiki:
+>>>> http://wiki.fluidproject.org/display/fluid/Browser+Support
+>>>> 
+>>>> Please let us know what you think about this proposal and cast your vote.
+>>>> 
+>>>> Thanks
+>>>> Justin
+>>>> _______________________________________________________
+>>>> fluid-work mailing list - fluid-work at fluidproject.org
+>>>> To unsubscribe, change settings or access archives,
+>>>> see http://fluidproject.org/mailman/listinfo/fluid-work
+>>> 
+>>> ------------------------------------------------------
+>>> Michelle D'Souza
+>>> Inclusive Software Developer Researcher
+>>> Inclusive Design Research Centre
+>>> 
+>> 
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at fluidproject.org
+>> To unsubscribe, change settings or access archives,
+>> see http://fluidproject.org/mailman/listinfo/fluid-work
+> 
+> ---
+> Colin Clark
+> Technical Lead, Fluid Project
+> http://fluidproject.org
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://fluidproject.org/mailman/listinfo/fluid-work
+
+
+From huslage at gmail.com  Mon Jun 27 15:34:52 2011
+From: huslage at gmail.com (Aaron Huslage)
+Date: Mon, 27 Jun 2011 11:34:52 -0400
+Subject: Mail server outage Thursday June 30, 6PM EDT
+Message-ID: <BANLkTimWNsmDwOZv-bXks4vRkf2LqEmj-g@mail.gmail.com>
+
+Hi Everyone,
+
+I'll be moving the mailing lists around on Thursday, June 30 at 6PM EDT.
+This will necessitate a 2 hour outage of our mail servers to make sure the
+move goes smoothly. No mail will be lost and all inbound mail should queue
+on its originating servers to be delivered once the outage is over.
+
+If you require more detail, drop me a message and I'll be happy to talk.
+
+Cheers,
+Aaron
+
+-- 
+Aaron Huslage
+http://blog.hact.net
+IM: AIM - ahuslage; Yahoo - ahuslage; MSN - huslage at gmail.com; GTalk -
+huslage at gmail.com; Skype - huslage
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20110627/28e1350d/attachment.html>
+
+From acheetham at ocad.ca  Wed Jun 29 21:17:33 2011
+From: acheetham at ocad.ca (Cheetham, Anastasia)
+Date: Wed, 29 Jun 2011 21:17:33 +0000
+Subject: When is a subcomponent not a subcomponent?
+Message-ID: <9B1624A8-6126-4BDD-8D01-D6409A42F45D@ocad.ca>
+
+
+I'm working out how to document an IoC-ified component ? in particular, how to communicate the various "things" that need to be or can be configured. I'm looking for input on what terminology to use to refer to these "things" in the user-facing API documentation.
+
+For example, in UI Options:
+
+1) "fluid.uiOptionsTemplateLoader" is something that integrators will most likely need to configure: It identifies the path(s) to the various templates.
+2) The "fluid.textfieldSlider"s have selectors that integrators need to know about, so that they can either use the defaults or override them.
+
+The issue is this: These two things are NOT technically subcomponents of anything:
+- #1 is an expander of an expander of a resource of a subcomponent.
+- #2 is a decorator on the renderer component tree of a subcomponent.
+
+I'm sure this issue will come up to some degree in most of the components we IoC-ify.
+
+Would it be unacceptably dishonest to simply refer to these (and similar things that integrators need configure) as "Configurable Subcomponents" in the user-facing API documentation? What do people think? Pros? Cons? Other suggestions?
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocad.ca            Inclusive Design Institute
+                                        OCAD University
+
+
+

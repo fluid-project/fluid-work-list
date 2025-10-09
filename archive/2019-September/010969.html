@@ -1,0 +1,99 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Potential options for addressing FLUID-6359: Make the dist directory self contained
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Potential%20options%20for%20addressing%20FLUID-6359%3A%20Make%20the%20dist%20directory%0A%20self%20contained&In-Reply-To=%3C3FA641BD-5FE1-4224-A220-8F80BF3488FC%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   
+   <LINK REL="Next"  HREF="010978.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Potential options for addressing FLUID-6359: Make the dist directory self contained</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Potential%20options%20for%20addressing%20FLUID-6359%3A%20Make%20the%20dist%20directory%0A%20self%20contained&In-Reply-To=%3C3FA641BD-5FE1-4224-A220-8F80BF3488FC%40gmail.com%3E"
+       TITLE="Potential options for addressing FLUID-6359: Make the dist directory self contained">obara.justin at gmail.com
+       </A><BR>
+    <I>Fri Sep  6 13:43:32 UTC 2019</I>
+    <P><UL>
+        
+        <LI>Next message: <A HREF="010978.html">Potential options for addressing FLUID-6359: Make the dist directory self contained
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10969">[ date ]</a>
+              <a href="thread.html#10969">[ thread ]</a>
+              <a href="subject.html#10969">[ subject ]</a>
+              <a href="author.html#10969">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>We&#8217;ve been moving towards recommending NPM for pulling Infusion into web based projects. It simplifies the process of version tracking, updating, sourcing the latest or specific dev releases, and includes many common custom builds. However, the dist directory has not contained all of the resources required for use in web applications. Specifically things like HTML templates, JSON message bundles, and some CSS were not included in the dist/assets/ directory and needed to be referenced directly from src. 
+
+Earlier this year I filed FLUID-6359 &lt;<A HREF="https://issues.fluidproject.org/browse/FLUID-6359">https://issues.fluidproject.org/browse/FLUID-6359</A>&gt; and have been tracking various options for addressing the issue of missing resources in dist/assets/. Today I&#8217;ve published a couple of dev releases from branches that take two approaches to solve the issue. I hope that you&#8217;ll take some time to test them out in your projects, let me know if there is anything missing or other bugs, and provide feedback on the approaches. For reference the current structure of the dist/ directory can be seen in the latest dev release 3.0.0-dev.20190905T163833Z.b024bff87 &lt;<A HREF="https://unpkg.com/browse/infusion@3.0.0-dev.20190905T163833Z.b024bff87/dist/">https://unpkg.com/browse/infusion@3.0.0-dev.20190905T163833Z.b024bff87/dist/</A>&gt;.
+
+
+Options 1: Copy resources to dist/assets/ retaining the tree structure from src/
+
+In Option 1, we copy over required resources from the src/ directory to dist/assets/; including the CSS, Images, Templates, Messages, and some JS files not included in any of the compiled builds. This option retains the tree structure from source. An example of the structure can be seen in the 3.0.0-dev.20190906T123329Z.e5ad6fbc6.FLUID-6359-src &lt;<A HREF="https://unpkg.com/browse/infusion@3.0.0-dev.20190906T123329Z.e5ad6fbc6.FLUID-6359-src/dist/">https://unpkg.com/browse/infusion@3.0.0-dev.20190906T123329Z.e5ad6fbc6.FLUID-6359-src/dist/</A>&gt; dev release.
+
+Benefits:
+Easier to find items if you already knew where they were in src/
+Retains structure so you know which files are associated
+Avoids potential collisions of files with the same name across components (currently do not have any name collisions)
+Because the structure is the same, there are no issues with relative URL paths in CSS files
+
+Disadvantages:
+Harder to see all of the files at a glance
+Harder to find individual files, especially if you don&#8217;t already know the structure
+Harder to write URL references of copy statements because of the added directory nesting
+
+
+Options 2: Copy resources to dist/assets/ grouped by type
+
+In Option 2, we copy over required resources from the src/ directory to dist/assets/ but regroup into directories based on their type. For example all CSS files are in dist/assets/css/. However, 3rd party resources will retain their tree structure and be put under dist/assets/lib/. We need to rewrite relative paths to lib resources in CSS, but the other resource were already, by convention, sourced from adjacent directories. An example of the structure can be seen in the 3.0.0-dev.20190906T123957Z.756c03fe5.FLUID-6359-collectedAssets &lt;<A HREF="https://unpkg.com/browse/infusion@3.0.0-dev.20190906T123957Z.756c03fe5.FLUID-6359-collectedAssets/dist/">https://unpkg.com/browse/infusion@3.0.0-dev.20190906T123957Z.756c03fe5.FLUID-6359-collectedAssets/dist/</A>&gt; dev release.
+
+Benefits:
+Easier to find items
+Easier for writing URLs and/or copy routines
+
+Disadvantages:
+Potential collisions of files with the same name across components (currently do not have any name collisions)
+Won&#8217;t necessarily know which files are related to which components; particularly the case for image files.
+Need to rewrite relative URLs to the lib/ directory in CSS files.
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20190906/a255d792/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20190906/a255d792/attachment.html</A>&gt;
+</PRE>
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	
+	<LI>Next message: <A HREF="010978.html">Potential options for addressing FLUID-6359: Make the dist directory self contained
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10969">[ date ]</a>
+              <a href="thread.html#10969">[ thread ]</a>
+              <a href="subject.html#10969">[ subject ]</a>
+              <a href="author.html#10969">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

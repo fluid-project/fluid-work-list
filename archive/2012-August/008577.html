@@ -1,0 +1,110 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> continued chat about demands resolution
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20continued%20chat%20about%20demands%20resolution&In-Reply-To=%3CC14459BC-6489-4326-AC49-F03F4CF927B7%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008576.html">
+   <LINK REL="Next"  HREF="008578.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>continued chat about demands resolution</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20continued%20chat%20about%20demands%20resolution&In-Reply-To=%3CC14459BC-6489-4326-AC49-F03F4CF927B7%40gmail.com%3E"
+       TITLE="continued chat about demands resolution">obara.justin at gmail.com
+       </A><BR>
+    <I>Thu Aug  9 20:17:51 UTC 2012</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008576.html">Fwd: Initial experiences with the UIO WordPress plugin&#8230;
+</A></li>
+        <LI>Next message: <A HREF="008578.html">continued chat about demands resolution
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8577">[ date ]</a>
+              <a href="thread.html#8577">[ thread ]</a>
+              <a href="subject.html#8577">[ subject ]</a>
+              <a href="author.html#8577">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Antranig,
+
+Sorry I didn't get a chance to finish up the conversation we started in the Channel yesterday about a problem I was having with getting my demands block to resolve.
+<A HREF="http://wiki.fluidproject.org/display/fluid/fluid-work+IRC+Logs-2012-08-08">http://wiki.fluidproject.org/display/fluid/fluid-work+IRC+Logs-2012-08-08</A>
+
+I've updated the code in my bitbucket repo, so you should be able to see the problem now.
+<A HREF="https://bitbucket.org/jobara/decapod-0.6-ui-iteration5">https://bitbucket.org/jobara/decapod-0.6-ui-iteration5</A>
+
+Specifically it's the demands block on line 67 - 85 of pdfExporterDemands.js that isn't running.
+<A HREF="https://bitbucket.org/jobara/decapod-0.6-ui-iteration5/src/2cae87392f07/components/exporter/js/pdfExporterDemands.js">https://bitbucket.org/jobara/decapod-0.6-ui-iteration5/src/2cae87392f07/components/exporter/js/pdfExporterDemands.js</A>
+
+As shown by these unit tests.
+<A HREF="https://bitbucket.org/jobara/decapod-0.6-ui-iteration5/src/2cae87392f07/tests/exporter/js/pdfExporterTests.js">https://bitbucket.org/jobara/decapod-0.6-ui-iteration5/src/2cae87392f07/tests/exporter/js/pdfExporterTests.js</A>
+
+
+Here's a tree representation of how I expect the components to be resolved. The () indicate the event they are created on or that they are created by the renderer. The {} indicate any specified priority.
+
+decapod.pdfExporter
+decapod.pdfExporter.eventBinder (afterFetchResources)
+decapod.dataSource 
+decapod.exportPoller 
+decapod.exportPoller.eventBinder {last}
+decapod.dataSource {first}
+decapod.exportInfo (afterFetchResources)
+decapod.pdfExportOptions (afterFetchResources)
+decapod.select (afterFetchResources)
+decapod.outputSettings (afterFetchResources)
+decapod.exportControls (onExportOptionsReady)
+decapod.exportControls.trigger (renderer)
+decapod.exportControls.progress (renderer)
+decapod.exportControls.complete (renderer)
+
+I also copied the IoC log from the unit test running. I've attached it to the e-mail as log.text.
+In both the expected tree above, and in the log, it appears that the context have all initialized. 
+Any suggestions on what could be going wrong would be greatly appreciated.
+
+Thanks for your help
+Justin
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120809/b49643bc/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120809/b49643bc/attachment.html</A>&gt;
+-------------- next part --------------
+An embedded and charset-unspecified text was scrubbed...
+Name: log.txt
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120809/b49643bc/attachment.txt">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120809/b49643bc/attachment.txt</A>&gt;
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120809/b49643bc/attachment-0001.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120809/b49643bc/attachment-0001.html</A>&gt;
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008576.html">Fwd: Initial experiences with the UIO WordPress plugin&#8230;
+</A></li>
+	<LI>Next message: <A HREF="008578.html">continued chat about demands resolution
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8577">[ date ]</a>
+              <a href="thread.html#8577">[ thread ]</a>
+              <a href="subject.html#8577">[ subject ]</a>
+              <a href="author.html#8577">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

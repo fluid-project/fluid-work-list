@@ -1,0 +1,197 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Architectural Issues around Text to Speech
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Architectural%20Issues%20around%20Text%20to%20Speech&In-Reply-To=%3CDB1B7133-63AD-4579-B078-BA97264918A4%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009144.html">
+   <LINK REL="Next"  HREF="009146.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Architectural Issues around Text to Speech</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Architectural%20Issues%20around%20Text%20to%20Speech&In-Reply-To=%3CDB1B7133-63AD-4579-B078-BA97264918A4%40gmail.com%3E"
+       TITLE="Architectural Issues around Text to Speech">obara.justin at gmail.com
+       </A><BR>
+    <I>Tue Aug  6 11:13:03 EDT 2013</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009144.html">IL Handbook: technical issues
+</A></li>
+        <LI>Next message: <A HREF="009146.html">Architectural Issues around Text to Speech
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9145">[ date ]</a>
+              <a href="thread.html#9145">[ thread ]</a>
+              <a href="subject.html#9145">[ subject ]</a>
+              <a href="author.html#9145">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>I ran into this on &quot;A List Apart&quot; last night. 
+<A HREF="http://www.barneyparker.com/world-simplest-html5-wysisyg-inline-editor/">http://www.barneyparker.com/world-simplest-html5-wysisyg-inline-editor/</A>
+
+Basically it outlines a lightweight HTML wysiwyg inline editor, using &quot;contenteditable&quot; and &quot;execCommand&quot;. I wonder if we could harness &quot;contenteditable&quot; as an easy and/or quick start at implementing the functionality designed for the Text to Speech enactor and widget?
+
+&quot;contenteditable&quot; has fairly wide browser support.
+<A HREF="http://caniuse.com/contenteditable">http://caniuse.com/contenteditable</A>
+
+Thanks
+Justin
+
+On 2013-04-29, at 6:53 PM, Antranig Basman &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">Antranig.Basman at colorado.edu</A>&gt; wrote:
+
+&gt;<i> Hi Justin, Johnny - I believe the approach described here, by the estimable Haverbeke, will carry us a long way to a working implementation of arbitrary selectable text - as well as lighting the way forward to our general content authouring work in some upcoming project. The idea is to constantly maintain a hidden textarea node whose contents are &quot;aligned&quot; with the real DOM, and use the selection events which are fired by this, whilst just cosmetically updating the real DOM. Many more details here:
+</I>&gt;<i> 
+</I>&gt;<i> <A HREF="http://marijnhaverbeke.nl/blog/browser-input-reading.html">http://marijnhaverbeke.nl/blog/browser-input-reading.html</A>
+</I>&gt;<i> 
+</I>&gt;<i> Cheers,
+</I>&gt;<i> Antranig
+</I>&gt;<i> 
+</I>&gt;<i> On 19/04/2013 10:45, Johnny Taylor wrote:
+</I>&gt;&gt;<i> Justin,
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> &quot;How do we make a selection&quot; with the keyboard alone? That's a great question. My instinct is Shift &gt; arrow
+</I>&gt;&gt;<i> key, but how will it know where to start? Firefox allows a user to use the cursor key to navigate within
+</I>&gt;&gt;<i> pages. And using Shift &gt; arrow keys to select content as you use this key combo does work to select text.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> That's pretty powerful. Especially in this context. My question given this is could you mimic this behaviour
+</I>&gt;&gt;<i> programatically? To bring this feature to browsers that don't have this function? And turn it on when you
+</I>&gt;&gt;<i> enable the text to speech function in UIO?
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Not only would this be nice. I can't imagine another, more intuitive/ natural, way to do it.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Johnny
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> On 2013-04-19, at 10:39 AM, Justin Obara &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">obara.justin at gmail.com</A> &lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">obara.justin at gmail.com</A>&gt;&gt; wrote:
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Yesterday afternoon we started talking and tasking out the work for implementing the text-to-speech feature
+</I>&gt;&gt;<i> in UI options. The notes from that meeting are up on the wiki.
+</I>&gt;&gt;<i> <A HREF="http://wiki.fluidproject.org/display/fluid/UI+Options+Text+to+Speech+Tasking">http://wiki.fluidproject.org/display/fluid/UI+Options+Text+to+Speech+Tasking</A>
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> In looking through the designs, there are several architectural issues that have arisen. In the current
+</I>&gt;&gt;<i> designs, text-to-speech will read out the contents of a predesignated section on the page, likely the
+</I>&gt;&gt;<i> contents of the &lt;article&gt;. The user will be able to play and pause the reading, but also be able to select a
+</I>&gt;&gt;<i> portion of the text via, keyboard or mouse, to start reading from. This raises two high level questions.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i>  * How do we make a selection?
+</I>&gt;&gt;<i>  * How do we start reading from that selection?
+</I>&gt;&gt;<i>  * How do we know when a selection was made?
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> How do we make a selection?
+</I>&gt;&gt;<i> =======================
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Mouse:
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> This is straight forward, and should likely be supported on any system that supports a mouse.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Touch:
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> This is also likely handled by any current OS that supports touch.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Keyboard:
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> We should be able to make use of the browsers built in caret navigation. Although this may require the user
+</I>&gt;&gt;<i> to enable it in the browsers settings. Safari and chrome (tested on mac os x) seem to behave the same, in
+</I>&gt;&gt;<i> that you have to first double click on a word before you can use the keyboard to modify the selection.
+</I>&gt;&gt;<i> However, this interaction from Safari and Chrome is not ideal, as the user would still have to use the mouse
+</I>&gt;&gt;<i> to start the selection.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> <A HREF="http://hkitago.com/2009/03/safari-and-caret-browsing/">http://hkitago.com/2009/03/safari-and-caret-browsing/</A>
+</I>&gt;&gt;<i> <A HREF="http://windows.microsoft.com/en-CA/windows7/select-text-and-move-around-a-webpage-with-your-keyboard">http://windows.microsoft.com/en-CA/windows7/select-text-and-move-around-a-webpage-with-your-keyboard</A>
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> How do we start reading from a that selection?
+</I>&gt;&gt;<i> ====================================
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> This question was particularly nebulous. We would have to know what was selected, what DOM node that
+</I>&gt;&gt;<i> selection was from, and where in that DOM node the selection came from.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Example 1:
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> &lt;p&gt; A fool thinks himself to be wise, but*a &lt;strong&gt;wise* man&lt;/strong&gt; knows himself to be a fool.&lt;/p&gt;
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> In Example 1, suppose we select &quot;*a &lt;strong&gt;wise**&quot;. *There are at least two potential issues 1) starting in
+</I>&gt;&gt;<i> the middle of the DOM node, and 2) crossing DOM nodes.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Example 2:
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> &lt;p&gt; Give every man *thy* ear, but few thy voice. &lt;p&gt;
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> In Example 2, suppose we selected &quot;*thy*&quot;. Since the word &quot;thy&quot; is contained within the text for the node
+</I>&gt;&gt;<i> multiple times, how would we know which one was correct?
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> One possible would be to make use of window.getSelection(). This will provide us with a selection object
+</I>&gt;&gt;<i> that we can use to get the text selected as well as the node(s) that the selection starts and ends in. We
+</I>&gt;&gt;<i> should also be able to determine where in the DOM node the text  selection is, making it possible to
+</I>&gt;&gt;<i> distinguish between multiple occurrences of the same text.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> <A HREF="https://developer.mozilla.org/en/docs/DOM/Selection">https://developer.mozilla.org/en/docs/DOM/Selection</A>
+</I>&gt;&gt;<i> <A HREF="http://blogs.msdn.com/b/ie/archive/2010/05/11/dom-range.aspx">http://blogs.msdn.com/b/ie/archive/2010/05/11/dom-range.aspx</A>
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> There is a question of browser support, particularly for IE 8 and below, but we might be able to find a
+</I>&gt;&gt;<i> polyfil to help with that.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> <A HREF="http://www.quirksmode.org/dom/range_intro.html">http://www.quirksmode.org/dom/range_intro.html</A>
+</I>&gt;&gt;<i> <A HREF="http://code.google.com/p/rangy/">http://code.google.com/p/rangy/</A>
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> How do we know when a selection was made?
+</I>&gt;&gt;<i> ====================================
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> There doesn't seem to be any specific selection events that we could listen to. However we could probably
+</I>&gt;&gt;<i> use mouse presses, key presses and touch events to trigger a check of the selection object (see above).
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> <A HREF="http://stackoverflow.com/questions/2859985/event-on-html-selection">http://stackoverflow.com/questions/2859985/event-on-html-selection</A>
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Thanks
+</I>&gt;&gt;<i> Justin
+</I>&gt;&gt;<i> _______________________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A> &lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>&gt;
+</I>&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009144.html">IL Handbook: technical issues
+</A></li>
+	<LI>Next message: <A HREF="009146.html">Architectural Issues around Text to Speech
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9145">[ date ]</a>
+              <a href="thread.html#9145">[ thread ]</a>
+              <a href="subject.html#9145">[ subject ]</a>
+              <a href="author.html#9145">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

@@ -1,0 +1,3098 @@
+From tony at raisingthefloor.org  Thu Oct  1 09:46:04 2020
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Thu, 1 Oct 2020 11:46:04 +0200
+Subject: Stylesheet linting
+In-Reply-To: <F62BAF5D-7487-4332-983E-B3B2BF656BD1@gmail.com>
+References: <96D3A448-F2FB-461E-A3B6-258063A07E6A@ocadu.ca>
+ <37CE7291-279C-4A61-B670-58838809167A@ocadu.ca>
+ <899220C4-8F56-4124-BBB1-1E66794521A2@ocadu.ca>
+ <279370A1-B3A2-4514-99E2-60E372DFBE14@ocadu.ca>
+ <CAE9TW9C2dDk06APyzkmH6xnBZbhsFAwpik=FvtckyRvbvaWwGw@mail.gmail.com>
+ <F62BAF5D-7487-4332-983E-B3B2BF656BD1@gmail.com>
+Message-ID: <CAE9TW9DjLZG5NX_yFtpRZECFMQvZuhmktscV_4VqJBetX6irTQ@mail.gmail.com>
+
+Hi, Justin.
+
+It's an interesting idea, and would prepare us to explore things like
+migrating away from Grunt entirely, which myself and others have long
+talked about.
+
+However,  we don't just check things covered by ESlint.  We have four or
+five other tasks, and I'm not sure there are ESlint plugins to replace all
+of them.  I'd rather not support and have to reconcile two types of
+configuration if we can help it.
+
+For example, ESlint has rules about which files to include and exclude.
+Currently fluid-grunt-lint-all uses Grunt syntax for much of that, if we
+disallowed that for ESlint, do we still support it for everything else?  Do
+we come up with our own JSON configuration file for everything else?  Do we
+also support ESLint configuration within that file?
+
+Anyway, I think with a little discussion we can come up with answers to
+that and sketch out the work, then it's just a question of who can/should
+do it.  Can you start us out by creating a ticket?
+
+Cheers,
+
+
+Tony
+
+
+
+On Mon, 28 Sep 2020 at 13:42, Justin Obara <obara.justin at gmail.com> wrote:
+
+> Hi Tony,
+>
+> If it isn?t already possible, it might be easier for a user of
+> fluid-grunt-lint-all to be able to use the standard config files, e.g.
+> eslintrc.json to configure the settings of the various fluid-grunt-lint-all
+> plugins. IDEs can be setup to use these configuration files to provide
+> linting during coding/writing. Also, it may be clearer for those coming
+> into the project to understand what and where to find the configuration.
+>
+> Thanks
+> Justin
+>
+> On Sep 28, 2020, at 5:19 AM, Tony Atkins <tony at raisingthefloor.org> wrote:
+>
+> Hi, Cindy.
+>
+> When working on the plugin, I explicitly wanted to make sure that it was
+> possible to configure settings per project.  As an example, here is the
+> test fixture I use to confirm that I can pass a custom configuration option
+> to each of the tasks that fluid-grunt-lint-all currently handles:
+>
+>
+> https://github.com/fluid-project/fluid-grunt-lint-all/blob/master/tests-Gruntfile-options-override.js
+>
+> I would expect for any new tasks such as CSS linting to also provide the
+> ability to configure new options per project.
+>
+> Cheers,
+>
+>
+> Tony
+>
+> On Fri, 25 Sep 2020 at 15:23, Cindy Li <cli at ocadu.ca> wrote:
+>
+>> One thought is, it might be helpful if fluid-grunt-lint-all could be
+>> flexible enough to allow the overriding of configurations, ideally for all
+>> linting tools it uses.
+>>
+>> One example is, most of our projects uses 4 spaces as indentations but at
+>> least WeCount project uses tabs as indentations. The switch to tabs is to
+>> allow developers to define their own preferred mapping from a tab to spaces
+>> in their IDEs, for the inclusion purpose. ;)
+>>
+>> Extending from it, individual projects may have their own linting
+>> requirements for their own reasons. It would be nice if fluid-grunt-lint-all
+>> could accommodate varied configurations.
+>>
+>> Thanks.
+>>
+>> Cindy
+>>
+>> On Sep 25, 2020, at 8:52 AM, Ned Zimmerman <nzimmerman at ocadu.ca> wrote:
+>>
+>> Thanks, Cindy. Having worked with the stylelint configuration on We
+>> Count, what are your thoughts? Are there any changes you'd recommend?
+>>
+>> Cheers,
+>> Ned
+>> ?
+>> Ned Zimmerman (he/him)
+>> Senior Inclusive Developer
+>> Inclusive Design Research Centre, OCAD University
+>> https://idrc.ocadu.ca
+>>
+>> ?On 2020-09-25, 9:26 AM, "Cindy Li" <cli at ocadu.ca> wrote:
+>>
+>>    Great idea. +1
+>>
+>> On Sep 24, 2020, at 10:42 AM, Ned Zimmerman <nzimmerman at ocadu.ca> wrote:
+>>
+>> Hi all,
+>>
+>> I wanted to propose that we create a shareable Stylelint configuration
+>> for Fluid projects along the lines of eslint-config-fluid. This could be
+>> added to fluid-grunt-lint-all and used as a starting point in various
+>> projects. Stylelint is currently in use in the new IDRC website and in the
+>> We Count website. I created a JIRA for this (FLUID-6555) and there are some
+>> relevant links there. Eager to hear others' thoughts on this and I'm happy
+>> to start working on it if it sounds like a good idea to others.?
+>>
+>> Cheers,
+>> Ned
+>> ?
+>> Ned Zimmerman (he/him)
+>> Senior Inclusive Developer
+>> Inclusive Design Research Centre, OCAD University
+>> https://idrc.ocadu.ca
+>>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>> To unsubscribe, change settings or access archives,
+>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>
+>>
+>>
+>>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>> To unsubscribe, change settings or access archives,
+>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201001/65b37992/attachment.html>
+
+From tony at raisingthefloor.org  Thu Oct  1 09:48:15 2020
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Thu, 1 Oct 2020 11:48:15 +0200
+Subject: Stylesheet linting
+In-Reply-To: <03825CD5-FEB2-4A9D-80C1-75DC8B38EF7D@ocadu.ca>
+References: <96D3A448-F2FB-461E-A3B6-258063A07E6A@ocadu.ca>
+ <37CE7291-279C-4A61-B670-58838809167A@ocadu.ca>
+ <899220C4-8F56-4124-BBB1-1E66794521A2@ocadu.ca>
+ <279370A1-B3A2-4514-99E2-60E372DFBE14@ocadu.ca>
+ <CAE9TW9C2dDk06APyzkmH6xnBZbhsFAwpik=FvtckyRvbvaWwGw@mail.gmail.com>
+ <03825CD5-FEB2-4A9D-80C1-75DC8B38EF7D@ocadu.ca>
+Message-ID: <CAE9TW9CJp2_VsW5hMsj0Z=dtimHJMxHNSwVvmVkNQ6STVur48g@mail.gmail.com>
+
+Hi, Cindy.
+
+I agree, and it probably wouldn't take much work to expand the README with
+a few examples, especially since there are handy examples of custom
+configuration in the tests.  Can you write that up?
+
+Cheers,
+
+
+Tony
+
+On Mon, 28 Sep 2020 at 15:03, Cindy Li <cli at ocadu.ca> wrote:
+
+> Thanks for the information, Tony. This is great.
+>
+> It will be really useful to document this feature in the
+> fluid-grunt-lint-all README.
+>
+> On Sep 28, 2020, at 5:19 AM, Tony Atkins <tony at raisingthefloor.org> wrote:
+>
+> Hi, Cindy.
+>
+> When working on the plugin, I explicitly wanted to make sure that it was
+> possible to configure settings per project.  As an example, here is the
+> test fixture I use to confirm that I can pass a custom configuration option
+> to each of the tasks that fluid-grunt-lint-all currently handles:
+>
+>
+> https://github.com/fluid-project/fluid-grunt-lint-all/blob/master/tests-Gruntfile-options-override.js
+>
+> I would expect for any new tasks such as CSS linting to also provide the
+> ability to configure new options per project.
+>
+> Cheers,
+>
+>
+> Tony
+>
+> On Fri, 25 Sep 2020 at 15:23, Cindy Li <cli at ocadu.ca> wrote:
+>
+>> One thought is, it might be helpful if fluid-grunt-lint-all could be
+>> flexible enough to allow the overriding of configurations, ideally for all
+>> linting tools it uses.
+>>
+>> One example is, most of our projects uses 4 spaces as indentations but at
+>> least WeCount project uses tabs as indentations. The switch to tabs is to
+>> allow developers to define their own preferred mapping from a tab to spaces
+>> in their IDEs, for the inclusion purpose. ;)
+>>
+>> Extending from it, individual projects may have their own linting
+>> requirements for their own reasons. It would be nice if fluid-grunt-lint-all
+>> could accommodate varied configurations.
+>>
+>> Thanks.
+>>
+>> Cindy
+>>
+>> On Sep 25, 2020, at 8:52 AM, Ned Zimmerman <nzimmerman at ocadu.ca> wrote:
+>>
+>> Thanks, Cindy. Having worked with the stylelint configuration on We
+>> Count, what are your thoughts? Are there any changes you'd recommend?
+>>
+>> Cheers,
+>> Ned
+>> ?
+>> Ned Zimmerman (he/him)
+>> Senior Inclusive Developer
+>> Inclusive Design Research Centre, OCAD University
+>> https://idrc.ocadu.ca
+>>
+>> ?On 2020-09-25, 9:26 AM, "Cindy Li" <cli at ocadu.ca> wrote:
+>>
+>>    Great idea. +1
+>>
+>> On Sep 24, 2020, at 10:42 AM, Ned Zimmerman <nzimmerman at ocadu.ca> wrote:
+>>
+>> Hi all,
+>>
+>> I wanted to propose that we create a shareable Stylelint configuration
+>> for Fluid projects along the lines of eslint-config-fluid. This could be
+>> added to fluid-grunt-lint-all and used as a starting point in various
+>> projects. Stylelint is currently in use in the new IDRC website and in the
+>> We Count website. I created a JIRA for this (FLUID-6555) and there are some
+>> relevant links there. Eager to hear others' thoughts on this and I'm happy
+>> to start working on it if it sounds like a good idea to others.?
+>>
+>> Cheers,
+>> Ned
+>> ?
+>> Ned Zimmerman (he/him)
+>> Senior Inclusive Developer
+>> Inclusive Design Research Centre, OCAD University
+>> https://idrc.ocadu.ca
+>>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>> To unsubscribe, change settings or access archives,
+>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>
+>>
+>>
+>>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>> To unsubscribe, change settings or access archives,
+>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201001/0dc34589/attachment.html>
+
+From obara.justin at gmail.com  Thu Oct  1 12:11:12 2020
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 1 Oct 2020 08:11:12 -0400
+Subject: Stylesheet linting
+In-Reply-To: <CAE9TW9DjLZG5NX_yFtpRZECFMQvZuhmktscV_4VqJBetX6irTQ@mail.gmail.com>
+References: <96D3A448-F2FB-461E-A3B6-258063A07E6A@ocadu.ca>
+ <37CE7291-279C-4A61-B670-58838809167A@ocadu.ca>
+ <899220C4-8F56-4124-BBB1-1E66794521A2@ocadu.ca>
+ <279370A1-B3A2-4514-99E2-60E372DFBE14@ocadu.ca>
+ <CAE9TW9C2dDk06APyzkmH6xnBZbhsFAwpik=FvtckyRvbvaWwGw@mail.gmail.com>
+ <F62BAF5D-7487-4332-983E-B3B2BF656BD1@gmail.com>
+ <CAE9TW9DjLZG5NX_yFtpRZECFMQvZuhmktscV_4VqJBetX6irTQ@mail.gmail.com>
+Message-ID: <F439FEA0-CD6D-4946-A184-D3B0EBC05FF4@gmail.com>
+
+Hi Tony,
+
+I?ve filed an issue ( https://github.com/fluid-project/fluid-grunt-lint-all/issues/16 <https://github.com/fluid-project/fluid-grunt-lint-all/issues/16> ).
+
+Thanks
+Justin
+
+> On Oct 1, 2020, at 5:46 AM, Tony Atkins <tony at raisingthefloor.org> wrote:
+> 
+> Hi, Justin.
+> 
+> It's an interesting idea, and would prepare us to explore things like migrating away from Grunt entirely, which myself and others have long talked about.
+> 
+> However,  we don't just check things covered by ESlint.  We have four or five other tasks, and I'm not sure there are ESlint plugins to replace all of them.  I'd rather not support and have to reconcile two types of configuration if we can help it.
+> 
+> For example, ESlint has rules about which files to include and exclude.  Currently fluid-grunt-lint-all uses Grunt syntax for much of that, if we disallowed that for ESlint, do we still support it for everything else?  Do we come up with our own JSON configuration file for everything else?  Do we also support ESLint configuration within that file?
+> 
+> Anyway, I think with a little discussion we can come up with answers to that and sketch out the work, then it's just a question of who can/should do it.  Can you start us out by creating a ticket?
+> 
+> Cheers,
+> 
+> 
+> Tony
+> 
+> 
+> 
+> On Mon, 28 Sep 2020 at 13:42, Justin Obara <obara.justin at gmail.com <mailto:obara.justin at gmail.com>> wrote:
+> Hi Tony,
+> 
+> If it isn?t already possible, it might be easier for a user of fluid-grunt-lint-all to be able to use the standard config files, e.g. eslintrc.json to configure the settings of the various fluid-grunt-lint-all plugins. IDEs can be setup to use these configuration files to provide linting during coding/writing. Also, it may be clearer for those coming into the project to understand what and where to find the configuration. 
+> 
+> Thanks
+> Justin
+> 
+>> On Sep 28, 2020, at 5:19 AM, Tony Atkins <tony at raisingthefloor.org <mailto:tony at raisingthefloor.org>> wrote:
+>> 
+>> Hi, Cindy.
+>> 
+>> When working on the plugin, I explicitly wanted to make sure that it was possible to configure settings per project.  As an example, here is the test fixture I use to confirm that I can pass a custom configuration option to each of the tasks that fluid-grunt-lint-all currently handles:
+>> 
+>> https://github.com/fluid-project/fluid-grunt-lint-all/blob/master/tests-Gruntfile-options-override.js <https://github.com/fluid-project/fluid-grunt-lint-all/blob/master/tests-Gruntfile-options-override.js>
+>> 
+>> I would expect for any new tasks such as CSS linting to also provide the ability to configure new options per project.
+>> 
+>> Cheers,
+>> 
+>> 
+>> Tony
+>> 
+>> On Fri, 25 Sep 2020 at 15:23, Cindy Li <cli at ocadu.ca <mailto:cli at ocadu.ca>> wrote:
+>> One thought is, it might be helpful if fluid-grunt-lint-all could be flexible enough to allow the overriding of configurations, ideally for all linting tools it uses.
+>> 
+>> One example is, most of our projects uses 4 spaces as indentations but at least WeCount project uses tabs as indentations. The switch to tabs is to allow developers to define their own preferred mapping from a tab to spaces in their IDEs, for the inclusion purpose. ;)
+>> 
+>> Extending from it, individual projects may have their own linting requirements for their own reasons. It would be nice if fluid-grunt-lint-all could accommodate varied configurations.
+>> 
+>> Thanks.
+>> 
+>> Cindy
+>> 
+>>> On Sep 25, 2020, at 8:52 AM, Ned Zimmerman <nzimmerman at ocadu.ca <mailto:nzimmerman at ocadu.ca>> wrote:
+>>> 
+>>> Thanks, Cindy. Having worked with the stylelint configuration on We Count, what are your thoughts? Are there any changes you'd recommend?
+>>> 
+>>> Cheers,
+>>> Ned
+>>> ?
+>>> Ned Zimmerman (he/him)
+>>> Senior Inclusive Developer
+>>> Inclusive Design Research Centre, OCAD University
+>>> https://idrc.ocadu.ca <https://idrc.ocadu.ca/>
+>>> 
+>>> ?On 2020-09-25, 9:26 AM, "Cindy Li" <cli at ocadu.ca <mailto:cli at ocadu.ca>> wrote:
+>>> 
+>>>    Great idea. +1
+>>> 
+>>>> On Sep 24, 2020, at 10:42 AM, Ned Zimmerman <nzimmerman at ocadu.ca <mailto:nzimmerman at ocadu.ca>> wrote:
+>>>> 
+>>>> Hi all,
+>>>> 
+>>>> I wanted to propose that we create a shareable Stylelint configuration for Fluid projects along the lines of eslint-config-fluid. This could be added to fluid-grunt-lint-all and used as a starting point in various projects. Stylelint is currently in use in the new IDRC website and in the We Count website. I created a JIRA for this (FLUID-6555) and there are some relevant links there. Eager to hear others' thoughts on this and I'm happy to start working on it if it sounds like a good idea to others.?
+>>>> 
+>>>> Cheers,
+>>>> Ned
+>>>> ?
+>>>> Ned Zimmerman (he/him)
+>>>> Senior Inclusive Developer
+>>>> Inclusive Design Research Centre, OCAD University
+>>>> https://idrc.ocadu.ca <https://idrc.ocadu.ca/>
+>>>> 
+>>>> _______________________________________________________
+>>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+>>>> To unsubscribe, change settings or access archives,
+>>>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+>>> 
+>>> 
+>> 
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+>> To unsubscribe, change settings or access archives,
+>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>_______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+>> To unsubscribe, change settings or access archives,
+>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201001/5d9ba4a8/attachment.html>
+
+From obara.justin at gmail.com  Thu Oct  1 12:30:10 2020
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 1 Oct 2020 08:30:10 -0400
+Subject: Fwd: Hacktoberfest related spam
+References: <YT1PR01MB36279B753E35542F2A44173DB8300@YT1PR01MB3627.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <21437555-A533-4F4A-8007-06FBA444EBAE@gmail.com>
+
+Hi everyone,
+
+Simon wrote up a detailed post about Hacktoberfest and dealing with related spam PRs. Please see below:
+
+Thanks
+Justin
+
+> 
+> Today is the start of October and the start of DigitalOcean's Hacktoberfest program.
+> 
+> The Inclusive Cities website repository has received its first spam pull request (https://github.com/inclusive-design/website-cities/pull/51/files). It's likely that other projects will also see spam PRs, particularly website repositories (CSS files seem to be a popular target).
+> 
+> In this email, I've written up a little about Hacktoberfest and how to report spam pull requests.
+> 
+> What is Hacktoberfest?
+> 
+> - https://hacktoberfest.digitalocean.com/
+> - DigitalOcean will send participants a t-shirt for making 4 pull requests against any GitHub repository during the month of October
+> 
+> Spam
+> 
+> - The intention of the program is to promote contributions to open source projects by offering a reward for making contributions
+> - Unfortunately, it is easy to attempt to game the program by making pull requests with insignificant changes as a PR does not have to be accepted to qualify, only that it be made
+> - Example spam PRs made against the WHATWG HTML spec working group website repo: https://github.com/whatwg/html/pulls?q=is%3Apr+is%3Aclosed+label%3Aspam
+> 
+> How to report spam
+> 
+> - From the Hacktoberfest FAQ:
+> 
+> "As a maintainer, how should I handle spam pull requests?
+> 
+> We dislike seeing spam pull requests just as much as you, so please give them an 'invalid' or 'spam' label and close them. Pull requests that contain a label with the word 'invalid' or 'spam' won?t be counted toward Hacktoberfest."
+> 
+> https://hacktoberfest.digitalocean.com/faq
+> 
+> Simon
+> 
+> --
+> Simon Bates
+> Senior Inclusive Developer
+> Inclusive Design Research Centre, OCAD University
+> https://idrc.ocadu.ca
+> 
+
+
+From cli at ocadu.ca  Thu Oct  1 21:18:36 2020
+From: cli at ocadu.ca (Cindy Li)
+Date: Thu, 1 Oct 2020 21:18:36 +0000
+Subject: Stylesheet linting
+In-Reply-To: <CAE9TW9CJp2_VsW5hMsj0Z=dtimHJMxHNSwVvmVkNQ6STVur48g@mail.gmail.com>
+References: <96D3A448-F2FB-461E-A3B6-258063A07E6A@ocadu.ca>
+ <37CE7291-279C-4A61-B670-58838809167A@ocadu.ca>
+ <899220C4-8F56-4124-BBB1-1E66794521A2@ocadu.ca>
+ <279370A1-B3A2-4514-99E2-60E372DFBE14@ocadu.ca>
+ <CAE9TW9C2dDk06APyzkmH6xnBZbhsFAwpik=FvtckyRvbvaWwGw@mail.gmail.com>
+ <03825CD5-FEB2-4A9D-80C1-75DC8B38EF7D@ocadu.ca>
+ <CAE9TW9CJp2_VsW5hMsj0Z=dtimHJMxHNSwVvmVkNQ6STVur48g@mail.gmail.com>
+Message-ID: <536FD4FD-5AED-4226-9F4F-B65E4AB913F2@ocadu.ca>
+
+Hi Tony, I issued a PR <https://github.com/fluid-project/fluid-grunt-lint-all/pull/17> to update the doc. Also added a couple of thoughts in the PR description. Please feel free to comment. Thanks.
+
+> On Oct 1, 2020, at 5:48 AM, Tony Atkins <tony at raisingthefloor.org> wrote:
+> 
+> Hi, Cindy. 
+> 
+> I agree, and it probably wouldn't take much work to expand the README with a few examples, especially since there are handy examples of custom configuration in the tests.  Can you write that up?
+> 
+> Cheers,
+> 
+> 
+> Tony
+> 
+> On Mon, 28 Sep 2020 at 15:03, Cindy Li <cli at ocadu.ca <mailto:cli at ocadu.ca>> wrote:
+> Thanks for the information, Tony. This is great.
+> 
+> It will be really useful to document this feature in the fluid-grunt-lint-all README.
+> 
+>> On Sep 28, 2020, at 5:19 AM, Tony Atkins <tony at raisingthefloor.org <mailto:tony at raisingthefloor.org>> wrote:
+>> 
+>> Hi, Cindy.
+>> 
+>> When working on the plugin, I explicitly wanted to make sure that it was possible to configure settings per project.  As an example, here is the test fixture I use to confirm that I can pass a custom configuration option to each of the tasks that fluid-grunt-lint-all currently handles:
+>> 
+>> https://github.com/fluid-project/fluid-grunt-lint-all/blob/master/tests-Gruntfile-options-override.js <https://github.com/fluid-project/fluid-grunt-lint-all/blob/master/tests-Gruntfile-options-override.js>
+>> 
+>> I would expect for any new tasks such as CSS linting to also provide the ability to configure new options per project.
+>> 
+>> Cheers,
+>> 
+>> 
+>> Tony
+>> 
+>> On Fri, 25 Sep 2020 at 15:23, Cindy Li <cli at ocadu.ca <mailto:cli at ocadu.ca>> wrote:
+>> One thought is, it might be helpful if fluid-grunt-lint-all could be flexible enough to allow the overriding of configurations, ideally for all linting tools it uses.
+>> 
+>> One example is, most of our projects uses 4 spaces as indentations but at least WeCount project uses tabs as indentations. The switch to tabs is to allow developers to define their own preferred mapping from a tab to spaces in their IDEs, for the inclusion purpose. ;)
+>> 
+>> Extending from it, individual projects may have their own linting requirements for their own reasons. It would be nice if fluid-grunt-lint-all could accommodate varied configurations.
+>> 
+>> Thanks.
+>> 
+>> Cindy
+>> 
+>>> On Sep 25, 2020, at 8:52 AM, Ned Zimmerman <nzimmerman at ocadu.ca <mailto:nzimmerman at ocadu.ca>> wrote:
+>>> 
+>>> Thanks, Cindy. Having worked with the stylelint configuration on We Count, what are your thoughts? Are there any changes you'd recommend?
+>>> 
+>>> Cheers,
+>>> Ned
+>>> ?
+>>> Ned Zimmerman (he/him)
+>>> Senior Inclusive Developer
+>>> Inclusive Design Research Centre, OCAD University
+>>> https://idrc.ocadu.ca <https://idrc.ocadu.ca/>
+>>> 
+>>> ?On 2020-09-25, 9:26 AM, "Cindy Li" <cli at ocadu.ca <mailto:cli at ocadu.ca>> wrote:
+>>> 
+>>>    Great idea. +1
+>>> 
+>>>> On Sep 24, 2020, at 10:42 AM, Ned Zimmerman <nzimmerman at ocadu.ca <mailto:nzimmerman at ocadu.ca>> wrote:
+>>>> 
+>>>> Hi all,
+>>>> 
+>>>> I wanted to propose that we create a shareable Stylelint configuration for Fluid projects along the lines of eslint-config-fluid. This could be added to fluid-grunt-lint-all and used as a starting point in various projects. Stylelint is currently in use in the new IDRC website and in the We Count website. I created a JIRA for this (FLUID-6555) and there are some relevant links there. Eager to hear others' thoughts on this and I'm happy to start working on it if it sounds like a good idea to others.?
+>>>> 
+>>>> Cheers,
+>>>> Ned
+>>>> ?
+>>>> Ned Zimmerman (he/him)
+>>>> Senior Inclusive Developer
+>>>> Inclusive Design Research Centre, OCAD University
+>>>> https://idrc.ocadu.ca <https://idrc.ocadu.ca/>
+>>>> 
+>>>> _______________________________________________________
+>>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+>>>> To unsubscribe, change settings or access archives,
+>>>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+>>> 
+>>> 
+>> 
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+>> To unsubscribe, change settings or access archives,
+>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201001/25965faa/attachment.html>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: smime.p7s
+Type: application/pkcs7-signature
+Size: 1487 bytes
+Desc: not available
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201001/25965faa/attachment.p7s>
+
+From gtirloni at ocadu.ca  Mon Oct  5 15:11:32 2020
+From: gtirloni at ocadu.ca (Giovanni Tirloni)
+Date: Mon, 5 Oct 2020 15:11:32 +0000
+Subject: CI: Switching off Node.js 10.x
+Message-ID: <YQXPR01MB3061A4C48B5BFCB39BB7E152A60C0@YQXPR01MB3061.CANPRD01.PROD.OUTLOOK.COM>
+
+Hello folks,
+
+We are close to having Node.js 14.x become an LTS release later this month. That means we'll have 3 active LTS releases in varying degrees of support by upstream.
+
+  *   14.x - Active LTS
+  *   12.x - Maintenance LTS, until April 2022
+  *   10.x - Maintenance LTS, until April 2021
+
+Considering we should always be testing against the active LTS release, having 3 releases being active at the same time in CI puts a burden on how long it takes to test each PR and also consumes more of our free credits with GitHub Actions.
+
+In preparation for 14.x becoming LTS, we are switching off support for Node.js 10.x in CI now. Infusion and Kettle will be tested against 14.x and 12.x from now on. Please update your local development environments accordingly to avoid conflicts with CI.
+
+For more information about the LTS schedule, see https://nodejs.org/en/about/releases/
+
+If you have any questions or concerns, feel free to reply here.
+
+Regards,
+Giovanni Tirloni
+DevOps Engineer
+Inclusive Design Research Centre, OCAD University
+https://idrc.ocadu.ca<https://idrc.ocadu.ca/>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201005/e49ff72c/attachment.html>
+
+From nzimmerman at ocadu.ca  Tue Oct  6 13:40:16 2020
+From: nzimmerman at ocadu.ca (Ned Zimmerman)
+Date: Tue, 6 Oct 2020 13:40:16 +0000
+Subject: Stylesheet linting
+In-Reply-To: <536FD4FD-5AED-4226-9F4F-B65E4AB913F2@ocadu.ca>
+References: <96D3A448-F2FB-461E-A3B6-258063A07E6A@ocadu.ca>
+ <37CE7291-279C-4A61-B670-58838809167A@ocadu.ca>
+ <899220C4-8F56-4124-BBB1-1E66794521A2@ocadu.ca>
+ <279370A1-B3A2-4514-99E2-60E372DFBE14@ocadu.ca>
+ <CAE9TW9C2dDk06APyzkmH6xnBZbhsFAwpik=FvtckyRvbvaWwGw@mail.gmail.com>
+ <03825CD5-FEB2-4A9D-80C1-75DC8B38EF7D@ocadu.ca>
+ <CAE9TW9CJp2_VsW5hMsj0Z=dtimHJMxHNSwVvmVkNQ6STVur48g@mail.gmail.com>
+ <536FD4FD-5AED-4226-9F4F-B65E4AB913F2@ocadu.ca>
+Message-ID: <7983AD0B-60A0-475D-84DF-83F80C6105A9@ocadu.ca>
+
+Following up on this, I opened a PR at the end of the week: https://github.com/fluid-project/fluid-grunt-lint-all/pull/20
+
+NZ
+?
+Ned Zimmerman (he/him)
+Senior Inclusive Developer
+Inclusive Design Research Centre, OCAD University
+https://idrc.ocadu.ca
+
+From: Cindy Li <cli at ocadu.ca>
+Date: Thursday, October 1, 2020 at 6:18 PM
+To: Tony Atkins <tony at raisingthefloor.org>
+Cc: Ned Zimmerman <nzimmerman at ocadu.ca>, "fluid-work at lists.idrc.ocad.ca" <fluid-work at lists.idrc.ocad.ca>
+Subject: Re: Stylesheet linting
+
+Hi Tony, I issued a PR<https://github.com/fluid-project/fluid-grunt-lint-all/pull/17> to update the doc. Also added a couple of thoughts in the PR description. Please feel free to comment. Thanks.
+
+
+On Oct 1, 2020, at 5:48 AM, Tony Atkins <tony at raisingthefloor.org<mailto:tony at raisingthefloor.org>> wrote:
+
+Hi, Cindy.
+
+I agree, and it probably wouldn't take much work to expand the README with a few examples, especially since there are handy examples of custom configuration in the tests.  Can you write that up?
+
+Cheers,
+
+
+Tony
+
+On Mon, 28 Sep 2020 at 15:03, Cindy Li <cli at ocadu.ca<mailto:cli at ocadu.ca>> wrote:
+Thanks for the information, Tony. This is great.
+
+It will be really useful to document this feature in the fluid-grunt-lint-all README.
+
+
+On Sep 28, 2020, at 5:19 AM, Tony Atkins <tony at raisingthefloor.org<mailto:tony at raisingthefloor.org>> wrote:
+
+Hi, Cindy.
+
+When working on the plugin, I explicitly wanted to make sure that it was possible to configure settings per project.  As an example, here is the test fixture I use to confirm that I can pass a custom configuration option to each of the tasks that fluid-grunt-lint-all currently handles:
+
+https://github.com/fluid-project/fluid-grunt-lint-all/blob/master/tests-Gruntfile-options-override.js
+
+I would expect for any new tasks such as CSS linting to also provide the ability to configure new options per project.
+
+Cheers,
+
+
+Tony
+
+On Fri, 25 Sep 2020 at 15:23, Cindy Li <cli at ocadu.ca<mailto:cli at ocadu.ca>> wrote:
+One thought is, it might be helpful if fluid-grunt-lint-all could be flexible enough to allow the overriding of configurations, ideally for all linting tools it uses.
+
+One example is, most of our projects uses 4 spaces as indentations but at least WeCount project uses tabs as indentations. The switch to tabs is to allow developers to define their own preferred mapping from a tab to spaces in their IDEs, for the inclusion purpose. ;)
+
+Extending from it, individual projects may have their own linting requirements for their own reasons. It would be nice if fluid-grunt-lint-all could accommodate varied configurations.
+
+Thanks.
+
+Cindy
+
+
+On Sep 25, 2020, at 8:52 AM, Ned Zimmerman <nzimmerman at ocadu.ca<mailto:nzimmerman at ocadu.ca>> wrote:
+
+Thanks, Cindy. Having worked with the stylelint configuration on We Count, what are your thoughts? Are there any changes you'd recommend?
+
+Cheers,
+Ned
+?
+Ned Zimmerman (he/him)
+Senior Inclusive Developer
+Inclusive Design Research Centre, OCAD University
+https://idrc.ocadu.ca<https://idrc.ocadu.ca/>
+
+?On 2020-09-25, 9:26 AM, "Cindy Li" <cli at ocadu.ca<mailto:cli at ocadu.ca>> wrote:
+
+   Great idea. +1
+
+
+On Sep 24, 2020, at 10:42 AM, Ned Zimmerman <nzimmerman at ocadu.ca<mailto:nzimmerman at ocadu.ca>> wrote:
+
+Hi all,
+
+I wanted to propose that we create a shareable Stylelint configuration for Fluid projects along the lines of eslint-config-fluid. This could be added to fluid-grunt-lint-all and used as a starting point in various projects. Stylelint is currently in use in the new IDRC website and in the We Count website. I created a JIRA for this (FLUID-6555) and there are some relevant links there. Eager to hear others' thoughts on this and I'm happy to start working on it if it sounds like a good idea to others.?
+
+Cheers,
+Ned
+?
+Ned Zimmerman (he/him)
+Senior Inclusive Developer
+Inclusive Design Research Centre, OCAD University
+https://idrc.ocadu.ca<https://idrc.ocadu.ca/>
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>
+To unsubscribe, change settings or access archives,
+see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>
+To unsubscribe, change settings or access archives,
+see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201006/b284d19e/attachment.html>
+
+From gtirloni at ocadu.ca  Tue Oct 13 13:57:53 2020
+From: gtirloni at ocadu.ca (Giovanni Tirloni)
+Date: Tue, 13 Oct 2020 13:57:53 +0000
+Subject: Test, please ignore
+Message-ID: <YQXPR01MB30616095ABF74F8F82798B9BA6040@YQXPR01MB3061.CANPRD01.PROD.OUTLOOK.COM>
+
+
+
+Giovanni Tirloni
+DevOps Engineer
+Inclusive Design Research Centre, OCAD University
+https://idrc.ocadu.ca<https://idrc.ocadu.ca/>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201013/b197c505/attachment.html>
+
+From clown at alum.mit.edu  Tue Oct 13 13:58:50 2020
+From: clown at alum.mit.edu (Joseph Scheuhammer)
+Date: Tue, 13 Oct 2020 09:58:50 -0400
+Subject: Preferences Server meeting Tue Oct 13 10am - 11am
+Message-ID: <6942d647-c060-946a-f9ed-ccce928c22e2@alum.mit.edu>
+
+Hi all,
+
+Just a reminder that the preferences server meeting is today from 10am -
+11am
+
+We'll use the Zoom standup room, 727 986 784:
+https://ocadu.zoom.us/j/727986784
+
+Some notes are on the fluid wiki:
+https://wiki.fluidproject.org/display/fluid/Review+of+Preferences+Service
+
+I've created a pirate pad for the meeting:?
+https://pad.gpii.net/p/preferences-service-meeting-13-oct-2020-esl4npk?&auth_token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpbiI6ImNsb3duIiwia2V5IjoiY2tnODA5enphMDAwazRtcm43cTVxcHo0MyIsImlhdCI6MTYwMjU5NTk5NX0.8H2xDCfaxiVWKa2SlQzYNHn-NK0bCDi7we-YYkACe3A
+
+-- 
+;;;;joseph.
+
+'The only reason for time is so that everything doesn't happen all at once.'
+                               - B. Banzai -
+
+
+From clown at alum.mit.edu  Tue Oct 13 17:57:31 2020
+From: clown at alum.mit.edu (Joseph Scheuhammer)
+Date: Tue, 13 Oct 2020 13:57:31 -0400
+Subject: Preferences Server meeting Tue Oct 13 10am - 11am
+In-Reply-To: <6942d647-c060-946a-f9ed-ccce928c22e2@alum.mit.edu>
+References: <6942d647-c060-946a-f9ed-ccce928c22e2@alum.mit.edu>
+Message-ID: <1a867eee-763c-2859-3a0b-c619753d8921@alum.mit.edu>
+
+All,
+
+I have moved the notes pad we used in the meeting to the inclusive
+design site.? The new url is:
+https://pad.inclusivedesign.ca/p/preferences-service-meeting-13-oct-2020-b2t0jbw
+
+The author colours did not transfer.? I put in initials to compensate.?
+Feel free to change the attributions if you want.
+
+-- 
+;;;;joseph.
+
+'The only reason for time is so that everything doesn't happen all at once.'
+                               - B. Banzai -
+
+
+From jhung at ocadu.ca  Fri Oct 16 19:22:15 2020
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Fri, 16 Oct 2020 19:22:15 +0000
+Subject: New Floeproject.org wireframe and site map
+Message-ID: <YTXPR0101MB1535021EDD0864A3B1E36D86D4030@YTXPR0101MB1535.CANPRD01.PROD.OUTLOOK.COM>
+
+Hello everyone,
+
+Attached to this email is a PDF showing a wireframe of the Floe Project website. This is work in progress and focuses mainly on content layout and information architecture. I will describe the details of this work.
+
+The goal of this redesign is two-fold:
+
+  1.  Make the site mobile friendly
+  2.  Ease navigation and content discovery with a modified information architecture
+
+To accomplish this, much of the textual content of the home page is replaced by content "cards" ("cards" are short excerpts linking to the full content, and visually resembles a cue card). Cards are categorized into three main headings: News, Resources, and Tools. Toward the bottom of the home page is a fourth heading called "Projects" which lists a few of the current Floe related projects. Under each of these headings is a link to see an index of the relevant content such as an index of all news articles, or an index of all projects.
+
+The site map / content structure is shallow:
+
+  *   Level 1 - home
+  *   Level 2 - News index, Tools index, Resources index, and About
+  *   Level 3 - Individual news articles, or pages describing the tool or resource. Pages under about will include a contact page, and a project description page.
+
+What's next? Currently I am seeking any feedback on the work so far. Does the content structure work, or is there a better organization? Does the content on the home page capture the breadth of activities under the Floe Project, or is there something missing?
+
+I will begin working on wireframes for the individual content pages for news, tools, resources, and projects next.
+
+Best,
+
+-Jon.
+
+
+---
+Jonathan Hung, Inclusive Design Collaborator / Researcher
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201016/ecacc5fc/attachment-0001.html>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: florproject.org-wireframe-small.pdf
+Type: application/pdf
+Size: 1276821 bytes
+Desc: florproject.org-wireframe-small.pdf
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201016/ecacc5fc/attachment-0001.pdf>
+
+From gtirloni at ocadu.ca  Sat Oct 17 00:41:01 2020
+From: gtirloni at ocadu.ca (Giovanni Tirloni)
+Date: Sat, 17 Oct 2020 00:41:01 +0000
+Subject: Changes to Atlassian products
+Message-ID: <YQXPR01MB30618B3BF16188C99A7E92CFA6000@YQXPR01MB3061.CANPRD01.PROD.OUTLOOK.COM>
+
+Hello,
+
+Atlassian will stop selling the Server version of their products. We use a self-hosted JIRA Server.
+
+See the announcement and a timeline for the change here:
+
+https://www.atlassian.com/migration/journey-to-cloud?jobid=104830907&subid=1515944789
+
+https://www.atlassian.com/migration/key-offering-changes?tab=server-dates#important-dates
+
+By Feb 2022 there will no more upgrades (new versions).
+
+I think it's unrealistic to expect they will put any effort into releasing new functionality or anything outside critical bug fixes moving forward.
+
+My initial impression is that we'd have to migrate to their cloud offering (like GPII?) or move to a different ticket system altogether.
+
+Regards,
+Giovanni
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201017/98704734/attachment.html>
+
+From joelfokou99 at gmail.com  Sun Oct 18 19:45:20 2020
+From: joelfokou99 at gmail.com (Fokou Joel)
+Date: Sun, 18 Oct 2020 20:45:20 +0100
+Subject: Contribute the most interested organisation as developer
+Message-ID: <CABFU75FwG2vGyFfbjjA2jAsLiS1hqKtmPN7=-1y=QgeFJ2zSHA@mail.gmail.com>
+
+Good morning/evening everyone.
+I am Fokou Joel, software engineering student in university of
+Buea-Cameroon. I have four years of experiences in web development (HTML5,
+CSS3, JavaScript-ES6 and its subsequences libraries, ReactJS, NodeJS,
+PHP-Laravel), mobile development advanced React Native and Java. I
+contributed to many software development projects. I have also been trained
+by Coursera online courses for most of the above programming languages. I
+found really interesting to contribute to this amazing organisation given
+that I manage its technologies. I will appreciate if someone point me where
+to start.
+Thank you beforehand
+Best regards
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201018/db4800cf/attachment.html>
+
+From obara.justin at gmail.com  Mon Oct 19 11:59:03 2020
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 19 Oct 2020 07:59:03 -0400
+Subject: Changes to Atlassian products
+In-Reply-To: <YQXPR01MB30618B3BF16188C99A7E92CFA6000@YQXPR01MB3061.CANPRD01.PROD.OUTLOOK.COM>
+References: <YQXPR01MB30618B3BF16188C99A7E92CFA6000@YQXPR01MB3061.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <4646046C-897B-4854-96A0-3474910027B4@gmail.com>
+
+Hi Gio,
+
+Thanks for the update. I remember looking at their cloud offerings pre-pandemic. It seemed like they still offered free cloud options for open source projects. However, the plugins weren?t free anymore. Is that still the case and do we actually need the plugins we?re currently using if we migrate to the cloud? Also do you have a gauge on how else this might affect us? For example will existing links to the wiki and JIRA break once we move to the cloud?
+
+Thanks
+Justin
+
+> On Oct 16, 2020, at 8:41 PM, Giovanni Tirloni <gtirloni at ocadu.ca> wrote:
+> 
+> Hello,
+> 
+> Atlassian will stop selling the Server version of their products. We use a self-hosted JIRA Server.
+> 
+> See the announcement and a timeline for the change here: 
+> 
+> https://www.atlassian.com/migration/journey-to-cloud?jobid=104830907&subid=1515944789 <https://www.atlassian.com/migration/journey-to-cloud?jobid=104830907&subid=1515944789>
+> 
+> https://www.atlassian.com/migration/key-offering-changes?tab=server-dates#important-dates <https://www.atlassian.com/migration/key-offering-changes?tab=server-dates#important-dates>
+> 
+> By Feb 2022 there will no more upgrades (new versions).
+> 
+> I think it's unrealistic to expect they will put any effort into releasing new functionality or anything outside critical bug fixes moving forward.
+> 
+> My initial impression is that we'd have to migrate to their cloud offering (like GPII?) or move to a different ticket system altogether.
+> 
+> Regards,
+> Giovanni
+> 
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201019/21bf65c4/attachment.html>
+
+From obara.justin at gmail.com  Mon Oct 19 12:35:34 2020
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 19 Oct 2020 08:35:34 -0400
+Subject: New Floeproject.org wireframe and site map
+In-Reply-To: <YTXPR0101MB1535021EDD0864A3B1E36D86D4030@YTXPR0101MB1535.CANPRD01.PROD.OUTLOOK.COM>
+References: <YTXPR0101MB1535021EDD0864A3B1E36D86D4030@YTXPR0101MB1535.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <1401791F-943C-4A8B-BBF0-739BA3C4179D@gmail.com>
+
+Hi Jon,
+
+Thanks for working on this. It?s great to see our sites updated and getting a refresh.
+
+I like how the site is moving towards a unified design with our other sites. It will help keep things cohesive as one navigates across them. In that regard I wonder if a similar layout/architecture to the IDRC site <https://idrc.ocadu.ca/> might help here. For example:
+
+Put more information about FLOE on the landing page, maybe all of the ?about? info if it isn?t too much.
+Follow up with highlighted projects
+Have three columns for resources, tools, and news
+
+In the designs you?ve provided I find that the page feels long. The news takes the highest priority and the projects have been de-emphasized. Perhaps all of that was intentional, but there may be a way to give things easier access while highlighting a certain dimension. 
+
+The short description of FLOE says: ?FLOE provides resources to personalize how we each learn and to address barriers to self-aware, life-long learning.? I?d expect those resources and etc to be highlighted, but the news is the primary focus. 
+
+The sort of tag line ?Supporting learners, educators and curriculum producers in achieving one-size-fits-one learning design for the full diversity of learners? doesn?t really fit as placed. I?m not sure exactly, but perhaps re-wording or maybe grouping that with the ?Designing for Diverse Learners? and expanding the description sentence with more info and moved into a section below.
+
+Thanks
+Justin
+
+
+> On Oct 16, 2020, at 3:22 PM, Jonathan Hung <jhung at ocadu.ca> wrote:
+> 
+> Hello everyone,
+>  
+> Attached to this email is a PDF showing a wireframe of the Floe Project website. This is work in progress and focuses mainly on content layout and information architecture. I will describe the details of this work.
+>  
+> The goal of this redesign is two-fold:
+> Make the site mobile friendly
+> Ease navigation and content discovery with a modified information architecture
+>  
+> To accomplish this, much of the textual content of the home page is replaced by content ?cards? (?cards? are short excerpts linking to the full content, and visually resembles a cue card). Cards are categorized into three main headings: News, Resources, and Tools. Toward the bottom of the home page is a fourth heading called ?Projects? which lists a few of the current Floe related projects. Under each of these headings is a link to see an index of the relevant content such as an index of all news articles, or an index of all projects.
+>  
+> The site map / content structure is shallow:
+> Level 1 ? home
+> Level 2 ? News index, Tools index, Resources index, and About
+> Level 3 ? Individual news articles, or pages describing the tool or resource. Pages under about will include a contact page, and a project description page.
+>  
+> What?s next? Currently I am seeking any feedback on the work so far. Does the content structure work, or is there a better organization? Does the content on the home page capture the breadth of activities under the Floe Project, or is there something missing?
+>  
+> I will begin working on wireframes for the individual content pages for news, tools, resources, and projects next.
+>  
+> Best,
+>  
+> -Jon.
+>  
+>  
+> ---
+> Jonathan Hung, Inclusive Design Collaborator / Researcher
+> Email: jhung at ocadu.ca <mailto:jhung at ocadu.ca>
+> OCAD University
+> Inclusive Design Research Centre
+>  
+> <florproject.org-wireframe-small.pdf>_______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201019/567a3a69/attachment.html>
+
+From obara.justin at gmail.com  Mon Oct 19 12:45:35 2020
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 19 Oct 2020 08:45:35 -0400
+Subject: Contribute the most interested organisation as developer
+In-Reply-To: <CABFU75FwG2vGyFfbjjA2jAsLiS1hqKtmPN7=-1y=QgeFJ2zSHA@mail.gmail.com>
+References: <CABFU75FwG2vGyFfbjjA2jAsLiS1hqKtmPN7=-1y=QgeFJ2zSHA@mail.gmail.com>
+Message-ID: <8BB6997B-7045-4166-A970-9A6A0AFD4825@gmail.com>
+
+Hi Joel,
+
+Thanks for getting in touch and showing interest in our project. Could you please expand more on what makes you interested in our work and what types of things or areas you?d like to contribute to? Also how did you hear about us?
+
+Regarding where to start. You found the mailing list, which is a good start. You can find a summary of things we are actively working on from the planning page <https://wiki.fluidproject.org/display/fluid/Floe+Iteration+Plan> of the wiki. You may also wish to look over our GitHub organization <https://github.com/fluid-project/> and JIRA issue tracker <https://issues.fluidproject.org/secure/Dashboard.jspa>. We also hold regular community workshops and design crits <https://wiki.fluidproject.org/display/fluid/Community+workshops+and+design+crits>  which you are welcome to join.
+
+For other ways of communicating with us, please see the Get Involved <https://wiki.fluidproject.org/display/fluid/Get+Involved> page. The IRC channel is a good place for real-time communication and here on the list for reaching more people in an asynchronous fashion.
+
+Thanks
+Justin
+
+> On Oct 18, 2020, at 3:45 PM, Fokou Joel <joelfokou99 at gmail.com> wrote:
+> 
+> Good morning/evening everyone.
+> I am Fokou Joel, software engineering student in university of Buea-Cameroon. I have four years of experiences in web development (HTML5, CSS3, JavaScript-ES6 and its subsequences libraries, ReactJS, NodeJS, PHP-Laravel), mobile development advanced React Native and Java. I contributed to many software development projects. I have also been trained by Coursera online courses for most of the above programming languages. I found really interesting to contribute to this amazing organisation given that I manage its technologies. I will appreciate if someone point me where to start.
+> Thank you beforehand
+> Best regards
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201019/0ee6215c/attachment.html>
+
+From jhung at ocadu.ca  Mon Oct 19 19:22:52 2020
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Mon, 19 Oct 2020 19:22:52 +0000
+Subject: Community design crit: IDRC website visual identity, Oct. 20 3-4pm
+ (note change in time)
+Message-ID: <YTXPR0101MB1535595923112820EC79C263D41E0@YTXPR0101MB1535.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+There will be a Community Design Crit on Tuesday October 20, at a special time of 3pm to 4pm EDT.
+
+Topic: IDRC website visual identity
+
+For this crit, we'll be looking at some visual design directions for the IDRC website visual identity. These directions are based on the values and qualities identified in the previous design crit we had about the IDRC website. The goal is to gather feedback about these directions, and to see if any of these directions can potentially provide a path forward for the visual identity.
+
+Meeting Details
+
+Date: Tuesday October 20, 2020
+Time: 3pm to 4pm EDT
+Zoom Meeting URL: https://ocadu.zoom.us/j/727986784
+
+Other Information
+
+For more information about Inclusive Design Critiques and Workshops including schedule, please visit this wiki page<https://wiki.fluidproject.org/display/fluid/Community+workshops+and+design+crits>.
+Contributions at Community Design Crits are licensed under Creative Commons Attribution 4.0 International License<http://creativecommons.org/licenses/by/4.0/> and follow the Fluid and Inclusive Design Community Code of Conduct<https://wiki.fluidproject.org/display/fluid/Inclusion+in+the+Fluid+Community>.
+
+
+-Jonathan.
+---
+Jonathan Hung, Inclusive Design Collaborator / Researcher
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201019/148f845c/attachment.html>
+
+From gtirloni at ocadu.ca  Mon Oct 19 19:30:52 2020
+From: gtirloni at ocadu.ca (Giovanni Tirloni)
+Date: Mon, 19 Oct 2020 19:30:52 +0000
+Subject: Changes to Atlassian products
+In-Reply-To: <4646046C-897B-4854-96A0-3474910027B4@gmail.com>
+References: <YQXPR01MB30618B3BF16188C99A7E92CFA6000@YQXPR01MB3061.CANPRD01.PROD.OUTLOOK.COM>,
+ <4646046C-897B-4854-96A0-3474910027B4@gmail.com>
+Message-ID: <YQXPR01MB3061DEEF56F73DAFBE53E6EFA61E0@YQXPR01MB3061.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi Justin,
+
+I've submitted a request for licenses for their cloud products so we can assess the situation. The ETA is 3 business days to hear from them.
+
+Re: impact. Unfortunately, it's not possible to use custom domains with Atlassian Cloud products [0]. That means our links to wiki.fluidproject.org and issues.fluidproject.org would be broken.
+
+0 - https://jira.atlassian.com/browse/CLOUD-6999
+
+________________________________
+From: Justin Obara <obara.justin at gmail.com>
+Sent: Monday, October 19, 2020 08:59
+To: Giovanni Tirloni <gtirloni at ocadu.ca>
+Cc: fluid-work at lists.idrc.ocad.ca <fluid-work at lists.idrc.ocad.ca>
+Subject: Re: Changes to Atlassian products
+
+Hi Gio,
+
+Thanks for the update. I remember looking at their cloud offerings pre-pandemic. It seemed like they still offered free cloud options for open source projects. However, the plugins weren?t free anymore. Is that still the case and do we actually need the plugins we?re currently using if we migrate to the cloud? Also do you have a gauge on how else this might affect us? For example will existing links to the wiki and JIRA break once we move to the cloud?
+
+Thanks
+Justin
+
+On Oct 16, 2020, at 8:41 PM, Giovanni Tirloni <gtirloni at ocadu.ca<mailto:gtirloni at ocadu.ca>> wrote:
+
+Hello,
+
+Atlassian will stop selling the Server version of their products. We use a self-hosted JIRA Server.
+
+See the announcement and a timeline for the change here:
+
+https://www.atlassian.com/migration/journey-to-cloud?jobid=104830907&subid=1515944789
+
+https://www.atlassian.com/migration/key-offering-changes?tab=server-dates#important-dates
+
+By Feb 2022 there will no more upgrades (new versions).
+
+I think it's unrealistic to expect they will put any effort into releasing new functionality or anything outside critical bug fixes moving forward.
+
+My initial impression is that we'd have to migrate to their cloud offering (like GPII?) or move to a different ticket system altogether.
+
+Regards,
+Giovanni
+
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>
+To unsubscribe, change settings or access archives,
+see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201019/6a02c604/attachment.html>
+
+From obara.justin at gmail.com  Tue Oct 20 12:12:38 2020
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 20 Oct 2020 08:12:38 -0400
+Subject: Changes to Atlassian products
+In-Reply-To: <YQXPR01MB3061DEEF56F73DAFBE53E6EFA61E0@YQXPR01MB3061.CANPRD01.PROD.OUTLOOK.COM>
+References: <YQXPR01MB30618B3BF16188C99A7E92CFA6000@YQXPR01MB3061.CANPRD01.PROD.OUTLOOK.COM>
+ <4646046C-897B-4854-96A0-3474910027B4@gmail.com>
+ <YQXPR01MB3061DEEF56F73DAFBE53E6EFA61E0@YQXPR01MB3061.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <99CCF3A6-4D83-4ECB-A857-31076E627300@gmail.com>
+
+Gio and I spoke a bit in the fluid-work IRC channel <http://irc-logs.fluidproject.org/#fluid-work/%23fluid-work.2020-10-20.log> this morning. Below is a quick summary:
+
+People aren?t happy about forced migration and lack of custom domains for Atlassian Cloud
+Atlassian said they?d review the roadmap for custom domains in January 2021
+JIRA issue numbers will likely be preserved 
+User accounts and workflows will be migrated
+This seems like a good time to review our use of these tools and consider alternatives
+
+Thanks
+Justin
+
+> On Oct 19, 2020, at 3:30 PM, Giovanni Tirloni <gtirloni at ocadu.ca> wrote:
+> 
+> Hi Justin,
+> 
+> I've submitted a request for licenses for their cloud products so we can assess the situation. The ETA is 3 business days to hear from them.
+> 
+> Re: impact. Unfortunately, it's not possible to use custom domains with Atlassian Cloud products [0]. That means our links to wiki.fluidproject.org <http://wiki.fluidproject.org/> and issues.fluidproject.org <http://issues.fluidproject.org/> would be broken.
+> 
+> 0 - https://jira.atlassian.com/browse/CLOUD-6999 <https://jira.atlassian.com/browse/CLOUD-6999>
+> 
+> From: Justin Obara <obara.justin at gmail.com>
+> Sent: Monday, October 19, 2020 08:59
+> To: Giovanni Tirloni <gtirloni at ocadu.ca>
+> Cc: fluid-work at lists.idrc.ocad.ca <fluid-work at lists.idrc.ocad.ca>
+> Subject: Re: Changes to Atlassian products
+>  
+> Hi Gio,
+> 
+> Thanks for the update. I remember looking at their cloud offerings pre-pandemic. It seemed like they still offered free cloud options for open source projects. However, the plugins weren?t free anymore. Is that still the case and do we actually need the plugins we?re currently using if we migrate to the cloud? Also do you have a gauge on how else this might affect us? For example will existing links to the wiki and JIRA break once we move to the cloud?
+> 
+> Thanks
+> Justin
+> 
+>> On Oct 16, 2020, at 8:41 PM, Giovanni Tirloni <gtirloni at ocadu.ca <mailto:gtirloni at ocadu.ca>> wrote:
+>> 
+>> Hello,
+>> 
+>> Atlassian will stop selling the Server version of their products. We use a self-hosted JIRA Server.
+>> 
+>> See the announcement and a timeline for the change here: 
+>> 
+>> https://www.atlassian.com/migration/journey-to-cloud?jobid=104830907&subid=1515944789 <https://www.atlassian.com/migration/journey-to-cloud?jobid=104830907&subid=1515944789>
+>> 
+>> https://www.atlassian.com/migration/key-offering-changes?tab=server-dates#important-dates <https://www.atlassian.com/migration/key-offering-changes?tab=server-dates#important-dates>
+>> 
+>> By Feb 2022 there will no more upgrades (new versions).
+>> 
+>> I think it's unrealistic to expect they will put any effort into releasing new functionality or anything outside critical bug fixes moving forward.
+>> 
+>> My initial impression is that we'd have to migrate to their cloud offering (like GPII?) or move to a different ticket system altogether.
+>> 
+>> Regards,
+>> Giovanni
+>> 
+>> 
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+>> To unsubscribe, change settings or access archives,
+>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201020/16704b4e/attachment.html>
+
+From jhung at ocadu.ca  Fri Oct 16 19:18:16 2020
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Fri, 16 Oct 2020 19:18:16 +0000
+Subject: New Floeproject.org wireframe and site map
+Message-ID: <YTXPR0101MB1535A91476433B876F0B65BAD4030@YTXPR0101MB1535.CANPRD01.PROD.OUTLOOK.COM>
+
+Hello everyone,
+
+Attached to this email is a PDF showing a wireframe of the Floe Project website. This is work in progress and focuses mainly on content layout and information architecture. I will describe the details of this work.
+
+The goal of this redesign is two-fold:
+
+  1.  Make the site mobile friendly
+  2.  Ease navigation and content discovery with a modified information architecture
+
+To accomplish this, much of the textual content of the home page is replaced by content "cards" ("cards" are short excerpts linking to the full content, and visually resembles a cue card). Cards are categorized into three main headings: News, Resources, and Tools. Toward the bottom of the home page is a fourth heading called "Projects" which lists a few of the current Floe related projects. Under each of these headings is a link to see an index of the relevant content such as an index of all news articles, or an index of all projects.
+
+The site map / content structure is shallow:
+
+  *   Level 1 - home
+  *   Level 2 - News index, Tools index, Resources index, and About
+  *   Level 3 - Individual news articles, or pages describing the tool or resource. Pages under about will include a contact page, and a project description page.
+
+What's next? Currently I am seeking any feedback on the work so far. Does the content structure work, or is there a better organization? Does the content on the home page capture the breadth of activities under the Floe Project, or is there something missing?
+
+I will begin working on wireframes for the individual content pages for news, tools, resources, and projects next.
+
+Best,
+
+-Jon.
+
+---
+Jonathan Hung, Inclusive Design Collaborator / Researcher
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201016/e7da50b3/attachment-0001.html>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: florproject.org-wireframe.pdf
+Type: application/pdf
+Size: 4150988 bytes
+Desc: florproject.org-wireframe.pdf
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201016/e7da50b3/attachment-0001.pdf>
+
+From obara.justin at gmail.com  Tue Oct 20 13:17:50 2020
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 20 Oct 2020 09:17:50 -0400
+Subject: Default branch name in GitHub
+Message-ID: <BC91C72F-52EC-48FC-AEA1-ABA7707BD48D@gmail.com>
+
+While this has actually been in effect since Oct 1 I just now realized that by default GitHub creates new repositories using ?main? instead of ?master?. I?m not intending to weigh in on the naming debate here, but I do think we need consistency. 
+
+For details about the name change and how to manage it, see https://github.com/github/renaming <https://github.com/github/renaming>
+
+What I?d propose is that we pick a name that the community is most comfortable with. Below are the tasks to address after a decision is made.
+
+Options:
+
+Keep Master:
+Update the organization settings for the ?Repository default branch? name
+Change any newly created repos to use ?master? as the default branch
+Use Main:
+Update all existing repos to use ?main? as the default repo
+Update our individual forks as needed
+Use some other name:
+Update the organization settings for the ?Repository default branch? name
+Update all existing repos to use ?main? as the default repo
+Update our individual forks as needed
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201020/7feba130/attachment.html>
+
+From michelled33 at gmail.com  Tue Oct 20 13:28:56 2020
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Tue, 20 Oct 2020 09:28:56 -0400
+Subject: Default branch name in GitHub
+In-Reply-To: <BC91C72F-52EC-48FC-AEA1-ABA7707BD48D@gmail.com>
+References: <BC91C72F-52EC-48FC-AEA1-ABA7707BD48D@gmail.com>
+Message-ID: <43B845F7-185D-4DFE-872A-1D90E36BFF00@gmail.com>
+
+Let?s switch to using ?main?. It?s easy to do and more inclusive. https://dev.to/afrodevgirl/replacing-master-with-main-in-github-2fjf <https://dev.to/afrodevgirl/replacing-master-with-main-in-github-2fjf>
+
+Michelle
+
+
+
+> On Oct 20, 2020, at 9:17 AM, Justin Obara <obara.justin at gmail.com> wrote:
+> 
+> While this has actually been in effect since Oct 1 I just now realized that by default GitHub creates new repositories using ?main? instead of ?master?. I?m not intending to weigh in on the naming debate here, but I do think we need consistency. 
+> 
+> For details about the name change and how to manage it, see https://github.com/github/renaming <https://github.com/github/renaming>
+> 
+> What I?d propose is that we pick a name that the community is most comfortable with. Below are the tasks to address after a decision is made.
+> 
+> Options:
+> 
+> Keep Master:
+> Update the organization settings for the ?Repository default branch? name
+> Change any newly created repos to use ?master? as the default branch
+> Use Main:
+> Update all existing repos to use ?main? as the default repo
+> Update our individual forks as needed
+> Use some other name:
+> Update the organization settings for the ?Repository default branch? name
+> Update all existing repos to use ?main? as the default repo
+> Update our individual forks as needed
+> 
+> Thanks
+> Justin
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201020/33298c83/attachment.html>
+
+From nzimmerman at ocadu.ca  Tue Oct 20 13:30:32 2020
+From: nzimmerman at ocadu.ca (Ned Zimmerman)
+Date: Tue, 20 Oct 2020 13:30:32 +0000
+Subject: Default branch name in GitHub
+In-Reply-To: <43B845F7-185D-4DFE-872A-1D90E36BFF00@gmail.com>
+References: <BC91C72F-52EC-48FC-AEA1-ABA7707BD48D@gmail.com>,
+ <43B845F7-185D-4DFE-872A-1D90E36BFF00@gmail.com>
+Message-ID: <YQXPR01MB2854A576845B9173602481B4A21F0@YQXPR01MB2854.CANPRD01.PROD.OUTLOOK.COM>
+
+I?m in full support of this!
+
+Cheers,
+Ned
+?
+Ned Zimmerman (he/him)
+Senior Inclusive Developer
+Inclusive Design Research Centre, OCAD University
+https://idrc.ocadu.ca
+
+From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca>
+Date: Tuesday, October 20, 2020 at 10:29 AM
+To: Justin Obara <obara.justin at gmail.com>
+Cc: fluid-work at lists.idrc.ocad.ca <fluid-work at lists.idrc.ocad.ca>
+Subject: Re: Default branch name in GitHub
+Let?s switch to using ?main?. It?s easy to do and more inclusive. https://dev.to/afrodevgirl/replacing-master-with-main-in-github-2fjf
+
+Michelle
+
+
+
+
+On Oct 20, 2020, at 9:17 AM, Justin Obara <obara.justin at gmail.com<mailto:obara.justin at gmail.com>> wrote:
+
+While this has actually been in effect since Oct 1 I just now realized that by default GitHub creates new repositories using ?main? instead of ?master?. I?m not intending to weigh in on the naming debate here, but I do think we need consistency.
+
+For details about the name change and how to manage it, see https://github.com/github/renaming
+
+What I?d propose is that we pick a name that the community is most comfortable with. Below are the tasks to address after a decision is made.
+
+Options:
+
+
+  *   Keep Master:
+
+     *   Update the organization settings for the ?Repository default branch? name
+     *   Change any newly created repos to use ?master? as the default branch
+
+  *   Use Main:
+
+     *   Update all existing repos to use ?main? as the default repo
+     *   Update our individual forks as needed
+
+  *   Use some other name:
+
+     *   Update the organization settings for the ?Repository default branch? name
+     *   Update all existing repos to use ?main? as the default repo
+     *   Update our individual forks as needed
+
+Thanks
+Justin
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>
+To unsubscribe, change settings or access archives,
+see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201020/187b418a/attachment.html>
+
+From gtirloni at ocadu.ca  Tue Oct 20 13:49:01 2020
+From: gtirloni at ocadu.ca (Giovanni Tirloni)
+Date: Tue, 20 Oct 2020 13:49:01 +0000
+Subject: Default branch name in GitHub
+In-Reply-To: <YQXPR01MB2854A576845B9173602481B4A21F0@YQXPR01MB2854.CANPRD01.PROD.OUTLOOK.COM>
+References: <BC91C72F-52EC-48FC-AEA1-ABA7707BD48D@gmail.com>,
+ <43B845F7-185D-4DFE-872A-1D90E36BFF00@gmail.com>,
+ <YQXPR01MB2854A576845B9173602481B4A21F0@YQXPR01MB2854.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <YQXPR01MB306154CC7BE7059E6C1BB55CA61F0@YQXPR01MB3061.CANPRD01.PROD.OUTLOOK.COM>
+
++1 from me!
+
+Another helpful blog post: https://www.hanselman.com/blog/easily-rename-your-git-default-branch-from-master-to-main
+
+________________________________
+From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> on behalf of Ned Zimmerman <nzimmerman at ocadu.ca>
+Sent: Tuesday, October 20, 2020 10:30
+To: Michelle D'Souza <michelled33 at gmail.com>; Justin Obara <obara.justin at gmail.com>
+Cc: fluid-work at lists.idrc.ocad.ca <fluid-work at lists.idrc.ocad.ca>
+Subject: Re: Default branch name in GitHub
+
+
+I?m in full support of this!
+
+
+
+Cheers,
+
+Ned
+
+?
+
+Ned Zimmerman (he/him)
+
+Senior Inclusive Developer
+
+Inclusive Design Research Centre, OCAD University
+
+https://idrc.ocadu.ca
+
+
+
+From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca>
+Date: Tuesday, October 20, 2020 at 10:29 AM
+To: Justin Obara <obara.justin at gmail.com>
+Cc: fluid-work at lists.idrc.ocad.ca <fluid-work at lists.idrc.ocad.ca>
+Subject: Re: Default branch name in GitHub
+
+Let?s switch to using ?main?. It?s easy to do and more inclusive. https://dev.to/afrodevgirl/replacing-master-with-main-in-github-2fjf
+
+
+
+Michelle
+
+
+
+
+
+
+
+On Oct 20, 2020, at 9:17 AM, Justin Obara <obara.justin at gmail.com<mailto:obara.justin at gmail.com>> wrote:
+
+
+
+While this has actually been in effect since Oct 1 I just now realized that by default GitHub creates new repositories using ?main? instead of ?master?. I?m not intending to weigh in on the naming debate here, but I do think we need consistency.
+
+
+
+For details about the name change and how to manage it, see https://github.com/github/renaming
+
+
+
+What I?d propose is that we pick a name that the community is most comfortable with. Below are the tasks to address after a decision is made.
+
+
+
+Options:
+
+
+
+  *   Keep Master:
+
+     *   Update the organization settings for the ?Repository default branch? name
+     *   Change any newly created repos to use ?master? as the default branch
+
+  *   Use Main:
+
+     *   Update all existing repos to use ?main? as the default repo
+     *   Update our individual forks as needed
+
+  *   Use some other name:
+
+     *   Update the organization settings for the ?Repository default branch? name
+     *   Update all existing repos to use ?main? as the default repo
+     *   Update our individual forks as needed
+
+
+
+Thanks
+
+Justin
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>
+To unsubscribe, change settings or access archives,
+see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201020/1a6ae1f4/attachment.html>
+
+From colinbdclark at gmail.com  Tue Oct 20 13:52:38 2020
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Tue, 20 Oct 2020 09:52:38 -0400
+Subject: Default branch name in GitHub
+In-Reply-To: <YQXPR01MB306154CC7BE7059E6C1BB55CA61F0@YQXPR01MB3061.CANPRD01.PROD.OUTLOOK.COM>
+References: <YQXPR01MB306154CC7BE7059E6C1BB55CA61F0@YQXPR01MB3061.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <1FAB2527-ECE3-4717-8652-469C3C6772F8@gmail.com>
+
+I think ?main? is a good name too. I?m glad this is only a convention in Git so we?re free to choose. 
+
+Colin
+
+> On Oct 20, 2020, at 9:49 AM, Giovanni Tirloni <gtirloni at ocadu.ca> wrote:
+> 
+> ?
+> +1 from me!
+> 
+> Another helpful blog post: https://www.hanselman.com/blog/easily-rename-your-git-default-branch-from-master-to-main
+> 
+> From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> on behalf of Ned Zimmerman <nzimmerman at ocadu.ca>
+> Sent: Tuesday, October 20, 2020 10:30
+> To: Michelle D'Souza <michelled33 at gmail.com>; Justin Obara <obara.justin at gmail.com>
+> Cc: fluid-work at lists.idrc.ocad.ca <fluid-work at lists.idrc.ocad.ca>
+> Subject: Re: Default branch name in GitHub
+>  
+> I?m in full support of this!
+>  
+> Cheers,
+> Ned
+> ?
+> Ned Zimmerman (he/him)
+> Senior Inclusive Developer
+> Inclusive Design Research Centre, OCAD University
+> https://idrc.ocadu.ca
+>  
+> From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca>
+> Date: Tuesday, October 20, 2020 at 10:29 AM
+> To: Justin Obara <obara.justin at gmail.com>
+> Cc: fluid-work at lists.idrc.ocad.ca <fluid-work at lists.idrc.ocad.ca>
+> Subject: Re: Default branch name in GitHub
+> 
+> Let?s switch to using ?main?. It?s easy to do and more inclusive. https://dev.to/afrodevgirl/replacing-master-with-main-in-github-2fjf
+>  
+> Michelle
+>  
+>  
+> 
+> 
+> On Oct 20, 2020, at 9:17 AM, Justin Obara <obara.justin at gmail.com> wrote:
+>  
+> While this has actually been in effect since Oct 1 I just now realized that by default GitHub creates new repositories using ?main? instead of ?master?. I?m not intending to weigh in on the naming debate here, but I do think we need consistency. 
+>  
+> For details about the name change and how to manage it, see https://github.com/github/renaming
+>  
+> What I?d propose is that we pick a name that the community is most comfortable with. Below are the tasks to address after a decision is made.
+>  
+> Options:
+>  
+> Keep Master:
+> Update the organization settings for the ?Repository default branch? name
+> Change any newly created repos to use ?master? as the default branch
+> Use Main:
+> Update all existing repos to use ?main? as the default repo
+> Update our individual forks as needed
+> Use some other name:
+> Update the organization settings for the ?Repository default branch? name
+> Update all existing repos to use ?main? as the default repo
+> Update our individual forks as needed
+>  
+> Thanks
+> Justin
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>  
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201020/f4edd6b9/attachment.html>
+
+From jhung at ocadu.ca  Tue Oct 20 14:09:02 2020
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Tue, 20 Oct 2020 14:09:02 +0000
+Subject: New Floeproject.org wireframe and site map
+In-Reply-To: <YTXPR0101MB1535A91476433B876F0B65BAD4030@YTXPR0101MB1535.CANPRD01.PROD.OUTLOOK.COM>
+References: <YTXPR0101MB1535A91476433B876F0B65BAD4030@YTXPR0101MB1535.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <YTXPR0101MB15358988E467EABCC9FA2537D41F0@YTXPR0101MB1535.CANPRD01.PROD.OUTLOOK.COM>
+
+Apologies for the duplicate emails to list. Please ignore this email (delayed delivery due to oversized attachment).
+
+Thanks!
+
+-Jon.
+
+From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> On Behalf Of Jonathan Hung
+Sent: October 16, 2020 3:18 PM
+To: fluid-work at lists.idrc.ocad.ca
+Subject: New Floeproject.org wireframe and site map
+
+Hello everyone,
+
+Attached to this email is a PDF showing a wireframe of the Floe Project website. This is work in progress and focuses mainly on content layout and information architecture. I will describe the details of this work.
+
+The goal of this redesign is two-fold:
+
+  1.  Make the site mobile friendly
+  2.  Ease navigation and content discovery with a modified information architecture
+
+To accomplish this, much of the textual content of the home page is replaced by content "cards" ("cards" are short excerpts linking to the full content, and visually resembles a cue card). Cards are categorized into three main headings: News, Resources, and Tools. Toward the bottom of the home page is a fourth heading called "Projects" which lists a few of the current Floe related projects. Under each of these headings is a link to see an index of the relevant content such as an index of all news articles, or an index of all projects.
+
+The site map / content structure is shallow:
+
+  *   Level 1 - home
+  *   Level 2 - News index, Tools index, Resources index, and About
+  *   Level 3 - Individual news articles, or pages describing the tool or resource. Pages under about will include a contact page, and a project description page.
+
+What's next? Currently I am seeking any feedback on the work so far. Does the content structure work, or is there a better organization? Does the content on the home page capture the breadth of activities under the Floe Project, or is there something missing?
+
+I will begin working on wireframes for the individual content pages for news, tools, resources, and projects next.
+
+Best,
+
+-Jon.
+
+---
+Jonathan Hung, Inclusive Design Collaborator / Researcher
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201020/f06c1bec/attachment.html>
+
+From colinbdclark at gmail.com  Tue Oct 20 14:25:00 2020
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Tue, 20 Oct 2020 10:25:00 -0400
+Subject: Changes to Atlassian products
+In-Reply-To: <99CCF3A6-4D83-4ECB-A857-31076E627300@gmail.com>
+References: <YQXPR01MB30618B3BF16188C99A7E92CFA6000@YQXPR01MB3061.CANPRD01.PROD.OUTLOOK.COM>
+ <4646046C-897B-4854-96A0-3474910027B4@gmail.com>
+ <YQXPR01MB3061DEEF56F73DAFBE53E6EFA61E0@YQXPR01MB3061.CANPRD01.PROD.OUTLOOK.COM>
+ <99CCF3A6-4D83-4ECB-A857-31076E627300@gmail.com>
+Message-ID: <428C0800-DFBA-417C-A3CE-254B4B1329D0@gmail.com>
+
+Hi Justin and Gio,
+
+Thanks for looking into this. It sounds like realistically we may have a few different kinds of projects. Some have thousands of issues with lots of detail, discussion, and history associated with them. Others may have a smaller pool of issues. Maybe for that latter category, as we?ve already been exploring, we can consider migrating to Github Issues. We can use them as to evaluate whether migrating the larger projects will be feasible, or if we?ll have to move to a more restricted cloud-hosted version of JIRA for those.
+
+The other question is what we do with the wiki?
+
+Colin
+
+> On Oct 20, 2020, at 8:12 AM, Justin Obara <obara.justin at gmail.com> wrote:
+> 
+> Gio and I spoke a bit in the fluid-work IRC channel <http://irc-logs.fluidproject.org/#fluid-work/%23fluid-work.2020-10-20.log> this morning. Below is a quick summary:
+> 
+> People aren?t happy about forced migration and lack of custom domains for Atlassian Cloud
+> Atlassian said they?d review the roadmap for custom domains in January 2021
+> JIRA issue numbers will likely be preserved 
+> User accounts and workflows will be migrated
+> This seems like a good time to review our use of these tools and consider alternatives
+> 
+> Thanks
+> Justin
+> 
+>> On Oct 19, 2020, at 3:30 PM, Giovanni Tirloni <gtirloni at ocadu.ca <mailto:gtirloni at ocadu.ca>> wrote:
+>> 
+>> Hi Justin,
+>> 
+>> I've submitted a request for licenses for their cloud products so we can assess the situation. The ETA is 3 business days to hear from them.
+>> 
+>> Re: impact. Unfortunately, it's not possible to use custom domains with Atlassian Cloud products [0]. That means our links to wiki.fluidproject.org <http://wiki.fluidproject.org/> and issues.fluidproject.org <http://issues.fluidproject.org/> would be broken.
+>> 
+>> 0 - https://jira.atlassian.com/browse/CLOUD-6999 <https://jira.atlassian.com/browse/CLOUD-6999>
+>> 
+>> From: Justin Obara <obara.justin at gmail.com <mailto:obara.justin at gmail.com>>
+>> Sent: Monday, October 19, 2020 08:59
+>> To: Giovanni Tirloni <gtirloni at ocadu.ca <mailto:gtirloni at ocadu.ca>>
+>> Cc: fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca> <fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>>
+>> Subject: Re: Changes to Atlassian products
+>>  
+>> Hi Gio,
+>> 
+>> Thanks for the update. I remember looking at their cloud offerings pre-pandemic. It seemed like they still offered free cloud options for open source projects. However, the plugins weren?t free anymore. Is that still the case and do we actually need the plugins we?re currently using if we migrate to the cloud? Also do you have a gauge on how else this might affect us? For example will existing links to the wiki and JIRA break once we move to the cloud?
+>> 
+>> Thanks
+>> Justin
+>> 
+>>> On Oct 16, 2020, at 8:41 PM, Giovanni Tirloni <gtirloni at ocadu.ca <mailto:gtirloni at ocadu.ca>> wrote:
+>>> 
+>>> Hello,
+>>> 
+>>> Atlassian will stop selling the Server version of their products. We use a self-hosted JIRA Server.
+>>> 
+>>> See the announcement and a timeline for the change here: 
+>>> 
+>>> https://www.atlassian.com/migration/journey-to-cloud?jobid=104830907&subid=1515944789 <https://www.atlassian.com/migration/journey-to-cloud?jobid=104830907&subid=1515944789>
+>>> 
+>>> https://www.atlassian.com/migration/key-offering-changes?tab=server-dates#important-dates <https://www.atlassian.com/migration/key-offering-changes?tab=server-dates#important-dates>
+>>> 
+>>> By Feb 2022 there will no more upgrades (new versions).
+>>> 
+>>> I think it's unrealistic to expect they will put any effort into releasing new functionality or anything outside critical bug fixes moving forward.
+>>> 
+>>> My initial impression is that we'd have to migrate to their cloud offering (like GPII?) or move to a different ticket system altogether.
+>>> 
+>>> Regards,
+>>> Giovanni
+>>> 
+>>> 
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+>>> To unsubscribe, change settings or access archives,
+>>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201020/d09776de/attachment.html>
+
+From obara.justin at gmail.com  Tue Oct 20 14:54:13 2020
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 20 Oct 2020 10:54:13 -0400
+Subject: Changes to Atlassian products
+In-Reply-To: <428C0800-DFBA-417C-A3CE-254B4B1329D0@gmail.com>
+References: <YQXPR01MB30618B3BF16188C99A7E92CFA6000@YQXPR01MB3061.CANPRD01.PROD.OUTLOOK.COM>
+ <4646046C-897B-4854-96A0-3474910027B4@gmail.com>
+ <YQXPR01MB3061DEEF56F73DAFBE53E6EFA61E0@YQXPR01MB3061.CANPRD01.PROD.OUTLOOK.COM>
+ <99CCF3A6-4D83-4ECB-A857-31076E627300@gmail.com>
+ <428C0800-DFBA-417C-A3CE-254B4B1329D0@gmail.com>
+Message-ID: <DF5E5683-F7B5-4974-8F28-211185A1548D@gmail.com>
+
+I wonder if the ILDH related issues are a good place to start with migrating from JIRA to GitHub Issues. We have been tracking issues for websites in GitHub Issues more recently and the ILDH currently has JIRAs tracked in two or three different JIRA projects. Also we?re starting to work on that project again. I was talking a bit with Ned about it in the IRC channel the other day and sounded like it would be preferred to use GitHub Issues going forward.
+
+We should consider if we want to move all of the issues (closed and open), if there is an automated way to do the migration (I believe we?ll have to create our own script using the GitHub API), and what information we want to preserver.
+
+The wiki is a really good question. My initial thought is that migrating to another wiki could be a nightmare, although this stackoverflow <https://stackoverflow.com/a/19280892> post suggests exporting as HTML and using Pandoc to convert to markdown for migration to GitHub Wiki. Breaking all of our links to the wiki is also really sad. I?m not sure what we can do about that though. 
+
+Thanks
+Justin
+
+
+> On Oct 20, 2020, at 10:25 AM, Colin Clark <colinbdclark at gmail.com> wrote:
+> 
+> Hi Justin and Gio,
+> 
+> Thanks for looking into this. It sounds like realistically we may have a few different kinds of projects. Some have thousands of issues with lots of detail, discussion, and history associated with them. Others may have a smaller pool of issues. Maybe for that latter category, as we?ve already been exploring, we can consider migrating to Github Issues. We can use them as to evaluate whether migrating the larger projects will be feasible, or if we?ll have to move to a more restricted cloud-hosted version of JIRA for those.
+> 
+> The other question is what we do with the wiki?
+> 
+> Colin
+> 
+>> On Oct 20, 2020, at 8:12 AM, Justin Obara <obara.justin at gmail.com <mailto:obara.justin at gmail.com>> wrote:
+>> 
+>> Gio and I spoke a bit in the fluid-work IRC channel <http://irc-logs.fluidproject.org/#fluid-work/%23fluid-work.2020-10-20.log> this morning. Below is a quick summary:
+>> 
+>> People aren?t happy about forced migration and lack of custom domains for Atlassian Cloud
+>> Atlassian said they?d review the roadmap for custom domains in January 2021
+>> JIRA issue numbers will likely be preserved 
+>> User accounts and workflows will be migrated
+>> This seems like a good time to review our use of these tools and consider alternatives
+>> 
+>> Thanks
+>> Justin
+>> 
+>>> On Oct 19, 2020, at 3:30 PM, Giovanni Tirloni <gtirloni at ocadu.ca <mailto:gtirloni at ocadu.ca>> wrote:
+>>> 
+>>> Hi Justin,
+>>> 
+>>> I've submitted a request for licenses for their cloud products so we can assess the situation. The ETA is 3 business days to hear from them.
+>>> 
+>>> Re: impact. Unfortunately, it's not possible to use custom domains with Atlassian Cloud products [0]. That means our links to wiki.fluidproject.org <http://wiki.fluidproject.org/> and issues.fluidproject.org <http://issues.fluidproject.org/> would be broken.
+>>> 
+>>> 0 - https://jira.atlassian.com/browse/CLOUD-6999 <https://jira.atlassian.com/browse/CLOUD-6999>
+>>> 
+>>> From: Justin Obara <obara.justin at gmail.com <mailto:obara.justin at gmail.com>>
+>>> Sent: Monday, October 19, 2020 08:59
+>>> To: Giovanni Tirloni <gtirloni at ocadu.ca <mailto:gtirloni at ocadu.ca>>
+>>> Cc: fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca> <fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>>
+>>> Subject: Re: Changes to Atlassian products
+>>>  
+>>> Hi Gio,
+>>> 
+>>> Thanks for the update. I remember looking at their cloud offerings pre-pandemic. It seemed like they still offered free cloud options for open source projects. However, the plugins weren?t free anymore. Is that still the case and do we actually need the plugins we?re currently using if we migrate to the cloud? Also do you have a gauge on how else this might affect us? For example will existing links to the wiki and JIRA break once we move to the cloud?
+>>> 
+>>> Thanks
+>>> Justin
+>>> 
+>>>> On Oct 16, 2020, at 8:41 PM, Giovanni Tirloni <gtirloni at ocadu.ca <mailto:gtirloni at ocadu.ca>> wrote:
+>>>> 
+>>>> Hello,
+>>>> 
+>>>> Atlassian will stop selling the Server version of their products. We use a self-hosted JIRA Server.
+>>>> 
+>>>> See the announcement and a timeline for the change here: 
+>>>> 
+>>>> https://www.atlassian.com/migration/journey-to-cloud?jobid=104830907&subid=1515944789 <https://www.atlassian.com/migration/journey-to-cloud?jobid=104830907&subid=1515944789>
+>>>> 
+>>>> https://www.atlassian.com/migration/key-offering-changes?tab=server-dates#important-dates <https://www.atlassian.com/migration/key-offering-changes?tab=server-dates#important-dates>
+>>>> 
+>>>> By Feb 2022 there will no more upgrades (new versions).
+>>>> 
+>>>> I think it's unrealistic to expect they will put any effort into releasing new functionality or anything outside critical bug fixes moving forward.
+>>>> 
+>>>> My initial impression is that we'd have to migrate to their cloud offering (like GPII?) or move to a different ticket system altogether.
+>>>> 
+>>>> Regards,
+>>>> Giovanni
+>>>> 
+>>>> 
+>>>> _______________________________________________________
+>>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+>>>> To unsubscribe, change settings or access archives,
+>>>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+>> To unsubscribe, change settings or access archives,
+>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201020/1bf03bb8/attachment.html>
+
+From clown at alum.mit.edu  Tue Oct 20 15:26:02 2020
+From: clown at alum.mit.edu (Joseph Scheuhammer)
+Date: Tue, 20 Oct 2020 11:26:02 -0400
+Subject: Default branch name in GitHub
+In-Reply-To: <1FAB2527-ECE3-4717-8652-469C3C6772F8@gmail.com>
+References: <YQXPR01MB306154CC7BE7059E6C1BB55CA61F0@YQXPR01MB3061.CANPRD01.PROD.OUTLOOK.COM>
+ <1FAB2527-ECE3-4717-8652-469C3C6772F8@gmail.com>
+Message-ID: <b3a9f2b1-e31f-5da8-810f-117c9e42e204@alum.mit.edu>
+
++1
+
+On 2020-10-20 9:52 a.m., Colin Clark wrote:
+> I think ?main? is a good name too. I?m glad this is only a convention
+> in Git so we?re free to choose.?
+>
+> Colin
+>
+>> On Oct 20, 2020, at 9:49 AM, Giovanni Tirloni <gtirloni at ocadu.ca> wrote:
+>>
+>> ?
+>> +1 from me!
+>>
+>> Another helpful blog
+>> post:?https://www.hanselman.com/blog/easily-rename-your-git-default-branch-from-master-to-main
+>>
+>> ------------------------------------------------------------------------
+>> *From:* fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> on behalf
+>> of Ned Zimmerman <nzimmerman at ocadu.ca>
+>> *Sent:* Tuesday, October 20, 2020 10:30
+>> *To:* Michelle D'Souza <michelled33 at gmail.com>; Justin Obara
+>> <obara.justin at gmail.com>
+>> *Cc:* fluid-work at lists.idrc.ocad.ca <fluid-work at lists.idrc.ocad.ca>
+>> *Subject:* Re: Default branch name in GitHub
+>> ?
+>>
+>> I?m in full support of this!
+>>
+>> ?
+>>
+>> Cheers,
+>>
+>> Ned
+>>
+>> ?
+>>
+>> Ned Zimmerman (he/him)
+>>
+>> Senior Inclusive Developer
+>>
+>> Inclusive Design Research Centre, OCAD University
+>>
+>> https://idrc.ocadu.ca
+>>
+>> ?
+>>
+>> *From: *fluid-work <fluid-work-bounces at lists.idrc.ocad.ca>
+>> *Date: *Tuesday, October 20, 2020 at 10:29 AM
+>> *To: *Justin Obara <obara.justin at gmail.com>
+>> *Cc: *fluid-work at lists.idrc.ocad.ca <fluid-work at lists.idrc.ocad.ca>
+>> *Subject: *Re: Default branch name in GitHub
+>>
+>> Let?s switch to using ?main?. It?s easy to do and more
+>> inclusive.?https://dev.to/afrodevgirl/replacing-master-with-main-in-github-2fjf
+>>
+>> ?
+>>
+>> Michelle
+>>
+>> ?
+>>
+>> ?
+>>
+>>
+>>
+>>     On Oct 20, 2020, at 9:17 AM, Justin Obara <obara.justin at gmail.com
+>>     <mailto:obara.justin at gmail.com>> wrote:
+>>
+>>     ?
+>>
+>>     While this has actually been in effect since Oct 1 I just now
+>>     realized that by default GitHub creates new repositories using
+>>     ?main? instead of ?master?. I?m not intending to weigh in on the
+>>     naming debate here, but I do think we need consistency.?
+>>
+>>     ?
+>>
+>>     For details about the name change and how to manage it,
+>>     see?https://github.com/github/renaming
+>>
+>>     ?
+>>
+>>     What I?d propose is that we pick a name that the community is
+>>     most comfortable with. Below are the tasks to address after a
+>>     decision is made.
+>>
+>>     ?
+>>
+>>     Options:
+>>
+>>     ?
+>>
+>>       * Keep Master:
+>>
+>>           o Update the organization settings for the ?Repository
+>>             default branch? name
+>>           o Change any newly created repos to use ?master? as the
+>>             default branch
+>>
+>>       * Use Main:
+>>
+>>           o Update all existing repos to use ?main? as the default repo
+>>           o Update our individual forks as needed
+>>
+>>       * Use some other name:
+>>
+>>           o Update the organization settings for the ?Repository
+>>             default branch? name
+>>           o Update all existing repos to use ?main? as the default repo
+>>           o Update our individual forks as needed
+>>
+>>     ?
+>>
+>>     Thanks
+>>
+>>     Justin
+>>
+>>     _______________________________________________________
+>>     fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>>     <mailto:fluid-work at lists.idrc.ocad.ca>
+>>     To unsubscribe, change settings or access archives,
+>>     see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>
+>> ?
+>>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>> To unsubscribe, change settings or access archives,
+>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+-- 
+;;;;joseph.
+
+'The only reason for time is so that everything doesn't happen all at once.'
+                               - B. Banzai -
+
+
+From nzimmerman at ocadu.ca  Tue Oct 20 15:46:25 2020
+From: nzimmerman at ocadu.ca (Ned Zimmerman)
+Date: Tue, 20 Oct 2020 15:46:25 +0000
+Subject: Considering a move from IRC to Matrix / Element
+Message-ID: <YQXPR01MB28549D0DB5C279572FD23D36A21F0@YQXPR01MB2854.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi all,
+
+Colin, Gio, Justin, and myself have been exploring Matrix<https://matrix.org/> / Element<https://element.io/> as an alternative to IRC for IDRC and Fluid Project chat. Mozilla made the switch<https://discourse.mozilla.org/t/synchronous-messaging-at-mozilla-the-decision/50620> from IRC to Matrix in December, and we?ve looked at their criteria and evaluation of Matrix and Element (particularly around the client?s accessibility, as documented by Marco Zehe<https://www.marcozehe.de/how-to-use-element-and-matrix-with-a-screen-reader/>) as well as trying the service ourselves. At this point, we?d like to schedule a lightning talk for this Thursday (October 22) after standup to share what we?ve found and get feedback from the broader community before we move forward any further.
+
+In the meantime, please feel free to explore at the links I shared in this message and if you have any questions you?d like to put on the table for the lightning talk and following discussion you can add them to the Google Doc: https://docs.google.com/document/d/1AS1RsbSls5XfTxAbxAGRSCh7LgUuRVI0aNYsMngVb7g/edit#heading=h.9c0j4nlphmwf
+
+Cheers,
+Ned
+?
+Ned Zimmerman (he/him)
+Senior Inclusive Developer
+Inclusive Design Research Centre, OCAD University
+https://idrc.ocadu.ca
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201020/267aa4fe/attachment.html>
+
+From obara.justin at gmail.com  Tue Oct 20 16:53:51 2020
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 20 Oct 2020 12:53:51 -0400
+Subject: Default branch name in GitHub
+In-Reply-To: <b3a9f2b1-e31f-5da8-810f-117c9e42e204@alum.mit.edu>
+References: <YQXPR01MB306154CC7BE7059E6C1BB55CA61F0@YQXPR01MB3061.CANPRD01.PROD.OUTLOOK.COM>
+ <1FAB2527-ECE3-4717-8652-469C3C6772F8@gmail.com>
+ <b3a9f2b1-e31f-5da8-810f-117c9e42e204@alum.mit.edu>
+Message-ID: <BD04922D-6CD6-4636-8EA7-3EB5B4A57905@gmail.com>
+
+Thanks for all the feedback. I also discussed this at the planning meeting today and was met with similar responses. I plan to begin migration to ?main? for all of our non-archived git repositories. The process isn?t difficult but we have a lot of repos, so it may take some time.
+
+If you have not yet had a chance to provide feedback or raise a concern, please feel free to continue the discussion.
+
+Thanks
+Justin
+
+> On Oct 20, 2020, at 11:26 AM, Joseph Scheuhammer <clown at alum.mit.edu> wrote:
+> 
+> +1
+> 
+> On 2020-10-20 9:52 a.m., Colin Clark wrote:
+>> I think ?main? is a good name too. I?m glad this is only a convention
+>> in Git so we?re free to choose. 
+>> 
+>> Colin
+>> 
+>>> On Oct 20, 2020, at 9:49 AM, Giovanni Tirloni <gtirloni at ocadu.ca> wrote:
+>>> 
+>>> ?
+>>> +1 from me!
+>>> 
+>>> Another helpful blog
+>>> post: https://www.hanselman.com/blog/easily-rename-your-git-default-branch-from-master-to-main
+>>> 
+>>> ------------------------------------------------------------------------
+>>> *From:* fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> on behalf
+>>> of Ned Zimmerman <nzimmerman at ocadu.ca>
+>>> *Sent:* Tuesday, October 20, 2020 10:30
+>>> *To:* Michelle D'Souza <michelled33 at gmail.com>; Justin Obara
+>>> <obara.justin at gmail.com>
+>>> *Cc:* fluid-work at lists.idrc.ocad.ca <fluid-work at lists.idrc.ocad.ca>
+>>> *Subject:* Re: Default branch name in GitHub
+>>>  
+>>> 
+>>> I?m in full support of this!
+>>> 
+>>>  
+>>> 
+>>> Cheers,
+>>> 
+>>> Ned
+>>> 
+>>> ?
+>>> 
+>>> Ned Zimmerman (he/him)
+>>> 
+>>> Senior Inclusive Developer
+>>> 
+>>> Inclusive Design Research Centre, OCAD University
+>>> 
+>>> https://idrc.ocadu.ca
+>>> 
+>>>  
+>>> 
+>>> *From: *fluid-work <fluid-work-bounces at lists.idrc.ocad.ca>
+>>> *Date: *Tuesday, October 20, 2020 at 10:29 AM
+>>> *To: *Justin Obara <obara.justin at gmail.com>
+>>> *Cc: *fluid-work at lists.idrc.ocad.ca <fluid-work at lists.idrc.ocad.ca>
+>>> *Subject: *Re: Default branch name in GitHub
+>>> 
+>>> Let?s switch to using ?main?. It?s easy to do and more
+>>> inclusive. https://dev.to/afrodevgirl/replacing-master-with-main-in-github-2fjf
+>>> 
+>>>  
+>>> 
+>>> Michelle
+>>> 
+>>>  
+>>> 
+>>>  
+>>> 
+>>> 
+>>> 
+>>>    On Oct 20, 2020, at 9:17 AM, Justin Obara <obara.justin at gmail.com <mailto:obara.justin at gmail.com>
+>>>    <mailto:obara.justin at gmail.com <mailto:obara.justin at gmail.com>>> wrote:
+>>> 
+>>>     
+>>> 
+>>>    While this has actually been in effect since Oct 1 I just now
+>>>    realized that by default GitHub creates new repositories using
+>>>    ?main? instead of ?master?. I?m not intending to weigh in on the
+>>>    naming debate here, but I do think we need consistency. 
+>>> 
+>>>     
+>>> 
+>>>    For details about the name change and how to manage it,
+>>>    see https://github.com/github/renaming <https://github.com/github/renaming>
+>>> 
+>>>     
+>>> 
+>>>    What I?d propose is that we pick a name that the community is
+>>>    most comfortable with. Below are the tasks to address after a
+>>>    decision is made.
+>>> 
+>>>     
+>>> 
+>>>    Options:
+>>> 
+>>>     
+>>> 
+>>>      * Keep Master:
+>>> 
+>>>          o Update the organization settings for the ?Repository
+>>>            default branch? name
+>>>          o Change any newly created repos to use ?master? as the
+>>>            default branch
+>>> 
+>>>      * Use Main:
+>>> 
+>>>          o Update all existing repos to use ?main? as the default repo
+>>>          o Update our individual forks as needed
+>>> 
+>>>      * Use some other name:
+>>> 
+>>>          o Update the organization settings for the ?Repository
+>>>            default branch? name
+>>>          o Update all existing repos to use ?main? as the default repo
+>>>          o Update our individual forks as needed
+>>> 
+>>>     
+>>> 
+>>>    Thanks
+>>> 
+>>>    Justin
+>>> 
+>>>    _______________________________________________________
+>>>    fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+>>>    <mailto:fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>>
+>>>    To unsubscribe, change settings or access archives,
+>>>    see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+>>> 
+>>>  
+>>> 
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+>>> To unsubscribe, change settings or access archives,
+>>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+>> 
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+>> To unsubscribe, change settings or access archives,
+>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+> 
+> 
+> -- 
+> ;;;;joseph.
+> 
+> 'The only reason for time is so that everything doesn't happen all at once.'
+>                               - B. Banzai -
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201020/402971ae/attachment.html>
+
+From joelfokou99 at gmail.com  Fri Oct 23 21:12:48 2020
+From: joelfokou99 at gmail.com (Fokou Joel)
+Date: Fri, 23 Oct 2020 22:12:48 +0100
+Subject: Contribute on WeCount Team Page and get more about JIRA issues Tracker
+Message-ID: <CABFU75GDRaBWEoQWHS2S2QEzZM90uasHoEEdhyMem+gTFUxYhA@mail.gmail.com>
+
+Hello everyone
+I'm Fokou Joel, I introduced myself four days ago in the community. From
+the replies, I have two main point I really wish to get more information
+about. Firstly, I visited the planning page and I saw the projects you are
+currently working on. I wish to contribute on the issue for creating
+WeCount Team Page and I don't know how to get started, please as I
+mentioned before, I am new in the community. The second point is that, I
+wish know how to manage the JIRA issues Tracker. I'd be very happy if
+someone could just help me. Thank you
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201023/7664f61d/attachment.html>
+
+From obara.justin at gmail.com  Mon Oct 26 13:10:52 2020
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 26 Oct 2020 09:10:52 -0400
+Subject: Considering a move from IRC to Matrix / Element
+In-Reply-To: <YQXPR01MB28549D0DB5C279572FD23D36A21F0@YQXPR01MB2854.CANPRD01.PROD.OUTLOOK.COM>
+References: <YQXPR01MB28549D0DB5C279572FD23D36A21F0@YQXPR01MB2854.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <30D974D5-B20E-4BDD-8C2A-C8CBE3252784@gmail.com>
+
+Hi Everyone,
+
+At the lightning talk last Thursday (Oct 22) the community was introduced to Matrix <https://matrix.org/> / Element <https://element.io/> as a potential alternative to IRC. Some key takeaways:
+
+Like IRC Matrix is a protocol that supports use with a variety of clients
+Element is a client for accessing Matrix
+Matrix and Element are both open source projects
+Mozilla made the switch Matrix at the end of 2019
+Mozilla worked with Element to improve accessibility
+Matrix/Element provide a more Slack like full featured synchronous communication platform that includes options for audio/video calls
+
+We have been finding that an increasing number of people joining our community are expecting to use a modern chat platform for communication and are having difficulty understanding/working with IRC. There are some IRC clients that help bridge the gap, such as irccloud.com however, they only benefit those using a similar client and are limited by the protocol itself.
+
+As of last Thursday we?ve opened up a Fluid Project Matrix community <https://matrix.to/#/+fluid-project:matrix.org> and matching rooms for the purpose of evaluating Matrix. However, at the moment, the IRC channels are still our primary means of synchronous communication.
+
+The proposal is to spend the next two weeks evaluating Matrix. Please provide feedback on your experience. If there are no show stoppers we plan to switch to Matrix as our primary means of synchronous communication starting Nov 16. At that point we?ll also explore setting up a bridge between Matrix and IRC to help with the transition.
+
+Thanks
+Justin
+
+> On Oct 20, 2020, at 11:46 AM, Ned Zimmerman <nzimmerman at ocadu.ca> wrote:
+> 
+> Hi all,
+>  
+> Colin, Gio, Justin, and myself have been exploring Matrix <https://matrix.org/> / Element <https://element.io/> as an alternative to IRC for IDRC and Fluid Project chat. Mozilla made the switch <https://discourse.mozilla.org/t/synchronous-messaging-at-mozilla-the-decision/50620> from IRC to Matrix in December, and we?ve looked at their criteria and evaluation of Matrix and Element (particularly around the client?s accessibility, as documented by Marco Zehe <https://www.marcozehe.de/how-to-use-element-and-matrix-with-a-screen-reader/>) as well as trying the service ourselves. At this point, we?d like to schedule a lightning talk for this Thursday (October 22) after standup to share what we?ve found and get feedback from the broader community before we move forward any further.
+>  
+> In the meantime, please feel free to explore at the links I shared in this message and if you have any questions you?d like to put on the table for the lightning talk and following discussion you can add them to the Google Doc: https://docs.google.com/document/d/1AS1RsbSls5XfTxAbxAGRSCh7LgUuRVI0aNYsMngVb7g/edit#heading=h.9c0j4nlphmwf <https://docs.google.com/document/d/1AS1RsbSls5XfTxAbxAGRSCh7LgUuRVI0aNYsMngVb7g/edit#heading=h.9c0j4nlphmwf>
+>  
+> Cheers,
+> Ned
+> ?
+> Ned Zimmerman (he/him)
+> Senior Inclusive Developer
+> Inclusive Design Research Centre, OCAD University
+> https://idrc.ocadu.ca <https://idrc.ocadu.ca/>_______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201026/876a478e/attachment.html>
+
+From obara.justin at gmail.com  Mon Oct 26 13:27:30 2020
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 26 Oct 2020 09:27:30 -0400
+Subject: Considering a move from IRC to Matrix / Element
+In-Reply-To: <30D974D5-B20E-4BDD-8C2A-C8CBE3252784@gmail.com>
+References: <YQXPR01MB28549D0DB5C279572FD23D36A21F0@YQXPR01MB2854.CANPRD01.PROD.OUTLOOK.COM>
+ <30D974D5-B20E-4BDD-8C2A-C8CBE3252784@gmail.com>
+Message-ID: <2E60AB47-B034-4413-A8C8-4AD9660078E9@gmail.com>
+
+As a follow up, I?ve started a wiki page about Matrix with some general information for connecting to our channels. 
+
+https://wiki.fluidproject.org/display/fluid/Matrix+Channel <https://wiki.fluidproject.org/display/fluid/Matrix+Channel>
+
+Thanks
+Justin
+
+> On Oct 26, 2020, at 9:10 AM, Justin Obara <obara.justin at gmail.com> wrote:
+> 
+> Hi Everyone,
+> 
+> At the lightning talk last Thursday (Oct 22) the community was introduced to Matrix <https://matrix.org/> / Element <https://element.io/> as a potential alternative to IRC. Some key takeaways:
+> 
+> Like IRC Matrix is a protocol that supports use with a variety of clients
+> Element is a client for accessing Matrix
+> Matrix and Element are both open source projects
+> Mozilla made the switch Matrix at the end of 2019
+> Mozilla worked with Element to improve accessibility
+> Matrix/Element provide a more Slack like full featured synchronous communication platform that includes options for audio/video calls
+> 
+> We have been finding that an increasing number of people joining our community are expecting to use a modern chat platform for communication and are having difficulty understanding/working with IRC. There are some IRC clients that help bridge the gap, such as irccloud.com <http://irccloud.com/> however, they only benefit those using a similar client and are limited by the protocol itself.
+> 
+> As of last Thursday we?ve opened up a Fluid Project Matrix community <https://matrix.to/#/+fluid-project:matrix.org> and matching rooms for the purpose of evaluating Matrix. However, at the moment, the IRC channels are still our primary means of synchronous communication.
+> 
+> The proposal is to spend the next two weeks evaluating Matrix. Please provide feedback on your experience. If there are no show stoppers we plan to switch to Matrix as our primary means of synchronous communication starting Nov 16. At that point we?ll also explore setting up a bridge between Matrix and IRC to help with the transition.
+> 
+> Thanks
+> Justin
+> 
+>> On Oct 20, 2020, at 11:46 AM, Ned Zimmerman <nzimmerman at ocadu.ca <mailto:nzimmerman at ocadu.ca>> wrote:
+>> 
+>> Hi all,
+>>  
+>> Colin, Gio, Justin, and myself have been exploring Matrix <https://matrix.org/> / Element <https://element.io/> as an alternative to IRC for IDRC and Fluid Project chat. Mozilla made the switch <https://discourse.mozilla.org/t/synchronous-messaging-at-mozilla-the-decision/50620> from IRC to Matrix in December, and we?ve looked at their criteria and evaluation of Matrix and Element (particularly around the client?s accessibility, as documented by Marco Zehe <https://www.marcozehe.de/how-to-use-element-and-matrix-with-a-screen-reader/>) as well as trying the service ourselves. At this point, we?d like to schedule a lightning talk for this Thursday (October 22) after standup to share what we?ve found and get feedback from the broader community before we move forward any further.
+>>  
+>> In the meantime, please feel free to explore at the links I shared in this message and if you have any questions you?d like to put on the table for the lightning talk and following discussion you can add them to the Google Doc: https://docs.google.com/document/d/1AS1RsbSls5XfTxAbxAGRSCh7LgUuRVI0aNYsMngVb7g/edit#heading=h.9c0j4nlphmwf <https://docs.google.com/document/d/1AS1RsbSls5XfTxAbxAGRSCh7LgUuRVI0aNYsMngVb7g/edit#heading=h.9c0j4nlphmwf>
+>>  
+>> Cheers,
+>> Ned
+>> ?
+>> Ned Zimmerman (he/him)
+>> Senior Inclusive Developer
+>> Inclusive Design Research Centre, OCAD University
+>> https://idrc.ocadu.ca <https://idrc.ocadu.ca/>_______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+>> To unsubscribe, change settings or access archives,
+>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201026/d0277e09/attachment.html>
+
+From obara.justin at gmail.com  Mon Oct 26 13:31:43 2020
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 26 Oct 2020 09:31:43 -0400
+Subject: Contribute on WeCount Team Page and get more about JIRA issues
+ Tracker
+In-Reply-To: <CABFU75GDRaBWEoQWHS2S2QEzZM90uasHoEEdhyMem+gTFUxYhA@mail.gmail.com>
+References: <CABFU75GDRaBWEoQWHS2S2QEzZM90uasHoEEdhyMem+gTFUxYhA@mail.gmail.com>
+Message-ID: <FE1AE872-C2EA-40F9-8BF2-1281E670CDC6@gmail.com>
+
+Hello Fokou Joel,
+
+Regarding JIRA <https://issues.fluidproject.org/secure/Dashboard.jspa> you?ll need to create an account. There should be a login/signup option on the landing page, as well as in the top right hand corner. However, the WeCount project does not use JIRA, they use GitHub Issues <https://github.com/inclusive-design/wecount.inclusivedesign.ca/issues> in the repo itself, so you do not need to use JIRA for that.
+
+Thanks
+Justin
+
+> On Oct 23, 2020, at 5:12 PM, Fokou Joel <joelfokou99 at gmail.com> wrote:
+> 
+> Hello everyone
+> I'm Fokou Joel, I introduced myself four days ago in the community. From the replies, I have two main point I really wish to get more information about. Firstly, I visited the planning page and I saw the projects you are currently working on. I wish to contribute on the issue for creating WeCount Team Page and I don't know how to get started, please as I mentioned before, I am new in the community. The second point is that, I wish know how to manage the JIRA issues Tracker. I'd be very happy if someone could just help me. Thank you
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201026/9d77b029/attachment.html>
+
+From obara.justin at gmail.com  Mon Oct 26 15:40:11 2020
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 26 Oct 2020 11:40:11 -0400
+Subject: Default branch name in GitHub
+In-Reply-To: <BD04922D-6CD6-4636-8EA7-3EB5B4A57905@gmail.com>
+References: <YQXPR01MB306154CC7BE7059E6C1BB55CA61F0@YQXPR01MB3061.CANPRD01.PROD.OUTLOOK.COM>
+ <1FAB2527-ECE3-4717-8652-469C3C6772F8@gmail.com>
+ <b3a9f2b1-e31f-5da8-810f-117c9e42e204@alum.mit.edu>
+ <BD04922D-6CD6-4636-8EA7-3EB5B4A57905@gmail.com>
+Message-ID: <C5E425C3-3A6D-47C0-9B08-E2377525B741@gmail.com>
+
+The branches for fluid-lab <https://github.com/fluid-lab>  inclusive-design <https://github.com/inclusive-design/> and fluid-project <https://github.com/fluid-project> have all been updated to remove the ?master? branch in favour of ?main?. There were some repos that didn?t use ?master?; those have been left as is. For those that now have ?main? as the default. I?ve made PRs to many of them, but there may still be some stray ?master? references in some repos. 
+
+It seems that links to the ?master" branch will redirect to ?main", so our external linking should be okay. However, as we find references to them in code or otherwise, we should update as needed.
+
+Thanks
+Justin
+
+
+
+> On Oct 20, 2020, at 12:53 PM, Justin Obara <obara.justin at gmail.com> wrote:
+> 
+> Thanks for all the feedback. I also discussed this at the planning meeting today and was met with similar responses. I plan to begin migration to ?main? for all of our non-archived git repositories. The process isn?t difficult but we have a lot of repos, so it may take some time.
+> 
+> If you have not yet had a chance to provide feedback or raise a concern, please feel free to continue the discussion.
+> 
+> Thanks
+> Justin
+> 
+>> On Oct 20, 2020, at 11:26 AM, Joseph Scheuhammer <clown at alum.mit.edu <mailto:clown at alum.mit.edu>> wrote:
+>> 
+>> +1
+>> 
+>> On 2020-10-20 9:52 a.m., Colin Clark wrote:
+>>> I think ?main? is a good name too. I?m glad this is only a convention
+>>> in Git so we?re free to choose. 
+>>> 
+>>> Colin
+>>> 
+>>>> On Oct 20, 2020, at 9:49 AM, Giovanni Tirloni <gtirloni at ocadu.ca <mailto:gtirloni at ocadu.ca>> wrote:
+>>>> 
+>>>> ?
+>>>> +1 from me!
+>>>> 
+>>>> Another helpful blog
+>>>> post: https://www.hanselman.com/blog/easily-rename-your-git-default-branch-from-master-to-main <https://www.hanselman.com/blog/easily-rename-your-git-default-branch-from-master-to-main>
+>>>> 
+>>>> ------------------------------------------------------------------------
+>>>> *From:* fluid-work <fluid-work-bounces at lists.idrc.ocad.ca <mailto:fluid-work-bounces at lists.idrc.ocad.ca>> on behalf
+>>>> of Ned Zimmerman <nzimmerman at ocadu.ca <mailto:nzimmerman at ocadu.ca>>
+>>>> *Sent:* Tuesday, October 20, 2020 10:30
+>>>> *To:* Michelle D'Souza <michelled33 at gmail.com <mailto:michelled33 at gmail.com>>; Justin Obara
+>>>> <obara.justin at gmail.com <mailto:obara.justin at gmail.com>>
+>>>> *Cc:* fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca> <fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>>
+>>>> *Subject:* Re: Default branch name in GitHub
+>>>>  
+>>>> 
+>>>> I?m in full support of this!
+>>>> 
+>>>>  
+>>>> 
+>>>> Cheers,
+>>>> 
+>>>> Ned
+>>>> 
+>>>> ?
+>>>> 
+>>>> Ned Zimmerman (he/him)
+>>>> 
+>>>> Senior Inclusive Developer
+>>>> 
+>>>> Inclusive Design Research Centre, OCAD University
+>>>> 
+>>>> https://idrc.ocadu.ca <https://idrc.ocadu.ca/>
+>>>> 
+>>>>  
+>>>> 
+>>>> *From: *fluid-work <fluid-work-bounces at lists.idrc.ocad.ca>
+>>>> *Date: *Tuesday, October 20, 2020 at 10:29 AM
+>>>> *To: *Justin Obara <obara.justin at gmail.com>
+>>>> *Cc: *fluid-work at lists.idrc.ocad.ca <fluid-work at lists.idrc.ocad.ca>
+>>>> *Subject: *Re: Default branch name in GitHub
+>>>> 
+>>>> Let?s switch to using ?main?. It?s easy to do and more
+>>>> inclusive. https://dev.to/afrodevgirl/replacing-master-with-main-in-github-2fjf
+>>>> 
+>>>>  
+>>>> 
+>>>> Michelle
+>>>> 
+>>>>  
+>>>> 
+>>>>  
+>>>> 
+>>>> 
+>>>> 
+>>>>    On Oct 20, 2020, at 9:17 AM, Justin Obara <obara.justin at gmail.com <mailto:obara.justin at gmail.com>
+>>>>    <mailto:obara.justin at gmail.com <mailto:obara.justin at gmail.com>>> wrote:
+>>>> 
+>>>>     
+>>>> 
+>>>>    While this has actually been in effect since Oct 1 I just now
+>>>>    realized that by default GitHub creates new repositories using
+>>>>    ?main? instead of ?master?. I?m not intending to weigh in on the
+>>>>    naming debate here, but I do think we need consistency. 
+>>>> 
+>>>>     
+>>>> 
+>>>>    For details about the name change and how to manage it,
+>>>>    see https://github.com/github/renaming <https://github.com/github/renaming>
+>>>> 
+>>>>     
+>>>> 
+>>>>    What I?d propose is that we pick a name that the community is
+>>>>    most comfortable with. Below are the tasks to address after a
+>>>>    decision is made.
+>>>> 
+>>>>     
+>>>> 
+>>>>    Options:
+>>>> 
+>>>>     
+>>>> 
+>>>>      * Keep Master:
+>>>> 
+>>>>          o Update the organization settings for the ?Repository
+>>>>            default branch? name
+>>>>          o Change any newly created repos to use ?master? as the
+>>>>            default branch
+>>>> 
+>>>>      * Use Main:
+>>>> 
+>>>>          o Update all existing repos to use ?main? as the default repo
+>>>>          o Update our individual forks as needed
+>>>> 
+>>>>      * Use some other name:
+>>>> 
+>>>>          o Update the organization settings for the ?Repository
+>>>>            default branch? name
+>>>>          o Update all existing repos to use ?main? as the default repo
+>>>>          o Update our individual forks as needed
+>>>> 
+>>>>     
+>>>> 
+>>>>    Thanks
+>>>> 
+>>>>    Justin
+>>>> 
+>>>>    _______________________________________________________
+>>>>    fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+>>>>    <mailto:fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>>
+>>>>    To unsubscribe, change settings or access archives,
+>>>>    see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+>>>> 
+>>>>  
+>>>> 
+>>>> _______________________________________________________
+>>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+>>>> To unsubscribe, change settings or access archives,
+>>>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+>>> 
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+>>> To unsubscribe, change settings or access archives,
+>>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+>> 
+>> 
+>> -- 
+>> ;;;;joseph.
+>> 
+>> 'The only reason for time is so that everything doesn't happen all at once.'
+>>                               - B. Banzai -
+>> 
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+>> To unsubscribe, change settings or access archives,
+>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201026/89eae8c6/attachment.html>
+
+From joelfokou99 at gmail.com  Tue Oct 27 05:53:31 2020
+From: joelfokou99 at gmail.com (Fokou Joel)
+Date: Tue, 27 Oct 2020 06:53:31 +0100
+Subject: Contribute on WeCount Team Page and get more about JIRA issues
+ Tracker
+In-Reply-To: <FE1AE872-C2EA-40F9-8BF2-1281E670CDC6@gmail.com>
+References: <CABFU75GDRaBWEoQWHS2S2QEzZM90uasHoEEdhyMem+gTFUxYhA@mail.gmail.com>
+ <FE1AE872-C2EA-40F9-8BF2-1281E670CDC6@gmail.com>
+Message-ID: <CABFU75HjHRp97M8pR+sSYbQeC0SKz9L0dMwoF4rcfNZuzfopLw@mail.gmail.com>
+
+Thank you guys for the support.
+
+On Mon, Oct 26, 2020, 14:31 Justin Obara <obara.justin at gmail.com> wrote:
+
+> Hello Fokou Joel,
+>
+> Regarding JIRA <https://issues.fluidproject.org/secure/Dashboard.jspa> you?ll
+> need to create an account. There should be a login/signup option on the
+> landing page, as well as in the top right hand corner. However, the WeCount
+> project does not use JIRA, they use GitHub Issues
+> <https://github.com/inclusive-design/wecount.inclusivedesign.ca/issues> in
+> the repo itself, so you do not need to use JIRA for that.
+>
+> Thanks
+> Justin
+>
+> On Oct 23, 2020, at 5:12 PM, Fokou Joel <joelfokou99 at gmail.com> wrote:
+>
+> Hello everyone
+> I'm Fokou Joel, I introduced myself four days ago in the community. From
+> the replies, I have two main point I really wish to get more information
+> about. Firstly, I visited the planning page and I saw the projects you are
+> currently working on. I wish to contribute on the issue for creating
+> WeCount Team Page and I don't know how to get started, please as I
+> mentioned before, I am new in the community. The second point is that, I
+> wish know how to manage the JIRA issues Tracker. I'd be very happy if
+> someone could just help me. Thank you
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201027/d3aaf302/attachment.html>
+
+From obara.justin at gmail.com  Tue Oct 27 14:23:07 2020
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 27 Oct 2020 10:23:07 -0400
+Subject: GSoC update and retrospective
+Message-ID: <5F54B1A5-1DA4-49A0-AB61-209029CEBED9@gmail.com>
+
+Hi everyone,
+
+As you probably know we participated in GSoC <https://summerofcode.withgoogle.com/> 2020 this year. Despite the pandemic the students and mentors were able to complete the projects. I applaud them all for their hard work and persistence. 
+
+Gamepad Navigator <https://github.com/fluid-lab/gamepad-navigator>
+fluidic-11ty <https://github.com/fluid-project/fluidic-11ty>
+
+GSoC just publicly announced GSoC 2021 <https://summerofcode.withgoogle.com/how-it-works/> with some major updates, so it seems like a good time to reflect back on our experience this year and think forward to the changes coming.
+
+For GSoC 2021 they are making changes to ?...help meet the #1 goal of GSoC - bring new, diverse contributors into your communities that stay in your communities after their GSoC program ends.?
+
+Smaller project sizes - shortened from 350hr to 175hr
+Shorted coding period - down to 10 weeks from 12, but with more flexibility for how the mentors and students would like to spread the work out over that time period
+Reduced number of evaluations - 2 instead of 3
+Expanded eligibility requirements - open those 18 years and older who are currently enrolled or accepted to a post secondary program as of May 17, 2021 or graduated from a post-secondary academic program between Dec 1, 2020 and May 17, 2021. This not only includes accredited university programs but also licensed code camps, community colleges, and more.
+
+I?d like to seed the conversation with a few discussion points below, but feel free to talk about other things.
+
+Regarding GSoC 2020 (and past iterations if you like)
+What did we do well?
+What can we do better?
+What are ways we can improve?
+Regarding GSoC 2021
+What are your thoughts on the changes?
+Does GSoC meet our needs and goals, and are we using it in a way that aligns with their goals?
+
+Thanks
+Justin
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201027/e7cefb0f/attachment.html>
+
+From gtirloni at ocadu.ca  Tue Oct 27 16:35:29 2020
+From: gtirloni at ocadu.ca (Giovanni Tirloni)
+Date: Tue, 27 Oct 2020 16:35:29 +0000
+Subject: Request: Feedback about Vagrant boxes
+Message-ID: <YQXPR01MB306103BB2695A803A598AFD6A6160@YQXPR01MB3061.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi all,
+
+Fedora 33 just got released and that means Fedora 31 is going out of support. Our latest vagrant box is based on it so we have to work on updating it as well.
+
+Our CI/CD is not using Vagrant anymore but I understand developers might still be relying on the Vagrant boxes for development. Especially those on macOS and Windows.
+
+I wanted to quickly assess the situation by requesting that people using the Vagrant boxes just reply with a quick "+1" to this email if you're using them (feel free to add a quick note about how you use it, that'd be great). Also, any additional feedback would be great!
+
+That will help me prioritize the upgrade to Fedora 33. It has some exciting features: https://fedoramagazine.org/announcing-fedora-33/
+
+Cheers,
+Giovanni Tirloni
+DevOps Engineer
+Inclusive Design Research Centre, OCAD University
+https://idrc.ocadu.ca<https://idrc.ocadu.ca/>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201027/b012b74c/attachment.html>
+
+From clown at alum.mit.edu  Tue Oct 27 18:17:59 2020
+From: clown at alum.mit.edu (Joseph Scheuhammer)
+Date: Tue, 27 Oct 2020 14:17:59 -0400
+Subject: Request: Feedback about Vagrant boxes
+In-Reply-To: <YQXPR01MB306103BB2695A803A598AFD6A6160@YQXPR01MB3061.CANPRD01.PROD.OUTLOOK.COM>
+References: <YQXPR01MB306103BB2695A803A598AFD6A6160@YQXPR01MB3061.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <78e5b710-34e4-eb51-11b9-f2b55997c360@alum.mit.edu>
+
++1-ish
+
+I still use vagrant/fedora occasionally to check on something in
+gpii/universal.? That is gradually being replaced with Docker, and
+running a container interactively as needed.
+
+On 2020-10-27 12:35 p.m., Giovanni Tirloni wrote:
+> Hi all,
+>
+> Fedora 33 just got released and that means Fedora 31 is going out of
+> support. Our latest vagrant box is based on it so we have to work on
+> updating it as well.
+>
+> Our CI/CD is not using Vagrant anymore but I understand developers
+> might still be relying on the Vagrant boxes for development.
+> Especially those on macOS and Windows.
+>
+> I wanted to quickly assess the situation by requesting that people
+> using the Vagrant boxes just reply with a quick "+1" to this email if
+> you're using them (feel free to add a quick note about how you use it,
+> that'd be great). Also, any additional feedback would be great!
+>
+> That will help me prioritize the upgrade to Fedora 33. It has some
+> exciting features:?https://fedoramagazine.org/announcing-fedora-33/
+>
+> Cheers,
+> Giovanni Tirloni
+> DevOps Engineer
+> Inclusive Design Research Centre, OCAD University
+> https://idrc.ocadu.ca <https://idrc.ocadu.ca/>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+-- 
+;;;;joseph.
+
+'The only reason for time is so that everything doesn't happen all at once.'
+                               - B. Banzai -
+
+
+From obara.justin at gmail.com  Tue Oct 27 18:37:33 2020
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 27 Oct 2020 14:37:33 -0400
+Subject: Request: Feedback about Vagrant boxes
+In-Reply-To: <YQXPR01MB306103BB2695A803A598AFD6A6160@YQXPR01MB3061.CANPRD01.PROD.OUTLOOK.COM>
+References: <YQXPR01MB306103BB2695A803A598AFD6A6160@YQXPR01MB3061.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <7FF1CD81-95B2-4679-A0CC-F1CC0419D3DC@gmail.com>
+
++1  Some of our repos, like infusion, have a vagrant setup for running the tests locally. If we can move to only running against headless browsers we might reasonably be able to drop the vagrant setup.
+
+Thanks
+Justin
+
+> On Oct 27, 2020, at 12:35 PM, Giovanni Tirloni <gtirloni at ocadu.ca> wrote:
+> 
+> Hi all,
+> 
+> Fedora 33 just got released and that means Fedora 31 is going out of support. Our latest vagrant box is based on it so we have to work on updating it as well.
+> 
+> Our CI/CD is not using Vagrant anymore but I understand developers might still be relying on the Vagrant boxes for development. Especially those on macOS and Windows.
+> 
+> I wanted to quickly assess the situation by requesting that people using the Vagrant boxes just reply with a quick "+1" to this email if you're using them (feel free to add a quick note about how you use it, that'd be great). Also, any additional feedback would be great!
+> 
+> That will help me prioritize the upgrade to Fedora 33. It has some exciting features: https://fedoramagazine.org/announcing-fedora-33/ <https://fedoramagazine.org/announcing-fedora-33/>
+> 
+> Cheers,
+> Giovanni Tirloni
+> DevOps Engineer
+> Inclusive Design Research Centre, OCAD University
+> https://idrc.ocadu.ca <https://idrc.ocadu.ca/>_______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201027/133e7886/attachment.html>
+
+From colinbdclark at gmail.com  Tue Oct 27 19:19:48 2020
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Tue, 27 Oct 2020 15:19:48 -0400
+Subject: Request: Feedback about Vagrant boxes
+In-Reply-To: <7FF1CD81-95B2-4679-A0CC-F1CC0419D3DC@gmail.com>
+References: <7FF1CD81-95B2-4679-A0CC-F1CC0419D3DC@gmail.com>
+Message-ID: <50329070-F223-461A-AD93-248ED2AFC0F6@gmail.com>
+
+Is there anything stopping us from moving to headless browsers only, out of curiosity?
+
+Colin
+
+> On Oct 27, 2020, at 2:38 PM, Justin Obara <obara.justin at gmail.com> wrote:
+> 
+> ?+1  Some of our repos, like infusion, have a vagrant setup for running the tests locally. If we can move to only running against headless browsers we might reasonably be able to drop the vagrant setup.
+> 
+> Thanks
+> Justin
+> 
+>> On Oct 27, 2020, at 12:35 PM, Giovanni Tirloni <gtirloni at ocadu.ca> wrote:
+>> 
+>> Hi all,
+>> 
+>> Fedora 33 just got released and that means Fedora 31 is going out of support. Our latest vagrant box is based on it so we have to work on updating it as well.
+>> 
+>> Our CI/CD is not using Vagrant anymore but I understand developers might still be relying on the Vagrant boxes for development. Especially those on macOS and Windows.
+>> 
+>> I wanted to quickly assess the situation by requesting that people using the Vagrant boxes just reply with a quick "+1" to this email if you're using them (feel free to add a quick note about how you use it, that'd be great). Also, any additional feedback would be great!
+>> 
+>> That will help me prioritize the upgrade to Fedora 33. It has some exciting features: https://fedoramagazine.org/announcing-fedora-33/
+>> 
+>> Cheers,
+>> Giovanni Tirloni
+>> DevOps Engineer
+>> Inclusive Design Research Centre, OCAD University
+>> https://idrc.ocadu.ca
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>> To unsubscribe, change settings or access archives,
+>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201027/517ed423/attachment.html>
+
+From obara.justin at gmail.com  Tue Oct 27 19:27:50 2020
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 27 Oct 2020 15:27:50 -0400
+Subject: Request: Feedback about Vagrant boxes
+In-Reply-To: <50329070-F223-461A-AD93-248ED2AFC0F6@gmail.com>
+References: <7FF1CD81-95B2-4679-A0CC-F1CC0419D3DC@gmail.com>
+ <50329070-F223-461A-AD93-248ED2AFC0F6@gmail.com>
+Message-ID: <B928131B-3DD5-40F6-87A0-90316F4C40DF@gmail.com>
+
+I?m not sure really. We might lose some of the local browser run options, but that?s it. It would probably be the same as what we?re running in CI and vagrant at the moment. That is, Firefox and Chrome. 
+
+Thanks
+Justin
+
+> On Oct 27, 2020, at 3:19 PM, Colin Clark <colinbdclark at gmail.com> wrote:
+> 
+> Is there anything stopping us from moving to headless browsers only, out of curiosity?
+> 
+> Colin
+> 
+>> On Oct 27, 2020, at 2:38 PM, Justin Obara <obara.justin at gmail.com> wrote:
+>> 
+>> ?+1  Some of our repos, like infusion, have a vagrant setup for running the tests locally. If we can move to only running against headless browsers we might reasonably be able to drop the vagrant setup.
+>> 
+>> Thanks
+>> Justin
+>> 
+>>> On Oct 27, 2020, at 12:35 PM, Giovanni Tirloni <gtirloni at ocadu.ca <mailto:gtirloni at ocadu.ca>> wrote:
+>>> 
+>>> Hi all,
+>>> 
+>>> Fedora 33 just got released and that means Fedora 31 is going out of support. Our latest vagrant box is based on it so we have to work on updating it as well.
+>>> 
+>>> Our CI/CD is not using Vagrant anymore but I understand developers might still be relying on the Vagrant boxes for development. Especially those on macOS and Windows.
+>>> 
+>>> I wanted to quickly assess the situation by requesting that people using the Vagrant boxes just reply with a quick "+1" to this email if you're using them (feel free to add a quick note about how you use it, that'd be great). Also, any additional feedback would be great!
+>>> 
+>>> That will help me prioritize the upgrade to Fedora 33. It has some exciting features: https://fedoramagazine.org/announcing-fedora-33/ <https://fedoramagazine.org/announcing-fedora-33/>
+>>> 
+>>> Cheers,
+>>> Giovanni Tirloni
+>>> DevOps Engineer
+>>> Inclusive Design Research Centre, OCAD University
+>>> https://idrc.ocadu.ca <https://idrc.ocadu.ca/>_______________________________________________________
+>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+>>> To unsubscribe, change settings or access archives,
+>>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>> To unsubscribe, change settings or access archives,
+>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201027/1f8106bf/attachment.html>
+
+From gmoss at ocadu.ca  Wed Oct 28 03:12:54 2020
+From: gmoss at ocadu.ca (Gregor Moss)
+Date: Wed, 28 Oct 2020 03:12:54 +0000
+Subject: GSoC update and retrospective
+In-Reply-To: <5F54B1A5-1DA4-49A0-AB61-209029CEBED9@gmail.com>
+References: <5F54B1A5-1DA4-49A0-AB61-209029CEBED9@gmail.com>
+Message-ID: <YQXPR01MB2887FD6457A0A9812159ACEECF170@YQXPR01MB2887.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi Justin,
+
+Thanks for kicking things off! I?d first like to make sure, in addition to the two projects you listed, that we include Sachin?s main project for GSoC 2020, which was to convert the Fluid Project site from DocPad to 11ty, and similarly to convert the FLOE Project site (which previously had no SSG or CMS) to use 11ty as well. These two sites were the basis of his work on the fluidic-11ty starter kit.
+
+Links to those two repos:
+
+  *   https://github.com/fluid-project/fluidproject.org
+  *   https://github.com/fluid-project/floeproject.org
+
+
+Here?s my take on your questions:
+
+  *   Regarding GSoC 2020 (and past iterations if you like)
+     *   What did we do well?
+        *   I think we did a good job of scoping work that could be completed within the timeframe
+        *   For my project, it was helpful to agree on who the primary mentor was in order to divide up responsibilities
+     *   What can we do better?
+        *   I think we could probably better organize ourselves for the influx of applicants in February/March. Our GSoC 2020 page<https://wiki.fluidproject.org/display/fluid/Google+Summer+of+Code+2020+with+the+Fluid+Project>, while we did reorganize it, may have contributed to some of the friction we ran into while welcoming & guiding the 120 or so newcomers we had this year. The formatting of the page seems like something that we could improve upon, and we could consider preparing a dedicated GSoC site in order to present this information less densely, i.e. a 1- or 2-page site with no menus. Ideally, a successful student should read through all of it diligently, but for each student who does that we?ll get a dozen who don?t and will be asking questions in the channel anyway. I realize that this is somewhat akin to a job interview where the most successful will read carefully and make themselves known, and while I would prefer not to have to repeat information which has already been presented to them, there may be students who would be excellent additions to our community, even if their first step is not their strongest. To that end, I feel that if we put a bit of effort into making a minimal welcome site (a day or two max), it may save us more time later on.
+        *   The project started out very strongly, though progress slowed down significantly near the end of the coding period. More regular communication at the outset of the project and throughout may help us avoid some of the things that slowed work down this year. Time difference was likely an aggravating factor in this challenge, though dealing with the onset of COVID-19 and related stresses probably didn?t help either.
+     *   What are ways we can improve?
+        *   A great suggestion I heard during the Mentor Summit this year was to have an onboarding session at the beginning of the community bonding period (just before coding begins) with all of the mentors, students and org admins present. The session would help the students understand our goals and how their work fits into that bigger picture. This is easier said than done with our geographically-distributed team, of course, but I feel it?s worth doing as it could help the students feel more motivated about the work they?re taken on.
+  *   Regarding GSoC 2021
+     *   What are your thoughts on the changes?
+        *   I feel the reduced workload over a similar amount of time is a positive change. That, coupled with the loosening of eligibility requirements mean that we may get a very different cohort of applicants if we decide to do GSoC 2021, e.g. students who haven?t applied in the past due to visa restrictions on the number of hours they?re allowed to work may apply in greater numbers.
+        *   Along with the reduced time commitment, the reduced stipends may affect the number of orgs and students who apply in 2021, and I?m curious to see how it plays out and what effect it has on application volumes for the orgs that do participate.
+        *   Reducing the evaluations from 3 to 2 will be helpful. For reference, the timing of these evaluations is one at 5 weeks in and another at the end.
+        *   The flexibility of the timing may be helpful if mentors or students need to take a vacation or other break from the work, rather than the program forging ahead non-stop for three months and work getting gummed up if someone has an absence.
+     *   Does GSoC meet our needs and goals, and are we using it in a way that aligns with their goals?
+        *   This depends greatly on the projects we propose, and what we feel our needs an goals are. What are our goals with GSoC?
+        *   GSoC 2020 helped us take care of some work that was overdue, created a novel way to navigate the web, and we have at least one of our students sticking around so far!
+        *   Google?s main goal, according to Stephanie Taylor (who organizes the program), is to increase the size and diversity of participating orgs? communities. The more we (orgs in general) can report back to them about students remaining in the community post-GSoC, the better it is for the program as a whole (in Stephanie?s words, ?retention is the primary goal?).
+Looking forward to others? thoughts!
+
+Cheers,
+Gregor
+
+From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> On Behalf Of Justin Obara
+Sent: Tuesday, October 27, 2020 10:23
+To: fluid-work at lists.idrc.ocad.ca
+Subject: GSoC update and retrospective
+
+Hi everyone,
+
+As you probably know we participated in GSoC<https://summerofcode.withgoogle.com> 2020 this year. Despite the pandemic the students and mentors were able to complete the projects. I applaud them all for their hard work and persistence.
+
+
+  *   Gamepad Navigator<https://github.com/fluid-lab/gamepad-navigator>
+  *   fluidic-11ty<https://github.com/fluid-project/fluidic-11ty>
+
+GSoC just publicly announced GSoC 2021<https://summerofcode.withgoogle.com/how-it-works/> with some major updates, so it seems like a good time to reflect back on our experience this year and think forward to the changes coming.
+
+For GSoC 2021 they are making changes to ?...help meet the #1 goal of GSoC - bring new, diverse contributors into your communities that stay in your communities after their GSoC program ends.?
+
+
+  *   Smaller project sizes - shortened from 350hr to 175hr
+  *   Shorted coding period - down to 10 weeks from 12, but with more flexibility for how the mentors and students would like to spread the work out over that time period
+  *   Reduced number of evaluations - 2 instead of 3
+  *   Expanded eligibility requirements - open those 18 years and older who are currently enrolled or accepted to a post secondary program as of May 17, 2021 or graduated from a post-secondary academic program between Dec 1, 2020 and May 17, 2021. This not only includes accredited university programs but also licensed code camps, community colleges, and more.
+
+I?d like to seed the conversation with a few discussion points below, but feel free to talk about other things.
+
+
+  *   Regarding GSoC 2020 (and past iterations if you like)
+
+     *   What did we do well?
+     *   What can we do better?
+     *   What are ways we can improve?
+
+  *   Regarding GSoC 2021
+
+     *   What are your thoughts on the changes?
+     *   Does GSoC meet our needs and goals, and are we using it in a way that aligns with their goals?
+
+Thanks
+Justin
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201028/2205097e/attachment.html>
+
+From tony at raisingthefloor.org  Wed Oct 28 10:38:40 2020
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Wed, 28 Oct 2020 11:38:40 +0100
+Subject: GSoC update and retrospective
+In-Reply-To: <5F54B1A5-1DA4-49A0-AB61-209029CEBED9@gmail.com>
+References: <5F54B1A5-1DA4-49A0-AB61-209029CEBED9@gmail.com>
+Message-ID: <CAE9TW9DSAuCSe584ckAm16g09yZFf9NhexWrhtZ4SGFf1ayE=Q@mail.gmail.com>
+
+Hi, All.
+
+A few thoughts:
+
+
+>
+>    - Regarding GSoC 2020 (and past iterations if you like)
+>       - What did we do well?
+>       - What can we do better?
+>       - What are ways we can improve?
+>
+>
+Although there was a lot of time required for the community bonding and
+application period, I was very pleased with the candidate we finally found
+for the project I worked on.  If I had to focus on any area for us to
+improve, it would be in improving the pipeline of candidates, and the way
+in which they interact with the community, with a focus on finding engaged
+candidates quickly, and without disrupting the community too much.
+
+As a lot of you have discussed, the rush of GSoC candidates is disruptive
+to the community's normal work.  I think we need to move at least some of
+the interactions with GSoC students out of #fluid-work and #fluid-tech,
+perhaps to a new #fluid-howto or #fluid-getting-started where the channel
+can be focused on learning Infusion and the community practices.  We might
+also want a channel just for discussions of the proposals and the mechanics
+of the GSoC application process.  We could also flip that and take more
+project-related practical discussions out of #fluid-work, leaving that as a
+more general space for learning (and identifying issues with) Infusion.
+Candidates who manage to engage can transition to taking on tasks and
+communicating in #fluid-work or other more central channels.
+
+I like the idea about focused onboarding activities, one idea would be to
+take them through one or two tutorials, and perhaps take them through
+submitting updates for issues they encounter.  I was also thinking of
+reducing the work for mentors by publishing office hours where the GSoC
+channels are monitored more closely, perhaps in a rota so that not every
+mentor has to monitor the list all the time.  Other mentors can be brought
+in by @ mention as needed.
+
+I also think we need to be much firmer about the application process.  At
+least for my project there were far too many late and lower quality
+applications.  It would be better for candidates and mentors if we had our
+own parallel requirements such as:
+
+   1. Suggesting that they should have gone through the Infusion tutorials
+   by X point.
+   2. Suggesting that they should have taken on a sample issue or submitted
+   a work sample by Y point.
+   3. Suggesting that they submit a draft of their proposal a week or two
+   earlier than the Google deadlines if they expect our feedback.
+
+ Within the rules of GSoC, we need to get good at letting people who don't
+meet our requirements know that they're probably better off trying again
+next year rather than rushing to figure it all out in the last few days.
+
+
+>    - Regarding GSoC 2021
+>       - What are your thoughts on the changes?
+>       - Does GSoC meet our needs and goals, and are we using it in a way
+>       that aligns with their goals?
+>
+>
+I got an awful lot out of working on GSoC this year, and that's set the bar
+fairly high for me in the future.  The candidate I selected was the only
+one who successfully engaged with Infusion during the bonding period, and
+even then it was a challenge to finish in time.  I think the shorter
+working period would require us to only accept candidates who successfully
+demonstrate that they've already made their way through most of the
+required learning curves.
+
+One way to do this would be to have challenges or starter issues
+available, perhaps specific to the skills required for the project.
+Another approach would be to screen by experience and work primarily with
+third and fourth year undergrads, master's and PhD students.  Another would
+be to actively recruit previous candidates for a second summer with us.
+
+I think we should meet well in advance of the next GSoC to discuss what we
+hope to get out of it and who wants to do what.  Given the extreme
+difficulty finding a synchronous meeting time, I'd suggest at least a
+temporary mentors room for that.
+
+Cheers,
+
+
+Tony
+
+On Tue, 27 Oct 2020 at 15:23, Justin Obara <obara.justin at gmail.com> wrote:
+
+> Hi everyone,
+>
+> As you probably know we participated in GSoC
+> <https://summerofcode.withgoogle.com> 2020 this year. Despite the
+> pandemic the students and mentors were able to complete the projects. I
+> applaud them all for their hard work and persistence.
+>
+>
+>    - Gamepad Navigator <https://github.com/fluid-lab/gamepad-navigator>
+>    - fluidic-11ty <https://github.com/fluid-project/fluidic-11ty>
+>
+>
+> GSoC just publicly announced GSoC 2021
+> <https://summerofcode.withgoogle.com/how-it-works/> with some major
+> updates, so it seems like a good time to reflect back on our experience
+> this year and think forward to the changes coming.
+>
+> For GSoC 2021 they are making changes to ?...help meet the #1 goal of GSoC
+> - bring new, diverse contributors into your communities that stay in your
+> communities after their GSoC program ends.?
+>
+>
+>    - Smaller project sizes - shortened from 350hr to 175hr
+>    - Shorted coding period - down to 10 weeks from 12, but with more
+>    flexibility for how the mentors and students would like to spread the work
+>    out over that time period
+>    - Reduced number of evaluations - 2 instead of 3
+>    - Expanded eligibility requirements - open those 18 years and older
+>    who are currently enrolled or accepted to a post secondary program as of
+>    May 17, 2021 or graduated from a post-secondary academic program between
+>    Dec 1, 2020 and May 17, 2021. This not only includes accredited university
+>    programs but also licensed code camps, community colleges, and more.
+>
+>
+> I?d like to seed the conversation with a few discussion points below, but
+> feel free to talk about other things.
+>
+>
+>    - Regarding GSoC 2020 (and past iterations if you like)
+>       - What did we do well?
+>       - What can we do better?
+>       - What are ways we can improve?
+>    - Regarding GSoC 2021
+>       - What are your thoughts on the changes?
+>       - Does GSoC meet our needs and goals, and are we using it in a way
+>       that aligns with their goals?
+>
+>
+> Thanks
+> Justin
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201028/9e6f6ae9/attachment.html>
+
+From obara.justin at gmail.com  Thu Oct 29 16:57:30 2020
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 29 Oct 2020 12:57:30 -0400
+Subject: Lighting Talk: Sass
+Message-ID: <0D5D0BED-E5B2-4FEA-A8E6-7E4F25A18E0B@gmail.com>
+
+Infusion, with work on FLUID-6496 <https://github.com/fluid-project/infusion/pull/1024>, and many of our recent websites have moved to using Sass <https://sass-lang.com/> as the CSS pre-processor. On Thursday November 5, 2020 (~12:00pm ET) Ned will lead a lightning talk to introduce Sass and answer questions you may have about it.
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20201029/137e9a14/attachment.html>
+

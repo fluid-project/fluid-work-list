@@ -1,0 +1,133 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Error while using fluid-publish to publish a dev version of Infusion
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Error%20while%20using%20fluid-publish%20to%20publish%20a%20dev%20version%20of%0A%20Infusion&In-Reply-To=%3CetPan.562aeb38.66f50acb.514%40infielder6%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009801.html">
+   <LINK REL="Next"  HREF="009803.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Error while using fluid-publish to publish a dev version of Infusion</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Error%20while%20using%20fluid-publish%20to%20publish%20a%20dev%20version%20of%0A%20Infusion&In-Reply-To=%3CetPan.562aeb38.66f50acb.514%40infielder6%3E"
+       TITLE="Error while using fluid-publish to publish a dev version of Infusion">obara.justin at gmail.com
+       </A><BR>
+    <I>Sat Oct 24 02:21:44 UTC 2015</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009801.html">Error while using fluid-publish to publish a dev version of Infusion
+</A></li>
+        <LI>Next message: <A HREF="009803.html">Error while using fluid-publish to publish a dev version of Infusion
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9802">[ date ]</a>
+              <a href="thread.html#9802">[ thread ]</a>
+              <a href="subject.html#9802">[ subject ]</a>
+              <a href="author.html#9802">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Colin,
+
+In regards to the extra &#8220;-dev&#8221; that&#8217;s because the fluid-publish will add the pre-release version based on the &#8220;devTag&#8221; option.&#160;
+<A HREF="https://github.com/fluid-project/fluid-publish/blob/master/README.md#dev&#160;This">https://github.com/fluid-project/fluid-publish/blob/master/README.md#dev&#160;This</A> means that the version in Infusion will need to be changed to a full release version number. I had talked to Antranig about this in the channel. It was decided that the package.json is expected to contain the version of the next stable release.
+<A HREF="https://github.com/fluid-project/fluid-publish/pull/1#discussion_r42398535">https://github.com/fluid-project/fluid-publish/pull/1#discussion_r42398535</A>
+
+I&#8217;m not exactly sure about the issue with the dist-tag. Which version of NPM are you running?
+
+Could you try to manually run this command and see if it works.
+&quot;npm dist-tag add <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">infusion at 2.0.0-dev-dev.20151024T010910Z.d1e5b8d</A>&#160;dev&#8221;
+
+Actually, I think I have an idea of what&#8217;s wrong. If the above works, I think there may be a newline character after the commit hash that is causing the problem. If you see your log below, the &#8220;dev&#8221; tag comes on a separate line from the rest of the command.
+
+Please let me know if that helps.
+
+Thanks
+Justin
+
+
+On October 23, 2015 at 9:21:04 PM, Clark, Colin (<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">cclark at ocadu.ca</A>) wrote:
+
+Hey Justin and Antranig,  
+
+I tried out the awesome new fluid-publish package today. I wanted to publish a dev version of Infusion after merging in Antranig's new performance optimizations of events and invokers.  
+
+After running the &quot;fluid-publish&quot; command, it seems to have successfully published a version, but threw an error in the process. Also, the version string has an additional -dev on it. Here's the output of my attempt:  
+
+[<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">colin at tofino</A> infusion (master $=)]$ fluid-publish  
+npm WARN dist-tag add latest is already set to version 2.0.0-dev-dev.20151024T010910Z.d1e5b8d  
+/bin/sh: line 1: dev: command not found  
+child_process.js:484  
+throw err;  
+^  
+
+Error: Command failed: npm dist-tag add <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">infusion at 2.0.0-dev-dev.20151024T010910Z.d1e5b8d</A>  
+dev  
+npm WARN dist-tag add latest is already set to version 2.0.0-dev-dev.20151024T010910Z.d1e5b8d  
+/bin/sh: line 1: dev: command not found  
+
+at checkExecSyncError (child_process.js:441:13)  
+at Object.execSync (child_process.js:481:13)  
+at Object.publish.tag (/usr/local/lib/node_modules/fluid-publish/publish.js:202:17)  
+at Object.publish.dev (/usr/local/lib/node_modules/fluid-publish/publish.js:257:13)  
+at Object.&lt;anonymous&gt; (/usr/local/lib/node_modules/fluid-publish/publish.js:291:17)  
+at Module._compile (module.js:435:26)  
+at Object.Module._extensions..js (module.js:442:10)  
+at Module.load (module.js:356:32)  
+at Function.Module._load (module.js:311:12)  
+at Function.Module.runMain (module.js:467:10)  
+
+
+[<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">colin at tofino</A> infusion (master *$=)]$ npm view infusion versions  
+
+[ '2.0.0-dev.20151007T134312Z.8c33cd4',  
+'2.0.0-dev-dev.20151024T010910Z.d1e5b8d' ]  
+
+Any ideas what happened?  
+
+Colin  
+
+---  
+Colin Clark  
+Lead Software Architect,  
+Inclusive Design Research Centre, OCAD University  
+<A HREF="http://inclusivedesign.ca">http://inclusivedesign.ca</A>  
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20151023/33e06e2b/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20151023/33e06e2b/attachment.html</A>&gt;
+</PRE>
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009801.html">Error while using fluid-publish to publish a dev version of Infusion
+</A></li>
+	<LI>Next message: <A HREF="009803.html">Error while using fluid-publish to publish a dev version of Infusion
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9802">[ date ]</a>
+              <a href="thread.html#9802">[ thread ]</a>
+              <a href="subject.html#9802">[ subject ]</a>
+              <a href="author.html#9802">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

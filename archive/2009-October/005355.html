@@ -1,0 +1,125 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Engage 0.1: significant refactoring of Engage handlers
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Engage%200.1%3A%20significant%20refactoring%20of%20Engage%20handlers&In-Reply-To=%3Ce2304d6e0910060715i495d2ec2ub3bb9e8efbfdd263%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005354.html">
+   <LINK REL="Next"  HREF="005359.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Engage 0.1: significant refactoring of Engage handlers</H1>
+    <B>Yura Zenevich</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Engage%200.1%3A%20significant%20refactoring%20of%20Engage%20handlers&In-Reply-To=%3Ce2304d6e0910060715i495d2ec2ub3bb9e8efbfdd263%40mail.gmail.com%3E"
+       TITLE="Engage 0.1: significant refactoring of Engage handlers">yura.zenevich at gmail.com
+       </A><BR>
+    <I>Tue Oct  6 14:15:14 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005354.html">Engage 0.1: significant refactoring of Engage handlers
+</A></li>
+        <LI>Next message: <A HREF="005359.html">Engage 0.1: significant refactoring of Engage handlers
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5355">[ date ]</a>
+              <a href="thread.html#5355">[ thread ]</a>
+              <a href="subject.html#5355">[ subject ]</a>
+              <a href="author.html#5355">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hey Colin,
+
+I looked at the patches and the utility functions look great, this is
+exactly the commonality that the javascript webapps were lacking.
+
+Yura
+
+On Mon, Oct 5, 2009 at 8:50 PM, Colin Clark &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">colinbdclark at gmail.com</A>&gt; wrote:
+
+&gt;<i> Hey all,
+</I>&gt;<i>
+</I>&gt;<i> Over the past few days I've been delving more into Kettle's current
+</I>&gt;<i> implementation, chatting about it with Antranig and Michelle, and learning
+</I>&gt;<i> more about URL routing and application structure in particular. As it
+</I>&gt;<i> becomes clearer, I've been refactoring Engage's code and architecture to
+</I>&gt;<i> better suit Kettle-based deployment.
+</I>&gt;<i>
+</I>&gt;<i> Here's a JIRA ticket with some details:
+</I>&gt;<i> <A HREF="http://issues.fluidproject.org/browse/ENGAGE-107">http://issues.fluidproject.org/browse/ENGAGE-107</A>
+</I>&gt;<i>
+</I>&gt;<i> In short, Kettle is design to have a single &quot;front controller&quot; servlet
+</I>&gt;<i> registered in web.xml, and a single Application per webapp. As we've got it
+</I>&gt;<i> set up currently, there's a separate Application and servlet registration
+</I>&gt;<i> for each service within the system. So we've got apps and servlets for
+</I>&gt;<i> Artifact View, Browse, and their respective data feeds.
+</I>&gt;<i>
+</I>&gt;<i> This causes a fair bit of extra duplication within the code, and has caused
+</I>&gt;<i> problems with mounting these services at sane URLs. As a result, I've
+</I>&gt;<i> modified the current code so that there is a single Application (located in
+</I>&gt;<i> EngageApp.js) and a single associated servlet registration in web.xml.
+</I>&gt;<i>
+</I>&gt;<i> Then, I wrote some very simple pseudo-framework code to initialize services
+</I>&gt;<i> by invoking registered init functions from the Engage app's configuration
+</I>&gt;<i> file. The EngageApp is also responsible for loading shared resources once.
+</I>&gt;<i>
+</I>&gt;<i> I've written a couple of low-level utility functions, mountHandler() and
+</I>&gt;<i> mountAcceptor() to make URL routing a little bit easier. I expect all of
+</I>&gt;<i> these to be removed from end-user code as we start to build up a more
+</I>&gt;<i> resource-oriented abstraction for carving up the URL space and registering
+</I>&gt;<i> handlers for particular resources and representations of them. But this will
+</I>&gt;<i> do the trick for Engage 0.1.
+</I>&gt;<i>
+</I>&gt;<i> This particular issue isn't on the Engage 0.1 Bug Parade, but it addresses
+</I>&gt;<i> the root cause of many of the issues that are on bug parade. Since I can't
+</I>&gt;<i> commit against non-parade issues, I've attached a couple of patches that
+</I>&gt;<i> show my progress. I've got Artifact View and its associated data feed
+</I>&gt;<i> working nicely, and Browse is close.
+</I>&gt;<i>
+</I>&gt;<i> <A HREF="http://issues.fluidproject.org/secure/ManageAttachments.jspa?id=13582">http://issues.fluidproject.org/secure/ManageAttachments.jspa?id=13582</A>
+</I>&gt;<i>
+</I>&gt;<i> I'd love feedback and suggestions on this work. Given that it's so
+</I>&gt;<i> fundamental and coming along so well, do you think it's worth considering
+</I>&gt;<i> for inclusion on the Engage 0.1 bug parade?
+</I>&gt;<i>
+</I>&gt;<i> Colin
+</I>&gt;<i>
+</I>&gt;<i> ---
+</I>&gt;<i> Colin Clark
+</I>&gt;<i> Technical Lead, Fluid Project
+</I>&gt;<i> <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20091006/fd7bbaa3/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20091006/fd7bbaa3/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005354.html">Engage 0.1: significant refactoring of Engage handlers
+</A></li>
+	<LI>Next message: <A HREF="005359.html">Engage 0.1: significant refactoring of Engage handlers
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5355">[ date ]</a>
+              <a href="thread.html#5355">[ thread ]</a>
+              <a href="subject.html#5355">[ subject ]</a>
+              <a href="author.html#5355">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

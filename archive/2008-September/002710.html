@@ -1,0 +1,171 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Fluid / JS / best practices / code templates
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Fluid%20/%20JS%20/%20best%20practices%20/%20code%20templates&In-Reply-To=%3C5D0D53E5-0A67-4C08-93B8-23C38CBB656F%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002696.html">
+   <LINK REL="Next"  HREF="002719.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Fluid / JS / best practices / code templates</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Fluid%20/%20JS%20/%20best%20practices%20/%20code%20templates&In-Reply-To=%3C5D0D53E5-0A67-4C08-93B8-23C38CBB656F%40utoronto.ca%3E"
+       TITLE="Fluid / JS / best practices / code templates">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Thu Sep 11 22:00:16 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002696.html">VULab team meeting Friday 12th
+</A></li>
+        <LI>Next message: <A HREF="002719.html">Fluid / JS / best practices / code templates
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2710">[ date ]</a>
+              <a href="thread.html#2710">[ thread ]</a>
+              <a href="subject.html#2710">[ subject ]</a>
+              <a href="author.html#2710">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>[Noah emailed me off list with some JavaScript questions, but kindly  
+agreed to let me respond publicly]
+
+Hey Noah,
+
+On 10-Sep-08, at 2:21 PM, Noah Botimer wrote:
+
+&gt;<i> Hey Colin,
+</I>&gt;<i>
+</I>&gt;<i> I figured I'd just ping you rather than scour for outdated stuff  
+</I>&gt;<i> buried in PPTs...
+</I>&gt;<i>
+</I>&gt;<i> You mentioned in France that you had a few code patterns that were  
+</I>&gt;<i> awesome ideas for X reason or other.  I'm especially keen on picking  
+</I>&gt;<i> up someone else's treatment for packages/&quot;classes&quot; and handling of  
+</I>&gt;<i> &quot;this&quot;.
+</I>
+Yeah, this material was part of the Fearless JavaScript presentation  
+that Nico, Eli and I gave in Paris. In case you do need to dig into  
+the slides, they're located here in the wiki:
+
+<A HREF="http://wiki.fluidproject.org/display/fluid/Fearless+JavaScript+Workshop">http://wiki.fluidproject.org/display/fluid/Fearless+JavaScript+Workshop</A>
+
+&gt;<i> I notice you recommend &quot;that&quot; for the persistent self-reference, and  
+</I>&gt;<i> I kind of like it -- I'm not sure if I like it more or less than  
+</I>&gt;<i> &quot;me&quot;, but consistency with Fluid code is something I can dig.  I'm  
+</I>&gt;<i> also not sure if I even set it up right in my code.  I still find  
+</I>&gt;<i> surprises with scoping occasionally (usually because I forgot &quot;var&quot;)  
+</I>&gt;<i> and generally distrust my level of JS enlightenment, so a template/ 
+</I>&gt;<i> pattern would be awesome.
+</I>
+I do recommend avoiding the slipperiness of the &quot;this&quot; pointer in  
+JavaScript by referring to your own stable reference to the current  
+instance. The specific name doesn't matter to me at all. Call it &quot;me,&quot;  
+&quot;self,&quot; &quot;foo,&quot; or whatever you prefer. The only reason we chose to  
+call it &quot;that&quot; was because it seemed simultaneously funny and obvious.  
+It's also the convention that Douglas Crockford uses, so it has a  
+chance of being recognizable to others.
+
+Here's how I set it up:
+
+// Creator function instead of a constructor with the new keyword
+var myCoolThing = function (lots, of, args) {
+     var that = {}; // Stable pointer to the current instance
+
+     // public methods here.
+     that.publicMethod = function () {
+         doSomething();
+     }
+
+     return that; // Don't forget to return your new instance.
+};
+
+The ability to omit var is really the worst bug in the language, so I  
+can sympathize the kind of scoping accidents. The language should  
+thrown an error in this case, but it doesn't. In order to avoid these  
+kinds of common mistakes, I often use JSLint to scan my code. It fills  
+in all the things I miss about not having a compiler.
+
+<A HREF="http://www.jslint.com/">http://www.jslint.com/</A>
+
+&gt;<i> I also like passing the skeleton object to the constructor by the  
+</I>&gt;<i> same name as within the package -- it feels more explanatory than  
+</I>&gt;<i> the this.whatever = function() syntax.  And the insulation of jQuery  
+</I>&gt;<i> vs. $ is a sweet hack.
+</I>
+Yeah, the use of an anonymous closure wrapping your code is a really  
+awesome way to ensure you've got your little scope, independent of  
+everyone else's code. And it's a nice way to provide convenient  
+aliases. Here's how we tend to do it:
+
+fluid = fluid || {}; // Define the namespace we're part of.
+
+// Define an anonymous closure which will serve as our own private  
+space.
+(function ($) {
+
+   // Code goes here.
+   fluid.uploader = function () {...};
+
+})(jQuery);
+
+We're also planning to use this technique in a future release of  
+Infusion to provide support for multiple simultaneous version of our  
+code.
+
+&gt;<i> Do you have some current links to this stuff handy?
+</I>
+I have a page in the wiki documenting a few of our recommended  
+techniques, including a little template you can cut and paste:
+
+<A HREF="http://wiki.fluidproject.org/display/fluid/How+to+Define+a+Unit">http://wiki.fluidproject.org/display/fluid/How+to+Define+a+Unit</A>
+
+But you're reminding me that I should probably document more of the  
+Fearless JavaScript material in the wiki as well. It's something  
+Anastasia and I will work on together for Fluid user manual. I'd also  
+really like to make a little plugin for Aptana/Eclipse for creating  
+new objects.
+
+Let me know if this is at all helpful. I'd love feedback or ideas  
+about techniques you'd like to know more about. Or if you're totally  
+confused by it, that's helpful to know too. Or techniques you like to  
+use. :)
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002696.html">VULab team meeting Friday 12th
+</A></li>
+	<LI>Next message: <A HREF="002719.html">Fluid / JS / best practices / code templates
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2710">[ date ]</a>
+              <a href="thread.html#2710">[ thread ]</a>
+              <a href="subject.html#2710">[ subject ]</a>
+              <a href="author.html#2710">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

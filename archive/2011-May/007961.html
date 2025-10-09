@@ -1,0 +1,99 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Review for UIOptions FLUID-4235
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Review%20for%20UIOptions%20FLUID-4235&In-Reply-To=%3C4DDDF5E6.4000301%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007962.html">
+   <LINK REL="Next"  HREF="007964.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Review for UIOptions FLUID-4235</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Review%20for%20UIOptions%20FLUID-4235&In-Reply-To=%3C4DDDF5E6.4000301%40colorado.edu%3E"
+       TITLE="Review for UIOptions FLUID-4235">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Thu May 26 06:40:38 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007962.html">wiki cross reading recommendation in the FSS part
+</A></li>
+        <LI>Next message: <A HREF="007964.html">Review for UIOptions FLUID-4235
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7961">[ date ]</a>
+              <a href="thread.html#7961">[ thread ]</a>
+              <a href="subject.html#7961">[ subject ]</a>
+              <a href="author.html#7961">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi there, I am casting an eye over this branch as requested -
+Commit is at 
+<A HREF="https://github.com/michelled/infusion/commit/643cf21ebd8a8a15282243e0d97b2d0dc3898b31#commitcomment-398030">https://github.com/michelled/infusion/commit/643cf21ebd8a8a15282243e0d97b2d0dc3898b31#commitcomment-398030</A>
+UIOptions.js at
+<A HREF="https://github.com/michelled/infusion/blob/2819dbd94349c1b080a26278b156a85057355d98/src/webapp/components/uiOptions/js/UIOptions.js">https://github.com/michelled/infusion/blob/2819dbd94349c1b080a26278b156a85057355d98/src/webapp/components/uiOptions/js/UIOptions.js</A>
+UIEnhancer.js at
+<A HREF="https://github.com/michelled/infusion/blob/643cf21ebd8a8a15282243e0d97b2d0dc3898b31/src/webapp/components/uiOptions/js/UIEnhancer.js">https://github.com/michelled/infusion/blob/643cf21ebd8a8a15282243e0d97b2d0dc3898b31/src/webapp/components/uiOptions/js/UIEnhancer.js</A>
+
+For UIOptions.js:
+Yes, I support cindyli's comment that dependency design has failed here - there should not be a reference to 
+something called &quot;UIEnhancer&quot; from UIOptions. The enhancer should only appear at the level where there is a 
+required shared dependence, for example, in fluid.uiOptions.preview. [see suggestion below]
+
+One resolution would be to reorganise the lines 242-245 to be delivered by a demands block, that only acted 
+when a {uiEnhancer} was in scope. It is still problematic that so many defaults are defined within 
+UIEnhancer itself - for example, the settingsStore and the defaultSiteSettings etc. I would move these out 
+into a 3rd, largely dependence-free component called something like UIOptionsStore - they would be injected 
+into both UIEnhancer and UIOptions from some shared location. See UIEnhancer.js:264 comment below
+
+I would actually refactor this area quite significantly - uiOptions.preview should not be a subcomponent of 
+uiOptions but actually a container/sibling of it. *OR* the thing currently called uiOptions should actually 
+be renamed uiOptionsDialog - and this is the thing which has the link JUST to settingsStore and nothing 
+else. Then the name &quot;uiOptions&quot; can be used for the &quot;orchestrating component&quot; which contains a preview, a 
+uiOptionsDialog, a settingsStore and a uiEnhancer as direct children. Almost all the members which are 
+currently on uiOptions (basically all the &quot;controls&quot;) would go onto uiOptionsDialog.
+
+lines 90 can be replaced by the all-new &quot;renderOnInit&quot; flag :P
+
+I believe that line 427, that.refreshView() is redundant? I think it is gone from cindyli's branch anyway...
+
+
+For UIEnhancer.js:
+The sequence at line 330 is somewhat similar to the way &quot;fluid.uploader&quot; forwards its options and is 
+something we need to produce a proper framework pattern for.
+
+line 264: This should just be specified as &quot;fluid.uiOptions.store&quot; and only resolved as &quot;cookieStore&quot; via a 
+demands block. Right now, someone advising this implementation would have to issue a demands block against 
+&quot;fluid.uiEnhancer.cookieStore&quot;
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007962.html">wiki cross reading recommendation in the FSS part
+</A></li>
+	<LI>Next message: <A HREF="007964.html">Review for UIOptions FLUID-4235
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7961">[ date ]</a>
+              <a href="thread.html#7961">[ thread ]</a>
+              <a href="subject.html#7961">[ subject ]</a>
+              <a href="author.html#7961">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

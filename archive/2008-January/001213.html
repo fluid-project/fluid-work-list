@@ -1,0 +1,178 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> [uportal-dev] Fluid Re-Orderer &amp; uP3
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5Buportal-dev%5D%20Fluid%20Re-Orderer%20%26%20uP3&In-Reply-To=%3C477BDFF9.7020304%40doit.wisc.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="001210.html">
+   <LINK REL="Next"  HREF="001212.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>[uportal-dev] Fluid Re-Orderer &amp; uP3</H1>
+    <B>Eric Dalquist</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5Buportal-dev%5D%20Fluid%20Re-Orderer%20%26%20uP3&In-Reply-To=%3C477BDFF9.7020304%40doit.wisc.edu%3E"
+       TITLE="[uportal-dev] Fluid Re-Orderer &amp; uP3">eric.dalquist at doit.wisc.edu
+       </A><BR>
+    <I>Wed Jan  2 19:03:21 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="001210.html">Fluid Re-Orderer &amp; uP3
+</A></li>
+        <LI>Next message: <A HREF="001212.html">Fluid Re-Orderer &amp; uP3
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#1213">[ date ]</a>
+              <a href="thread.html#1213">[ thread ]</a>
+              <a href="subject.html#1213">[ subject ]</a>
+              <a href="author.html#1213">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Thank you for the research and writeup. That sounds like a great 
+solution to me.
+
+-Eric
+
+Gary Thompson wrote:
+&gt;<i> Fluid and uPortal Reodererists,
+</I>&gt;<i>
+</I>&gt;<i> Happy New Year!  I hope that your holiday was joyous.
+</I>&gt;<i>
+</I>&gt;<i> I did some research into use cases for locked portlets.  It seems that 
+</I>&gt;<i> institutions that do lock portlets do so sparingly with the goal of 
+</I>&gt;<i> either:
+</I>&gt;<i>
+</I>&gt;<i> 1. Keeping prioritized content at the top (usually news/announcements 
+</I>&gt;<i> content), or
+</I>&gt;<i> 2. Preventing a user from accidentally removing content
+</I>&gt;<i>
+</I>&gt;<i> For #2, this is really more of a problem with the add portlet UI, 
+</I>&gt;<i> which has substantial usability problems and is painful.  Some 
+</I>&gt;<i> institutions lock portlets not because they don't want users to be 
+</I>&gt;<i> able to remove the content, but that they get too many tech support 
+</I>&gt;<i> calls from users who accidentally removed content they wanted, and 
+</I>&gt;<i> then were not able to successfully use the add portlet UI to get it back.
+</I>&gt;<i>
+</I>&gt;<i> So, my conclusion for the DnD reordering of portlets is to go with our 
+</I>&gt;<i> initial gut instinct:
+</I>&gt;<i>
+</I>&gt;<i> * locked portlets always go to the top of column
+</I>&gt;<i> * if there is more than one locked portlet, they are ordered by 
+</I>&gt;<i> priority (a system parameter set and changed by an administrator)
+</I>&gt;<i> * reorderable portlets may not go above locked portlets within a 
+</I>&gt;<i> column (or between locked portlets if there are more than one)
+</I>&gt;<i>
+</I>&gt;<i> With that, I believe that everything remains the same for the DnD 
+</I>&gt;<i> design except for the identification of locked portlets as such to the 
+</I>&gt;<i> user.
+</I>&gt;<i> Currently, I am thinking that we identify locked portlets to the user 
+</I>&gt;<i> on drag attempt with a simple message, something like &quot;This portlet is 
+</I>&gt;<i> locked and cannot be moved.&quot;
+</I>&gt;<i>
+</I>&gt;<i> For reordering of unlocked portlets, it should indicate drop targets 
+</I>&gt;<i> above (or between) locked portlets as invalid, and follow normal 
+</I>&gt;<i> invalid drop target behavior.
+</I>&gt;<i>
+</I>&gt;<i> Thoughts?
+</I>&gt;<i>
+</I>&gt;<i> Gary
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> Colin Clark wrote:
+</I>&gt;&gt;<i> Eric,
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Good question. Here's a quick overview of where we're at from the  
+</I>&gt;&gt;<i> client side:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> * Fluid 0.1 had a bug in it that prevented nested Reorderers from  
+</I>&gt;&gt;<i> working happily together. Michelle D'Souza managed to commit a fix 
+</I>&gt;&gt;<i> for  this before the holidays, so this problem should now be resolved.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> * We need to minimize our JavaScript footprint by removing the rest 
+</I>&gt;&gt;<i> of  Dojo from the Reorderer. We've had much better luck with jQuery, 
+</I>&gt;&gt;<i> and  it's generally a bit smaller. Should make for lighter download 
+</I>&gt;&gt;<i> times  for the portal. This work is about half-finished.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> * Anastasia has an in-progress branch with part of the functionality  
+</I>&gt;&gt;<i> required for this Fluid portlet layout manager. It's available here: 
+</I>&gt;&gt;<i> <A HREF="https://source.fluidproject.org/svn/fluid/components/branches/FLUID-49/">https://source.fluidproject.org/svn/fluid/components/branches/FLUID-49/</A> 
+</I>&gt;&gt;<i>   Anastasia's core change was to write a new layout handler that 
+</I>&gt;&gt;<i> uses  the layout JSON object sent down from the portal.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> * We've got to make a couple of API changes to the layout handler to  
+</I>&gt;&gt;<i> make this code a cleaner and simpler.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> * Gary Thompson and Shaw-Han Liem are working on making this really  
+</I>&gt;&gt;<i> easy to use. We've got a new design pattern that outlines some of 
+</I>&gt;&gt;<i> the  considerations, and they're working on new wireframes to ensure 
+</I>&gt;&gt;<i> the  interaction is simple and discoverable.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> <A HREF="http://wiki.fluidproject.org/display/fluid/Drag+and+Drop+-+Layout+Preview">http://wiki.fluidproject.org/display/fluid/Drag+and+Drop+-+Layout+Preview</A> 
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> We've been a bit behind schedule on this work, but it is now our top  
+</I>&gt;&gt;<i> priority for the new year.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Have a great holiday,
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Colin
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> On 21-Dec-07, at 1:11 PM, Eric Dalquist wrote:
+</I>&gt;&gt;<i>  
+</I>&gt;&gt;&gt;<i> Anastasia, Jen,
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Just wondering what the status of looking into using the Fluid  
+</I>&gt;&gt;&gt;<i> reorderer for uPortal 3 is.
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Thanks,
+</I>&gt;&gt;&gt;<i> -Eric
+</I>&gt;&gt;&gt;<i>     
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> ---
+</I>&gt;&gt;<i> Colin Clark
+</I>&gt;&gt;<i> Technical Lead, Fluid Project
+</I>&gt;&gt;<i> Adaptive Technology Resource Centre, University of Toronto
+</I>&gt;&gt;<i> <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> _______________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list
+</I>&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;&gt;<i>   
+</I>&gt;<i>
+</I>-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: smime.p7s
+Type: application/x-pkcs7-signature
+Size: 3336 bytes
+Desc: S/MIME Cryptographic Signature
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20080102/30bb67c0/attachment.bin">http://fluidproject.org/pipermail/fluid-work/attachments/20080102/30bb67c0/attachment.bin</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="001210.html">Fluid Re-Orderer &amp; uP3
+</A></li>
+	<LI>Next message: <A HREF="001212.html">Fluid Re-Orderer &amp; uP3
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#1213">[ date ]</a>
+              <a href="thread.html#1213">[ thread ]</a>
+              <a href="subject.html#1213">[ subject ]</a>
+              <a href="author.html#1213">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

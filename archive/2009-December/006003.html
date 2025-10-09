@@ -1,0 +1,62 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Engage / ArtifactView / Comments / Storing documents in	couchdb and other things
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Engage%20/%20ArtifactView%20/%20Comments%20/%20Storing%20documents%20in%0A%09couchdb%20and%20other%20things&In-Reply-To=%3C214778410.1377331261479945131.JavaMail.root%40canet%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="006001.html">
+   <LINK REL="Next"  HREF="006005.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Engage / ArtifactView / Comments / Storing documents in	couchdb and other things</H1>
+    <B>Joan Garcia Vila</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Engage%20/%20ArtifactView%20/%20Comments%20/%20Storing%20documents%20in%0A%09couchdb%20and%20other%20things&In-Reply-To=%3C214778410.1377331261479945131.JavaMail.root%40canet%3E"
+       TITLE="Engage / ArtifactView / Comments / Storing documents in	couchdb and other things">jgarciavila at uoc.edu
+       </A><BR>
+    <I>Tue Dec 22 11:05:38 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="006001.html">Engage / ArtifactView / Comments / Storing documents in couchdb	and other things
+</A></li>
+        <LI>Next message: <A HREF="006005.html">Engage / ArtifactView / Comments / Storing documents in couchdb	and other things
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6003">[ date ]</a>
+              <a href="thread.html#6003">[ thread ]</a>
+              <a href="subject.html#6003">[ subject ]</a>
+              <a href="author.html#6003">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi all.Colin, it seems a good approach. I did some work on lucene-couchdb queries too (which was posted in the jira [the couchdb functions] and was tested with database.htm).I wish you a Merry Christmas and a very Happy New Year.Cheers,Joan.--&gt; Missatge original de Colin Clark (<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">colinbdclark at gmail.com</A>) per a Joan Garc&#237;a Vila enviat el 21/12/2009 20:10:05Hey all,[Joan, I know you're currently away from work due to an injury, so  don't worry about the details of this. My main goal in responding to  your questions (sorry for the delay!) is so that the whole community  has clarity on our next steps in terms of data access.]I like the concept of the database.js implementation. Since it was  written, we uncovered two JavaScript APIs that ship directly with  CouchDB:<A HREF="http://titan.atrc.utoronto.ca:5984/_utils/script/couch.jshttp://titan.atrc.utoronto.ca:5984/_utils/script/jquery.couch.jsOne">http://titan.atrc.utoronto.ca:5984/_utils/script/couch.jshttp://titan.atrc.utoronto.ca:5984/_utils/script/jquery.couch.jsOne</A> is a plain JavaScript API, and the other is designed as a jQuery  plugin. They offer overlapping functionality, but in general a  preference is emerging for the jQuery plugin--it's properly  namespaced, and a bit better structured. Here's a thread on the fluid- work list from last week where Antranig and I discuss the issues:<A HREF="http://old.nabble.com/Fluid-Engage-nightly-build-broken-td26785515.html#a26832718I">http://old.nabble.com/Fluid-Engage-nightly-build-broken-td26785515.html#a26832718I</A> think we're always better to contribute back to existing projects  rather than rolling our own where it's appropriate, so I'd like to  suggest that instead of working on database.js, we contribute some  patches back to Couch for their jQuery plugin. One area where we'll  need to contribute back, in addition to the ones mentioned by  Antranig, is support for Couch Lucene views, which we use frequently.Antranig also has some code in his FLUID-213 patch that illustrates  some slightly higher-level ways of making Couch requests within Kettle:<A HREF="http://issues.fluidproject.org/secure/attachment/10833/ENGAGE-213-demonstration.patchThis">http://issues.fluidproject.org/secure/attachment/10833/ENGAGE-213-demonstration.patchThis</A> covers the low-level issues of data access. I think our second  goal is to provide nice abstractions so that every Engage service  developer doesn't have to write the same data access boiler plate  goal. In a recent development meeting, we talked a little bit about  the notion of &quot;data source specs,&quot; which would provide all of the  information needed to retrieve and save data to/from Couch in a  declarative way.This data source spec would include the URL in Couch that identifies  the document or set of documents being used by a particular data feed  and component. It would also include the requisite model mapping  information required to correctly reshape the model into a form the  component can suitably use. You can see a rough sketch of our current  model mapping code in this file:<A HREF="http://source.fluidproject.org/svn/fluid/engage/fluid-engage-core/trunk/framework/js/Engage.jsTake">http://source.fluidproject.org/svn/fluid/engage/fluid-engage-core/trunk/framework/js/Engage.jsTake</A> a look at the fluid.engage.collections data structure for an  example of the model maps we're currently using. This code needs quite  a bit of work to be correctly parameterized and generalized, but the  idea is to be able to have a document in Couch that represents the  necessary transformations required on the model for a particular view  context. The framework will include a number of &quot;canned reshapers&quot; for  common mapping tasks, and museums could extend this with their own  specific code if needed.This second layer of data access will take a bit longer for us to  implement, so let's focus first on the task--contributing back to  Couch's jquery.couch.js file based on our own needs.I hope this helps clarify the issue of data access in Engage a bit.  This is all still very much in the concept stage, so no doubt it also  opens up some new questions. Everyone, please don't hesitate to  respond to this thread with thoughts, comments, and questions.ColinOn 1-Dec-09, at 9:31 AM, Joan Garcia Vila wrote:&gt; Hi all.&gt;&gt; Recently I've posted an alpha implementation of the Database  &gt; component (which has to become, I suppose, a subcomponent of  &gt; ArtifactComments [server side]).&gt; Needs a conceptual review.&gt;&gt; - Talking about storing data on couchdb, this has been my first  &gt; approach:&gt;&gt;             //  Artifact Comment  example.&gt;             var artifactComment = {};&gt;             artifactComment.engage_type = &quot;artifact-comment&quot;;&gt;             artifactComment.artifact_id =  &gt; &quot;00311f0d3f5456c91934e472b880e9c5&quot;;&gt;             artifactComment.insertDate = &quot;2009-11-30&quot;;&gt;             artifactComment.name = &quot;Juan&quot;;&gt;             artifactComment.location = &quot;Barcelona, Catalonia, Spain&quot;;&gt;             artifactComment.abuse = false;&gt;             artifactComment.info = &quot;Barcelona is a beautiful  &gt; mediterranian city.&quot;;&gt;&gt; There are few essential key points to check (understand / validate /  &gt; talk about):&gt;&gt; 1.- This document has a field that identifies its type  &gt; (&quot;engage_type&quot;).&gt; If we store different object types inside the same database this  &gt; will help and give higher scores in lucene fulltext search if we add  &gt; the document type in the query&gt; (Please see/run the example).&gt;&gt; 2 .- This document has a reference to another document. See field  &gt; &quot;artifact_id&quot;. Important to have good views with high selectivity.&gt; This will help us to create &quot;in-server&quot; high speed paged queries.&gt; Views for each document type if we need this functionality.&gt; (Please see/run the example).&gt;&gt; 3.- The object also gets its _id and _rev attributes after it has  &gt; been stored.&gt; This is coherent with couchdb (object oriented database) and the key  &gt; is an uuid.&gt; (Please see/run the example).&gt;&gt; 4.- Data attributes is stored as a fixed text with pattern &quot;YYYY-MM- &gt; DD&quot;.&gt; This will help us to have date sorted field views.&gt;&gt; 5.- One important thing is that having the documents (2 diferent  &gt; types) inside the same database allows us to create fast views (see  &gt; Database.js).&gt; We can also create &quot;pseudo joins&quot; [complex views using map/reduce  &gt; _design functions]&gt;&gt; - Other things that come to my mind, while developing the component,  &gt; are:&gt; 1. - How do we know who we are?, I haven't see a login page in the  &gt; wireframes.&gt; But there is behaviour that seems to depend on knowing who we are.&gt; Like report abuse or delete, for an example.&gt; makes sense?&gt;&gt; 2.- How do we know that the user is the moderator?&gt; makes sense?&gt;&gt; Cheers,&gt; joan&gt;&gt; ps: you can find (Database. [js/html] on scratchpad/bug-parade.  &gt; _______________________________________________________&gt; fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>&gt; To unsubscribe, change settings or access archives,&gt; see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work---Colin">http://fluidproject.org/mailman/listinfo/fluid-work---Colin</A> ClarkTechnical Lead, Fluid <A HREF="Projecthttp://fluidproject.org">Projecthttp://fluidproject.org</A>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20091222/3919c05f/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20091222/3919c05f/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="006001.html">Engage / ArtifactView / Comments / Storing documents in couchdb	and other things
+</A></li>
+	<LI>Next message: <A HREF="006005.html">Engage / ArtifactView / Comments / Storing documents in couchdb	and other things
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6003">[ date ]</a>
+              <a href="thread.html#6003">[ thread ]</a>
+              <a href="subject.html#6003">[ subject ]</a>
+              <a href="author.html#6003">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

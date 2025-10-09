@@ -1,0 +1,95 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Chromelessness in Engage 0.3
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Chromelessness%20in%20Engage%200.3&In-Reply-To=%3CD027C15E-2F87-40AC-A597-A90DC1A5D83E%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="006234.html">
+   
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Chromelessness in Engage 0.3</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Chromelessness%20in%20Engage%200.3&In-Reply-To=%3CD027C15E-2F87-40AC-A597-A90DC1A5D83E%40utoronto.ca%3E"
+       TITLE="Chromelessness in Engage 0.3">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Sat Jan 30 22:31:44 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="006234.html">Broken XML
+</A></li>
+        
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6241">[ date ]</a>
+              <a href="thread.html#6241">[ thread ]</a>
+              <a href="subject.html#6241">[ subject ]</a>
+              <a href="author.html#6241">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi everyone,
+
+There's a key assumption in our mobile designs that we may need to temporarily adapt for the Engage 0.3 release. The designs do an amazing job of providing a rich and immersive experience on such a tiny screen. This is accomplished in large part through the removal of the surrounding browser &quot;chrome&quot;--the Back button, the URL bar, and the lower action bar. 
+
+Technically, this is feasible in a Web environment but requires some major considerations. Typically, this chromeless experience is accomplished in one of three ways:
+
+1. Creating a native application distributed through the iTunes store, which contains a UIWebView and no chrome
+2. Having users define a home screen icon, which automatically removes Safari's chrome
+3. Using scrolling hacks to programmatically scroll past the browser chrome upon page load
+
+There are pros and cons to each approach, but I'll summarize a few of the issue here:
+
+1. Native apps require contracts with Apple for distribution with the iTunes store. As a community, we still haven't determined what the best way to do this is; should Fluid distribute the app? Each implementing museum? There is also a substantial waiting period while Apple reviews the application.
+
+2. Home screen icons are restricted to consisting of only a single page. Any page transition--any link that takes the user to a new URL--will cause an abrupt change in context. Safari opens up suddenly, and all the browser chrome is visible again. In order to get around this, we need to do some serious Ajax trickery (like jqTouch does) to shoehorn ourselves into a single page.
+
+3. Scrolling hacks are ugly and error-prone. It seems that Apple has disabled most of them in recent versions of Safari. They also don't actually remove the chrome, they just make it less conspicuous.
+
+Jacob took a stab at #2 a few months back with the Screen Navigator component. It was very promising, but had a number of key problems in its first incarnation: 1) it breaks the back button and the browser's native history, and 2) all content had to be hard-baked to work within the Screen Navigator. That made it very hard to unit test and to develop content in a loosely-coupled way.
+
+Over the past couple days I've delved a bit deeper into this problem. I was able to substantially refine Jacob's strategy by writing a some regular expressions that parse the raw incoming HTML page, organizes the CSS and JS dependencies properly, and injects them into a single page view. The main problem I encountered, in addition to back button/history problem, is that the context of relative URLs changes. In other words, links that are valid outside the Screen Navigator break when content is displayed within it.
+
+This Screen Navigator strategy is decent one to pursue over the next few months, especially if we can find techniques to ensure that existing content doesn't have to be modified to work inside Screen Navigator. I think Kettle's newly-refreshed URL rewriting features should help a lot here.
+
+The bottom line, from a technical perspective, is that I've found no expedient way of getting a chromeless experience working within the time frame of our Engage 0.3 release. It's a huge priority, but one we may have to live without until after this release. 
+
+I'm quite interested to hear design ideas about how we can respond to this issue. I'm also keen to hear if there are any technical strategies I haven't yet considered.
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="006234.html">Broken XML
+</A></li>
+	
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6241">[ date ]</a>
+              <a href="thread.html#6241">[ thread ]</a>
+              <a href="subject.html#6241">[ subject ]</a>
+              <a href="author.html#6241">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

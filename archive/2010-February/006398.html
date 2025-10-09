@@ -1,0 +1,163 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Where I'm at with My Collection integration
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Where%20I%27m%20at%20with%20My%20Collection%20integration&In-Reply-To=%3C4B72B89E.2040502%40asteasolutions.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="006394.html">
+   <LINK REL="Next"  HREF="006377.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Where I'm at with My Collection integration</H1>
+    <B>Svetoslav Nedkov</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Where%20I%27m%20at%20with%20My%20Collection%20integration&In-Reply-To=%3C4B72B89E.2040502%40asteasolutions.com%3E"
+       TITLE="Where I'm at with My Collection integration">snedkov at asteasolutions.com
+       </A><BR>
+    <I>Wed Feb 10 13:46:06 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="006394.html">Where I'm at with My Collection integration
+</A></li>
+        <LI>Next message: <A HREF="006377.html">Using VoiceOver to test your application (iPhone)
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6398">[ date ]</a>
+              <a href="thread.html#6398">[ thread ]</a>
+              <a href="subject.html#6398">[ subject ]</a>
+              <a href="author.html#6398">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Colin,
+
+Good news is that My Collection is now working in my branch. The main 
+problem was that Lucene returned a different document from the one 
+returned by the other views and the model mapping wasn't working. To fix 
+this I added a pre-mapping in the collection service that is 
+transforming the document into the native couch view version.
+
+Just one thing leftover that I wondered how to implement - when opening 
+the artifact page an user id should be passed as parameter &quot;uuid&quot; to 
+allow a correct assessment of the current state of the artifact in the 
+user collection.
+
+
+Regards,
+
+Svetoslav
+
+
+Colin Clark wrote:
+&gt;<i> Hi again Sveto,
+</I>&gt;<i>
+</I>&gt;<i> Another late night, and still no luck getting My Collection working. It really does appear that the branch hasn't been functioning properly for a quite awhile, so I've been trying to systematically peel back each issue one at a time. I just committed a large number of fixes to the myCollection-tryout branch.
+</I>&gt;<i> 	
+</I>&gt;<i> I integrated a few of the fixes from your patch into my commit, but several of the other changes weren't working. In particular, your changes to the path segments weren't quite right. I can't shake the feeling that I'm missing something here. There isn't some secret, more up to date My Collection branch somewhere, is there?
+</I>&gt;<i>
+</I>&gt;<i> Anyway, we're getting pretty close. The last lingering issue is documented here, assuming I've understood the problem correctly:
+</I>&gt;<i>
+</I>&gt;<i> <A HREF="http://issues.fluidproject.org/browse/ENGAGE-364">http://issues.fluidproject.org/browse/ENGAGE-364</A>
+</I>&gt;<i>
+</I>&gt;<i> Can you take a look at this tomorrow and see if it makes sense to you? You may also want to take a look at the views I set up for My Collection and see if they're correct:
+</I>&gt;<i>
+</I>&gt;<i> <A HREF="http://issues.fluidproject.org/browse/ENGAGE-346">http://issues.fluidproject.org/browse/ENGAGE-346</A>
+</I>&gt;<i>
+</I>&gt;<i> My commit this evening was pretty substantial, so I recommend you take a look through it to see what I've done. There are probably a few errors to catch, and hopefully you'll pick up a few useful techniques too.
+</I>&gt;<i>
+</I>&gt;<i> Colin
+</I>&gt;<i>
+</I>&gt;<i> On 2010-02-09, at 8:59 AM, Svetoslav Nedkov wrote:
+</I>&gt;<i>
+</I>&gt;<i>   
+</I>&gt;&gt;<i> Hi Colin,
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> To answer the question - I haven't tested My Collection before my last commit, which is mainly because I redirected the URLs to CouchDB, but then before commit I introduced some small changes that didn't look too harmful but proved to be at least time consuming to fix. I took the opportunity to correct them and submitted a patch to the same issue you attached your patch to:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> <A HREF="http://issues.fluidproject.org/browse/ENGAGE-345">http://issues.fluidproject.org/browse/ENGAGE-345</A>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> I managed to get the artifact view to work and the artifact collect view to some extent. The main problem with the latter is that after rendering the attempt to attach a handler to a DOM element found with jQuery.find fails. However I'm short of ideas how to fix this as the collection markup belongs logically inside the render scope. I've seen something about &quot;ignored&quot; selectors being passed to the createRenderer function, but here we are calling selfRender directly.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Two more notes:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> - the artifact view should be accessed with an UUID parameter so that its service can perform a check for the current status of the artifact in the user collection. Maybe there is a better solution though.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> - at the moment there are no CouchDB views in the users database, so I was unable to test the My Collection page and see if I've tackled all the problems. Maybe we should upload the original ones to see that the view works and then change them as we spoke.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Regards,
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Svetoslav
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Colin Clark wrote:
+</I>&gt;&gt;<i>     
+</I>&gt;&gt;&gt;<i> I should also say that this is shaping up pretty nicely even if it's not quite working properly yet. It'll be great to have this in the app, and I expect it should be ready to go tomorrow.
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Sveto, feel free to hack away at this patch if you want as well.
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Colin
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> On 2010-02-08, at 8:44 PM, Colin Clark wrote:
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i>   
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i>       
+</I>&gt;&gt;&gt;&gt;<i> It's getting late here and I haven't yet successfully integrated My Collection into the application. It looks like there are a lot of little details scattered throughout the code that is causing it to not actually function properly, even in your branch. Have you been able to test it fully in the last week or so with any success?
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> I'm going through systematically and addressing these issues while doing minimal amounts of refactoring along the way. After this release, I can talk you through a more comprehensive code review that I think can address a few lingering design and implementation issues.
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> In the meantime, I've posted my not-quite-working changes to this JIRA ticket:
+</I>&gt;&gt;&gt;&gt;<i>     
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i>         
+</I>&gt;&gt;&gt;<i> ---
+</I>&gt;&gt;&gt;<i> Colin Clark
+</I>&gt;&gt;&gt;<i> Technical Lead, Fluid Project
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i>   
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i>       
+</I>&gt;<i>
+</I>&gt;<i> ---
+</I>&gt;<i> Colin Clark
+</I>&gt;<i> Technical Lead, Fluid Project
+</I>&gt;<i> <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+</I>&gt;<i>
+</I>&gt;<i>   
+</I>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20100210/c4444cff/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20100210/c4444cff/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="006394.html">Where I'm at with My Collection integration
+</A></li>
+	<LI>Next message: <A HREF="006377.html">Using VoiceOver to test your application (iPhone)
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6398">[ date ]</a>
+              <a href="thread.html#6398">[ thread ]</a>
+              <a href="subject.html#6398">[ subject ]</a>
+              <a href="author.html#6398">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

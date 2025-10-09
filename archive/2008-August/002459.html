@@ -1,0 +1,155 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> state management plug-in idea
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20state%20management%20plug-in%20idea&In-Reply-To=%3C7F3C8623-DEC9-49E9-A2E8-7FDE64B4BFE7%40media.berkeley.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002458.html">
+   <LINK REL="Next"  HREF="002464.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>state management plug-in idea</H1>
+    <B>Eli Cochran</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20state%20management%20plug-in%20idea&In-Reply-To=%3C7F3C8623-DEC9-49E9-A2E8-7FDE64B4BFE7%40media.berkeley.edu%3E"
+       TITLE="state management plug-in idea">eli at media.berkeley.edu
+       </A><BR>
+    <I>Fri Aug 15 14:16:09 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002458.html">state management plug-in idea
+</A></li>
+        <LI>Next message: <A HREF="002464.html">Browser support (was Re: state management plug-in idea)
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2459">[ date ]</a>
+              <a href="thread.html#2459">[ thread ]</a>
+              <a href="subject.html#2459">[ subject ]</a>
+              <a href="author.html#2459">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Really good questions.
+
+&gt;<i> So this would involve identifying HTML elements, and within that,
+</I>&gt;<i> attributes, that have correlates in the 3 contexts? Or just 2 of  
+</I>&gt;<i> them? Is
+</I>&gt;<i> the lookup attribute the HTML attribute? I imagine so.
+</I>
+I've been doing some research into how _state_ is represented in HTML,  
+CSS, and ARIA--the break down of functionality, presentation, and  
+accessibility -- although the mapping isn't 1 to 1. At the moment that  
+research is represented by some disorganized lists here:
+	<A HREF="http://wiki.fluidproject.org/display/fluid/Springboards#Springboards-elementsandstates">http://wiki.fluidproject.org/display/fluid/Springboards#Springboards-elementsandstates</A>
+
+(The Fluid component section I'v just barely started to flesh out.)
+
+The next step for me is to create a matrix to see where the overlap  
+is. My first surprise is how few states there are and how little  
+overlap.
+
+But to get to your question, in terms of utility, if there are two  
+contexts that need setting then to set those contexts via a plugin  
+would be worth it. But for simplicity, once you are setting the state  
+of some elements via the plugin would you want to be able to set all  
+your state this way even if there were only one context?
+
+It would be great to be able to key off the HTML element, but I  
+suspect that HTML elements are too high level. Think of a link [a]  
+which could be a link, a button, a tab, a whatever. Depending on the  
+link's role, you might need to set the state differently. Again, still  
+some thinking to do there.
+
+We're not at code yet, but the data might look like:
+
+{
+   selector:  { state: [&quot;html-attribute&quot;, &quot;aria-state&quot;, &quot;CSS-class&quot;]},
+   selector:  { state: [&quot;disabled&quot;, &quot;disabled&quot;, &quot;.disabled&quot;] }
+}
+
+Well that's rough. (I keep picking on disabled because it's so obvious.)
+
+&gt;<i> I could help with this, if needed.
+</I>
+That would be great!
+
+&gt;<i>
+</I>&gt;<i> Also - I ask out of sheer ignorance and in complete innocence - why  
+</I>&gt;<i> is IE 6
+</I>&gt;<i> a concern? I assume that since Eli brought it up it is a supported  
+</I>&gt;<i> browser,
+</I>&gt;<i> but just want to make sure. It looks like if Moodle or Sakai support  
+</I>&gt;<i> it then
+</I>&gt;<i> Fluid supports it. Does this mean that if they did  not Fluid would  
+</I>&gt;<i> be free
+</I>&gt;<i> from it?
+</I>
+I can't speak for the Fluid project, but if Fluid's clients stopped  
+supporting IE6, I'd be lobbying for dropping support in a heart beat.
+
+&lt;sandbox&gt;
+This moment reminds me of the moment about 6 years back when the vast  
+number of web sites decided to drop support for Netscape 4 and IE5,  
+even when there were still a fair number of people using those  
+browsers. We (developers, managers, marketeers, decision-makers)  
+individually decided that dropping support was the best thing for the  
+web ecosystem as a whole even if it alienated and annoyed a minority  
+of browser users who hadn't or didn't want to upgrade. Dropping  
+support meant that we could increase our productivity and deliver  
+better designs and user experiences, while (not so subtly) encouraging  
+the last stragglers to upgrade their browsers. The last time this  
+happened it was controversial, and it took time. But ultimately it  
+only took a few big players saying that they no longer supported those  
+browsers for others to start piling on. And we're beginning to see a  
+few of big players stop supporting IE6. The stakes are high, but the  
+gain in productivity is huge. I think that the time has come.
+&lt;/sandbox&gt;
+
+&gt;<i> So many questions!
+</I>&gt;<i>
+</I>&gt;<i>    -Gonzalo
+</I>&gt;<i>
+</I>&gt;<i> On 8/14/08 5:51 PM, &quot;Colin Clark&quot; &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">colin.clark at utoronto.ca</A>&gt; wrote:
+</I>&gt;<i>
+</I>&gt;&gt;<i> This is where the real work would come in, but I think it could
+</I>&gt;&gt;<i> probably be done fairly easily by someone who felt like developing an
+</I>&gt;&gt;<i> intimate familiarity with the HTML spec. Certainly the jQuery plugin
+</I>&gt;&gt;<i> part is trivial, it's just a matter of capturing all the rules for
+</I>&gt;&gt;<i> specific elements.
+</I>&gt;<i>
+</I>
+. . . . . . . . . . .  .  .   .    .      .         .              .                     .
+
+Eli Cochran
+user interaction developer
+ETS, UC Berkeley
+
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002458.html">state management plug-in idea
+</A></li>
+	<LI>Next message: <A HREF="002464.html">Browser support (was Re: state management plug-in idea)
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2459">[ date ]</a>
+              <a href="thread.html#2459">[ thread ]</a>
+              <a href="subject.html#2459">[ subject ]</a>
+              <a href="author.html#2459">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

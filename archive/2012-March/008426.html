@@ -1,0 +1,74 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Possible issue with IoC and event injection
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Possible%20issue%20with%20IoC%20and%20event%20injection&In-Reply-To=%3CFEE2637F-2A3F-401F-A0EB-38DE6FA3A1E1%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008422.html">
+   <LINK REL="Next"  HREF="008427.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Possible issue with IoC and event injection</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Possible%20issue%20with%20IoC%20and%20event%20injection&In-Reply-To=%3CFEE2637F-2A3F-401F-A0EB-38DE6FA3A1E1%40gmail.com%3E"
+       TITLE="Possible issue with IoC and event injection">obara.justin at gmail.com
+       </A><BR>
+    <I>Thu Mar  8 20:59:41 UTC 2012</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008422.html">Getting the video player demo branch into master
+</A></li>
+        <LI>Next message: <A HREF="008427.html">JIRA project division: Fluid Infusion vs Floe
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8426">[ date ]</a>
+              <a href="thread.html#8426">[ thread ]</a>
+              <a href="subject.html#8426">[ subject ]</a>
+              <a href="author.html#8426">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Antranig, 
+
+I came across an issue with IoC and event injection today. I'm not sure if what I'm trying to do is valid or not, but I filed a jira and wrote a unit test to show the issue.
+<A HREF="http://issues.fluidproject.org/browse/FLUID-4637">http://issues.fluidproject.org/browse/FLUID-4637</A>
+
+The issue seems to be around event injection, and using multiple instances of the same subcomponent. In my case I actually have 3 instances of the same component as subcompoents, they are used to manage the controls for the various types of export in Decapod. This component has a button to kick off the export, and does so by firing an event. What I wanted to do was to tie these three events to a single event all the way up the stack in the parent. I did this with a single demands block, and it worked. However, what I found was that for the subcomponent's own internal listener for the event, it will only ever trigger for the last instance of the subcomponent. 
+
+It'll probably be easier to look at the unit tests to see the structure. 
+
+ls there a more appropriate or alternative way to achieve the same goal?
+
+Thanks
+Justin
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008422.html">Getting the video player demo branch into master
+</A></li>
+	<LI>Next message: <A HREF="008427.html">JIRA project division: Fluid Infusion vs Floe
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8426">[ date ]</a>
+              <a href="thread.html#8426">[ thread ]</a>
+              <a href="subject.html#8426">[ subject ]</a>
+              <a href="author.html#8426">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

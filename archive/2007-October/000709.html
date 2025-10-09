@@ -1,0 +1,158 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Drag and drop in the Reorderer
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Drag%20and%20drop%20in%20the%20Reorderer&In-Reply-To=%3CCBC1B961-D813-4AE5-BD47-56FA66690F02%40media.berkeley.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="000698.html">
+   <LINK REL="Next"  HREF="000681.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Drag and drop in the Reorderer</H1>
+    <B>Daphne Ogle</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Drag%20and%20drop%20in%20the%20Reorderer&In-Reply-To=%3CCBC1B961-D813-4AE5-BD47-56FA66690F02%40media.berkeley.edu%3E"
+       TITLE="Drag and drop in the Reorderer">daphne at media.berkeley.edu
+       </A><BR>
+    <I>Tue Oct 16 22:22:55 UTC 2007</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="000698.html">Drag and drop in the Reorderer
+</A></li>
+        <LI>Next message: <A HREF="000681.html">Reminder about UX discussion with Oracle on Monday...
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#709">[ date ]</a>
+              <a href="thread.html#709">[ thread ]</a>
+              <a href="subject.html#709">[ subject ]</a>
+              <a href="author.html#709">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Yes.  Very helpful.  Thanks!
+
+On Oct 15, 2007, at 6:05 PM, Colin Clark wrote:
+
+&gt;<i> Hi Daphne,
+</I>&gt;<i>
+</I>&gt;<i> These are good questions. I think everyone should feel free to ask  
+</I>&gt;<i> for clarification on these kinds of technical issues that are also  
+</I>&gt;<i> fundamental to how our components are used.
+</I>&gt;<i>
+</I>&gt;<i> Let me see if I can take a shot at being an educator here, as you  
+</I>&gt;<i> say. Explanations below.
+</I>&gt;<i>
+</I>&gt;<i> Michelle said:
+</I>&gt;&gt;&gt;<i> Anastasia, Joseph and I spent yesterday and today evaluating  
+</I>&gt;&gt;&gt;<i> other drag and drop solutions that we can use in place of dojo's.  
+</I>&gt;&gt;&gt;<i> Here are the criteria that we used for selecting a drag and drop  
+</I>&gt;&gt;&gt;<i> solution:
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> 1. No assumptions about DOM structure beyond - a known container  
+</I>&gt;&gt;&gt;<i> describing the boundary of the Reorderer
+</I>&gt;&gt;&gt;<i> - identified orderables
+</I>&gt;<i>
+</I>&gt;<i> The Reorderer should be able to work with all kinds of markup. For  
+</I>&gt;<i> example, it should be possible to move items around that are  
+</I>&gt;<i> positioned inside a table. Or items that are nested within lists.  
+</I>&gt;<i> And so on.
+</I>&gt;<i>
+</I>&gt;<i> The one thing the Reorderer should expect is to be told explicitly  
+</I>&gt;<i> which elements are orderable, and in which portion of the document  
+</I>&gt;<i> they live. It shouldn't assume that everything within the  
+</I>&gt;<i> Reorderer's container is actually orderable, only those things that  
+</I>&gt;<i> have been specifically denoted as such.
+</I>&gt;<i>
+</I>&gt;&gt;&gt;<i> 2. Allows nested Reorderers
+</I>&gt;<i>
+</I>&gt;<i> The Reorderer should work with other Reorderers inside it. This can  
+</I>&gt;<i> get very complicated from a technical perspective, but has a very  
+</I>&gt;<i> clear and simple use case:
+</I>&gt;<i>
+</I>&gt;<i> We're in the process of using the Reorderer in uPortal, allowing  
+</I>&gt;<i> users to rearrange their portlets on the page in an accessible way.  
+</I>&gt;<i> Now, what if one of those portlets contained the Gallery, which  
+</I>&gt;<i> also uses the Reorderer to power the Lightbox?
+</I>&gt;<i>
+</I>&gt;<i> From the user perspective, these are completely different cases of  
+</I>&gt;<i> drag and drop. So our drag and drop library has to understand the  
+</I>&gt;<i> difference between these two instances of the Reorderer. For  
+</I>&gt;<i> example, it shouldn't allow users to move a portlet into the list  
+</I>&gt;<i> of images in a Gallery collection!
+</I>&gt;<i>
+</I>&gt;&gt;&gt;<i> 3. Allows arbitrary non-orderable elements and hierarchy
+</I>&gt;<i>
+</I>&gt;<i> You should be able to intermingle orderable and non-orderable  
+</I>&gt;<i> elements in the markup. For example, our default approach to  
+</I>&gt;<i> communicating image order in the Lightbox relies on a set of hidden  
+</I>&gt;<i> form fields embedded in the markup, one per image. Some drag and  
+</I>&gt;<i> drop toolkits assume everything within a container is orderable.
+</I>&gt;<i>
+</I>&gt;&gt;&gt;<i> 4. Not dependent on scanning for css classes
+</I>&gt;<i>
+</I>&gt;<i> A lot of DHTML solutions use a technique of searching the document  
+</I>&gt;<i> for any elements with a particular CSS class. At the moment, the  
+</I>&gt;<i> Reorderer actually searches for elements with a CSS class of  
+</I>&gt;<i> &quot;orderable.&quot; This will break in a portal where we may have nested  
+</I>&gt;<i> Reorderers, and is something we're going to fix for the 0.1  
+</I>&gt;<i> release. So we definitely don't want our drag and drop library to  
+</I>&gt;<i> impose this restriction on us.
+</I>&gt;<i>
+</I>&gt;&gt;&gt;<i> 5. Name-spaced
+</I>&gt;<i>
+</I>&gt;<i> Once again, namepacing in JavaScript is a prerequisite for portal- 
+</I>&gt;<i> friendliness. It just means that the code should be self-contained  
+</I>&gt;<i> and not conflict with any other arbitrary JavaScript code that may  
+</I>&gt;<i> be running within the same page.
+</I>&gt;<i>
+</I>&gt;<i> Does this help?
+</I>&gt;<i>
+</I>&gt;<i> Colin
+</I>&gt;<i>
+</I>&gt;<i> -- 
+</I>&gt;<i> Colin Clark
+</I>&gt;<i> Technical Lead, Fluid Project
+</I>&gt;<i> Adaptive Technology Resource Centre, University of Toronto
+</I>&gt;<i> <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+</I>
+Daphne Ogle
+Senior Interaction Designer
+University of California, Berkeley
+Educational Technology Services
+<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">daphne at media.berkeley.edu</A>
+cell (510)847-0308
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20071016/151e4fb5/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20071016/151e4fb5/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="000698.html">Drag and drop in the Reorderer
+</A></li>
+	<LI>Next message: <A HREF="000681.html">Reminder about UX discussion with Oracle on Monday...
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#709">[ date ]</a>
+              <a href="thread.html#709">[ thread ]</a>
+              <a href="subject.html#709">[ subject ]</a>
+              <a href="author.html#709">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

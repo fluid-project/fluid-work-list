@@ -1,0 +1,63 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Engage / ArtifactView / Comments / Storing documents in couchdb and	other things
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Engage%20/%20ArtifactView%20/%20Comments%20/%20Storing%20documents%20in%20couchdb%20and%0A%09other%20things&In-Reply-To=%3C1375953720.1392501259677896132.JavaMail.root%40polinya%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005862.html">
+   <LINK REL="Next"  HREF="006001.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Engage / ArtifactView / Comments / Storing documents in couchdb and	other things</H1>
+    <B>Joan Garcia Vila</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Engage%20/%20ArtifactView%20/%20Comments%20/%20Storing%20documents%20in%20couchdb%20and%0A%09other%20things&In-Reply-To=%3C1375953720.1392501259677896132.JavaMail.root%40polinya%3E"
+       TITLE="Engage / ArtifactView / Comments / Storing documents in couchdb and	other things">jgarciavila at uoc.edu
+       </A><BR>
+    <I>Tue Dec  1 14:31:21 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005862.html">Fwd: Thumbnail preview in Capture
+</A></li>
+        <LI>Next message: <A HREF="006001.html">Engage / ArtifactView / Comments / Storing documents in couchdb	and other things
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5833">[ date ]</a>
+              <a href="thread.html#5833">[ thread ]</a>
+              <a href="subject.html#5833">[ subject ]</a>
+              <a href="author.html#5833">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi all.Recently I've posted an alpha implementation of the Database component (which has to become, I suppose, a subcomponent of ArtifactComments [server side]).Needs a conceptual review.- Talking about storing data on couchdb, this has been my first approach:&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; //&#160; Artifact Comment&#160; example.&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; var artifactComment = {};&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; artifactComment.engage_type = &quot;artifact-comment&quot;;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; artifactComment.artifact_id = &quot;00311f0d3f5456c91934e472b880e9c5&quot;;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; artifactComment.insertDate = &quot;2009-11-30&quot;;&#160;&#160;&#160; &#160;&#160;&#160; &#160;&#160;&#160; artifactComment.name = &quot;Juan&quot;;&#160;&#160;&#160; &#160;&#160;&#160; &#160;&#160;&#160; artifactComment.location = &quot;Barcelona, Catalonia, Spain&quot;;&#160;&#160;&#160; &#160;&#160;&#160; &#160;&#160;&#160; artifactComment.abuse = false;&#160;&#160;&#160; &#160;&#160;&#160; &#160;&#160;&#160; artifactComment.info = &quot;Barcelona is a beautiful mediterranian city.&quot;;There are few essential key points to check (understand / validate / talk about):1.- This document has a field that identifies its type (&quot;engage_type&quot;).&#160; If we store different object types inside the same database this will help and give higher scores in lucene fulltext search if we add the document type in the query (Please see/run the example).2 .- This document has a reference to another document. See field &quot;artifact_id&quot;. Important to have good views with high selectivity.This will help us to create &quot;in-server&quot; high speed paged queries. Views for each document type if we need this functionality.(Please see/run the example).3.- The object also gets its _id and _rev attributes after it has been stored. This is coherent with couchdb (object oriented database) and the key is an uuid.(Please see/run the example).
+4.- Data attributes is stored as a fixed text with pattern &quot;YYYY-MM-DD&quot;.This will help us to have date sorted field views.5.- One important thing is that having the documents (2 diferent types) inside the same database allows us to create fast views (see Database.js).We can also create &quot;pseudo joins&quot; [complex views using map/reduce _design functions]- Other things that come to my mind, while developing the component, are:1. - How do we know who we are?, I haven't see a login page in the wireframes. But there is behaviour that seems to depend on knowing who we are. Like report abuse or delete, for an example.makes sense?2.- How do we know that the user is the moderator?makes sense?Cheers,joanps: you can find (Database. [js/html] on scratchpad/bug-parade.
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20091201/743ca9c7/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20091201/743ca9c7/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005862.html">Fwd: Thumbnail preview in Capture
+</A></li>
+	<LI>Next message: <A HREF="006001.html">Engage / ArtifactView / Comments / Storing documents in couchdb	and other things
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5833">[ date ]</a>
+              <a href="thread.html#5833">[ thread ]</a>
+              <a href="subject.html#5833">[ subject ]</a>
+              <a href="author.html#5833">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

@@ -1,0 +1,113 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> What's up with downloading a customized build of Infusion?	[UNSCANNED]
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20What%27s%20up%20with%20downloading%20a%20customized%20build%20of%20Infusion%3F%0A%09%5BUNSCANNED%5D&In-Reply-To=%3C2B938A27BB91494EA4223733C3DA13FC2D540EDA24%40ARBOREXCH01.UTORARBOR.UTORAD.Utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="004378.html">
+   <LINK REL="Next"  HREF="004382.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>What's up with downloading a customized build of Infusion?	[UNSCANNED]</H1>
+    <B>Jacob Farber</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20What%27s%20up%20with%20downloading%20a%20customized%20build%20of%20Infusion%3F%0A%09%5BUNSCANNED%5D&In-Reply-To=%3C2B938A27BB91494EA4223733C3DA13FC2D540EDA24%40ARBOREXCH01.UTORARBOR.UTORAD.Utoronto.ca%3E"
+       TITLE="What's up with downloading a customized build of Infusion?	[UNSCANNED]">jacob.farber at utoronto.ca
+       </A><BR>
+    <I>Tue May  5 16:35:16 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="004378.html">What's up with downloading a customized build of Infusion?
+</A></li>
+        <LI>Next message: <A HREF="004382.html">What's up with downloading a customized build of Infusion?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4381">[ date ]</a>
+              <a href="thread.html#4381">[ thread ]</a>
+              <a href="subject.html#4381">[ subject ]</a>
+              <a href="author.html#4381">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Yes, thanks very much!
+We'll be doing all the talking to exec(), so no user input goes directly in. Thanks for pointing this out!
+
+From: Eli Cochran [mailto:<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">eli at media.berkeley.edu</A>]
+Sent: Tuesday, May 05, 2009 11:48 AM
+To: Jacob Farber
+Cc: Eli Cochran; fluid-work List
+Subject: Re: What's up with downloading a customized build of Infusion?
+
+I'm trying to remember my PHP -- it's been a couple of years:
+
+<A HREF="http://www.php.net/manual/en/function.exec.php">http://www.php.net/manual/en/function.exec.php</A>
+
+I'm pretty sure that's what I used before. There are security issues. You need to ensure that someone can't pass in arbitrary code.
+
+- Eli
+
+
+On May 5, 2009, at 7:18 AM, Jacob Farber wrote:
+
+
+Hi Everyone,
+Laurel and I are working on the custom Infusion build experience, and we've started to make some headway.
+Now that Michelle has built the infrastructure for customized builds, we've started to this about how the experience should play out, and how the backend/frontend should communicate to generate a build. Some examples of this kind of functionality can be found at jQuery UI's download page&lt;<A HREF="http://jqueryui.com/download">http://jqueryui.com/download</A>&gt; and Mootools' download page&lt;<A HREF="http://mootools.net/core">http://mootools.net/core</A>&gt;.  One tricky part we're finding is how to process the commands we need to generate a build with Ant.
+
+The current workflow is looking like this:
+1.       PHP parses the build.properties and the JSON dependencies files to fetch and generate a list of modules and their dependencies
+2.       Form will POST to the server (running php) a list of selected modules
+3.       Form processor will then deduce the exclusion list from the inclusion list
+4.       If some dependencies are found to be in the exclusion list, we POST back a warning on the form about each missing dependency,  asking the user to confirm their desire not to include them
+5.       Upon confirmation, we (remember these settings ? and) communication will be POSTed back to the server where (Ant? Phing? Something else?) will process the data and return a (file? Path to a file?)
+
+(Please note we're hoping to create an Infusion component to cover some of this workflow, so the experience becomes even smoother).
+
+As you can see, there are gaps to fill here. Any ideas and feedback to this process will be very much appreciated! Particularly, how PHP could fire a shell script or execute a command line instruction.
+
+Jacob
+_______________________________________________________
+fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>&lt;mailto:<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>&gt;
+To unsubscribe, change settings or access archives,
+see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+
+. . . . . . . . . . .  .  .   .    .      .         .              .                     .
+
+Eli Cochran
+user interaction developer
+ETS, UC Berkeley
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20090505/eda7adcd/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20090505/eda7adcd/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="004378.html">What's up with downloading a customized build of Infusion?
+</A></li>
+	<LI>Next message: <A HREF="004382.html">What's up with downloading a customized build of Infusion?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4381">[ date ]</a>
+              <a href="thread.html#4381">[ thread ]</a>
+              <a href="subject.html#4381">[ subject ]</a>
+              <a href="author.html#4381">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

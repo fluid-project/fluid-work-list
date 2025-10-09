@@ -1,0 +1,179 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Glorious merge of code coverage and testem configuration
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Glorious%20merge%20of%20code%20coverage%20and%20testem%20configuration&In-Reply-To=%3CCAEsWMvSQ5HOZ6tW0ba3ekOeoV8-eHrZikrhvakjxbEdGpX6Azw%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010597.html">
+   <LINK REL="Next"  HREF="010599.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Glorious merge of code coverage and testem configuration</H1>
+    <B>Steve Lee</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Glorious%20merge%20of%20code%20coverage%20and%20testem%20configuration&In-Reply-To=%3CCAEsWMvSQ5HOZ6tW0ba3ekOeoV8-eHrZikrhvakjxbEdGpX6Azw%40mail.gmail.com%3E"
+       TITLE="Glorious merge of code coverage and testem configuration">steve at opendirective.com
+       </A><BR>
+    <I>Thu Jan 18 14:33:32 UTC 2018</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010597.html">Glorious merge of code coverage and testem configuration
+</A></li>
+        <LI>Next message: <A HREF="010599.html">Community Meeting (01/24): Pooling and Sharing Inclusive Design Resources
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10598">[ date ]</a>
+              <a href="thread.html#10598">[ thread ]</a>
+              <a href="subject.html#10598">[ subject ]</a>
+              <a href="author.html#10598">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Impressive work - congrats!
+Steve Lee
+OpenDirective <A HREF="http://opendirective.com">http://opendirective.com</A>
+
+
+On 17 January 2018 at 19:13, Justin Obara &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">obara.justin at gmail.com</A>&gt; wrote:
+&gt;<i> Hi Tony,
+</I>&gt;<i>
+</I>&gt;<i> I was thinking about this a bit more and maybe it doesn&#8217;t make sense. The
+</I>&gt;<i> test would only be for cases where the fluid object is missing, which really
+</I>&gt;<i> shouldn&#8217;t happen for these files. If we did want to test it, I suppose we&#8217;d
+</I>&gt;<i> have to have a separate test file where the fluid object isn&#8217;t included. I&#8217;m
+</I>&gt;<i> leaning towards just ignoring those branches, but am open to some other
+</I>&gt;<i> thoughts and suggestions.
+</I>&gt;<i>
+</I>&gt;<i> Also, we do have a manual test for running multiple versions of Infusion.
+</I>&gt;<i> <A HREF="https://build.fluidproject.org/infusion/tests/manual-tests/framework/core/multipleVersions/">https://build.fluidproject.org/infusion/tests/manual-tests/framework/core/multipleVersions/</A>
+</I>&gt;<i>
+</I>&gt;<i> Thanks
+</I>&gt;<i> Justin
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> On January 17, 2018 at 1:03:02 PM, Tony Atkins (<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">tony at raisingthefloor.org</A>)
+</I>&gt;<i> wrote:
+</I>&gt;<i>
+</I>&gt;<i> Hi, Justin.
+</I>&gt;<i>
+</I>&gt;<i> Could you elaborate on &quot;add a test util for this that we plug into every
+</I>&gt;<i> test&quot;?
+</I>&gt;<i>
+</I>&gt;<i> Thanks,
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> Tony
+</I>&gt;<i>
+</I>&gt;<i> On 17 January 2018 at 17:31, Justin Obara &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">obara.justin at gmail.com</A>&gt; wrote:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Thanks so much Tony et al for adding this. It&#8217;s really helpful to be able
+</I>&gt;&gt;<i> to view the reports and see what are tests are actually covering.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> I&#8217;ve started using this for my most recent work and noticed that I was
+</I>&gt;&gt;<i> getting a lower branch coverage than expected. I spoke with Tony about this
+</I>&gt;&gt;<i> in the channel today. It seems this is because the
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> var fluid_3_0_0 = fluid_3_0_0 || {};
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> at the top of most of our files is treated as a branch because of the
+</I>&gt;&gt;<i> conditional for the default value.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> I think we should either add a test util for this that we plug into every
+</I>&gt;&gt;<i> test, or just instruct the code coverage to ignore it. If we go the ignore
+</I>&gt;&gt;<i> route, we could follow this method
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> var fluid_3_0_0 = fluid_3_0_0 || /* istanbul ignore next: the presence of
+</I>&gt;&gt;<i> the fluid object can be inferred by the test running */ {};
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> <A HREF="https://github.com/gotwarlost/istanbul/blob/master/ignoring-code-for-coverage.md#ignore-default-assignments">https://github.com/gotwarlost/istanbul/blob/master/ignoring-code-for-coverage.md#ignore-default-assignments</A>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Thanks
+</I>&gt;&gt;<i> Justin
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> On January 16, 2018 at 11:19:48 AM, Antranig Basman
+</I>&gt;&gt;<i> (<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">antranig.basman at colorado.edu</A>) wrote:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> I'm happy to report the merge of a major and significantly useful pull
+</I>&gt;&gt;<i> request
+</I>&gt;&gt;<i> <A HREF="https://github.com/fluid-project/infusion/pull/822">https://github.com/fluid-project/infusion/pull/822</A> from Tony Atkins which
+</I>&gt;&gt;<i> adds long-awaited and much needed
+</I>&gt;&gt;<i> code coverage and testem drivers to Infusion. As well as providing
+</I>&gt;&gt;<i> amalgamated coverage reports derived from
+</I>&gt;&gt;<i> both our browser and node-based tests, it provides an all-in-one testem
+</I>&gt;&gt;<i> driver that will execute all such
+</I>&gt;&gt;<i> tests in all available browsers and node.js.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> This will be invaluable to us in CI, and will shortly be a part of the
+</I>&gt;&gt;<i> automated builds run on each pull
+</I>&gt;&gt;<i> request. It will be important in future reviews to ensure that new work
+</I>&gt;&gt;<i> has good coverage, coverage of
+</I>&gt;&gt;<i> existing work does not degrade, and that we should work steadily to bring
+</I>&gt;&gt;<i> areas of old implementation up to
+</I>&gt;&gt;<i> reasonable standards of coverage (e.g. branch coverage of about 90%
+</I>&gt;&gt;<i> represents a reasonable baseline. For
+</I>&gt;&gt;<i> example we have interestingly poor coverage of jquery.keyboard-a11y.js via
+</I>&gt;&gt;<i> automated tests.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> The coverage reports are generated automatically by running &quot;npm test&quot; and
+</I>&gt;&gt;<i> can be accessed in the newly
+</I>&gt;&gt;<i> generated &quot;reports&quot; directory. Machine-readable summaries of the coverage
+</I>&gt;&gt;<i> are produced in &quot;coverage&quot;.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Let us all join in congratulating ADTKINS on almost a year of steering
+</I>&gt;&gt;<i> this pull request to a successful
+</I>&gt;&gt;<i> conclusion. Similar work is in progress for GPII projects but looks like
+</I>&gt;&gt;<i> it will be blocked by moving those
+</I>&gt;&gt;<i> projects over to a &quot;monorepo&quot; structure.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Cheers,
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Antranig
+</I>&gt;&gt;<i> _______________________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list - <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>
+</I>&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;<i> see <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> _______________________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list - <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>
+</I>&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;<i> see <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I></PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010597.html">Glorious merge of code coverage and testem configuration
+</A></li>
+	<LI>Next message: <A HREF="010599.html">Community Meeting (01/24): Pooling and Sharing Inclusive Design Resources
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10598">[ date ]</a>
+              <a href="thread.html#10598">[ thread ]</a>
+              <a href="subject.html#10598">[ subject ]</a>
+              <a href="author.html#10598">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

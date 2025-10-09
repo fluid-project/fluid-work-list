@@ -1,0 +1,172 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Uploader, the strange case of when Cancel is Done
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Uploader%2C%20the%20strange%20case%20of%20when%20Cancel%20is%20Done&In-Reply-To=%3C5BFB599C-BA38-440B-A13D-39A2A335C53F%40media.berkeley.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="003915.html">
+   <LINK REL="Next"  HREF="003919.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Uploader, the strange case of when Cancel is Done</H1>
+    <B>Eli Cochran</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Uploader%2C%20the%20strange%20case%20of%20when%20Cancel%20is%20Done&In-Reply-To=%3C5BFB599C-BA38-440B-A13D-39A2A335C53F%40media.berkeley.edu%3E"
+       TITLE="Uploader, the strange case of when Cancel is Done">eli at media.berkeley.edu
+       </A><BR>
+    <I>Fri Mar 13 16:00:14 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="003915.html">Uploader, the strange case of when Cancel is Done
+</A></li>
+        <LI>Next message: <A HREF="003919.html">Uploader, the strange case of when Cancel is Done
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3923">[ date ]</a>
+              <a href="thread.html#3923">[ thread ]</a>
+              <a href="subject.html#3923">[ subject ]</a>
+              <a href="author.html#3923">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Justin,
+That's a great question and one that I've been pondering.
+
+We envision a number of different scenarios in which the Uploader  
+could be integrated: on a page by itself as part of a multi-step  
+workflow, embedded inline in a page with other content -- either in a  
+portlet or not, in a pop-up DHTML dialog or pop-up window. In all but  
+&quot;embedded inline in a page&quot; the Done and Cancel buttons would be  
+needed to complete the workflow.
+
+So in most cases we really feel that the Done and Cancel buttons are  
+part of the basic workflow. (The embedded scenario actually needs a  
+slightly tweaked Uploader anyway, one that needs a little design work,  
+that probably will not be done for 1.0)
+So given that Done and Cancel are part of the workflow it seems  
+important for them be there so that an implementor will not forget to  
+add them. Also I can't really provide the correct hiding and showing  
+action without them displayed.
+
+- Eli
+
+On Mar 13, 2009, at 5:48 AM, Justin wrote:
+
+&gt;<i> Hi Eli,
+</I>&gt;<i>
+</I>&gt;<i> Sorry, I don't have any answers for you, but more questions.
+</I>&gt;<i>
+</I>&gt;<i> If the default action for the buttons are null, if an implementor  
+</I>&gt;<i> uses the defaults, will the buttons be displayed?
+</I>&gt;<i>
+</I>&gt;<i> Thanks
+</I>&gt;<i> Justin
+</I>&gt;<i> On 13-Mar-09, at 12:18 AM, Eli Cochran wrote:
+</I>&gt;<i>
+</I>&gt;&gt;<i> I'm in the middle of implementing the Done and Cancel buttons for  
+</I>&gt;&gt;<i> Uploader Storyboard - Simple Upload and
+</I>&gt;&gt;<i> Uploader Storyboard - Upload and Cancel.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> For the Simple Upload storyboard this seems really straight  
+</I>&gt;&gt;<i> forward. The Done button needs a done action -- proceed to the next  
+</I>&gt;&gt;<i> thing, and the Cancel button needs a cancel action -- go back to  
+</I>&gt;&gt;<i> the previous thing.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> So I defined two actions:
+</I>&gt;&gt;<i> - options.actions.done
+</I>&gt;&gt;<i> - options.actions.cancel
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> The default action for each is null, since we can't predict what an  
+</I>&gt;&gt;<i> integrator will want to do with the buttons, but there they are  
+</I>&gt;&gt;<i> ready for a developer to do the right thing. And the Uploader  
+</I>&gt;&gt;<i> displays the right button at the right time in the life cycle of  
+</I>&gt;&gt;<i> the component. I'm happy, but...
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Looking at the storyboard for Upload and Cancel and it gets a bit  
+</I>&gt;&gt;<i> more interesting.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> On the final screen, the Cancel Remaining Uploads button isn't  
+</I>&gt;&gt;<i> really a cancel action at all, it's a done action, or maybe it's a  
+</I>&gt;&gt;<i> done action. This is what I'm trying to figure out.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Seems to me that in most cases this button would probably do  
+</I>&gt;&gt;<i> exactly what the Done button would do. Examples: close the dialog,  
+</I>&gt;&gt;<i> go to the next screen, refresh the page, send a message to the  
+</I>&gt;&gt;<i> server to do the next things, etc.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Can I just map the done action to that button and be done with it?  
+</I>&gt;&gt;<i> Can we imagine another action, a different action, for the button?  
+</I>&gt;&gt;<i> Or perhaps we should provide another action even if we can't  
+</I>&gt;&gt;<i> imagine one, because someone using the Uploader might?
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> The options I've considered:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Two actions, cancel and done. That's what you get.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Three actions, cancelBeforeAnyUploads, cancelAfterAnyUploads and  
+</I>&gt;&gt;<i> done. If there isn't a cancelAfterAnyUploads then we use done.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Three actions, cancelBeforeAnyUploads, cancelAfterAnyUploads and  
+</I>&gt;&gt;<i> done. We make no assumptions about done filling in for a missing  
+</I>&gt;&gt;<i> cancelAfterAnyUploads.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> (Suggestions for better naming will be gratefully accepted.)
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> If you followed all this you're a better man than I, even those of  
+</I>&gt;&gt;<i> you who are not men.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Thank you and good night,
+</I>&gt;&gt;<i> Eli
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> . . . . . . . . . . .  .  .   .    .      .         .              .                     .
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Eli Cochran
+</I>&gt;&gt;<i> user interaction developer
+</I>&gt;&gt;<i> ETS, UC Berkeley
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> _______________________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>
+. . . . . . . . . . .  .  .   .    .      .         .              .                     .
+
+Eli Cochran
+user interaction developer
+ETS, UC Berkeley
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20090313/4e313f1d/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20090313/4e313f1d/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="003915.html">Uploader, the strange case of when Cancel is Done
+</A></li>
+	<LI>Next message: <A HREF="003919.html">Uploader, the strange case of when Cancel is Done
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3923">[ date ]</a>
+              <a href="thread.html#3923">[ thread ]</a>
+              <a href="subject.html#3923">[ subject ]</a>
+              <a href="author.html#3923">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

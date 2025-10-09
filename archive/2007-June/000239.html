@@ -1,0 +1,114 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> [contrib] svn commit: r10215 - in	utoronto/fluid/components/trunk/src/webapp/component-templates:	js/fluid js/fluid/nls test/tests
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5Bcontrib%5D%20svn%20commit%3A%20r10215%20-%20in%0A%09utoronto/fluid/components/trunk/src/webapp/component-templates%3A%0A%09js/fluid%20js/fluid/nls%20test/tests&In-Reply-To=%3C467C476B.9C09D6DA%40caret.cam.ac.uk%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="000283.html">
+   <LINK REL="Next"  HREF="000242.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>[contrib] svn commit: r10215 - in	utoronto/fluid/components/trunk/src/webapp/component-templates:	js/fluid js/fluid/nls test/tests</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5Bcontrib%5D%20svn%20commit%3A%20r10215%20-%20in%0A%09utoronto/fluid/components/trunk/src/webapp/component-templates%3A%0A%09js/fluid%20js/fluid/nls%20test/tests&In-Reply-To=%3C467C476B.9C09D6DA%40caret.cam.ac.uk%3E"
+       TITLE="[contrib] svn commit: r10215 - in	utoronto/fluid/components/trunk/src/webapp/component-templates:	js/fluid js/fluid/nls test/tests">antranig at caret.cam.ac.uk
+       </A><BR>
+    <I>Fri Jun 22 22:04:27 UTC 2007</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="000283.html">Styles for drag-and-drop?
+</A></li>
+        <LI>Next message: <A HREF="000242.html">Explosions
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#239">[ date ]</a>
+              <a href="thread.html#239">[ thread ]</a>
+              <a href="subject.html#239">[ subject ]</a>
+              <a href="author.html#239">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Something about this commit has created a lightbox which causes
+Firefox to crash hard, when the component is viewed in the Gallery.
+
+Unfortunately I have already committed a couple of changes over the top, 
+but I backed out a bit locally to verify that they didn't change the
+situation.
+If I comment out all references to dojo.I18N, nls and the tooltip stuff
+in Lightbox.js, the component works again in the Gallery.
+This is Firefox 1.5.0.12 running on Windows - whilst the local template
+runs fine, and passes all the tests, loading the lightbox Sakai tool
+crashes the entire browser hard - the event loop locks up, although the
+process remains at 0% CPU with no apparent activity.
+Other than saying it is something to do with the tooltip/NLS code it
+is a bit hard to diagnose what the cause could be.
+
+That said, I am not convinced that this particular localisation strategy
+is the best idea, in that we already have a complete set of localisation
+performed on the server-side. Of course, it is as yet unclear whether the
+current problem is caused by the dojo localisation code, or by the dojo
+tooltip code :) But the next experiment to be tried is backing out JUST
+the use of Dojo I18N, and injecting the correct localised message from
+the server. This current approach results in the localisation team having
+2 places to look for localisation data rather than one, and is not very
+framework-independent.
+
+I have to go home now, but will experiment a bit tomorrow...
+Please send reports whether this crash is reproducible in other 
+environments.
+
+Cheers,
+A.
+
+
+
+<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">jonathan.hung at utoronto.ca</A> wrote:
+&gt;<i> 
+</I>&gt;<i> Details: <A HREF="http://source.sakaiproject.org/viewsvn?root=contrib&amp;view=rev&amp;rev=10215">http://source.sakaiproject.org/viewsvn?root=contrib&amp;view=rev&amp;rev=10215</A>
+</I>&gt;<i> 
+</I>&gt;<i> Author: <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">jonathan.hung at utoronto.ca</A>
+</I>&gt;<i> Date: 2007-06-22 15:11:58 -0400 (Fri, 22 Jun 2007)
+</I>&gt;<i> New Revision: 10215
+</I>&gt;<i> 
+</I>&gt;<i> Added:
+</I>&gt;<i> utoronto/fluid/components/trunk/src/webapp/component-templates/js/fluid/nls/
+</I>&gt;<i> utoronto/fluid/components/trunk/src/webapp/component-templates/js/fluid/nls/instructions.js
+</I>&gt;<i> Modified:
+</I>&gt;<i> utoronto/fluid/components/trunk/src/webapp/component-templates/js/fluid/Lightbox.js
+</I>&gt;<i> utoronto/fluid/components/trunk/src/webapp/component-templates/test/tests/LightboxTests.js
+</I>&gt;<i> utoronto/fluid/components/trunk/src/webapp/component-templates/test/tests/UtilitiesTests.js
+</I>&gt;<i> Log:
+</I>&gt;<i> Added Tooltip to Lightbox. Updated Utilities tests. [MD, JH]
+</I>&gt;<i> 
+</I>&gt;<i> ----------------------
+</I>&gt;<i> This automatic notification message was sent by Sakai Collab (<A HREF="https://collab.sakaiproject.org/portal">https://collab.sakaiproject.org/portal</A>) from the Source site.
+</I>&gt;<i> You can modify how you receive notifications at My Workspace &gt; Preferences.
+</I>
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="000283.html">Styles for drag-and-drop?
+</A></li>
+	<LI>Next message: <A HREF="000242.html">Explosions
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#239">[ date ]</a>
+              <a href="thread.html#239">[ thread ]</a>
+              <a href="subject.html#239">[ subject ]</a>
+              <a href="author.html#239">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

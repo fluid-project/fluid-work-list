@@ -1,0 +1,165 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Rich text inline editing
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Rich%20text%20inline%20editing&In-Reply-To=%3C11fc6620811070153q4188073cnc151c1889282b956%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="003052.html">
+   <LINK REL="Next"  HREF="003054.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Rich text inline editing</H1>
+    <B>Lovemore Nalube</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Rich%20text%20inline%20editing&In-Reply-To=%3C11fc6620811070153q4188073cnc151c1889282b956%40mail.gmail.com%3E"
+       TITLE="Rich text inline editing">lovenalube at gmail.com
+       </A><BR>
+    <I>Fri Nov  7 09:53:24 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="003052.html">Patch for FLUID-1772, FLUID-1773, and FLUID-1774
+</A></li>
+        <LI>Next message: <A HREF="003054.html">Rich text inline editing
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3053">[ date ]</a>
+              <a href="thread.html#3053">[ thread ]</a>
+              <a href="subject.html#3053">[ subject ]</a>
+              <a href="author.html#3053">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi All
+
+Thanks to Colin, I have hope that having an accessible Fluid Rich Inline
+Editor will be a reality sooner than later.
+
+I ran a test of the patch you provided and it's fantastic. I had a little
+trouble with the following;
+
+
+   1.  The finish() and cancel() functions aren't called properly and hence
+   were not working the way they should. Instead, clicking either of them would
+   reload the page as though a form had been submitted.
+   2. Calling fluid.inlineEdits for multiple textareas will only tranform
+   the first textarea and not the rest.
+   3. Is there any reason to why TinyMCE was used as opposed to FCKEditor?
+   How complex would it be to plugin the latter?
+
+I'm still looking into it, but my thought is that finish() and cancel()
+functions are still not visible.
+
+Any pointers will be welcome.
+
+BTW, how can I contribute to the Fluid project :) ?
+
+Kind regards to all
+
+Lovemore Nalube
+
+
+
+On Mon, Oct 20, 2008 at 12:11 PM, Colin Clark &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">colin.clark at utoronto.ca</A>&gt;wrote:
+
+&gt;<i> Hey all,
+</I>&gt;<i>
+</I>&gt;<i> Recently, I've heard a lot of interest in the prospect of using Fluid's
+</I>&gt;<i> Inline Edit component with a rich text editor. So far, it's a feature we've
+</I>&gt;<i> done some preliminary design work for, but not something we've looked at in
+</I>&gt;<i> depth or implemented yet.
+</I>&gt;<i>
+</I>&gt;<i> I wanted to explore how well Inline Edit's current architecture would
+</I>&gt;<i> support this use case. In the end, it was really easy to get it working, and
+</I>&gt;<i> only involved minor changes to the code. Here are the things I did:
+</I>&gt;<i>
+</I>&gt;<i> 1. I wrote a simple new TinyMCE plugin for jQuery. The existing one was
+</I>&gt;<i> quite broken.
+</I>&gt;<i> 2. I created some HTML markup for my inline rich text editor, consisting of
+</I>&gt;<i> a textarea and save/cancel buttons.
+</I>&gt;<i> 3. I used my TinyMCE jQuery plugin to unobtrusively turn this textarea into
+</I>&gt;<i> a rich text editor.
+</I>&gt;<i> 4. I added a public cancel() method to InlineEdit.js, and bound it to my
+</I>&gt;<i> Cancel button
+</I>&gt;<i> 5. I refactored any code in InlineEdit that assumed we were working with
+</I>&gt;<i> plain text and plain old &lt;input&gt; tags. This code now lives in separate
+</I>&gt;<i> methods for getting/setting values on both the view and the edit elements.
+</I>&gt;<i> 6. I wrote two lines of TinyMCE-specific code to correctly get/set values
+</I>&gt;<i> from it.
+</I>&gt;<i>
+</I>&gt;<i> That's it. They key is Inline Edit's flexibility with markup, and making
+</I>&gt;<i> sure that any assumptions can be overridden for different contexts. To make
+</I>&gt;<i> this code cleaner, we may eventually want to break Inline Edit up into
+</I>&gt;<i> separate views responsible for handling different types of content and
+</I>&gt;<i> editors.
+</I>&gt;<i>
+</I>&gt;<i> While I think it's too early to release the whole thing as a
+</I>&gt;<i> fully-supported option for Inline Edit, I think the underlying changes to
+</I>&gt;<i> the component are useful. I've posted a patch with an example of this code,
+</I>&gt;<i> and I'd appreciate it if others in the community could take a look and let
+</I>&gt;<i> me know what you think. In particular, check out:
+</I>&gt;<i>
+</I>&gt;<i> isEditing()
+</I>&gt;<i> cancel()
+</I>&gt;<i> setValueOnEditField()
+</I>&gt;<i> getValueForEditField()
+</I>&gt;<i> setValueOnViewText()
+</I>&gt;<i> getValueOnViewText()
+</I>&gt;<i>
+</I>&gt;<i> Apologies for the hard-coded paths in the patch. Has anyone else figured
+</I>&gt;<i> out how to get Eclipse to create a diff that uses relative paths?
+</I>&gt;<i>
+</I>&gt;<i> Thanks,
+</I>&gt;<i>
+</I>&gt;<i> Colin
+</I>&gt;<i>
+</I>&gt;<i> ---
+</I>&gt;<i> Colin Clark
+</I>&gt;<i> Technical Lead, Fluid Project
+</I>&gt;<i> Adaptive Technology Resource Centre, University of Toronto
+</I>&gt;<i> <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>
+-- 
+************************
+Lovemore Nalube
+Online Learning Environments Developer
+Centre for Educational Technology
+University of Cape Town
+www.cet.uct.ac.za
+
+/* Work Email: <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">lovemore.nalube at uct.ac.za</A>
+/* Cell: 076 186 1244
+/* GTalk: <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">lovenalube at gmail.com</A>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20081107/ad8061ad/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20081107/ad8061ad/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="003052.html">Patch for FLUID-1772, FLUID-1773, and FLUID-1774
+</A></li>
+	<LI>Next message: <A HREF="003054.html">Rich text inline editing
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3053">[ date ]</a>
+              <a href="thread.html#3053">[ thread ]</a>
+              <a href="subject.html#3053">[ subject ]</a>
+              <a href="author.html#3053">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

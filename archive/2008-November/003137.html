@@ -1,0 +1,219 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Signing Javascript
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Signing%20Javascript&In-Reply-To=%3COF4E8EC879.B6911775-ON8525750F.00698014-8525750F.006A73A2%40yorku.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="003136.html">
+   <LINK REL="Next"  HREF="003138.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Signing Javascript</H1>
+    <B>Peter Rowley</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Signing%20Javascript&In-Reply-To=%3COF4E8EC879.B6911775-ON8525750F.00698014-8525750F.006A73A2%40yorku.ca%3E"
+       TITLE="Signing Javascript">prowley at yorku.ca
+       </A><BR>
+    <I>Fri Nov 28 19:22:44 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="003136.html">Signing Javascript
+</A></li>
+        <LI>Next message: <A HREF="003138.html">Signing Javascript
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3137">[ date ]</a>
+              <a href="thread.html#3137">[ thread ]</a>
+              <a href="subject.html#3137">[ subject ]</a>
+              <a href="author.html#3137">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>I think you may need to look at material in 
+
+<A HREF="https://developer.mozilla.org/en/Core_JavaScript_1.5_Guide/LiveConnect_Overview/JavaScript_to_Java_Communication#Package_and_Class_Reference">https://developer.mozilla.org/en/Core_JavaScript_1.5_Guide/LiveConnect_Overview/JavaScript_to_Java_Communication#Package_and_Class_Reference</A>
+
+particularly the section concerning the Packages Object
+
+Peter
+
+
+
+
+
+&quot;David Makalsky&quot; &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">dmakalsky at gmail.com</A>&gt; 
+11/28/08 02:04 PM
+
+To
+&quot;Fluid Mailing List&quot; &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>&gt;
+cc
+&quot;Peter Rowley&quot; &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">prowley at yorku.ca</A>&gt;
+Subject
+Re: Signing Javascript
+
+
+
+
+
+
+Hi Peter,
+
+Yes, the applet is signed properly.  When the same functions are
+called from the applet GUI they work fine.
+
+I would like to point out the following line in the stacktrace when
+calling the method from js
+
+sun.plugin.javascript.JSClassLoader.invoke(Unknown
+ Source)                 at
+sun.plugin.liveconnect.PrivilegedCallMethodAction.run(Unknown Source)
+
+I have seen the link you provided, but I was wondering if there was
+any fluid standards to signing JS.  For example, do we use a common
+certificate, etc.
+
+Regards,
+
+David
+
+
+
+On Fri, Nov 28, 2008 at 1:38 PM, Peter Rowley &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">prowley at yorku.ca</A>&gt; wrote:
+&gt;<i>
+</I>&gt;<i> Hi David,
+</I>&gt;<i>
+</I>&gt;<i> This is pretty informative
+</I>&gt;<i>
+</I>&gt;<i> <A HREF="http://www.mozilla.org/projects/security/components/signed-scripts.html">http://www.mozilla.org/projects/security/components/signed-scripts.html</A>
+</I>&gt;<i>
+</I>&gt;<i> Are you sure the applet is signed properly?
+</I>&gt;<i>
+</I>&gt;<i> Peter
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> &quot;David Makalsky&quot; &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">dmakalsky at gmail.com</A>&gt;
+</I>&gt;<i> Sent by: <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work-bounces at fluidproject.org</A>
+</I>&gt;<i>
+</I>&gt;<i> 11/28/08 12:51 PM
+</I>&gt;<i>
+</I>&gt;<i> To
+</I>&gt;<i> &quot;Fluid Mailing List&quot; &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>&gt;
+</I>&gt;<i> cc
+</I>&gt;<i> Subject
+</I>&gt;<i> Signing Javascript
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> Hi,
+</I>&gt;<i>
+</I>&gt;<i> I am running into some issues when I am calling my Java Applet
+</I>&gt;<i> functions from within a JS function.
+</I>&gt;<i>
+</I>&gt;<i> (All Source available at <A HREF="http://rascal.xymbo.com">http://rascal.xymbo.com</A> and view source)
+</I>&gt;<i>
+</I>&gt;<i> For example, when I call the following function:
+</I>&gt;<i> function startRecordingApplet(){
+</I>&gt;<i>                 document.rascal.startRecording();
+</I>&gt;<i> }
+</I>&gt;<i>
+</I>&gt;<i> it is supposed to call the startRecording() method from within the
+</I>&gt;<i> ScreencastApplet class.
+</I>&gt;<i>
+</I>&gt;<i> I am getting the following stack trace:
+</I>&gt;<i>
+</I>&gt;<i> java.security.PrivilegedActionException:
+</I>&gt;<i> java.lang.reflect.InvocationTargetException
+</I>&gt;<i>                 at java.security.AccessController.doPrivileged(Native
+</I>&gt;<i> Method)
+</I>&gt;<i>                 at sun.plugin.liveconnect.SecureInvocation$2.run(Unknown
+</I>&gt;<i> Source)
+</I>&gt;<i>                 at java.security.AccessController.doPrivileged(Native
+</I>&gt;<i> Method)
+</I>&gt;<i>                 at
+</I>&gt;<i> sun.plugin.liveconnect.SecureInvocation.CallMethod(Unknown Source)
+</I>&gt;<i> Caused by: java.lang.reflect.InvocationTargetException
+</I>&gt;<i>                 at sun.reflect.NativeMethodAccessorImpl.invoke0(Native
+</I>&gt;<i> Method)
+</I>&gt;<i>                 at sun.reflect.NativeMethodAccessorImpl.invoke(Unknown
+</I>&gt;<i> Source)
+</I>&gt;<i>                 at 
+</I>sun.reflect.DelegatingMethodAccessorImpl.invoke(Unknown
+&gt;<i> Source)
+</I>&gt;<i>                 at java.lang.reflect.Method.invoke(Unknown Source)
+</I>&gt;<i>                 at sun.plugin.javascript.JSInvoke.invoke(Unknown Source)
+</I>&gt;<i>                 at sun.reflect.GeneratedMethodAccessor4.invoke(Unknown
+</I>&gt;<i> Source)
+</I>&gt;<i>                 at 
+</I>sun.reflect.DelegatingMethodAccessorImpl.invoke(Unknown
+&gt;<i> Source)
+</I>&gt;<i>                 at java.lang.reflect.Method.invoke(Unknown Source)
+</I>&gt;<i>                 at sun.plugin.javascript.JSClassLoader.invoke(Unknown
+</I>&gt;<i> Source)
+</I>&gt;<i>                 at
+</I>&gt;<i> sun.plugin.liveconnect.PrivilegedCallMethodAction.run(Unknown Source)
+</I>&gt;<i>                 ... 4 more
+</I>&gt;<i> Caused by: java.security.AccessControlException: access denied
+</I>&gt;<i> (java.util.PropertyPermission user.dir read)
+</I>&gt;<i>                 at
+</I>&gt;<i> java.security.AccessControlContext.checkPermission(Unknown Source)
+</I>&gt;<i>                 at 
+</I>java.security.AccessController.checkPermission(Unknown
+&gt;<i> Source)
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> After doing some research online, I have come to the conclusion that
+</I>&gt;<i> the Javascript which calls Applet functionality which needs the applet
+</I>&gt;<i> to be signed, itself needs to be signed as well.
+</I>&gt;<i>
+</I>&gt;<i> Do we have a fluid standard for signing javascript?  Does anyone have
+</I>&gt;<i> any experience signing javascript?
+</I>&gt;<i>
+</I>&gt;<i> Any assistance would be appreciated.
+</I>&gt;<i> --
+</I>&gt;<i> David Makalsky
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>
+
+
+-- 
+David Makalsky
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20081128/6262b285/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20081128/6262b285/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="003136.html">Signing Javascript
+</A></li>
+	<LI>Next message: <A HREF="003138.html">Signing Javascript
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3137">[ date ]</a>
+              <a href="thread.html#3137">[ thread ]</a>
+              <a href="subject.html#3137">[ subject ]</a>
+              <a href="author.html#3137">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

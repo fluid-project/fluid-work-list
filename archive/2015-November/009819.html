@@ -1,0 +1,120 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Uglify modifies code in minified builds
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Uglify%20modifies%20code%20in%20minified%20builds&In-Reply-To=%3CetPan.5655ded2.69db9c29.150%40Justins-MacBook-Pro.local%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009823.html">
+   <LINK REL="Next"  HREF="009821.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Uglify modifies code in minified builds</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Uglify%20modifies%20code%20in%20minified%20builds&In-Reply-To=%3CetPan.5655ded2.69db9c29.150%40Justins-MacBook-Pro.local%3E"
+       TITLE="Uglify modifies code in minified builds">obara.justin at gmail.com
+       </A><BR>
+    <I>Wed Nov 25 16:16:18 UTC 2015</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009823.html">Notes from OpenEd 2015 Vancouver
+</A></li>
+        <LI>Next message: <A HREF="009821.html">Uglify modifies code in minified builds
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9819">[ date ]</a>
+              <a href="thread.html#9819">[ thread ]</a>
+              <a href="subject.html#9819">[ subject ]</a>
+              <a href="author.html#9819">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>
+
+I was code reviewing&#160;FLUID-5759&#160;this morning and was looking into the change that was made. I was trying to step through the debugger to compare the change against what had previously been in the codebase. I went to the&#160;build site&#160;to step through the tests. First off the code for Infusion is all minified; however, Safari does a&#160;decent job of separating the code to make it readable. Unfortunately I still could not find the part of the code I was looking for.&#160;
+
+After more digging I found the line I wanted but noticed that the code was actually different. I checked through the repository and confirmed that it was not an issue with the code being out of sync. After running some local builds it seems that the reason is the compression being done by&#160;Uglify. It seems that be default most of the&#160;compression options&#160;are enabled.
+
+Example of the change:
+
+In source:
+&#160; &#160; &#160; &#160; &#160; &#160; if (!fluid.isPrimitive(thisCompositeOptions.panels)) {
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; fluid.each(thisCompositeOptions.panels, function (subpanelArray, pref) {
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; subPanelList = subPanelList.concat(subpanelArray);
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; if (pref !== &quot;always&quot;) {
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; fluid.each(subpanelArray, function (onePanel) {
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; fluid.set(subPanelRenderOn, onePanel, pref);
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; });
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; }
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; });
+&#160; &#160; &#160; &#160; &#160; &#160; } else {
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; subPanelList = thisCompositeOptions.panels;
+&#160; &#160; &#160; &#160; &#160; &#160; }
+
+In minified:
+fluid.isPrimitive(thisCompositeOptions.panels)?subPanelList=thisCompositeOptions.panels:fluid.each(thisCompositeOptions.panels,function(subpanelArray,pref){subPanelList=subPanelList.concat(subpanelArray),&quot;always&quot;!==pref&amp;&amp;fluid.each(subpanelArray,function(onePanel){fluid.set(subPanelRenderOn,onePanel,pref)})})
+
+So far it doesn&#8217;t seem to have caused any issues, and they do disable &#8220;unsafe&#8221; compression options by default. In theory it should be safe to leave these on. However, it will mean we have a difference in code between the minified and source versions. Which, in the least, will make tracking down code between the two more difficult.&#160;
+
+What are you thoughts, should we keep the full compression or use smaller subset?
+
+infusion-all.js with full default compression options is 831KB
+
+infusion-all.js with the following options disabled, is 844KB
+
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; compress: {
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; sequences: false,
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; dead_code: false,
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; conditionals: false,
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; booleans: false,
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; unused: false,
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; if_return: false,
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; join_vars: false,
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; drop_console: false
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; }
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20151125/2976e5bf/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20151125/2976e5bf/attachment.html</A>&gt;
+</PRE>
+
+
+
+
+
+
+
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009823.html">Notes from OpenEd 2015 Vancouver
+</A></li>
+	<LI>Next message: <A HREF="009821.html">Uglify modifies code in minified builds
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9819">[ date ]</a>
+              <a href="thread.html#9819">[ thread ]</a>
+              <a href="subject.html#9819">[ subject ]</a>
+              <a href="author.html#9819">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

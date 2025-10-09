@@ -1,0 +1,125 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> My Infusion bugs fixed for parade
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20My%20Infusion%20bugs%20fixed%20for%20parade&In-Reply-To=%3C2B938A27BB91494EA4223733C3DA13FC2D74FAEAA1%40ARBOREXCH01.UTORARBOR.UTORAD.Utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005305.html">
+   <LINK REL="Next"  HREF="005312.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>My Infusion bugs fixed for parade</H1>
+    <B>Jacob Farber</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20My%20Infusion%20bugs%20fixed%20for%20parade&In-Reply-To=%3C2B938A27BB91494EA4223733C3DA13FC2D74FAEAA1%40ARBOREXCH01.UTORARBOR.UTORAD.Utoronto.ca%3E"
+       TITLE="My Infusion bugs fixed for parade">jacob.farber at utoronto.ca
+       </A><BR>
+    <I>Wed Sep 30 13:22:33 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005305.html">My Infusion bugs fixed for parade
+</A></li>
+        <LI>Next message: <A HREF="005312.html">Image Reorderer docs (was Re: My Infusion bugs fixed for parade)
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5307">[ date ]</a>
+              <a href="thread.html#5307">[ thread ]</a>
+              <a href="subject.html#5307">[ subject ]</a>
+              <a href="author.html#5307">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>I could be way off here, but the docs for the Default afterMove callback section look like the old-style code (and FLUID-3122 mentions updating the docs).
+Is this the correct API?
+Jacob
+
+________________________________________
+From: <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work-bounces at fluidproject.org</A> [<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work-bounces at fluidproject.org</A>] On Behalf Of Colin Clark [<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">colinbdclark at gmail.com</A>]
+Sent: Tuesday, September 29, 2009 7:08 PM
+To: Fluid Work
+Cc: Jess Mitchell; Justin Obara
+Subject: My Infusion bugs fixed for parade
+
+Hi all,
+
+I've fixed several bug parade issues for Infusion 1.1.2, and they're
+ready for code review. Here's a description of the issues and the fixes:
+
+<A HREF="http://issues.fluidproject.org/browse/FLUID-3131">http://issues.fluidproject.org/browse/FLUID-3131</A>
+<A HREF="http://issues.fluidproject.org/browse/FLUID-3122">http://issues.fluidproject.org/browse/FLUID-3122</A>
+
+These two Image Reorderer issues are pretty closely related, so
+they're probably best reviewed as a whole. In short, Image Reorderer
+was stuck in the dark ages in terms of the way it found elements in
+the DOM. It was still using the short-lived id-prefixed based
+strategy, which is more awkward than the usual selector-based approach
+we use today.
+
+Along with this, there was some rotten code in ImageReorderer.js that
+was causing its default afterMove event listener to not get called,
+thus results weren't being sent back to the server. This was a bug in
+the default configuration of Image Reorderer specifically, so I was
+able to implement my fix without touching Reorderer.js itself.
+
+I had to jump through a few hoops to retain backwards compatibility
+with the old id-based style (was it worth it?), but it was possible in
+the end. We should probably update the defaults of Image Reorderer to
+use the selector-based approach in a future release, and deprecate
+that whole code path.
+
+Ultimately, to show this all working in action, I created a whole new
+Image Reorderer demo that takes advantage of this more simplified
+code. This has now been integrated into the Demo Portal.
+
+Michelle or Antranig are probably good people to review this fix,
+since they know the Reorderer codebase best.
+
+<A HREF="http://issues.fluidproject.org/browse/FLUID-3115">http://issues.fluidproject.org/browse/FLUID-3115</A>
+<A HREF="http://issues.fluidproject.org/browse/FLUID-3114">http://issues.fluidproject.org/browse/FLUID-3114</A>
+
+The Uploader was broken in Firefox 3.5 due to a regression in
+SWFUpload. See my previous post to the list for specifics on the
+change. These changes have been reviewed already by Jacob, but I'd
+really like it if Eli has a few minutes to take a look, too.
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+_______________________________________________________
+fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+To unsubscribe, change settings or access archives,
+see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005305.html">My Infusion bugs fixed for parade
+</A></li>
+	<LI>Next message: <A HREF="005312.html">Image Reorderer docs (was Re: My Infusion bugs fixed for parade)
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5307">[ date ]</a>
+              <a href="thread.html#5307">[ thread ]</a>
+              <a href="subject.html#5307">[ subject ]</a>
+              <a href="author.html#5307">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

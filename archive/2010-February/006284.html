@@ -1,0 +1,132 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Engage: Code entry screen
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Engage%3A%20Code%20entry%20screen&In-Reply-To=%3C38B53C1B-1B83-4345-891B-041357275D30%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="006262.html">
+   <LINK REL="Next"  HREF="006286.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Engage: Code entry screen</H1>
+    <B>Jess Mitchell</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Engage%3A%20Code%20entry%20screen&In-Reply-To=%3C38B53C1B-1B83-4345-891B-041357275D30%40gmail.com%3E"
+       TITLE="Engage: Code entry screen">jessmitchell at gmail.com
+       </A><BR>
+    <I>Tue Feb  2 21:41:09 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="006262.html">Engage: Code entry screen
+</A></li>
+        <LI>Next message: <A HREF="006286.html">Engage: Code entry screen
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6284">[ date ]</a>
+              <a href="thread.html#6284">[ thread ]</a>
+              <a href="subject.html#6284">[ subject ]</a>
+              <a href="author.html#6284">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Not sure if this has already been fixed, but if I type one number and then click on the back or delete button nothing happens.  I actually have to click a second time for it to delete the number.
+
+Jess
+
+On Feb 1, 2010, at 8:26 AM, Svetoslav Nedkov wrote:
+
+&gt;<i> Hi Colin,
+</I>&gt;<i> 
+</I>&gt;<i> Thank you for you quick reply. I have made the first set of changes and committed them to scratchpad.
+</I>&gt;<i> 
+</I>&gt;<i> I have written some comments inline:
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> Colin Clark wrote:
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Before Merge
+</I>&gt;&gt;<i> ------------------
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> * Use the fluid.engage namespace for your code. We've recently been tidying this up in all of our components.
+</I>&gt;&gt;<i> * Why do you use fluid.invokeGlobalFunction() in your init block rather than just calling fluid.codeEntry()?
+</I>&gt;&gt;<i> * The number pad images are a bit pixellated. I've attached PNGs of the number pad sourced directly from the wirefreames to this JIRA: <A HREF="http://issues.fluidproject.org/browse/ENGAGE-305">http://issues.fluidproject.org/browse/ENGAGE-305</A>
+</I>&gt;&gt;<i>  
+</I>&gt;<i> We are now using the new images, one thing I wondered about was that there was a transparent margin around each of them, so the obvious way to lay them out was to put a negative margin in the css to compensate those gaps. I reckon that this could be totally wrong.
+</I>&gt;&gt;<i> * I think the user experience would be improved if we wait a brief moment before redirecting to the ArtifactView page. At the moment, the user can't see the second digit before the page starts to reload. James, what do you think?
+</I>&gt;&gt;<i>  
+</I>&gt;<i> I have added a delay of one second in the component options.
+</I>&gt;&gt;<i> * Is there a reason why you're making a synchronous Ajax request in checkCode()?Your code looks like it's built to support asynchronicity (which is great), so why not use it?
+</I>&gt;&gt;<i> * There's a funny block of duplicate code in your setup() function. Create a selector that matches all buttons in DOM order, and then this will be the sort of job that the for loop or each() function were made for. ;)
+</I>&gt;&gt;<i>  
+</I>&gt;<i> We now have a fancy selector replacing this code and -20 lines. :)
+</I>&gt;&gt;<i> Before Release
+</I>&gt;&gt;<i> ---------------------
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> * We probably have some accessibility work to do on this page. I did some quick testing with the iPhone Accessibility Inspector, but there's more testing to be done. Off the top of my head, I think we should:
+</I>&gt;&gt;<i> 	- Make each number button a real button, or, if all else fails, give each number an ARIA button role
+</I>&gt;&gt;<i>        - Improve the code display area--it might make sense as HTML input elements, or perhaps a live region? The core problem at the moment is that a non-sigted user will be unaware of the code display area when no digits have been entered.
+</I>&gt;&gt;<i>  
+</I>&gt;<i> About the code display area Justin mentioned that we don't want the iPhone native keyboard to pop-up when on the code entry screen.
+</I>&gt;<i> I will do more tests and will make sure that those problems are resolved.
+</I>&gt;&gt;<i> * I know that our URL space is pretty weedy at the moment, but let's try to tidy it up a bit by mounting the service and the template within the artifacts/ resource like this:
+</I>&gt;&gt;<i> 	<A HREF="http://server.org/artifacts/objectCode.html/.json">http://server.org/artifacts/objectCode.html/.json</A>
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Down the Road
+</I>&gt;&gt;<i> ---------------------
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> * We should use real HTML buttons and CSS styling instead of images for the number pad
+</I>&gt;&gt;<i> * I think event delegation might make sense for the number pad--attaching a single handler to the container of all the buttons and then determining the action based on the target of the event.
+</I>&gt;&gt;<i> * We might consider giving this component a real public API. Something along the lines of:
+</I>&gt;&gt;<i> 	deleteLastDigit()
+</I>&gt;&gt;<i> 	enterCode(fullCode)
+</I>&gt;&gt;<i> 	enterDigit(digit)
+</I>&gt;&gt;<i> 	getArtifactURLForCode(fullCode)
+</I>&gt;&gt;<i> * It occurs to me that it might make sense to actually include Object Code Entry as a subcomponent of ArtifactView. That way, we can actually move from one screen to another with the minimum of extra server round trips and better responsiveness.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> I hope this helps,
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Colin
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> ---
+</I>&gt;&gt;<i> Colin Clark
+</I>&gt;&gt;<i> Technical Lead, Fluid Project
+</I>&gt;&gt;<i> <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i>  
+</I>&gt;<i> 
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="006262.html">Engage: Code entry screen
+</A></li>
+	<LI>Next message: <A HREF="006286.html">Engage: Code entry screen
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6284">[ date ]</a>
+              <a href="thread.html#6284">[ thread ]</a>
+              <a href="subject.html#6284">[ subject ]</a>
+              <a href="author.html#6284">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

@@ -1,0 +1,107 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> jQuery pattern for DOM building (from strings)?
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20jQuery%20pattern%20for%20DOM%20building%20%28from%20strings%29%3F&In-Reply-To=%3CD64DC958-03FA-4610-91ED-A61F31EFDA71%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002707.html">
+   <LINK REL="Next"  HREF="002694.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>jQuery pattern for DOM building (from strings)?</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20jQuery%20pattern%20for%20DOM%20building%20%28from%20strings%29%3F&In-Reply-To=%3CD64DC958-03FA-4610-91ED-A61F31EFDA71%40utoronto.ca%3E"
+       TITLE="jQuery pattern for DOM building (from strings)?">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Thu Sep 11 18:06:41 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002707.html">jQuery pattern for DOM building (from strings)?
+</A></li>
+        <LI>Next message: <A HREF="002694.html">VULab / RAC Server Space on the Fluid server(s)
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2708">[ date ]</a>
+              <a href="thread.html#2708">[ thread ]</a>
+              <a href="subject.html#2708">[ subject ]</a>
+              <a href="author.html#2708">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hey all,
+
+On 11-Sep-08, at 1:46 PM, Antranig Basman wrote:
+
+&gt;<i> Dear Noah - this kind of complex conditional DOM building + attachment
+</I>&gt;<i> model is just the sort of application that the upcoming Fluid
+</I>&gt;<i> Renderer (based on a certain &quot;classical&quot; web framework you may
+</I>&gt;<i> have met) will be aimed at. Some initial documentation is at
+</I>&gt;<i> <A HREF="http://wiki.fluidproject.org/display/fluid/Fluid+Renderer">http://wiki.fluidproject.org/display/fluid/Fluid+Renderer</A>
+</I>&gt;<i> which we will be aiming to put into a kind of &quot;usable preview&quot;
+</I>&gt;<i> mode for the 0.5 release, with more serious uses in 0.6.
+</I>
+
+The Renderer will indeed be pretty useful in such cases, once it's  
+ready. In the meantime, I imagine some practical techniques might be  
+helpful. ;)
+
+We have several components that do some self-rendering in cases where  
+the user-supplied markup is missing stuff. One of the problems with  
+rendering a whole blob of markup inside your JavaScript code is that  
+it's locked off from your users. They can't change the markup or  
+adjust it if necessary.
+
+Without a templating system, the technique we've used is to provide a  
+user-configurable &quot;renderer&quot; function. We supply a good default, but  
+if people want to change the markup that is produced, they can supply  
+their own renderer function that generates the desired structure.
+
+That way, we take into account Eli's good point about how string  
+concatenation is faster than doing DOM injection element-by-element,  
+but without locking up the markup away from the user. It also helps to  
+break up your self-rendered markup into manageable chunks.
+
+Take a look at the Inline Edit component for an example of how this is  
+done:
+
+<A HREF="https://source.fluidproject.org/svn/fluid/components/trunk/src/webapp/fluid-components/js/fluid/InlineEdit.js">https://source.fluidproject.org/svn/fluid/components/trunk/src/webapp/fluid-components/js/fluid/InlineEdit.js</A>
+
+I hope this helps,
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002707.html">jQuery pattern for DOM building (from strings)?
+</A></li>
+	<LI>Next message: <A HREF="002694.html">VULab / RAC Server Space on the Fluid server(s)
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2708">[ date ]</a>
+              <a href="thread.html#2708">[ thread ]</a>
+              <a href="subject.html#2708">[ subject ]</a>
+              <a href="author.html#2708">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

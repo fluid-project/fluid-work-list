@@ -1,0 +1,116 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Proposal: better intermediary means of managing external front-end Javascript dependencies in Infusion-based projects using nom + grunt
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Proposal%3A%20better%20intermediary%20means%20of%20managing%20external%0A%20front-end%20Javascript%20dependencies%20in%20Infusion-based%20projects%20using%20nom%20%2B%0A%20grunt&In-Reply-To=%3CB33B5A49961EDF49A04A4FCBE5F578557DE83AA2%40ocadmail-maildb.ocad.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009908.html">
+   <LINK REL="Next"  HREF="009896.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Proposal: better intermediary means of managing external front-end Javascript dependencies in Infusion-based projects using nom + grunt</H1>
+    <B>Tirloni, Giovanni</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Proposal%3A%20better%20intermediary%20means%20of%20managing%20external%0A%20front-end%20Javascript%20dependencies%20in%20Infusion-based%20projects%20using%20nom%20%2B%0A%20grunt&In-Reply-To=%3CB33B5A49961EDF49A04A4FCBE5F578557DE83AA2%40ocadmail-maildb.ocad.ca%3E"
+       TITLE="Proposal: better intermediary means of managing external front-end Javascript dependencies in Infusion-based projects using nom + grunt">gtirloni at ocadu.ca
+       </A><BR>
+    <I>Wed Mar 23 13:54:09 UTC 2016</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009908.html">Proposal: better intermediary means of managing external front-end Javascript dependencies in Infusion-based projects using nom + grunt
+</A></li>
+        <LI>Next message: <A HREF="009896.html">About GSOC 2016 - Implement User Interface / Learner Options Responsive Design
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9917">[ date ]</a>
+              <a href="thread.html#9917">[ thread ]</a>
+              <a href="subject.html#9917">[ subject ]</a>
+              <a href="author.html#9917">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Jumping on this thread to share this npm-related news:
+
+   <A HREF="https://medium.com/@azerbike/i-ve-just-liberated-my-modules-9045c06be67c#.7tr96nssz">https://medium.com/@azerbike/i-ve-just-liberated-my-modules-9045c06be67c#.7tr96nssz</A>
+
+This developer unpublished 250 packages he owned as a statement against npm, Inc. I won't comment on the efficacy of that but I found it worrisome that packages are not published permanently, the ownership can be transferred and old versions can even be republished.
+
+There is a lengthy discussion here: <A HREF="https://news.ycombinator.com/item?id=11340510">https://news.ycombinator.com/item?id=11340510</A>
+
+On 03/01/2016 03:33 PM, Harnum, Alan wrote:
+&gt;<i> *Background*
+</I>&gt;<i> *
+</I>&gt;<i> *
+</I>&gt;<i> The Chart Authoring Tool (<A HREF="https://github.com/fluid-project/chartAuthoring">https://github.com/fluid-project/chartAuthoring</A>) is built with Infusion, the D3 data visualization library, and the Flocking audio synthesis framework (created by the Fluid community's own Colin Clark).
+</I>&gt;<i>
+</I>&gt;<i> At the moment the non-Infusion dependencies are directly included as files in the project repository. This is simple, but bad in various other ways in terms of keeping things up to date, keeping the repo clean, etc.
+</I>&gt;<i>
+</I>&gt;<i> There has been an outstanding issue since last August to improve this situation (<A HREF="https://issues.fluidproject.org/browse/FLOE-405?jql=text%20~%20%22bower%22">https://issues.fluidproject.org/browse/FLOE-405?jql=text%20~%20%22bower%22</A> &lt;<A HREF="https://issues.fluidproject.org/browse/FLOE-405?jql=text">https://issues.fluidproject.org/browse/FLOE-405?jql=text</A> ~ &quot;bower&quot;&gt;).
+</I>&gt;<i>
+</I>&gt;<i> Originally the thought was to use Bower, but Bower seems to be facing some challenges as a project (<A HREF="https://www.reddit.com/r/javascript/comments/3th4v6/bower_vs_npm_3_frontend_package_management/">https://www.reddit.com/r/javascript/comments/3th4v6/bower_vs_npm_3_frontend_package_management/</A>) and the general direction of many other projects seems to be towards using straight npm (sometimes with a tool like browserify) to manage front-end dependencies.
+</I>&gt;<i>
+</I>&gt;<i> Infusion itself is moving in this direction as NPM becomes a more viable for front-end management, as evidenced by this issue: <A HREF="https://issues.fluidproject.org/browse/FLUID-5745?jql=text%20~%20%22bower%22">https://issues.fluidproject.org/browse/FLUID-5745?jql=text%20~%20%22bower%22</A> &lt;<A HREF="https://issues.fluidproject.org/browse/FLUID-5745?jql=text">https://issues.fluidproject.org/browse/FLUID-5745?jql=text</A> ~ &quot;bower&quot;&gt;
+</I>&gt;<i>
+</I>&gt;<i> *My Immediate Goal / Challenge*
+</I>&gt;<i>
+</I>&gt;<i> I'm starting work on front-end Infusion-based components for the GPII Quality Infrastructure where I would like to be able to reuse some code from the Chart Authoring repo itself, so rather than replicate the problem again I&#8217;d like to have an approach that does the following:
+</I>&gt;<i>
+</I>&gt;<i> - works with the existing toolstack for builds (npm + grunt) without other tool dependencies such as browserify, webpack, etc
+</I>&gt;<i> - produces a suitable static &#8220;package&quot; for serving publicly, as is used currently by <A HREF="http://build.fluidproject.org/">http://build.fluidproject.org/</A>
+</I>&gt;<i> - has minimal development overhead but improves the current situation
+</I>&gt;<i> - can be replaced easily enough in the future when we align on a better means of managing front-end dependencies
+</I>&gt;<i>
+</I>&gt;<i> *What I Propose*
+</I>&gt;<i> *
+</I>&gt;<i> *
+</I>&gt;<i> Examples here are in the context of the Chart Authoring Tool project in my fork at <A HREF="https://github.com/waharnum/chartAuthoring/blob/FLOE-405/">https://github.com/waharnum/chartAuthoring/blob/FLOE-405/</A> but I&#8217;d like the general shape of this to be applicable to other cases:
+</I>&gt;<i>
+</I>&gt;<i> - front-end dependencies should be managed using NPM&#8217;s /package.json/ format and installed via a standard &#8216;npm install&#8217; (<A HREF="https://github.com/waharnum/chartAuthoring/blob/FLOE-405/package.json">https://github.com/waharnum/chartAuthoring/blob/FLOE-405/package.json</A>)
+</I>&gt;<i> - one or more grunt tasks should then be used to copy these dependencies into an appropriate structure for use by the front end project (<A HREF="https://github.com/waharnum/chartAuthoring/blob/FLOE-405/Gruntfile.js">https://github.com/waharnum/chartAuthoring/blob/FLOE-405/Gruntfile.js</A>)
+</I>&gt;<i> - a .gitignore definition should be used to make sure this external dependency directory is not versioned (<A HREF="https://github.com/waharnum/chartAuthoring/blob/FLOE-405/.gitignore">https://github.com/waharnum/chartAuthoring/blob/FLOE-405/.gitignore</A>)
+</I>&gt;<i>
+</I>&gt;<i> Basically, a front-end project will pull in its dependencies via NPM and then distribute them as needed via grunt to create the necessary &#8220;product&quot;; the specifics of this will depend on the particular project. We already use both npm and grunt in other contexts, they&#8217;re familiar to us, and they avoid the need (which we have, but longer term) to adopt a specific additional piece of tooling for front-end dependency management, which is a space that seems in heavy churn right now in the Javascript community.
+</I>&gt;<i>
+</I>&gt;<i> We talked about this approach briefly at the Floe planning meeting yesterday and people seemed receptive, but the broader community should weigh in and give their opinion.
+</I>&gt;<i>
+</I>&gt;<i> *Questions*
+</I>&gt;<i> *
+</I>&gt;<i> *
+</I>&gt;<i> 1) Do we feel OK with this approach to front-end dependency management in the short term?
+</I>&gt;<i> 2) If we don&#8217;t feel OK about it, what should we do instead?
+</I>&gt;<i>
+</I>&gt;<i> *ALAN HARNUM*
+</I>&gt;<i> SENIOR INCLUSIVE DEVELOPER
+</I>&gt;<i> INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+</I>&gt;<i>
+</I>&gt;<i> *E *<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">aharnum at ocadu.ca</A> &lt;<A HREF="mailto://aharnum@ocadu.ca">mailto://aharnum@ocadu.ca</A>&gt;
+</I>&gt;<i>
+</I></PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009908.html">Proposal: better intermediary means of managing external front-end Javascript dependencies in Infusion-based projects using nom + grunt
+</A></li>
+	<LI>Next message: <A HREF="009896.html">About GSOC 2016 - Implement User Interface / Learner Options Responsive Design
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9917">[ date ]</a>
+              <a href="thread.html#9917">[ thread ]</a>
+              <a href="subject.html#9917">[ subject ]</a>
+              <a href="author.html#9917">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

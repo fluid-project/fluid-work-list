@@ -1,0 +1,128 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> [Decapod] Image scaling and transformation of mixed content
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BDecapod%5D%20Image%20scaling%20and%20transformation%20of%20mixed%20content&In-Reply-To=%3Cee4dcf0b1002260630q32544835s5aaf9cede26b4ff7%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="006669.html">
+   <LINK REL="Next"  HREF="006673.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>[Decapod] Image scaling and transformation of mixed content</H1>
+    <B>Jonathan Hung</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BDecapod%5D%20Image%20scaling%20and%20transformation%20of%20mixed%20content&In-Reply-To=%3Cee4dcf0b1002260630q32544835s5aaf9cede26b4ff7%40mail.gmail.com%3E"
+       TITLE="[Decapod] Image scaling and transformation of mixed content">jhung.utoronto at gmail.com
+       </A><BR>
+    <I>Fri Feb 26 14:30:03 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="006669.html">[Fwd: Re: Data Refresh]
+</A></li>
+        <LI>Next message: <A HREF="006673.html">Multiple key query to CouchDB
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6672">[ date ]</a>
+              <a href="thread.html#6672">[ thread ]</a>
+              <a href="subject.html#6672">[ subject ]</a>
+              <a href="author.html#6672">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Boyan,
+
+I've added the Decapod and Fluid-Work mailing lists as I think we're getting
+into a discussion others may be interested in.
+
+I think in all cases we should preserve the scale and aspect ratio of the
+content. So instead of scaling / stretching content to match (which causes
+distortions in content), we should add pixels around the image to increase
+the dimensions of an image while preserving the original aspect ratio of the
+content.
+
+i.e.
+Image 1: 1200x2000 (content area: 1100x1900)
+Image 2: 1300x1700 (content area: 1200x1600)
+
+After transformation the results are:
+
+Image 1: 1300x2000 (content area: 1100x1900)
+Image 2: 1300x2000 (content area: 1200x1600)
+
+In Photoshop, it's the equivalent of changing the Canvas dimensions of an
+image.
+
+This raises an interesting technical question:
+
+What if the user imports 100 pages. Page 1 is 800x600. Page 2 is 1000x2000,
+3 to 99 are 1200x2500, and the last one is 3000x5000.
+
+Do we apply the dimension transformation to ALL images, or do
+transformations apply to just a pair/spread?
+
+Approach 1:
+After transformation pages 1 and 2 are 1000x2000, pages 3 to 98 are
+1200x2500, and pages 99 to 100 is 3000x5000.
+
+Approach 2:
+Or, will all pages be 3000x5000 to match the largest image?
+
+Question:
+What effect does different page / image sizes have on PDF and TIFF
+generation?
+
+- Jonathan.
+
+---
+Jonathan Hung / <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">jhung.utoronto at gmail.com</A>
+Fluid Project - ATRC at University of Toronto
+Tel: (416) 946-3002
+
+
+On Fri, Feb 26, 2010 at 8:47 AM, Boyan Sheytanov &lt;
+<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">boyan.sheytanov at asteasolutions.com</A>&gt; wrote:
+
+&gt;<i> Hi Jonathan!
+</I>&gt;<i>
+</I>&gt;<i> I took a quick look at the link you provided. Seems like ImageMagick is
+</I>&gt;<i> powerful enough to be used in our case. The question is whether we want to
+</I>&gt;<i> stretch the smaller image to become the size of the larger or to scale down
+</I>&gt;<i> the larger to become the size of the smaller. Either way, we might need to
+</I>&gt;<i> change the aspect ratio so that images are the same size, which might lead
+</I>&gt;<i> to some distortion. I'm not sure what the best option is but I guess we
+</I>&gt;<i> should experiment and see in which case results are best.
+</I>&gt;<i>
+</I>&gt;<i> Greetings, Boyan
+</I>&gt;<i>
+</I>-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20100226/8e4fceee/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20100226/8e4fceee/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="006669.html">[Fwd: Re: Data Refresh]
+</A></li>
+	<LI>Next message: <A HREF="006673.html">Multiple key query to CouchDB
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6672">[ date ]</a>
+              <a href="thread.html#6672">[ thread ]</a>
+              <a href="subject.html#6672">[ subject ]</a>
+              <a href="author.html#6672">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

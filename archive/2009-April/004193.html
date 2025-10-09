@@ -1,0 +1,132 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Build Script Help Needed
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Build%20Script%20Help%20Needed&In-Reply-To=%3C6226FB88-00AA-402B-9016-114237D8D81F%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="004196.html">
+   <LINK REL="Next"  HREF="004194.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Build Script Help Needed</H1>
+    <B>Michelle D'Souza</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Build%20Script%20Help%20Needed&In-Reply-To=%3C6226FB88-00AA-402B-9016-114237D8D81F%40utoronto.ca%3E"
+       TITLE="Build Script Help Needed">michelle.dsouza at utoronto.ca
+       </A><BR>
+    <I>Mon Apr  6 14:46:55 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="004196.html">VULAB-193 - Code Review Please :) (RESEND)
+</A></li>
+        <LI>Next message: <A HREF="004194.html">SVN Question - modifications to an External file
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4193">[ date ]</a>
+              <a href="thread.html#4193">[ thread ]</a>
+              <a href="subject.html#4193">[ subject ]</a>
+              <a href="author.html#4193">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi everyone,
+
+Colin and I have been working on fixing up our build scripts to allow  
+for custom builds of 1.0. The old scripts had needed an overhaul  
+anyway given the new directory structure. Also, they'd become a bit  
+messy over time and there was quite a bit of refactoring work to be  
+done.
+
+When talking about a strategy, we wanted to fulfill these goals:
+
+1. we can build a full release and a daily build easily
+2. we can build a custom package easily - including a custom  
+MyInfusion.js javascript file
+3. the build scripts are maintainable
+4. the build is less likely to break when new files are added
+
+One of the problems that we hit is the fact that the order of the  
+files included in the MyInfusion.js file is important and not machine  
+determinable. We decided on using properties to state the order of  
+files. We felt it would be best to keep these properties close to the  
+files themselves in hopes that it would be easier to maintain. If  
+you've been watching the commits over the last few days, you will have  
+noticed a bunch of {name}Dependencies.json files cropping up in the  
+repository. These are the files that declare the dependencies of a  
+module and the files related to the module. In these dependency files,  
+the order is important both when specifying the dependencies and when  
+specifying the files. For example, uiOptionsDependencies.json contains:
+
+{&quot;uiOptions&quot;: {
+	&quot;files&quot;: [&quot;UIEnhancer.js&quot;, &quot;UIOptions.js&quot;],
+	&quot;dependencies&quot;: [&quot;jQuery&quot;, &quot;jQueryUICore&quot;, &quot;framework&quot;, &quot;renderer&quot;,  
+&quot;jQueryUIWidgets&quot;, &quot;tableOfContents&quot;, &quot;json&quot;]
+}}
+
+Building up the scripts has gone very well. The basic algorithm is in  
+place and appears to be working. In order to implement it we used the  
+optional ant task 'script'. This task comes bundled with ant however,  
+you may need to do a little extra configuration. On Mac OSX we found  
+we needed to download the full ant bundle, put it into the /usr/share  
+directory and run ant -f fetch.xml
+
+We're now at the point where we can use some help. I've put in most of  
+the dependency files and filled them out a bit, however, I have not  
+done a thorough job with this. So, component contacts (leads) can you  
+please take a look at your component's dependency file and update it?  
+Ask in the irc channel if you're not sure how to do this. In order to  
+test if it is correct you can run: ant customBuild - 
+Dinclude=&quot;componentName&quot;. In the resulting package you'll find a  
+MyInfusion.js file at the top level. Drop this file into your  
+component examples instead of all the Fluid javascript you now  
+include. Your examples should still work.
+
+I was thinking it might be a good time to do a quick informal code  
+tour while all of this is fresh in my head. Let's meet in Connect  
+after stand-up today. I'll keep it short so that we don't distract too  
+much from testing 1.0.
+
+Thanks,
+
+Michelle
+
+
+
+------------------------------------------------------
+Michelle D'Souza
+Software Developer, Fluid Project
+Adaptive Technology Resource Centre
+University of Toronto
+
+
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="004196.html">VULAB-193 - Code Review Please :) (RESEND)
+</A></li>
+	<LI>Next message: <A HREF="004194.html">SVN Question - modifications to an External file
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4193">[ date ]</a>
+              <a href="thread.html#4193">[ thread ]</a>
+              <a href="subject.html#4193">[ subject ]</a>
+              <a href="author.html#4193">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

@@ -1,0 +1,805 @@
+From aharnum at ocadu.ca  Tue May  3 18:57:15 2016
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Tue, 3 May 2016 18:57:15 +0000
+Subject: This week's community workshop
+Message-ID: <D34E6CCB.65B2%aharnum@ocadu.ca>
+
+This week's community workshop will feature Alan Harnum (me) presenting on "Introduction to Programming".
+
+I will be talking in hopefully comprehensible terms about foundational concepts (technical and sociological) of computer programming, possibly doing some programming live with the entire group, and maybe showing off this board game: http://www.thinkfun.com/products/code-master/
+
+General information about participating in the community workshops is available at https://wiki.fluidproject.org/display/fluid/Community+workshops ? all are welcome.
+
+ALAN HARNUM
+SENIOR INCLUSIVE DEVELOPER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+E aharnum at ocadu.ca<mailto://aharnum at ocadu.ca>
+
+OCAD UNIVERSITY
+100 McCaul Street, Toronto, Canada, M5T 1W1
+www.ocadu.ca<http://ocadu.ca/>
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160503/6f803264/attachment.html>
+
+From aharnum at ocadu.ca  Wed May  4 20:29:03 2016
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Wed, 4 May 2016 20:29:03 +0000
+Subject: Material from today's community workshop
+Message-ID: <D34FD3CE.65F5%aharnum@ocadu.ca>
+
+Hello everyone,
+
+Thank you to those who took part in my choose-your-own-adventure style "Introduction to Introductions to Programming" community workshop today.
+
+I've published the Twine I used to structure the workshop at https://cdn.rawgit.com/waharnum/introduction-to-introductions-to-programming/master/introduction.html
+
+The slides are at https://docs.google.com/presentation/d/1YuxHtTLGNXn3uUVQT4PL09TedKbqZ9C17B4JahHox-M/pub?start=false&loop=false&delayms=3000&slide=id.p
+
+The online REPL is https://repl.it/
+
+Finally, for those at the IDRC, I've left the Code Master board game at my desk ? feel free to borrow it from there if you'd like to explore it further.
+
+ALAN HARNUM
+SENIOR INCLUSIVE DEVELOPER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+E aharnum at ocadu.ca<mailto://aharnum at ocadu.ca>
+
+OCAD UNIVERSITY
+100 McCaul Street, Toronto, Canada, M5T 1W1
+www.ocadu.ca<http://ocadu.ca/>
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160504/edaae547/attachment.html>
+
+From antranig.basman at colorado.edu  Sat May  7 22:27:40 2016
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Sat, 7 May 2016 23:27:40 +0100
+Subject: "Monorepo style"
+Message-ID: <32cdfb52-a02d-ee50-7ae3-b8a85bce3de9@colorado.edu>
+
+It appears that our front-runner plan for modularizing Infusion and other "overly large" repositories such 
+as Kettle has come of age, been named and supported by others in the community. A great vindication for 
+"masterly inaction" since this is now work that we don't need to spearhead ourselves. It is known as the 
+"monorepo pattern" and is supported by the build tool named "lerna".
+
+https://github.com/kittens/lerna
+
+A large repository following this pattern is "babel" at https://github.com/babel/babel , and the pouchdb 
+team recently tweeted that they are at work refactoring their project to this pattern:
+
+https://twitter.com/nolanlawson/status/727959139494731777
+
+
+From tony at raisingthefloor.org  Mon May  9 07:47:25 2016
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Mon, 9 May 2016 09:47:25 +0200
+Subject: "Monorepo style"
+In-Reply-To: <32cdfb52-a02d-ee50-7ae3-b8a85bce3de9@colorado.edu>
+References: <32cdfb52-a02d-ee50-7ae3-b8a85bce3de9@colorado.edu>
+Message-ID: <CAE9TW9DeUjX4340T_sh+v7pBbK7x-hUKqMVcRqnW7Wka9JU+mA@mail.gmail.com>
+
+Hi, Antranig:
+
+This is fantastic.  I have followed more of the "micromodule" approach, I
+have to admit it can be pretty maddening to coordinate.  Lerna gives us a
+great new option for our larger projects, and is especially nice because it
+gives us the ability to transition in whatever direction we like as slowly
+as we need to.
+
+Just to give a couple of examples, I was thinking of our recent discussions
+in KETTLE-32, I've used Kettle's dataSource and request grades widely in
+other projects, even though those packages don't use Kettle itself.  I was
+arguing for packaging those up into their own modules.  Lerna gives us a
+great middle ground, where sub-modules can stay where they are if it
+doesn't make sense to split them out.  If a module matures or its focus
+shifts enough that it needs its own library, people who depend on the
+library only need to update the version number.
+
+Conversely, if we decide that we should group related micromodules, we now
+have a very sensible way to do so.  I'm thinking here of the outgoing mail
+handling that current lives in gpii-express-user and the test mail server
+that's it's own package (gpii-mail-test).  We could for example create a
+gpii-mail module and make gpii-mail-test a submodule of that.  Even if we
+decide to collapse the micromodule into its new home at some point, the
+transition is step-by-step and can be clearly delineated by version.
+
+In either direction (splitting or combining), the transition is smooth as
+glass, as it's just the same package name with a different version,
+regardless of where the code actually lives.
+
+Anyway, great stuff.
+
+Cheers,
+
+
+Tony
+
+On Sun, May 8, 2016 at 12:27 AM, Antranig Basman <
+antranig.basman at colorado.edu> wrote:
+
+> It appears that our front-runner plan for modularizing Infusion and other
+> "overly large" repositories such as Kettle has come of age, been named and
+> supported by others in the community. A great vindication for "masterly
+> inaction" since this is now work that we don't need to spearhead ourselves.
+> It is known as the "monorepo pattern" and is supported by the build tool
+> named "lerna".
+>
+> https://github.com/kittens/lerna
+>
+> A large repository following this pattern is "babel" at
+> https://github.com/babel/babel , and the pouchdb team recently tweeted
+> that they are at work refactoring their project to this pattern:
+>
+> https://twitter.com/nolanlawson/status/727959139494731777
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160509/8fdf681c/attachment.html>
+
+From jhung at ocadu.ca  Mon May  9 16:15:47 2016
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 9 May 2016 16:15:47 +0000
+Subject: Today's (May 9) design crit
+Message-ID: <etPan.5730b7b3.78ab9f68.f50@ocadu.ca>
+
+Hi everyone,
+
+Today?s community design crit will be about the Design Guidelines / Inclusive Design Cards website design. The discussion will be lead by Dana.
+
+You can find information on how to join, and information on previous crits can be found under Community Design Critiques on the Wiki<https://wiki.fluidproject.org/display/fluid/Community+Design+Critiques>.
+
+The meeting starts at 1pm Eastern time and we convene in the fluid_standup Vidyo room.
+
+Thanks!
+
+- Jon.
+
+--
+
+JONATHAN HUNG, Inclusive Designer
+
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+
+OCAD UNIVERSITY
+
+Inclusive Design Research Centre
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160509/0f99d54e/attachment.html>
+
+From jhung at ocadu.ca  Mon May  9 17:07:54 2016
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 9 May 2016 17:07:54 +0000
+Subject: docs-platform restructuring
+Message-ID: <etPan.5730c3e9.1193e8f.f50@ocadu.ca>
+
+Hi everyone,
+
+I will be taking on the task of setting up a hosting strategy for the Inclusive Design Guidelines, and the docs platform is likely what we will use because it?ll get us what we need very quickly.
+
+However, there?s a long standing issue with the docs platform - it isn?t structured in a way that is easy to maintain. The biggest problem is that any site wishing to use the ?docs-platform? needs to start from a clone of the ?docs-template? repository. This creates a tricky problem when updates are made to docs-template - there would be merge conflicts with each derivative docs site, and all merges will need to be done by hand.
+
+One way to resolve this issue is to refactor and restructure the existing docs platform by:
+
+1. Decouple the content from the renderer (i.e. docpad) platform - this makes content easier to maintain and more easily repurposed.
+
+2. Refactor docs template into more easily maintainable parts - for example customizable template parts should be refactored into template partials.
+
+3. Set up a tool that will just handle rendering of the content into a static website. This means we will only have to maintain a single docpad renderer instead of multiple clones as it is right now. (We would also be able to add other renderers for formats such as PDF and EPUB3).
+
+An example of what this might look like can be found in this Google Drawing<https://docs.google.com/drawings/d/1de4ZzazgSC-81TZPhr-x_INGh9Q91WpLeJ1aLStfipo/edit?usp=sharing>.
+
+As part of the work to create a hosted version of the Inclusive Design Guidelines, I would like to do this restructuring and refactoring work as well. If it works well, I would then come back to the community and propose to migrate other documentation sites (like the Inclusive Learning Design Handbook, First Discovery Tool docs, and the Infusion docs) to this organization.
+
+This should only affect how the is structured and maintained.
+
+Please share your thoughts.
+
+- Jon.
+
+--
+
+JONATHAN HUNG, Inclusive Designer
+
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+
+OCAD UNIVERSITY
+
+Inclusive Design Research Centre
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160509/024529c8/attachment.html>
+
+From steve at opendirective.com  Wed May 11 14:38:06 2016
+From: steve at opendirective.com (Steve Lee)
+Date: Wed, 11 May 2016 15:38:06 +0100
+Subject: "Monorepo style"
+In-Reply-To: <CAE9TW9DeUjX4340T_sh+v7pBbK7x-hUKqMVcRqnW7Wka9JU+mA@mail.gmail.com>
+References: <32cdfb52-a02d-ee50-7ae3-b8a85bce3de9@colorado.edu>
+ <CAE9TW9DeUjX4340T_sh+v7pBbK7x-hUKqMVcRqnW7Wka9JU+mA@mail.gmail.com>
+Message-ID: <CAEsWMvSNckGZ7pYS7_h1s=1xyBfWM=TaV94j1p+EDCOZV2vBHg@mail.gmail.com>
+
+OH, That does look like to solves a headache or 2! thanks Antranig
+
+Steve Lee
+OpenDirective http://opendirective.com
+
+
+On 9 May 2016 at 08:47, Tony Atkins <tony at raisingthefloor.org> wrote:
+> Hi, Antranig:
+>
+> This is fantastic.  I have followed more of the "micromodule" approach, I
+> have to admit it can be pretty maddening to coordinate.  Lerna gives us a
+> great new option for our larger projects, and is especially nice because it
+> gives us the ability to transition in whatever direction we like as slowly
+> as we need to.
+>
+> Just to give a couple of examples, I was thinking of our recent discussions
+> in KETTLE-32, I've used Kettle's dataSource and request grades widely in
+> other projects, even though those packages don't use Kettle itself.  I was
+> arguing for packaging those up into their own modules.  Lerna gives us a
+> great middle ground, where sub-modules can stay where they are if it doesn't
+> make sense to split them out.  If a module matures or its focus shifts
+> enough that it needs its own library, people who depend on the library only
+> need to update the version number.
+>
+> Conversely, if we decide that we should group related micromodules, we now
+> have a very sensible way to do so.  I'm thinking here of the outgoing mail
+> handling that current lives in gpii-express-user and the test mail server
+> that's it's own package (gpii-mail-test).  We could for example create a
+> gpii-mail module and make gpii-mail-test a submodule of that.  Even if we
+> decide to collapse the micromodule into its new home at some point, the
+> transition is step-by-step and can be clearly delineated by version.
+>
+> In either direction (splitting or combining), the transition is smooth as
+> glass, as it's just the same package name with a different version,
+> regardless of where the code actually lives.
+>
+> Anyway, great stuff.
+>
+> Cheers,
+>
+>
+> Tony
+>
+> On Sun, May 8, 2016 at 12:27 AM, Antranig Basman
+> <antranig.basman at colorado.edu> wrote:
+>>
+>> It appears that our front-runner plan for modularizing Infusion and other
+>> "overly large" repositories such as Kettle has come of age, been named and
+>> supported by others in the community. A great vindication for "masterly
+>> inaction" since this is now work that we don't need to spearhead ourselves.
+>> It is known as the "monorepo pattern" and is supported by the build tool
+>> named "lerna".
+>>
+>> https://github.com/kittens/lerna
+>>
+>> A large repository following this pattern is "babel" at
+>> https://github.com/babel/babel , and the pouchdb team recently tweeted that
+>> they are at work refactoring their project to this pattern:
+>>
+>> https://twitter.com/nolanlawson/status/727959139494731777
+>>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+From gtirloni at ocadu.ca  Wed May 11 15:50:25 2016
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Wed, 11 May 2016 15:50:25 +0000
+Subject: Repository for design artifacts
+References: <etPan.570d1aad.36f19eb8.9c2@ocadu.ca>
+ <etPan.570d4c94.6aa73a3b.185@gmail.com>
+ <etPan.570fbeff.3afa5824.10f9@ocadu.ca>
+ <B33B5A49961EDF49A04A4FCBE5F578557DEABAAC@ocadmail-maildb.ocad.ca>
+ <B33B5A49961EDF49A04A4FCBE5F578557DEAC194@ocadmail-maildb.ocad.ca>
+Message-ID: <B33B5A49961EDF49A04A4FCBE5F578557DEBF9B5@ocadmail-maildb.ocad.ca>
+
+Answering Sepi's question today on how to access the OwnCloud space locally instead of through the web interface.
+
+OwnCloud offers a few different options:
+
+  - Desktop clients (Windows, OSX and Linux): https://owncloud.com/products/desktop-clients/
+  - iOS: https://itunes.apple.com/us/app/owncloud/id543672169?ls=1&mt=8
+  - Android: https://play.google.com/store/apps/details?id=com.owncloud.android
+
+
+On 04/14/2016 07:08 PM, Tirloni, Giovanni wrote:>
+> I've span a OwnCloud instance at the following address: https://files.inclusivedesign.ca
+>
+> Please use your OCAD ID as the user and password (e.g if your email is username at ocadu.ca, your account is "username") and request a password reset. You'll receive an email with a link to reset the password.
+>
+> Everybody has been added to the "IDRC" group with admin privileges. The default quota per user is set to 50 gigabytes.
+>
+>
+> On 04/14/2016 03:47 PM, Tirloni, Giovanni wrote:
+>> If OwnClolud fits our requirements and is our final choice, I anticipate we will need a couple of weeks to deploy an environment that can be properly supported.
+>>
+>> For those who haven't had a chance to test OwnCloud while the trial instance was up, please take a look at this video: https://www.youtube.com/watch?v=g3b0XDpcvuc
+>>
+>> Please let us know if this is the final decision and how much space would be needed initially and maybe the estimated space needed in 6-12 months.
+>>
+>> On 04/14/2016 01:02 PM, Hung, Jonathan wrote:
+>>> I did a very quick look and we can save at least 800MB by moving artifacts to the CDN to be archived. We may be able to find more artifacts to either delete or to archive. 800MB doesn?t seem like much to me since exported PDFs or PNGs can be 30-50MB for the set.
+>>>
+>>> I?m wondering if instead of migrating to Dropbox, we leave the content in Dropbox, and just continue working in OwnCloud.
+>>>
+>>> This solves the space issue as well as the issue of possible broken links to Dropbox.
+>>>
+>>> We would then continue to look for a more permanent solution.
+>>>
+>>> Thoughts?
+>>>
+>>> --
+>>>
+>>> *JONATHAN HUNG*
+>>>
+>>> INCLUSIVE DESIGNER, IDRC____
+>>>
+>>> __ __
+>>>
+>>> *T:* 416 977 6000 x3951____
+>>>
+>>> *F:* 416 977 9844____
+>>>
+>>> *E:* jhung at ocadu.ca <mailto:jhung at ocadu.ca>____
+>>>
+>>> __ __
+>>>
+>>> *OCAD UNIVERSITY*____
+>>>
+>>> Inclusive Design Research Centre____
+>>>
+>>> 205 Richmond Street W. 2nd Floor, Toronto, ON, M5V 1V3____
+>>>
+>>> __ __
+>>>
+>>> www.ocadu.ca <http://www.ocadu.ca/>____
+>>>
+>>> www.idrc.ocad.ca <http://www.idrc.ocad.ca/>
+>>>
+>>>
+>>> On April 12, 2016 at 3:29:40 PM, Justin Obara (obara.justin at gmail.com <mailto:obara.justin at gmail.com>) wrote:
+>>>
+>>>> Hi Jon,
+>>>>
+>>>> Do you have an idea of how much space will be freed up by archive older artifacts and how long this freed space will last? I ask because it may be easier to do a single migration (dropbox to new system) than multiple (dropbox to OwnCloud to new system), if OwnCloud isn?t chosen as the new system.
+>>>>
+>>>> Thanks
+>>>> Justin
+>>>>
+>>>>
+>>>> On April 12, 2016 at 11:57:01 AM, Hung, Jonathan (jhung at ocadu.ca <mailto:jhung at ocadu.ca>) wrote:
+>>>>
+>>>>> Hi everyone,
+>>>>>
+>>>>> For the past few years we have been using Dropbox as a way to store design artifacts that are being worked on. As designs mature or high milestones, they are copied to the Fluid Wiki.
+>>>>>
+>>>>> This arrangement, while it was a convenient decision years ago, isn?t ideal for a number of reasons:
+>>>>> 1. Dropbox isn?t open by default.
+>>>>> 2. Dropbox has space limitations without purchasing a subscription
+>>>>> 3. Causes versioning issues between copies like on the wiki and ones in Dropbox.
+>>>>> 4. General lack of features we now desire like better versioning with logs, support for community processes etc.
+>>>>>
+>>>>> Currently we are running into storage issues with Dropbox (we?re out of space), so we?re looking to solve two issues:
+>>>>>
+>>>>> Issue 1. Relieve the immediate storage issue.
+>>>>> Issue 2. Find a platform that has the feature we want and consider a migration to that.
+>>>>>
+>>>>> The storage issue can be solved a number of ways. Older artifacts which are unlikely to change can be moved to the CDN and indexed in an accessible location (i.e. create a wiki page which tracks the design artifacts that are there). Or we can use OwnCloud (which we have tested in the past) to run our own Dropbox replacement. Solving Issue 1 doesn?t really gain us anything aside from storage capacity.
+>>>>>
+>>>>> Finding a new platform will require a bit more research. We?ll need to discover what is available, do some competitive analysis, come up with a list of requirements, and then see if any of the platforms will offer what we want. A wiki page or a Google Doc can be used coordinate this work.
+>>>>>
+>>>>> The storage issue is an immediate concern so we will need to address that quickly.
+>>>>>
+>>>>> Please chime in and give your thoughts and suggestions.
+>>>>>
+>>>>> - Jon.
+>>>>>
+>>>>> --
+>>>>>
+>>>>> *JONATHAN HUNG*
+>>>>>
+>>>>> INCLUSIVE DESIGNER, IDRC
+>>>>>
+>>>>>
+>>>>>
+>>>>> *T:* 416 977 6000 x3951
+>>>>>
+>>>>> *F:* 416 977 9844
+>>>>>
+>>>>> *E:* jhung at ocadu.ca <mailto:jhung at ocadu.ca>
+>>>>>
+>>>>>
+>>>>>
+>>>>> *OCAD UNIVERSITY*
+>>>>>
+>>>>> Inclusive Design Research Centre
+>>>>>
+>>>>> 205 Richmond Street W. 2nd Floor, Toronto, ON, M5V 1V3
+>>>>>
+>>>>>
+>>>>>
+>>>>> www.ocadu.ca <http://www.ocadu.ca/>
+>>>>>
+>>>>> www.idrc.ocad.ca <http://www.idrc.ocad.ca/>
+>>>>>
+>>>>> _______________________________________________________
+>>>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>>>>> To unsubscribe, change settings or access archives,
+>>>>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+
+-- 
+Giovanni
+
+From antranig.basman at colorado.edu  Wed May 11 17:19:47 2016
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Wed, 11 May 2016 18:19:47 +0100
+Subject: docs-platform restructuring
+In-Reply-To: <etPan.5730c3e9.1193e8f.f50@ocadu.ca>
+References: <etPan.5730c3e9.1193e8f.f50@ocadu.ca>
+Message-ID: <70f56158-fe3e-8dac-d99a-0061fa87d62d@colorado.edu>
+
+Hi Jon - yes, this is really important work - since we are rapidly gaining new repos that need to take 
+advantage of a docs platform. The refactoring certainly needs to be done so that our rendering and 
+publishing workflow can be reused.
+
+I'm not sure about item 1, with respect to decoupling ourselves from the renderer. As far as I'm aware, our 
+particular structure (with site-structure.json, etc.) is one that is particularly parsed by the docpad 
+platform. Are you aware of other platforms which might viably be substituted for it?
+
+I'm not quite sure I follow the diagrams in the Google Drawing - it would help to have an annotation as to 
+what the black arrows mean.
+
+It says "subdirectory nesting determines the navigation" - is it possible to make this work without all the 
+other metadata in site-structure.json?
+
+It's unclear what happens to all the content we currently have in "static" - does it all just get stuck into 
+subdirectories of "site-renderer"? What will be the contents and structure of the "config.json" file which 
+you have in each of these directories?
+
+This looks like quite an ambitious plan (especially the idea to become docpad-agnostic) and it might be nice 
+to have an intermediate factoring point that just captures our existing workflow and puts it into a reusable 
+module in npm rather than our current github clone scheme.
+
+Cheers,
+
+Antranig
+
+On 09/05/2016 18:07, Hung, Jonathan wrote:
+> Hi everyone,
+>
+> I will be taking on the task of setting up a hosting strategy for the Inclusive Design Guidelines, and the
+> docs platform is likely what we will use because it?ll get us what we need very quickly.
+>
+> However, there?s a long standing issue with the docs platform - it isn?t structured in a way that is easy to
+> maintain. The biggest problem is that any site wishing to use the ?docs-platform? needs to start from a
+> clone of the ?docs-template? repository. This creates a tricky problem when updates are made to
+> docs-template - there would be merge conflicts with each derivative docs site, and all merges will need to
+> be done by hand.
+>
+> One way to resolve this issue is to refactor and restructure the existing docs platform by:
+>
+> 1. Decouple the content from the renderer (i.e. docpad) platform - this makes content easier to maintain and
+> more easily repurposed.
+>
+> 2. Refactor docs template into more easily maintainable parts - for example customizable template parts
+> should be refactored into template partials.
+>
+> 3. Set up a tool that will just handle rendering of the content into a static website. This means we will
+> only have to maintain a single docpad renderer instead of multiple clones as it is right now. (We would also
+> be able to add other renderers for formats such as PDF and EPUB3).
+>
+> An example of what this might look like can be found in this Google Drawing
+> <https://docs.google.com/drawings/d/1de4ZzazgSC-81TZPhr-x_INGh9Q91WpLeJ1aLStfipo/edit?usp=sharing>.
+>
+> As part of the work to create a hosted version of the Inclusive Design Guidelines, I would like to do this
+> restructuring and refactoring work as well. If it works well, I would then come back to the community and
+> propose to migrate other documentation sites (like the Inclusive Learning Design Handbook, First Discovery
+> Tool docs, and the Infusion docs) to this organization.
+>
+> This should only affect how the is structured and maintained.
+>
+> Please share your thoughts.
+>
+> - Jon.
+>
+> --
+>
+> JONATHAN HUNG,* *Inclusive Designer
+>
+> Email: jhung at ocadu.ca <mailto:jhung at ocadu.ca>
+>
+> *OCAD UNIVERSITY*
+>
+> Inclusive Design Research Centre
+>
+>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+
+
+From gtirloni at ocadu.ca  Fri May 13 19:27:37 2016
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Fri, 13 May 2016 19:27:37 +0000
+Subject: Fluid's JIRA upgraded
+Message-ID: <B33B5A49961EDF49A04A4FCBE5F578557DEC1023@ocadmail-maildb.ocad.ca>
+
+Hello,
+
+  Fluid's JIRA has been upgraded to version 7.1.6. It's a big jump from version 6.4.12 (released in 2015).
+
+   New features:
+
+     * http://blogs.atlassian.com/2015/10/introducing-jira-software/
+     * https://www.atlassian.com/software/jira/whats-new?tab=new-features-for-server
+     * https://confluence.atlassian.com/adminjira/jira-platform-releases/jira-7-0-x-platform-release
+
+   User's Guide:
+
+     * https://confluence.atlassian.com/jirasoftwareserver071/jira-software-documentation-800706335.html
+
+  Please let me know if you find something broke.
+
+Regards,
+Giovanni
+
+From obara.justin at gmail.com  Tue May 17 14:08:26 2016
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 17 May 2016 16:08:26 +0200
+Subject: Community Meeting ( May 18 ): Requirement Mapping ( Petals & Flowers )
+Message-ID: <CAG0oyYLh7fWovjze=tqkxXA0AkY+TWJWAULefQf6HcOHaXhkEw@mail.gmail.com>
+
+At this weeks Community Meeting<
+https://wiki.fluidproject.org/display/fluid/Community+workshops> ( May 18,
+<http://airmail.calendar/2016-04-06%2012:00:00%20EDT> 2016 ), Jutta
+Treviranus will be discussing the ?Petals & Flowers? approach
+to requirement mapping.
+
+https://wiki.fluidproject.org/pages/viewpage.action?pageId=80674818
+
+NOTE: This weeks meeting will start at 3pm EDT
+
+Join:
+Locally: IDRC Office<http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup<
+https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo video conference
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160517/807c0c2c/attachment.html>
+
+From gtirloni at ocadu.ca  Wed May 18 14:59:31 2016
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Wed, 18 May 2016 14:59:31 +0000
+Subject: Fluid's wiki upgraded
+Message-ID: <B33B5A49961EDF49A04A4FCBE5F578557DEC22F2@ocadmail-maildb.ocad.ca>
+
+Hi,
+
+  Fluid's wiki has been upgraded to Confluence 5.9.10
+
+  What's new: https://confluence.atlassian.com/doc/confluence-5-9-release-notes-785333580.html
+
+Regards,
+Giovanni
+
+From antranig.basman at colorado.edu  Thu May 19 02:02:09 2016
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Thu, 19 May 2016 03:02:09 +0100
+Subject: Merge of pull 701 for FLUID-5133
+Message-ID: <168f7c3d-bf06-35e4-5168-c07aed8ba3c9@colorado.edu>
+
+https://github.com/fluid-project/infusion/pull/701
+
+This merge, done 6 days ago, has broken our tests. This can be seen at
+http://build.fluidproject.org/infusion/tests/framework-tests/core/html/ModelTransformation-test.html
+
+As well as this not being caught by the reviewer for some unaccountable reason, it is interesting that this 
+has not been picked up by our CI system either. A build was triggered on the commit but it considers that it 
+was a SUCCESS as can be seen at https://ci.fluidproject.org/job/fluid-infusion/51/console.html - Avtar, 
+would you be able to shed any light on what has happened here?
+
+Also, could you set the character encoding on the generated Jenkins site to UTF-8, since I see a lot of 
+cruft like characters "?" in the UI on both Firefox and Chrome unless I set this in the browser manually. 
+You can do this via a "meta" tag if the doc is recognised as HTML5 -
+
+http://stackoverflow.com/questions/4696499/meta-charset-utf-8-vs-meta-http-equiv-content-type
+
+Cheers,
+
+Antranig
+
+From obara.justin at gmail.com  Thu May 19 12:47:22 2016
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 19 May 2016 08:47:22 -0400
+Subject: Merge of pull 701 for FLUID-5133
+In-Reply-To: <168f7c3d-bf06-35e4-5168-c07aed8ba3c9@colorado.edu>
+References: <168f7c3d-bf06-35e4-5168-c07aed8ba3c9@colorado.edu>
+Message-ID: <CAG0oyYJwyW+76tg_bNgjmbxSQdwv7SJfQaqADELYG3xq=2_iUQ@mail.gmail.com>
+
+Hi Antranig,
+
+The CI system currently only runs a build. It does not run the tests at the
+same time. Coincidentally I had just asked Avtar about this in the channel
+yesterday.
+
+https://botbot.me/freenode/fluid-work/2016-05-18/?msg=66280703&page=1
+
+Thanks
+Justin
+
+On May 18, 2016 at 10:01:49 PM, Antranig Basman (
+antranig.basman at colorado.edu) wrote:
+
+https://github.com/fluid-project/infusion/pull/701
+
+This merge, done 6 days ago, has broken our tests. This can be seen at
+http://build.fluidproject.org/infusion/tests/framework-tests/core/html/ModelTransformation-test.html
+
+As well as this not being caught by the reviewer for some unaccountable
+reason, it is interesting that this
+has not been picked up by our CI system either. A build was triggered on
+the commit but it considers that it
+was a SUCCESS as can be seen at
+https://ci.fluidproject.org/job/fluid-infusion/51/console.html - Avtar,
+would you be able to shed any light on what has happened here?
+
+Also, could you set the character encoding on the generated Jenkins site to
+UTF-8, since I see a lot of
+cruft like characters "?" in the UI on both Firefox and Chrome unless I set
+this in the browser manually.
+You can do this via a "meta" tag if the doc is recognised as HTML5 -
+
+http://stackoverflow.com/questions/4696499/meta-charset-utf-8-vs-meta-http-equiv-content-type
+
+Cheers,
+
+Antranig
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160519/15444d55/attachment.html>
+
+From agill at ocadu.ca  Thu May 19 14:19:52 2016
+From: agill at ocadu.ca (Gill, Avtar)
+Date: Thu, 19 May 2016 14:19:52 +0000
+Subject: Merge of pull 701 for FLUID-5133
+In-Reply-To: <168f7c3d-bf06-35e4-5168-c07aed8ba3c9@colorado.edu>
+References: <168f7c3d-bf06-35e4-5168-c07aed8ba3c9@colorado.edu>
+Message-ID: <70vmy29k6dwd0tg1t7k38zp8d-0@mailer.nylas.com>
+
+Hi Antranig,
+
+> As well as this not being caught by the reviewer for some unaccountable reason, it is interesting that this has not been picked up by our CI system either. A build was triggered on the commit but it considers that it was a SUCCESS as can be seen at https://ci.fluidproject.org/job/fluid-infusion/51/console.html - Avtar, would you be able to shed any light on what has happened here?
+
+The Infusion Jenkins job doesn't run tests at the moment; it creates a build and uploads it to the http://build.fluidproject.org/ host. This is because until recently we didn't have a way to share the datacentre's build nodes with multiple projects. Tests that need desktop environments require access to Xorg sessions which were being used by GPII's Jenkins server. Fortunately Giovanni found an easy workaround this week so now we should be able to schedule Infusion tests on the same hosts.
+
+Avtar
+On May 18 2016, at 10:01 pm, Antranig Basman <antranig.basman at colorado.edu> wrote:
+
+https://github.com/fluid-project/infusion/pull/701
+
+This merge, done 6 days ago, has broken our tests. This can be seen at
+http://build.fluidproject.org/infusion/tests/framework-tests/core/html/ModelTransformation-test.html
+
+As well as this not being caught by the reviewer for some unaccountable reason, it is interesting that this
+has not been picked up by our CI system either. A build was triggered on the commit but it considers that it
+was a SUCCESS as can be seen at https://ci.fluidproject.org/job/fluid-infusion/51/console.html - Avtar,
+would you be able to shed any light on what has happened here?
+
+Also, could you set the character encoding on the generated Jenkins site to UTF-8, since I see a lot of
+cruft like characters "?" in the UI on both Firefox and Chrome unless I set this in the browser manually.
+You can do this via a "meta" tag if the doc is recognised as HTML5 -
+
+http://stackoverflow.com/questions/4696499/meta-charset-utf-8-vs-meta-http-equiv-content-type
+
+Cheers,
+
+Antranig
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160519/721179a8/attachment.html>
+
+From gtirloni at ocadu.ca  Tue May 24 17:32:46 2016
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Tue, 24 May 2016 17:32:46 +0000
+Subject: Planned outage: IDRC firewall update - 2016-05-31 09:00 EDT / 13:00
+ UTC
+Message-ID: <B33B5A49961EDF49A04A4FCBE5F578557DED2E86@ocadmail-maildb.ocad.ca>
+
+START: 2016-05-31 09:00 EDT / 13:00 UTC (Tuesday)
+
+
+EXPECTED DURATION: 30-60 minutes
+
+
+REASON FOR OUTAGE: Firewall security updates
+
+
+AFFECTED SERVICES: Network connectivity will be impacted and ALL
+services hosted at the IDRC datacenter will be unavailable for the
+duration of this maintenance.
+
+
+CONTACT INFORMATION: Please join #fluid-work on irc.freenode.net or
+reply to this e-mail with any concerns.
+
+-- 
+Giovanni Tirloni
+Inclusive Design Research Centre
+http://idrc.ocadu.ca
+
+From gtirloni at ocadu.ca  Tue May 31 13:18:45 2016
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Tue, 31 May 2016 13:18:45 +0000
+Subject: Planned outage: IDRC firewall update - 2016-05-31 09:00 EDT / 13:00
+ UTC - Completed
+References: <B33B5A49961EDF49A04A4FCBE5F578557DED2E86@ocadmail-maildb.ocad.ca>
+Message-ID: <B33B5A49961EDF49A04A4FCBE5F578557DED8567@ocadmail-maildb.ocad.ca>
+
+Maintenance completed at 9:16AM EDT.
+
+If you notice any issue, please let us know. All systems should be available now.
+
+On 05/24/2016 02:32 PM, Tirloni, Giovanni wrote:
+> START: 2016-05-31 09:00 EDT / 13:00 UTC (Tuesday)
+>
+>
+> EXPECTED DURATION: 30-60 minutes
+>
+>
+> REASON FOR OUTAGE: Firewall security updates
+>
+>
+> AFFECTED SERVICES: Network connectivity will be impacted and ALL
+> services hosted at the IDRC datacenter will be unavailable for the
+> duration of this maintenance.
+>
+>
+> CONTACT INFORMATION: Please join #fluid-work on irc.freenode.net or
+> reply to this e-mail with any concerns.
+>
+

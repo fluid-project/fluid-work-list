@@ -1,0 +1,109 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Truncation Rules for Uploader, etc. 
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Truncation%20Rules%20for%20Uploader%2C%20etc.%20&In-Reply-To=%3CA601DB7A-BF6B-4A76-8A98-6F22127F6A5B%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002019.html">
+   <LINK REL="Next"  HREF="002016.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Truncation Rules for Uploader, etc. </H1>
+    <B>erin yu</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Truncation%20Rules%20for%20Uploader%2C%20etc.%20&In-Reply-To=%3CA601DB7A-BF6B-4A76-8A98-6F22127F6A5B%40utoronto.ca%3E"
+       TITLE="Truncation Rules for Uploader, etc. ">erin.yu at utoronto.ca
+       </A><BR>
+    <I>Fri May 30 21:50:11 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002019.html">Infusion 0.3: We're frozen
+</A></li>
+        <LI>Next message: <A HREF="002016.html">New release packaging
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2014">[ date ]</a>
+              <a href="thread.html#2014">[ thread ]</a>
+              <a href="subject.html#2014">[ subject ]</a>
+              <a href="author.html#2014">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi,
+
+This won't make the release, but I wanted to bring it up so we don't  
+forget.
+
+Currently with the Uploader, when you add a file with a really long  
+name, this happens:
+
+
+
+The File Name column widens to fit the name and you can see neither  
+the sizes nor the remove buttons. This is an edge case, but when it  
+does happen, it looks buggy and confusing.
+
+It would be useful to have a set of truncation rules to be used in our  
+components, so we can see and distinguish the file names reasonably  
+well without affecting the column widths. In general, when truncating  
+file names, it is a good practice to show the last bit and cut out the  
+middle part, because the last part usually contains the versioning and  
+file type informations.
+e.g.	Chopping in the middle (good):				Chopping the end (bad):
+	AwesomeOve...ect_EY.doc	 				AwesomeOverviewofFlu...	 	
+
+I think the rule commonly used by file systems is:
+n =  (x - e )/2 rounded down to an integer
+where
+n = number of characters to show from the front = number of char to  
+show from the back
+* these two can differ by a character
+x = column size defined by the total number of characters that can fit  
+in that column
+e = number of characters used for the ellipsis (...), usually two or  
+three dots
+
+But of course, if you are truncating an announcement title or  
+comments, there's no need to worry about this.
+
+Perhaps we can look into this more for 0.4.
+Erin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20080530/2a21560d/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20080530/2a21560d/attachment.html</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: Picture 103.png
+Type: image/png
+Size: 26104 bytes
+Desc: not available
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20080530/2a21560d/attachment.png">http://fluidproject.org/pipermail/fluid-work/attachments/20080530/2a21560d/attachment.png</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002019.html">Infusion 0.3: We're frozen
+</A></li>
+	<LI>Next message: <A HREF="002016.html">New release packaging
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2014">[ date ]</a>
+              <a href="thread.html#2014">[ thread ]</a>
+              <a href="subject.html#2014">[ subject ]</a>
+              <a href="author.html#2014">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

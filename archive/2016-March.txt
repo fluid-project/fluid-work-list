@@ -1,0 +1,3728 @@
+From manish.bisht490 at gmail.com  Tue Mar  1 06:45:55 2016
+From: manish.bisht490 at gmail.com (Manish Bisht)
+Date: Tue, 1 Mar 2016 12:15:55 +0530
+Subject: Implement User Interface / Learner Options Responsive Design - GSOC
+ 2016
+Message-ID: <CAO1FkOeagZ-CkmG9G9xNex1x=FwyZ6cyCTnFEyBrY7rYNTbdDw@mail.gmail.com>
+
+Hello Devs,
+
+I am Manish Bisht currently in second year perusing B.Tech from SKIT,
+Jaipur, Rajasthan (India). I am familiar with many languages some of them
+are HTML, CSS, JavaScript, PHP, C/C++, Java, and I am currently learning
+Python also. I have created many projects which are hosted on my github
+account (https://github.com/manishbisht). Also apart from my college hours
+i have also started my own startup with Run4Offers (
+http://www.run4offers.com/)
+
+I think i can complete this project So can anyone please give the more
+details about the project and its deliverables in more details So that I
+can start preparing my proposal. I have experience in responsive design and
+also in material design theme to make UI attractive
+
+Also how can I contact the project mentor tbd.
+
+Waiting for your replies.
+
+Regards,
+Manish Bisht
+Founder/CEO
+Run4Offers.com
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160301/275b76c9/attachment.html>
+
+From aharnum at ocadu.ca  Tue Mar  1 13:21:49 2016
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Tue, 1 Mar 2016 13:21:49 +0000
+Subject: Inclusive Learning Design Handbook entry on sonification
+Message-ID: <9B442715-CCE2-41D3-B157-D0766C91C71F@ocadu.ca>
+
+Hi all,
+
+I?ve opened a pull request to the ILDH for a page on sonification that pulls together some of what we?ve learned from the chart authoring work at a very high level: https://github.com/fluid-project/docs-inclusive-learning/pull/8
+
+Tapping those who have worked closely on the sonification in particular to have a look, but anyone?s opinion is welcome.
+
+ALAN HARNUM
+SENIOR INCLUSIVE DEVELOPER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+E aharnum at ocadu.ca<mailto://aharnum at ocadu.ca>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160301/7e6b854d/attachment.html>
+
+From aharnum at ocadu.ca  Tue Mar  1 18:33:24 2016
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Tue, 1 Mar 2016 18:33:24 +0000
+Subject: Proposal: better intermediary means of managing external front-end
+ Javascript dependencies in Infusion-based projects using nom + grunt
+Message-ID: <E285F9F1-FAFA-47D2-8639-4A7656DF2FCD@ocadu.ca>
+
+Background
+
+The Chart Authoring Tool (https://github.com/fluid-project/chartAuthoring) is built with Infusion, the D3 data visualization library, and the Flocking audio synthesis framework (created by the Fluid community's own Colin Clark).
+
+At the moment the non-Infusion dependencies are directly included as files in the project repository. This is simple, but bad in various other ways in terms of keeping things up to date, keeping the repo clean, etc.
+
+There has been an outstanding issue since last August to improve this situation (https://issues.fluidproject.org/browse/FLOE-405?jql=text%20~%20%22bower%22<https://issues.fluidproject.org/browse/FLOE-405?jql=text%20~%20"bower">).
+
+Originally the thought was to use Bower, but Bower seems to be facing some challenges as a project (https://www.reddit.com/r/javascript/comments/3th4v6/bower_vs_npm_3_frontend_package_management/) and the general direction of many other projects seems to be towards using straight npm (sometimes with a tool like browserify) to manage front-end dependencies.
+
+Infusion itself is moving in this direction as NPM becomes a more viable for front-end management, as evidenced by this issue: https://issues.fluidproject.org/browse/FLUID-5745?jql=text%20~%20%22bower%22<https://issues.fluidproject.org/browse/FLUID-5745?jql=text%20~%20"bower">
+
+My Immediate Goal / Challenge
+
+I'm starting work on front-end Infusion-based components for the GPII Quality Infrastructure where I would like to be able to reuse some code from the Chart Authoring repo itself, so rather than replicate the problem again I?d like to have an approach that does the following:
+
+- works with the existing toolstack for builds (npm + grunt) without other tool dependencies such as browserify, webpack, etc
+- produces a suitable static ?package" for serving publicly, as is used currently by http://build.fluidproject.org/
+- has minimal development overhead but improves the current situation
+- can be replaced easily enough in the future when we align on a better means of managing front-end dependencies
+
+What I Propose
+
+Examples here are in the context of the Chart Authoring Tool project in my fork at https://github.com/waharnum/chartAuthoring/blob/FLOE-405/ but I?d like the general shape of this to be applicable to other cases:
+
+- front-end dependencies should be managed using NPM?s package.json format and installed via a standard ?npm install? (https://github.com/waharnum/chartAuthoring/blob/FLOE-405/package.json)
+- one or more grunt tasks should then be used to copy these dependencies into an appropriate structure for use by the front end project (https://github.com/waharnum/chartAuthoring/blob/FLOE-405/Gruntfile.js)
+- a .gitignore definition should be used to make sure this external dependency directory is not versioned (https://github.com/waharnum/chartAuthoring/blob/FLOE-405/.gitignore)
+
+Basically, a front-end project will pull in its dependencies via NPM and then distribute them as needed via grunt to create the necessary ?product"; the specifics of this will depend on the particular project. We already use both npm and grunt in other contexts, they?re familiar to us, and they avoid the need (which we have, but longer term) to adopt a specific additional piece of tooling for front-end dependency management, which is a space that seems in heavy churn right now in the Javascript community.
+
+We talked about this approach briefly at the Floe planning meeting yesterday and people seemed receptive, but the broader community should weigh in and give their opinion.
+
+Questions
+
+1) Do we feel OK with this approach to front-end dependency management in the short term?
+2) If we don?t feel OK about it, what should we do instead?
+
+ALAN HARNUM
+SENIOR INCLUSIVE DEVELOPER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+E aharnum at ocadu.ca<mailto://aharnum at ocadu.ca>
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160301/0556fdab/attachment.html>
+
+From antranig.basman at colorado.edu  Tue Mar  1 18:49:48 2016
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Tue, 1 Mar 2016 18:49:48 +0000
+Subject: Proposal: better intermediary means of managing external
+ front-end Javascript dependencies in Infusion-based projects using nom +
+ grunt
+In-Reply-To: <E285F9F1-FAFA-47D2-8639-4A7656DF2FCD@ocadu.ca>
+References: <E285F9F1-FAFA-47D2-8639-4A7656DF2FCD@ocadu.ca>
+Message-ID: <56D5E44C.4060605@colorado.edu>
+
+Cheers, Alan - this is a really important and strategic issue and I wanted to thank you for organising the 
+discussion in such a clear way.
+
+I think the basic plan here is highly desirable - to move towards npm infrastructure and package.json as our 
+central solution for managing JS dependencies, and to use browserify when we need to build single-file 
+distribution bundles.
+
+I am wondering whether we can simplify the steps in the proposal yet further - that is, whether we can cut 
+out the grunt tasks and ignore structure, and as far as possibly simply use the node modules in place where 
+they are fetched using npm.
+
+You may be aware that every Infusion-aware npm module now participates in its "module registration scheme" 
+kicked off from fluid.module.register - 
+http://docs.fluidproject.org/infusion/development/NodeAPI.html#fluid-module-register-name-basedir-modulerequire- 
+- this makes it easy to resolve paths into foreign modules by simple expressions like "%flocking/src/stuff" 
+etc.
+
+Kettle's "static middleware" could host these directories using these symbolic references directly - or even 
+automatically, if we add extra directives to package.json or elsewhere -
+https://github.com/amb26/kettle/tree/KETTLE-32#built-in-standard-middleware-bundled-with-kettle
+
+Other points in our future roadmap might include BRFS or something like it to bridge the gap between the 
+view of static assets from the point of view of node and the browser - https://github.com/substack/brfs - or 
+little things like "staticify" https://github.com/petehunt/staticify - of which there seem to be a dozen.
+
+Does this make sense/fit in with the use cases and road map you imagine? I'm keen to have something that 
+involves us in as little build faff and boilerplate as possible, based on the npm infrastructure but with as 
+many of the affordances of bower as possible - what do you think? Are there some "hard core use cases" that 
+we can't easily meet with the files in their "native position" inside node_modules directories?
+
+Cheers,
+
+Antranig
+
+On 01/03/2016 18:33, Harnum, Alan wrote:
+> *Background*
+> *
+> *
+> The Chart Authoring Tool (https://github.com/fluid-project/chartAuthoring) is built with Infusion, the D3
+> data visualization library, and the Flocking audio synthesis framework (created by the Fluid community's own
+> Colin Clark).
+>
+> At the moment the non-Infusion dependencies are directly included as files in the project repository. This
+> is simple, but bad in various other ways in terms of keeping things up to date, keeping the repo clean, etc.
+>
+> There has been an outstanding issue since last August to improve this situation
+> (https://issues.fluidproject.org/browse/FLOE-405?jql=text%20~%20%22bower%22
+> <https://issues.fluidproject.org/browse/FLOE-405?jql=text ~ "bower">).
+>
+> Originally the thought was to use Bower, but Bower seems to be facing some challenges as a project
+> (https://www.reddit.com/r/javascript/comments/3th4v6/bower_vs_npm_3_frontend_package_management/) and the
+> general direction of many other projects seems to be towards using straight npm (sometimes with a tool like
+> browserify) to manage front-end dependencies.
+>
+> Infusion itself is moving in this direction as NPM becomes a more viable for front-end management, as
+> evidenced by this issue: https://issues.fluidproject.org/browse/FLUID-5745?jql=text%20~%20%22bower%22
+> <https://issues.fluidproject.org/browse/FLUID-5745?jql=text ~ "bower">
+>
+> *My Immediate Goal / Challenge*
+>
+> I'm starting work on front-end Infusion-based components for the GPII Quality Infrastructure where I would
+> like to be able to reuse some code from the Chart Authoring repo itself, so rather than replicate the
+> problem again I?d like to have an approach that does the following:
+>
+> - works with the existing toolstack for builds (npm + grunt) without other tool dependencies such as
+> browserify, webpack, etc
+> - produces a suitable static ?package" for serving publicly, as is used currently by
+> http://build.fluidproject.org/
+> - has minimal development overhead but improves the current situation
+> - can be replaced easily enough in the future when we align on a better means of managing front-end dependencies
+>
+> *What I Propose*
+> *
+> *
+> Examples here are in the context of the Chart Authoring Tool project in my fork at
+> https://github.com/waharnum/chartAuthoring/blob/FLOE-405/ but I?d like the general shape of this to be
+> applicable to other cases:
+>
+> - front-end dependencies should be managed using NPM?s /package.json/ format and installed via a standard
+> ?npm install? (https://github.com/waharnum/chartAuthoring/blob/FLOE-405/package.json)
+> - one or more grunt tasks should then be used to copy these dependencies into an appropriate structure for
+> use by the front end project (https://github.com/waharnum/chartAuthoring/blob/FLOE-405/Gruntfile.js)
+> - a .gitignore definition should be used to make sure this external dependency directory is not versioned
+> (https://github.com/waharnum/chartAuthoring/blob/FLOE-405/.gitignore)
+>
+> Basically, a front-end project will pull in its dependencies via NPM and then distribute them as needed via
+> grunt to create the necessary ?product"; the specifics of this will depend on the particular project. We
+> already use both npm and grunt in other contexts, they?re familiar to us, and they avoid the need (which we
+> have, but longer term) to adopt a specific additional piece of tooling for front-end dependency management,
+> which is a space that seems in heavy churn right now in the Javascript community.
+>
+> We talked about this approach briefly at the Floe planning meeting yesterday and people seemed receptive,
+> but the broader community should weigh in and give their opinion.
+>
+> *Questions*
+> *
+> *
+> 1) Do we feel OK with this approach to front-end dependency management in the short term?
+> 2) If we don?t feel OK about it, what should we do instead?
+>
+> *ALAN HARNUM*
+> SENIOR INCLUSIVE DEVELOPER
+> INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+>
+> *E *aharnum at ocadu.ca <mailto://aharnum at ocadu.ca>
+>
+>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+
+
+From aharnum at ocadu.ca  Tue Mar  1 19:10:59 2016
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Tue, 1 Mar 2016 19:10:59 +0000
+Subject: Proposal: better intermediary means of managing external
+ front-end Javascript dependencies in Infusion-based projects using nom +
+ grunt
+In-Reply-To: <56D5E44C.4060605@colorado.edu>
+References: <E285F9F1-FAFA-47D2-8639-4A7656DF2FCD@ocadu.ca>
+ <56D5E44C.4060605@colorado.edu>
+Message-ID: <2B77524F-DE54-4868-B038-A0870FF24651@ocadu.ca>
+
+Antranig, I do like the idea of the basic use case being ?use the front-end packages in the node structure as far as possible? - this would work just fine for the Chart Authoring case or other cases where the goal is basically the production of a classic ?static? site. My sense is that the NPM folks are likely to produce some tooling in the short-medium around this, based on this post: http://blog.npmjs.org/post/101775448305/npm-and-front-end-packaging - hence my desire not to wed ourselves too closely to any particular tooling.
+
+The other use case that comes to mind right now is the production of ?widget? Javascript files (for lack of a better term) where the goal is to provide a single static Javascript file that can be used by a site to embed Infusion-based components (that might also include external dependencies like D3 or Flocking) without knowing anything about Infusion. This is the situation we?re in approaching the front-end components for the QI, which we want to be straightforwardly embeddable in the (currently Drupal-based, to my knowledge) Dev Space site or in other contexts. Issue at https://issues.gpii.net/browse/GPII-1583 has a bit more detail on this.
+
+Per that use case, I actually wasn?t aware of the Infusion module registration scheme (my knowledge on Infusion is pretty much front-end only at this point) , but this may be relevant to the work that Avtar and I are doing for the QI. Under that approach (if I?m understanding correctly), the QI service could handle the inclusion of any necessary external libraries into an overall JSONP-based payload for the client site after the initial dependency pull via npm. Make sense?
+
+ALAN HARNUM
+SENIOR INCLUSIVE DEVELOPER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+E aharnum at ocadu.ca<mailto://aharnum at ocadu.ca>
+
+On Mar 1, 2016, at 1:49 PM, Antranig Basman <antranig.basman at colorado.edu<mailto:antranig.basman at colorado.edu>> wrote:
+
+Cheers, Alan - this is a really important and strategic issue and I wanted to thank you for organising the discussion in such a clear way.
+
+I think the basic plan here is highly desirable - to move towards npm infrastructure and package.json as our central solution for managing JS dependencies, and to use browserify when we need to build single-file distribution bundles.
+
+I am wondering whether we can simplify the steps in the proposal yet further - that is, whether we can cut out the grunt tasks and ignore structure, and as far as possibly simply use the node modules in place where they are fetched using npm.
+
+You may be aware that every Infusion-aware npm module now participates in its "module registration scheme" kicked off from fluid.module.register - http://docs.fluidproject.org/infusion/development/NodeAPI.html#fluid-module-register-name-basedir-modulerequire- - this makes it easy to resolve paths into foreign modules by simple expressions like "%flocking/src/stuff" etc.
+
+Kettle's "static middleware" could host these directories using these symbolic references directly - or even automatically, if we add extra directives to package.json or elsewhere -
+https://github.com/amb26/kettle/tree/KETTLE-32#built-in-standard-middleware-bundled-with-kettle
+
+Other points in our future roadmap might include BRFS or something like it to bridge the gap between the view of static assets from the point of view of node and the browser - https://github.com/substack/brfs - or little things like "staticify" https://github.com/petehunt/staticify - of which there seem to be a dozen.
+
+Does this make sense/fit in with the use cases and road map you imagine? I'm keen to have something that involves us in as little build faff and boilerplate as possible, based on the npm infrastructure but with as many of the affordances of bower as possible - what do you think? Are there some "hard core use cases" that we can't easily meet with the files in their "native position" inside node_modules directories?
+
+Cheers,
+
+Antranig
+
+On 01/03/2016 18:33, Harnum, Alan wrote:
+*Background*
+*
+*
+The Chart Authoring Tool (https://github.com/fluid-project/chartAuthoring) is built with Infusion, the D3
+data visualization library, and the Flocking audio synthesis framework (created by the Fluid community's own
+Colin Clark).
+
+At the moment the non-Infusion dependencies are directly included as files in the project repository. This
+is simple, but bad in various other ways in terms of keeping things up to date, keeping the repo clean, etc.
+
+There has been an outstanding issue since last August to improve this situation
+(https://issues.fluidproject.org/browse/FLOE-405?jql=text%20~%20%22bower%22
+<https://issues.fluidproject.org/browse/FLOE-405?jql=text ~ "bower">).
+
+Originally the thought was to use Bower, but Bower seems to be facing some challenges as a project
+(https://www.reddit.com/r/javascript/comments/3th4v6/bower_vs_npm_3_frontend_package_management/) and the
+general direction of many other projects seems to be towards using straight npm (sometimes with a tool like
+browserify) to manage front-end dependencies.
+
+Infusion itself is moving in this direction as NPM becomes a more viable for front-end management, as
+evidenced by this issue: https://issues.fluidproject.org/browse/FLUID-5745?jql=text%20~%20%22bower%22
+<https://issues.fluidproject.org/browse/FLUID-5745?jql=text ~ "bower">
+
+*My Immediate Goal / Challenge*
+
+I'm starting work on front-end Infusion-based components for the GPII Quality Infrastructure where I would
+like to be able to reuse some code from the Chart Authoring repo itself, so rather than replicate the
+problem again I?d like to have an approach that does the following:
+
+- works with the existing toolstack for builds (npm + grunt) without other tool dependencies such as
+browserify, webpack, etc
+- produces a suitable static ?package" for serving publicly, as is used currently by
+http://build.fluidproject.org/
+- has minimal development overhead but improves the current situation
+- can be replaced easily enough in the future when we align on a better means of managing front-end dependencies
+
+*What I Propose*
+*
+*
+Examples here are in the context of the Chart Authoring Tool project in my fork at
+https://github.com/waharnum/chartAuthoring/blob/FLOE-405/ but I?d like the general shape of this to be
+applicable to other cases:
+
+- front-end dependencies should be managed using NPM?s /package.json/ format and installed via a standard
+?npm install? (https://github.com/waharnum/chartAuthoring/blob/FLOE-405/package.json)
+- one or more grunt tasks should then be used to copy these dependencies into an appropriate structure for
+use by the front end project (https://github.com/waharnum/chartAuthoring/blob/FLOE-405/Gruntfile.js)
+- a .gitignore definition should be used to make sure this external dependency directory is not versioned
+(https://github.com/waharnum/chartAuthoring/blob/FLOE-405/.gitignore)
+
+Basically, a front-end project will pull in its dependencies via NPM and then distribute them as needed via
+grunt to create the necessary ?product"; the specifics of this will depend on the particular project. We
+already use both npm and grunt in other contexts, they?re familiar to us, and they avoid the need (which we
+have, but longer term) to adopt a specific additional piece of tooling for front-end dependency management,
+which is a space that seems in heavy churn right now in the Javascript community.
+
+We talked about this approach briefly at the Floe planning meeting yesterday and people seemed receptive,
+but the broader community should weigh in and give their opinion.
+
+*Questions*
+*
+*
+1) Do we feel OK with this approach to front-end dependency management in the short term?
+2) If we don?t feel OK about it, what should we do instead?
+
+*ALAN HARNUM*
+SENIOR INCLUSIVE DEVELOPER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+*E *aharnum at ocadu.ca <mailto://aharnum at ocadu.ca>
+
+
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160301/9d1da70d/attachment.html>
+
+From dilipchandima at gmail.com  Wed Mar  2 06:15:25 2016
+From: dilipchandima at gmail.com (dileep Chandima)
+Date: Wed, 2 Mar 2016 11:45:25 +0530
+Subject: About GSOC 2016 - Implement User Interface / Learner Options
+ Responsive Design
+Message-ID: <CA+bWSviH0iMyEgtWBTs1JXg8Jzrz1GtbdkcFfLf5i=b6q9nA-w@mail.gmail.com>
+
+Hi All,
+
+I'm Dileepa Chandima, final year undergraduate student of Faculty of
+Engineering, University of Peradeniya, Sri Lanka.
+
+I went through all the project ideas and all of them are interesting. So I
+decided to work on Implement User Interface / Learner Options Responsive
+Design for GSOC 2016 because of the experience gained by doing various
+projects in my internship program And I have knowledge about java,
+JavaScript, AngularJs, NodeJs, RESTful API, HTML, bootstrap, and also CSS.
+And also I've started to going through the Stylus CSS preprocessor.
+
+Please be kind enough to provide more details about the project and I
+really appreciate your cooperation on this matter.
+
+Thank you.
+
+-- 
+Dileepa Chandima
+Dept of Computer Engineering
+University of Peradeniya
+linkedIn <https://www.linkedin.com/profile/view?id=367904320>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160302/c8181013/attachment.html>
+
+From ajantha.p.bandara at gmail.com  Wed Mar  2 06:23:01 2016
+From: ajantha.p.bandara at gmail.com (Ajantha Bandara)
+Date: Wed, 2 Mar 2016 11:53:01 +0530
+Subject: GSOC, 2016
+Message-ID: <CAHXmF+N3Wbf4y=FM9Oqp059gu_7u89FrRDraT0T9VsFsLXT7Jw@mail.gmail.com>
+
+Hi everyone,
+
+I am Ajantha Badara and I am a final year undergraduate of Faculty of
+Engineering University of Peradeniya Sri Lanka. I would like to contribute
+to "*fluid projects"* for GSOC, 2016. I went through the GSOC, 2016 project
+ideas and all of them are very good, but I am more interested about
+'Accessible,
+Responsive Music UI Controls
+' project.
+I have good level experience and knowledge in java, android, PHP, MEAN
+Stack, javascript, HTML5, CSS3, JSP, jQuery UI, jQuery Mobile, Spring MVC,
+Spring Data, Spring Security, REST API and Responsive Web Design.  I've
+started going through the references already. It would be very helpful If
+you could give me some more guidelines about this.
+
+Thanks,
+Ajantha
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160302/69396f20/attachment.html>
+
+From colinbdclark at gmail.com  Wed Mar  2 06:27:45 2016
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Wed, 2 Mar 2016 01:27:45 -0500
+Subject: GSOC, 2016
+In-Reply-To: <CAHXmF+N3Wbf4y=FM9Oqp059gu_7u89FrRDraT0T9VsFsLXT7Jw@mail.gmail.com>
+References: <CAHXmF+N3Wbf4y=FM9Oqp059gu_7u89FrRDraT0T9VsFsLXT7Jw@mail.gmail.com>
+Message-ID: <D9D9BEEC-F2FF-4AF6-A265-E517160524EA@gmail.com>
+
+Hi Ajantha,
+
+Welcome! Thanks for introducing yourself to the community. We have a wiki page here with descriptions of the various projects and suggestions for starting points:
+
+https://wiki.fluidproject.org/display/fluid/Google+Summer+of+Code+2016+with+the+Fluid+Project
+
+Are there any specific question you have about the Accessible Music UI project that I help answer?
+
+Best,
+
+Colin
+
+> On Mar 2, 2016, at 1:23 AM, Ajantha Bandara <ajantha.p.bandara at gmail.com> wrote:
+> 
+> Hi everyone,
+> 
+> I am Ajantha Badara and I am a final year undergraduate of Faculty of Engineering University of Peradeniya Sri Lanka. I would like to contribute to "fluid projects" for GSOC, 2016. I went through the GSOC, 2016 project ideas and all of them are very good, but I am more interested about  'Accessible, Responsive Music UI Controls
+> ' project. 
+> 				I have good level experience and knowledge in java, android, PHP, MEAN Stack, javascript, HTML5, CSS3, JSP, jQuery UI, jQuery Mobile, Spring MVC, Spring Data, Spring Security, REST API and Responsive Web Design.  I've started going through the references already. It would be very helpful If you could give me some more guidelines about this.
+> 
+> Thanks,
+> Ajantha
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160302/d3ebd1bf/attachment.html>
+
+From colinbdclark at gmail.com  Wed Mar  2 06:30:17 2016
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Wed, 2 Mar 2016 01:30:17 -0500
+Subject: About GSOC 2016 - Implement User Interface / Learner Options
+ Responsive Design
+In-Reply-To: <CA+bWSviH0iMyEgtWBTs1JXg8Jzrz1GtbdkcFfLf5i=b6q9nA-w@mail.gmail.com>
+References: <CA+bWSviH0iMyEgtWBTs1JXg8Jzrz1GtbdkcFfLf5i=b6q9nA-w@mail.gmail.com>
+Message-ID: <BF11A7EC-9C96-4FE5-B5B6-B5DD2CD0F63C@gmail.com>
+
+Hi Dileep,
+
+Likewise, welcome! Have you checked out this page?
+
+https://wiki.fluidproject.org/display/fluid/Google+Summer+of+Code+2016+with+the+Fluid+Project
+
+We are keen to engage with students who are self-starters and can help define goals and specifics about the projects they undertake with our community. Are there any specific questions we can help answer for you about the UI Options Responsive Design project? 
+
+Colin
+
+
+> On Mar 2, 2016, at 1:15 AM, dileep Chandima <dilipchandima at gmail.com> wrote:
+> 
+> Hi All,
+> 
+> I'm Dileepa Chandima, final year undergraduate student of Faculty of Engineering, University of Peradeniya, Sri Lanka.
+> 
+> I went through all the project ideas and all of them are interesting. So I decided to work on Implement User Interface / Learner Options Responsive Design for GSOC 2016 because of the experience gained by doing various projects in my internship program And I have knowledge about java, JavaScript, AngularJs, NodeJs, RESTful API, HTML, bootstrap, and also CSS. And also I've started to going through the Stylus CSS preprocessor.
+> 
+> Please be kind enough to provide more details about the project and I really appreciate your cooperation on this matter.
+> 
+> Thank you.
+> 
+> -- 
+> Dileepa Chandima
+> Dept of Computer Engineering
+> University of Peradeniya
+> linkedIn <https://www.linkedin.com/profile/view?id=367904320>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160302/ded42482/attachment.html>
+
+From obara.justin at gmail.com  Wed Mar  2 13:27:45 2016
+From: obara.justin at gmail.com (Justin Obara)
+Date: Wed, 2 Mar 2016 08:27:45 -0500
+Subject: Proposal: better intermediary means of managing external
+ front-end Javascript dependencies in Infusion-based projects using nom
+ + grunt
+In-Reply-To: <2B77524F-DE54-4868-B038-A0870FF24651@ocadu.ca>
+References: <E285F9F1-FAFA-47D2-8639-4A7656DF2FCD@ocadu.ca>
+ <56D5E44C.4060605@colorado.edu>
+ <2B77524F-DE54-4868-B038-A0870FF24651@ocadu.ca>
+Message-ID: <etPan.56d6ea51.b81b78e.393@gmail.com>
+
+Does this mean that for something like the build site, we?ll have to server the node_modules repo and/or run it through kettle?
+
+Thanks
+Justin
+
+
+On March 1, 2016 at 2:11:20 PM, Harnum, Alan (aharnum at ocadu.ca) wrote:
+
+Antranig, I do like the idea of the basic use case being ?use the front-end packages in the node structure as far as possible? - this would work just fine for the Chart Authoring case or other cases where the goal is basically the production of a classic ?static? site. My sense is that the NPM folks are likely to produce some tooling in the short-medium around this, based on this post:?http://blog.npmjs.org/post/101775448305/npm-and-front-end-packaging?- hence my desire not to wed ourselves too closely to any particular tooling.
+
+The other use case that comes to mind right now is the production of ?widget? Javascript files (for lack of a better term) where the goal is to provide a single static Javascript file that can be used by a site to embed Infusion-based components (that might also include external dependencies like D3 or Flocking) without knowing anything about Infusion. This is the situation we?re in approaching the front-end components for the QI, which we want to be straightforwardly embeddable in the (currently Drupal-based, to my knowledge) Dev Space site or in other contexts. Issue at?https://issues.gpii.net/browse/GPII-1583?has a bit more detail on this.?
+
+Per that use case, I actually wasn?t aware of the Infusion module registration scheme (my knowledge on Infusion is pretty much front-end only at this point) , but this may be relevant to the work that Avtar and I are doing for the QI. Under that approach (if I?m understanding correctly), the QI service could handle the inclusion of any necessary external libraries into an overall JSONP-based payload for the client site after the initial dependency pull via npm. Make sense?
+
+ALAN HARNUM
+SENIOR INCLUSIVE DEVELOPER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+E?aharnum at ocadu.ca
+
+On Mar 1, 2016, at 1:49 PM, Antranig Basman <antranig.basman at colorado.edu> wrote:
+
+Cheers, Alan - this is a really important and strategic issue and I wanted to thank you for organising the discussion in such a clear way.
+
+I think the basic plan here is highly desirable - to move towards npm infrastructure and package.json as our central solution for managing JS dependencies, and to use browserify when we need to build single-file distribution bundles.
+
+I am wondering whether we can simplify the steps in the proposal yet further - that is, whether we can cut out the grunt tasks and ignore structure, and as far as possibly simply use the node modules in place where they are fetched using npm.
+
+You may be aware that every Infusion-aware npm module now participates in its "module registration scheme" kicked off from fluid.module.register - http://docs.fluidproject.org/infusion/development/NodeAPI.html#fluid-module-register-name-basedir-modulerequire- - this makes it easy to resolve paths into foreign modules by simple expressions like "%flocking/src/stuff" etc.
+
+Kettle's "static middleware" could host these directories using these symbolic references directly - or even automatically, if we add extra directives to package.json or elsewhere -
+https://github.com/amb26/kettle/tree/KETTLE-32#built-in-standard-middleware-bundled-with-kettle
+
+Other points in our future roadmap might include BRFS or something like it to bridge the gap between the view of static assets from the point of view of node and the browser - https://github.com/substack/brfs - or little things like "staticify" https://github.com/petehunt/staticify - of which there seem to be a dozen.
+
+Does this make sense/fit in with the use cases and road map you imagine? I'm keen to have something that involves us in as little build faff and boilerplate as possible, based on the npm infrastructure but with as many of the affordances of bower as possible - what do you think? Are there some "hard core use cases" that we can't easily meet with the files in their "native position" inside node_modules directories?
+
+Cheers,
+
+Antranig
+
+On 01/03/2016 18:33, Harnum, Alan wrote:
+*Background*
+*
+*
+The Chart Authoring Tool (https://github.com/fluid-project/chartAuthoring) is built with Infusion, the D3
+data visualization library, and the Flocking audio synthesis framework (created by the Fluid community's own
+Colin Clark).
+
+At the moment the non-Infusion dependencies are directly included as files in the project repository. This
+is simple, but bad in various other ways in terms of keeping things up to date, keeping the repo clean, etc.
+
+There has been an outstanding issue since last August to improve this situation
+(https://issues.fluidproject.org/browse/FLOE-405?jql=text%20~%20%22bower%22
+<https://issues.fluidproject.org/browse/FLOE-405?jql=text ~ "bower">).
+
+Originally the thought was to use Bower, but Bower seems to be facing some challenges as a project
+(https://www.reddit.com/r/javascript/comments/3th4v6/bower_vs_npm_3_frontend_package_management/) and the
+general direction of many other projects seems to be towards using straight npm (sometimes with a tool like
+browserify) to manage front-end dependencies.
+
+Infusion itself is moving in this direction as NPM becomes a more viable for front-end management, as
+evidenced by this issue: https://issues.fluidproject.org/browse/FLUID-5745?jql=text%20~%20%22bower%22
+<https://issues.fluidproject.org/browse/FLUID-5745?jql=text ~ "bower">
+
+*My Immediate Goal / Challenge*
+
+I'm starting work on front-end Infusion-based components for the GPII Quality Infrastructure where I would
+like to be able to reuse some code from the Chart Authoring repo itself, so rather than replicate the
+problem again I?d like to have an approach that does the following:
+
+- works with the existing toolstack for builds (npm + grunt) without other tool dependencies such as
+browserify, webpack, etc
+- produces a suitable static ?package" for serving publicly, as is used currently by
+http://build.fluidproject.org/
+- has minimal development overhead but improves the current situation
+- can be replaced easily enough in the future when we align on a better means of managing front-end dependencies
+
+*What I Propose*
+*
+*
+Examples here are in the context of the Chart Authoring Tool project in my fork at
+https://github.com/waharnum/chartAuthoring/blob/FLOE-405/ but I?d like the general shape of this to be
+applicable to other cases:
+
+- front-end dependencies should be managed using NPM?s /package.json/ format and installed via a standard
+?npm install? (https://github.com/waharnum/chartAuthoring/blob/FLOE-405/package.json)
+- one or more grunt tasks should then be used to copy these dependencies into an appropriate structure for
+use by the front end project (https://github.com/waharnum/chartAuthoring/blob/FLOE-405/Gruntfile.js)
+- a .gitignore definition should be used to make sure this external dependency directory is not versioned
+(https://github.com/waharnum/chartAuthoring/blob/FLOE-405/.gitignore)
+
+Basically, a front-end project will pull in its dependencies via NPM and then distribute them as needed via
+grunt to create the necessary ?product"; the specifics of this will depend on the particular project. We
+already use both npm and grunt in other contexts, they?re familiar to us, and they avoid the need (which we
+have, but longer term) to adopt a specific additional piece of tooling for front-end dependency management,
+which is a space that seems in heavy churn right now in the Javascript community.
+
+We talked about this approach briefly at the Floe planning meeting yesterday and people seemed receptive,
+but the broader community should weigh in and give their opinion.
+
+*Questions*
+*
+*
+1) Do we feel OK with this approach to front-end dependency management in the short term?
+2) If we don?t feel OK about it, what should we do instead?
+
+*ALAN HARNUM*
+SENIOR INCLUSIVE DEVELOPER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+*E *aharnum at ocadu.ca <mailto://aharnum at ocadu.ca>
+
+
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+_______________________________________________________  
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca  
+To unsubscribe, change settings or access archives,  
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160302/72c7deb3/attachment.html>
+
+From aharnum at ocadu.ca  Wed Mar  2 14:22:04 2016
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Wed, 2 Mar 2016 14:22:04 +0000
+Subject: Proposal: better intermediary means of managing external
+ front-end Javascript dependencies in Infusion-based projects using nom +
+ grunt
+In-Reply-To: <etPan.56d6ea51.b81b78e.393@gmail.com>
+References: <E285F9F1-FAFA-47D2-8639-4A7656DF2FCD@ocadu.ca>
+ <56D5E44C.4060605@colorado.edu>
+ <2B77524F-DE54-4868-B038-A0870FF24651@ocadu.ca>
+ <etPan.56d6ea51.b81b78e.393@gmail.com>
+Message-ID: <BA024D4A-C1F4-49D7-9AAE-D406031FBC8D@ocadu.ca>
+
+Justin, that would be the case, yes - I?m not sure how I feel about that myself, looking at the size of the node_modules directory produced for the chartAuthoring repo by an ?npm install?. In the simplest case, we?d be serving a static site with a whole bunch of node_modules directories that aren?t necessary to its functioning in the clear.
+
+I?ve been weighing the simplicity of this approach (which I like) vs. the added additional complexity (which is not huge, but is there) of having ?grunt copy:frontEndDependencies? or similar as a second build step for deploying the static build site or setting up for local development, and I think I?m on the side of having grunt in the mix. I worry about the potential security implications of having so many node_modules served in the clear, even statically.
+
+What I mostly want is something to move forward with that doesn?t require investment in build tooling beyond npm and grunt, and is also straightforward to automate for deployment.
+
+Alan
+
+On Mar 2, 2016, at 8:27 AM, Justin Obara <obara.justin at gmail.com<mailto:obara.justin at gmail.com>> wrote:
+
+Does this mean that for something like the build site, we?ll have to server the node_modules repo and/or run it through kettle?
+
+Thanks
+Justin
+
+
+
+On March 1, 2016 at 2:11:20 PM, Harnum, Alan (aharnum at ocadu.ca<mailto:aharnum at ocadu.ca>) wrote:
+
+Antranig, I do like the idea of the basic use case being ?use the front-end packages in the node structure as far as possible? - this would work just fine for the Chart Authoring case or other cases where the goal is basically the production of a classic ?static? site. My sense is that the NPM folks are likely to produce some tooling in the short-medium around this, based on this post: http://blog.npmjs.org/post/101775448305/npm-and-front-end-packaging - hence my desire not to wed ourselves too closely to any particular tooling.
+
+The other use case that comes to mind right now is the production of ?widget? Javascript files (for lack of a better term) where the goal is to provide a single static Javascript file that can be used by a site to embed Infusion-based components (that might also include external dependencies like D3 or Flocking) without knowing anything about Infusion. This is the situation we?re in approaching the front-end components for the QI, which we want to be straightforwardly embeddable in the (currently Drupal-based, to my knowledge) Dev Space site or in other contexts. Issue at https://issues.gpii.net/browse/GPII-1583 has a bit more detail on this.
+
+Per that use case, I actually wasn?t aware of the Infusion module registration scheme (my knowledge on Infusion is pretty much front-end only at this point) , but this may be relevant to the work that Avtar and I are doing for the QI. Under that approach (if I?m understanding correctly), the QI service could handle the inclusion of any necessary external libraries into an overall JSONP-based payload for the client site after the initial dependency pull via npm. Make sense?
+
+ALAN HARNUM
+SENIOR INCLUSIVE DEVELOPER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+E aharnum at ocadu.ca<mailto://aharnum at ocadu.ca>
+
+On Mar 1, 2016, at 1:49 PM, Antranig Basman <antranig.basman at colorado.edu<mailto:antranig.basman at colorado.edu>> wrote:
+
+Cheers, Alan - this is a really important and strategic issue and I wanted to thank you for organising the discussion in such a clear way.
+
+I think the basic plan here is highly desirable - to move towards npm infrastructure and package.json as our central solution for managing JS dependencies, and to use browserify when we need to build single-file distribution bundles.
+
+I am wondering whether we can simplify the steps in the proposal yet further - that is, whether we can cut out the grunt tasks and ignore structure, and as far as possibly simply use the node modules in place where they are fetched using npm.
+
+You may be aware that every Infusion-aware npm module now participates in its "module registration scheme" kicked off from fluid.module.register - http://docs.fluidproject.org/infusion/development/NodeAPI.html#fluid-module-register-name-basedir-modulerequire- - this makes it easy to resolve paths into foreign modules by simple expressions like "%flocking/src/stuff" etc.
+
+Kettle's "static middleware" could host these directories using these symbolic references directly - or even automatically, if we add extra directives to package.json or elsewhere -
+https://github.com/amb26/kettle/tree/KETTLE-32#built-in-standard-middleware-bundled-with-kettle
+
+Other points in our future roadmap might include BRFS or something like it to bridge the gap between the view of static assets from the point of view of node and the browser - https://github.com/substack/brfs - or little things like "staticify" https://github.com/petehunt/staticify - of which there seem to be a dozen.
+
+Does this make sense/fit in with the use cases and road map you imagine? I'm keen to have something that involves us in as little build faff and boilerplate as possible, based on the npm infrastructure but with as many of the affordances of bower as possible - what do you think? Are there some "hard core use cases" that we can't easily meet with the files in their "native position" inside node_modules directories?
+
+Cheers,
+
+Antranig
+
+On 01/03/2016 18:33, Harnum, Alan wrote:
+*Background*
+*
+*
+The Chart Authoring Tool (https://github.com/fluid-project/chartAuthoring) is built with Infusion, the D3
+data visualization library, and the Flocking audio synthesis framework (created by the Fluid community's own
+Colin Clark).
+
+At the moment the non-Infusion dependencies are directly included as files in the project repository. This
+is simple, but bad in various other ways in terms of keeping things up to date, keeping the repo clean, etc.
+
+There has been an outstanding issue since last August to improve this situation
+(https://issues.fluidproject.org/browse/FLOE-405?jql=text%20~%20%22bower%22
+<https://issues.fluidproject.org/browse/FLOE-405?jql=text ~ "bower">).
+
+Originally the thought was to use Bower, but Bower seems to be facing some challenges as a project
+(https://www.reddit.com/r/javascript/comments/3th4v6/bower_vs_npm_3_frontend_package_management/) and the
+general direction of many other projects seems to be towards using straight npm (sometimes with a tool like
+browserify) to manage front-end dependencies.
+
+Infusion itself is moving in this direction as NPM becomes a more viable for front-end management, as
+evidenced by this issue: https://issues.fluidproject.org/browse/FLUID-5745?jql=text%20~%20%22bower%22
+<https://issues.fluidproject.org/browse/FLUID-5745?jql=text ~ "bower">
+
+*My Immediate Goal / Challenge*
+
+I'm starting work on front-end Infusion-based components for the GPII Quality Infrastructure where I would
+like to be able to reuse some code from the Chart Authoring repo itself, so rather than replicate the
+problem again I?d like to have an approach that does the following:
+
+- works with the existing toolstack for builds (npm + grunt) without other tool dependencies such as
+browserify, webpack, etc
+- produces a suitable static ?package" for serving publicly, as is used currently by
+http://build.fluidproject.org/
+- has minimal development overhead but improves the current situation
+- can be replaced easily enough in the future when we align on a better means of managing front-end dependencies
+
+*What I Propose*
+*
+*
+Examples here are in the context of the Chart Authoring Tool project in my fork at
+https://github.com/waharnum/chartAuthoring/blob/FLOE-405/ but I?d like the general shape of this to be
+applicable to other cases:
+
+- front-end dependencies should be managed using NPM?s /package.json/ format and installed via a standard
+?npm install? (https://github.com/waharnum/chartAuthoring/blob/FLOE-405/package.json)
+- one or more grunt tasks should then be used to copy these dependencies into an appropriate structure for
+use by the front end project (https://github.com/waharnum/chartAuthoring/blob/FLOE-405/Gruntfile.js)
+- a .gitignore definition should be used to make sure this external dependency directory is not versioned
+(https://github.com/waharnum/chartAuthoring/blob/FLOE-405/.gitignore)
+
+Basically, a front-end project will pull in its dependencies via NPM and then distribute them as needed via
+grunt to create the necessary ?product"; the specifics of this will depend on the particular project. We
+already use both npm and grunt in other contexts, they?re familiar to us, and they avoid the need (which we
+have, but longer term) to adopt a specific additional piece of tooling for front-end dependency management,
+which is a space that seems in heavy churn right now in the Javascript community.
+
+We talked about this approach briefly at the Floe planning meeting yesterday and people seemed receptive,
+but the broader community should weigh in and give their opinion.
+
+*Questions*
+*
+*
+1) Do we feel OK with this approach to front-end dependency management in the short term?
+2) If we don?t feel OK about it, what should we do instead?
+
+*ALAN HARNUM*
+SENIOR INCLUSIVE DEVELOPER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+*E *aharnum at ocadu.ca <mailto://aharnum at ocadu.ca>
+
+
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160302/235f3592/attachment.html>
+
+From obara.justin at gmail.com  Wed Mar  2 15:12:34 2016
+From: obara.justin at gmail.com (Justin Obara)
+Date: Wed, 2 Mar 2016 07:12:34 -0800
+Subject: Infusion 2.0 blockers
+Message-ID: <CAG0oyYJqHMxPHKJK2wFEUFk5b4vJPCVZQ1uruCh_C=GTxB_w0w@mail.gmail.com>
+
+Yesterday Michelle and I looked over open issues in JIRA and identified a
+list of the blockers that we wish to be addressed for the Infusion 2.0
+release. Some of these were discovered during our initial release testing
+(See: Infusion 2.0 release testing thread
+<http://fluid.2324889.n4.nabble.com/Infusion-2-0-release-testing-td9516.html>),
+others have been around for longer.
+
+Did we miss anything?
+
+JIRA Issues
+<https://issues.fluidproject.org/browse/FLUID-5821?jql=project%20%3D%20FLUID%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened%2C%20%22Pull%20Request%22)%20AND%20priority%20%3D%20Blocker%20AND%20fixVersion%20%3D%202.0%20AND%20(component%20NOT%20in%20(%22Tech.%20Documentation%22))>
+
+
+FLUID-5821: that.locate should return an empty element if the selector
+cannot be found <https://issues.fluidproject.org/browse/FLUID-5821>*?*
+FLUID-5689: Pager demo tooltips our of sync with the table
+<https://issues.fluidproject.org/browse/FLUID-5689>
+FLUID-5415: keyboard a11y demo is silent in NVDA
+<https://issues.fluidproject.org/browse/FLUID-5415>
+FLUID-5370: Clean up backwards compatibility code for status messages
+<https://issues.fluidproject.org/browse/FLUID-5370>
+FLUID-5361: Model Listeners notified by model relay applier do not respect
+listener priorities <https://issues.fluidproject.org/browse/FLUID-5361>
+FLUID-5209: ensure that listeners in the preference framework are properly
+<https://issues.fluidproject.org/browse/FLUID-5209>*namespaces*
+FLUID-4016: Investigate and possibly remove ?stylisticOffset? from
+reorderer options <https://issues.fluidproject.org/browse/FLUID-4016>
+FLUID-3797: Remove deprecated callbacks from process component
+<https://issues.fluidproject.org/browse/FLUID-3797>
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160302/64121ae9/attachment.html>
+
+From tony at raisingthefloor.org  Wed Mar  2 20:26:59 2016
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Wed, 2 Mar 2016 21:26:59 +0100
+Subject: Proposal: better intermediary means of managing external
+ front-end Javascript dependencies in Infusion-based projects using nom + grunt
+In-Reply-To: <BA024D4A-C1F4-49D7-9AAE-D406031FBC8D@ocadu.ca>
+References: <E285F9F1-FAFA-47D2-8639-4A7656DF2FCD@ocadu.ca>
+ <56D5E44C.4060605@colorado.edu>
+ <2B77524F-DE54-4868-B038-A0870FF24651@ocadu.ca>
+ <etPan.56d6ea51.b81b78e.393@gmail.com>
+ <BA024D4A-C1F4-49D7-9AAE-D406031FBC8D@ocadu.ca>
+Message-ID: <CAE9TW9C6zuN-ALTCxmuTtAhekHxHQNhco4OwTZ0hEM=JZRqCzw@mail.gmail.com>
+
+Hi, All:
+
+At the risk of offering to address any particular problem with a hammer I
+happen to be familiar with, I was thinking about making a gpii-express
+router for something like this earlier.  I already commonly use a wrapper
+around the express "static" router to serve up content from node_modules,
+at least in most of my tests.
+
+Instead, we could make a router that handles /modules/:path, where /modules
+is a static prefix and :path is a string that can be resolved to a
+filesystem path using fluid.module.resolvePath, as in
+"%gpii-binder/src/js/binder.js".  That would mirror a lot of the recent
+server-side work I've done to migrate to using package-relative paths, and
+does at least simplify things.  This would mean we'd have the same number
+client-side includes, just with less brittle paths.  However, it's
+achievable with almost no work.
+
+I've also considered making a router that was a bit smarter, that could
+deliver minified or otherwise compressed bundles with all client-side
+dependencies in a single go. To make that work, we'd need some way to
+represent the chain of dependencies.
+
+One way would be to add a new fluid.registerBundle top-level function that
+associates package names with arrays of resolvable paths.  Another would be
+to tree through the "main" elements in the bower.json files for each
+package and its dependencies.  Either strategy would allow us to use a
+single include, something like:
+
+<script src="/modules/my-module"></script>
+
+With either approach, we would ultimately deliver a single (optionally
+compressed) bundle with all the relevant content, complete with etags and
+other trimmings so that it can be cached properly.
+
+Anyway, if that sounds somewhat non-crazy, I would be happy to set up a
+time with a vikingpad and GoToMeeting and sketch things out with anyone
+who's interested.
+
+Cheers,
+
+
+Tony
+
+
+On Wed, Mar 2, 2016 at 3:22 PM, Harnum, Alan <aharnum at ocadu.ca> wrote:
+
+> Justin, that would be the case, yes - I?m not sure how I feel about that
+> myself, looking at the size of the node_modules directory produced for the
+> chartAuthoring repo by an ?npm install?. In the simplest case, we?d be
+> serving a static site with a whole bunch of node_modules directories that
+> aren?t necessary to its functioning in the clear.
+>
+> I?ve been weighing the simplicity of this approach (which I like) vs. the
+> added additional complexity (which is not huge, but is there) of having
+> ?grunt copy:frontEndDependencies? or similar as a second build step for
+> deploying the static build site or setting up for local development, and I
+> think I?m on the side of having grunt in the mix. I worry about the
+> potential security implications of having so many node_modules served in
+> the clear, even statically.
+>
+> What I mostly want is something to move forward with that doesn?t require
+> investment in build tooling beyond npm and grunt, and is also
+> straightforward to automate for deployment.
+>
+> Alan
+>
+> On Mar 2, 2016, at 8:27 AM, Justin Obara <obara.justin at gmail.com> wrote:
+>
+> Does this mean that for something like the build site, we?ll have to
+> server the node_modules repo and/or run it through kettle?
+>
+> Thanks
+> Justin
+>
+>
+> On March 1, 2016 at 2:11:20 PM, Harnum, Alan (aharnum at ocadu.ca) wrote:
+>
+> Antranig, I do like the idea of the basic use case being ?use the
+> front-end packages in the node structure as far as possible? - this would
+> work just fine for the Chart Authoring case or other cases where the goal
+> is basically the production of a classic ?static? site. My sense is that
+> the NPM folks are likely to produce some tooling in the short-medium around
+> this, based on this post:
+> http://blog.npmjs.org/post/101775448305/npm-and-front-end-packaging -
+> hence my desire not to wed ourselves too closely to any particular tooling.
+>
+> The other use case that comes to mind right now is the production of
+> ?widget? Javascript files (for lack of a better term) where the goal is to
+> provide a single static Javascript file that can be used by a site to embed
+> Infusion-based components (that might also include external dependencies
+> like D3 or Flocking) without knowing anything about Infusion. This is the
+> situation we?re in approaching the front-end components for the QI, which
+> we want to be straightforwardly embeddable in the (currently Drupal-based,
+> to my knowledge) Dev Space site or in other contexts. Issue at
+> https://issues.gpii.net/browse/GPII-1583 has a bit more detail on this.
+>
+> Per that use case, I actually wasn?t aware of the Infusion module
+> registration scheme (my knowledge on Infusion is pretty much front-end only
+> at this point) , but this may be relevant to the work that Avtar and I are
+> doing for the QI. Under that approach (if I?m understanding correctly), the
+> QI service could handle the inclusion of any necessary external libraries
+> into an overall JSONP-based payload for the client site after the initial
+> dependency pull via npm. Make sense?
+>
+> *ALAN HARNUM*
+> SENIOR INCLUSIVE DEVELOPER
+> INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+>
+> *E *aharnum at ocadu.ca <//aharnum at ocadu.ca>
+>
+> On Mar 1, 2016, at 1:49 PM, Antranig Basman <antranig.basman at colorado.edu>
+> wrote:
+>
+> Cheers, Alan - this is a really important and strategic issue and I wanted
+> to thank you for organising the discussion in such a clear way.
+>
+> I think the basic plan here is highly desirable - to move towards npm
+> infrastructure and package.json as our central solution for managing JS
+> dependencies, and to use browserify when we need to build single-file
+> distribution bundles.
+>
+> I am wondering whether we can simplify the steps in the proposal yet
+> further - that is, whether we can cut out the grunt tasks and ignore
+> structure, and as far as possibly simply use the node modules in place
+> where they are fetched using npm.
+>
+> You may be aware that every Infusion-aware npm module now participates in
+> its "module registration scheme" kicked off from fluid.module.register -
+> http://docs.fluidproject.org/infusion/development/NodeAPI.html#fluid-module-register-name-basedir-modulerequire-
+>  - this makes it easy to resolve paths into foreign modules by simple
+> expressions like "%flocking/src/stuff" etc.
+>
+> Kettle's "static middleware" could host these directories using these
+> symbolic references directly - or even automatically, if we add extra
+> directives to package.json or elsewhere -
+>
+> https://github.com/amb26/kettle/tree/KETTLE-32#built-in-standard-middleware-bundled-with-kettle
+>
+> Other points in our future roadmap might include BRFS or something like it
+> to bridge the gap between the view of static assets from the point of view
+> of node and the browser - https://github.com/substack/brfs - or little
+> things like "staticify" https://github.com/petehunt/staticify - of which
+> there seem to be a dozen.
+>
+> Does this make sense/fit in with the use cases and road map you imagine?
+> I'm keen to have something that involves us in as little build faff and
+> boilerplate as possible, based on the npm infrastructure but with as many
+> of the affordances of bower as possible - what do you think? Are there some
+> "hard core use cases" that we can't easily meet with the files in their
+> "native position" inside node_modules directories?
+>
+> Cheers,
+>
+> Antranig
+>
+> On 01/03/2016 18:33, Harnum, Alan wrote:
+>
+> *Background*
+> *
+> *
+> The Chart Authoring Tool (https://github.com/fluid-project/chartAuthoring)
+> is built with Infusion, the D3
+> data visualization library, and the Flocking audio synthesis framework
+> (created by the Fluid community's own
+> Colin Clark).
+>
+> At the moment the non-Infusion dependencies are directly included as files
+> in the project repository. This
+> is simple, but bad in various other ways in terms of keeping things up to
+> date, keeping the repo clean, etc.
+>
+> There has been an outstanding issue since last August to improve this
+> situation
+> (
+> https://issues.fluidproject.org/browse/FLOE-405?jql=text%20~%20%22bower%22
+> <https://issues.fluidproject.org/browse/FLOE-405?jql=text ~ "bower">).
+>
+> Originally the thought was to use Bower, but Bower seems to be facing some
+> challenges as a project
+> (
+> https://www.reddit.com/r/javascript/comments/3th4v6/bower_vs_npm_3_frontend_package_management/)
+> and the
+> general direction of many other projects seems to be towards using
+> straight npm (sometimes with a tool like
+> browserify) to manage front-end dependencies.
+>
+> Infusion itself is moving in this direction as NPM becomes a more viable
+> for front-end management, as
+> evidenced by this issue:
+> https://issues.fluidproject.org/browse/FLUID-5745?jql=text%20~%20%22bower%22
+> <https://issues.fluidproject.org/browse/FLUID-5745?jql=text ~ "bower">
+>
+> *My Immediate Goal / Challenge*
+>
+> I'm starting work on front-end Infusion-based components for the GPII
+> Quality Infrastructure where I would
+> like to be able to reuse some code from the Chart Authoring repo itself,
+> so rather than replicate the
+> problem again I?d like to have an approach that does the following:
+>
+> - works with the existing toolstack for builds (npm + grunt) without other
+> tool dependencies such as
+> browserify, webpack, etc
+> - produces a suitable static ?package" for serving publicly, as is used
+> currently by
+> http://build.fluidproject.org/
+> - has minimal development overhead but improves the current situation
+> - can be replaced easily enough in the future when we align on a better
+> means of managing front-end dependencies
+>
+> *What I Propose*
+> *
+> *
+> Examples here are in the context of the Chart Authoring Tool project in my
+> fork at
+> https://github.com/waharnum/chartAuthoring/blob/FLOE-405/ but I?d like
+> the general shape of this to be
+> applicable to other cases:
+>
+> - front-end dependencies should be managed using NPM?s /package.json/
+> format and installed via a standard
+> ?npm install? (
+> https://github.com/waharnum/chartAuthoring/blob/FLOE-405/package.json)
+> - one or more grunt tasks should then be used to copy these dependencies
+> into an appropriate structure for
+> use by the front end project (
+> https://github.com/waharnum/chartAuthoring/blob/FLOE-405/Gruntfile.js)
+> - a .gitignore definition should be used to make sure this external
+> dependency directory is not versioned
+> (https://github.com/waharnum/chartAuthoring/blob/FLOE-405/.gitignore)
+>
+> Basically, a front-end project will pull in its dependencies via NPM and
+> then distribute them as needed via
+> grunt to create the necessary ?product"; the specifics of this will depend
+> on the particular project. We
+> already use both npm and grunt in other contexts, they?re familiar to us,
+> and they avoid the need (which we
+> have, but longer term) to adopt a specific additional piece of tooling for
+> front-end dependency management,
+> which is a space that seems in heavy churn right now in the Javascript
+> community.
+>
+> We talked about this approach briefly at the Floe planning meeting
+> yesterday and people seemed receptive,
+> but the broader community should weigh in and give their opinion.
+>
+> *Questions*
+> *
+> *
+> 1) Do we feel OK with this approach to front-end dependency management in
+> the short term?
+> 2) If we don?t feel OK about it, what should we do instead?
+>
+> *ALAN HARNUM*
+> SENIOR INCLUSIVE DEVELOPER
+> INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+>
+> *E *aharnum at ocadu.ca <mailto://aharnum at ocadu.ca>
+>
+>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160302/171b9640/attachment.html>
+
+From tony at raisingthefloor.org  Thu Mar  3 09:15:38 2016
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Thu, 3 Mar 2016 10:15:38 +0100
+Subject: Proposal: better intermediary means of managing external
+ front-end Javascript dependencies in Infusion-based projects using nom + grunt
+In-Reply-To: <CAE9TW9C6zuN-ALTCxmuTtAhekHxHQNhco4OwTZ0hEM=JZRqCzw@mail.gmail.com>
+References: <E285F9F1-FAFA-47D2-8639-4A7656DF2FCD@ocadu.ca>
+ <56D5E44C.4060605@colorado.edu>
+ <2B77524F-DE54-4868-B038-A0870FF24651@ocadu.ca>
+ <etPan.56d6ea51.b81b78e.393@gmail.com>
+ <BA024D4A-C1F4-49D7-9AAE-D406031FBC8D@ocadu.ca>
+ <CAE9TW9C6zuN-ALTCxmuTtAhekHxHQNhco4OwTZ0hEM=JZRqCzw@mail.gmail.com>
+Message-ID: <CAE9TW9CZ2Bmdk9iQXrGW1kCYR8U73UKZ5w+XWVSNvTJ83O+B5g@mail.gmail.com>
+
+Hi, All:
+
+I did a bit more research this morning.  There are a few libraries that
+will let you use node to tree through bower dependencies and produce a full
+list of full file paths.  Here are the two that seem closest to what we
+need:
+
+https://github.com/ck86/main-bower-files
+https://github.com/ksmithut/bower-files
+
+The second has a lot more features and seems a bit more polished, but
+either would work well as the guts of the "modules" router I'm thinking
+of.  My idea is that the *gpii-express-module* router would use one of the
+above libraries to deliver a content bundle, as follows:
+
+   1. A request for */modules/that* would return the default (javascript)
+   content for the outermost package and its dependencies.
+   2. A request for */modules/that/:extension* would return just the
+   content matching an extension, for example, "css".
+   3. A request for */modules/:package *would return the javascript content
+   for a specific one of our dependencies.
+   4. A request for */modules/:package/:extension* would return just the
+   package content that matches the extension.
+
+This could reduce all client-side dependencies to HTML like:
+
+<script src="/modules/that"></script>
+> <link rel="stylesheet" href="/modules/that/css"></link>
+
+
+If this seems crazy or misses glaring problems, please scream in the next
+few days.    Otherwise, I was thinking of prototyping this for my own next
+round of client-side coding on the UL as early as next week. I would write
+up the full specs for the router, share that with the group, and shortly
+thereafter, build the module out at least enough to start exercising it in
+my tests.
+
+To use this approach, we would need to create and maintain bower.json files
+for our packages.  I would also create a PR that adds a bower.json for
+infusion.
+
+Cheers,
+
+
+Tony
+
+
+On Wed, Mar 2, 2016 at 9:26 PM, Tony Atkins <tony at raisingthefloor.org>
+wrote:
+
+> Hi, All:
+>
+> At the risk of offering to address any particular problem with a hammer I
+> happen to be familiar with, I was thinking about making a gpii-express
+> router for something like this earlier.  I already commonly use a wrapper
+> around the express "static" router to serve up content from node_modules,
+> at least in most of my tests.
+>
+> Instead, we could make a router that handles /modules/:path, where
+> /modules is a static prefix and :path is a string that can be resolved to a
+> filesystem path using fluid.module.resolvePath, as in
+> "%gpii-binder/src/js/binder.js".  That would mirror a lot of the recent
+> server-side work I've done to migrate to using package-relative paths, and
+> does at least simplify things.  This would mean we'd have the same number
+> client-side includes, just with less brittle paths.  However, it's
+> achievable with almost no work.
+>
+> I've also considered making a router that was a bit smarter, that could
+> deliver minified or otherwise compressed bundles with all client-side
+> dependencies in a single go. To make that work, we'd need some way to
+> represent the chain of dependencies.
+>
+> One way would be to add a new fluid.registerBundle top-level function that
+> associates package names with arrays of resolvable paths.  Another would be
+> to tree through the "main" elements in the bower.json files for each
+> package and its dependencies.  Either strategy would allow us to use a
+> single include, something like:
+>
+> <script src="/modules/my-module"></script>
+>
+> With either approach, we would ultimately deliver a single (optionally
+> compressed) bundle with all the relevant content, complete with etags and
+> other trimmings so that it can be cached properly.
+>
+> Anyway, if that sounds somewhat non-crazy, I would be happy to set up a
+> time with a vikingpad and GoToMeeting and sketch things out with anyone
+> who's interested.
+>
+> Cheers,
+>
+>
+> Tony
+>
+>
+> On Wed, Mar 2, 2016 at 3:22 PM, Harnum, Alan <aharnum at ocadu.ca> wrote:
+>
+>> Justin, that would be the case, yes - I?m not sure how I feel about that
+>> myself, looking at the size of the node_modules directory produced for the
+>> chartAuthoring repo by an ?npm install?. In the simplest case, we?d be
+>> serving a static site with a whole bunch of node_modules directories that
+>> aren?t necessary to its functioning in the clear.
+>>
+>> I?ve been weighing the simplicity of this approach (which I like) vs. the
+>> added additional complexity (which is not huge, but is there) of having
+>> ?grunt copy:frontEndDependencies? or similar as a second build step for
+>> deploying the static build site or setting up for local development, and I
+>> think I?m on the side of having grunt in the mix. I worry about the
+>> potential security implications of having so many node_modules served in
+>> the clear, even statically.
+>>
+>> What I mostly want is something to move forward with that doesn?t require
+>> investment in build tooling beyond npm and grunt, and is also
+>> straightforward to automate for deployment.
+>>
+>> Alan
+>>
+>> On Mar 2, 2016, at 8:27 AM, Justin Obara <obara.justin at gmail.com> wrote:
+>>
+>> Does this mean that for something like the build site, we?ll have to
+>> server the node_modules repo and/or run it through kettle?
+>>
+>> Thanks
+>> Justin
+>>
+>>
+>> On March 1, 2016 at 2:11:20 PM, Harnum, Alan (aharnum at ocadu.ca) wrote:
+>>
+>> Antranig, I do like the idea of the basic use case being ?use the
+>> front-end packages in the node structure as far as possible? - this would
+>> work just fine for the Chart Authoring case or other cases where the goal
+>> is basically the production of a classic ?static? site. My sense is that
+>> the NPM folks are likely to produce some tooling in the short-medium around
+>> this, based on this post:
+>> http://blog.npmjs.org/post/101775448305/npm-and-front-end-packaging -
+>> hence my desire not to wed ourselves too closely to any particular tooling.
+>>
+>> The other use case that comes to mind right now is the production of
+>> ?widget? Javascript files (for lack of a better term) where the goal is to
+>> provide a single static Javascript file that can be used by a site to embed
+>> Infusion-based components (that might also include external dependencies
+>> like D3 or Flocking) without knowing anything about Infusion. This is the
+>> situation we?re in approaching the front-end components for the QI, which
+>> we want to be straightforwardly embeddable in the (currently Drupal-based,
+>> to my knowledge) Dev Space site or in other contexts. Issue at
+>> https://issues.gpii.net/browse/GPII-1583 has a bit more detail on this.
+>>
+>> Per that use case, I actually wasn?t aware of the Infusion module
+>> registration scheme (my knowledge on Infusion is pretty much front-end only
+>> at this point) , but this may be relevant to the work that Avtar and I are
+>> doing for the QI. Under that approach (if I?m understanding correctly), the
+>> QI service could handle the inclusion of any necessary external libraries
+>> into an overall JSONP-based payload for the client site after the initial
+>> dependency pull via npm. Make sense?
+>>
+>> *ALAN HARNUM*
+>> SENIOR INCLUSIVE DEVELOPER
+>> INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+>>
+>> *E *aharnum at ocadu.ca <//aharnum at ocadu.ca>
+>>
+>> On Mar 1, 2016, at 1:49 PM, Antranig Basman <antranig.basman at colorado.edu>
+>> wrote:
+>>
+>> Cheers, Alan - this is a really important and strategic issue and I
+>> wanted to thank you for organising the discussion in such a clear way.
+>>
+>> I think the basic plan here is highly desirable - to move towards npm
+>> infrastructure and package.json as our central solution for managing JS
+>> dependencies, and to use browserify when we need to build single-file
+>> distribution bundles.
+>>
+>> I am wondering whether we can simplify the steps in the proposal yet
+>> further - that is, whether we can cut out the grunt tasks and ignore
+>> structure, and as far as possibly simply use the node modules in place
+>> where they are fetched using npm.
+>>
+>> You may be aware that every Infusion-aware npm module now participates in
+>> its "module registration scheme" kicked off from fluid.module.register -
+>> http://docs.fluidproject.org/infusion/development/NodeAPI.html#fluid-module-register-name-basedir-modulerequire-
+>>  - this makes it easy to resolve paths into foreign modules by simple
+>> expressions like "%flocking/src/stuff" etc.
+>>
+>> Kettle's "static middleware" could host these directories using these
+>> symbolic references directly - or even automatically, if we add extra
+>> directives to package.json or elsewhere -
+>>
+>> https://github.com/amb26/kettle/tree/KETTLE-32#built-in-standard-middleware-bundled-with-kettle
+>>
+>> Other points in our future roadmap might include BRFS or something like
+>> it to bridge the gap between the view of static assets from the point of
+>> view of node and the browser - https://github.com/substack/brfs - or
+>> little things like "staticify" https://github.com/petehunt/staticify -
+>> of which there seem to be a dozen.
+>>
+>> Does this make sense/fit in with the use cases and road map you imagine?
+>> I'm keen to have something that involves us in as little build faff and
+>> boilerplate as possible, based on the npm infrastructure but with as many
+>> of the affordances of bower as possible - what do you think? Are there some
+>> "hard core use cases" that we can't easily meet with the files in their
+>> "native position" inside node_modules directories?
+>>
+>> Cheers,
+>>
+>> Antranig
+>>
+>> On 01/03/2016 18:33, Harnum, Alan wrote:
+>>
+>> *Background*
+>> *
+>> *
+>> The Chart Authoring Tool (https://github.com/fluid-project/chartAuthoring)
+>> is built with Infusion, the D3
+>> data visualization library, and the Flocking audio synthesis framework
+>> (created by the Fluid community's own
+>> Colin Clark).
+>>
+>> At the moment the non-Infusion dependencies are directly included as
+>> files in the project repository. This
+>> is simple, but bad in various other ways in terms of keeping things up to
+>> date, keeping the repo clean, etc.
+>>
+>> There has been an outstanding issue since last August to improve this
+>> situation
+>> (
+>> https://issues.fluidproject.org/browse/FLOE-405?jql=text%20~%20%22bower%22
+>> <https://issues.fluidproject.org/browse/FLOE-405?jql=text ~ "bower">).
+>>
+>> Originally the thought was to use Bower, but Bower seems to be facing
+>> some challenges as a project
+>> (
+>> https://www.reddit.com/r/javascript/comments/3th4v6/bower_vs_npm_3_frontend_package_management/)
+>> and the
+>> general direction of many other projects seems to be towards using
+>> straight npm (sometimes with a tool like
+>> browserify) to manage front-end dependencies.
+>>
+>> Infusion itself is moving in this direction as NPM becomes a more viable
+>> for front-end management, as
+>> evidenced by this issue:
+>> https://issues.fluidproject.org/browse/FLUID-5745?jql=text%20~%20%22bower%22
+>> <https://issues.fluidproject.org/browse/FLUID-5745?jql=text ~ "bower">
+>>
+>> *My Immediate Goal / Challenge*
+>>
+>> I'm starting work on front-end Infusion-based components for the GPII
+>> Quality Infrastructure where I would
+>> like to be able to reuse some code from the Chart Authoring repo itself,
+>> so rather than replicate the
+>> problem again I?d like to have an approach that does the following:
+>>
+>> - works with the existing toolstack for builds (npm + grunt) without
+>> other tool dependencies such as
+>> browserify, webpack, etc
+>> - produces a suitable static ?package" for serving publicly, as is used
+>> currently by
+>> http://build.fluidproject.org/
+>> - has minimal development overhead but improves the current situation
+>> - can be replaced easily enough in the future when we align on a better
+>> means of managing front-end dependencies
+>>
+>> *What I Propose*
+>> *
+>> *
+>> Examples here are in the context of the Chart Authoring Tool project in
+>> my fork at
+>> https://github.com/waharnum/chartAuthoring/blob/FLOE-405/ but I?d like
+>> the general shape of this to be
+>> applicable to other cases:
+>>
+>> - front-end dependencies should be managed using NPM?s /package.json/
+>> format and installed via a standard
+>> ?npm install? (
+>> https://github.com/waharnum/chartAuthoring/blob/FLOE-405/package.json)
+>> - one or more grunt tasks should then be used to copy these dependencies
+>> into an appropriate structure for
+>> use by the front end project (
+>> https://github.com/waharnum/chartAuthoring/blob/FLOE-405/Gruntfile.js)
+>> - a .gitignore definition should be used to make sure this external
+>> dependency directory is not versioned
+>> (https://github.com/waharnum/chartAuthoring/blob/FLOE-405/.gitignore)
+>>
+>> Basically, a front-end project will pull in its dependencies via NPM and
+>> then distribute them as needed via
+>> grunt to create the necessary ?product"; the specifics of this will
+>> depend on the particular project. We
+>> already use both npm and grunt in other contexts, they?re familiar to us,
+>> and they avoid the need (which we
+>> have, but longer term) to adopt a specific additional piece of tooling
+>> for front-end dependency management,
+>> which is a space that seems in heavy churn right now in the Javascript
+>> community.
+>>
+>> We talked about this approach briefly at the Floe planning meeting
+>> yesterday and people seemed receptive,
+>> but the broader community should weigh in and give their opinion.
+>>
+>> *Questions*
+>> *
+>> *
+>> 1) Do we feel OK with this approach to front-end dependency management in
+>> the short term?
+>> 2) If we don?t feel OK about it, what should we do instead?
+>>
+>> *ALAN HARNUM*
+>> SENIOR INCLUSIVE DEVELOPER
+>> INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+>>
+>> *E *aharnum at ocadu.ca <mailto://aharnum at ocadu.ca>
+>>
+>>
+>>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>
+>>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>
+>>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>
+>>
+>>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>
+>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160303/2b6fe2ad/attachment.html>
+
+From aharnum at ocadu.ca  Thu Mar  3 15:02:07 2016
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Thu, 3 Mar 2016 15:02:07 +0000
+Subject: Proposal: better intermediary means of managing external
+ front-end Javascript dependencies in Infusion-based projects using nom +
+ grunt
+In-Reply-To: <CAE9TW9CZ2Bmdk9iQXrGW1kCYR8U73UKZ5w+XWVSNvTJ83O+B5g@mail.gmail.com>
+References: <E285F9F1-FAFA-47D2-8639-4A7656DF2FCD@ocadu.ca>
+ <56D5E44C.4060605@colorado.edu>
+ <2B77524F-DE54-4868-B038-A0870FF24651@ocadu.ca>
+ <etPan.56d6ea51.b81b78e.393@gmail.com>
+ <BA024D4A-C1F4-49D7-9AAE-D406031FBC8D@ocadu.ca>
+ <CAE9TW9C6zuN-ALTCxmuTtAhekHxHQNhco4OwTZ0hEM=JZRqCzw@mail.gmail.com>
+ <CAE9TW9CZ2Bmdk9iQXrGW1kCYR8U73UKZ5w+XWVSNvTJ83O+B5g@mail.gmail.com>
+Message-ID: <D2FDB8FB.4467%aharnum@ocadu.ca>
+
+Hi Tony,
+
+I believe there have been some specific concerns about Bower in the last several months raised by others ? I don?t have the full history on that but I think it?s part of the general debate in the Javascript community about Bower?s future, especially on these two issues:
+
+  *   a sense of turn in certain parts of the community against relying on Bower in favour of npm + additional tooling where necessary: https://gofore.com/stop-using-bower/
+  *   a sense that Bower as a project may be hitting a wall in terms of contributors and becoming legacy: https://github.com/reactjs/redux/issues/944#issuecomment-154858804
+
+I don?t have enough experience with Bower (or front end dependency management in general) to claim a deep understanding ? whether this is really where the zeitgeist is going, or if this is one of those perpetual debates that occur in open source.
+
+Here?s the start of two conversations from the #fluid-work channel that may also be relevant to this discussion:
+
+- https://botbot.me/freenode/fluid-work/2016-03-01/?msg=61306744&amp=&page=3
+- https://botbot.me/freenode/fluid-work/2016-03-02/?msg=61397389&page=2
+
+My sense of moving forward for my particular use case is that I?ll use straight npm + grunt (if necessary); that said, one of the many nice things about how we work as a community is being able to try different approaches to the same problem when the space is tumultuous or uncertain (as I feel JS front-end dependency management is, and perhaps always will be).
+
+ALAN HARNUM
+SENIOR INCLUSIVE DEVELOPER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+E aharnum at ocadu.ca<mailto://aharnum at ocadu.ca>
+
+OCAD UNIVERSITY
+100 McCaul Street, Toronto, Canada, M5T 1W1
+www.ocadu.ca<http://ocadu.ca/>
+
+From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca<mailto:fluid-work-bounces at lists.idrc.ocad.ca>> on behalf of Tony Atkins <tony at raisingthefloor.org<mailto:tony at raisingthefloor.org>>
+Date: Thursday, March 3, 2016 at 4:15 AM
+To: "fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>" <fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>>
+Subject: Re: Proposal: better intermediary means of managing external front-end Javascript dependencies in Infusion-based projects using nom + grunt
+
+Hi, All:
+
+I did a bit more research this morning.  There are a few libraries that will let you use node to tree through bower dependencies and produce a full list of full file paths.  Here are the two that seem closest to what we need:
+
+https://github.com/ck86/main-bower-files
+https://github.com/ksmithut/bower-files
+
+The second has a lot more features and seems a bit more polished, but either would work well as the guts of the "modules" router I'm thinking of.  My idea is that the gpii-express-module router would use one of the above libraries to deliver a content bundle, as follows:
+
+  1.  A request for /modules/that would return the default (javascript) content for the outermost package and its dependencies.
+  2.  A request for /modules/that/:extension would return just the content matching an extension, for example, "css".
+  3.  A request for /modules/:package would return the javascript content for a specific one of our dependencies.
+  4.  A request for /modules/:package/:extension would return just the package content that matches the extension.
+
+This could reduce all client-side dependencies to HTML like:
+
+<script src="/modules/that"></script>
+<link rel="stylesheet" href="/modules/that/css"></link>
+
+If this seems crazy or misses glaring problems, please scream in the next few days.    Otherwise, I was thinking of prototyping this for my own next round of client-side coding on the UL as early as next week. I would write up the full specs for the router, share that with the group, and shortly thereafter, build the module out at least enough to start exercising it in my tests.
+
+To use this approach, we would need to create and maintain bower.json files for our packages.  I would also create a PR that adds a bower.json for infusion.
+
+Cheers,
+
+
+Tony
+
+
+On Wed, Mar 2, 2016 at 9:26 PM, Tony Atkins <tony at raisingthefloor.org<mailto:tony at raisingthefloor.org>> wrote:
+Hi, All:
+
+At the risk of offering to address any particular problem with a hammer I happen to be familiar with, I was thinking about making a gpii-express router for something like this earlier.  I already commonly use a wrapper around the express "static" router to serve up content from node_modules, at least in most of my tests.
+
+Instead, we could make a router that handles /modules/:path, where /modules is a static prefix and :path is a string that can be resolved to a filesystem path using fluid.module.resolvePath, as in "%gpii-binder/src/js/binder.js".  That would mirror a lot of the recent server-side work I've done to migrate to using package-relative paths, and does at least simplify things.  This would mean we'd have the same number client-side includes, just with less brittle paths.  However, it's achievable with almost no work.
+
+I've also considered making a router that was a bit smarter, that could deliver minified or otherwise compressed bundles with all client-side dependencies in a single go. To make that work, we'd need some way to represent the chain of dependencies.
+
+One way would be to add a new fluid.registerBundle top-level function that associates package names with arrays of resolvable paths.  Another would be to tree through the "main" elements in the bower.json files for each package and its dependencies.  Either strategy would allow us to use a single include, something like:
+
+<script src="/modules/my-module"></script>
+
+With either approach, we would ultimately deliver a single (optionally compressed) bundle with all the relevant content, complete with etags and other trimmings so that it can be cached properly.
+
+Anyway, if that sounds somewhat non-crazy, I would be happy to set up a time with a vikingpad and GoToMeeting and sketch things out with anyone who's interested.
+
+Cheers,
+
+
+Tony
+
+
+On Wed, Mar 2, 2016 at 3:22 PM, Harnum, Alan <aharnum at ocadu.ca<mailto:aharnum at ocadu.ca>> wrote:
+Justin, that would be the case, yes - I?m not sure how I feel about that myself, looking at the size of the node_modules directory produced for the chartAuthoring repo by an ?npm install?. In the simplest case, we?d be serving a static site with a whole bunch of node_modules directories that aren?t necessary to its functioning in the clear.
+
+I?ve been weighing the simplicity of this approach (which I like) vs. the added additional complexity (which is not huge, but is there) of having ?grunt copy:frontEndDependencies? or similar as a second build step for deploying the static build site or setting up for local development, and I think I?m on the side of having grunt in the mix. I worry about the potential security implications of having so many node_modules served in the clear, even statically.
+
+What I mostly want is something to move forward with that doesn?t require investment in build tooling beyond npm and grunt, and is also straightforward to automate for deployment.
+
+Alan
+
+On Mar 2, 2016, at 8:27 AM, Justin Obara <obara.justin at gmail.com<mailto:obara.justin at gmail.com>> wrote:
+
+Does this mean that for something like the build site, we?ll have to server the node_modules repo and/or run it through kettle?
+
+Thanks
+Justin
+
+
+
+On March 1, 2016 at 2:11:20 PM, Harnum, Alan (aharnum at ocadu.ca<mailto:aharnum at ocadu.ca>) wrote:
+
+Antranig, I do like the idea of the basic use case being ?use the front-end packages in the node structure as far as possible? - this would work just fine for the Chart Authoring case or other cases where the goal is basically the production of a classic ?static? site. My sense is that the NPM folks are likely to produce some tooling in the short-medium around this, based on this post: http://blog.npmjs.org/post/101775448305/npm-and-front-end-packaging - hence my desire not to wed ourselves too closely to any particular tooling.
+
+The other use case that comes to mind right now is the production of ?widget? Javascript files (for lack of a better term) where the goal is to provide a single static Javascript file that can be used by a site to embed Infusion-based components (that might also include external dependencies like D3 or Flocking) without knowing anything about Infusion. This is the situation we?re in approaching the front-end components for the QI, which we want to be straightforwardly embeddable in the (currently Drupal-based, to my knowledge) Dev Space site or in other contexts. Issue at https://issues.gpii.net/browse/GPII-1583 has a bit more detail on this.
+
+Per that use case, I actually wasn?t aware of the Infusion module registration scheme (my knowledge on Infusion is pretty much front-end only at this point) , but this may be relevant to the work that Avtar and I are doing for the QI. Under that approach (if I?m understanding correctly), the QI service could handle the inclusion of any necessary external libraries into an overall JSONP-based payload for the client site after the initial dependency pull via npm. Make sense?
+
+ALAN HARNUM
+SENIOR INCLUSIVE DEVELOPER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+E aharnum at ocadu.ca<mailto://aharnum at ocadu.ca>
+
+On Mar 1, 2016, at 1:49 PM, Antranig Basman <antranig.basman at colorado.edu<mailto:antranig.basman at colorado.edu>> wrote:
+
+Cheers, Alan - this is a really important and strategic issue and I wanted to thank you for organising the discussion in such a clear way.
+
+I think the basic plan here is highly desirable - to move towards npm infrastructure and package.json as our central solution for managing JS dependencies, and to use browserify when we need to build single-file distribution bundles.
+
+I am wondering whether we can simplify the steps in the proposal yet further - that is, whether we can cut out the grunt tasks and ignore structure, and as far as possibly simply use the node modules in place where they are fetched using npm.
+
+You may be aware that every Infusion-aware npm module now participates in its "module registration scheme" kicked off from fluid.module.register - http://docs.fluidproject.org/infusion/development/NodeAPI.html#fluid-module-register-name-basedir-modulerequire- - this makes it easy to resolve paths into foreign modules by simple expressions like "%flocking/src/stuff" etc.
+
+Kettle's "static middleware" could host these directories using these symbolic references directly - or even automatically, if we add extra directives to package.json or elsewhere -
+https://github.com/amb26/kettle/tree/KETTLE-32#built-in-standard-middleware-bundled-with-kettle
+
+Other points in our future roadmap might include BRFS or something like it to bridge the gap between the view of static assets from the point of view of node and the browser - https://github.com/substack/brfs - or little things like "staticify" https://github.com/petehunt/staticify - of which there seem to be a dozen.
+
+Does this make sense/fit in with the use cases and road map you imagine? I'm keen to have something that involves us in as little build faff and boilerplate as possible, based on the npm infrastructure but with as many of the affordances of bower as possible - what do you think? Are there some "hard core use cases" that we can't easily meet with the files in their "native position" inside node_modules directories?
+
+Cheers,
+
+Antranig
+
+On 01/03/2016 18:33, Harnum, Alan wrote:
+*Background*
+*
+*
+The Chart Authoring Tool (https://github.com/fluid-project/chartAuthoring) is built with Infusion, the D3
+data visualization library, and the Flocking audio synthesis framework (created by the Fluid community's own
+Colin Clark).
+
+At the moment the non-Infusion dependencies are directly included as files in the project repository. This
+is simple, but bad in various other ways in terms of keeping things up to date, keeping the repo clean, etc.
+
+There has been an outstanding issue since last August to improve this situation
+(https://issues.fluidproject.org/browse/FLOE-405?jql=text%20~%20%22bower%22
+<https://issues.fluidproject.org/browse/FLOE-405?jql=text ~ "bower">).
+
+Originally the thought was to use Bower, but Bower seems to be facing some challenges as a project
+(https://www.reddit.com/r/javascript/comments/3th4v6/bower_vs_npm_3_frontend_package_management/) and the
+general direction of many other projects seems to be towards using straight npm (sometimes with a tool like
+browserify) to manage front-end dependencies.
+
+Infusion itself is moving in this direction as NPM becomes a more viable for front-end management, as
+evidenced by this issue: https://issues.fluidproject.org/browse/FLUID-5745?jql=text%20~%20%22bower%22
+<https://issues.fluidproject.org/browse/FLUID-5745?jql=text ~ "bower">
+
+*My Immediate Goal / Challenge*
+
+I'm starting work on front-end Infusion-based components for the GPII Quality Infrastructure where I would
+like to be able to reuse some code from the Chart Authoring repo itself, so rather than replicate the
+problem again I?d like to have an approach that does the following:
+
+- works with the existing toolstack for builds (npm + grunt) without other tool dependencies such as
+browserify, webpack, etc
+- produces a suitable static ?package" for serving publicly, as is used currently by
+http://build.fluidproject.org/
+- has minimal development overhead but improves the current situation
+- can be replaced easily enough in the future when we align on a better means of managing front-end dependencies
+
+*What I Propose*
+*
+*
+Examples here are in the context of the Chart Authoring Tool project in my fork at
+https://github.com/waharnum/chartAuthoring/blob/FLOE-405/ but I?d like the general shape of this to be
+applicable to other cases:
+
+- front-end dependencies should be managed using NPM?s /package.json/ format and installed via a standard
+?npm install? (https://github.com/waharnum/chartAuthoring/blob/FLOE-405/package.json)
+- one or more grunt tasks should then be used to copy these dependencies into an appropriate structure for
+use by the front end project (https://github.com/waharnum/chartAuthoring/blob/FLOE-405/Gruntfile.js)
+- a .gitignore definition should be used to make sure this external dependency directory is not versioned
+(https://github.com/waharnum/chartAuthoring/blob/FLOE-405/.gitignore)
+
+Basically, a front-end project will pull in its dependencies via NPM and then distribute them as needed via
+grunt to create the necessary ?product"; the specifics of this will depend on the particular project. We
+already use both npm and grunt in other contexts, they?re familiar to us, and they avoid the need (which we
+have, but longer term) to adopt a specific additional piece of tooling for front-end dependency management,
+which is a space that seems in heavy churn right now in the Javascript community.
+
+We talked about this approach briefly at the Floe planning meeting yesterday and people seemed receptive,
+but the broader community should weigh in and give their opinion.
+
+*Questions*
+*
+*
+1) Do we feel OK with this approach to front-end dependency management in the short term?
+2) If we don?t feel OK about it, what should we do instead?
+
+*ALAN HARNUM*
+SENIOR INCLUSIVE DEVELOPER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+*E *aharnum at ocadu.ca<mailto:aharnum at ocadu.ca> <mailto://aharnum at ocadu.ca<mailto:aharnum at ocadu.ca>>
+
+
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160303/6b626b8c/attachment.html>
+
+From tony at raisingthefloor.org  Thu Mar  3 16:50:57 2016
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Thu, 3 Mar 2016 17:50:57 +0100
+Subject: Proposal: better intermediary means of managing external
+ front-end Javascript dependencies in Infusion-based projects using nom + grunt
+In-Reply-To: <D2FDB8FB.4467%aharnum@ocadu.ca>
+References: <E285F9F1-FAFA-47D2-8639-4A7656DF2FCD@ocadu.ca>
+ <56D5E44C.4060605@colorado.edu>
+ <2B77524F-DE54-4868-B038-A0870FF24651@ocadu.ca>
+ <etPan.56d6ea51.b81b78e.393@gmail.com>
+ <BA024D4A-C1F4-49D7-9AAE-D406031FBC8D@ocadu.ca>
+ <CAE9TW9C6zuN-ALTCxmuTtAhekHxHQNhco4OwTZ0hEM=JZRqCzw@mail.gmail.com>
+ <CAE9TW9CZ2Bmdk9iQXrGW1kCYR8U73UKZ5w+XWVSNvTJ83O+B5g@mail.gmail.com>
+ <D2FDB8FB.4467%aharnum@ocadu.ca>
+Message-ID: <CAE9TW9DSFE6AK7FH3y-DQK4ax8t3fN62ZUmePpmABpTnp7dRKQ@mail.gmail.com>
+
+Hi, Alan:
+
+Thanks a lot for the links.  This is exactly the kind of input I was hoping
+to get from the group.
+
+"npm plus something" does seem like an approach people are following, and
+it's a reasonable thing to try.  I'd like to see what approach you follow
+in distinguishing client-side dependencies from server-side ones in
+particular.  The blog you linked to basically suggests solving this using
+node-browserify and the "browser" section of a package.json file that it
+adds support for.  If the packages we depend on on the client side are
+trending towards this approach, then it could be enough to build the router
+I have in mind on top of.
+
+I'd also like to see how you manage to cleanly refer to your dependencies.
+In other words, a package that depends on yours should be able to follow
+the same strategy you do and end up with a combined set of dependencies
+that does not contain two copies of any dependency.
+
+If you already have an idea of how you plan to address those issues or some
+sample code, please share.
+
+Thanks,
+
+
+Tony
+
+
+
+On Thu, Mar 3, 2016 at 4:02 PM, Harnum, Alan <aharnum at ocadu.ca> wrote:
+
+> Hi Tony,
+>
+> I believe there have been some specific concerns about Bower in the last
+> several months raised by others ? I don?t have the full history on that but
+> I think it?s part of the general debate in the Javascript community about
+> Bower?s future, especially on these two issues:
+>
+>    - a sense of turn in certain parts of the community against relying on
+>    Bower in favour of npm + additional tooling where necessary:
+>    https://gofore.com/stop-using-bower/
+>    - a sense that Bower as a project may be hitting a wall in terms of
+>    contributors and becoming legacy:
+>    https://github.com/reactjs/redux/issues/944#issuecomment-154858804
+>
+> I don?t have enough experience with Bower (or front end dependency
+> management in general) to claim a deep understanding ? whether this is
+> really where the zeitgeist is going, or if this is one of those perpetual
+> debates that occur in open source.
+>
+> Here?s the start of two conversations from the #fluid-work channel that
+> may also be relevant to this discussion:
+>
+> -
+> https://botbot.me/freenode/fluid-work/2016-03-01/?msg=61306744&amp=&page=3
+> - https://botbot.me/freenode/fluid-work/2016-03-02/?msg=61397389&page=2
+>
+> My sense of moving forward for my particular use case is that I?ll use
+> straight npm + grunt (if necessary); that said, one of the many nice things
+> about how we work as a community is being able to try different approaches
+> to the same problem when the space is tumultuous or uncertain (as I feel JS
+> front-end dependency management is, and perhaps always will be).
+>
+> *ALAN HARNUM*
+> SENIOR INCLUSIVE DEVELOPER
+> INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+>
+> *E *aharnum at ocadu.ca <//aharnum at ocadu.ca>
+>
+> *OCAD UNIVERSITY*
+> 100 McCaul Street, Toronto, Canada, M5T 1W1
+> www.ocadu.ca <http://ocadu.ca/>
+>
+> From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> on behalf of
+> Tony Atkins <tony at raisingthefloor.org>
+> Date: Thursday, March 3, 2016 at 4:15 AM
+> To: "fluid-work at lists.idrc.ocad.ca" <fluid-work at lists.idrc.ocad.ca>
+> Subject: Re: Proposal: better intermediary means of managing external
+> front-end Javascript dependencies in Infusion-based projects using nom +
+> grunt
+>
+> Hi, All:
+>
+> I did a bit more research this morning.  There are a few libraries that
+> will let you use node to tree through bower dependencies and produce a full
+> list of full file paths.  Here are the two that seem closest to what we
+> need:
+>
+> https://github.com/ck86/main-bower-files
+> https://github.com/ksmithut/bower-files
+>
+> The second has a lot more features and seems a bit more polished, but
+> either would work well as the guts of the "modules" router I'm thinking
+> of.  My idea is that the *gpii-express-module* router would use one of
+> the above libraries to deliver a content bundle, as follows:
+>
+>    1. A request for */modules/that* would return the default (javascript)
+>    content for the outermost package and its dependencies.
+>    2. A request for */modules/that/:extension* would return just the
+>    content matching an extension, for example, "css".
+>    3. A request for */modules/:package *would return the javascript
+>    content for a specific one of our dependencies.
+>    4. A request for */modules/:package/:extension* would return just the
+>    package content that matches the extension.
+>
+> This could reduce all client-side dependencies to HTML like:
+>
+> <script src="/modules/that"></script>
+>> <link rel="stylesheet" href="/modules/that/css"></link>
+>
+>
+> If this seems crazy or misses glaring problems, please scream in the next
+> few days.    Otherwise, I was thinking of prototyping this for my own next
+> round of client-side coding on the UL as early as next week. I would write
+> up the full specs for the router, share that with the group, and shortly
+> thereafter, build the module out at least enough to start exercising it in
+> my tests.
+>
+> To use this approach, we would need to create and maintain bower.json
+> files for our packages.  I would also create a PR that adds a bower.json
+> for infusion.
+>
+> Cheers,
+>
+>
+> Tony
+>
+>
+> On Wed, Mar 2, 2016 at 9:26 PM, Tony Atkins <tony at raisingthefloor.org>
+> wrote:
+>
+>> Hi, All:
+>>
+>> At the risk of offering to address any particular problem with a hammer I
+>> happen to be familiar with, I was thinking about making a gpii-express
+>> router for something like this earlier.  I already commonly use a wrapper
+>> around the express "static" router to serve up content from node_modules,
+>> at least in most of my tests.
+>>
+>> Instead, we could make a router that handles /modules/:path, where
+>> /modules is a static prefix and :path is a string that can be resolved to a
+>> filesystem path using fluid.module.resolvePath, as in
+>> "%gpii-binder/src/js/binder.js".  That would mirror a lot of the recent
+>> server-side work I've done to migrate to using package-relative paths, and
+>> does at least simplify things.  This would mean we'd have the same number
+>> client-side includes, just with less brittle paths.  However, it's
+>> achievable with almost no work.
+>>
+>> I've also considered making a router that was a bit smarter, that could
+>> deliver minified or otherwise compressed bundles with all client-side
+>> dependencies in a single go. To make that work, we'd need some way to
+>> represent the chain of dependencies.
+>>
+>> One way would be to add a new fluid.registerBundle top-level function
+>> that associates package names with arrays of resolvable paths.  Another
+>> would be to tree through the "main" elements in the bower.json files for
+>> each package and its dependencies.  Either strategy would allow us to use a
+>> single include, something like:
+>>
+>> <script src="/modules/my-module"></script>
+>>
+>> With either approach, we would ultimately deliver a single (optionally
+>> compressed) bundle with all the relevant content, complete with etags and
+>> other trimmings so that it can be cached properly.
+>>
+>> Anyway, if that sounds somewhat non-crazy, I would be happy to set up a
+>> time with a vikingpad and GoToMeeting and sketch things out with anyone
+>> who's interested.
+>>
+>> Cheers,
+>>
+>>
+>> Tony
+>>
+>>
+>> On Wed, Mar 2, 2016 at 3:22 PM, Harnum, Alan <aharnum at ocadu.ca> wrote:
+>>
+>>> Justin, that would be the case, yes - I?m not sure how I feel about that
+>>> myself, looking at the size of the node_modules directory produced for the
+>>> chartAuthoring repo by an ?npm install?. In the simplest case, we?d be
+>>> serving a static site with a whole bunch of node_modules directories that
+>>> aren?t necessary to its functioning in the clear.
+>>>
+>>> I?ve been weighing the simplicity of this approach (which I like) vs.
+>>> the added additional complexity (which is not huge, but is there) of having
+>>> ?grunt copy:frontEndDependencies? or similar as a second build step for
+>>> deploying the static build site or setting up for local development, and I
+>>> think I?m on the side of having grunt in the mix. I worry about the
+>>> potential security implications of having so many node_modules served in
+>>> the clear, even statically.
+>>>
+>>> What I mostly want is something to move forward with that doesn?t
+>>> require investment in build tooling beyond npm and grunt, and is also
+>>> straightforward to automate for deployment.
+>>>
+>>> Alan
+>>>
+>>> On Mar 2, 2016, at 8:27 AM, Justin Obara <obara.justin at gmail.com> wrote:
+>>>
+>>> Does this mean that for something like the build site, we?ll have to
+>>> server the node_modules repo and/or run it through kettle?
+>>>
+>>> Thanks
+>>> Justin
+>>>
+>>>
+>>> On March 1, 2016 at 2:11:20 PM, Harnum, Alan (aharnum at ocadu.ca) wrote:
+>>>
+>>> Antranig, I do like the idea of the basic use case being ?use the
+>>> front-end packages in the node structure as far as possible? - this would
+>>> work just fine for the Chart Authoring case or other cases where the goal
+>>> is basically the production of a classic ?static? site. My sense is that
+>>> the NPM folks are likely to produce some tooling in the short-medium around
+>>> this, based on this post:
+>>> http://blog.npmjs.org/post/101775448305/npm-and-front-end-packaging -
+>>> hence my desire not to wed ourselves too closely to any particular tooling.
+>>>
+>>> The other use case that comes to mind right now is the production of
+>>> ?widget? Javascript files (for lack of a better term) where the goal is to
+>>> provide a single static Javascript file that can be used by a site to embed
+>>> Infusion-based components (that might also include external dependencies
+>>> like D3 or Flocking) without knowing anything about Infusion. This is the
+>>> situation we?re in approaching the front-end components for the QI, which
+>>> we want to be straightforwardly embeddable in the (currently Drupal-based,
+>>> to my knowledge) Dev Space site or in other contexts. Issue at
+>>> https://issues.gpii.net/browse/GPII-1583 has a bit more detail on this.
+>>>
+>>> Per that use case, I actually wasn?t aware of the Infusion module
+>>> registration scheme (my knowledge on Infusion is pretty much front-end only
+>>> at this point) , but this may be relevant to the work that Avtar and I are
+>>> doing for the QI. Under that approach (if I?m understanding correctly), the
+>>> QI service could handle the inclusion of any necessary external libraries
+>>> into an overall JSONP-based payload for the client site after the initial
+>>> dependency pull via npm. Make sense?
+>>>
+>>> *ALAN HARNUM*
+>>> SENIOR INCLUSIVE DEVELOPER
+>>> INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+>>>
+>>> *E *aharnum at ocadu.ca <//aharnum at ocadu.ca>
+>>>
+>>> On Mar 1, 2016, at 1:49 PM, Antranig Basman <
+>>> antranig.basman at colorado.edu> wrote:
+>>>
+>>> Cheers, Alan - this is a really important and strategic issue and I
+>>> wanted to thank you for organising the discussion in such a clear way.
+>>>
+>>> I think the basic plan here is highly desirable - to move towards npm
+>>> infrastructure and package.json as our central solution for managing JS
+>>> dependencies, and to use browserify when we need to build single-file
+>>> distribution bundles.
+>>>
+>>> I am wondering whether we can simplify the steps in the proposal yet
+>>> further - that is, whether we can cut out the grunt tasks and ignore
+>>> structure, and as far as possibly simply use the node modules in place
+>>> where they are fetched using npm.
+>>>
+>>> You may be aware that every Infusion-aware npm module now participates
+>>> in its "module registration scheme" kicked off from fluid.module.register -
+>>>
+>>> http://docs.fluidproject.org/infusion/development/NodeAPI.html#fluid-module-register-name-basedir-modulerequire-
+>>>  - this makes it easy to resolve paths into foreign modules by simple
+>>> expressions like "%flocking/src/stuff" etc.
+>>>
+>>> Kettle's "static middleware" could host these directories using these
+>>> symbolic references directly - or even automatically, if we add extra
+>>> directives to package.json or elsewhere -
+>>>
+>>> https://github.com/amb26/kettle/tree/KETTLE-32#built-in-standard-middleware-bundled-with-kettle
+>>>
+>>> Other points in our future roadmap might include BRFS or something like
+>>> it to bridge the gap between the view of static assets from the point of
+>>> view of node and the browser - https://github.com/substack/brfs - or
+>>> little things like "staticify" https://github.com/petehunt/staticify -
+>>> of which there seem to be a dozen.
+>>>
+>>> Does this make sense/fit in with the use cases and road map you imagine?
+>>> I'm keen to have something that involves us in as little build faff and
+>>> boilerplate as possible, based on the npm infrastructure but with as many
+>>> of the affordances of bower as possible - what do you think? Are there some
+>>> "hard core use cases" that we can't easily meet with the files in their
+>>> "native position" inside node_modules directories?
+>>>
+>>> Cheers,
+>>>
+>>> Antranig
+>>>
+>>> On 01/03/2016 18:33, Harnum, Alan wrote:
+>>>
+>>> *Background*
+>>> *
+>>> *
+>>> The Chart Authoring Tool (
+>>> https://github.com/fluid-project/chartAuthoring) is built with
+>>> Infusion, the D3
+>>> data visualization library, and the Flocking audio synthesis framework
+>>> (created by the Fluid community's own
+>>> Colin Clark).
+>>>
+>>> At the moment the non-Infusion dependencies are directly included as
+>>> files in the project repository. This
+>>> is simple, but bad in various other ways in terms of keeping things up
+>>> to date, keeping the repo clean, etc.
+>>>
+>>> There has been an outstanding issue since last August to improve this
+>>> situation
+>>> (
+>>> https://issues.fluidproject.org/browse/FLOE-405?jql=text%20~%20%22bower%22
+>>> <https://issues.fluidproject.org/browse/FLOE-405?jql=text ~ "bower">).
+>>>
+>>> Originally the thought was to use Bower, but Bower seems to be facing
+>>> some challenges as a project
+>>> (
+>>> https://www.reddit.com/r/javascript/comments/3th4v6/bower_vs_npm_3_frontend_package_management/)
+>>> and the
+>>> general direction of many other projects seems to be towards using
+>>> straight npm (sometimes with a tool like
+>>> browserify) to manage front-end dependencies.
+>>>
+>>> Infusion itself is moving in this direction as NPM becomes a more viable
+>>> for front-end management, as
+>>> evidenced by this issue:
+>>> https://issues.fluidproject.org/browse/FLUID-5745?jql=text%20~%20%22bower%22
+>>> <https://issues.fluidproject.org/browse/FLUID-5745?jql=text ~ "bower">
+>>>
+>>> *My Immediate Goal / Challenge*
+>>>
+>>> I'm starting work on front-end Infusion-based components for the GPII
+>>> Quality Infrastructure where I would
+>>> like to be able to reuse some code from the Chart Authoring repo itself,
+>>> so rather than replicate the
+>>> problem again I?d like to have an approach that does the following:
+>>>
+>>> - works with the existing toolstack for builds (npm + grunt) without
+>>> other tool dependencies such as
+>>> browserify, webpack, etc
+>>> - produces a suitable static ?package" for serving publicly, as is used
+>>> currently by
+>>> http://build.fluidproject.org/
+>>> - has minimal development overhead but improves the current situation
+>>> - can be replaced easily enough in the future when we align on a better
+>>> means of managing front-end dependencies
+>>>
+>>> *What I Propose*
+>>> *
+>>> *
+>>> Examples here are in the context of the Chart Authoring Tool project in
+>>> my fork at
+>>> https://github.com/waharnum/chartAuthoring/blob/FLOE-405/ but I?d like
+>>> the general shape of this to be
+>>> applicable to other cases:
+>>>
+>>> - front-end dependencies should be managed using NPM?s /package.json/
+>>> format and installed via a standard
+>>> ?npm install? (
+>>> https://github.com/waharnum/chartAuthoring/blob/FLOE-405/package.json)
+>>> - one or more grunt tasks should then be used to copy these dependencies
+>>> into an appropriate structure for
+>>> use by the front end project (
+>>> https://github.com/waharnum/chartAuthoring/blob/FLOE-405/Gruntfile.js)
+>>> - a .gitignore definition should be used to make sure this external
+>>> dependency directory is not versioned
+>>> (https://github.com/waharnum/chartAuthoring/blob/FLOE-405/.gitignore)
+>>>
+>>> Basically, a front-end project will pull in its dependencies via NPM and
+>>> then distribute them as needed via
+>>> grunt to create the necessary ?product"; the specifics of this will
+>>> depend on the particular project. We
+>>> already use both npm and grunt in other contexts, they?re familiar to
+>>> us, and they avoid the need (which we
+>>> have, but longer term) to adopt a specific additional piece of tooling
+>>> for front-end dependency management,
+>>> which is a space that seems in heavy churn right now in the Javascript
+>>> community.
+>>>
+>>> We talked about this approach briefly at the Floe planning meeting
+>>> yesterday and people seemed receptive,
+>>> but the broader community should weigh in and give their opinion.
+>>>
+>>> *Questions*
+>>> *
+>>> *
+>>> 1) Do we feel OK with this approach to front-end dependency management
+>>> in the short term?
+>>> 2) If we don?t feel OK about it, what should we do instead?
+>>>
+>>> *ALAN HARNUM*
+>>> SENIOR INCLUSIVE DEVELOPER
+>>> INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+>>>
+>>> *E *aharnum at ocadu.ca <mailto://aharnum at ocadu.ca>
+>>>
+>>>
+>>>
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>>> To unsubscribe, change settings or access archives,
+>>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>>
+>>>
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>>> To unsubscribe, change settings or access archives,
+>>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>>
+>>>
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>>> To unsubscribe, change settings or access archives,
+>>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>>
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>>> To unsubscribe, change settings or access archives,
+>>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>>
+>>>
+>>>
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>>> To unsubscribe, change settings or access archives,
+>>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>>
+>>
+>>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160303/ffce5b52/attachment.html>
+
+From colinbdclark at gmail.com  Thu Mar  3 16:57:26 2016
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Thu, 3 Mar 2016 11:57:26 -0500
+Subject: Proposal: better intermediary means of managing external
+ front-end Javascript dependencies in Infusion-based projects using nom +
+ grunt
+In-Reply-To: <D2FDB8FB.4467%aharnum@ocadu.ca>
+References: <E285F9F1-FAFA-47D2-8639-4A7656DF2FCD@ocadu.ca>
+ <56D5E44C.4060605@colorado.edu>
+ <2B77524F-DE54-4868-B038-A0870FF24651@ocadu.ca>
+ <etPan.56d6ea51.b81b78e.393@gmail.com>
+ <BA024D4A-C1F4-49D7-9AAE-D406031FBC8D@ocadu.ca>
+ <CAE9TW9C6zuN-ALTCxmuTtAhekHxHQNhco4OwTZ0hEM=JZRqCzw@mail.gmail.com>
+ <CAE9TW9CZ2Bmdk9iQXrGW1kCYR8U73UKZ5w+XWVSNvTJ83O+B5g@mail.gmail.com>
+ <D2FDB8FB.4467%aharnum@ocadu.ca>
+Message-ID: <8E3E4BA5-4A2F-4BFE-84C5-FAB432393CBA@gmail.com>
+
+From my experience managing releases with Bower, it's no fun at all. Bower has no "repository" in which non-source artifacts can be stored like npm does. To the best of my knowledge, this means builds (i.e. concatenated and minified files) have to be stored in the source tree itself, causing a tremendous amount of commit and pull request noise. Even when built files are set to be versioned as binaries in git, they still appear in pull requests. It's not fun, and has led me to prepare to remove support for Bower in Flocking, osc.js, Bergson and my other libraries.
+
+Perhaps I'll find I've missed some blazingly obvious technique to avoid noisy directories like this, but I don't know of any other strategies aside from committing built files.
+
+https://github.com/colinbdclark/Flocking/tree/master/dist <https://github.com/colinbdclark/Flocking/tree/master/dist>
+
+Colin
+
+> On Mar 3, 2016, at 10:02 AM, Harnum, Alan <aharnum at ocadu.ca> wrote:
+> 
+> Hi Tony,
+> 
+> I believe there have been some specific concerns about Bower in the last several months raised by others ? I don?t have the full history on that but I think it?s part of the general debate in the Javascript community about Bower?s future, especially on these two issues:
+> a sense of turn in certain parts of the community against relying on Bower in favour of npm + additional tooling where necessary: https://gofore.com/stop-using-bower/ <https://gofore.com/stop-using-bower/>
+> a sense that Bower as a project may be hitting a wall in terms of contributors and becoming legacy: https://github.com/reactjs/redux/issues/944#issuecomment-154858804 <https://github.com/reactjs/redux/issues/944#issuecomment-154858804>
+> I don?t have enough experience with Bower (or front end dependency management in general) to claim a deep understanding ? whether this is really where the zeitgeist is going, or if this is one of those perpetual debates that occur in open source. 
+> 
+> Here?s the start of two conversations from the #fluid-work channel that may also be relevant to this discussion:
+> 
+> - https://botbot.me/freenode/fluid-work/2016-03-01/?msg=61306744&amp=&page=3 <https://botbot.me/freenode/fluid-work/2016-03-01/?msg=61306744&amp=&page=3>
+> - https://botbot.me/freenode/fluid-work/2016-03-02/?msg=61397389&page=2 <https://botbot.me/freenode/fluid-work/2016-03-02/?msg=61397389&page=2>
+> 
+> My sense of moving forward for my particular use case is that I?ll use straight npm + grunt (if necessary); that said, one of the many nice things about how we work as a community is being able to try different approaches to the same problem when the space is tumultuous or uncertain (as I feel JS front-end dependency management is, and perhaps always will be).
+> 
+> ALAN HARNUM
+> SENIOR INCLUSIVE DEVELOPER
+> INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+> 
+> E aharnum at ocadu.ca <mailto://aharnum at ocadu.ca>
+> OCAD UNIVERSITY
+> 100 McCaul Street, Toronto, Canada, M5T 1W1
+> www.ocadu.ca <http://ocadu.ca/> 
+> 
+> 
+> From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca <mailto:fluid-work-bounces at lists.idrc.ocad.ca>> on behalf of Tony Atkins <tony at raisingthefloor.org <mailto:tony at raisingthefloor.org>>
+> Date: Thursday, March 3, 2016 at 4:15 AM
+> To: "fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>" <fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>>
+> Subject: Re: Proposal: better intermediary means of managing external front-end Javascript dependencies in Infusion-based projects using nom + grunt
+> 
+> Hi, All:
+> 
+> I did a bit more research this morning.  There are a few libraries that will let you use node to tree through bower dependencies and produce a full list of full file paths.  Here are the two that seem closest to what we need:
+> 
+> https://github.com/ck86/main-bower-files <https://github.com/ck86/main-bower-files>
+> https://github.com/ksmithut/bower-files <https://github.com/ksmithut/bower-files>
+> 
+> The second has a lot more features and seems a bit more polished, but either would work well as the guts of the "modules" router I'm thinking of.  My idea is that the gpii-express-module router would use one of the above libraries to deliver a content bundle, as follows:
+> A request for /modules/that would return the default (javascript) content for the outermost package and its dependencies.
+> A request for /modules/that/:extension would return just the content matching an extension, for example, "css".
+> A request for /modules/:package would return the javascript content for a specific one of our dependencies.
+> A request for /modules/:package/:extension would return just the package content that matches the extension.
+> This could reduce all client-side dependencies to HTML like:
+> 
+> <script src="/modules/that"></script>
+> <link rel="stylesheet" href="/modules/that/css"></link>
+> 
+> If this seems crazy or misses glaring problems, please scream in the next few days.    Otherwise, I was thinking of prototyping this for my own next round of client-side coding on the UL as early as next week. I would write up the full specs for the router,  share that with the group, and shortly thereafter, build the module out at least enough to start exercising it in my tests.
+> 
+> To use this approach, we would need to create and maintain bower.json files for our packages.  I would also create a PR that adds a bower.json for infusion.
+> 
+> Cheers,
+> 
+> 
+> Tony
+>  
+> 
+> On Wed, Mar 2, 2016 at 9:26 PM, Tony Atkins <tony at raisingthefloor.org <mailto:tony at raisingthefloor.org>> wrote:
+> Hi, All:
+> 
+> At the risk of offering to address any particular problem with a hammer I happen to be familiar with, I was thinking about making a gpii-express router for something like this earlier.  I already commonly use a wrapper around the express "static" router to serve up content from node_modules, at least in most of my tests.  
+> 
+> Instead, we could make a router that handles /modules/:path, where /modules is a static prefix and :path is a string that can be resolved to a filesystem path using fluid.module.resolvePath, as in "%gpii-binder/src/js/binder.js".  That would mirror a lot of the recent server-side work I've done to migrate to using package-relative paths, and does at least simplify things.  This would mean we'd have the same number client-side includes, just with less brittle paths.  However, it's achievable with almost no work.
+> 
+> I've also considered making a router that was a bit smarter, that could deliver minified or otherwise compressed bundles with all client-side dependencies in a single go. To make that work, we'd need some way to represent the chain of dependencies.  
+> 
+> One way would be to add a new fluid.registerBundle top-level function that associates package names with arrays of resolvable paths.  Another would be to tree through the "main" elements in the bower.json files for each package and its dependencies.  Either strategy would allow us to use a single include, something like:
+> 
+> <script src="/modules/my-module"></script>
+> 
+> With either approach, we would ultimately deliver a single (optionally compressed) bundle with all the relevant content, complete with etags and other trimmings so that it can be cached properly.
+> 
+> Anyway, if that sounds somewhat non-crazy, I would be happy to set up a time with a vikingpad and GoToMeeting and sketch things out with anyone who's interested.
+> 
+> Cheers,
+> 
+> 
+> Tony
+>  
+> 
+> On Wed, Mar 2, 2016 at 3:22 PM, Harnum, Alan <aharnum at ocadu.ca <mailto:aharnum at ocadu.ca>> wrote:
+> Justin, that would be the case, yes - I?m not sure how I feel about that myself, looking at the size of the node_modules directory produced for the chartAuthoring repo by an ?npm install?. In the simplest case, we?d be serving a static site with a whole bunch of node_modules directories that aren?t necessary to its functioning in the clear.
+> 
+> I?ve been weighing the simplicity of this approach (which I like) vs. the added additional complexity (which is not huge, but is there) of having ?grunt copy:frontEndDependencies? or similar as a second build step for deploying the static build site or setting up for local development, and I think I?m on the side of having grunt in the mix. I worry about the potential security implications of having so many node_modules served in the clear, even statically.
+> 
+> What I mostly want is something to move forward with that doesn?t require investment in build tooling beyond npm and grunt, and is also straightforward to automate for deployment. 
+> 
+> Alan
+> 
+>> On Mar 2, 2016, at 8:27 AM, Justin Obara <obara.justin at gmail.com <mailto:obara.justin at gmail.com>> wrote:
+>> 
+>> Does this mean that for something like the build site, we?ll have to server the node_modules repo and/or run it through kettle?
+>> 
+>> Thanks
+>> Justin
+>> 
+>> 
+>> On March 1, 2016 at 2:11:20 PM, Harnum, Alan (aharnum at ocadu.ca <mailto:aharnum at ocadu.ca>) wrote:
+>> 
+>>> Antranig, I do like the idea of the basic use case being ?use the front-end packages in the node structure as far as possible? - this would work just fine for the Chart Authoring case or other cases where the goal is basically the production of a classic ?static? site. My sense is that the NPM folks are likely to produce some tooling in the short-medium around this, based on this post: http://blog.npmjs.org/post/101775448305/npm-and-front-end-packaging <http://blog.npmjs.org/post/101775448305/npm-and-front-end-packaging> - hence my desire not to wed ourselves too closely to any particular tooling.
+>>> 
+>>> The other use case that comes to mind right now is the production of ?widget? Javascript files (for lack of a better term) where the goal is to provide a single static Javascript file that can be used by a site to embed Infusion-based components (that might also include external dependencies like D3 or Flocking) without knowing anything about Infusion. This is the situation we?re in approaching the front-end components for the QI, which we want to be straightforwardly embeddable in the (currently Drupal-based, to my knowledge) Dev Space site or in other contexts. Issue at https://issues.gpii.net/browse/GPII-1583 <https://issues.gpii.net/browse/GPII-1583> has a bit more detail on this. 
+>>> 
+>>> Per that use case, I actually wasn?t aware of the Infusion module registration scheme (my knowledge on Infusion is pretty much front-end only at this point) , but this may be relevant to the work that Avtar and I are doing for the QI. Under that approach (if I?m understanding correctly), the QI service could handle the inclusion of any necessary external libraries into an overall JSONP-based payload for the client site after the initial dependency pull via npm. Make sense?
+>>> 
+>>> ALAN HARNUM
+>>> SENIOR INCLUSIVE DEVELOPER
+>>> INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+>>> 
+>>> E aharnum at ocadu.ca <mailto://aharnum at ocadu.ca>
+>>>> On Mar 1, 2016, at 1:49 PM, Antranig Basman <antranig.basman at colorado.edu <mailto:antranig.basman at colorado.edu>> wrote:
+>>>> 
+>>>> Cheers, Alan - this is a really important and strategic issue and I wanted to thank you for organising the discussion in such a clear way.
+>>>> 
+>>>> I think the basic plan here is highly desirable - to move towards npm infrastructure and package.json as our central solution for managing JS dependencies, and to use browserify when we need to build single-file distribution bundles.
+>>>> 
+>>>> I am wondering whether we can simplify the steps in the proposal yet further - that is, whether we can cut out the grunt tasks and ignore structure, and as far as possibly simply use the node modules in place where they are fetched using npm.
+>>>> 
+>>>> You may be aware that every Infusion-aware npm module now participates in its "module registration scheme" kicked off from fluid.module.register - http://docs.fluidproject.org/infusion/development/NodeAPI.html#fluid-module-register-name-basedir-modulerequire- <http://docs.fluidproject.org/infusion/development/NodeAPI.html#fluid-module-register-name-basedir-modulerequire-> - this makes it easy to resolve paths into foreign modules by simple expressions like "%flocking/src/stuff" etc.
+>>>> 
+>>>> Kettle's "static middleware" could host these directories using these symbolic references directly - or even automatically, if we add extra directives to package.json or elsewhere -
+>>>> https://github.com/amb26/kettle/tree/KETTLE-32#built-in-standard-middleware-bundled-with-kettle <https://github.com/amb26/kettle/tree/KETTLE-32#built-in-standard-middleware-bundled-with-kettle>
+>>>> 
+>>>> Other points in our future roadmap might include BRFS or something like it to bridge the gap between the view of static assets from the point of view of node and the browser - https://github.com/substack/brfs <https://github.com/substack/brfs> - or little things like "staticify" https://github.com/petehunt/staticify <https://github.com/petehunt/staticify> - of which there seem to be a dozen.
+>>>> 
+>>>> Does this make sense/fit in with the use cases and road map you imagine? I'm keen to have something that involves us in as little build faff and boilerplate as possible, based on the npm infrastructure but with as many of the affordances of bower as possible - what do you think? Are there some "hard core use cases" that we can't easily meet with the files in their "native position" inside node_modules directories?
+>>>> 
+>>>> Cheers,
+>>>> 
+>>>> Antranig
+>>>> 
+>>>> On 01/03/2016 18:33, Harnum, Alan wrote:
+>>>>> *Background*
+>>>>> *
+>>>>> *
+>>>>> The Chart Authoring Tool (https://github.com/fluid-project/chartAuthoring <https://github.com/fluid-project/chartAuthoring>) is built with Infusion, the D3
+>>>>> data visualization library, and the Flocking audio synthesis framework (created by the Fluid community's own
+>>>>> Colin Clark).
+>>>>> 
+>>>>> At the moment the non-Infusion dependencies are directly included as files in the project repository. This
+>>>>> is simple, but bad in various other ways in terms of keeping things up to date, keeping the repo clean, etc.
+>>>>> 
+>>>>> There has been an outstanding issue since last August to improve this situation
+>>>>> (https://issues.fluidproject.org/browse/FLOE-405?jql=text%20~%20%22bower%22 <https://issues.fluidproject.org/browse/FLOE-405?jql=text%20~%20%22bower%22>
+>>>>> <https://issues.fluidproject.org/browse/FLOE-405?jql=text <https://issues.fluidproject.org/browse/FLOE-405?jql=text> ~ "bower">).
+>>>>> 
+>>>>> Originally the thought was to use Bower, but Bower seems to be facing some challenges as a project
+>>>>> (https://www.reddit.com/r/javascript/comments/3th4v6/bower_vs_npm_3_frontend_package_management/ <https://www.reddit.com/r/javascript/comments/3th4v6/bower_vs_npm_3_frontend_package_management/>) and the
+>>>>> general direction of many other projects seems to be towards using straight npm (sometimes with a tool like
+>>>>> browserify) to manage front-end dependencies.
+>>>>> 
+>>>>> Infusion itself is moving in this direction as NPM becomes a more viable for front-end management, as
+>>>>> evidenced by this issue: https://issues.fluidproject.org/browse/FLUID-5745?jql=text%20~%20%22bower%22 <https://issues.fluidproject.org/browse/FLUID-5745?jql=text%20~%20%22bower%22>
+>>>>> <https://issues.fluidproject.org/browse/FLUID-5745?jql=text <https://issues.fluidproject.org/browse/FLUID-5745?jql=text> ~ "bower">
+>>>>> 
+>>>>> *My Immediate Goal / Challenge*
+>>>>> 
+>>>>> I'm starting work on front-end Infusion-based components for the GPII Quality Infrastructure where I would
+>>>>> like to be able to reuse some code from the Chart Authoring repo itself, so rather than replicate the
+>>>>> problem again I?d like to have an approach that does the following:
+>>>>> 
+>>>>> - works with the existing toolstack for builds (npm + grunt) without other tool dependencies such as
+>>>>> browserify, webpack, etc
+>>>>> - produces a suitable static ?package" for serving publicly, as is used currently by
+>>>>> http://build.fluidproject.org/ <http://build.fluidproject.org/>
+>>>>> - has minimal development overhead but improves the current situation
+>>>>> - can be replaced easily enough in the future when we align on a better means of managing front-end dependencies
+>>>>> 
+>>>>> *What I Propose*
+>>>>> *
+>>>>> *
+>>>>> Examples here are in the context of the Chart Authoring Tool project in my fork at
+>>>>> https://github.com/waharnum/chartAuthoring/blob/FLOE-405/ <https://github.com/waharnum/chartAuthoring/blob/FLOE-405/> but I?d like the general shape of this to be
+>>>>> applicable to other cases:
+>>>>> 
+>>>>> - front-end dependencies should be managed using NPM?s /package.json/ format and installed via a standard
+>>>>> ?npm install? (https://github.com/waharnum/chartAuthoring/blob/FLOE-405/package.json <https://github.com/waharnum/chartAuthoring/blob/FLOE-405/package.json>)
+>>>>> - one or more grunt tasks should then be used to copy these dependencies into an appropriate structure for
+>>>>> use by the front end project (https://github.com/waharnum/chartAuthoring/blob/FLOE-405/Gruntfile.js <https://github.com/waharnum/chartAuthoring/blob/FLOE-405/Gruntfile.js>)
+>>>>> - a .gitignore definition should be used to make sure this external dependency directory is not versioned
+>>>>> (https://github.com/waharnum/chartAuthoring/blob/FLOE-405/.gitignore <https://github.com/waharnum/chartAuthoring/blob/FLOE-405/.gitignore>)
+>>>>> 
+>>>>> Basically, a front-end project will pull in its dependencies via NPM and then distribute them as needed via
+>>>>> grunt to create the necessary ?product"; the specifics of this will depend on the particular project. We
+>>>>> already use both npm and grunt in other contexts, they?re familiar to us, and they avoid the need (which we
+>>>>> have, but longer term) to adopt a specific additional piece of tooling for front-end dependency management,
+>>>>> which is a space that seems in heavy churn right now in the Javascript community.
+>>>>> 
+>>>>> We talked about this approach briefly at the Floe planning meeting yesterday and people seemed receptive,
+>>>>> but the broader community should weigh in and give their opinion.
+>>>>> 
+>>>>> *Questions*
+>>>>> *
+>>>>> *
+>>>>> 1) Do we feel OK with this approach to front-end dependency management in the short term?
+>>>>> 2) If we don?t feel OK about it, what should we do instead?
+>>>>> 
+>>>>> *ALAN HARNUM*
+>>>>> SENIOR INCLUSIVE DEVELOPER
+>>>>> INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+>>>>> 
+>>>>> *E *aharnum at ocadu.ca <mailto:aharnum at ocadu.ca> <mailto://aharnum at ocadu.ca <mailto:aharnum at ocadu.ca>>
+>>>>> 
+>>>>> 
+>>>>> 
+>>>>> _______________________________________________________
+>>>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+>>>>> To unsubscribe, change settings or access archives,
+>>>>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+>>>>> 
+>>>> 
+>>>> _______________________________________________________
+>>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+>>>> To unsubscribe, change settings or access archives,
+>>>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+>>> 
+>>> _______________________________________________________ 
+>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca> 
+>>> To unsubscribe, change settings or access archives, 
+>>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>_______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+> 
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160303/b3d6ab69/attachment.html>
+
+From tony at raisingthefloor.org  Thu Mar  3 20:24:47 2016
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Thu, 3 Mar 2016 21:24:47 +0100
+Subject: Proposal: better intermediary means of managing external
+ front-end Javascript dependencies in Infusion-based projects using nom + grunt
+In-Reply-To: <8E3E4BA5-4A2F-4BFE-84C5-FAB432393CBA@gmail.com>
+References: <E285F9F1-FAFA-47D2-8639-4A7656DF2FCD@ocadu.ca>
+ <56D5E44C.4060605@colorado.edu>
+ <2B77524F-DE54-4868-B038-A0870FF24651@ocadu.ca>
+ <etPan.56d6ea51.b81b78e.393@gmail.com>
+ <BA024D4A-C1F4-49D7-9AAE-D406031FBC8D@ocadu.ca>
+ <CAE9TW9C6zuN-ALTCxmuTtAhekHxHQNhco4OwTZ0hEM=JZRqCzw@mail.gmail.com>
+ <CAE9TW9CZ2Bmdk9iQXrGW1kCYR8U73UKZ5w+XWVSNvTJ83O+B5g@mail.gmail.com>
+ <D2FDB8FB.4467%aharnum@ocadu.ca>
+ <8E3E4BA5-4A2F-4BFE-84C5-FAB432393CBA@gmail.com>
+Message-ID: <CAE9TW9DDr_vgRux0VDpy2FhTZYV7baaxBscYE1oLA6TtS8zRUQ@mail.gmail.com>
+
+Hi, All:
+
+I did a bit more reading, looking through the configuration of the
+client-side packages that my own work depends on, including big players
+like jQuery itself.  Some are moving towards jspm <http://jspm.io/>, others
+provide bower.json files, some point directly to the client-side content
+using the main block in package.json.
+
+Although we can't support every possible package management strategy, it
+seems like we can use npm to describe and download our dependencies and
+work from there.
+
+Once we have package content, I am thinking of supporting four methods to
+determine client-side deps, listed in order of which will trump if more
+than one is found:
+
+   1. Our own declarative structure that defines package-relative paths to
+   client-side dependencies, keyed by npm package name.
+   2. jspm instructions in the package.json file.
+   3. The "main" block in the bower.json file.
+   4. The "main" block in the package.json itself.
+
+This puts us in the position of only maintaining lists of client deps for
+packages that do not include usable details on which client-side content to
+use.
+
+This leaves the problem of multiple versions.  I'm assuming we'd need to
+follow something simple like "newest wins" by default and provide some
+mechanism for overriding this in the declarative structure of our overrides
+(see point 1 above).
+
+Anyway, it's a complex problem, but I can see at least enough options to
+make it worth spiking a first pass at something.  I'll let the conversation
+simmer for a bit longer though.  Please keep the ideas and feedback coming.
+
+Cheers,
+
+
+Tony
+
+
+On Thu, Mar 3, 2016 at 5:57 PM, Colin Clark <colinbdclark at gmail.com> wrote:
+
+> From my experience managing releases with Bower, it's no fun at all. Bower
+> has no "repository" in which non-source artifacts can be stored like npm
+> does. To the best of my knowledge, this means builds (i.e. concatenated and
+> minified files) have to be stored in the source tree itself, causing a
+> tremendous amount of commit and pull request noise. Even when built files
+> are set to be versioned as binaries in git, they still appear in pull
+> requests. It's not fun, and has led me to prepare to remove support for
+> Bower in Flocking, osc.js, Bergson and my other libraries.
+>
+> Perhaps I'll find I've missed some blazingly obvious technique to avoid
+> noisy directories like this, but I don't know of any other strategies aside
+> from committing built files.
+>
+> https://github.com/colinbdclark/Flocking/tree/master/dist
+>
+> Colin
+>
+>
+> On Mar 3, 2016, at 10:02 AM, Harnum, Alan <aharnum at ocadu.ca> wrote:
+>
+> Hi Tony,
+>
+> I believe there have been some specific concerns about Bower in the last
+> several months raised by others ? I don?t have the full history on that but
+> I think it?s part of the general debate in the Javascript community about
+> Bower?s future, especially on these two issues:
+>
+>    - a sense of turn in certain parts of the community against relying on
+>    Bower in favour of npm + additional tooling where necessary:
+>    https://gofore.com/stop-using-bower/
+>    - a sense that Bower as a project may be hitting a wall in terms of
+>    contributors and becoming legacy:
+>    https://github.com/reactjs/redux/issues/944#issuecomment-154858804
+>
+> I don?t have enough experience with Bower (or front end dependency
+> management in general) to claim a deep understanding ? whether this is
+> really where the zeitgeist is going, or if this is one of those perpetual
+> debates that occur in open source.
+>
+> Here?s the start of two conversations from the #fluid-work channel that
+> may also be relevant to this discussion:
+>
+> -
+> https://botbot.me/freenode/fluid-work/2016-03-01/?msg=61306744&amp=&page=3
+> - https://botbot.me/freenode/fluid-work/2016-03-02/?msg=61397389&page=2
+>
+> My sense of moving forward for my particular use case is that I?ll use
+> straight npm + grunt (if necessary); that said, one of the many nice things
+> about how we work as a community is being able to try different approaches
+> to the same problem when the space is tumultuous or uncertain (as I feel JS
+> front-end dependency management is, and perhaps always will be).
+>
+> *ALAN HARNUM*
+> SENIOR INCLUSIVE DEVELOPER
+> INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+>
+> *E *aharnum at ocadu.ca <//aharnum at ocadu.ca>
+>
+> *OCAD UNIVERSITY*
+> 100 McCaul Street, Toronto, Canada, M5T 1W1
+> www.ocadu.ca <http://ocadu.ca/>
+>
+> From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> on behalf of
+> Tony Atkins <tony at raisingthefloor.org>
+> Date: Thursday, March 3, 2016 at 4:15 AM
+> To: "fluid-work at lists.idrc.ocad.ca" <fluid-work at lists.idrc.ocad.ca>
+> Subject: Re: Proposal: better intermediary means of managing external
+> front-end Javascript dependencies in Infusion-based projects using nom +
+> grunt
+>
+> Hi, All:
+>
+> I did a bit more research this morning.  There are a few libraries that
+> will let you use node to tree through bower dependencies and produce a full
+> list of full file paths.  Here are the two that seem closest to what we
+> need:
+>
+> https://github.com/ck86/main-bower-files
+> https://github.com/ksmithut/bower-files
+>
+> The second has a lot more features and seems a bit more polished, but
+> either would work well as the guts of the "modules" router I'm thinking
+> of.  My idea is that the *gpii-express-module* router would use one of
+> the above libraries to deliver a content bundle, as follows:
+>
+>    1. A request for */modules/that* would return the default (javascript)
+>    content for the outermost package and its dependencies.
+>    2. A request for */modules/that/:extension* would return just the
+>    content matching an extension, for example, "css".
+>    3. A request for */modules/:package *would return the javascript
+>    content for a specific one of our dependencies.
+>    4. A request for */modules/:package/:extension* would return just the
+>    package content that matches the extension.
+>
+> This could reduce all client-side dependencies to HTML like:
+>
+> <script src="/modules/that"></script>
+>> <link rel="stylesheet" href="/modules/that/css"></link>
+>
+>
+> If this seems crazy or misses glaring problems, please scream in the next
+> few days.    Otherwise, I was thinking of prototyping this for my own next
+> round of client-side coding on the UL as early as next week. I would write
+> up the full specs for the router, share that with the group, and shortly
+> thereafter, build the module out at least enough to start exercising it in
+> my tests.
+>
+> To use this approach, we would need to create and maintain bower.json
+> files for our packages.  I would also create a PR that adds a bower.json
+> for infusion.
+>
+> Cheers,
+>
+>
+> Tony
+>
+>
+> On Wed, Mar 2, 2016 at 9:26 PM, Tony Atkins <tony at raisingthefloor.org>
+> wrote:
+>
+>> Hi, All:
+>>
+>> At the risk of offering to address any particular problem with a hammer I
+>> happen to be familiar with, I was thinking about making a gpii-express
+>> router for something like this earlier.  I already commonly use a wrapper
+>> around the express "static" router to serve up content from node_modules,
+>> at least in most of my tests.
+>>
+>> Instead, we could make a router that handles /modules/:path, where
+>> /modules is a static prefix and :path is a string that can be resolved to a
+>> filesystem path using fluid.module.resolvePath, as in
+>> "%gpii-binder/src/js/binder.js".  That would mirror a lot of the recent
+>> server-side work I've done to migrate to using package-relative paths, and
+>> does at least simplify things.  This would mean we'd have the same number
+>> client-side includes, just with less brittle paths.  However, it's
+>> achievable with almost no work.
+>>
+>> I've also considered making a router that was a bit smarter, that could
+>> deliver minified or otherwise compressed bundles with all client-side
+>> dependencies in a single go. To make that work, we'd need some way to
+>> represent the chain of dependencies.
+>>
+>> One way would be to add a new fluid.registerBundle top-level function
+>> that associates package names with arrays of resolvable paths.  Another
+>> would be to tree through the "main" elements in the bower.json files for
+>> each package and its dependencies.  Either strategy would allow us to use a
+>> single include, something like:
+>>
+>> <script src="/modules/my-module"></script>
+>>
+>> With either approach, we would ultimately deliver a single (optionally
+>> compressed) bundle with all the relevant content, complete with etags and
+>> other trimmings so that it can be cached properly.
+>>
+>> Anyway, if that sounds somewhat non-crazy, I would be happy to set up a
+>> time with a vikingpad and GoToMeeting and sketch things out with anyone
+>> who's interested.
+>>
+>> Cheers,
+>>
+>>
+>> Tony
+>>
+>>
+>> On Wed, Mar 2, 2016 at 3:22 PM, Harnum, Alan <aharnum at ocadu.ca> wrote:
+>>
+>>> Justin, that would be the case, yes - I?m not sure how I feel about that
+>>> myself, looking at the size of the node_modules directory produced for the
+>>> chartAuthoring repo by an ?npm install?. In the simplest case, we?d be
+>>> serving a static site with a whole bunch of node_modules directories that
+>>> aren?t necessary to its functioning in the clear.
+>>>
+>>> I?ve been weighing the simplicity of this approach (which I like) vs.
+>>> the added additional complexity (which is not huge, but is there) of having
+>>> ?grunt copy:frontEndDependencies? or similar as a second build step for
+>>> deploying the static build site or setting up for local development, and I
+>>> think I?m on the side of having grunt in the mix. I worry about the
+>>> potential security implications of having so many node_modules served in
+>>> the clear, even statically.
+>>>
+>>> What I mostly want is something to move forward with that doesn?t
+>>> require investment in build tooling beyond npm and grunt, and is also
+>>> straightforward to automate for deployment.
+>>>
+>>> Alan
+>>>
+>>> On Mar 2, 2016, at 8:27 AM, Justin Obara <obara.justin at gmail.com> wrote:
+>>>
+>>> Does this mean that for something like the build site, we?ll have to
+>>> server the node_modules repo and/or run it through kettle?
+>>>
+>>> Thanks
+>>> Justin
+>>>
+>>>
+>>> On March 1, 2016 at 2:11:20 PM, Harnum, Alan (aharnum at ocadu.ca) wrote:
+>>>
+>>> Antranig, I do like the idea of the basic use case being ?use the
+>>> front-end packages in the node structure as far as possible? - this would
+>>> work just fine for the Chart Authoring case or other cases where the goal
+>>> is basically the production of a classic ?static? site. My sense is that
+>>> the NPM folks are likely to produce some tooling in the short-medium around
+>>> this, based on this post:
+>>> http://blog.npmjs.org/post/101775448305/npm-and-front-end-packaging -
+>>> hence my desire not to wed ourselves too closely to any particular tooling.
+>>>
+>>> The other use case that comes to mind right now is the production of
+>>> ?widget? Javascript files (for lack of a better term) where the goal is to
+>>> provide a single static Javascript file that can be used by a site to embed
+>>> Infusion-based components (that might also include external dependencies
+>>> like D3 or Flocking) without knowing anything about Infusion. This is the
+>>> situation we?re in approaching the front-end components for the QI, which
+>>> we want to be straightforwardly embeddable in the (currently Drupal-based,
+>>> to my knowledge) Dev Space site or in other contexts. Issue at
+>>> https://issues.gpii.net/browse/GPII-1583 has a bit more detail on this.
+>>>
+>>> Per that use case, I actually wasn?t aware of the Infusion module
+>>> registration scheme (my knowledge on Infusion is pretty much front-end only
+>>> at this point) , but this may be relevant to the work that Avtar and I are
+>>> doing for the QI. Under that approach (if I?m understanding correctly), the
+>>> QI service could handle the inclusion of any necessary external libraries
+>>> into an overall JSONP-based payload for the client site after the initial
+>>> dependency pull via npm. Make sense?
+>>>
+>>> *ALAN HARNUM*
+>>> SENIOR INCLUSIVE DEVELOPER
+>>> INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+>>>
+>>> *E *aharnum at ocadu.ca <//aharnum at ocadu.ca>
+>>>
+>>> On Mar 1, 2016, at 1:49 PM, Antranig Basman <
+>>> antranig.basman at colorado.edu> wrote:
+>>>
+>>> Cheers, Alan - this is a really important and strategic issue and I
+>>> wanted to thank you for organising the discussion in such a clear way.
+>>>
+>>> I think the basic plan here is highly desirable - to move towards npm
+>>> infrastructure and package.json as our central solution for managing JS
+>>> dependencies, and to use browserify when we need to build single-file
+>>> distribution bundles.
+>>>
+>>> I am wondering whether we can simplify the steps in the proposal yet
+>>> further - that is, whether we can cut out the grunt tasks and ignore
+>>> structure, and as far as possibly simply use the node modules in place
+>>> where they are fetched using npm.
+>>>
+>>> You may be aware that every Infusion-aware npm module now participates
+>>> in its "module registration scheme" kicked off from fluid.module.register -
+>>>
+>>> http://docs.fluidproject.org/infusion/development/NodeAPI.html#fluid-module-register-name-basedir-modulerequire-
+>>>  - this makes it easy to resolve paths into foreign modules by simple
+>>> expressions like "%flocking/src/stuff" etc.
+>>>
+>>> Kettle's "static middleware" could host these directories using these
+>>> symbolic references directly - or even automatically, if we add extra
+>>> directives to package.json or elsewhere -
+>>>
+>>> https://github.com/amb26/kettle/tree/KETTLE-32#built-in-standard-middleware-bundled-with-kettle
+>>>
+>>> Other points in our future roadmap might include BRFS or something like
+>>> it to bridge the gap between the view of static assets from the point of
+>>> view of node and the browser - https://github.com/substack/brfs - or
+>>> little things like "staticify" https://github.com/petehunt/staticify -
+>>> of which there seem to be a dozen.
+>>>
+>>> Does this make sense/fit in with the use cases and road map you imagine?
+>>> I'm keen to have something that involves us in as little build faff and
+>>> boilerplate as possible, based on the npm infrastructure but with as many
+>>> of the affordances of bower as possible - what do you think? Are there some
+>>> "hard core use cases" that we can't easily meet with the files in their
+>>> "native position" inside node_modules directories?
+>>>
+>>> Cheers,
+>>>
+>>> Antranig
+>>>
+>>> On 01/03/2016 18:33, Harnum, Alan wrote:
+>>>
+>>> *Background*
+>>> *
+>>> *
+>>> The Chart Authoring Tool (
+>>> https://github.com/fluid-project/chartAuthoring) is built with
+>>> Infusion, the D3
+>>> data visualization library, and the Flocking audio synthesis framework
+>>> (created by the Fluid community's own
+>>> Colin Clark).
+>>>
+>>> At the moment the non-Infusion dependencies are directly included as
+>>> files in the project repository. This
+>>> is simple, but bad in various other ways in terms of keeping things up
+>>> to date, keeping the repo clean, etc.
+>>>
+>>> There has been an outstanding issue since last August to improve this
+>>> situation
+>>> (
+>>> https://issues.fluidproject.org/browse/FLOE-405?jql=text%20~%20%22bower%22
+>>> <https://issues.fluidproject.org/browse/FLOE-405?jql=text ~ "bower">).
+>>>
+>>> Originally the thought was to use Bower, but Bower seems to be facing
+>>> some challenges as a project
+>>> (
+>>> https://www.reddit.com/r/javascript/comments/3th4v6/bower_vs_npm_3_frontend_package_management/)
+>>> and the
+>>> general direction of many other projects seems to be towards using
+>>> straight npm (sometimes with a tool like
+>>> browserify) to manage front-end dependencies.
+>>>
+>>> Infusion itself is moving in this direction as NPM becomes a more viable
+>>> for front-end management, as
+>>> evidenced by this issue:
+>>> https://issues.fluidproject.org/browse/FLUID-5745?jql=text%20~%20%22bower%22
+>>> <https://issues.fluidproject.org/browse/FLUID-5745?jql=text ~ "bower">
+>>>
+>>> *My Immediate Goal / Challenge*
+>>>
+>>> I'm starting work on front-end Infusion-based components for the GPII
+>>> Quality Infrastructure where I would
+>>> like to be able to reuse some code from the Chart Authoring repo itself,
+>>> so rather than replicate the
+>>> problem again I?d like to have an approach that does the following:
+>>>
+>>> - works with the existing toolstack for builds (npm + grunt) without
+>>> other tool dependencies such as
+>>> browserify, webpack, etc
+>>> - produces a suitable static ?package" for serving publicly, as is used
+>>> currently by
+>>> http://build.fluidproject.org/
+>>> - has minimal development overhead but improves the current situation
+>>> - can be replaced easily enough in the future when we align on a better
+>>> means of managing front-end dependencies
+>>>
+>>> *What I Propose*
+>>> *
+>>> *
+>>> Examples here are in the context of the Chart Authoring Tool project in
+>>> my fork at
+>>> https://github.com/waharnum/chartAuthoring/blob/FLOE-405/ but I?d like
+>>> the general shape of this to be
+>>> applicable to other cases:
+>>>
+>>> - front-end dependencies should be managed using NPM?s /package.json/
+>>> format and installed via a standard
+>>> ?npm install? (
+>>> https://github.com/waharnum/chartAuthoring/blob/FLOE-405/package.json)
+>>> - one or more grunt tasks should then be used to copy these dependencies
+>>> into an appropriate structure for
+>>> use by the front end project (
+>>> https://github.com/waharnum/chartAuthoring/blob/FLOE-405/Gruntfile.js)
+>>> - a .gitignore definition should be used to make sure this external
+>>> dependency directory is not versioned
+>>> (https://github.com/waharnum/chartAuthoring/blob/FLOE-405/.gitignore)
+>>>
+>>> Basically, a front-end project will pull in its dependencies via NPM and
+>>> then distribute them as needed via
+>>> grunt to create the necessary ?product"; the specifics of this will
+>>> depend on the particular project. We
+>>> already use both npm and grunt in other contexts, they?re familiar to
+>>> us, and they avoid the need (which we
+>>> have, but longer term) to adopt a specific additional piece of tooling
+>>> for front-end dependency management,
+>>> which is a space that seems in heavy churn right now in the Javascript
+>>> community.
+>>>
+>>> We talked about this approach briefly at the Floe planning meeting
+>>> yesterday and people seemed receptive,
+>>> but the broader community should weigh in and give their opinion.
+>>>
+>>> *Questions*
+>>> *
+>>> *
+>>> 1) Do we feel OK with this approach to front-end dependency management
+>>> in the short term?
+>>> 2) If we don?t feel OK about it, what should we do instead?
+>>>
+>>> *ALAN HARNUM*
+>>> SENIOR INCLUSIVE DEVELOPER
+>>> INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+>>>
+>>> *E *aharnum at ocadu.ca <mailto://aharnum at ocadu.ca>
+>>>
+>>>
+>>>
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>>> To unsubscribe, change settings or access archives,
+>>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>>
+>>>
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>>> To unsubscribe, change settings or access archives,
+>>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>>
+>>>
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>>> To unsubscribe, change settings or access archives,
+>>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>>
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>>> To unsubscribe, change settings or access archives,
+>>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>>
+>>>
+>>>
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>>> To unsubscribe, change settings or access archives,
+>>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>>
+>>
+>>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160303/82793994/attachment.html>
+
+From smit.patwa at gmail.com  Sat Mar  5 16:08:54 2016
+From: smit.patwa at gmail.com (smit patwa)
+Date: Sat, 5 Mar 2016 21:38:54 +0530
+Subject: GSOC 2016
+Message-ID: <CAJBLK4Via7EBZCPKZ-PAn0SafYrhLkh0vQaE3KBrVOzANEodvQ@mail.gmail.com>
+
+Hi All,
+ I am Smit Patwa pursuing BE(Hons) Computer Science at Birla Institute of
+Technology and Science, Pilani (BITS Pilani,India) .
+
+My skill set are: javascript, jQuery, html, css, bootstrap, c, java, ssh,
+git (used:github, bitbucket) and know basics of python, django, photoshop,
+inkscape
+
+I am into working with web apps for about 2 years now.
+I have worked in the core web development team of my college and some of my
+recent work include:
+bits-apogee.org
+bits-apogee.org/2016/intro
+bits-apogee.org/lacuna
+bits-apogee.org/2016/revengg
+This project code is on github :
+https://github.com/dvm-bitspilani/apogee-2016
+
+Other than this my other previous semester are:
+bits-oasis.org
+bits-oasis.org/2015intro/
+bits-oasis.org/photog
+and many other small project related with web.
+
+I am interested in your "Responsive Music UI Controls and Implement User
+Interface / Learner Options Responsive Design" Ideas
+I have read the description about this ideas in your GSOC idea page
+https://wiki.fluidproject.org/display/fluid/Google+Summer+of+Code+2016+with+the+Fluid+Project
+Just a few thing I want to know about it:
+Do we need to work on some existing project or do we have to build a
+completely new ui?
+Is there any GSOC specific task that you give us to work on now?
+
+Please guide me on what to do next.
+
+Regards,
+
+*Smit Patwa,*
+Undergraduate,  B.E.(Hons) *Computer Science*,
+*Birla Institute of Technology & Science,* Pilani
+Pilani Campus
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160305/4dd26863/attachment.html>
+
+From colinbdclark at gmail.com  Sun Mar  6 17:10:20 2016
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Sun, 6 Mar 2016 12:10:20 -0500
+Subject: GSOC 2016
+In-Reply-To: <CAJBLK4Via7EBZCPKZ-PAn0SafYrhLkh0vQaE3KBrVOzANEodvQ@mail.gmail.com>
+References: <CAJBLK4Via7EBZCPKZ-PAn0SafYrhLkh0vQaE3KBrVOzANEodvQ@mail.gmail.com>
+Message-ID: <53FE3356-5BA2-4FAF-B333-019CB71CFC2F@gmail.com>
+
+Hi Smit,
+
+Thanks for introducing yourself. Welcome to the community!
+
+> On Mar 5, 2016, at 11:08 AM, smit patwa <smit.patwa at gmail.com> wrote:
+> 
+> I am interested in your "Responsive Music UI Controls and Implement User Interface / Learner Options Responsive Design" Ideas
+> I have read the description about this ideas in your GSOC idea page
+> https://wiki.fluidproject.org/display/fluid/Google+Summer+of+Code+2016+with+the+Fluid+Project <https://wiki.fluidproject.org/display/fluid/Google+Summer+of+Code+2016+with+the+Fluid+Project>
+> Just a few thing I want to know about it:
+> Do we need to work on some existing project or do we have to build a completely new ui?
+> Is there any GSOC specific task that you give us to work on now?
+
+In terms of your first question, the Responsive Music UI Controls project involves building new user interfaces. If there are existing libraries that you think will be helpful in the process, those are worth considering.
+
+As for tasks, I think the biggest thing to start on now is to think through what kinds of things you'll do as part of the project--what some of your milestones and deliverables will be. For example, what kinds of UI controls will you create? How, specifically, will they be different from the other types of libraries you've encountered? How many of them do you anticipate implementing in the time you have allocated? How will you test them? And so on. Answers to these questions will then be part of your application for the project.
+
+Best,
+
+Colin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160306/129e344c/attachment.html>
+
+From obara.justin at gmail.com  Wed Mar  9 15:18:41 2016
+From: obara.justin at gmail.com (Justin Obara)
+Date: Wed, 9 Mar 2016 10:18:41 -0500
+Subject: Infusion 2.0 blockers
+In-Reply-To: <CAG0oyYJqHMxPHKJK2wFEUFk5b4vJPCVZQ1uruCh_C=GTxB_w0w@mail.gmail.com>
+References: <CAG0oyYJqHMxPHKJK2wFEUFk5b4vJPCVZQ1uruCh_C=GTxB_w0w@mail.gmail.com>
+Message-ID: <etPan.56e03ed1.2e9b19ea.167@gmail.com>
+
+Updating the list of 2.0 blockers.
+
+JIRA Issues
+
+FLUID-5872: Tooltip tests do not compete in Safari
+FLUID-5689: Pager demo tooltips out of sync with table
+FLUID-5661: Improve documentation of PrefsEditorLoader
+FLUID-5415: keyboard a11y demo is silent NVDA
+FLUID-5370: Clean up backwards compatibility code for status messages
+FLUID-5361: Model listeners notified by model relay applier do not respect listener priorities
+FLUID-5209: ensure that listeners in the preference framework are properly namespaces
+FLUID-4016: Investigate and possibly remove ?stylisticOffset? from reorderer options
+On March 2, 2016 at 10:12:34 AM, Justin Obara (obara.justin at gmail.com) wrote:
+
+
+Yesterday Michelle and I looked over open issues in JIRA and identified a list of the blockers that we wish to be addressed for the Infusion 2.0 release. Some of these were discovered during our initial release testing (See:?Infusion 2.0 release testing thread), others have been around for longer.
+
+Did we miss anything??
+
+JIRA Issues?
+
+FLUID-5821: that.locate should return an empty element if the selector cannot be found?
+FLUID-5689: Pager demo tooltips our of sync with the table
+FLUID-5415: keyboard a11y demo is silent in NVDA
+FLUID-5370: Clean up backwards compatibility code for status messages
+FLUID-5361: Model Listeners notified by model relay applier do not respect listener priorities
+FLUID-5209: ensure that listeners in the preference framework are properly?namespaces
+FLUID-4016: Investigate and possibly remove ?stylisticOffset? from reorderer options
+FLUID-3797: Remove deprecated callbacks from process component
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160309/8fd04122/attachment.html>
+
+From obara.justin at gmail.com  Thu Mar 10 17:51:44 2016
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 10 Mar 2016 18:51:44 +0100
+Subject: Community Meeting (March 16) - Community Onboarding
+Message-ID: <CAG0oyYLVLSt5CGag_apnvwaHoQuUA3YCBWZa8c7poNEQ2DWf2A@mail.gmail.com>
+
+At the upcoming community meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> (March
+16) we will have a discussion about how to facilitate onboarding into the
+community. Please come with examples, anecdotes, and etc of good practices
+for this that you have seen in other communities. Also think about your own
+experience joining the community or bringing others in, and reflect on what
+did and didn?t work.
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160310/c0b80e34/attachment.html>
+
+From obara.justin at gmail.com  Fri Mar 18 15:45:01 2016
+From: obara.justin at gmail.com (Justin Obara)
+Date: Fri, 18 Mar 2016 11:45:01 -0400
+Subject: Community Meeting (March 16) - Community Onboarding
+In-Reply-To: <CAG0oyYLVLSt5CGag_apnvwaHoQuUA3YCBWZa8c7poNEQ2DWf2A@mail.gmail.com>
+References: <CAG0oyYLVLSt5CGag_apnvwaHoQuUA3YCBWZa8c7poNEQ2DWf2A@mail.gmail.com>
+Message-ID: <etPan.56ec227d.5fcce2a0.272@gmail.com>
+
+Github has posed a ?Creating a new contributor on-ramp? blog post yesterday. The entire post is worth a read, and is likely things we have already discussed in our onboarding meeting and in discussion about our online presence. The thing that struck me the most was the six steps that a user usually takes when progressing into a project. Discover, Setup tools, Learn skills, Identify tasks, Get help, and Feel appreciated. These are all areas for which we have information, but as was mentioned in the meeting, they are not always easy to find. I really like the graphic they have in this post, and feel like we could make an awesome community portal along the lines of this, hood.ie?and etc. ?
+
+Thanks
+Justin
+
+
+On March 10, 2016 at 12:51:44 PM, Justin Obara (obara.justin at gmail.com) wrote:
+
+
+At the upcoming?community meeting?(March 16)?we will have a discussion about how to facilitate onboarding into the community. Please come with examples, anecdotes, and etc of good practices for this that you have seen in other communities. Also think about your own experience joining the community or bringing others in, and reflect on what did and didn?t work.
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160318/124f9f6b/attachment.html>
+
+From obara.justin at gmail.com  Mon Mar 21 12:47:40 2016
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 21 Mar 2016 08:47:40 -0400
+Subject: Community Meeting (March 16) - Community Onboarding
+In-Reply-To: <CABUusXc1RRFgY=TTpnKR=VgyTqfa7BVdxuZYJF3NQsR+GvSpoA@mail.gmail.com>
+References: <CAG0oyYLVLSt5CGag_apnvwaHoQuUA3YCBWZa8c7poNEQ2DWf2A@mail.gmail.com>
+ <etPan.56ec227d.5fcce2a0.272@gmail.com>
+ <CABUusXc1RRFgY=TTpnKR=VgyTqfa7BVdxuZYJF3NQsR+GvSpoA@mail.gmail.com>
+ <CABUusXc1RRFgY=TTpnKR=VgyTqfa7BVdxuZYJF3NQsR+GvSpoA@mail.gmail.com>
+Message-ID: <etPan.56efed6c.4a18eb08.151@gmail.com>
+
+Hi Taliesin,
+
+Thanks for your feedback, I left some comments below.
+
+Thanks
+Justin
+
+
+On March 20, 2016 at 1:50:00 PM, Taliesin Love Smith (ts14hh at student.ocadu.ca) wrote:
+
+Hi Justin,
+Great article about on-ramping. I agree the 6 steps look like a good recipe for getting people involved and helping them stay involved.?
+
+Sorry I missed the Community Meeting on this topic.
+Just wondering if the topic of on-ramping inclusive design students came up?
+We sort of talked more generally about onboarding with some specifics about GSoC students. I don?t believe that the Inclusive design students came up as a specific point. If you have more thoughts on this, please feel free to let us know.?
+
+
+
+I think the Community Meeting is such a valuable platform for making connections, especially in the first year of the program.
+
+I've only come to a few meetings, but I've enjoyed them, and would like to join in more often.
+Thanks, glad you?ve enjoyed them. Hope you can make it to more. They are open so feel free to come whenever you like. Also, it would be good to have the Inclusive Design students leading community meetings from time-to-time.
+
+
+
+I like your idea of organizing all the intro documents, so it is more clear how to get involved.
+
+Personally, I find the Fluid and Floe projects are quite big. A newcomer doesn't necessarily make all the connections. The projects are big enough that a person can get overwhelmed even at the Discovery step :-) Easing the process from Discovery to Setup Tools would be awesome!
+I?m not sure if you saw the?notes, but this seems to be a theme. It?s something we?d really like to address. We have some concrete first steps listed in the notes, but those probably won?t fully address the issue of ?how do all the projects relate?. It?s something that we?re still working through and have had some ideas about.
+
+
+
+It's kind of like basic accessibility. First you need access, then once you have some access you can start to figure how to engage and hopefully eventually contribute.
+One of our former designers, James Yoon, once described the stages to me as functional -> usable -> desirable.?
+
+
+
+Taliesin
+
+
+
+
+On Fri, Mar 18, 2016 at 1:15 PM, Justin Obara?<obara.justin at gmail.com>?wrote:
+Github has posed a ?Creating a new contributor on-ramp? blog post yesterday. The entire post is worth a read, and is likely things we have already discussed in our onboarding meeting and in discussion about our online presence. The thing that struck me the most was the six steps that a user usually takes when progressing into a project. Discover, Setup tools, Learn skills, Identify tasks, Get help, and Feel appreciated. These are all areas for which we have information, but as was mentioned in the meeting, they are not always easy to find. I really like the graphic they have in this post, and feel like we could make an awesome community portal along the lines of this,?hood.ie?and etc. ?
+
+Thanks
+Justin
+
+
+On March 10, 2016 at 12:51:44 PM, Justin Obara (obara.justin at gmail.com) wrote:
+
+
+At the upcoming?community meeting?(March 16)?we will have a discussion about how to facilitate onboarding into the community. Please come with examples, anecdotes, and etc of good practices for this that you have seen in other communities. Also think about your own experience joining the community or bringing others in, and reflect on what did and didn?t work.
+
+Thanks
+Justin
+
+_______________________________________________________
+fluid-work mailing list -?fluid-work at lists.idrc.ocad.ca
+To unsubscribe, change settings or access archives,
+see?http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160321/b47505db/attachment.html>
+
+From ts14hh at student.ocadu.ca  Mon Mar 21 14:09:27 2016
+From: ts14hh at student.ocadu.ca (Taliesin Love Smith)
+Date: Mon, 21 Mar 2016 11:39:27 -0230
+Subject: Community Meeting (March 16) - Community Onboarding
+In-Reply-To: <etPan.56efed6c.4a18eb08.151@gmail.com>
+References: <CAG0oyYLVLSt5CGag_apnvwaHoQuUA3YCBWZa8c7poNEQ2DWf2A@mail.gmail.com>
+ <etPan.56ec227d.5fcce2a0.272@gmail.com>
+ <CABUusXc1RRFgY=TTpnKR=VgyTqfa7BVdxuZYJF3NQsR+GvSpoA@mail.gmail.com>
+ <etPan.56efed6c.4a18eb08.151@gmail.com>
+Message-ID: <CABUusXdNwJ8qfnALzGS7HTSASUxb6h6RubO4_hN6tj5FBpb1Xw@mail.gmail.com>
+
+Hi Justin,
+Thanks for replying. I hadn't seen the recent notes. They cover many points
+I personally faced when I joined the program in 2014 and tried to get an
+understanding of where I could contribute. Personally, I did not find a way
+in until I went to A11y Sprint in February 2015 and met people from the
+PhET project face to face and began meeting with them directly. So, the
+Sprint was a great event fro me.
+
+One of the confusing aspects for me was, I didn't know how to connect my
+course project work (in my first year) with project work at the IDRC as
+mentioned at the bottom of the IDRC "getting involved" page. For me when I
+was starting out, I didn't realize my course work could be IDRC work.
+Giving examples or showing how that process works would be very useful. The
+benefit of working with INCD students is that they are around for 2 full
+years whereas GSoC students are only around for the summer. Of course, INCD
+students could also be GSoC students.
+
+People can be unsure of what to share at Community Meetings, so maybe even
+just making it a little more clear how to propose topics. I see there are
+many great topics on the page right now :-)
+
+Personally, I feel there is a natural fit between the work of the IDRC and
+the interests of the Inclusive Design students so developing ways to see
+these connections more easily would be wonderful.
+
+Taliesin
+
+On Mon, Mar 21, 2016 at 10:17 AM, Justin Obara <obara.justin at gmail.com>
+wrote:
+
+> Hi Taliesin,
+>
+> Thanks for your feedback, I left some comments below.
+>
+> Thanks
+> Justin
+>
+>
+> On March 20, 2016 at 1:50:00 PM, Taliesin Love Smith (
+> ts14hh at student.ocadu.ca) wrote:
+>
+> Hi Justin,
+> Great article about on-ramping. I agree the 6 steps look like a good
+> recipe for getting people involved and helping them stay involved.
+>
+> Sorry I missed the Community Meeting on this topic.
+> Just wondering if the topic of on-ramping inclusive design students came
+> up?
+>
+> We sort of talked more generally about onboarding with some specifics
+> about GSoC students. I don?t believe that the Inclusive design students
+> came up as a specific point. If you have more thoughts on this, please feel
+> free to let us know.
+>
+>
+>
+> I think the Community Meeting is such a valuable platform for making
+> connections, especially in the first year of the program.
+>
+> I've only come to a few meetings, but I've enjoyed them, and would like to
+> join in more often.
+>
+> Thanks, glad you?ve enjoyed them. Hope you can make it to more. They are
+> open so feel free to come whenever you like. Also, it would be good to have
+> the Inclusive Design students leading community meetings from time-to-time.
+>
+>
+>
+> I like your idea of organizing all the intro documents, so it is more
+> clear how to get involved.
+>
+> Personally, I find the Fluid and Floe projects are quite big. A newcomer
+> doesn't necessarily make all the connections. The projects are big enough
+> that a person can get overwhelmed even at the Discovery step :-) Easing the
+> process from Discovery to Setup Tools would be awesome!
+>
+> I?m not sure if you saw the notes
+> <https://wiki.fluidproject.org/display/fluid/Community+Meeting+Notes+%2816+March+2016%29+-+Onboarding+into+the+Fluid+Community>,
+> but this seems to be a theme. It?s something we?d really like to address.
+> We have some concrete first steps listed in the notes, but those probably
+> won?t fully address the issue of ?how do all the projects relate?. It?s
+> something that we?re still working through and have had some ideas about.
+>
+>
+>
+> It's kind of like basic accessibility. First you need access, then once
+> you have some access you can start to figure how to engage and hopefully
+> eventually contribute.
+>
+> One of our former designers, James Yoon, once described the stages to me
+> as functional -> usable -> desirable.
+>
+>
+>
+> Taliesin
+>
+>
+>
+>
+> On Fri, Mar 18, 2016 at 1:15 PM, Justin Obara <obara.justin at gmail.com>
+> wrote:
+>
+>> Github has posed a ?Creating a new contributor on-ramp
+>> <https://github.com/blog/2128-creating-a-new-contributor-on-ramp>? blog
+>> post yesterday. The entire post is worth a read, and is likely things we
+>> have already discussed in our onboarding meeting and in discussion about
+>> our online presence. The thing that struck me the most was the six steps
+>> that a user usually takes when progressing into a project. Discover, Setup
+>> tools, Learn skills, Identify tasks, Get help, and Feel appreciated. These
+>> are all areas for which we have information, but as was mentioned in the
+>> meeting, they are not always easy to find. I really like the graphic they
+>> have in this post, and feel like we could make an awesome community portal
+>> along the lines of this, hood.ie and etc.
+>>
+>> Thanks
+>> Justin
+>>
+>>
+>> On March 10, 2016 at 12:51:44 PM, Justin Obara (obara.justin at gmail.com)
+>> wrote:
+>>
+>>
+>> At the upcoming community meeting
+>> <https://wiki.fluidproject.org/display/fluid/Community+workshops> (March
+>> 16) we will have a discussion about how to facilitate onboarding into
+>> the community. Please come with examples, anecdotes, and etc of good
+>> practices for this that you have seen in other communities. Also think
+>> about your own experience joining the community or bringing others in, and
+>> reflect on what did and didn?t work.
+>>
+>> Thanks
+>> Justin
+>>
+>>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>
+>
+>
+>
+>
+>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160321/d300e455/attachment.html>
+
+From ts14hh at student.ocadu.ca  Mon Mar 21 14:53:13 2016
+From: ts14hh at student.ocadu.ca (Taliesin Love Smith)
+Date: Mon, 21 Mar 2016 12:23:13 -0230
+Subject: Community Meeting (March 16) - Community Onboarding
+In-Reply-To: <CABUusXdNwJ8qfnALzGS7HTSASUxb6h6RubO4_hN6tj5FBpb1Xw@mail.gmail.com>
+References: <CAG0oyYLVLSt5CGag_apnvwaHoQuUA3YCBWZa8c7poNEQ2DWf2A@mail.gmail.com>
+ <etPan.56ec227d.5fcce2a0.272@gmail.com>
+ <CABUusXc1RRFgY=TTpnKR=VgyTqfa7BVdxuZYJF3NQsR+GvSpoA@mail.gmail.com>
+ <etPan.56efed6c.4a18eb08.151@gmail.com>
+ <CABUusXdNwJ8qfnALzGS7HTSASUxb6h6RubO4_hN6tj5FBpb1Xw@mail.gmail.com>
+Message-ID: <CABUusXfs+AfjG__k2XMmD_X1sx5sSyfJ_GVOR5mc+hR=Lzj61Q@mail.gmail.com>
+
+A website that might be of interest in this discussion is the Transition
+Network <https://www.transitionnetwork.org/> website.
+
+While the Transition Network's focus is the environment and reducing CO2
+emissions, I think the website has some great ideas about how to
+"transition". I feel this idea of transitioning can be adapted to inclusive
+design and building a community of practice. For example, transitioning to
+inclusive practices through building of tools, knowledge sharing, community
+involvement.
+
+Taliesin
+
+
+On Mon, Mar 21, 2016 at 11:39 AM, Taliesin Love Smith <
+ts14hh at student.ocadu.ca> wrote:
+
+> Hi Justin,
+> Thanks for replying. I hadn't seen the recent notes. They cover many
+> points I personally faced when I joined the program in 2014 and tried to
+> get an understanding of where I could contribute. Personally, I did not
+> find a way in until I went to A11y Sprint in February 2015 and met people
+> from the PhET project face to face and began meeting with them directly.
+> So, the Sprint was a great event fro me.
+>
+> One of the confusing aspects for me was, I didn't know how to connect my
+> course project work (in my first year) with project work at the IDRC as
+> mentioned at the bottom of the IDRC "getting involved" page. For me when I
+> was starting out, I didn't realize my course work could be IDRC work.
+> Giving examples or showing how that process works would be very useful. The
+> benefit of working with INCD students is that they are around for 2 full
+> years whereas GSoC students are only around for the summer. Of course, INCD
+> students could also be GSoC students.
+>
+> People can be unsure of what to share at Community Meetings, so maybe even
+> just making it a little more clear how to propose topics. I see there are
+> many great topics on the page right now :-)
+>
+> Personally, I feel there is a natural fit between the work of the IDRC and
+> the interests of the Inclusive Design students so developing ways to see
+> these connections more easily would be wonderful.
+>
+> Taliesin
+>
+> On Mon, Mar 21, 2016 at 10:17 AM, Justin Obara <obara.justin at gmail.com>
+> wrote:
+>
+>> Hi Taliesin,
+>>
+>> Thanks for your feedback, I left some comments below.
+>>
+>> Thanks
+>> Justin
+>>
+>>
+>> On March 20, 2016 at 1:50:00 PM, Taliesin Love Smith (
+>> ts14hh at student.ocadu.ca) wrote:
+>>
+>> Hi Justin,
+>> Great article about on-ramping. I agree the 6 steps look like a good
+>> recipe for getting people involved and helping them stay involved.
+>>
+>> Sorry I missed the Community Meeting on this topic.
+>> Just wondering if the topic of on-ramping inclusive design students came
+>> up?
+>>
+>> We sort of talked more generally about onboarding with some specifics
+>> about GSoC students. I don?t believe that the Inclusive design students
+>> came up as a specific point. If you have more thoughts on this, please feel
+>> free to let us know.
+>>
+>>
+>>
+>> I think the Community Meeting is such a valuable platform for making
+>> connections, especially in the first year of the program.
+>>
+>> I've only come to a few meetings, but I've enjoyed them, and would like
+>> to join in more often.
+>>
+>> Thanks, glad you?ve enjoyed them. Hope you can make it to more. They are
+>> open so feel free to come whenever you like. Also, it would be good to have
+>> the Inclusive Design students leading community meetings from time-to-time.
+>>
+>>
+>>
+>> I like your idea of organizing all the intro documents, so it is more
+>> clear how to get involved.
+>>
+>> Personally, I find the Fluid and Floe projects are quite big. A newcomer
+>> doesn't necessarily make all the connections. The projects are big enough
+>> that a person can get overwhelmed even at the Discovery step :-) Easing the
+>> process from Discovery to Setup Tools would be awesome!
+>>
+>> I?m not sure if you saw the notes
+>> <https://wiki.fluidproject.org/display/fluid/Community+Meeting+Notes+%2816+March+2016%29+-+Onboarding+into+the+Fluid+Community>,
+>> but this seems to be a theme. It?s something we?d really like to address.
+>> We have some concrete first steps listed in the notes, but those probably
+>> won?t fully address the issue of ?how do all the projects relate?. It?s
+>> something that we?re still working through and have had some ideas about.
+>>
+>>
+>>
+>> It's kind of like basic accessibility. First you need access, then once
+>> you have some access you can start to figure how to engage and hopefully
+>> eventually contribute.
+>>
+>> One of our former designers, James Yoon, once described the stages to me
+>> as functional -> usable -> desirable.
+>>
+>>
+>>
+>> Taliesin
+>>
+>>
+>>
+>>
+>> On Fri, Mar 18, 2016 at 1:15 PM, Justin Obara <obara.justin at gmail.com>
+>> wrote:
+>>
+>>> Github has posed a ?Creating a new contributor on-ramp
+>>> <https://github.com/blog/2128-creating-a-new-contributor-on-ramp>? blog
+>>> post yesterday. The entire post is worth a read, and is likely things we
+>>> have already discussed in our onboarding meeting and in discussion about
+>>> our online presence. The thing that struck me the most was the six steps
+>>> that a user usually takes when progressing into a project. Discover, Setup
+>>> tools, Learn skills, Identify tasks, Get help, and Feel appreciated. These
+>>> are all areas for which we have information, but as was mentioned in the
+>>> meeting, they are not always easy to find. I really like the graphic they
+>>> have in this post, and feel like we could make an awesome community portal
+>>> along the lines of this, hood.ie and etc.
+>>>
+>>> Thanks
+>>> Justin
+>>>
+>>>
+>>> On March 10, 2016 at 12:51:44 PM, Justin Obara (obara.justin at gmail.com)
+>>> wrote:
+>>>
+>>>
+>>> At the upcoming community meeting
+>>> <https://wiki.fluidproject.org/display/fluid/Community+workshops> (March
+>>> 16) we will have a discussion about how to facilitate onboarding into
+>>> the community. Please come with examples, anecdotes, and etc of good
+>>> practices for this that you have seen in other communities. Also think
+>>> about your own experience joining the community or bringing others in, and
+>>> reflect on what did and didn?t work.
+>>>
+>>> Thanks
+>>> Justin
+>>>
+>>>
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>>> To unsubscribe, change settings or access archives,
+>>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>>
+>>
+>>
+>>
+>>
+>>
+>>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160321/60894e22/attachment.html>
+
+From gtirloni at ocadu.ca  Wed Mar 23 13:54:09 2016
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Wed, 23 Mar 2016 13:54:09 +0000
+Subject: Proposal: better intermediary means of managing external
+ front-end Javascript dependencies in Infusion-based projects using nom +
+ grunt
+References: <E285F9F1-FAFA-47D2-8639-4A7656DF2FCD@ocadu.ca>
+Message-ID: <B33B5A49961EDF49A04A4FCBE5F578557DE83AA2@ocadmail-maildb.ocad.ca>
+
+Jumping on this thread to share this npm-related news:
+
+   https://medium.com/@azerbike/i-ve-just-liberated-my-modules-9045c06be67c#.7tr96nssz
+
+This developer unpublished 250 packages he owned as a statement against npm, Inc. I won't comment on the efficacy of that but I found it worrisome that packages are not published permanently, the ownership can be transferred and old versions can even be republished.
+
+There is a lengthy discussion here: https://news.ycombinator.com/item?id=11340510
+
+On 03/01/2016 03:33 PM, Harnum, Alan wrote:
+> *Background*
+> *
+> *
+> The Chart Authoring Tool (https://github.com/fluid-project/chartAuthoring) is built with Infusion, the D3 data visualization library, and the Flocking audio synthesis framework (created by the Fluid community's own Colin Clark).
+>
+> At the moment the non-Infusion dependencies are directly included as files in the project repository. This is simple, but bad in various other ways in terms of keeping things up to date, keeping the repo clean, etc.
+>
+> There has been an outstanding issue since last August to improve this situation (https://issues.fluidproject.org/browse/FLOE-405?jql=text%20~%20%22bower%22 <https://issues.fluidproject.org/browse/FLOE-405?jql=text ~ "bower">).
+>
+> Originally the thought was to use Bower, but Bower seems to be facing some challenges as a project (https://www.reddit.com/r/javascript/comments/3th4v6/bower_vs_npm_3_frontend_package_management/) and the general direction of many other projects seems to be towards using straight npm (sometimes with a tool like browserify) to manage front-end dependencies.
+>
+> Infusion itself is moving in this direction as NPM becomes a more viable for front-end management, as evidenced by this issue: https://issues.fluidproject.org/browse/FLUID-5745?jql=text%20~%20%22bower%22 <https://issues.fluidproject.org/browse/FLUID-5745?jql=text ~ "bower">
+>
+> *My Immediate Goal / Challenge*
+>
+> I'm starting work on front-end Infusion-based components for the GPII Quality Infrastructure where I would like to be able to reuse some code from the Chart Authoring repo itself, so rather than replicate the problem again I?d like to have an approach that does the following:
+>
+> - works with the existing toolstack for builds (npm + grunt) without other tool dependencies such as browserify, webpack, etc
+> - produces a suitable static ?package" for serving publicly, as is used currently by http://build.fluidproject.org/
+> - has minimal development overhead but improves the current situation
+> - can be replaced easily enough in the future when we align on a better means of managing front-end dependencies
+>
+> *What I Propose*
+> *
+> *
+> Examples here are in the context of the Chart Authoring Tool project in my fork at https://github.com/waharnum/chartAuthoring/blob/FLOE-405/ but I?d like the general shape of this to be applicable to other cases:
+>
+> - front-end dependencies should be managed using NPM?s /package.json/ format and installed via a standard ?npm install? (https://github.com/waharnum/chartAuthoring/blob/FLOE-405/package.json)
+> - one or more grunt tasks should then be used to copy these dependencies into an appropriate structure for use by the front end project (https://github.com/waharnum/chartAuthoring/blob/FLOE-405/Gruntfile.js)
+> - a .gitignore definition should be used to make sure this external dependency directory is not versioned (https://github.com/waharnum/chartAuthoring/blob/FLOE-405/.gitignore)
+>
+> Basically, a front-end project will pull in its dependencies via NPM and then distribute them as needed via grunt to create the necessary ?product"; the specifics of this will depend on the particular project. We already use both npm and grunt in other contexts, they?re familiar to us, and they avoid the need (which we have, but longer term) to adopt a specific additional piece of tooling for front-end dependency management, which is a space that seems in heavy churn right now in the Javascript community.
+>
+> We talked about this approach briefly at the Floe planning meeting yesterday and people seemed receptive, but the broader community should weigh in and give their opinion.
+>
+> *Questions*
+> *
+> *
+> 1) Do we feel OK with this approach to front-end dependency management in the short term?
+> 2) If we don?t feel OK about it, what should we do instead?
+>
+> *ALAN HARNUM*
+> SENIOR INCLUSIVE DEVELOPER
+> INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+>
+> *E *aharnum at ocadu.ca <mailto://aharnum at ocadu.ca>
+>
+
+From sshahi at ocadu.ca  Thu Mar 24 20:30:11 2016
+From: sshahi at ocadu.ca (Shahi, Sepideh)
+Date: Thu, 24 Mar 2016 20:30:11 +0000
+Subject: Self Assessment Dashboard/Toolkit use-cases
+Message-ID: <4B50C3F72BFEEC4FBED8E532757806FCBCEBA368@ocadmail-maildb.ocad.ca>
+
+Hi everyone,
+We have been working on several use-cases for the self-assessment dashboard/toolkit in the context of APCP project. Please note that these are iterative and will be further refined as we collect more information from the users and about this project. Your comments and feedback will be very helpful and valuable for our progress.
+
+https://wiki.fluidproject.org/pages/viewpage.action?pageId=75857923
+
+Best,
+SEPIDEH SHAHI
+INCLUSIVE DESIGNER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+T: 416 977 6000 x3951
+E: sshahi at ocadu.ca<mailto:sshahi at ocadu.ca>
+
+www.ocadu.ca<http://www.ocadu.ca/>
+www.idrc.ocad.ca<http://www.idrc.ocad.ca/>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160324/a28a42ca/attachment.html>
+
+From jhung at ocadu.ca  Mon Mar 28 17:31:09 2016
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 28 Mar 2016 17:31:09 +0000
+Subject: PhET tasking for May 2016 milestone
+Message-ID: <etPan.56f96a5c.1b62d00.3bd8@ocadu.ca>
+
+Hi Colin and Michelle,
+
+Emily has an advisory board meeting mid-June and she would like to present the progress on the accessible simulations so far.
+
+Justin and I met last week to do some tasking for PhET to figure out what we think we can reasonably accomplish for then. We?ve documented the tasking break-down here: https://wiki.fluidproject.org/display/fluid/PhET+Tasking
+
+We?re hoping to accomplish for May 2016:
+
+
+John Travoltage:
+
+  *   Keyboard and screen reader accessibility integration with PhET Scenery module (JO)
+  *   Sonification designs (JH)
+  *   Early sonification implementation (JO)
+  *   Early sound effects implementation (JO)
+
+New Designs:
+
+  *   Text and controls options early design (JH)
+  *   Energy skate park design documentation and early designs (if possible) (JH)
+
+Take a look and let us know if you have any remarks.
+
+- Jon.
+--
+
+JONATHAN HUNG
+
+INCLUSIVE DESIGNER, IDRC
+
+
+
+T: 416 977 6000 x3951
+
+F: 416 977 9844
+
+E: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+
+
+
+OCAD UNIVERSITY
+
+Inclusive Design Research Centre
+
+205 Richmond Street W. 2nd Floor, Toronto, ON, M5V 1V3
+
+
+
+www.ocadu.ca<http://www.ocadu.ca/>
+
+www.idrc.ocad.ca<http://www.idrc.ocad.ca/>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160328/a7a472a0/attachment.html>
+

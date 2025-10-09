@@ -1,0 +1,175 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> dojo ui help
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20dojo%20ui%20help&In-Reply-To=%3COF1D7ECFC0.36A14435-ON86257316.006CC607-86257316.006D6189%40us.ibm.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="000331.html">
+   <LINK REL="Next"  HREF="000323.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>dojo ui help</H1>
+    <B>Richard Schwerdtfeger</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20dojo%20ui%20help&In-Reply-To=%3COF1D7ECFC0.36A14435-ON86257316.006CC607-86257316.006D6189%40us.ibm.com%3E"
+       TITLE="dojo ui help">schwer at us.ibm.com
+       </A><BR>
+    <I>Thu Jul 12 19:58:15 UTC 2007</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="000331.html">dojo ui help
+</A></li>
+        <LI>Next message: <A HREF="000323.html">Reminder: Fluid monthly teleconference tomorrow
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#332">[ date ]</a>
+              <a href="thread.html#332">[ thread ]</a>
+              <a href="subject.html#332">[ subject ]</a>
+              <a href="author.html#332">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>
+Hi Joseph,
+
+Set the aaa:activedescedent property on the parent with focus to the id of
+the active child (that which is highlighted). Firefox should set the focus
+for you on Windows and fire the appropriat focus change event. On
+Gnome/Linux you should ge an activedescendent property change event fired.
+If not, there is a bug in FF.
+
+We used to use highlighting as a vehicle to do the same thing when we
+developed offscreen models for screen readers.
+
+Cheers,
+
+Rich
+
+
+Rich Schwerdtfeger
+Distinguished Engineer, SWG Accessibility Architect/Strategist
+Chair, IBM Accessibility Architecture Review  Board
+blog: <A HREF="http://www.ibm.com/developerworks/blogs/page/schwer">http://www.ibm.com/developerworks/blogs/page/schwer</A>
+
+
+                                                                           
+             Joseph                                                        
+             Scheuhammer                                                   
+             &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">clown at utoronto.c</A>                                          To 
+             a&gt;                        David Bolter                        
+             Sent by:                  &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">david.bolter at utoronto.ca</A>&gt;          
+             fluid-work-bounce                                          cc 
+             <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">s at fluidproject.or</A>         <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>         
+             g                                                     Subject 
+                                       Re: dojo ui help                    
+                                                                           
+             07/12/2007 11:29                                              
+             AM                                                            
+                                                                           
+                                                                           
+                                                                           
+
+
+
+
+I'm going to babble a bit about how Swing deals with this at a technical
+level.  Maybe that will lead to something that has to do with a semantic
+description of what is going on.
+
+   1. Swing menus and menu items never get focus.  That is:
+            they never emit focus events.
+            they do, however, respond to keyboard navigation and activation
+            keystrokes.
+            the menu bar holding the menus is focusable, and retains focus
+            as long as a menu is popped open.  In point of fact, the menu
+            bar absorbs the key presses and figures out what to do with
+            them.
+   2. Menu items emit change events during navigation.   Thus, navigating
+      from one menu item to another results in two change events -- one
+      from the item moved away *from* and another from the item moved *to*.
+   3. There is a menu manager who maintains a notion of the current menu
+      path.  Using the menu example at the top of the page your reference,
+      that path is &quot;View/Toolbars/Bookmarks Toolbar&quot;.  Any object can ask
+      the menu manager for the current menu path.
+   4. Check box and radio button menu items can be selected or unselected
+      (and emit selection events) in order to check or uncheck them.
+Colin wrote:
+      How about calling it &quot;highlighted&quot;?  :)
+
+I know it's suggested somewhat in jest, but &quot;highlighted&quot; is nothing more
+than a visual cue that something is about to happen with respect to the
+last highlighted item in the menu path.  I think &quot;armed&quot; is a good way to
+describe it.  That is, the last item is in a state that it will &quot;fire&quot; if
+the user commits to that item.  Users commit either via the mouse
+(releasing the mouse button), or a key press (enter or space).  They can
+optionally cancel by backing out one item at a time (key press to go back
+one level in the path, or mouse somewhere else), or cancel the path
+completely by the escape key.
+
+What happens upon &quot;firing&quot; depends on the nature of the menu item:  it
+either opens a sub-menu, or a dialog, or some action takes place.  I guess,
+then, that &quot;armed&quot; is only part of the information that needs to be given
+-- one needs to also describe the potential results so that the user can
+(a) choose which one they want to fire, or (b) back out (disarm).
+--
+;;;;joseph
+
+I, man, am regal - a German am I
+   - &quot;Bob&quot;, W. A. Yankovic -
+_______________________________________________
+fluid-work mailing list
+<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20070712/05005494/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20070712/05005494/attachment.html</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: graycol.gif
+Type: image/gif
+Size: 105 bytes
+Desc: not available
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20070712/05005494/attachment.gif">http://fluidproject.org/pipermail/fluid-work/attachments/20070712/05005494/attachment.gif</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: pic04263.gif
+Type: image/gif
+Size: 1255 bytes
+Desc: not available
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20070712/05005494/attachment-0001.gif">http://fluidproject.org/pipermail/fluid-work/attachments/20070712/05005494/attachment-0001.gif</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: ecblank.gif
+Type: image/gif
+Size: 45 bytes
+Desc: not available
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20070712/05005494/attachment-0002.gif">http://fluidproject.org/pipermail/fluid-work/attachments/20070712/05005494/attachment-0002.gif</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="000331.html">dojo ui help
+</A></li>
+	<LI>Next message: <A HREF="000323.html">Reminder: Fluid monthly teleconference tomorrow
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#332">[ date ]</a>
+              <a href="thread.html#332">[ thread ]</a>
+              <a href="subject.html#332">[ subject ]</a>
+              <a href="author.html#332">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

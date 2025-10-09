@@ -1,0 +1,135 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Captionator
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Captionator&In-Reply-To=%3CD26D4130-97F8-4A30-8717-3AB6B0659B1D%40ocadu.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008364.html">
+   <LINK REL="Next"  HREF="008369.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Captionator</H1>
+    <B>Novak, Alexey</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Captionator&In-Reply-To=%3CD26D4130-97F8-4A30-8717-3AB6B0659B1D%40ocadu.ca%3E"
+       TITLE="Captionator">anovak at ocadu.ca
+       </A><BR>
+    <I>Thu Feb 16 15:52:00 UTC 2012</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008364.html">Captionator
+</A></li>
+        <LI>Next message: <A HREF="008369.html">Captionator
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8368">[ date ]</a>
+              <a href="thread.html#8368">[ thread ]</a>
+              <a href="subject.html#8368">[ subject ]</a>
+              <a href="author.html#8368">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>I'm a little bit confused here...
+It is pretty interesting how the topic of making captions an array instead of hash got diverged into complete uispec change for the videoPlayer :)  But from what you are saying it sound reasonable that neither sources not captions should be modified during the lifetime of the component.
+
+Here is my understanding of how videoPlayer uispec should look like. Correct me If I'm wrong since I might not get ALL the ideas of what exactly should be changed.
+
+
+var vp = fluid.videoPlayer(&quot;.videoPlayer&quot;, {
+	video: {
+		sources: [
+			{
+                                src: &quot;ReorganizeFuture.mp4&quot;,
+                                type: &quot;video/mp4&quot;
+                        },
+                        {
+                                src: &quot;ReorganizeFuture.webm&quot;,
+                                type: &quot;video/webm&quot;
+                        },
+                        {
+                                src: &quot;<A HREF="http://www.youtube.com/v/_VxQEPw1x9E&amp;hl=en&amp;fs=1">http://www.youtube.com/v/_VxQEPw1x9E&amp;hl=en&amp;fs=1</A>&quot;,
+                                type: &quot;youtube&quot;
+                       }
+		],
+		captions: [
+			{
+                                src: &quot;ReorganizeFuture.en.vtt&quot;,
+                                type: &quot;text/vtt&quot;,
+                                srclang: &quot;en&quot;,
+                                label: &quot;English Subtitles&quot;,
+                                kind: &quot;subtitles&quot;
+                        },
+                        {
+                                src: &quot;ReorganizeFuture.fr.vtt&quot;,
+                                type: &quot;text/vtt&quot;,
+                                srclang: &quot;fr&quot;,
+                                label: &quot;French Subtitles&quot;,
+                                kind: &quot;subtitles&quot;
+                        }
+		],
+		model : {
+			currentTrack: 0
+		}	        
+        }
+});
+
+
+So this is my understanding of the proposed changes to the uispec where any other component would be able listening only to the changes of the currentTrack only.
+
+
+Alex
+
+
+
+On 2012-02-16, at 2:42 AM, Antranig Basman wrote:
+
+&gt;<i> Unfortunately we didn't get round to our architecture chat re. the captionator in the last couple of days... shamefully for open source morals, michelled and I had a private chat yesterday in which we considered that returning the  captions.sources option to being an array to match video.sources was a sound idea, especially bearing in mind that the authoritative representation of the caption language is now present as the &quot;srcland&quot; property inside the structure.
+</I>&gt;<i> That change being done I'm happy we can push, but thought we should have a final check for any objections since it is a significant API change to the component. This would let us simplify the implementation moderately.
+</I>&gt;<i> 
+</I>&gt;<i> For reference, a sample defaults structure appears at
+</I>&gt;<i> 
+</I>&gt;<i> <A HREF="https://github.com/xOZx/videoPlayer/blob/FLUID-4554/demos/VideoPlayer.html">https://github.com/xOZx/videoPlayer/blob/FLUID-4554/demos/VideoPlayer.html</A>
+</I>&gt;<i> 
+</I>&gt;<i> I have a suggestion that both &quot;video&quot; and &quot;captions&quot; structures (except for &quot;currentTrack&quot;, etc.) be moved out of the model area of this component's options to top level, since they are &quot;not ordinarily modifiable&quot; during the lifetime of the component. Actually, this may be an error in the current implementation since this seems to be the position that parts of the implementation are expecting to find the captions - e.g. 
+</I>&gt;<i> 
+</I>&gt;<i> var captions = that.options.captions || {};
+</I>&gt;<i> 
+</I>&gt;<i> Antranig
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>
+</PRE>
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008364.html">Captionator
+</A></li>
+	<LI>Next message: <A HREF="008369.html">Captionator
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8368">[ date ]</a>
+              <a href="thread.html#8368">[ thread ]</a>
+              <a href="subject.html#8368">[ subject ]</a>
+              <a href="author.html#8368">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

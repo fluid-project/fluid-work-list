@@ -1,0 +1,108 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> FLUID-4525: Update of simplifying fat panel
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-4525%3A%20Update%20of%20simplifying%20fat%20panel&In-Reply-To=%3CE524CB5C-032A-4CAE-90CF-398FA0E46622%40ocad.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   
+   <LINK REL="Next"  HREF="008223.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>FLUID-4525: Update of simplifying fat panel</H1>
+    <B>Li, Cindy</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-4525%3A%20Update%20of%20simplifying%20fat%20panel&In-Reply-To=%3CE524CB5C-032A-4CAE-90CF-398FA0E46622%40ocad.ca%3E"
+       TITLE="FLUID-4525: Update of simplifying fat panel">cli at ocad.ca
+       </A><BR>
+    <I>Tue Nov  1 15:01:46 UTC 2011</I>
+    <P><UL>
+        
+        <LI>Next message: <A HREF="008223.html">Floe Video Player Meeting on Monday
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8222">[ date ]</a>
+              <a href="thread.html#8222">[ thread ]</a>
+              <a href="subject.html#8222">[ subject ]</a>
+              <a href="author.html#8222">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Antranig,
+
+I'm switching to work on AContent and AChecker projects for a couple of weeks. Michelle hopes that you can take over FLUID-4525, which is why I'm wrapping up here with more updates.
+
+1. framework enhancement to add a new renderer option for jQuery injection
+I've created jira 4530 (<A HREF="http://issues.fluidproject.org/browse/FLUID-4530">http://issues.fluidproject.org/browse/FLUID-4530</A>) for this issue but haven't got it working.
+
+I was trying to find the way to pass the new renderer option and the existing renderOptions.document, which is the iFrame DOM object, into changeApplier where both options are used to perform the modelChanged listener functions. Unfortunately, no success yet.
+
+2. Another part of code I wanna call your attention is,
+<A HREF="https://github.com/cindyli/infusion/blob/FLUID-4525/src/webapp/components/uiOptions/js/UIOptions.js#L280">https://github.com/cindyli/infusion/blob/FLUID-4525/src/webapp/components/uiOptions/js/UIOptions.js#L280</A>
+
+This line has been commented out because the munged option &quot;prefix&quot; is now being used twice for the location of iframe source html and UIO templates.
+
+<A HREF="https://github.com/cindyli/infusion/blob/FLUID-4525/src/webapp/components/uiOptions/js/FatPanelUIOptions.js#L183">https://github.com/cindyli/infusion/blob/FLUID-4525/src/webapp/components/uiOptions/js/FatPanelUIOptions.js#L183</A>
+&amp; line 187
+
+Once the rendering of iframe and UIO interface are combined into one component, this double usage of &quot;prefix&quot; can be thrown out and UIOptions.js#L280 could be put back.
+
+That's all for now. The branch with the latest code: <A HREF="https://github.com/cindyli/infusion/tree/FLUID-4525">https://github.com/cindyli/infusion/tree/FLUID-4525</A>
+
+Let me know if any question. Thanks.
+
+Cindy
+
+On 2011-10-27, at 9:40 AM, Li, Cindy wrote:
+
+&gt;<i> Thanks for recalling what you'd experienced. Hopefully we could come up with a solution this time around. :)
+</I>&gt;<i> 
+</I>&gt;<i> Cindy
+</I>&gt;<i> 
+</I>&gt;<i> On 2011-10-27, at 9:29 AM, Justin Obara wrote:
+</I>&gt;<i> 
+</I>&gt;&gt;<i> Hi Cindy,
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> I had this problem when we were working UIO for 1.4 and was trying to implement a similar strategy. I'm trying to remember what I had discovered. I think it was something to do with events being bound to the wrong document. I didn't make it to a solution before we switched to the two world strategy though.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Hope that helps a bit
+</I>&gt;&gt;<i> Justin
+</I>&gt;&gt;<i> On 2011-10-26, at 5:17 PM, Li, Cindy wrote:
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> In the meantime I will be working on the slider issue which is fairly interesting that the slider handle is  not slidable in the iFrame but if I click on the handle and move the mouse cursor out of the iFrame into the main page, the handle is back to slidable. This prompts me like a kind of js detector is sort of in action at sliding which is missing from the iFrame. This detector thing however is pretty bizarre.
+</I>&gt;&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	
+	<LI>Next message: <A HREF="008223.html">Floe Video Player Meeting on Monday
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8222">[ date ]</a>
+              <a href="thread.html#8222">[ thread ]</a>
+              <a href="subject.html#8222">[ subject ]</a>
+              <a href="author.html#8222">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

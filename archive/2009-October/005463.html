@@ -1,0 +1,116 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Last push for Engage.
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Last%20push%20for%20Engage.&In-Reply-To=%3C4AD81BB3.4060307%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005459.html">
+   <LINK REL="Next"  HREF="005460.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Last push for Engage.</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Last%20push%20for%20Engage.&In-Reply-To=%3C4AD81BB3.4060307%40colorado.edu%3E"
+       TITLE="Last push for Engage.">Antranig.Basman at colorado.edu
+       </A><BR>
+    <I>Fri Oct 16 07:07:31 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005459.html">Last push for Engage.
+</A></li>
+        <LI>Next message: <A HREF="005460.html">Connections, Collections, Communities conference
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5463">[ date ]</a>
+              <a href="thread.html#5463">[ thread ]</a>
+              <a href="subject.html#5463">[ subject ]</a>
+              <a href="author.html#5463">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>The issue here is that the mount directive for engageDemo is incorrect.
+Actually it is not &quot;working&quot; in Eclipse because the paths are actually 
+wrong - it is just that the browser refuses to honour the path &quot;../..&quot; 
+starting only at depth 1 and so &quot;luckily&quot; the references resolve. When 
+run standalone, the depth relative to the server is 2, and so the effect 
+of the incorrect URLs becomes visible.
+Since this is one of the cases where the original path was &quot;never 
+correct&quot; it is necessary to use the &quot;rewriteSource&quot; option as for the 
+other two mount directives. In this case, the correct mount is
+     engageDemo: {
+         target: &quot;engageDemo/&quot;,
+         source: &quot;engageDemo/&quot;,
+         rewriteSource: &quot;../engageDemo/&quot;
+         }
+
+as soon as we release, we will probably change this behaviour since the 
+requirement to base &quot;rewriteSource&quot; to the same relative directory level 
+as &quot;source&quot; is quite unintuitive, it would probably be much more 
+readable to say that in the case &quot;rewriteSource&quot; is required that we 
+simply have it match the literal prefix in the file, so for this case 
+this would become &quot;../../engageDemo&quot;.
+
+I have committed this to trunk, along with a version of engageApp.js 
+that has better diagnostics to help with understanding the mount 
+configuration.
+
+Yura Zenevich wrote:
+&gt;<i> Hi everyone,
+</I>&gt;<i> 
+</I>&gt;<i> I just wanted to mention the last thing that we are trying to finish 
+</I>&gt;<i> before the engage is frozen. We added the index.html page (located in 
+</I>&gt;<i> kettle/src/webapp/engageDemo/html) as a start page for kettle + engage 
+</I>&gt;<i> demonstration. The initial issue that we had with that page was that we 
+</I>&gt;<i> had URLs to artifacts browse and view that contained &quot;&amp;&quot; which was not 
+</I>&gt;<i> appropriate and caused problems in kettle. For that we had to add 
+</I>&gt;<i> index.js file that would go through the list of links and replace 
+</I>&gt;<i> escaped ampersands and with actual &quot;&amp;&quot; to make our hrefs work with view 
+</I>&gt;<i> and browse. Engage demo in current stage works in eclipse however when 
+</I>&gt;<i> trying to load index.html from build war the files included in that 
+</I>&gt;<i> index.html are not mounted and hence, not found. However the directorial 
+</I>&gt;<i> structure doesn't change for engageDemo and the paths don't need to be 
+</I>&gt;<i> rewritten. We appriciate, If you have any suggestions.
+</I>&gt;<i> 
+</I>&gt;<i> Regards,
+</I>&gt;<i> 
+</I>&gt;<i> Yura
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> ------------------------------------------------------------------------
+</I>&gt;<i> 
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005459.html">Last push for Engage.
+</A></li>
+	<LI>Next message: <A HREF="005460.html">Connections, Collections, Communities conference
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5463">[ date ]</a>
+              <a href="thread.html#5463">[ thread ]</a>
+              <a href="subject.html#5463">[ subject ]</a>
+              <a href="author.html#5463">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

@@ -1,0 +1,1268 @@
+From acheetham at ocadu.ca  Tue Jul  2 09:58:12 2013
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Tue, 2 Jul 2013 13:58:12 +0000
+Subject: Low contrast in UI Options
+References: <0B1EB1C972BCB740B522ACBCD5F48DEB6BEC30D7@ocadmail-maildb.ocad.ca>
+Message-ID: <F466E024-9B01-4BDD-8BAA-516CD6AD6CA0@ocadu.ca>
+
+
+Jan Richards recently pointed out that UI Options lacks a low-contrast option. I followed up with some questions around what that might look like. Here are his answers:
+ 
+
+> Can you recommend any particular colour values?
+
+I used your question as an excuse to read up on this.... :)
+This is an excellent resource: http://www.tader.info/ 
+
+One of the places it points are some sample user CSS here:
+http://www.w3.org/WAI/RD/2012/text-customization/r14#dick
+
+The exact values are in a paper behind a pay-wall, but I colour-sampled them and got:
+1 Dark gray (#222222) on lime (#FAFEFA) = contrast: 15.6:1 (NOT low contrast)
+2 Light (#A8A49B) on dark brown (#413936) = contrast: 4.5:1
+3 Dark (#301E1C) on light brown (#AB9B79) = contrast: 5.8:1
+4 Light (#BDBDBB) on dark gray (#343434) = contrast: 6.6:1
+5 Yellow on Black (UIOptions has already) = contrast: 19.6:1 (NOT low contrast)
+
+> Is grey scale a common preference? If so, can you recommend particular greys? If not, is there another combination?
+
+Not that I have seen. A lot of the low contrast examples I've seen tend to use earth tones, but I should note that Wayne Dick's personal preferences may be over-represented.
+
+An interesting thing to try out would be whether there could be two contrast sliders...a "foreground brightness" and a "background brightness". By adjusting them the user could invert the colours but also set a darkness "floor" and a lightness "ceiling".
+
+> Are there any other changes that would typically be desired at the same time? For example, with high contrast, we might include extra emphasis on links, as well as the colour choices. Anything you can think of for low contrast?
+
+I think the extra emphasis on links would help here as well. Other things to consider:
+- ability to tighten margins for people with narrowed visual fields (in some cases their acuity is just fine)
+- putting borders around blocks of text and headers - this delimits things, especially at high magnifications
+
+There are lots of other text display characteristics listed here, some of which UIOptions already does: http://www.tader.info/display.html
+
+Another idea:
+- The two-slider control idea might also work for Text-Size.... a "smallest text" slider and "largest text" slider that could be used together to make sure text was not below a certain size but also that heading text did not grow to a ridiculous size. Unlike the foreground/background brightness controls, these wouldn't be able to cross.
+
+Some useful links:
+http://www.hgrebdes.com/colour/spectrum/colourvisibility.html
+http://hslpicker.com/#04c
+http://www.w3.org/WAI/RD/2012/text-customization/ 
+http://www.badeyes.com/myths-about-low-vision/#more-369 
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+
+From jhung at ocadu.ca  Tue Jul  2 12:41:49 2013
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Tue, 2 Jul 2013 12:41:49 -0400
+Subject: Notes from Discovery Tool tasking meeting June 28, 2013
+In-Reply-To: <A649A452-5E55-4D21-81EF-ED47973E1265@gmail.com>
+References: <729DF09D-0EB8-4B2F-9520-236ED0C81C23@ocadu.ca>
+	<CDE832F7-F234-4B90-9809-995D8FE620F7@gmail.com>
+	<A649A452-5E55-4D21-81EF-ED47973E1265@gmail.com>
+Message-ID: <CAM7qu_FBOeTVT=xWt+vD-zM3MaUO9QvdYeDTT_Axw0U5G=mJZw@mail.gmail.com>
+
+Hi everyone,
+
+I have transferred the tasks in Justin's previous email into the Floe
+iteration planning page.
+
+http://wiki.fluidproject.org/display/fluid/Floe+Iteration+Plan
+
+Please add tasks as needed and feel free to modify the tasks already there.
+As work begins, please be sure to create the appropriate JIRA, and put a
+time estimate and your name down for the task.
+
+Incidentally when creating the JIRA for
+FLUID-5079<http://issues.fluidproject.org/browse/FLUID-5079>,
+I simply filed the issue under "Demos". Should there be a Component
+specific to the Discovery Tool?
+
+- Jon.
+
+On Fri, Jun 28, 2013 at 3:20 PM, Justin Obara <obara.justin at gmail.com>wrote:
+
+> We had a follow up to the discovery tool meeting this afternoon. Below you
+> will find a summary of that information, which is also in the pirate pad (
+> http://piratepad.net/JSiISW8sp0)
+>
+> *Presets and preferences they affect:*
+>
+>
+>    - increase size
+>       - increase text size 1.5x
+>       - line spacing 1.3
+>    - high contrast
+>       - black on white
+>       - emphasize links
+>       - inputs larger
+>       - sans serif font or monospaced font
+>    - low contrast ?
+>       - dark grey on light grey
+>       - serif font or lighter font weight
+>    - simplify
+>       - article only
+>       - adds table of contents
+>       - increases linespacing 1.2x
+>       - increases text size 1.2x
+>    - text to speech
+>       - turns on text to speech
+>    - More text
+>       - alt text displayed for images (only for images larger than xxxx)
+>       - show transcripts
+>
+>
+> *Try something new:*
+>
+> The "Try Something New" feature is used to randomly select presets, and
+> aid in discovery.
+> After clicking "Try Something New" two random presets will be enabled and
+> the rest disabled. The user will still be able to individually
+> enable/disable the presets as they desire.
+>
+> *Tasks for July 2 - 5:*
+>
+>
+>    - Follow up on details for low contrast preset
+>       - grey values
+>       - other preferences to be set
+>       - Anastasia
+>    - Find a resource for the demo
+>       - perhaps something from ck12.org
+>       - Anastasia and Michelle
+>    - Start in on implementing the new preferences/settings panels
+>       - Anastasia and Michelle
+>    - Wrap up work on UIO Schema implementation
+>       - Antranig, Cindy, Justin, and Yura
+>    - Provide mock ups / wireframes to be used for the demo
+>       - Joanna
+>
+>
+> Thanks
+> Justin
+>
+> On 2013-06-27, at 9:23 AM, Justin Obara <obara.justin at gmail.com> wrote:
+>
+> We had been discussing if it would even be possible to implement the
+> "increase cursor" size option. I've done a quick google search which has
+> produced a couple of stackoverflow threads on the issue.
+>
+> http://stackoverflow.com/questions/6648279/cursor-256x256-px-size
+>
+> http://stackoverflow.com/questions/8455741/how-to-increase-size-of-custom-cursor-image(there is a link to a demo on this one).
+>
+> In short we can't really do this with CSS alone. We will need to use a DOM
+> element to follow the cursor. The cursor can be hidden so that it looks
+> like the styled element below is actually the real cursor. However, this
+> may interfere with DOM events that we were expecting to be triggered by the
+> cursor (e.g. hover effects, and etc.).
+>
+> Thanks
+> Justin
+>
+>
+> On 2013-06-26, at 4:38 PM, "Cheetham, Anastasia" <acheetham at ocadu.ca>
+> wrote:
+>
+>
+> The UI Options team is planning to implement a prototype of the Discovery
+> Tool in July. Today, we met to review the wireframes and discuss what we
+> would be implementing, and how.
+>
+> Wireframes:
+>
+> http://wiki.fluidproject.org/display/fluid/Preference+Discovery+Tool+%28June+7%29
+>
+> GPII preference and preset sorting
+>
+> https://docs.google.com/spreadsheet/ccc?key=0Agr-w59WAkRjdEM2eXN1bFN5VTg3cU9PNmtrT1FIYnc#gid=0
+>
+> PiratePad notes: (might not always work)
+> http://piratepad.net/JSiISW8sp0
+>
+> A summary of the notes in the PiratePad are provided below.
+>
+>
+>
+> Goals for the Discovery Tool:
+> 1. Address the meta cognition issue
+> 2. Create a safe space to play around with preferences and see what they do
+> 3. Built right into the context where the user is - do not require a
+> change in mode
+>
+> Clarification of some of the functionality:
+> * presets are on/off, no other adjustments of settings
+> * "Try Something New" button randomly selects presets to be set
+> * "Save preferences" button takes user to the PCP
+>
+> Of the various presets shown in the mock-ups, our first pass at a subset
+> to implement for the prototype is:
+> 1. Simplify
+> 2. Zoom
+> 3. Contrast
+>
+> Discussions of parts that need to be implemented
+> ================================================
+>
+> Panel at the bottom of the page:
+> - could implemented as a UIO "fat panel" that pops up from bottom instead
+> of pulling down from top
+> -- the preset 'buttons' would be settings panels
+> - 'try something new' chooses and applies
+> - still to determine: how many are selected by randomizer
+> - user can un-choose anything that the randomizer has chosen
+> - still to decide how presets would affect panel itself
+>
+> Save Preferences functionality
+> - to start, will simply pop up a dialog that says "This will take user to
+> PCP"
+>
+> Contrast
+> - discover tool would only implement one colour combination
+> - colours, font face and font weight
+> -- we have no exiting code to do font weight
+>
+> Increase Size
+> - increase font size and increase cursor size
+> -- we have no exiting code to increase cursor size
+>
+> Simplify
+> - see Simplify - Option 2 mock-up on
+> http://wiki.fluidproject.org/display/fluid/%28Floe%29+UI+Options+Design+Walkthrough%2C+C.1
+> - we have the ClimateChange demo work already done
+> - increases text size, increases line spacing and ToC
+> -- we have no code for the collapsible ToC
+>
+> Dictionary
+> - need an open API for a dictionary service. see
+> http://dictionary-api.org/ for possibilities?
+> - picture dictionary would be nice
+>
+> Next Steps
+> ==========
+>
+> Decide which presets we're going to implement in July
+> - discuss this at Thursday noon meeting
+> - meet on Friday at 1pm to finalize this
+>
+> --
+> Anastasia Cheetham     Inclusive Design Research Centre
+> acheetham at ocadu.ca           Inclusive Design Institute
+>                                       OCAD University
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+>
+>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+
+
+
+-- 
+
+*JONATHAN HUNG*
+
+INCLUSIVE DESIGNER, IDRC****
+
+** **
+
+*T:* 416 977 6000 x3951****
+
+*F:* 416 977 9844****
+
+*E:* jhung at ocadu.ca****
+
+** **
+
+*OCAD UNIVERSITY*****
+
+Inclusive Design Research Centre****
+
+205 Richmond Street W, Toronto, ON, M5V 1V3****
+
+** **
+
+www.ocadu.ca****
+
+www.idrc.ocad.ca
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20130702/3b342f74/attachment.html>
+
+From jhung at ocadu.ca  Wed Jul  3 10:24:47 2013
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Wed, 3 Jul 2013 10:24:47 -0400
+Subject: The Future of FSS
+Message-ID: <CAM7qu_ES38wRBFAr4RbV7uXOcgkpeAnxbMmj8WkiC=_CZTgH-A@mail.gmail.com>
+
+Hi everyone,
+
+Recently Justin, Heidi, and I have been talking about FSS and we were
+wondering if we should continue maintaining FSS or transition to a new
+strategy.
+
+Specifically, it seems that browser standards compliance, third party CSS
+frameworks (like Twitter's Bootstrap), and CSS languages (like Sass/SCSS,
+or Less) have advanced sufficiently that it could replace FSS. However, if
+we make a change to using a CSS framework, this will affect other Infusion
+components like UI Options.
+
+Conversely, maintaining FSS is complex due to:
+- the different theme implementations (FSS comes with 10 themes)
+- the FSS CSS itself is like the API (modifications must be done with
+consideration to the effect on end users)
+- lack of resources to maintain and improve it (some styling methods used
+in FSS seem a bit antiquated like using .PNG images to create different
+button borders for themes).
+
+Also FSS doesn't seem to be used much by our components aside from FSS
+reset, contrast, and input sizing.
+
+Therefore, I would like to open a discussion on the future of FSS as an
+Infusion Framework component given the issues with maintenance, and
+availability of possible alternatives.
+
+Do we:
+1. maintain status quo (no changes)
+2. explore re-implementing FSS using another framework like Bootstrap (and
+keep FSS classnames the same)
+3. deprecate FSS
+
+Options 2 and 3 will have an effect on current Infusion components which we
+will need to explore.
+
+
+Coming to some sort of decision soon will help us with current work on
+converting FSS' image icons into fonts, and creating contrast themes for
+the Discovery Tool.
+
+Please chime in and give your thoughts.
+
+- Jon.
+
+-- 
+
+*JONATHAN HUNG*
+
+INCLUSIVE DESIGNER, IDRC****
+
+** **
+
+*T:* 416 977 6000 x3951****
+
+*F:* 416 977 9844****
+
+*E:* jhung at ocadu.ca****
+
+** **
+
+*OCAD UNIVERSITY*****
+
+Inclusive Design Research Centre****
+
+205 Richmond Street W, Toronto, ON, M5V 1V3****
+
+** **
+
+www.ocadu.ca****
+
+www.idrc.ocad.ca
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20130703/011483bc/attachment.html>
+
+From johnny at abledaccess.com  Wed Jul  3 14:25:27 2013
+From: johnny at abledaccess.com (Johnny Taylor)
+Date: Wed, 3 Jul 2013 14:25:27 -0400
+Subject: The Future of FSS
+In-Reply-To: <CAM7qu_ES38wRBFAr4RbV7uXOcgkpeAnxbMmj8WkiC=_CZTgH-A@mail.gmail.com>
+References: <CAM7qu_ES38wRBFAr4RbV7uXOcgkpeAnxbMmj8WkiC=_CZTgH-A@mail.gmail.com>
+Message-ID: <81546E4B-5CA6-40E5-81D0-F67379303731@abledaccess.com>
+
+Jon,
+
+Let's try this again?
+
+Interesting. I've been meaning to redesign my site with the intent to  explore this issue, specifically. I personally hope to forgo FSS entirely. The overhead is quite substantial -- a problem you can't avoid when developing  a CSS framework. Where is the time going?
+
+But for my other projects using FSS/ UIO, FSSFive ideally, I'm very interested in this topic. I've found in the 3 projects I've built with FSS I spent so much time correcting styles that were declared earlier in the stylesheet. Having to do with FSS, mostly.
+
+That said, it serves a purpose. It's pretty easy to feel comfortable working with. But I'm not sure you have to make a solution from scratch. Or ditch it entirely. It could use an overhaul, granted. 
+
+And I'm not saying looking into Bootstrap is an unwise decision to explore -- I haven't looked into Bootstrap, I don't know anything about it -- but you run the same risk of having the same issues FSS has, no? Being style clashes. 
+
+Or is the idea a widely used framework would have the details smoothed out a bit? Come to think about it the only clashes I had ended up being with the theme styles. This may be a moot point should you ditch FSS.
+
+Like I said, interesting...
+
+Johnny
+
+On 2013-07-03, at 10:24 AM, Jonathan Hung <jhung at ocadu.ca> wrote:
+
+> Hi everyone,
+> 
+> Recently Justin, Heidi, and I have been talking about FSS and we were wondering if we should continue maintaining FSS or transition to a new strategy.  
+> 
+> Specifically, it seems that browser standards compliance, third party CSS frameworks (like Twitter's Bootstrap), and CSS languages (like Sass/SCSS, or Less) have advanced sufficiently that it could replace FSS. However, if we make a change to using a CSS framework, this will affect other Infusion components like UI Options.
+> 
+> Conversely, maintaining FSS is complex due to:
+> - the different theme implementations (FSS comes with 10 themes)
+> - the FSS CSS itself is like the API (modifications must be done with consideration to the effect on end users)
+> - lack of resources to maintain and improve it (some styling methods used in FSS seem a bit antiquated like using .PNG images to create different button borders for themes).
+> 
+> Also FSS doesn't seem to be used much by our components aside from FSS reset, contrast, and input sizing.
+> 
+> Therefore, I would like to open a discussion on the future of FSS as an Infusion Framework component given the issues with maintenance, and availability of possible alternatives. 
+> 
+> Do we:
+> 1. maintain status quo (no changes)
+> 2. explore re-implementing FSS using another framework like Bootstrap (and keep FSS classnames the same)
+> 3. deprecate FSS
+> 
+> Options 2 and 3 will have an effect on current Infusion components which we will need to explore.
+> 
+> 
+> Coming to some sort of decision soon will help us with current work on converting FSS' image icons into fonts, and creating contrast themes for the Discovery Tool.
+> 
+> Please chime in and give your thoughts.
+> 
+> - Jon.
+> 
+> -- 
+> JONATHAN HUNG
+> 
+> INCLUSIVE DESIGNER, IDRC
+>  
+> T: 416 977 6000 x3951
+> F: 416 977 9844
+> E: jhung at ocadu.ca
+>  
+> OCAD UNIVERSITY
+> Inclusive Design Research Centre
+> 205 Richmond Street W, Toronto, ON, M5V 1V3
+>  
+> www.ocadu.ca
+> www.idrc.ocad.ca
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20130703/bcd8aad1/attachment.html>
+
+From colinbdclark at gmail.com  Wed Jul  3 15:08:40 2013
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Wed, 3 Jul 2013 15:08:40 -0400
+Subject: The Future of FSS
+In-Reply-To: <CAM7qu_ES38wRBFAr4RbV7uXOcgkpeAnxbMmj8WkiC=_CZTgH-A@mail.gmail.com>
+References: <CAM7qu_ES38wRBFAr4RbV7uXOcgkpeAnxbMmj8WkiC=_CZTgH-A@mail.gmail.com>
+Message-ID: <E1E8E3AA-7AEC-4E36-8BA6-C90E816E2D94@gmail.com>
+
+Hi Jon and everyone,
+
+On 2013-07-03, at 10:24 AM, Jonathan Hung <jhung at ocadu.ca> wrote:
+
+> Recently Justin, Heidi, and I have been talking about FSS and we were wondering if we should continue maintaining FSS or transition to a new strategy.  
+
+Have you considered what the alternative strategies might look like? If so, could you describe them for us?
+
+> Specifically, it seems that browser standards compliance, third party CSS frameworks (like Twitter's Bootstrap), and CSS languages (like Sass/SCSS, or Less) have advanced sufficiently that it could replace FSS. However, if we make a change to using a CSS framework, this will affect other Infusion components like UI Options.
+
+Can you elaborate on how these different technologies might serve as a replacement for FSS? What roles would they play, specifically? We've got some very diverse tools listed here--Sass is quite different from, say, Bootstrap, and works at a lower infrastructural level. Can you guys describe how you imagine we might use these technologies?
+
+Johnny Taylor seems incredibly enthusiastic about Sass, which is a good sign.
+
+> Conversely, maintaining FSS is complex due to:
+> - the different theme implementations (FSS comes with 10 themes)
+
+My impression is that most of the "demo" themes--rust, mist, etc.--are long overdue for being deprecated and removed. The themes used by UI Options, however, are foundational for doing transformation of web applications. Are you thinking that we'd replace these with something else, somehow?
+
+> - the FSS CSS itself is like the API (modifications must be done with consideration to the effect on end users)
+
+I'm not sure I understand what this means. Can you explain?
+
+> - lack of resources to maintain and improve it (some styling methods used in FSS seem a bit antiquated like using .PNG images to create different button borders for themes).
+
+Yes, I agree. I've tried to encourage efforts to address these legacy weaknesses in FSS, but so far no one has been willing to take on the job. Given that, I'm not averse to simply choosing an existing framework (Bootstrap, Foundation, or one of the many, many others out there) and offering it up both for our own development and for our users.
+
+> Do we:
+> 1. maintain status quo (no changes)
+
+I don't think this is a good idea to maintain the status quo for FSS, but we do need someone who wants to take on and lead a renewal effort.
+
+> 2. explore re-implementing FSS using another framework like Bootstrap (and keep FSS classnames the same)
+
+I think we will have to consider how to preserve backwards compatibility, especially for UI Options users who have sprinkled FSS class names throughout their apps. We could certainly consider streamlining the class naming conventions we use (they're pretty long), but I think we do also want to support the use case where people are mixing up framework classes with their own. Most CSS frameworks that I've encountered tend to use unprefixed names that will cause conflicts with many existing stylesheets, which is a shame.
+
+> 3. deprecate FSS
+
+Presumably we still need something to power UI Options, so I'm not sure if this a viable option. Or am I missing something?
+
+I hope this helps,
+
+Colin
+
+---
+Colin Clark
+http://fluidproject.org
+
+From obara.justin at gmail.com  Wed Jul  3 16:15:10 2013
+From: obara.justin at gmail.com (Justin Obara)
+Date: Wed, 3 Jul 2013 16:15:10 -0400
+Subject: Community Meetings - Builder
+Message-ID: <F5C7527E-89E1-4AA0-AC79-B569CA77D46A@gmail.com>
+
+We've been talking about this for a while now, and had another chat in the channel today about how it would be nice to revamp our build tools for Infusion.
+
+http://wiki.fluidproject.org/display/fluid/fluid-work+IRC+Logs-2013-07-03
+
+With that in mind, I'm setting aside the upcoming community meetings starting from July 17 as times where we can plan, architect, and work as a group to implement our new build tools. 
+
+Thanks
+Justin
+
+p.s. if you have other suggestions for topics you'd like to cover, please let me know and we can add some other topics in here and there.
+
+From jvass at ocadu.ca  Tue Jul  9 19:34:25 2013
+From: jvass at ocadu.ca (Vass, Joanna)
+Date: Tue, 9 Jul 2013 23:34:25 +0000
+Subject: [GlobalPreferences] Discovery Tool proposed content
+In-Reply-To: <07a501ce7c9e$3e3fd210$babf7630$@inclusive.com>
+References: <CD0627EE-ADF3-4E88-9205-346DE9075B9E@ocad.ca>
+	<07a501ce7c9e$3e3fd210$babf7630$@inclusive.com>
+Message-ID: <A4CF12AB-E3A6-42E5-8A4B-5962D085E978@ocadu.ca>
+
+
+Hi Jim,
+
+Thank you for the comments. Linked are updated mockups inside the CK-12 resource: http://wiki.fluidproject.org/display/fluid/Discovery+Tool+%28June+9%29<http://wiki.fluidproject.org/display/fluid/Discovery+Tool+(June+9)>
+
+For the demo prototype of the Discovery Tool we are considering the presets listed at the top of the wiki page:
+- enlarge
+- high contrast
+- low contrast
+- simplify
+- speak
+- extra words
+
+Please let us know if you have any suggestions on improving these presets.
+
+
+Also, a few responses to your comments inline...
+
+
+1. I'm not sure the logos for 'games' and 'simplicity' work on their own. How about a generic game controller shape? For 'simplicity', I dunno what logo could possibly work, but perhaps the word should be 'simple', as 'simplicity' may be
+several grade levels too high. (For all the logos, animations would work pretty well, especially to show the act of transformation, but of course that would introduce other problems.)
+
+We changed the label to 'simplify' to parallel the other verbs used, do you think that term could be problematic? For the icon, we've changed it to show a simpler layout.
+
+I think the idea of having the icons animate could be really fun and it might clarify their functions. I will try mocking up a simple animation that appears on hover.
+
+
+4. Relatedly, does the 'text' option replace images with, for example, their alt text, or is it the portal to adjusting font, size, spacing, etc.?
+
+Yes, the 'extra words' preset shows the alt text for images, but it does not remove the images. The alt text appears as a caption overlay <http://wiki.fluidproject.org/download/attachments/34581187/DT_words-image.jpg?version=2&modificationDate=1373407460470> when the user hovers over a image. Also if there is any videos on the page, the preset turns on their transcripts.
+
+
+Thanks!
+Joanna
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20130709/a77b7cea/attachment.html>
+
+From agill at ocadu.ca  Tue Jul  9 19:43:34 2013
+From: agill at ocadu.ca (Gill, Avtar)
+Date: Tue, 9 Jul 2013 23:43:34 +0000
+Subject: Downtime for all services hosted by IDRC
+Message-ID: <2F7C4D10-FFB0-4202-A2E8-1B53FB0B218C@ocad.ca>
+
+Toronto Hydro has stated that the power grid is at capacity due to failures that resulted from last night's storm. They will be carrying out rolling power outages in an effort to restore service to affected areas. This will affect the data centre located at 100 McCaul Street. We will be powering down important servers as a precautionary measure while potential blackouts take place -- this process will start at 8:00 PM EDT. As a result, all services hosted by the IDRC will be offline until power related services hosted by the IDRC will be offline. We will start bringing services online tomorrow, July 10th at 9:00 AM EDT. The following is a list of hosts that will be affected by the power outage:
+
+accessibility.atutor.ca
+accessibility.floeproject.org
+achecker.ca
+adod.idrc.ocad.ca
+aegis.idrc.ocad.ca
+atutor.ca
+atutor.idrc.ocad.ca
+bell-community.idrc.ocad.ca
+booking.inclusivedesign.ca
+builder.fluidproject.org
+chat.idrc.ocad.ca
+checker.atutor.ca
+clinic.idrc.ocad.ca
+clown.idrc.ocad.ca
+cnice.idrc.ocad.ca
+courses.atutor.ca
+courses.idrc.ocad.ca
+courseware.idrc.ocad.ca
+culturall.idrc.ocad.ca
+culturall1.idrc.ocad.ca
+culturall2.idrc.ocad.ca
+david.gok.ca
+deep2012.idrc.ocad.ca
+deep.idrc.ocad.ca
+dev.atutor.ca
+dev.floeproject.org
+dev.handbook.floeproject.org
+dev.idrc.ocad.ca
+dev.inclusivedesign.ca
+dev.snow.idrc.ocad.ca
+dev.studios.fluidproject.org
+forge.fluidproject.org
+handbook.floeproject.org
+help.atutor.ca
+idrc.ocad.ca
+ilc.idrc.ocad.ca
+inclusionstrategy.idrc.ocad.ca
+issues.gpii.net
+jan.idrc.ocad.ca
+lists.gpii.net
+lists.idrc.ocad.ca
+m.fluidinfusion.ca
+mdid.idrc.ocad.ca
+mobile-accessibility.idrc.ocad.ca
+nide.snow.idrc.ocad.ca
+npgatheringtool.gpii.net
+opencaps.idrc.ocad.ca
+osdpl.fluidproject.org
+pipedaproject.atrc.utoronto.ca
+preferences.gpii.net
+rsf.fluidproject.org
+scyp.idrc.ocad.ca
+secure.atutor.ca
+share.idrc.ocad.ca
+snow.idrc.ocad.ca
+social.atutor.ca
+stretch.idrc.ocad.ca
+stretch2.idrc.ocad.ca
+studios.fluidproject.org
+swarm.fluidproject.org
+tile.atutor.ca
+timetrack.idrc.ocad.ca
+update.atutor.ca
+video.snow.idrc.ocad.ca
+websavvy.idrc.ocad.ca
+wiki.atutor.ca
+wiki.gpii.net
+wiki.idrc.ocad.ca
+wiki.inclusivedesign.ca
+wiki.mobile-accessibility.idrc.ocad.ca
+wiki.scyp.idrc.ocad.ca
+www.achecker.ca
+www.aprompt.ca
+www.atutor.ca
+www.barrierfree.ca
+www.floeproject.org
+www.fluidengage.org
+www.fluidinfusion.org
+www.fluidproject.org
+www.gok.ca
+www.hprt.atutor.ca
+www.idrc.ocad.ca
+www.inclusivedesign.ca
+www.inclusivelearning.ca
+www.ldrc.ca
+www.osu.atutor.ca
+www.web4all.ca
+www.webpourtous.ca
+
+From obara.justin at gmail.com  Thu Jul 18 14:29:26 2013
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 18 Jul 2013 14:29:26 -0400
+Subject: open source licenses 
+Message-ID: <C515178B-D892-4F00-977C-CEE2C5748779@gmail.com>
+
+This came out a few days ago. 
+
+http://choosealicense.com
+
+It's an new site form the github folks to explain some of the more common open source licenses. Makes it easy to see at a glance what you can and cannot do with them. Could be helpful when we are thinking about using a new dependency.
+
+Thanks
+Justin
+
+From johnny at abledaccess.com  Thu Jul 18 19:58:40 2013
+From: johnny at abledaccess.com (Johnny Taylor)
+Date: Thu, 18 Jul 2013 19:58:40 -0400
+Subject: open source licenses 
+In-Reply-To: <C515178B-D892-4F00-977C-CEE2C5748779@gmail.com>
+References: <C515178B-D892-4F00-977C-CEE2C5748779@gmail.com>
+Message-ID: <616F5BD9-872E-4A28-A239-C158054E01E8@abledaccess.com>
+
+This is great. Thanks Justin.
+
+Johnny
+
+On 2013-07-18, at 2:29 PM, Justin Obara <obara.justin at gmail.com> wrote:
+
+> This came out a few days ago. 
+> 
+> http://choosealicense.com
+> 
+> It's an new site form the github folks to explain some of the more common open source licenses. Makes it easy to see at a glance what you can and cannot do with them. Could be helpful when we are thinking about using a new dependency.
+> 
+> Thanks
+> Justin
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20130718/cad338b6/attachment.html>
+
+From jess at jessmitchell.com  Fri Jul 19 15:08:30 2013
+From: jess at jessmitchell.com (Jess Mitchell)
+Date: Fri, 19 Jul 2013 15:08:30 -0400
+Subject: alex on assembla
+In-Reply-To: <CAFuOqM6ENVgkjNrYG8y_JVZ5Xt=sQZ5qg32MW-XMcnuj83tJXg@mail.gmail.com>
+References: <71721829-3A8C-4A7D-919C-6CA41C758DDB@ocadu.ca>
+	<CAHHJGkwsrx5Vm+Yy9qRF0Nr0qXMoSnDKvAbdOh=8JbeFTD2ULQ@mail.gmail.com>
+	<CAFuOqM6ENVgkjNrYG8y_JVZ5Xt=sQZ5qg32MW-XMcnuj83tJXg@mail.gmail.com>
+Message-ID: <2BE79927-D415-4B11-99C5-FE197F32DC4F@jessmitchell.com>
+
+Kate,
+
+To get this to the right place I'm forwarding it to Michelle and to the fluid-work list where it will be seen by the developers.
+
+Best,
+Jess
+~~~~~~~~~~~~~~~~~~~~~~
+Jess Mitchell
+(GMT - 4:00)
+Senior Manager, R&D + Design
+OCAD University, Toronto
+Inclusive Design Research Centre
+jmitchell at ocadu.ca
+skype: jesshmitchell
+http://idrc.ocad.ca/
+http://inclusivedesign.ca/
+http://fluidproject.org
+~~~~~~~~~~~~~~~~~~~~~~
+
+On Jul 18, 2013, at 2:50 PM, Kate Goldman <kate at iskme.org> wrote:
+
+> Hi All,
+> 
+> Sorry for the confusion there. 
+> That explains why I was not receiving a response.
+> 
+> There is a new "Reset" button for the Learner options panel, on staging, and we are having to work arround it. It seems that the button has been abandoned  and I'd like to replace it with the production version instead. We are working on some CSS changes for Arabic display, and this staging version of the button is confusing to work with. 
+> We are tracking this item here: #1214
+> 
+> Most recently, our developer, Bogdan, found the branches which contain this item, but he will need to untangle it from the related work on ticket #1133
+> 
+> 
+> Is the work on #1133 is continuing elsewhere? 
+> 
+> Many Thanks,
+> Kate
+> 
+> 
+> -- 
+> Kate Goldman
+> Open Knowledge Network Product Manager
+> ISKME, 323 Harvard Ave., Half Moon Bay, CA, 94019
+> Ph. 941 539-9889
+> Email: kate at iskme.org
+> Twitter: @kategoldman01 
+> Skype: kate_goldman
+> 
+> Transform Teaching and Learning: OER Commons 
+
+
+From antranig.basman at colorado.edu  Mon Jul 22 16:42:42 2013
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Mon, 22 Jul 2013 14:42:42 -0600
+Subject: FLUID-5082 "Soft namespaces"
+Message-ID: <51ED9942.1070605@colorado.edu>
+
+An incomplete version of this facility got committed on Friday, but it was found to immediately conflict 
+with the refactored pager from FLUID-4035. A corrected version has been committed today.
+
+The purpose of this facility is to help 3rd (and higher) parties to override particular listeners that 
+appear in configuration. The more our component configuration becomes declarative, we tend to accumulate 
+long lists of listeners, especially to "onCreate" functions - whilst these are better than their equivalents 
+written in code in the former "init functions" (to be deprecated), given that they are out in the open and 
+can be inspected by tools, etc. they are still inadequate in that unless the original author gave a 
+namespace to the listeners, it would be impossible for someone adapting the component to single out just 
+that one listener for overriding.
+
+http://wiki.fluidproject.org/display/Infusion14/Infusion+Event+System
+
+Rather than force the original author to think up fresh namespaces for every listener attached to a 
+component, it seemed desirable for FLUID-5082 to implement a "soft namespaces" system where a namespace was 
+invented for every listener which did not have one. These namespaces are "soft" because of the crucial rule 
+that "no listener assigned with a soft namespace can override another one with a soft namespace". In order 
+to override a soft-namespaced listener, one must supply a listener with a "hard namespace" (that is, a 
+traditional event namespace supplied with the "namespace" key, argument to "addListener" or else a string 
+following the event name with "." as with the jQuery convention for event namespaces) that agrees exactly 
+with the soft namespace assigned by the framework.
+
+http://www.learningjquery.com/2007/09/namespace-your-events
+
+Last week's implementation of FLUID-5082 was defective because the namespaces chosen were too short and led 
+to unanticipated collisions - three listeners were discovered in the new Pager design which had all been 
+assigned a namespace of "onModelChange".
+
+Under the new rules, the fully-qualified name of the component (defaults record) holding the listener record 
+forms the start of every soft namespace. The rest of the namespace is derived from either the 
+"func"/"funcName"/"listener" element of the listener record, or in the case of a "this-ist" record, from the 
+"this" and "method" elements.
+
+
+For a traditional listener record, the last soft namespace segment is taken from the last path segment of 
+the "func"/"funcName"/"listener" entry. For a "this-ist" record, it is taken by adding the "method" entry to 
+the end of the last path segment of the "this" entry.
+
+For example, in the following listener block:
+
+     fluid.defaults("fluid.tests.FLUID5082Parent", {
+...
+         listeners: {
+             testEvent: [{
+                 funcName: "fluid.tests.FLUID5082func",
+                 args: ["{that}", 1]
+             }, {
+                 func: "{that}.FLUID5082invoker",
+                 args: ["{that}", 2]
+             }, {
+                 "this": "{that}.self",
+                 method: "FLUID5082invoker2",
+                 args: ["{that}", 3]
+             }
+
+the first listener gets a soft namespace of "fluid.tests.FLUID5082Parent.FLUID5082func", the 2nd listener 
+gets a soft namespace of "fluid.tests.FLUID5082Parent.FLUID5082invoker" and the 3rd gets 
+"fluid.tests.FLUID5082Parent.self.FLUID5082invoker2" under the special "this-ist" rules.
+
+
+Right now, this framework facility is expected to be mainly "ideological" rather than practical - our chain 
+of users and integrators don't stretch far enough away from the core community to cause this kind of 
+adaptation to be happening very frequently, but as, for example, the UIOptions family of components comes 
+into wider and wider use, we expect the requirement to provide this kind of fine-scaled customisation to 
+arise. In the meantime, we expect existing work to be unaffected by it - in fact, an important criterion for 
+this patch was that all the code (configuration) written so far could continue to be accepted without a 
+change of meaning.
+
+As a side-note, with the "new renderer" delivered with FLUID-5047, we expect these very long lists of 
+listeners attached in "onCreate" to go away in favour of a dedicated "decorators" system, but this is still 
+some months off.
+
+Those interested in the details of how soft namespaced listeners override might like to work through the 
+test case for this facility at
+
+https://github.com/fluid-project/infusion/blob/master/src/webapp/tests/framework-tests/core/js/FluidIoCTests.js#L866-L930
+
+Cheers,
+Antranig.
+
+From jvass at ocadu.ca  Thu Jul 25 13:33:45 2013
+From: jvass at ocadu.ca (Vass, Joanna)
+Date: Thu, 25 Jul 2013 17:33:45 +0000
+Subject: Essential Design Principles for Felines
+Message-ID: <32F23734-84B5-45C8-B9FA-BA8230ECCF5A@ocadu.ca>
+
+
+http://www.nngroup.com/articles/mobile-usability-cats/
+
+From yzenevich at ocadu.ca  Fri Jul 26 00:10:25 2013
+From: yzenevich at ocadu.ca (Zenevich, Yura)
+Date: Fri, 26 Jul 2013 04:10:25 +0000
+Subject: Self Voicing panel/enactor for UIOptions.
+Message-ID: <0F946BF1-1A02-4DF6-AA67-3474CE95BFC4@ocad.ca>
+
+Hi everyone,
+
+Just a quick update on the self voicing work I've been doing in the past couple of days.
+
+I've made some improvements to the existing version of the self voicing enactor. For example, there's no more limitation (introduced due to the Google Translate TTS) of 100 characters max at a time. Right now the text to speech engine will utter a complete text node at a time. There's also a better handling of media events which eliminated the pre-existing timeout hacks in between playback and errors.
+
+The not so good news is that the self voicing enactor is almost non-working in Firefox. It seems that the the audio element events just die shortly after the playback has started. This happens due to the fact that the browser does not seem to properly handle the update of the audio's src attribute:
+
+Expected behaviour would be an |canplaythrough| event being fired (which would trigger the enactor).
+
+Actual behaviour is an incorrect handling of the response to the TTS engine server that results in the following response message:
+
+Reload the page to get source for: (url to tts engine server)
+
+I've also experimented with replacing the audio tag completely and with not attaching the audio tag to the document itself but to no success.
+
+Perhaps some of you have suggestions for different scenarios that could be tested.
+
+Regards,
+
+Yura
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20130726/1af59f1f/attachment.html>
+
+From colinbdclark at gmail.com  Fri Jul 26 09:50:51 2013
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Fri, 26 Jul 2013 09:50:51 -0400
+Subject: Self Voicing panel/enactor for UIOptions.
+In-Reply-To: <0F946BF1-1A02-4DF6-AA67-3474CE95BFC4@ocad.ca>
+References: <0F946BF1-1A02-4DF6-AA67-3474CE95BFC4@ocad.ca>
+Message-ID: <AAC044B2-2FC2-4164-A736-9D3DBB287D6E@gmail.com>
+
+Hi Yura,
+
+If we're really stuck, I think we should take a look at loading audio files into AudioBuffers and playing them back with the WebAudio API using an AudioBufferSourceNode. It looks like Firefox will have full support for this shipping in the next release, which is only a few weeks away.
+
+I can whip up some code to do this next week if it is helpful.
+
+Colin
+
+---
+Colin Clark
+http://fluidproject.org
+
+On 2013-07-26, at 12:10 AM, "Zenevich, Yura" <yzenevich at ocadu.ca> wrote:
+
+> Hi everyone,
+> 
+> Just a quick update on the self voicing work I've been doing in the past couple of days.
+> 
+> I've made some improvements to the existing version of the self voicing enactor. For example, there's no more limitation (introduced due to the Google Translate TTS) of 100 characters max at a time. Right now the text to speech engine will utter a complete text node at a time. There's also a better handling of media events which eliminated the pre-existing timeout hacks in between playback and errors.
+> 
+> The not so good news is that the self voicing enactor is almost non-working in Firefox. It seems that the the audio element events just die shortly after the playback has started. This happens due to the fact that the browser does not seem to properly handle the update of the audio's src attribute:
+> 
+> Expected behaviour would be an |canplaythrough| event being fired (which would trigger the enactor).
+> 
+> Actual behaviour is an incorrect handling of the response to the TTS engine server that results in the following response message:
+> Reload the page to get source for: (url to tts engine server)
+> I've also experimented with replacing the audio tag completely and with not attaching the audio tag to the document itself but to no success.
+> 
+> Perhaps some of you have suggestions for different scenarios that could be tested.
+> 
+> Regards,
+> 
+> Yura
+
+
+From yzenevich at ocadu.ca  Fri Jul 26 09:56:41 2013
+From: yzenevich at ocadu.ca (Zenevich, Yura)
+Date: Fri, 26 Jul 2013 13:56:41 +0000
+Subject: Self Voicing panel/enactor for UIOptions.
+In-Reply-To: <AAC044B2-2FC2-4164-A736-9D3DBB287D6E@gmail.com>
+References: <0F946BF1-1A02-4DF6-AA67-3474CE95BFC4@ocad.ca>
+	<AAC044B2-2FC2-4164-A736-9D3DBB287D6E@gmail.com>
+Message-ID: <C64C14BE-A667-44DE-9EF5-9338CE849EFC@ocad.ca>
+
+That's a good idea, Colin.
+
+I will take a look at that.
+
+Yura
+
+On 2013-07-26, at 9:50 AM, Colin Clark <colinbdclark at gmail.com> wrote:
+
+> Hi Yura,
+> 
+> If we're really stuck, I think we should take a look at loading audio files into AudioBuffers and playing them back with the WebAudio API using an AudioBufferSourceNode. It looks like Firefox will have full support for this shipping in the next release, which is only a few weeks away.
+> 
+> I can whip up some code to do this next week if it is helpful.
+> 
+> Colin
+> 
+> ---
+> Colin Clark
+> http://fluidproject.org
+> 
+> On 2013-07-26, at 12:10 AM, "Zenevich, Yura" <yzenevich at ocadu.ca> wrote:
+> 
+>> Hi everyone,
+>> 
+>> Just a quick update on the self voicing work I've been doing in the past couple of days.
+>> 
+>> I've made some improvements to the existing version of the self voicing enactor. For example, there's no more limitation (introduced due to the Google Translate TTS) of 100 characters max at a time. Right now the text to speech engine will utter a complete text node at a time. There's also a better handling of media events which eliminated the pre-existing timeout hacks in between playback and errors.
+>> 
+>> The not so good news is that the self voicing enactor is almost non-working in Firefox. It seems that the the audio element events just die shortly after the playback has started. This happens due to the fact that the browser does not seem to properly handle the update of the audio's src attribute:
+>> 
+>> Expected behaviour would be an |canplaythrough| event being fired (which would trigger the enactor).
+>> 
+>> Actual behaviour is an incorrect handling of the response to the TTS engine server that results in the following response message:
+>> Reload the page to get source for: (url to tts engine server)
+>> I've also experimented with replacing the audio tag completely and with not attaching the audio tag to the document itself but to no success.
+>> 
+>> Perhaps some of you have suggestions for different scenarios that could be tested.
+>> 
+>> Regards,
+>> 
+>> Yura
+> 
+
+
+From colinbdclark at gmail.com  Fri Jul 26 10:35:51 2013
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Fri, 26 Jul 2013 10:35:51 -0400
+Subject: Self Voicing panel/enactor for UIOptions.
+In-Reply-To: <C64C14BE-A667-44DE-9EF5-9338CE849EFC@ocad.ca>
+References: <0F946BF1-1A02-4DF6-AA67-3474CE95BFC4@ocad.ca>
+	<AAC044B2-2FC2-4164-A736-9D3DBB287D6E@gmail.com>
+	<C64C14BE-A667-44DE-9EF5-9338CE849EFC@ocad.ca>
+Message-ID: <B4F4EF70-6903-4509-B6D8-E147DFCB154F@gmail.com>
+
+The other thing to look at is some of the third party libraries for making the audio tag easier to work with. Perhaps Howler.js might help?
+
+Colin
+
+On 2013-07-26, at 9:56 AM, "Zenevich, Yura" <yzenevich at ocadu.ca> wrote:
+
+> That's a good idea, Colin.
+> 
+> I will take a look at that.
+> 
+> Yura
+> 
+> On 2013-07-26, at 9:50 AM, Colin Clark <colinbdclark at gmail.com> wrote:
+> 
+>> Hi Yura,
+>> 
+>> If we're really stuck, I think we should take a look at loading audio files into AudioBuffers and playing them back with the WebAudio API using an AudioBufferSourceNode. It looks like Firefox will have full support for this shipping in the next release, which is only a few weeks away.
+>> 
+>> I can whip up some code to do this next week if it is helpful.
+>> 
+>> Colin
+>> 
+>> ---
+>> Colin Clark
+>> http://fluidproject.org
+>> 
+>> On 2013-07-26, at 12:10 AM, "Zenevich, Yura" <yzenevich at ocadu.ca> wrote:
+>> 
+>>> Hi everyone,
+>>> 
+>>> Just a quick update on the self voicing work I've been doing in the past couple of days.
+>>> 
+>>> I've made some improvements to the existing version of the self voicing enactor. For example, there's no more limitation (introduced due to the Google Translate TTS) of 100 characters max at a time. Right now the text to speech engine will utter a complete text node at a time. There's also a better handling of media events which eliminated the pre-existing timeout hacks in between playback and errors.
+>>> 
+>>> The not so good news is that the self voicing enactor is almost non-working in Firefox. It seems that the the audio element events just die shortly after the playback has started. This happens due to the fact that the browser does not seem to properly handle the update of the audio's src attribute:
+>>> 
+>>> Expected behaviour would be an |canplaythrough| event being fired (which would trigger the enactor).
+>>> 
+>>> Actual behaviour is an incorrect handling of the response to the TTS engine server that results in the following response message:
+>>> Reload the page to get source for: (url to tts engine server)
+>>> I've also experimented with replacing the audio tag completely and with not attaching the audio tag to the document itself but to no success.
+>>> 
+>>> Perhaps some of you have suggestions for different scenarios that could be tested.
+>>> 
+>>> Regards,
+>>> 
+>>> Yura
+> 
+
+From michelled33 at gmail.com  Fri Jul 26 14:41:09 2013
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Fri, 26 Jul 2013 14:41:09 -0400
+Subject: Integration Demos
+Message-ID: <ACBB027B-528C-4E41-9CD7-64B664874347@gmail.com>
+
+Hi everyone,
+
+I was doing some testing and noticed that we once again have some broken integration demos in the project repository master. I'm wondering if we want to fix them or if we want to remove them. 
+
+Demo of what UIO looks like in an old version of Sakai:
+http://build.fluidproject.org/infusion/integration-demos/sakai/html/ui-options-fss-sakai.html
+My preference is to remove this, since we have UIO integrated in several production spaces at this point, and this demo doesn't show anything different for the real world cases.
+
+Demo of Pager in an old version of Sakai:
+http://build.fluidproject.org/infusion/integration-demos/sakai/html/pager-site-setting.html
+My preference is to remove this since the Pager demo shows basically the same use case.
+
+Manual test of Progress:
+http://build.fluidproject.org/infusion/tests/manual-tests/html/simple-progress.html
+I think we should fix this one since it shows more than our demo does.
+
+Please chime in if you have an opinion.
+
+Michelle
+
+
+------------------------------------------------------------------------
+Michelle D'Souza
+Senior Inclusive Developer
+Inclusive Design Research Centre, OCAD University
+
+
+
+
+
+From obara.justin at gmail.com  Mon Jul 29 08:42:48 2013
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 29 Jul 2013 08:42:48 -0400
+Subject: Integration Demos
+In-Reply-To: <ACBB027B-528C-4E41-9CD7-64B664874347@gmail.com>
+References: <ACBB027B-528C-4E41-9CD7-64B664874347@gmail.com>
+Message-ID: <A7CF9593-1576-49E9-8F8F-2B1CCA299F00@gmail.com>
+
+Thanks Michelle for bringing this up, my comments on are inline below.
+
+Thanks
+Justin
+On 2013-07-26, at 2:41 PM, Michelle D'Souza <michelled33 at gmail.com> wrote:
+
+> Hi everyone,
+> 
+> I was doing some testing and noticed that we once again have some broken integration demos in the project repository master. I'm wondering if we want to fix them or if we want to remove them. 
+> 
+> Demo of what UIO looks like in an old version of Sakai:
+> http://build.fluidproject.org/infusion/integration-demos/sakai/html/ui-options-fss-sakai.html
+> My preference is to remove this, since we have UIO integrated in several production spaces at this point, and this demo doesn't show anything different for the real world cases.
+
++1
+
+> 
+> Demo of Pager in an old version of Sakai:
+> http://build.fluidproject.org/infusion/integration-demos/sakai/html/pager-site-setting.html
+> My preference is to remove this since the Pager demo shows basically the same use case.
+
++1
+
+> 
+> Manual test of Progress:
+> http://build.fluidproject.org/infusion/tests/manual-tests/html/simple-progress.html
+> I think we should fix this one since it shows more than our demo does.
+
+Would it be possible to convert this manual tests into expand coverage in our unit tests?
+
+> 
+> Please chime in if you have an opinion.
+> 
+> Michelle
+> 
+> 
+> ------------------------------------------------------------------------
+> Michelle D'Souza
+> Senior Inclusive Developer
+> Inclusive Design Research Centre, OCAD University
+> 
+> 
+> 
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From jmitchell at ocadu.ca  Mon Jul 29 11:59:14 2013
+From: jmitchell at ocadu.ca (Mitchell, Jessica)
+Date: Mon, 29 Jul 2013 15:59:14 +0000
+Subject: design committers update
+Message-ID: <95239935-EDF5-4F61-B847-FDA14603EF16@ocad.ca>
+
+Dear All,
+
+In our community we have a formal process for developers to be granted "commit" access
+see: http://wiki.fluidproject.org/display/fluid/Process+for+Granting+Commit+Access
+
+We do not follow a formalized process like that for designers, but we do keep a list of active designers on the project -- those who actively "commit" designs to the projects.
+see: http://wiki.fluidproject.org/display/fluid/List+of+Current+Fluid+Committers
+
+I propose we update that list, adding Joanna Vass and Dana Ayotte to the "active" list and move our good friends Erin Yu and James Yoon to the Emeriti list. 
+
+As we loosely follow the developers' process, that means "if a commiter emeritus returns to the project at a later date and asks for commit access, they can be reinstated without a vote."
+
+Please let me know if you have any concerns about this move.
+
+Best,
+Jess
+
+
+~~~~~~~~~~~~~~~~~~~~~~
+Jess Mitchell
+(GMT - 4:00)
+Senior Manager, R&D + Design
+OCAD University, Toronto
+Inclusive Design Research Centre
+jmitchell at ocadu.ca
+skype: jesshmitchell
+http://idrc.ocad.ca/
+http://inclusivedesign.ca/
+http://fluidproject.org
+~~~~~~~~~~~~~~~~~~~~~~
+
+
+From colinbdclark at gmail.com  Wed Jul 31 15:16:25 2013
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Wed, 31 Jul 2013 15:16:25 -0400
+Subject: Self Voicing panel/enactor for UIOptions.
+In-Reply-To: <C64C14BE-A667-44DE-9EF5-9338CE849EFC@ocad.ca>
+References: <0F946BF1-1A02-4DF6-AA67-3474CE95BFC4@ocad.ca>
+	<AAC044B2-2FC2-4164-A736-9D3DBB287D6E@gmail.com>
+	<C64C14BE-A667-44DE-9EF5-9338CE849EFC@ocad.ca>
+Message-ID: <D5350AFC-F6DF-412D-9E9C-7FD62664439D@gmail.com>
+
+Just as a further update to this, Web Audio support has been delayed by Mozilla until October due to politics in the working group regarding the spec.
+
+This confirms to me that we should look at normalization libraries for the HTML5 <audio> element, rather than Web Audio until it stabilizes in the fall.
+
+Colin
+
+---
+Colin Clark
+http://fluidproject.org
+
+On 2013-07-26, at 9:56 AM, "Zenevich, Yura" <yzenevich at ocadu.ca> wrote:
+
+> That's a good idea, Colin.
+> 
+> I will take a look at that.
+> 
+> Yura
+> 
+> On 2013-07-26, at 9:50 AM, Colin Clark <colinbdclark at gmail.com> wrote:
+> 
+>> Hi Yura,
+>> 
+>> If we're really stuck, I think we should take a look at loading audio files into AudioBuffers and playing them back with the WebAudio API using an AudioBufferSourceNode. It looks like Firefox will have full support for this shipping in the next release, which is only a few weeks away.
+>> 
+>> I can whip up some code to do this next week if it is helpful.
+>> 
+>> Colin
+>> 
+>> ---
+>> Colin Clark
+>> http://fluidproject.org
+>> 
+>> On 2013-07-26, at 12:10 AM, "Zenevich, Yura" <yzenevich at ocadu.ca> wrote:
+>> 
+>>> Hi everyone,
+>>> 
+>>> Just a quick update on the self voicing work I've been doing in the past couple of days.
+>>> 
+>>> I've made some improvements to the existing version of the self voicing enactor. For example, there's no more limitation (introduced due to the Google Translate TTS) of 100 characters max at a time. Right now the text to speech engine will utter a complete text node at a time. There's also a better handling of media events which eliminated the pre-existing timeout hacks in between playback and errors.
+>>> 
+>>> The not so good news is that the self voicing enactor is almost non-working in Firefox. It seems that the the audio element events just die shortly after the playback has started. This happens due to the fact that the browser does not seem to properly handle the update of the audio's src attribute:
+>>> 
+>>> Expected behaviour would be an |canplaythrough| event being fired (which would trigger the enactor).
+>>> 
+>>> Actual behaviour is an incorrect handling of the response to the TTS engine server that results in the following response message:
+>>> Reload the page to get source for: (url to tts engine server)
+>>> I've also experimented with replacing the audio tag completely and with not attaching the audio tag to the document itself but to no success.
+>>> 
+>>> Perhaps some of you have suggestions for different scenarios that could be tested.
+>>> 
+>>> Regards,
+>>> 
+>>> Yura
+>> 
+> 
+
+

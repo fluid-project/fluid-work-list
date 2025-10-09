@@ -1,0 +1,105 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> CSS optimization
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20CSS%20optimization&In-Reply-To=%3CetPan.575ac0c4.6aa192a0.1bf5%40ocadu.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009975.html">
+   <LINK REL="Next"  HREF="009977.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>CSS optimization</H1>
+    <B>Hung, Jonathan</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20CSS%20optimization&In-Reply-To=%3CetPan.575ac0c4.6aa192a0.1bf5%40ocadu.ca%3E"
+       TITLE="CSS optimization">jhung at ocadu.ca
+       </A><BR>
+    <I>Fri Jun 10 13:29:41 UTC 2016</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009975.html">CSS optimization
+</A></li>
+        <LI>Next message: <A HREF="009977.html">CSS optimization
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9976">[ date ]</a>
+              <a href="thread.html#9976">[ thread ]</a>
+              <a href="subject.html#9976">[ subject ]</a>
+              <a href="author.html#9976">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>I think in general this is a good idea. I know there are instances where we have very long nesting of CSS rules which can be simplified.
+
+However I wonder how such tools deal with cases where the CSS may be identified as sub-optimal, but was actually done on purpose? For example, we use Foundation in a few of our projects. Foundation specifies it&#8217;s own line-height which prevents UIO&#8217;s line-spacing adjuster from working properly. So we often have to use something like this in our implementations to fix that:
+
+/* override foundation, so UIO's line-spacing will work */
+.docs-template h1, .docs-template h2, .docs-template h3, .docs-template h4, .docs-template h5, .docs-template h6,
+.docs-template p,
+.docs-template table tbody tr td,
+.docs-template table tr td,
+.docs-template ul,
+.docs-template dl {
+   line-height: inherit;
+}
+
+If you look there, you will see that the &#8220;tr td&#8221; rule is styled twice. This would be identified as being inefficient, but is needed to override the effect&#8217;s of Foundation&#8217;s line spacing. How would something like CSSPurge help in that case?
+
+- Jon.
+
+---
+Jonathan Hung, Inclusive Designer
+Email: <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jhung at ocadu.ca</A>&lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jhung at ocadu.ca</A>&gt;
+OCAD University
+Inclusive Design Research Centre
+
+
+On June 10, 2016 at 8:03:10 AM, Justin Obara (<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">obara.justin at gmail.com</A>&lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">obara.justin at gmail.com</A>&gt;) wrote:
+
+
+I&#8217;m not a CSS expert, which is partly why I wonder if our CSS is as clean as it can be. I&#8217;m sometimes worried that we get into the case where we provide overrides for styles, but a simpler set of styles in general could have provided the desired effect in a more straightforward manner.
+
+Recently I came across CSS Purge&lt;<A HREF="http://www.csspurge.com">http://www.csspurge.com</A>&gt;, which has inspired me to think about this again. To that end, I&#8217;ve filed FLUID-5195&lt;<A HREF="https://issues.fluidproject.org/browse/FLUID-5915">https://issues.fluidproject.org/browse/FLUID-5915</A>&gt;. I&#8217;m hoping that we&#8217;ll be able to tackle this for the Infusion 2.0 release. We have more tools and better browser support for CSS at our disposal today than we&#8217;ve had in the past.
+
+Please feel free to contribute ideas of where and how we can improve on this.
+
+Thanks
+Justin
+
+_______________________________________________________
+fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>
+To unsubscribe, change settings or access archives,
+see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160610/fc5aac96/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160610/fc5aac96/attachment.html</A>&gt;
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009975.html">CSS optimization
+</A></li>
+	<LI>Next message: <A HREF="009977.html">CSS optimization
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9976">[ date ]</a>
+              <a href="thread.html#9976">[ thread ]</a>
+              <a href="subject.html#9976">[ subject ]</a>
+              <a href="author.html#9976">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

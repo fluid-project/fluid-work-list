@@ -1,0 +1,143 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Help with fluid renderer
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Help%20with%20fluid%20renderer&In-Reply-To=%3C736331C5-4EAB-41FF-92F3-986F7175DFEE%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="006887.html">
+   <LINK REL="Next"  HREF="006889.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Help with fluid renderer</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Help%20with%20fluid%20renderer&In-Reply-To=%3C736331C5-4EAB-41FF-92F3-986F7175DFEE%40gmail.com%3E"
+       TITLE="Help with fluid renderer">colinbdclark at gmail.com
+       </A><BR>
+    <I>Fri May  7 13:23:02 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="006887.html">Help with fluid renderer
+</A></li>
+        <LI>Next message: <A HREF="006889.html">Wiki upgrade: read-only from 17:00 - 22:30 EDT
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6888">[ date ]</a>
+              <a href="thread.html#6888">[ thread ]</a>
+              <a href="subject.html#6888">[ subject ]</a>
+              <a href="author.html#6888">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Jim,
+
+In the case of checkboxes and radio buttons, the Select component in the tree is not bound to anything directly in the HTML template. It works behind the scenes to manage the selection list and user's choice, but it has no peer in the markup.
+
+This tripped me up, too, when I first learned how to render checkboxes and radio buttons. I'll defer to Antranig to explain the mechanics behind it.
+
+Colin
+
+On 2010-05-07, at 9:16 AM, Jim Eng wrote:
+
+&gt;<i> I'm not quite following one thing in the demo.  The component tree for canapes part of the demo is a list of objects.  The first item represents the &quot;Select&quot; element, and the other items represent table rows, each of which contains a couple strings and a checkbox.  I see how the id's of the elements are mapped to html elements in the template in buildCutpoints. But the parent element, represented by the first item in the list, has an id of &quot;canapes&quot;.  I do not see any mapping for that id.  Is there an element in the HTML corresponding to the &quot;parent&quot;?
+</I>&gt;<i> 
+</I>&gt;<i> Thanks.
+</I>&gt;<i> 
+</I>&gt;<i> Jim      
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> On May 6, 2010, at 6:35 PM, Jim Eng wrote:
+</I>&gt;<i> 
+</I>&gt;&gt;<i> Thanks, Colin.  That will give us everything we need.  I wish our code was as clean as that example.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Jim
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> On May 6, 2010, at 5:46 PM, Colin Clark wrote:
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> Hi Jim,
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> It seems like this demo covers a similar use case to yours, with a rendered table containing checkboxes in each row:
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> <A HREF="http://build.fluidproject.org/infusion/demos/renderer/demo.html">http://build.fluidproject.org/infusion/demos/renderer/demo.html</A>
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> You should be able to get your values to appear correctly if you associate your SelectChoice components with their parent Select component using the parentRelativeId and choiceIndex attributes.
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> Does this help?
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> Colin
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> On 2010-05-06, at 4:01 PM, Jim Eng wrote:
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;&gt;<i> Hi,
+</I>&gt;&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;&gt;<i> We need to render a table inside of a form element.  In each row of the table, we will have one td element containing a checkbox such as this:
+</I>&gt;&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;&gt;<i> &lt;input type=&quot;checkbox&quot; name=&quot;selectedMembers&quot; value=&quot;/a/string/containing/slashes/and/other.punctuation&quot; /&gt;
+</I>&gt;&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;&gt;<i> I think this is covered by the &quot;Select&quot; and &quot;SelectChoice&quot; types described in this page:
+</I>&gt;&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;&gt;<i> <A HREF="http://wiki.fluidproject.org/display/fluid/Renderer+Component+Types">http://wiki.fluidproject.org/display/fluid/Renderer+Component+Types</A>
+</I>&gt;&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;&gt;<i> Is that correct?  I'd appreciate suggestions about how we would render this using the fluid renderer.  Right now, our template has this element for the checkbox:
+</I>&gt;&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;&gt;<i> &lt;input class=&quot;res_checkbox dis_checkbox&quot; id=&quot;checkbox&quot; type=&quot;checkbox&quot; name=&quot;selectedMembers&quot; /&gt;
+</I>&gt;&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;&gt;<i> When we try adding a value attribute to the component tree, it is ignored and the value is set to &quot;true&quot; instead.  I am guessing that we need to have an element in the template corresponding to the the Select type above and then add each checkbox to the component tree sort as a SelectChoice item.  Is that correct?
+</I>&gt;&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;&gt;<i> Is there a demo that shows how to do this?
+</I>&gt;&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;&gt;<i> Thanks.
+</I>&gt;&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;&gt;<i> Jim
+</I>&gt;&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;&gt;<i> _______________________________________________________
+</I>&gt;&gt;&gt;&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;&gt;&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> ---
+</I>&gt;&gt;&gt;<i> Colin Clark
+</I>&gt;&gt;&gt;<i> Technical Lead, Fluid Project
+</I>&gt;&gt;&gt;<i> <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;<i> 
+</I>&gt;<i> 
+</I>
+---
+Colin Clark
+Technical Lead, Fluid Project
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="006887.html">Help with fluid renderer
+</A></li>
+	<LI>Next message: <A HREF="006889.html">Wiki upgrade: read-only from 17:00 - 22:30 EDT
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6888">[ date ]</a>
+              <a href="thread.html#6888">[ thread ]</a>
+              <a href="subject.html#6888">[ subject ]</a>
+              <a href="author.html#6888">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

@@ -1,0 +1,142 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Icon font building
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Icon%20font%20building&In-Reply-To=%3CCAG0oyY%2BbQPDviKcfXZ8f3AupJYdM1dKh0kd5g4Zpm161my2YLw%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010602.html">
+   <LINK REL="Next"  HREF="010606.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Icon font building</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Icon%20font%20building&In-Reply-To=%3CCAG0oyY%2BbQPDviKcfXZ8f3AupJYdM1dKh0kd5g4Zpm161my2YLw%40mail.gmail.com%3E"
+       TITLE="Icon font building">obara.justin at gmail.com
+       </A><BR>
+    <I>Thu Jan 25 19:35:11 UTC 2018</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010602.html">CentOS 7 box updated
+</A></li>
+        <LI>Next message: <A HREF="010606.html">Icon font building
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10605">[ date ]</a>
+              <a href="thread.html#10605">[ thread ]</a>
+              <a href="subject.html#10605">[ subject ]</a>
+              <a href="author.html#10605">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Recently we&#8217;ve been working on a couple of tasks to add new preferences to
+the prefs framework: letter-spacing (FLUID-6204
+&lt;<A HREF="https://issues.fluidproject.org/browse/FLUID-6204">https://issues.fluidproject.org/browse/FLUID-6204</A>&gt;) and syllabification (
+FLUID-6240 &lt;<A HREF="https://issues.fluidproject.org/browse/FLUID-6240">https://issues.fluidproject.org/browse/FLUID-6240</A>&gt;). For both
+of these new preferences we&#8217;ll need to provide a new icon for the adjuster.
+
+Icons for the preferences framework are added using an icon font. The
+current icon font was pre-generated with the required icons included.
+However, we found that it was hard to maintain when new icons are needed.
+To that end, work was done to implement a repository of icons (
+Infusion-Icons &lt;<A HREF="https://github.com/fluid-project/infusion-icons">https://github.com/fluid-project/infusion-icons</A>&gt;) from
+which we could run a build step to generate the icon font. (see: FLUID-5555
+&lt;<A HREF="https://issues.fluidproject.org/browse/FLUID-5555">https://issues.fluidproject.org/browse/FLUID-5555</A>&gt;).
+
+As part of my recent work, I&#8217;ve been looking at incorporating a build step
+in Infusion to generate the icon fonts using icons from the Infusion-Icons
+repo. We&#8217;re taking this opportunity to update and unify the icons as well,
+and along the way have learned a lot about how icons should be constructed.
+(see: Standard workflow in maintaining and creating icon fonts
+&lt;<A HREF="https://wiki.fluidproject.org/display/fluid/Standard+workflow+in+maintaining+and+creating+icon+fonts">https://wiki.fluidproject.org/display/fluid/Standard+workflow+in+maintaining+and+creating+icon+fonts</A>&gt;
+ and Infusion Icons Visual Style Guide
+&lt;<A HREF="https://wiki.fluidproject.org/display/fluid/Infusion+Icons+Visual+Style+Guide">https://wiki.fluidproject.org/display/fluid/Infusion+Icons+Visual+Style+Guide</A>&gt;).
+However, it seems that the build system we were hoping for lacks the
+robustness required for it to be a build step in Infusion.
+
+The original hope and expectation was to use grunt-webfont
+&lt;<A HREF="https://github.com/sapegin/grunt-webfont">https://github.com/sapegin/grunt-webfont</A>&gt; and it&#8217;s node engine based off
+of svgicons2svgfont &lt;<A HREF="https://github.com/nfroidure/svgicons2svgfont">https://github.com/nfroidure/svgicons2svgfont</A>&gt; to
+generate the icon font. With much research and trial and error we have yet
+to be able to produce an acceptable icon font, in particular when complex
+glyphs are required some of the glyphs become distorted and jumbled. See
+&#8220;icon output.png&#8221; attached for an example of a distorted icon. To
+experiment with this directly you can run the attached &#8220;size.svg&#8221; through
+<A HREF="http://nfroidure.github.io/svgiconfont/">http://nfroidure.github.io/svgiconfont/</A> with &#8220;Font height&#8221; set to 512.
+
+Fortunately grunt-webfont provides the option to use an alternative engine,
+fontforge &lt;<A HREF="https://fontforge.github.io/en-US/">https://fontforge.github.io/en-US/</A>&gt;  In experimenting with our
+new icon set, I&#8217;ve found that fontforge actually produces a proper icon
+font. However, there is a trade off. Although fontforge is available for
+macOS, Linux, and Windows, it is a manual process to install it because it
+isn&#8217;t an NPM module. Unless there is a straightforward way to install the
+platform specific versions of fontforge as part of the &quot;npm install&quot; for
+Infusion, I don&#8217;t think it is safe to add font generation as a build step.
+It would be very unfortunate if the icons were broken in a release because
+the fontforge dependency was missing. (NOTE: It seems that if fontforge is
+missing it will fall back to using the node engine).
+
+Barring any suggestions for ensuring that fontforge is installed, I think
+we should continue to manually updated the icon font(s) used in Infusion.
+However, we should start generating the font using the Infusion-Icons repo
+and grunt-webfont with the fontforge engine. We may also want to
+commit a codepoints
+file &lt;<A HREF="https://github.com/sapegin/grunt-webfont#codepointsfile">https://github.com/sapegin/grunt-webfont#codepointsfile</A>&gt; to the
+Infusion repo alongside the generated font to help keep track of which
+icons are included and what codepoint refers to them. I believe this will
+help make the icon fonts easier to generate, consistent and stable. It&#8217;s
+not quite as convenient as having it part of the Infusion build, but it
+should mean that the icons are always valid.
+
+Let us know what you think.
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180125/9ba37337/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180125/9ba37337/attachment.html</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: size.svg
+Type: application/octet-stream
+Size: 713 bytes
+Desc: not available
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180125/9ba37337/attachment.obj">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180125/9ba37337/attachment.obj</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: icon output.png
+Type: image/png
+Size: 6726 bytes
+Desc: not available
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180125/9ba37337/attachment.png">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180125/9ba37337/attachment.png</A>&gt;
+</PRE>
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010602.html">CentOS 7 box updated
+</A></li>
+	<LI>Next message: <A HREF="010606.html">Icon font building
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10605">[ date ]</a>
+              <a href="thread.html#10605">[ thread ]</a>
+              <a href="subject.html#10605">[ subject ]</a>
+              <a href="author.html#10605">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

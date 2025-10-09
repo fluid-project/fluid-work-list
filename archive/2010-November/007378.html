@@ -1,0 +1,155 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> API Changes in the Tooltip
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20API%20Changes%20in%20the%20Tooltip&In-Reply-To=%3C4CF01FB8.3060706%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007374.html">
+   <LINK REL="Next"  HREF="007376.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>API Changes in the Tooltip</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20API%20Changes%20in%20the%20Tooltip&In-Reply-To=%3C4CF01FB8.3060706%40colorado.edu%3E"
+       TITLE="API Changes in the Tooltip">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Fri Nov 26 20:59:36 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007374.html">API Changes in the Tooltip
+</A></li>
+        <LI>Next message: <A HREF="007376.html">Keyboard-A11y Plugin demo: Screen Reader experience problems
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7378">[ date ]</a>
+              <a href="thread.html#7378">[ thread ]</a>
+              <a href="subject.html#7378">[ subject ]</a>
+              <a href="author.html#7378">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Michelle - thanks for this heads-up about the tooltip plugin. Justin 
+and I had a conversation about it yesterday afternoon which I'd like to 
+summarise -
+
+The work done on restoring at least the delay option for the tooltip 
+should be packaged in a way that it is reusable in other components - 
+for example the pager and others. Justin said that this was not actually 
+very much code, and was able to be achieved using the &quot;custom 
+animations&quot; option for the plugin. But I think this is also an 
+opportunity to make some other improvements in the usability of the plugin.
+
+I think a good approach from here would be to create a &quot;wrapper 
+component&quot; for the raw jQuery UI plugin which would be a standard Fluid 
+component that could be configured as a subcomponent (IoC driven or 
+otherwise) of any component in a standard and repeatable way. Our 
+&quot;that-ist bridge&quot; can convert any Fluid component into jQuery UI plugin 
+but going the other way requires some work.
+
+The other useful functionality to restore would be point 3, provided by 
+the tooltip ID. Actually this functionality was never &quot;completely 
+helpfully&quot; delivered - the ability to provide the tooltip ID was 
+(presumably) morally aimed at the capability of reusing the same DOM 
+node and markup for multiple tooltips. Justin showed me that since we 
+have lost this capability for the time being, the new use of the plugin 
+creates a lot of &quot;mouse droppings&quot; in the DOM which could significantly 
+impact performance on pages where there are lots of DOM nodes which 
+require tooltips.
+
+
+What I suggest for the new &quot;tooltip wrapping component&quot; is an API 
+somewhat similar to our &quot;selectable&quot; and &quot;activatable&quot; plugins for 
+keyboard-a11y - the configuration argument to the component contains a 
+map of DOM nodes/selectors to the text or markup that should be 
+displayed over that node. The component only ever creates one instance 
+of an actual tooltip plugin instance, and the map can be updated at any 
+time if the required tooltip text changes. And the component would also 
+subsume the packaging for applying the &quot;custom delay&quot; configuration that 
+we have just worked on.
+
+To answer your specific questions, I wanted to clarify 1. - which is the 
+API that would not work in most uses, why doesn't it work?
+
+2 &amp; 3. I think it might be possible with the &quot;wrapping&quot; approach to 
+preserve the old options, although the only particularly useful one to 
+end users is the &quot;delay&quot;. The &quot;tooltipId&quot; option can't be preserved 
+without rewriting the plugin but in fact it never perfectly met its need 
+in the first place. More useful would be the &quot;once-only&quot; semantics for 
+creating markup provided by our wrapping component which would be 
+represented by its stable identity as a Fluid component instance. We can 
+provide this facility without needing to change the plugin code.
+
+We could expose some of the &quot;new tooltip options&quot; since they could 
+conceivably be useful, although the only particularly helpful one I can 
+see is &quot;position&quot;.
+
+On 25/11/2010 18:56, Michelle D'Souza wrote:
+&gt;<i> Hi,
+</I>&gt;<i>
+</I>&gt;<i> The accessibility improvements in 1.3 required a fix to the tooltip that we used. When the author was contacted, we found out that the tooltip code base we had been depending on had been end of lined and that there was a new tooltip plugin that would be shipping with jQuery UI 1.9.  We have switched to using this new tooltip in both Inline Edit and Pager and have found that the keyboard accessibility in the new tooltip is greatly improved.
+</I>&gt;<i>
+</I>&gt;<i> With the switch has come some API change. The three things that are not available in the new plugin are:
+</I>&gt;<i> 1. a tooltip styling option
+</I>&gt;<i> 2. a delay option
+</I>&gt;<i> 3. a tooltip ID which allowed the user to specify the ID of the tooltip DOM node
+</I>&gt;<i>
+</I>&gt;<i> Inline Edit is a production component so we preserved both the styling and delay options in the API. The code to preserve this API is currently in the Inline Edit codebase. We decided to remove the tooltip ID option since it is actually a buggy API that when used results in invalid markup if there are more then one Inline Edits on a page.
+</I>&gt;<i>
+</I>&gt;<i> Pager, on the other hand, is a preview component whose API we expect to change. Currently, we have not preserved any of the three API changes above. Instead, we exposed the entire options structure for the new tooltip plugin in the Pager options. This choice may result in future API change especially since the tooltip plugin is still pre-release.
+</I>&gt;<i>
+</I>&gt;<i> I have a few questions about these choices:
+</I>&gt;<i>
+</I>&gt;<i> 1. Is it reasonable to remove an API that would actually not work in most uses of the component?
+</I>&gt;<i> 2. Should we expose the new tooltip options in the Pager options? What about in Inline Edit's options?
+</I>&gt;<i> 3. Should we preserve the delay and tooltip styling options in Pager?
+</I>&gt;<i>
+</I>&gt;<i> Other comments?
+</I>&gt;<i>
+</I>&gt;<i> Thanks,
+</I>&gt;<i>
+</I>&gt;<i> Michelle
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> ------------------------------------------------------
+</I>&gt;<i> Michelle D'Souza
+</I>&gt;<i> Software Coach, Fluid Project
+</I>&gt;<i> Inclusive Design Research Centre
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007374.html">API Changes in the Tooltip
+</A></li>
+	<LI>Next message: <A HREF="007376.html">Keyboard-A11y Plugin demo: Screen Reader experience problems
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7378">[ date ]</a>
+              <a href="thread.html#7378">[ thread ]</a>
+              <a href="subject.html#7378">[ subject ]</a>
+              <a href="author.html#7378">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

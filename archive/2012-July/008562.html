@@ -1,0 +1,96 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> InlineEdit API change?
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20InlineEdit%20API%20change%3F&In-Reply-To=%3CC4A8F122-E828-4BD4-B1DA-77F0E65620DC%40ocadu.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008561.html">
+   <LINK REL="Next"  HREF="008564.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>InlineEdit API change?</H1>
+    <B>Cheetham, Anastasia</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20InlineEdit%20API%20change%3F&In-Reply-To=%3CC4A8F122-E828-4BD4-B1DA-77F0E65620DC%40ocadu.ca%3E"
+       TITLE="InlineEdit API change?">acheetham at ocadu.ca
+       </A><BR>
+    <I>Tue Jul 17 14:23:30 UTC 2012</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008561.html">InlineEdit API change?
+</A></li>
+        <LI>Next message: <A HREF="008564.html">InlineEdit API change?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8562">[ date ]</a>
+              <a href="thread.html#8562">[ thread ]</a>
+              <a href="subject.html#8562">[ subject ]</a>
+              <a href="author.html#8562">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>
+Antranig, thanks for your comments on the API change.
+
+On 2012-07-16, at 5:44 PM, Antranig Basman wrote:
+
+&gt;<i> A good move here would be to write some code to actually copy these options into the strings block after initialisation, and to rewrite the InlineEdit implementation so that the versions in the strings block are the ones used throughout.
+</I>
+This is, in fact, exactly what I have already done.
+
+&gt;<i> You can then supply the signature to bindHighlightHandler as (element, displayModeRenderer, styles, strings) which I think would be a reasonable and communicative signature.
+</I>
+Unfortunately, bindHighlightHandler() also needs to check the model to find out whether or not the field contains text that the user has input (i.e. whether or not to display invitation text at all). This requirement did not exist previously.
+
+You can see the implementation in my branch:
+    <A HREF="https://github.com/acheetham/infusion/blob/FLUID-4725/src/webapp/components/inlineEdit/js/InlineEdit.js#L654">https://github.com/acheetham/infusion/blob/FLUID-4725/src/webapp/components/inlineEdit/js/InlineEdit.js#L654</A>
+
+I was worried that adding the model as well as the strings to the signature would make it a bit unwieldy:
+
+    bindHighlightHandler (element, displayModeRenderer, styles, strings, model)
+
+but perhaps it is a lesser evil than the &quot;that-ist leak&quot;...
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">acheetham at ocadu.ca</A>           Inclusive Design Institute
+                                        OCAD University
+
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: signature.asc
+Type: application/pgp-signature
+Size: 495 bytes
+Desc: Message signed with OpenPGP using GPGMail
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120717/14515b9d/attachment.pgp">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120717/14515b9d/attachment.pgp</A>&gt;
+</PRE>
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008561.html">InlineEdit API change?
+</A></li>
+	<LI>Next message: <A HREF="008564.html">InlineEdit API change?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8562">[ date ]</a>
+              <a href="thread.html#8562">[ thread ]</a>
+              <a href="subject.html#8562">[ subject ]</a>
+              <a href="author.html#8562">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

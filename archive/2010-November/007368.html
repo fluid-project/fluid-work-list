@@ -1,0 +1,125 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Inline Edit Code Review Results
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Inline%20Edit%20Code%20Review%20Results&In-Reply-To=%3CEAA81B30-25FF-4702-878C-DC01C3604089%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007363.html">
+   <LINK REL="Next"  HREF="007371.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Inline Edit Code Review Results</H1>
+    <B>Michelle D'Souza</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Inline%20Edit%20Code%20Review%20Results&In-Reply-To=%3CEAA81B30-25FF-4702-878C-DC01C3604089%40gmail.com%3E"
+       TITLE="Inline Edit Code Review Results">michelled33 at gmail.com
+       </A><BR>
+    <I>Tue Nov 23 20:55:06 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007363.html">Layout Reorderer Demo CSS and HTML clean-up patch review request
+</A></li>
+        <LI>Next message: <A HREF="007371.html">Inline Edit Code Review Results
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7368">[ date ]</a>
+              <a href="thread.html#7368">[ thread ]</a>
+              <a href="subject.html#7368">[ subject ]</a>
+              <a href="author.html#7368">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi,
+
+Mike and I have completed our long and detailed tour through all the changes that have been made to the Inline Edit component and demos for 1.3, while Anastasia took a look at the styling changes.  I've included our findings below. As a result of the reviews, several JIRAs can now be closed while others require some small changes or some functional review. There are also a few things that we don't need to do for 1.3 but should likely be put onto a roadmap for sometime in the future. 
+
+These are the issues that are now closed:
+
+<A HREF="http://issues.fluidproject.org/browse/FLUID-3810">http://issues.fluidproject.org/browse/FLUID-3810</A>
+<A HREF="http://issues.fluidproject.org/browse/FLUID-3800">http://issues.fluidproject.org/browse/FLUID-3800</A>
+<A HREF="http://issues.fluidproject.org/browse/FLUID-3786">http://issues.fluidproject.org/browse/FLUID-3786</A>
+<A HREF="http://issues.fluidproject.org/browse/FLUID-3785">http://issues.fluidproject.org/browse/FLUID-3785</A>
+<A HREF="http://issues.fluidproject.org/browse/FLUID-3769">http://issues.fluidproject.org/browse/FLUID-3769</A>
+<A HREF="http://issues.fluidproject.org/browse/FLUID-3760">http://issues.fluidproject.org/browse/FLUID-3760</A>
+<A HREF="http://issues.fluidproject.org/browse/FLUID-2652">http://issues.fluidproject.org/browse/FLUID-2652</A>
+
+
+These require functional review:
+
+<A HREF="http://issues.fluidproject.org/browse/FLUID-3855">http://issues.fluidproject.org/browse/FLUID-3855</A> (Jonathan?)
+<A HREF="http://issues.fluidproject.org/browse/FLUID-3752">http://issues.fluidproject.org/browse/FLUID-3752</A> (Jonathan?)
+<A HREF="http://issues.fluidproject.org/browse/FLUID-3801">http://issues.fluidproject.org/browse/FLUID-3801</A> (James?)
+
+
+These require fixes: 
+
+<A HREF="http://issues.fluidproject.org/browse/FLUID-3821">http://issues.fluidproject.org/browse/FLUID-3821</A>
+ 1)  The tests have a lot of repeated setup code. Perhaps we should create a setup function for these tests to remove the repetition. 
+ 2)  showDefaultViewText contains a line that does nothing and should be removed (line 199) 
+ 3)  setupTooltipTitle is a single line function and the implementation can be simplified. There is no need to wrap the element since the function is always passed a jquery object. Perhaps we should remove the function and set the title inline instead. (line 271)
+ 4) setupDisplayView is a confusing name since we also have a 'displayView' subcomponent that refers to something else. This is in the public API so we do need to be careful with what we name it. (line 337)
+ 5) It seems that the richTextViewAccessor should be moved into the integrations file. (line 766)
+ 6) renderKeyboardTooltip was renamed to be editModeInstruction but a couple references are still in the Integrations file (line 242)         
+
+
+<A HREF="http://issues.fluidproject.org/browse/FLUID-3801">http://issues.fluidproject.org/browse/FLUID-3801</A>
+ 1)  defaultViewStyle is meant to style an empty InlineEdit field but we no longer ship a style that does this. (line 835 in the javascript code)
+ 2)  we should rename fl-inlineEdit-underline and fl-inlineEdit-inlineBlock to communicate the state we are styling instead of the implementation details of the class
+
+
+<A HREF="http://issues.fluidproject.org/browse/FLUID-3752">http://issues.fluidproject.org/browse/FLUID-3752</A>
+ 1) The simple text demo contains initInlineEdit which is simply a wrapper for inlineSimpleEditSetup. We should just rename inlineSimpleEditSetup and get rid of initInlineEdit. 
+ 2) The CSS selectors being used in the demos (both simple and rich text) should be namespaced with 'demo'
+
+ 
+Here are some larger issues that we should consider fixing in the future:
+
+ 1) Strings containing markup snippets are scattered throughout the code base. We have talked about changing InlineEdit to have a template which would remove all this hardcoded, difficult to maintain markup. 
+         
+ 2) The API for InlineEdit includes 'paddings'. We should see if we can actually accomplish the same thing through CSS since it will be simpler. The problem that we will face if we do this is backwards compatibility. (line 857)
+
+  3) The idea of creating a trigger guard seems to be generally useful functionality. We should consider pushing it into the framework. (line 713)
+
+
+Please comment if you feel that any of the changes above should not be done.
+
+Thanks,
+
+Michelle
+
+
+------------------------------------------------------
+Michelle D'Souza
+Software Coach, Fluid Project
+Inclusive Design Research Centre
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007363.html">Layout Reorderer Demo CSS and HTML clean-up patch review request
+</A></li>
+	<LI>Next message: <A HREF="007371.html">Inline Edit Code Review Results
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7368">[ date ]</a>
+              <a href="thread.html#7368">[ thread ]</a>
+              <a href="subject.html#7368">[ subject ]</a>
+              <a href="author.html#7368">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

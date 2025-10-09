@@ -1,0 +1,221 @@
+From obara.justin at gmail.com  Tue Nov 12 10:12:30 2013
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 12 Nov 2013 10:12:30 -0500
+Subject: Community meeting schedule changes
+Message-ID: <986D11C3-794A-4316-B794-586A306F8E07@gmail.com>
+
+This weeks community meeting, FSS Alternatives, has been cancelled and rescheduled at a special time: Tuesday November 26 at 1 - 2pm. This will be the only community meeting that week. The rest of the community meetings will carry on as scheduled. 
+
+http://wiki.fluidproject.org/display/fluid/Community+workshops
+
+Thanks
+Justin
+
+From antranig.basman at colorado.edu  Tue Nov 19 14:50:18 2013
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Tue, 19 Nov 2013 12:50:18 -0700
+Subject: Two naming issues arising from Kettle work
+Message-ID: <528BC0FA.60700@colorado.edu>
+
+In doing some work recently on improving Kettle (http://issues.gpii.net/browse/GPII-75 / 
+http://issues.gpii.net/browse/GPII-245 ), Jura has been creating two new facilities that I think could 
+benefit from a public naming discussion.
+
+The first relates to session support for Kettle. The current pull request at 
+https://github.com/fluid-project/kettle/pull/6 provides support both for WebSockets-style communication 
+using the socket.io package for node.js as well as session support using standard node express middleware. 
+Currently there are two kinds of annotations for session-aware requests that I believe are confusingly 
+named. In the current pull request these are values of the configuration needSession option, which as far as 
+I can see can take on the values "valid", "lazy" and "none".
+
+Yura's description of these options (taken from an outdated diff) is as follows:
+
+"IMHO, there are 2 types of requests and their handlers that deal with sessions.
+Ones that need a session but can actually trigger its creation such as a request to /login of a flowManager.
+The other type of a request is the one that requires an already existing session and perhaps requires that 
+session to be valid based on some sort of criteria. For example the upcoming /update of the flowManager will 
+need an existing user logged in session to be handled correctly."
+
+As I understand this description, it might be better reflected in terms of requests which may create a new 
+session, and those which expect a session to already exist. A draft suggestion is to have an option named 
+"useSession" or "sessionUse" which may take on the values "existing" or "create". The first question of this 
+mail relates to this piece of configuration - perhaps Yura can chime in with an updated description of the 
+two kinds of session handlers, as well as clarification about the policy for "none" vs a missing value.
+
+
+
+The second question relates to what could be described as "new demands blocks". A couple of months ago we 
+realised as a result of GPII work that the original FLUID-2881 implementation of demands blocks was a faulty 
+framework feature and should be removed in its entirety - especially since the framework has improved 
+sufficiently since 2010 that it appeared that all use cases for demands blocks could be handled by 
+combinations of other features. Yura succeeded in a series of massive pull requests to remove demands blocks 
+in their entirety throughout the GPII and Kettle, which seemed to validate this point of view. However, 
+ironically, last week, he ran into one of the prime use cases which had motivated the original 
+implementation of demands blocks - a requirement for "multiple dispatch" based on the simultaneous presence 
+of two independent context features, in this case, support for sessions, and support for socket.io style 
+I/O. I have written up this requirement in a giant JIRA as http://issues.fluidproject.org/browse/FLUID-5212 
+which includes all relevant discussion on this issue so far.
+
+As the JIRA reports, the facility is enormously simpler than original demands blocks and can mostly be 
+implemented "on the outside" of the current framework without polluting its main options resolution 
+pathways. However, it raises a naming issue for grades and options which we will imagine will go back into 
+the framework once we are satisfied with the implementation. Yura's early implementation for this can also 
+be seen in the https://github.com/fluid-project/kettle/pull/6 pull request.
+
+I am proposing the name "gradeLinkage" for this new facility, which will appear in the grades which relate 
+to it. In a verbal conversation with Colin he was unsatisfied with this, and inclined more to words relating 
+to "production" etc. Yura's implementation currently uses "linkage" but also has names related to 
+"dynamicGrade" which could possibly be removed - since this is a description of a mechanism rather than an 
+effect.
+
+For example, right now a grade of "kettle.linkage" holds the record describing linkage, and a grade of 
+"kettle.dynamicGrade" is used by a component wanting to "opt in" to the linkage system. I think these two 
+names should be more closely related to whatever "common name" we think of to name this system. I think we 
+can safely bin the original names related to "demands" which were widely found confusing by framework users. 
+The second name will probably be removed from the system once this becomes a framework standard facility 
+that operates for all components.
+
+Thanks for your input,
+
+A
+
+From johnny at abledaccess.com  Sun Nov 24 11:26:39 2013
+From: johnny at abledaccess.com (Johnny Taylor)
+Date: Sun, 24 Nov 2013 11:26:39 -0500
+Subject: Simplified?
+Message-ID: <AC5F2174-7796-4A8B-BC41-805A316F703D@abledaccess.com>
+
+Hi,
+
+I?m wondering about something I?ve heard about in the upcoming version of UIO, the ?simplify the interface? option. As I understand it, and I haven?t heard much as of late, it essentially forces content into one column, correct? What would be the point of such a feature? 
+
+Reason I ask is because I was made aware of a feature in Google+ this week that allows a user to turn on ?accessibility? to ?change the presentation of some pages to work better with screen readers and other assistive tools.? 
+
+It appears that isn?t all that is at work here. Google is altering  their code too. It?s hard to tell what for, the altered code is just as unclear as to what purpose it serves as the unaltered code, but significant chunks of code are being changed. Anyway, not the point, rather I was interested if you offered this feature in UIO for the same reason as Google claims to? For AT? And if so, why would it help?
+
+When anyone can.
+
+Thanks,
+
+Johnny
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20131124/7a8eb17f/attachment.html>
+
+From obara.justin at gmail.com  Mon Nov 25 09:11:08 2013
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 25 Nov 2013 09:11:08 -0500
+Subject: Simplified?
+In-Reply-To: <AC5F2174-7796-4A8B-BC41-805A316F703D@abledaccess.com>
+References: <AC5F2174-7796-4A8B-BC41-805A316F703D@abledaccess.com>
+Message-ID: <D9F0EC89-BD56-4724-BD14-817749E26BCD@gmail.com>
+
+Hi Johnny,
+
+I don't often use Google+ but would be curious to know what they are changing and why too.
+
+In terms of UIO or more generally the preferences framework, it is my understanding that the simplify option is meant to reduce the cognitive load and distractions. This is achieved by removing the extra elements and focusing on the main content. In the recent designs  you can see that it isn't exactly a single column presentation. Rather it is a focused view of the main content with the navigation elements moved to a table of contents; which would also handle site navigation. That being said, a cleaner interface would likely be easier to navigate for ATs as well. You can try an early prototype of this functionality in our exploration tool demo. You could also look at things like readability and Safari's Reader feature which is available on Mac OS and iOS.
+
+Thanks
+Justin
+
+
+On Nov 24, 2013, at 11:26 AM, Johnny Taylor <johnny at abledaccess.com> wrote:
+
+> Hi,
+> 
+> I?m wondering about something I?ve heard about in the upcoming version of UIO, the ?simplify the interface? option. As I understand it, and I haven?t heard much as of late, it essentially forces content into one column, correct? What would be the point of such a feature? 
+> 
+> Reason I ask is because I was made aware of a feature in Google+ this week that allows a user to turn on ?accessibility? to ?change the presentation of some pages to work better with screen readers and other assistive tools.? 
+> 
+> It appears that isn?t all that is at work here. Google is altering  their code too. It?s hard to tell what for, the altered code is just as unclear as to what purpose it serves as the unaltered code, but significant chunks of code are being changed. Anyway, not the point, rather I was interested if you offered this feature in UIO for the same reason as Google claims to? For AT? And if so, why would it help?
+> 
+> When anyone can.
+> 
+> Thanks,
+> 
+> Johnny
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20131125/ff96afb6/attachment.html>
+
+From johnny at abledaccess.com  Mon Nov 25 10:34:20 2013
+From: johnny at abledaccess.com (Johnny Taylor)
+Date: Mon, 25 Nov 2013 10:34:20 -0500
+Subject: Simplified?
+In-Reply-To: <D9F0EC89-BD56-4724-BD14-817749E26BCD@gmail.com>
+References: <AC5F2174-7796-4A8B-BC41-805A316F703D@abledaccess.com>
+	<D9F0EC89-BD56-4724-BD14-817749E26BCD@gmail.com>
+Message-ID: <DDF54B16-9403-4A87-86E8-2E750108F3A5@abledaccess.com>
+
+So it will help with AT, even though that isn?t a stated goal? In this age of responsive design, I guess what I?m after, is why display would matter? Is it a flaw in AT ? ahem; http://abledaccess.com/blog/shortcomings-in-assistive-technology/?
+
+Johnny
+
+On Nov 25, 2013, at 9:11 AM, Justin Obara <obara.justin at gmail.com> wrote:
+
+> Hi Johnny,
+> 
+> I don't often use Google+ but would be curious to know what they are changing and why too.
+> 
+> In terms of UIO or more generally the preferences framework, it is my understanding that the simplify option is meant to reduce the cognitive load and distractions. This is achieved by removing the extra elements and focusing on the main content. In the recent designs  you can see that it isn't exactly a single column presentation. Rather it is a focused view of the main content with the navigation elements moved to a table of contents; which would also handle site navigation. That being said, a cleaner interface would likely be easier to navigate for ATs as well. You can try an early prototype of this functionality in our exploration tool demo. You could also look at things like readability and Safari's Reader feature which is available on Mac OS and iOS.
+> 
+> Thanks
+> Justin
+> 
+> 
+> On Nov 24, 2013, at 11:26 AM, Johnny Taylor <johnny at abledaccess.com> wrote:
+> 
+>> Hi,
+>> 
+>> I?m wondering about something I?ve heard about in the upcoming version of UIO, the ?simplify the interface? option. As I understand it, and I haven?t heard much as of late, it essentially forces content into one column, correct? What would be the point of such a feature? 
+>> 
+>> Reason I ask is because I was made aware of a feature in Google+ this week that allows a user to turn on ?accessibility? to ?change the presentation of some pages to work better with screen readers and other assistive tools.? 
+>> 
+>> It appears that isn?t all that is at work here. Google is altering  their code too. It?s hard to tell what for, the altered code is just as unclear as to what purpose it serves as the unaltered code, but significant chunks of code are being changed. Anyway, not the point, rather I was interested if you offered this feature in UIO for the same reason as Google claims to? For AT? And if so, why would it help?
+>> 
+>> When anyone can.
+>> 
+>> Thanks,
+>> 
+>> Johnny
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at fluidproject.org
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+> 
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20131125/11352a9b/attachment.html>
+
+From obara.justin at gmail.com  Mon Nov 25 12:23:21 2013
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 25 Nov 2013 12:23:21 -0500
+Subject: Community Meeting special time Tuesday Nov 26 at 1PM EST
+Message-ID: <209F339A-4A52-4FC4-A329-4FA1332FB4AF@gmail.com>
+
+This weeks community meeting will be on CSS frameworks. It will be at a special time Tuesday Nov 26 at 1pm EST. 
+
+Thanks
+Justin
+
+From antranig.basman at colorado.edu  Wed Nov 27 01:09:44 2013
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Tue, 26 Nov 2013 23:09:44 -0700
+Subject: Diagnosing preferences panels
+Message-ID: <52958CA8.6090707@colorado.edu>
+
+Looking into Justin's refactoring of the separate preferences panel today, we discovered that the problem is 
+caused by firing events from a component which has already been destroyed. I added a diagnostic to reveal 
+this issue earlier in the workflow than expected, but I'm a bit ill this evening and haven't had time to 
+work it up into a proper pull request under FLUID-4890 where it belongs. However, I've checked in a version 
+of Justin's branch with the diagnostic which should hopefully help in tracking down the problem:
+
+https://github.com/amb26/infusion/tree/FLUID-5220-failing
+

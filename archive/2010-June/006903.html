@@ -1,0 +1,128 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Notes from today's Fluid dev meeting
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Notes%20from%20today%27s%20Fluid%20dev%20meeting&In-Reply-To=%3CAE04C4C3-26D4-4057-AB49-D044C2E529DE%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="006902.html">
+   <LINK REL="Next"  HREF="006907.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Notes from today's Fluid dev meeting</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Notes%20from%20today%27s%20Fluid%20dev%20meeting&In-Reply-To=%3CAE04C4C3-26D4-4057-AB49-D044C2E529DE%40gmail.com%3E"
+       TITLE="Notes from today's Fluid dev meeting">colinbdclark at gmail.com
+       </A><BR>
+    <I>Wed Jun  2 19:24:09 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="006902.html">Upcoming Jasig Services Outage
+</A></li>
+        <LI>Next message: <A HREF="006907.html">Code review for Transactional ChangeApplier - branch 2881
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6903">[ date ]</a>
+              <a href="thread.html#6903">[ thread ]</a>
+              <a href="subject.html#6903">[ subject ]</a>
+              <a href="author.html#6903">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi all,
+
+We had a productive Developer's Meeting today. I've attached some notes from the meeting below. 
+
+These meetings happen every Wednesday at noon Eastern time. We tend to cover technical issues and questions about Decapod, CollectionSpace, Engage, and Infusion. All are welcome to join.
+
+Colin
+
+
+Things we talked about
+
+* How cool is TestSwarm, really?
+* Acceptance testing
+* Framework next steps
+* Components that don't know about each other but live inside the same markup and both get rerendered
+
+
+Test Swarm
+
+We've set up an instance of Mozilla's Test Swarm, which allows us to automate and distribute the process of running unit tests across a wide range of browsers. We're piloting with Infusion's test suite at the moment. Each time a new commit occurs, a new Test Swarm job is created and new unit tests are automatically pushed to every browser in the swarm. Here are some general next steps:
+
+1. Look into setting up a server consisting of virtual machines with browsers pointing at TestSwarm
+2. Find ways to communicate the results of test runs to everyone
+
+
+Next Steps to using Test Swarm with CollectionSpace
+
+1. Upgrade CSpace to the current version of QUnit distributed with Infusion 
+2. Put a post-commit hook in CSpace's SVN repository that submits jobs to TestSwarm
+
+
+Acceptance Testing Next Steps
+
+1. Write a few reasonable tests with Selenium as a point of comparison
+2. Determine what we need to do in order to work with the Doh robot
+3. Choose a suitable strategy and start expanding CSpace's acceptance test coverage
+
+
+Framework Next Steps
+
+We're making small steps towards new features for the Infusion framework, driven by the requirements of our work on CollectionSpace. The short to medium-term plan looks like this:
+
+1. Checkbox and repetition support for &quot;proto trees&quot; 
+  * to support roles and permissions in cspace
+2. Bring the transactional ChangeApplier out of a branch and into Infusion's main line
+  * to allow some needed refactoring in CSpace DataContext
+3. Two Phase initialization for components 
+  * to reduce the ajax calls when fetching many templates 
+  * it's also just better
+
+
+Components and Rendering
+
+There were some questions about how to handle components that render their own markup, causing other related components to lose their attachment to the DOM. Here's the recommended approach for dealing with this issue:
+
+1. Components should render into correctly-scoped containers. If a component renders a list, it should  only render within a container of that list.
+
+2. Where there's some kind of cooperative concern about some rendered markup, these components should have a decorator or subcomponent relationship. Affected subcomponents will need to be &quot;zapped&quot; as part of the parent component refreshing its view. As an example, Engage shows this pattern of implementing refreshView() in a number of components.
+
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="006902.html">Upcoming Jasig Services Outage
+</A></li>
+	<LI>Next message: <A HREF="006907.html">Code review for Transactional ChangeApplier - branch 2881
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6903">[ date ]</a>
+              <a href="thread.html#6903">[ thread ]</a>
+              <a href="subject.html#6903">[ subject ]</a>
+              <a href="author.html#6903">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

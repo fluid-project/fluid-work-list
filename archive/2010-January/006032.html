@@ -1,0 +1,142 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Generalizing the File Uploader - Work Queue component
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Generalizing%20the%20File%20Uploader%20-%20Work%20Queue%20component&In-Reply-To=%3Cee4dcf0b1001051057r3a56df6etd33e1907b4d8b917%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="006030.html">
+   <LINK REL="Next"  HREF="006034.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Generalizing the File Uploader - Work Queue component</H1>
+    <B>Jonathan Hung</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Generalizing%20the%20File%20Uploader%20-%20Work%20Queue%20component&In-Reply-To=%3Cee4dcf0b1001051057r3a56df6etd33e1907b4d8b917%40mail.gmail.com%3E"
+       TITLE="Generalizing the File Uploader - Work Queue component">jhung.utoronto at gmail.com
+       </A><BR>
+    <I>Tue Jan  5 18:57:02 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="006030.html">Generalizing the File Uploader - Work Queue component
+</A></li>
+        <LI>Next message: <A HREF="006034.html">Generalizing the File Uploader - Work Queue component
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6032">[ date ]</a>
+              <a href="thread.html#6032">[ thread ]</a>
+              <a href="subject.html#6032">[ subject ]</a>
+              <a href="author.html#6032">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Thanks Colin, that's great news.
+
+Yes, reporting progress isn't going to be perfect and I guess it's the
+nature of the beast. I think when you're talking about a job that takes
+possibly hours, an estimate that's a few minutes off won't be terrible (not
+great, but tolerable). I think as long as everything is communicated clearly
+so there's a clear level of expectation, I don't think the user will mind.
+
+So I don't think there will an incremental progress indicator. Instead it
+will likely be a &quot;busy&quot; bar / spinner and updating status text.
+
+&gt;<i>From the client side, we'll need some way of checking the status of a job.
+</I>Not sure if that's available currently. Also, I need the steps clarified in
+the Export process. I suspect there is more processing after the page-level
+processing, but I don't know what they are or how long it takes.
+
+Queuing is important for batch operations in Decapod. It's one of the use
+cases.
+
+I've attached the mock-up of the batch export interface.
+
+- Jonathan.
+
+On Tue, Jan 5, 2010 at 1:25 PM, Colin Clark &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">colinbdclark at gmail.com</A>&gt; wrote:
+
+&gt;<i> Jonathan,
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> On 5-Jan-10, at 12:53 PM, Jonathan Hung wrote:
+</I>&gt;<i>
+</I>&gt;<i>  In mocking up the interface, I realized it had many of the qualities of a
+</I>&gt;&gt;<i> File Uploader:
+</I>&gt;&gt;<i> - a queue of items to be processed
+</I>&gt;&gt;<i> - a progress / status indication
+</I>&gt;&gt;<i> - add items to the queue
+</I>&gt;&gt;<i> - stop, cancel, delete work in a queue
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> I'm wondering if it would be possible to use the Uploader to create this
+</I>&gt;&gt;<i> interface for Decapod? I'm calling it a Work Queue pattern, but maybe
+</I>&gt;&gt;<i> there's a better term.
+</I>&gt;&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> The Uploader's progress and queuing features were specifically factored out
+</I>&gt;<i> into separate components, with the intention of ensuring that they're
+</I>&gt;<i> loosely coupled and reusable. I suspect there are a few lingering
+</I>&gt;<i> file-specific concepts in FileQueueView that would need to be refactored a
+</I>&gt;<i> bit in order to support job queues, but I think it should be fairly
+</I>&gt;<i> straightforward.
+</I>&gt;<i>
+</I>&gt;<i> The real question, technically, is how we can receive progress information
+</I>&gt;<i> from the server side. Last I heard, Thomas was unable to provide any
+</I>&gt;<i> indication of the progress of a processing job. His suggestion was for us to
+</I>&gt;<i> calculate progress based on the average time to run for previous, similar
+</I>&gt;<i> jobs. Not something that I think is very kind to the user, since any number
+</I>&gt;<i> of variables may cause a job to be slower than the average.
+</I>&gt;<i>
+</I>&gt;<i> This job queue UI suggests that we'll need a specific notion of queuing and
+</I>&gt;<i> scheduling on the server-side as well. It's not a feature currently
+</I>&gt;<i> supported in the CherryPy server Thomas built for us, but it's something we
+</I>&gt;<i> can certainly add. Not easy work, but it sounds pretty useful.
+</I>&gt;<i>
+</I>&gt;<i> Thoughts?
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> Colin
+</I>&gt;<i>
+</I>&gt;<i> ---
+</I>&gt;<i> Colin Clark
+</I>&gt;<i> Technical Lead, Fluid Project
+</I>&gt;<i> <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20100105/75aafc75/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20100105/75aafc75/attachment.html</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: v9 - Dashboard-Export-01.png
+Type: image/png
+Size: 64444 bytes
+Desc: not available
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20100105/75aafc75/attachment.png">http://fluidproject.org/pipermail/fluid-work/attachments/20100105/75aafc75/attachment.png</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="006030.html">Generalizing the File Uploader - Work Queue component
+</A></li>
+	<LI>Next message: <A HREF="006034.html">Generalizing the File Uploader - Work Queue component
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6032">[ date ]</a>
+              <a href="thread.html#6032">[ thread ]</a>
+              <a href="subject.html#6032">[ subject ]</a>
+              <a href="author.html#6032">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

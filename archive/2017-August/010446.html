@@ -1,0 +1,156 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Puppeteer - new headless Chrome library from Google
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Puppeteer%20-%20new%20headless%20Chrome%20library%20from%20Google&In-Reply-To=%3CCAE9TW9B_oTz9Whs8JEi71hy0L8Z1aB5-YMT0qGS0U7DuH4Thqw%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010435.html">
+   <LINK REL="Next"  HREF="010437.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Puppeteer - new headless Chrome library from Google</H1>
+    <B>Tony Atkins</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Puppeteer%20-%20new%20headless%20Chrome%20library%20from%20Google&In-Reply-To=%3CCAE9TW9B_oTz9Whs8JEi71hy0L8Z1aB5-YMT0qGS0U7DuH4Thqw%40mail.gmail.com%3E"
+       TITLE="Puppeteer - new headless Chrome library from Google">tony at raisingthefloor.org
+       </A><BR>
+    <I>Mon Aug 28 11:19:03 UTC 2017</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010435.html">Puppeteer - new headless Chrome library from Google
+</A></li>
+        <LI>Next message: <A HREF="010437.html">Wordpress projects - Why the wp-a11y-theme uses Posts instead of Pages
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10446">[ date ]</a>
+              <a href="thread.html#10446">[ thread ]</a>
+              <a href="subject.html#10446">[ subject ]</a>
+              <a href="author.html#10446">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi, Alan.
+
+Thanks for pointing this out.   The first and biggest question that has to
+be asked when considering something new, is &quot;why should we use this?&quot;
+
+First, why should we use this and not Testem/gpii-testem
+&lt;<A HREF="https://github.com/GPII/gpii-testem">https://github.com/GPII/gpii-testem</A>&gt;?  Testem already supports a range of
+browsers, and works for both unit tests and integration tests.  In my
+opinion, the answer is the same as the core use cases for gpii-webdriver
+&lt;<A HREF="https://github.com/GPII/gpii-webdriver/">https://github.com/GPII/gpii-webdriver/</A>&gt;, namely cases in which we need to:
+
+   1. Test keyboard navigation or other complex combinations of keyboard
+   input that can't be tested using jQuery.simulate or other means.
+   2. Inject arbitrary code into a browser session to enable more complex
+   coordination between the client and server side.
+
+So, for those two use cases, can we use Puppeteer?  For Chrome, as far as I
+can see the answer is yes.  This is acceptable at the moment, as it's most
+important that we test with Chrome/Chromium, which is what we use in
+Electron, and what we write our browser plugin for.
+
+Speaking of which, testing the browser plugin is also a key concern.  In
+looking at the Puppeteer docs, I didn't see any way of installing a plugin
+as part of creating or configuring a new Browser instance.  Thankfully they
+do support controlling an existing compatible Chrome instance, which I
+assume is how we'd handle that.  As far as I know, we haven't tried loading
+an extension using gpii-webdriver yet, although there is a means of
+installing an extension
+&lt;<A HREF="http://seleniumhq.github.io/selenium/docs/api/javascript/module/selenium-webdriver/chrome_exports_Options.html#addExtensions">http://seleniumhq.github.io/selenium/docs/api/javascript/module/selenium-webdriver/chrome_exports_Options.html#addExtensions</A>&gt;
+already provided.
+
+So, should we use gpii-webdriver, or Puppeteer? In other words:
+
+   1. Does gpii-webdriver offer some unique value that lets us do things we
+   can't with Puppeteer?
+   2. Does Puppeteer offer some unique value that lets us do things we
+   can't with gpii-webdriver?
+   3. Which serves our needs better?
+
+The obvious answer to the first question is that gpii-webdriver is based on
+a standard that is not tied to a particular browser, and that multiple
+browsers are supported.  However, in practice only Chrome is viable at the
+moment, the Edge driver can't send keyboard input
+&lt;<A HREF="https://docs.microsoft.com/en-us/microsoft-edge/webdriver-commands">https://docs.microsoft.com/en-us/microsoft-edge/webdriver-commands</A>&gt;, and
+the Firefox driver has problems consistently clicking elements
+&lt;<A HREF="https://github.com/mozilla/geckodriver/issues/322">https://github.com/mozilla/geckodriver/issues/322</A>&gt;.   There have been
+anecdotal
+reports
+&lt;<A HREF="https://github.com/mozilla/geckodriver/issues/322#issuecomment-324027413">https://github.com/mozilla/geckodriver/issues/322#issuecomment-324027413</A>&gt; that
+recent versions of Firefox/geckodriver have resolved the click issues,
+which I will investigate later this week.  My hope is that we will be able
+to use Firefox again in the near future.  Edge seems like a longer term
+prospect, but they do at least have a road map for adding support.
+
+For the second question, to me the main benefit seems to be that Puppeteer
+defaults to using &quot;headless&quot; mode, which I suspect will be much faster and
+less disruptive, particularly when running a large suite of tests.  This is
+in theory also possible with gpii-webdriver, I will have to look into that
+as well.    Alan (or anyone else), please comment if you know of other
+unique and useful things that Puppeteer can help us with.
+
+I think this would be a good one to discuss briefly at the next
+architecture meeting.  First, I think we should continue the discussion
+about what browsers we need to test, as I think the last time we discussed
+the topic it was not a long enough or balanced enough discussion (my
+apologies to Colin for both).  I'd also like to hear from those working on
+OS-level UI tests, just in case that work has progressed to the point where
+it offers additional means of testing multiple browsers.
+
+Cheers,
+
+
+Tony
+
+On Thu, Aug 17, 2017 at 4:28 PM, Harnum, Alan &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">aharnum at ocadu.ca</A>&gt; wrote:
+
+&gt;<i> Potentially of interest: <A HREF="https://github.com/GoogleChrome/puppeteer">https://github.com/GoogleChrome/puppeteer</A>
+</I>&gt;<i>
+</I>&gt;<i> Especially of interest to some may be the keyboard API:
+</I>&gt;<i> <A HREF="https://github.com/GoogleChrome/puppeteer/blob/master/docs/api.md#class-">https://github.com/GoogleChrome/puppeteer/blob/master/docs/api.md#class-</A>
+</I>&gt;<i> keyboard
+</I>&gt;<i>
+</I>&gt;<i> &quot;Keyboard provides an api for managing a virtual keyboard. The high level
+</I>&gt;<i> api is page.type, which takes raw characters and generates proper keydown,
+</I>&gt;<i> keypress/input, and keyup events on your page. For finer control, you can
+</I>&gt;<i> use keyboard.down, keyboard.up, and keyboard.sendCharacter to manually fire
+</I>&gt;<i> events as if they were generated from a real keyboard.&quot;
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170828/e09c570e/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170828/e09c570e/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010435.html">Puppeteer - new headless Chrome library from Google
+</A></li>
+	<LI>Next message: <A HREF="010437.html">Wordpress projects - Why the wp-a11y-theme uses Posts instead of Pages
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10446">[ date ]</a>
+              <a href="thread.html#10446">[ thread ]</a>
+              <a href="subject.html#10446">[ subject ]</a>
+              <a href="author.html#10446">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

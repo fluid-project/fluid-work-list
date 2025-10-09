@@ -1,0 +1,173 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Engage restructing proposal
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Engage%20restructing%20proposal&In-Reply-To=%3C69844919-2A26-4694-8FA3-11EC54FF1463%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005412.html">
+   <LINK REL="Next"  HREF="005443.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Engage restructing proposal</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Engage%20restructing%20proposal&In-Reply-To=%3C69844919-2A26-4694-8FA3-11EC54FF1463%40gmail.com%3E"
+       TITLE="Engage restructing proposal">colinbdclark at gmail.com
+       </A><BR>
+    <I>Sat Oct 10 15:02:22 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005412.html">Engage restructing proposal
+</A></li>
+        <LI>Next message: <A HREF="005443.html">Engage restructing proposal
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5415">[ date ]</a>
+              <a href="thread.html#5415">[ thread ]</a>
+              <a href="subject.html#5415">[ subject ]</a>
+              <a href="author.html#5415">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Antranig,
+
+On 9-Oct-09, at 9:24 PM, Antranig Basman wrote:
+&gt;<i> i) I assume that engage-client is also nested inside src/webapp as  
+</I>&gt;<i> well...
+</I>&gt;<i> otherwise I guess we would not easily be able to composite it inside
+</I>&gt;<i> Maven.
+</I>
+We certainly can build engage-client with Maven, but at the moment we  
+don't, simply for expediency. Except for Kettle itself, I have to  
+wonder about the value of building with Maven, since it can't do  
+everything we require during the build phase by itself. We can  
+certainly look at Maven plugins for handling minification,  
+concatenation, and other requisite JS packaging, but in the end, we'll  
+probably also need Ant in the mix.
+
+&gt;<i> ii) I object to the somewhat arbitrary distinction between  
+</I>&gt;<i> &quot;components&quot;
+</I>&gt;<i> and &quot;services&quot; which obscures the generally harmonious bent to the  
+</I>&gt;<i> framework :P
+</I>&gt;<i> I guess there will in time be more to what I hope we will not call a  
+</I>&gt;<i> &quot;service&quot; than a single .js file, since these will have their own  
+</I>&gt;<i> configuration/manifest supplied in some JSON structure.
+</I>
+I think at the moment, there is a sensible distinction between  
+components and so-called &quot;services&quot;: services depend on server- 
+specific APIs provided by Kettle. This is, fortunately, pretty minimal  
+and I expect it always will be. Beyond the files that initialize and  
+manage the services on the server, I think we've got an interesting  
+and exciting situation where almost all of our code is free to run  
+either on the client or the server.
+
+I don't particularly like the name services either, but I was at a  
+loss for something else. After 0.1, we're going to have to do a Kettle- 
+wide terminology blitz.
+
+&gt;<i> iii) whilst &quot;mapping&quot; doesn't actually contain any mapping, it does  
+</I>&gt;<i> contain a lot of useful JSON to XML benchmarking - I am guessing by  
+</I>&gt;<i> &quot;remove from SVN altogether&quot; you just mean &quot;do not promote from  
+</I>&gt;<i> incubator along with the rest of Engage&quot;?
+</I>
+Yes, exactly. Mapping needs to stay in the incubator but not move to  
+core with the rest of Kettle and Engage. For 0.3, we're planning to  
+evolve this code into a full-fledged import service with a UI that  
+museums can use to easily bring their data into Engage.
+
+&gt;<i> iv) concerned about having engage client-specific framework, I've  
+</I>&gt;<i> looked over it a bit, but don't see anything particular about most  
+</I>&gt;<i> of it that insists it lives on the client, although it does touch  
+</I>&gt;<i> some tags. But this does touch a quite interesting issue that we  
+</I>&gt;<i> should ponder, even if we don't do anything about it -
+</I>
+I guess the key thing to note is that engage-client isn't necessarily  
+client-specific. It just isn't server-specific. If we were to describe  
+it by what it is not, we'd call it &quot;engage-non-server,&quot; or something  
+equally funny.
+
+There's essentially nothing in the engage-client/framework directory  
+that is client-side specific, and indeed it actually does run on the  
+server at the moment, though it can quite freely be moved to the  
+client side. I'm still not sure the code that is in there comprises a  
+&quot;framework&quot; yet, but I think Justin and Yura chose this name to convey  
+the fact that it contains code that is used by a number of services  
+and/or components in the system. Fair enough.
+
+&gt;<i> Right now - all of the code we have on the server, has visibility of  
+</I>&gt;<i> all of the code we write on the client - even that large part of it  
+</I>&gt;<i> relating to DOM manipulation, DOM events, etc. that is useless.  
+</I>&gt;<i> Whilst in some sense this is not correct, I guess we justify this by  
+</I>&gt;<i> noting that the costs of loading superfluous code on the server  
+</I>&gt;<i> (once per server startup) are much lower than loading it on the  
+</I>&gt;<i> client (once per page serve). All the same, it is not great, and we  
+</I>&gt;<i> should give at least some thought to the concept of a &quot;core  
+</I>&gt;<i> framework&quot; which consists just of those definitions which make sense  
+</I>&gt;<i> both on the client and the server. In terms of infusion, this is not  
+</I>&gt;<i> too hard, since it consists largely of Fluid.js and the Renderer,  
+</I>&gt;<i> plus or minus a few bits and pieces. So, I think we should make  
+</I>&gt;<i> efforts to ensure that as we &quot;go forward&quot;, engage code is designed  
+</I>&gt;<i> with this in mind too - that is, parts of the code which are &quot;model- 
+</I>&gt;<i> directed&quot; and interact with markup only through the renderer, and  
+</I>&gt;<i> parts of code which get involved with grubby details of DOM  
+</I>&gt;<i> manipulation.
+</I>
+Given the browser-compatibility environment that Env.js provides us, I  
+think it's quite sensible that we can have a full suite of Infusion  
+tools available to use within Kettle. Looking down the road a ways,  
+I'd like to see us offer a super-simple client-side mode where  
+developers can produce very simple services and data feed using pretty  
+much only the techniques they're already familiar with on the client.
+
+That said, I don't think we'll take advantage of this approach  
+ourselves for Engage, since we're interested in writing more  
+sophisticated and performant code on the server.
+
+All that said, I completely agree with the idea of further  
+modularizing Infusion. As we move to deployment on mobile devices, the  
+only really sensible solution is to ensure that our code is very  
+carefully modularized so we can create custom device-specific builds  
+that contain only the essentials for the particular context. We  
+started down this path before Infusion 1.0, and the new Infusion  
+Builder helps us a lot. Let's consider continuing to break out the  
+core framework into smaller and more self-contained packages.
+
+Great discussion!
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005412.html">Engage restructing proposal
+</A></li>
+	<LI>Next message: <A HREF="005443.html">Engage restructing proposal
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5415">[ date ]</a>
+              <a href="thread.html#5415">[ thread ]</a>
+              <a href="subject.html#5415">[ subject ]</a>
+              <a href="author.html#5415">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

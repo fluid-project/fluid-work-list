@@ -1,0 +1,158 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> FLUID-4132
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-4132&In-Reply-To=%3C4DE7E071.8090000%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007975.html">
+   <LINK REL="Next"  HREF="007979.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>FLUID-4132</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-4132&In-Reply-To=%3C4DE7E071.8090000%40colorado.edu%3E"
+       TITLE="FLUID-4132">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Thu Jun  2 19:11:45 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007975.html">FLUID-4132
+</A></li>
+        <LI>Next message: <A HREF="007979.html">FLUID-4132
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7976">[ date ]</a>
+              <a href="thread.html#7976">[ thread ]</a>
+              <a href="subject.html#7976">[ subject ]</a>
+              <a href="author.html#7976">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Cindy - the purpose of the regex is actually to canonicalise HTML tag names rather than user text, so 
+your test should include editing a field which contains an initial value which is some markup. THe issue is 
+not so much that of &quot;loss&quot; as of false detection of change - so the acid test is to ensure that a field with 
+an ORIGINAL rich text value can be edited, and immediately saved without triggering change detection. The 
+tests you have performed are useful too - but those can actually be done in automated tests rather than 
+needing to be done manually.
+
+Cheers,
+Antranig
+
+On 02/06/2011 13:02, Li, Cindy wrote:
+&gt;<i> Hi Antranig,
+</I>&gt;<i>
+</I>&gt;<i> Following up yesterday's dev meeting, I'm helping with testing the regex that was modified in this jira.
+</I>&gt;<i>
+</I>&gt;<i> What I've done:
+</I>&gt;<i>
+</I>&gt;<i> 1. I came up with a string that contains all the keyboard characters and letters in lower&amp;  upper case
+</I>&gt;<i> 2. input the string into inline edit fields of these demos:
+</I>&gt;<i>
+</I>&gt;<i> src/webapp/demos/inlineEdit/simple/html/inlineEdit.html
+</I>&gt;<i> src/webapp/demos/inlineEdit/rich/html/inlineEdit.html
+</I>&gt;<i>
+</I>&gt;<i> 3. ensure none of the characters in the string was lost during edit, save, undo, redo.
+</I>&gt;<i>
+</I>&gt;<i> So far so good.
+</I>&gt;<i>
+</I>&gt;<i> Do you think this test is decent enough? Anything else I should test? Thanks.
+</I>&gt;<i>
+</I>&gt;<i> Cindy
+</I>&gt;<i> ________________________________________
+</I>&gt;<i> From: Antranig Basman [<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">antranig.basman at colorado.edu</A>]
+</I>&gt;<i> Sent: 31 May 2011 21:02
+</I>&gt;<i> To: Fluid Work; Li, Cindy
+</I>&gt;<i> Subject: FLUID-4132
+</I>&gt;<i>
+</I>&gt;<i> Hi there - Justin has asked me to review the pull branch at
+</I>&gt;<i> <A HREF="https://github.com/fluid-project/infusion/pull/22">https://github.com/fluid-project/infusion/pull/22</A> - in particular the regexp which on line 67 of
+</I>&gt;<i> InlineEditIntegrations.js has been changed from /\&lt;(\S+)[^\&gt;\s]*\&gt;/g to /\&lt;([a-z0-9A-Z\/]+)\&gt;/g to head off
+</I>&gt;<i> a JSLint error.
+</I>&gt;<i>
+</I>&gt;<i>   From what I can see, the error JSLint is reporting is
+</I>&gt;<i>
+</I>&gt;<i> Problem at line 67 character 38: Insecure '^'.
+</I>&gt;<i>
+</I>&gt;<i> This seems like a pretty subtle issue... hunting around, I find this fairly clear explanation at
+</I>&gt;<i> stackOverflow of what Crockford's intent might have been when issuing this error.
+</I>&gt;<i>
+</I>&gt;<i> <A HREF="http://stackoverflow.com/questions/4109214/jslint-insecure-in-regular-expression">http://stackoverflow.com/questions/4109214/jslint-insecure-in-regular-expression</A>
+</I>&gt;<i>
+</I>&gt;<i> I can think of a few ways of approaching this issue...
+</I>&gt;<i>
+</I>&gt;<i> Firstly, I think an important angle is that this regular expression is being used for canonicalization,
+</I>&gt;<i> rather than for validation. The purpose of the &quot;normalizeHTML&quot; function is to fold different expressions of
+</I>&gt;<i> essentially the same markup into a canonical string form, so that it is possible to tell whether, by
+</I>&gt;<i> operating the rich text control, the user really made a substantial change to the markup or not, by simply
+</I>&gt;<i> comparing the mapped string for equality. Or more accurately, the user experience we want is NOT for the
+</I>&gt;<i> user to open the rich text control, issue a &quot;save&quot; without making any changes whatsoever, but for the
+</I>&gt;<i> control to have considered there has been a change.
+</I>&gt;<i>
+</I>&gt;<i> So - it is not necessary for the canonicalizer to be particularly &quot;aggressive&quot;, or accurate - but we need to
+</I>&gt;<i> make sure that there are no false positives of the kind just described.
+</I>&gt;<i>
+</I>&gt;<i> Carrying on, the particular regexp that was put there was not terribly &quot;well-attested&quot; - this falls into
+</I>&gt;<i> that grey area of functionality that is very hard to address with unit tests since it involves actually
+</I>&gt;<i> taking the particular rich text control in question through its lifecycle and seeing what happens. That
+</I>&gt;<i> said, it is not certainly impossible to construct a test for this function as it is for focus/blur issues,
+</I>&gt;<i> just probably rather difficult. The &quot;acid test&quot; for this regexp consists of taking our &quot;demo&quot; page for the
+</I>&gt;<i> rich text control through the cycle of triggering edit, saving immediately, and seeing if the &quot;undo&quot; widget
+</I>&gt;<i> appears or not.
+</I>&gt;<i>
+</I>&gt;<i> Some further things we could say about the regexp - if its domain were intended to be all of XML, it would
+</I>&gt;<i> be no good - <A HREF="http://www.w3.org/TR/2004/REC-xml11-20040204/">http://www.w3.org/TR/2004/REC-xml11-20040204/</A> - there are numerous characters in &quot;NameChar&quot; and
+</I>&gt;<i> &quot;NameStartChar&quot; that aren't covered. However, given it is only intended to operate on the standard dialect
+</I>&gt;<i> of HTML tags, it is probably good enough - <A HREF="http://www.w3.org/TR/html401/sgml/dtd.html">http://www.w3.org/TR/html401/sgml/dtd.html</A> .
+</I>&gt;<i>
+</I>&gt;<i> Another thing to say about the regexp.... it looks like it is trying to &quot;do that thing which should never be
+</I>&gt;<i> done&quot;, which is, &quot;to parse HTML using a regexp&quot; -
+</I>&gt;<i> <A HREF="http://stackoverflow.com/questions/1732348/regex-match-open-tags-except-xhtml-self-contained-tags">http://stackoverflow.com/questions/1732348/regex-match-open-tags-except-xhtml-self-contained-tags</A>
+</I>&gt;<i>
+</I>&gt;<i> All we can say here is to fall back on the role of the regexp precisely - just as it is not intended for
+</I>&gt;<i> &quot;validation&quot;, it is also not intended for &quot;parsing&quot; - all we need is &quot;good enough canonicalisation for this
+</I>&gt;<i> purpose&quot; which I think that Cindy's regexp achieves - so long as it passes the manual test. This concept of
+</I>&gt;<i> &quot;good enough&quot; does depend on the exact rich text controls that we are supporting - the task may have got
+</I>&gt;<i> easier since we ditched FCKEditor.
+</I>&gt;<i>
+</I>&gt;<i> The final thing we could say about the regexp - this dates from an era where our community standards for
+</I>&gt;<i> these kinds of things were lower than they are now, otherwise the author (in this instance, me) would have
+</I>&gt;<i> put a comment linking to a JIRA explaining at least some of these issues which are listed above :)
+</I>&gt;<i>
+</I>&gt;<i> =========
+</I>&gt;<i> The bottom line - since the regexp is used for canonicalisation rather than validation, I don't think
+</I>&gt;<i> Crockford's warning needs to be taken seriously - however, we may as well get rid of it by rewriting the
+</I>&gt;<i> expression if we can, as long as we can verify that the expression is still good for its original purpose by
+</I>&gt;<i> running manual tests on our integrations demo for the rich text widgets we are intending to support.
+</I>&gt;<i>
+</I>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007975.html">FLUID-4132
+</A></li>
+	<LI>Next message: <A HREF="007979.html">FLUID-4132
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7976">[ date ]</a>
+              <a href="thread.html#7976">[ thread ]</a>
+              <a href="subject.html#7976">[ subject ]</a>
+              <a href="author.html#7976">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

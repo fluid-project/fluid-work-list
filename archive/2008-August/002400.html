@@ -1,0 +1,219 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Authoring summit -- September 2008
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Authoring%20summit%20--%20September%202008&In-Reply-To=%3C48966045.9020001%40oracle.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002399.html">
+   <LINK REL="Next"  HREF="002401.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Authoring summit -- September 2008</H1>
+    <B>Michael Feldstein</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Authoring%20summit%20--%20September%202008&In-Reply-To=%3C48966045.9020001%40oracle.com%3E"
+       TITLE="Authoring summit -- September 2008">michael.feldstein at oracle.com
+       </A><BR>
+    <I>Mon Aug  4 01:49:57 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002399.html">Authoring summit -- September 2008
+</A></li>
+        <LI>Next message: <A HREF="002401.html">Visual time picker
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2400">[ date ]</a>
+              <a href="thread.html#2400">[ thread ]</a>
+              <a href="subject.html#2400">[ subject ]</a>
+              <a href="author.html#2400">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Is there a list anywhere of the major tools that are going to be least 
+friendly to this approach in their current incarnations? It would be 
+good to know which tools are closer to being ready and which ones 
+aren't. For example, the discussion board is one that I would 
+particularly like to see embeddable. It should be possible to attach a 
+thread in line on just about anything.
+
+I'm thinking it would be good to identify potential trouble spots or, if 
+you like, potential targets for rework.
+
+- m
+
+
+<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">antranig at caret.cam.ac.uk</A> wrote:
+&gt;<i> Quoting Joshua Ryan &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">josh at asu.edu</A>&gt;:
+</I>&gt;<i>
+</I>&gt;<i> &gt; Opening links in a new tab/window is much much easier to implement and
+</I>&gt;<i> &gt; would probably be acceptable to most users, but then your users could
+</I>&gt;<i> &gt; end up with a bunch of tabs open at the end of a lesson and have a
+</I>&gt;<i> &gt; hard time figuring out where they are and/or should be.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; The furthest I got was similar to Aaron's second example. I was simply
+</I>&gt;<i> &gt; using the jquery get method to load all the content in to a div and
+</I>&gt;<i> &gt; then in the callback going through and altering the links in the
+</I>&gt;<i> &gt; content to call my portalize method (as the last thing in their
+</I>&gt;<i> &gt; onclick) which just cleared out the div and repeated the cycle and
+</I>&gt;<i> &gt; resized the iframe. That approach worked great for links that return
+</I>&gt;<i> &gt; only simple html content, but loading things like message center got
+</I>&gt;<i> &gt; very messy and that's about where I got side tracked. The issue with
+</I>&gt;<i> &gt; loading the right css and js, especially after the user views a few
+</I>&gt;<i> &gt; pages down seems like it would get pretty tricky and would require
+</I>&gt;<i> &gt; some substantial garbage collection to avoid css brought in for page B
+</I>&gt;<i> &gt; being applied to page C and js conflicts. Seems like a solvable
+</I>&gt;<i> &gt; problem, but one that will require some significant work and may be
+</I>&gt;<i> &gt; prone to occasional issues. The other option is to simplify the
+</I>&gt;<i> &gt; problem and require all things that want to be rendered this way to
+</I>&gt;<i> &gt; follow some rules about what they can have... but that could be lame.
+</I>&gt;<i>
+</I>&gt;<i> Not so much lame, as awesome :)
+</I>&gt;<i>
+</I>&gt;<i> Yes, there will be a little more work required than what is done in
+</I>&gt;<i> the RSFAjaxAHAH sample that Aaron put together, but this is the basic
+</I>&gt;<i> workflow that we want. Stripping out the head/body material with a
+</I>&gt;<i> bunch of regexps and re-injecting them into the global &lt;head&gt; in a
+</I>&gt;<i> traceable way is what we are after - this has also been demonstrated
+</I>&gt;<i> in outline to be possible (the injection part) in the Camtools
+</I>&gt;<i> Widgets set and just needs to be orchestrated a bit.
+</I>&gt;<i>
+</I>&gt;<i> In terms of &quot;require all things that want to be rendered this way to
+</I>&gt;<i> follow some rules&quot; is exactly the set of guidelines that we are trying
+</I>&gt;<i> to draw up in Fluid in any case. Javascript should be properly 
+</I>&gt;<i> namespaced,
+</I>&gt;<i> as well as being multiple-include resistant and if possible version
+</I>&gt;<i> tagged, as well as portal-safe in all the usual ways. We are fortunate
+</I>&gt;<i> in that we are starting from a &quot;safe baseline&quot; - all the things that
+</I>&gt;<i> we might seek to aggregate in this way are either
+</I>&gt;<i>
+</I>&gt;<i> i) EntityBroker worlds (which are almost all currently written in RSF
+</I>&gt;<i> and hence follow some basic rules on markup, URL semantics etc.)
+</I>&gt;<i> OR
+</I>&gt;<i> ii) Camtools-style widgets, which follow a naming layout that
+</I>&gt;<i> also guarantees some basic safety (namespacing has been being followed
+</I>&gt;<i> and afaik all use a fixed version of JQuery etc.).
+</I>&gt;<i>
+</I>&gt;<i> So we will not be struggling here to impose order on a bunch of
+</I>&gt;<i> random junk (e.g. JSF tool output) that could never be kicked into
+</I>&gt;<i> some kind of shape. Fluid is actively working on ensuring we can both
+</I>&gt;<i> find ways of expressing the rules that things should follow, and also
+</I>&gt;<i> providing a framework for following them easily - for example here is the
+</I>&gt;<i> page explaining strategies for versioning
+</I>&gt;<i> <A HREF="http://wiki.fluidproject.org/display/fluid/Versioning+the+Fluid+Framework">http://wiki.fluidproject.org/display/fluid/Versioning+the+Fluid+Framework</A>
+</I>&gt;<i> and here is the JIRA where multiple version resistance will be tracked
+</I>&gt;<i> for inclusion in the next 0.5 release for Fluid:
+</I>&gt;<i> <A HREF="http://issues.fluidproject.org/browse/FLUID-1078">http://issues.fluidproject.org/browse/FLUID-1078</A>
+</I>&gt;<i> which is a required deliverable for portalised environments like uPortal
+</I>&gt;<i> in any case.
+</I>&gt;<i>
+</I>&gt;<i> There is further advice for portal-safety of Javascript in section 2 of
+</I>&gt;<i> the following docs page:
+</I>&gt;<i>
+</I>&gt;<i> <A HREF="http://wiki.fluidproject.org/display/fluid/DHTML+Developer+Checklist">http://wiki.fluidproject.org/display/fluid/DHTML+Developer+Checklist</A>
+</I>&gt;<i>
+</I>&gt;<i> Yes, I agree that perhaps in the very short term, we might want to just
+</I>&gt;<i> put together a popup-based approach - either in tabs, or else perhaps
+</I>&gt;<i> in a dialog/thickbox style using perhaps (gasp!) a temporary frame.
+</I>&gt;<i> For things like message centre, this will probably be all we can ever
+</I>&gt;<i> do with it... until it becomes either Entitised or JSONified (possibly
+</I>&gt;<i> both).
+</I>&gt;<i>
+</I>&gt;<i> &gt; /Josh
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; On Sun, Aug 3, 2008 at 3:43 PM, John Norman &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">john at caret.cam.ac.uk</A>&gt; 
+</I>&gt;<i> wrote:
+</I>&gt;<i> &gt; &gt; The experience in the first box is a little strange (the one you call
+</I>&gt;<i> &gt; &gt; normal behaviour :-) ). I click on an item in box 1, I go to the item
+</I>&gt;<i> &gt; &gt; in a full page (ok, but now I have lost my context), but then I click
+</I>&gt;<i> &gt; &gt; to return to the table and although it does what it says on the tin
+</I>&gt;<i> &gt; &gt; (return to table) I expected to return to the page I had come from
+</I>&gt;<i> &gt; &gt; ('cos that is what 'return' means to me).
+</I>&gt;<i> &gt; &gt;
+</I>&gt;<i> &gt; &gt; The behaviour in the second box looks more interesting/useful. It
+</I>&gt;<i> &gt; &gt; would be good to have a more fully functioning demo with real 
+</I>&gt;<i> items...
+</I>&gt;<i> &gt; &gt;
+</I>&gt;<i> &gt; &gt; Note: I still think the Google fix is the easiest in the short term -
+</I>&gt;<i> &gt; &gt; open links in a new tab. There you just close the tab to return.
+</I>&gt;<i> &gt; &gt;
+</I>&gt;<i> &gt; &gt; Thanks
+</I>&gt;<i> &gt; &gt; John
+</I>&gt;<i> &gt; &gt;
+</I>&gt;<i> &gt; &gt; On 3 Aug 2008, at 22:18, Aaron Zeckoski wrote:
+</I>&gt;<i> &gt; &gt;
+</I>&gt;<i> &gt; &gt;&gt; Here is a little example of how it might work to do the AHAH stuff.
+</I>&gt;<i> &gt; &gt;&gt; <A HREF="http://ponder.org.uk/RSFAjaxAHAH/faces/main">http://ponder.org.uk/RSFAjaxAHAH/faces/main</A>
+</I>&gt;<i> &gt; &gt;&gt;
+</I>&gt;<i> &gt; &gt;&gt; It is not perfect in that this deals in html snippets and does not
+</I>&gt;<i> &gt; &gt;&gt; have to strip away the extra html elements but it is the concept 
+</I>&gt;<i> that
+</I>&gt;<i> &gt; &gt;&gt; I want to demonstrate here. Conceptually we are dropping the view of
+</I>&gt;<i> &gt; &gt;&gt; some data (an entity for example) into the page and then 
+</I>&gt;<i> continuing to
+</I>&gt;<i> &gt; &gt;&gt; control the navigation as if the thing were inside an iframe 
+</I>&gt;<i> (when it
+</I>&gt;<i> &gt; &gt;&gt; is actually not).
+</I>&gt;<i> &gt; &gt;&gt;
+</I>&gt;<i> &gt; &gt;&gt; I think it should just be a matter of applying the right JS 
+</I>&gt;<i> libraries
+</I>&gt;<i> &gt; &gt;&gt; and calls to the current stuff you have Josh.
+</I>&gt;<i> &gt; &gt;&gt; -AZ
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> ----------------------------------------------------------------
+</I>&gt;<i> This message was sent using IMP, the Internet Messaging Program.
+</I>&gt;<i>
+</I>&gt;<i> ------------------------------------------------------------------------
+</I>&gt;<i>
+</I>&gt;<i> This automatic notification message was sent by Sakai Collab 
+</I>&gt;<i> (<A HREF="https://collab.sakaiproject.org//portal">https://collab.sakaiproject.org//portal</A>) from the DG: User Experience 
+</I>&gt;<i> site.
+</I>&gt;<i> You can modify how you receive notifications at My Workspace &gt; 
+</I>&gt;<i> Preferences.
+</I>
+-- 
+
+
+Oracle &lt;<A HREF="http://www.oracle.com">http://www.oracle.com</A>&gt;
+Michael Feldstein | Principal Product Manager | +1.818.817.2925
+Oracle Academic Enterprise Solutions Group
+23A Glendale Road, Glendale, MA 01229
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20080803/2263e20f/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20080803/2263e20f/attachment.html</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: oracle_sig_logo.gif
+Type: image/gif
+Size: 658 bytes
+Desc: not available
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20080803/2263e20f/attachment.gif">http://fluidproject.org/pipermail/fluid-work/attachments/20080803/2263e20f/attachment.gif</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002399.html">Authoring summit -- September 2008
+</A></li>
+	<LI>Next message: <A HREF="002401.html">Visual time picker
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2400">[ date ]</a>
+              <a href="thread.html#2400">[ thread ]</a>
+              <a href="subject.html#2400">[ subject ]</a>
+              <a href="author.html#2400">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

@@ -1,0 +1,116 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> line-height in UIEnhancer: 'em' vs unitless
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20line-height%20in%20UIEnhancer%3A%20%27em%27%20vs%20unitless&In-Reply-To=%3CE43D4B1B-8A9E-444A-B58E-270059C875FA%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008495.html">
+   <LINK REL="Next"  HREF="008497.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>line-height in UIEnhancer: 'em' vs unitless</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20line-height%20in%20UIEnhancer%3A%20%27em%27%20vs%20unitless&In-Reply-To=%3CE43D4B1B-8A9E-444A-B58E-270059C875FA%40gmail.com%3E"
+       TITLE="line-height in UIEnhancer: 'em' vs unitless">colinbdclark at gmail.com
+       </A><BR>
+    <I>Sat Apr 21 01:22:24 UTC 2012</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008495.html">line-height in UIEnhancer: 'em' vs unitless
+</A></li>
+        <LI>Next message: <A HREF="008497.html">line-height in UIEnhancer: 'em' vs unitless
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8496">[ date ]</a>
+              <a href="thread.html#8496">[ thread ]</a>
+              <a href="subject.html#8496">[ subject ]</a>
+              <a href="author.html#8496">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>While I'm not keen to add extra scope to a release like this, I wonder if it wouldn't make sense to also consider the prospect of putting out an Infusion 1.4.1 release with the jQuery upgrades that Antranig has been looking into.
+
+I assume, however, that this would require a full retest of Infusion?
+
+Colin
+
+On 2012-04-20, at 4:16 PM, Justin Obara wrote:
+
+&gt;<i> I looked over the pull-request and things look good. I've merged and pushed the changes into the project repo ( <A HREF="https://github.com/fluid-project/infusion/commit/ddecffb33b1ddd45813abe23edc46bbfde9ed239">https://github.com/fluid-project/infusion/commit/ddecffb33b1ddd45813abe23edc46bbfde9ed239</A> ). 
+</I>&gt;<i> 
+</I>&gt;<i> I wonder though if we should create a maintenance release for Infusion 1.4 with this fix in place. It should be fairly straight forward to tests.
+</I>&gt;<i> 
+</I>&gt;<i> 	&#8226; run the unit tests
+</I>&gt;<i> 	&#8226; go through the UIO test plans
+</I>&gt;<i> 
+</I>&gt;<i> Thanks
+</I>&gt;<i> Justin
+</I>&gt;<i> 
+</I>&gt;<i> On 2012-04-20, at 2:31 PM, Cheetham, Anastasia wrote:
+</I>&gt;<i> 
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> In working on the IDI website, Cindy and I were having problems with different line heights, so I did a bit of research.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> The UI Enhancer (used by UI Options to adjust the page) attaches a line-height CSS property to the body of the document. Currently, it uses a unit of 'em' for that line height. It seems that this is what was causing the problem.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> When an absolute value is used for line-height (i.e. when a unit is specified, such as 'em' or 'px'), the computed line-height - based on the the font-size of the element where the line-height was specified - is inherited by all elements that don't have their own line-height set. In the case of UIO, this means that everything inherits the computed - and therefore fixed - line height based on the body font size. The result is that elements with larger fonts end up with too little line-spacing, requiring integrators to hard-code a line-height for those elements. Then, increasing the line-height with UIO doesn't affect those elements (this is what's happening in FLUID-4491). 
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> In contrast, when the line-height is a unitless number, it is treated as a scaling factor, and that factor is inherited. The factor will be used by each element to calculate the line height based on the element's own font size. I have posted a branch in which the 'em' is removed from the line-height:
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> 	<A HREF="https://github.com/acheetham/infusion/tree/FLUID-4703-uie-line-height">https://github.com/acheetham/infusion/tree/FLUID-4703-uie-line-height</A>
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> This fixes the problems we were having in the IDI site, and allows us to remove the extra line-height properties in our UIO demo that were causing FLUID-4491. I've tested the fix across the sites that are currently using UIO. The change does result in some slight changes to line-spacing in some contexts, but nothing major.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> I did have to adjust some of the tests to accommodate the change. Cindy was very helpful in figuring out what was going on and suggesting how to compensate: When unitless line-heights are used, a jQuery call to elem.css('lineHeight') returns the unitless factor in IE, but a calculated pixel value in all other browsers. The adjustment to the tests was to use the same check that UIEnhancer already uses for this issue.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> -- 
+</I>&gt;&gt;<i> Anastasia Cheetham     Inclusive Design Research Centre
+</I>&gt;&gt;<i> <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">acheetham at ocadu.ca</A>           Inclusive Design Institute
+</I>&gt;&gt;<i>                                        OCAD University
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> _______________________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;<i> 
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>
+---
+Colin Clark
+Technical Lead, Fluid Project
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008495.html">line-height in UIEnhancer: 'em' vs unitless
+</A></li>
+	<LI>Next message: <A HREF="008497.html">line-height in UIEnhancer: 'em' vs unitless
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8496">[ date ]</a>
+              <a href="thread.html#8496">[ thread ]</a>
+              <a href="subject.html#8496">[ subject ]</a>
+              <a href="author.html#8496">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

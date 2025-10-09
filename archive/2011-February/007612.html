@@ -1,0 +1,124 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Infusion Concepts and Help Topics: Review, please?
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Infusion%20Concepts%20and%20Help%20Topics%3A%20Review%2C%20please%3F&In-Reply-To=%3C87E795F8-912F-4CBE-8ABF-A29E915E2DCF%40ocad.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007611.html">
+   <LINK REL="Next"  HREF="007626.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Infusion Concepts and Help Topics: Review, please?</H1>
+    <B>Clark, Colin</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Infusion%20Concepts%20and%20Help%20Topics%3A%20Review%2C%20please%3F&In-Reply-To=%3C87E795F8-912F-4CBE-8ABF-A29E915E2DCF%40ocad.ca%3E"
+       TITLE="Infusion Concepts and Help Topics: Review, please?">cclark at ocad.ca
+       </A><BR>
+    <I>Tue Feb  1 16:34:57 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007611.html">Infusion Concepts and Help Topics: Review, please?
+</A></li>
+        <LI>Next message: <A HREF="007626.html">Infusion Concepts and Help Topics: Review, please?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7612">[ date ]</a>
+              <a href="thread.html#7612">[ thread ]</a>
+              <a href="subject.html#7612">[ subject ]</a>
+              <a href="author.html#7612">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Anastasia,
+
+A few quick comments:
+
+ * When Antranig talks about &quot;transparent state programming,&quot; he's referring to our philosophy of not hiding away the essential model and state information for an application behind accessor methods or custom APIs. In contrast to the overzealous interpretation encapsulation that most object-oriented programmers employ today, Infusion takes a different approach--models are visible to the outside world, unmediated by function calls or particular inheritance hierarchies. Plain old JavaScript objects, which are a perfect match for JSON-based transport, as Antranig articulated earlier.
+
+In Infusion, the model is the most important part of the architecture. Interestingly, it's typically the thing that's most important for interoperability--models typically get passed around between client and server, saved to databases or sent to Web services, and they're also the thing an implementer needs access to most when they're extending or adapting an existing design.
+
+* I think there are probably two concept clouds missing: Inversion of Control as a concept (in addition to its concrete manifestation in our framework), and Events. Developers of Infusion typically assemble their applications declaratively through a combination of configuration options, events, and IoC, removing much of the code that is typically tossed into the Controller layer of traditional MVC architectures.
+
+* I guess that also argues for the need to cover our idea of application architecture as lacking the &quot;C&quot; part of the MVC triad. &quot;Not MVC&quot;--we'll need a better name.
+
+* I wonder about the connection between the box you have in grey called &quot;Views&quot; and the other box you've got connected to it called &quot;view components.&quot; I guess they're really the same thing, and that everything coming out of the &quot;Components&quot; box represents the variety of component types we have in the framework today?
+
+Hope this helps,
+
+Colin
+
+
+On 2011-01-31, at 4:15 PM, Antranig Basman wrote:
+
+&gt;<i> Hi Anastasia - nice maps :)
+</I>&gt;<i> Here are some comments -
+</I>&gt;<i> There is in general insufficient linkage to what you could call &quot;transparent state programming&quot; or what is leballed &quot;model-directed programming&quot;. In general EVERYTHING on the left hand side of your diagram is an example of this in some way or other and perhaps this should be made clearer by having a general overall box or region rather than just a lump at the top left with arrows.
+</I>&gt;<i> Although IoC *uses* Resolvers in its implementation I'm not sure that is very important for our users - whereas the fact that it operates EL references which refer to transparent state is. Similarly, component trees for the renderer make EL references in just the same way.
+</I>&gt;<i> 
+</I>&gt;<i> The extra concept introduced by IoC into this mix is the concept of a &quot;context&quot; which should be represented in this diagram somehow. That iso, to be specific, the difference between EL references which can appear in a component tree and those which appear in an IoC tree are that IoC EL references use a context appearing in {} as a base.
+</I>&gt;<i> 
+</I>&gt;<i> I'm not sure what a &quot;Helper&quot; is - it sounds like a somewhat dangerous concept to me (from previous experience in Saka) :P
+</I>&gt;<i> 
+</I>&gt;<i> A &quot;concept&quot; which is gradually solidifying in my mind is the forms of &quot;JSON dialect&quot; which we support. Increasingly, I think, you can see our use of JSON as a form of &quot;grammar&quot; applied to a DSL (Domain-specific language) - the difference is that this &quot;language&quot; is &quot;pre-parsed&quot; - that is, its syntax tree is directly embodied in the JSON rather than requiring to be parsed out of a stream of flat text or tokens. In terms of the dialects that we recognise, we have i) IoC trees (with the subsets of component options and demands blocks), ii) renderer trees, and to a certain extent iii) merge policies, iv) Colin's upcoming &quot;model transformation documents&quot;.
+</I>&gt;<i> 
+</I>&gt;<i> The Renderer also needs a link to Markup Agnosticism.
+</I>&gt;<i> 
+</I>&gt;<i> On 31/01/2011 13:53, Cheetham, Anastasia wrote:
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> On 2011-01-31, at 1:40 PM, James William Yoon wrote:
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> Under the concepts mindmap, would it be possible to highlight the concepts that are most crucial (or start toward a draft of it)? I imagine, for instance, that while 'framework' and 'helpers' both reside on the same level, 'framework' has more weight/importance.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> James, excellent question! And in trying to do as you ask, I've realized I need a new mind map :-)
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> I've posted a new diagram to
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i>     <A HREF="http://wiki.fluidproject.org/display/fluid/Documentation+Redesign+Mind+Maps">http://wiki.fluidproject.org/display/fluid/Documentation+Redesign+Mind+Maps</A>
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> identifying features or services offered by the framework (concrete things actually present in the code), and how they relate to concepts or principles (ideas we espouse). I've tried to indicate what I view as &quot;core&quot; features, but I would *really* like more input on this.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Colin? Antranig?
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+---
+Colin Clark
+Lead Software Architect,
+Inclusive Design Research Centre, OCAD University
+<A HREF="http://inclusivedesign.ca">http://inclusivedesign.ca</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007611.html">Infusion Concepts and Help Topics: Review, please?
+</A></li>
+	<LI>Next message: <A HREF="007626.html">Infusion Concepts and Help Topics: Review, please?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7612">[ date ]</a>
+              <a href="thread.html#7612">[ thread ]</a>
+              <a href="subject.html#7612">[ subject ]</a>
+              <a href="author.html#7612">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

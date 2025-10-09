@@ -1,0 +1,142 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Pager &amp; Event Handlers
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Pager%20%26%20Event%20Handlers&In-Reply-To=%3C4D5C8305.7070700%40doit.wisc.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007695.html">
+   <LINK REL="Next"  HREF="007698.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Pager &amp; Event Handlers</H1>
+    <B>Eric Dalquist</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Pager%20%26%20Event%20Handlers&In-Reply-To=%3C4D5C8305.7070700%40doit.wisc.edu%3E"
+       TITLE="Pager &amp; Event Handlers">eric.dalquist at doit.wisc.edu
+       </A><BR>
+    <I>Thu Feb 17 02:08:05 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007695.html">Infusion 1.3.1 Testing - Results for Pager Windows 7
+</A></li>
+        <LI>Next message: <A HREF="007698.html">Pager &amp; Event Handlers
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7697">[ date ]</a>
+              <a href="thread.html#7697">[ thread ]</a>
+              <a href="subject.html#7697">[ subject ]</a>
+              <a href="author.html#7697">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>I keep running into this same problem and am hoping someone has a 
+suggestion or two. The problem is with the pager it appears to strip all 
+state and event handlers from all elements within the pager div every 
+time it re-renders. In most cases I've been able to work around it but 
+in this case I'm not sure what to do. Our UI design calls for two table 
+header rows, one with a checkbox that lets the user toggle if their 
+paycheck amount is visible and a second with the actual table headers. I 
+attach a jQuery event handler to the checkbox using the live() function 
+to deal with the fact that any time the user sorts or pages normal event 
+handlers on the input are removed. The bigger problem is the state of 
+the checkbox is also reset. If the user checks the box then pages or 
+sorts the box unchecks. Is there some way to get the renderer to not 
+strip state (and even better event handlers) from elements when it is 
+redrawing the page? Especially elements like this which have no rsf:id 
+attributes and have no real need to be touched by the renderer code.
+
+Another thing that would be useful that wasn't obvious from the docs is 
+a postRender() callback. That way I could at least re-attach event 
+handlers to all of the new elements when paging or sorting happened 
+instead of using the live() feature of jQuery.
+
+
+&lt;div class=&quot;fl-pager&quot;&gt;
+&lt;div class=&quot;fl-container-flex hrs-pager-table-data fl-pager-data&quot;&gt;
+&lt;table class=&quot;hrs-table&quot;&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th colspan=&quot;3&quot; class=&quot;hrs-earnings-ammount-toggle&quot;&gt;
+&lt;form action=&quot;#&quot;&gt;
+&lt;input id=&quot;Pluto_35_n40_16_n40_hrs-earnings-ammount-toggle&quot; 
+name=&quot;hrs-earnings-ammount-toggle&quot; type=&quot;checkbox&quot;/&gt;
+&lt;label for=&quot;Pluto_35_n40_16_n40_hrs-earnings-ammount-toggle&quot;&gt; Show 
+earnings dollar amounts&lt;/label&gt;
+&lt;/form&gt;
+&lt;/th&gt;
+&lt;/tr&gt;
+&lt;tr rsf:id=&quot;header:&quot;&gt;
+&lt;th class=&quot;flc-pager-sort-header&quot; rsf:id=&quot;paid&quot;&gt;&lt;a 
+href=&quot;javascript:;&quot;&gt;Paid&lt;/a&gt;&lt;/th&gt;
+&lt;th class=&quot;flc-pager-sort-header&quot; rsf:id=&quot;earned&quot;&gt;&lt;a 
+href=&quot;javascript:;&quot;&gt;Earned&lt;/a&gt;&lt;/th&gt;
+&lt;th class=&quot;flc-pager-sort-header&quot; rsf:id=&quot;ammount&quot;&gt;&lt;a 
+href=&quot;javascript:;&quot;&gt;Ammount&lt;/a&gt;&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+
+&lt;tr rsf:id=&quot;row:&quot; class=&quot;hrs-clickable&quot;&gt;
+&lt;td class=&quot;hrs-data-text&quot;&gt;&lt;a class=&quot;todo&quot; href=&quot;#&quot; target=&quot;_blank&quot; 
+rsf:id=&quot;paid&quot;&gt;&lt;/a&gt;&lt;/td&gt;
+&lt;td class=&quot;hrs-data-text&quot;&gt;&lt;a class=&quot;todo&quot; href=&quot;#&quot; target=&quot;_blank&quot; 
+rsf:id=&quot;earned&quot;&gt;&lt;/a&gt;&lt;/td&gt;
+&lt;td class=&quot;hrs-data-number&quot;&gt;&lt;a class=&quot;todo hrs-earning-ammount&quot; href=&quot;#&quot; 
+target=&quot;_blank&quot; rsf:id=&quot;ammount&quot;&gt;&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+
+Script:
+$(&quot;#Pluto_35_n40_16_n40_hrs-earnings-ammount-toggle&quot;).change(function() {
+     if ($(this).is(':checked')) {
+         $(&quot;#Pluto_35_n40_16_n40_hrs-payroll-information table.hrs-table 
+a.hrs-earning-ammount&quot;).show();
+     }
+     else {
+         $(&quot;#Pluto_35_n40_16_n40_hrs-payroll-information table.hrs-table 
+a.hrs-earning-ammount&quot;).hide();
+     }
+});
+
+
+
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: smime.p7s
+Type: application/pkcs7-signature
+Size: 3397 bytes
+Desc: S/MIME Cryptographic Signature
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20110216/c65a7f70/attachment.bin">http://fluidproject.org/pipermail/fluid-work/attachments/20110216/c65a7f70/attachment.bin</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007695.html">Infusion 1.3.1 Testing - Results for Pager Windows 7
+</A></li>
+	<LI>Next message: <A HREF="007698.html">Pager &amp; Event Handlers
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7697">[ date ]</a>
+              <a href="thread.html#7697">[ thread ]</a>
+              <a href="subject.html#7697">[ subject ]</a>
+              <a href="author.html#7697">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

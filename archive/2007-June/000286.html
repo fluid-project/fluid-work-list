@@ -1,0 +1,102 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Some findings with jsUnit tests, IE7, and Safari
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Some%20findings%20with%20jsUnit%20tests%2C%20IE7%2C%20and%20Safari&In-Reply-To=%3C46857092.3030607%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="000277.html">
+   
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Some findings with jsUnit tests, IE7, and Safari</H1>
+    <B>Joseph Scheuhammer</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Some%20findings%20with%20jsUnit%20tests%2C%20IE7%2C%20and%20Safari&In-Reply-To=%3C46857092.3030607%40utoronto.ca%3E"
+       TITLE="Some findings with jsUnit tests, IE7, and Safari">clown at utoronto.ca
+       </A><BR>
+    <I>Fri Jun 29 20:50:26 UTC 2007</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="000277.html">UC Berkeley pointing to Fluid work-in-progress
+</A></li>
+        
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#286">[ date ]</a>
+              <a href="thread.html#286">[ thread ]</a>
+              <a href="subject.html#286">[ subject ]</a>
+              <a href="author.html#286">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>For the last couple of days, I have to been trying to get our lightbox 
+jsUnit tests running inside IE7.  Here, for posterity, are some of the 
+results.  Note that the following is also recorded as a JIRA issue 
+&quot;FLUID-23&quot; (<A HREF="http://issues.fluidproject.org/browse/FLUID-23">http://issues.fluidproject.org/browse/FLUID-23</A>).
+
+Previously, the jsUnit tests did not run when using IE7, Safari on 
+Windows, nor Safari on Mac. Michelle discovered a technique whereby one 
+defines a &quot;exposeTestFunctionNames()&quot; function that publishes a string 
+array containing the names of the test functions themselves. The 
+function was added to TestConstants.js.
+
+This technique has worked -- the tests now run when using IE7 and 
+Safari. To be clear, only the tests in GridHandlerLayoutTests.js and 
+LightboxTests.js were published using the technique; that is, none of 
+the tests in MochiLightboxTests.html were so published. As such, all of 
+the tests continue to run, and run successfully, in FF.
+
+None of the GridLayoutTests fail in IE7 nor Safari. Seven of the 
+Lightbox tests fail in IE7, and one fails in Safari. The MochiLightbox 
+tests fail, but that is due to the lack of published test function 
+names.  That is, once on uses the test function name publisher, one has 
+to use it &quot;everywhere&quot;. An attempt to add an exposeTestFunctionNames() 
+to the top of MochiLIghtboxTests.html caused one of them to fail in FF 
+(previously, it passed when not published in FF). The code committed to 
+svn does *not* publish the MochiLightbox test names so that all continue 
+to pass in FF.
+
+We need to determine:
+- why certain tests fail in IE7,
+- why certain tests fail in Safari,
+- how to publish the MochiLightbox tests such that they are run in IE7 
+and Safari, but do not fail in FF.
+
+Notably, the ones that fail in IE7 and Safari frequently have to do with 
+testing focus -- we already know about focus issues with respect to IE 
+and Safari.
+
+-- 
+;;;;joseph
+
+'Was it a car or a cat I saw?'
+  - &quot;Bob&quot;, W. A. Yankovic -
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="000277.html">UC Berkeley pointing to Fluid work-in-progress
+</A></li>
+	
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#286">[ date ]</a>
+              <a href="thread.html#286">[ thread ]</a>
+              <a href="subject.html#286">[ subject ]</a>
+              <a href="author.html#286">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

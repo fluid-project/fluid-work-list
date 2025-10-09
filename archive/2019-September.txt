@@ -1,0 +1,1305 @@
+From obara.justin at gmail.com  Fri Sep  6 13:43:32 2019
+From: obara.justin at gmail.com (Justin Obara)
+Date: Fri, 6 Sep 2019 09:43:32 -0400
+Subject: Potential options for addressing FLUID-6359: Make the dist directory
+ self contained
+Message-ID: <3FA641BD-5FE1-4224-A220-8F80BF3488FC@gmail.com>
+
+We?ve been moving towards recommending NPM for pulling Infusion into web based projects. It simplifies the process of version tracking, updating, sourcing the latest or specific dev releases, and includes many common custom builds. However, the dist directory has not contained all of the resources required for use in web applications. Specifically things like HTML templates, JSON message bundles, and some CSS were not included in the dist/assets/ directory and needed to be referenced directly from src. 
+
+Earlier this year I filed FLUID-6359 <https://issues.fluidproject.org/browse/FLUID-6359> and have been tracking various options for addressing the issue of missing resources in dist/assets/. Today I?ve published a couple of dev releases from branches that take two approaches to solve the issue. I hope that you?ll take some time to test them out in your projects, let me know if there is anything missing or other bugs, and provide feedback on the approaches. For reference the current structure of the dist/ directory can be seen in the latest dev release 3.0.0-dev.20190905T163833Z.b024bff87 <https://unpkg.com/browse/infusion at 3.0.0-dev.20190905T163833Z.b024bff87/dist/>.
+
+
+Options 1: Copy resources to dist/assets/ retaining the tree structure from src/
+
+In Option 1, we copy over required resources from the src/ directory to dist/assets/; including the CSS, Images, Templates, Messages, and some JS files not included in any of the compiled builds. This option retains the tree structure from source. An example of the structure can be seen in the 3.0.0-dev.20190906T123329Z.e5ad6fbc6.FLUID-6359-src <https://unpkg.com/browse/infusion at 3.0.0-dev.20190906T123329Z.e5ad6fbc6.FLUID-6359-src/dist/> dev release.
+
+Benefits:
+Easier to find items if you already knew where they were in src/
+Retains structure so you know which files are associated
+Avoids potential collisions of files with the same name across components (currently do not have any name collisions)
+Because the structure is the same, there are no issues with relative URL paths in CSS files
+
+Disadvantages:
+Harder to see all of the files at a glance
+Harder to find individual files, especially if you don?t already know the structure
+Harder to write URL references of copy statements because of the added directory nesting
+
+
+Options 2: Copy resources to dist/assets/ grouped by type
+
+In Option 2, we copy over required resources from the src/ directory to dist/assets/ but regroup into directories based on their type. For example all CSS files are in dist/assets/css/. However, 3rd party resources will retain their tree structure and be put under dist/assets/lib/. We need to rewrite relative paths to lib resources in CSS, but the other resource were already, by convention, sourced from adjacent directories. An example of the structure can be seen in the 3.0.0-dev.20190906T123957Z.756c03fe5.FLUID-6359-collectedAssets <https://unpkg.com/browse/infusion at 3.0.0-dev.20190906T123957Z.756c03fe5.FLUID-6359-collectedAssets/dist/> dev release.
+
+Benefits:
+Easier to find items
+Easier for writing URLs and/or copy routines
+
+Disadvantages:
+Potential collisions of files with the same name across components (currently do not have any name collisions)
+Won?t necessarily know which files are related to which components; particularly the case for image files.
+Need to rewrite relative URLs to the lib/ directory in CSS files.
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20190906/a255d792/attachment.html>
+
+From obara.justin at gmail.com  Thu Sep 12 14:59:26 2019
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 12 Sep 2019 10:59:26 -0400
+Subject: Inclusive Learning Design Handbook (ILDH) visual design feedback
+In-Reply-To: <YQBPR0101MB17801F9DD1AB7387179E4987B4B10@YQBPR0101MB1780.CANPRD01.PROD.OUTLOOK.COM>
+References: <YQBPR0101MB17801F9DD1AB7387179E4987B4B10@YQBPR0101MB1780.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <A0AD8E61-E96D-4BB2-9607-B0BC13792879@gmail.com>
+
+Hi Caren,
+
+The designs are looking really good.
+
+> Which home page do you prefer and why?
+
+My opinion might change when there is a real image on Version 1, but at first glance Version 2 just looks cleaner and doesn?t feel like it cuts off at the fold the way Version 1 does. 
+Comments on footer of Version 2
+Pros:
+I like the general look
+Feels less cramped
+Easier to read
+Cons:
+It looks more like content, especially on the first page (maybe that?s a good thing?)
+I don?t know if I?d realized there was more below the first tier
+It takes up a lot of space.
+Not sure about the ordering
+
+> Is there anything you feel is missing from either design?
+> 
+> AND Please feel free to share comments beyond these guiding questions!
+
+I wonder about the accessibility (keyboard, screen reader, etc.) of having the navigation on the right hand side of the secondary pages. For example a user would have to tab through all of the content before reaching the navigation.
+I don?t understand the circle icon above ?Related Resources? and ?Further Readings? on the secondary page. It looks like a radio button.
+
+Thanks
+Justin
+
+> On Sep 12, 2019, at 10:34 AM, Watkins, Caren <cwatkins at ocadu.ca> wrote:
+> 
+> Hi folks,
+> The IDRC has been updating the design of the Inclusive Learning and Design Handbook (ILDH) website (https://handbook.floeproject.org/index.html <https://handbook.floeproject.org/index.html>) and your input would be valuable. 
+> 
+> The ILDH is created with and for teachers, content creators, web developers and learners.
+> 
+> There are two possible visual designs for you to look at of a home page along with a secondary page design?Version 1 and Version 2. 
+> 
+> You can view the two versions through the following web links. You can leave comments directly on the files, send comments in an email or call the cell number in the signature below if you prefer voice to voice:
+> https://xd.adobe.com/view/5dd89e40-f0a7-478f-4877-e677f3f7ebd3-2be9/ <https://xd.adobe.com/view/5dd89e40-f0a7-478f-4877-e677f3f7ebd3-2be9/>
+> https://xd.adobe.com/view/e2d8f1cd-4df0-4690-6e80-39474ac7760d-94e9/ <https://xd.adobe.com/view/e2d8f1cd-4df0-4690-6e80-39474ac7760d-94e9/>
+> 
+> PDFs of the full pages are attached to this email as an alternative (please note that the dashed horizontal rule indicates where the screen crops the page before scrolling occurs).
+> 
+> The following questions may help guide your feedback if you choose to participate:
+> Which home page do you prefer and why?
+> Are there changes you think could improve either design?
+> Is there anything you feel is missing from either design?
+> 
+> AND Please feel free to share comments beyond these guiding questions!
+> 
+> Thanks so much.
+> 
+> Sincerely,
+> Caren
+> 
+> 
+> 
+>  
+> CAREN WATKINS
+> 
+> Inclusive Design Research Centre 
+> OCAD University
+> 205 Richmond Street West, 2nd Floor 
+> Toronto, ON   M5V 1V3 
+> idrc.ocadu.ca <http://idrc.ocadu.ca/>
+>  
+> SNOW: Inclusive Education and Learning
+> Learning with Technology since 1998
+>  <http://idrc.ocadu.ca/>snow.idrc.ocadu.ca/ <https://snow.idrc.ocadu.ca/>
+> 
+> FLOE: Flexible Learning for Open Education
+> https://floeproject.org/ <https://floeproject.org/>
+> 
+> cwatkins at ocadu.ca <mailto:cwatkins at ocadu.ca>
+>  
+> T 416-520-1275
+> <ILDH visual design VERSION 1.pdf><ILDH visual design VERSION 2.pdf>
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20190912/e8ef4a1d/attachment.html>
+
+From lliskovoi at ocadu.ca  Thu Sep 12 15:18:23 2019
+From: lliskovoi at ocadu.ca (Liskovoi, Lisa)
+Date: Thu, 12 Sep 2019 15:18:23 +0000
+Subject: Inclusive Learning Design Handbook (ILDH) visual design feedback
+In-Reply-To: <A0AD8E61-E96D-4BB2-9607-B0BC13792879@gmail.com>
+References: <YQBPR0101MB17801F9DD1AB7387179E4987B4B10@YQBPR0101MB1780.CANPRD01.PROD.OUTLOOK.COM>
+ <A0AD8E61-E96D-4BB2-9607-B0BC13792879@gmail.com>
+Message-ID: <6AFBE342-1276-4DE7-8863-A86D862845FC@ocadu.ca>
+
+Hi Caren,
+
+The designs look great! I also prefer the header/main content in the 2nd design, I think the Explore section is more engaging/inviting, although some of that is because of the colour so I?m wondering if it would have the same effect if colour was added to the first version. I also really like the half circle Explore heading, and it ties nicely with the Download icon on the content page.
+
+I think the three tier footer a lot of content to repeat on every single page. Personally I prefer the footer of the first design. I would also consider making Accessibility and Get Involved their own content pages, include the two links in the footer and leave all the content to those pages to make the footer less crowded. I think we might also want to consider having a more detailed Accessibility statement that includes more details on process, feedback, areas where we might be aware of shortcomings, etc. I usually point people to https://zoom.us/accessibility as a good example. They?ve changed the page quite a bit, but I still like the general structure and content.
+
+I think we should avoid having ?Learn More? links if possible, especially because we usually advise others not to do that. Can we make some part of the content itself more actionable? Or have the wording within those buttons be more descriptive and unique?
+
+Looking forward to seeing the site come together :)
+
+Best,
+Lisa
+________________________________
+
+LISA LISKOVOI
+INCLUSIVE DESIGNER AND ACCESSIBILITY SPECIALIST
+INCLUSIVE DESIGN RESEARCH CENTRE
+
+T 416 977 6000 x3961
+E lliskovoi at ocadu.ca<mailto:lliskovoi at ocadu.ca>
+
+OCAD UNIVERSITY
+100 McCaul Street, Toronto, Canada M5T 1W1
+www.ocadu.ca<http://www.ocadu.ca>
+
+On Sep 12, 2019, at 10:59 AM, Justin Obara <obara.justin at gmail.com<mailto:obara.justin at gmail.com>> wrote:
+
+Hi Caren,
+
+The designs are looking really good.
+
+Which home page do you prefer and why?
+
+
+  *   My opinion might change when there is a real image on Version 1, but at first glance Version 2 just looks cleaner and doesn?t feel like it cuts off at the fold the way Version 1 does.
+  *   Comments on footer of Version 2
+     *   Pros:
+        *   I like the general look
+        *   Feels less cramped
+        *   Easier to read
+     *   Cons:
+        *   It looks more like content, especially on the first page (maybe that?s a good thing?)
+        *   I don?t know if I?d realized there was more below the first tier
+        *   It takes up a lot of space.
+        *   Not sure about the ordering
+
+Is there anything you feel is missing from either design?
+
+AND Please feel free to share comments beyond these guiding questions!
+
+
+  *   I wonder about the accessibility (keyboard, screen reader, etc.) of having the navigation on the right hand side of the secondary pages. For example a user would have to tab through all of the content before reaching the navigation.
+  *   I don?t understand the circle icon above ?Related Resources? and ?Further Readings? on the secondary page. It looks like a radio button.
+
+Thanks
+Justin
+
+On Sep 12, 2019, at 10:34 AM, Watkins, Caren <cwatkins at ocadu.ca<mailto:cwatkins at ocadu.ca>> wrote:
+
+Hi folks,
+The IDRC has been updating the design of the Inclusive Learning and Design Handbook (ILDH) website (https://handbook.floeproject.org/index.html) and your input would be valuable.
+
+The ILDH is created with and for teachers, content creators, web developers and learners.
+
+There are two possible visual designs for you to look at of a home page along with a secondary page design?Version 1 and Version 2.
+
+You can view the two versions through the following web links. You can leave comments directly on the files, send comments in an email or call the cell number in the signature below if you prefer voice to voice:
+https://xd.adobe.com/view/5dd89e40-f0a7-478f-4877-e677f3f7ebd3-2be9/
+https://xd.adobe.com/view/e2d8f1cd-4df0-4690-6e80-39474ac7760d-94e9/
+
+PDFs of the full pages are attached to this email as an alternative (please note that the dashed horizontal rule indicates where the screen crops the page before scrolling occurs).
+
+The following questions may help guide your feedback if you choose to participate:
+Which home page do you prefer and why?
+Are there changes you think could improve either design?
+Is there anything you feel is missing from either design?
+
+AND Please feel free to share comments beyond these guiding questions!
+
+Thanks so much.
+
+Sincerely,
+Caren
+
+
+
+________________________________
+
+CAREN WATKINS
+
+Inclusive Design Research Centre
+OCAD University
+205 Richmond Street West, 2nd Floor
+Toronto, ON   M5V 1V3
+idrc.ocadu.ca<http://idrc.ocadu.ca/>
+
+SNOW: Inclusive Education and Learning
+Learning with Technology since 1998
+<http://idrc.ocadu.ca/>
+snow.idrc.ocadu.ca/<https://snow.idrc.ocadu.ca/>
+
+FLOE: Flexible Learning for Open Education
+https://floeproject.org/
+
+cwatkins at ocadu.ca<mailto:cwatkins at ocadu.ca>
+
+T 416-520-1275
+________________________________
+<ILDH visual design VERSION 1.pdf><ILDH visual design VERSION 2.pdf>
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20190912/dc3f5eda/attachment.html>
+
+From cwatkins at ocadu.ca  Thu Sep 12 14:34:34 2019
+From: cwatkins at ocadu.ca (Watkins, Caren)
+Date: Thu, 12 Sep 2019 14:34:34 +0000
+Subject: Inclusive Learning Design Handbook (ILDH) visual design feedback
+Message-ID: <YQBPR0101MB17801F9DD1AB7387179E4987B4B10@YQBPR0101MB1780.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi folks,
+The IDRC has been updating the design of the Inclusive Learning and Design Handbook (ILDH) website (https://handbook.floeproject.org/index.html) and your input would be valuable.
+
+The ILDH is created with and for teachers, content creators, web developers and learners.
+
+There are two possible visual designs for you to look at of a home page along with a secondary page design?Version 1 and Version 2.
+
+You can view the two versions through the following web links. You can leave comments directly on the files, send comments in an email or call the cell number in the signature below if you prefer voice to voice:
+https://xd.adobe.com/view/5dd89e40-f0a7-478f-4877-e677f3f7ebd3-2be9/
+https://xd.adobe.com/view/e2d8f1cd-4df0-4690-6e80-39474ac7760d-94e9/
+
+PDFs of the full pages are attached to this email as an alternative (please note that the dashed horizontal rule indicates where the screen crops the page before scrolling occurs).
+
+The following questions may help guide your feedback if you choose to participate:
+Which home page do you prefer and why?
+Are there changes you think could improve either design?
+Is there anything you feel is missing from either design?
+
+AND Please feel free to share comments beyond these guiding questions!
+
+Thanks so much.
+
+Sincerely,
+Caren
+
+
+
+________________________________
+
+CAREN WATKINS
+
+Inclusive Design Research Centre
+OCAD University
+205 Richmond Street West, 2nd Floor
+Toronto, ON   M5V 1V3
+idrc.ocadu.ca<http://idrc.ocadu.ca/>
+
+SNOW: Inclusive Education and Learning
+Learning with Technology since 1998
+<http://idrc.ocadu.ca/>
+snow.idrc.ocadu.ca/<https://snow.idrc.ocadu.ca/>
+
+FLOE: Flexible Learning for Open Education
+https://floeproject.org/
+
+cwatkins at ocadu.ca
+
+T 416-520-1275
+________________________________
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20190912/e6966d85/attachment-0001.html>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: ILDH visual design VERSION 1.pdf
+Type: application/pdf
+Size: 1431013 bytes
+Desc: ILDH visual design VERSION 1.pdf
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20190912/e6966d85/attachment-0002.pdf>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: ILDH visual design VERSION 2.pdf
+Type: application/pdf
+Size: 1887277 bytes
+Desc: ILDH visual design VERSION 2.pdf
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20190912/e6966d85/attachment-0003.pdf>
+
+From cwatkins at ocadu.ca  Fri Sep 13 16:53:27 2019
+From: cwatkins at ocadu.ca (Watkins, Caren)
+Date: Fri, 13 Sep 2019 16:53:27 +0000
+Subject: TEST
+Message-ID: <YQBPR0101MB17805805C9A90C7EE62E932DB4B30@YQBPR0101MB1780.CANPRD01.PROD.OUTLOOK.COM>
+
+
+
+
+________________________________
+
+CAREN WATKINS, MDes
+
+Inclusive Design Research Centre
+OCAD University
+205 Richmond Street West, 2nd Floor
+Toronto, ON   M5V 1V3
+idrc.ocadu.ca<http://idrc.ocadu.ca/>
+
+SNOW: Inclusive Education and Learning
+Learning with Technology since 1998
+<http://idrc.ocadu.ca/>
+snow.idrc.ocadu.ca/<https://snow.idrc.ocadu.ca/>
+
+FLOE: Flexible Learning for Open Education
+https://floeproject.org/
+
+cwatkins at ocadu.ca
+
+T 416-520-1275
+________________________________
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20190913/f5dbc57b/attachment.html>
+
+From gmoss at ocadu.ca  Fri Sep 13 17:05:31 2019
+From: gmoss at ocadu.ca (Moss, Gregor)
+Date: Fri, 13 Sep 2019 17:05:31 +0000
+Subject: Inclusive Learning Design Handbook (ILDH) visual design feedback
+In-Reply-To: <009f01d569cf$0d9dcd90$28d968b0$@gmail.com>
+References: <YQBPR0101MB17801F9DD1AB7387179E4987B4B10@YQBPR0101MB1780.CANPRD01.PROD.OUTLOOK.COM>
+ <A0AD8E61-E96D-4BB2-9607-B0BC13792879@gmail.com>
+ <6AFBE342-1276-4DE7-8863-A86D862845FC@ocadu.ca>
+ <009f01d569cf$0d9dcd90$28d968b0$@gmail.com>
+Message-ID: <YQXPR01MB33994C2882A21E1AC38FD4E8CFB30@YQXPR01MB3399.CANPRD01.PROD.OUTLOOK.COM>
+
+We aren?t implementing the design at this point, so we won?t be able to test anything with screen readers yet, however there are steps we can take at this point to make that go more smoothly. I?m reminded of a Community Meeting talk<https://wiki.fluidproject.org/display/fluid/Community+Meeting+%28September+26%2C+2018%29%3A+Documenting+Accessibility+in+Wireframes> about a year ago hosted by Rob Carr who spoke about indicating accessibility features on wireframes, e.g. listing tab order, labels, skip links, etc. It would be great to include similar markup in the design and to consider interactions with the design with various AT?s.
+
+Cheers,
+Gregor
+
+From: everyone <everyone-bounces at lists.inclusivedesign.ca> On Behalf Of pina.dintino at gmail.com
+Sent: September 12, 2019 21:03
+To: Liskovoi, Lisa <lliskovoi at ocadu.ca>; Watkins, Caren <cwatkins at ocadu.ca>
+Cc: fluid-work at lists.idrc.ocad.ca; 'everyone at the IDRC' <everyone at lists.idrc.ocad.ca>
+Subject: RE: Inclusive Learning Design Handbook (ILDH) visual design feedback
+
+Are we making sure we are including accessibility requirements and testing at this phase of the design? Test with a screen reader to see how the flow actually works, use the shortcut keys to navigate through links and buttons, etc.
+
+
+
+From: everyone <everyone-bounces at lists.inclusivedesign.ca<mailto:everyone-bounces at lists.inclusivedesign.ca>> On Behalf Of Liskovoi, Lisa
+Sent: September 12, 2019 11:18 AM
+To: Watkins, Caren <cwatkins at ocadu.ca<mailto:cwatkins at ocadu.ca>>
+Cc: fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>; everyone at the IDRC <everyone at lists.idrc.ocad.ca<mailto:everyone at lists.idrc.ocad.ca>>
+Subject: Re: Inclusive Learning Design Handbook (ILDH) visual design feedback
+
+Hi Caren,
+
+The designs look great! I also prefer the header/main content in the 2nd design, I think the Explore section is more engaging/inviting, although some of that is because of the colour so I?m wondering if it would have the same effect if colour was added to the first version. I also really like the half circle Explore heading, and it ties nicely with the Download icon on the content page.
+
+I think the three tier footer a lot of content to repeat on every single page. Personally I prefer the footer of the first design. I would also consider making Accessibility and Get Involved their own content pages, include the two links in the footer and leave all the content to those pages to make the footer less crowded. I think we might also want to consider having a more detailed Accessibility statement that includes more details on process, feedback, areas where we might be aware of shortcomings, etc. I usually point people to https://zoom.us/accessibility as a good example. They?ve changed the page quite a bit, but I still like the general structure and content.
+
+I think we should avoid having ?Learn More? links if possible, especially because we usually advise others not to do that. Can we make some part of the content itself more actionable? Or have the wording within those buttons be more descriptive and unique?
+
+Looking forward to seeing the site come together :)
+
+Best,
+Lisa
+________________________________
+
+LISA LISKOVOI
+INCLUSIVE DESIGNER AND ACCESSIBILITY SPECIALIST
+INCLUSIVE DESIGN RESEARCH CENTRE
+
+T 416 977 6000 x3961
+E lliskovoi at ocadu.ca<mailto:lliskovoi at ocadu.ca>
+
+OCAD UNIVERSITY
+100 McCaul Street, Toronto, Canada M5T 1W1
+www.ocadu.ca<http://www.ocadu.ca>
+
+On Sep 12, 2019, at 10:59 AM, Justin Obara <obara.justin at gmail.com<mailto:obara.justin at gmail.com>> wrote:
+
+Hi Caren,
+
+The designs are looking really good.
+
+Which home page do you prefer and why?
+
+
+  *   My opinion might change when there is a real image on Version 1, but at first glance Version 2 just looks cleaner and doesn?t feel like it cuts off at the fold the way Version 1 does.
+  *   Comments on footer of Version 2
+
+     *   Pros:
+
+        *   I like the general look
+        *   Feels less cramped
+        *   Easier to read
+
+     *   Cons:
+
+        *   It looks more like content, especially on the first page (maybe that?s a good thing?)
+        *   I don?t know if I?d realized there was more below the first tier
+        *   It takes up a lot of space.
+        *   Not sure about the ordering
+
+Is there anything you feel is missing from either design?
+
+AND Please feel free to share comments beyond these guiding questions!
+
+
+  *   I wonder about the accessibility (keyboard, screen reader, etc.) of having the navigation on the right hand side of the secondary pages. For example a user would have to tab through all of the content before reaching the navigation.
+  *   I don?t understand the circle icon above ?Related Resources? and ?Further Readings? on the secondary page. It looks like a radio button.
+
+Thanks
+Justin
+
+On Sep 12, 2019, at 10:34 AM, Watkins, Caren <cwatkins at ocadu.ca<mailto:cwatkins at ocadu.ca>> wrote:
+
+Hi folks,
+The IDRC has been updating the design of the Inclusive Learning and Design Handbook (ILDH) website (https://handbook.floeproject.org/index.html) and your input would be valuable.
+
+The ILDH is created with and for teachers, content creators, web developers and learners.
+
+There are two possible visual designs for you to look at of a home page along with a secondary page design?Version 1 and Version 2.
+
+You can view the two versions through the following web links. You can leave comments directly on the files, send comments in an email or call the cell number in the signature below if you prefer voice to voice:
+https://xd.adobe.com/view/5dd89e40-f0a7-478f-4877-e677f3f7ebd3-2be9/
+https://xd.adobe.com/view/e2d8f1cd-4df0-4690-6e80-39474ac7760d-94e9/
+
+PDFs of the full pages are attached to this email as an alternative (please note that the dashed horizontal rule indicates where the screen crops the page before scrolling occurs).
+
+The following questions may help guide your feedback if you choose to participate:
+Which home page do you prefer and why?
+Are there changes you think could improve either design?
+Is there anything you feel is missing from either design?
+
+AND Please feel free to share comments beyond these guiding questions!
+
+Thanks so much.
+
+Sincerely,
+Caren
+
+
+
+________________________________
+
+CAREN WATKINS
+
+Inclusive Design Research Centre
+OCAD University
+205 Richmond Street West, 2nd Floor
+Toronto, ON   M5V 1V3
+idrc.ocadu.ca<http://idrc.ocadu.ca/>
+
+SNOW: Inclusive Education and Learning
+Learning with Technology since 1998
+snow.idrc.ocadu.ca/<https://snow.idrc.ocadu.ca/>
+
+FLOE: Flexible Learning for Open Education
+https://floeproject.org/
+
+cwatkins at ocadu.ca<mailto:cwatkins at ocadu.ca>
+
+T 416-520-1275
+________________________________
+<ILDH visual design VERSION 1.pdf><ILDH visual design VERSION 2.pdf>
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20190913/55a329f6/attachment.html>
+
+From cwatkins at ocadu.ca  Fri Sep 13 17:50:27 2019
+From: cwatkins at ocadu.ca (Watkins, Caren)
+Date: Fri, 13 Sep 2019 17:50:27 +0000
+Subject: Inclusive Learning Design Handbook (ILDH) visual design feedback
+In-Reply-To: <YQXPR01MB33994C2882A21E1AC38FD4E8CFB30@YQXPR01MB3399.CANPRD01.PROD.OUTLOOK.COM>
+References: <YQBPR0101MB17801F9DD1AB7387179E4987B4B10@YQBPR0101MB1780.CANPRD01.PROD.OUTLOOK.COM>
+ <A0AD8E61-E96D-4BB2-9607-B0BC13792879@gmail.com>
+ <6AFBE342-1276-4DE7-8863-A86D862845FC@ocadu.ca>
+ <009f01d569cf$0d9dcd90$28d968b0$@gmail.com>,
+ <YQXPR01MB33994C2882A21E1AC38FD4E8CFB30@YQXPR01MB3399.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <YQBPR0101MB1780FAF8A801281D4874B461B4B30@YQBPR0101MB1780.CANPRD01.PROD.OUTLOOK.COM>
+
+**apologies to those receiving this again. There seemed to have been a problem with one of the lists and many folks did not receive the email. Included in this thread are responses  received to date. Thank you!
+
+Hi folks,
+The IDRC has been updating the design of the Inclusive Learning and Design Handbook (ILDH) website (https://handbook.floeproject.org/index.html) and your input would be valuable.
+
+The ILDH is created with and for teachers, content creators, web developers and learners.
+
+There are two possible visual designs for you to look at of a home page along with a secondary page design?Version 1 and Version 2.
+
+You can view the two versions through the following web links. You can leave comments directly on the files, send comments in an email or call the cell number in the signature below if you prefer voice to voice:
+https://xd.adobe.com/view/5dd89e40-f0a7-478f-4877-e677f3f7ebd3-2be9/
+https://xd.adobe.com/view/e2d8f1cd-4df0-4690-6e80-39474ac7760d-94e9/
+
+PDFs of the full pages are available through the following links as an alternative (please note that the dashed horizontal rule indicates where the screen crops the page before scrolling occurs):
+https://files.inclusivedesign.ca/s/XPKPERcuhTmkbOa
+https://files.inclusivedesign.ca/s/hTjuz473BpVUh9p
+
+
+The following questions may help guide your feedback if you choose to participate:
+Which home page do you prefer and why?
+Are there changes you think could improve either design?
+Is there anything you feel is missing from either design?
+
+AND Please feel free to share comments beyond these guiding questions!
+
+Thanks so much.
+
+Sincerely,
+Caren
+
+
+________________________________
+From: Moss, Gregor <gmoss at ocadu.ca>
+Sent: September 13, 2019 1:05 PM
+To: pina.dintino at gmail.com <pina.dintino at gmail.com>; Liskovoi, Lisa <lliskovoi at ocadu.ca>; Watkins, Caren <cwatkins at ocadu.ca>
+Cc: fluid-work at lists.idrc.ocad.ca <fluid-work at lists.idrc.ocad.ca>; 'everyone at the IDRC' <everyone at lists.idrc.ocad.ca>
+Subject: RE: Inclusive Learning Design Handbook (ILDH) visual design feedback
+
+
+We aren?t implementing the design at this point, so we won?t be able to test anything with screen readers yet, however there are steps we can take at this point to make that go more smoothly. I?m reminded of a Community Meeting talk<https://wiki.fluidproject.org/display/fluid/Community+Meeting+%28September+26%2C+2018%29%3A+Documenting+Accessibility+in+Wireframes> about a year ago hosted by Rob Carr who spoke about indicating accessibility features on wireframes, e.g. listing tab order, labels, skip links, etc. It would be great to include similar markup in the design and to consider interactions with the design with various AT?s.
+
+
+
+Cheers,
+
+Gregor
+
+
+
+From: everyone <everyone-bounces at lists.inclusivedesign.ca> On Behalf Of pina.dintino at gmail.com
+Sent: September 12, 2019 21:03
+To: Liskovoi, Lisa <lliskovoi at ocadu.ca>; Watkins, Caren <cwatkins at ocadu.ca>
+Cc: fluid-work at lists.idrc.ocad.ca; 'everyone at the IDRC' <everyone at lists.idrc.ocad.ca>
+Subject: RE: Inclusive Learning Design Handbook (ILDH) visual design feedback
+
+
+
+Are we making sure we are including accessibility requirements and testing at this phase of the design? Test with a screen reader to see how the flow actually works, use the shortcut keys to navigate through links and buttons, etc.
+
+
+
+
+
+
+
+From: everyone <everyone-bounces at lists.inclusivedesign.ca<mailto:everyone-bounces at lists.inclusivedesign.ca>> On Behalf Of Liskovoi, Lisa
+Sent: September 12, 2019 11:18 AM
+To: Watkins, Caren <cwatkins at ocadu.ca<mailto:cwatkins at ocadu.ca>>
+Cc: fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>; everyone at the IDRC <everyone at lists.idrc.ocad.ca<mailto:everyone at lists.idrc.ocad.ca>>
+Subject: Re: Inclusive Learning Design Handbook (ILDH) visual design feedback
+
+
+
+Hi Caren,
+
+
+
+The designs look great! I also prefer the header/main content in the 2nd design, I think the Explore section is more engaging/inviting, although some of that is because of the colour so I?m wondering if it would have the same effect if colour was added to the first version. I also really like the half circle Explore heading, and it ties nicely with the Download icon on the content page.
+
+
+
+I think the three tier footer a lot of content to repeat on every single page. Personally I prefer the footer of the first design. I would also consider making Accessibility and Get Involved their own content pages, include the two links in the footer and leave all the content to those pages to make the footer less crowded. I think we might also want to consider having a more detailed Accessibility statement that includes more details on process, feedback, areas where we might be aware of shortcomings, etc. I usually point people to https://zoom.us/accessibility as a good example. They?ve changed the page quite a bit, but I still like the general structure and content.
+
+
+
+I think we should avoid having ?Learn More? links if possible, especially because we usually advise others not to do that. Can we make some part of the content itself more actionable? Or have the wording within those buttons be more descriptive and unique?
+
+
+
+Looking forward to seeing the site come together :)
+
+
+
+Best,
+
+Lisa
+
+________________________________
+
+LISA LISKOVOI
+
+INCLUSIVE DESIGNER AND ACCESSIBILITY SPECIALIST
+INCLUSIVE DESIGN RESEARCH CENTRE
+
+
+
+T 416 977 6000 x3961
+
+E lliskovoi at ocadu.ca<mailto:lliskovoi at ocadu.ca>
+
+
+
+OCAD UNIVERSITY
+100 McCaul Street, Toronto, Canada M5T 1W1
+
+www.ocadu.ca<http://www.ocadu.ca>
+
+
+
+On Sep 12, 2019, at 10:59 AM, Justin Obara <obara.justin at gmail.com<mailto:obara.justin at gmail.com>> wrote:
+
+
+
+Hi Caren,
+
+
+
+The designs are looking really good.
+
+
+
+Which home page do you prefer and why?
+
+
+
+  *   My opinion might change when there is a real image on Version 1, but at first glance Version 2 just looks cleaner and doesn?t feel like it cuts off at the fold the way Version 1 does.
+  *   Comments on footer of Version 2
+
+     *   Pros:
+
+        *   I like the general look
+        *   Feels less cramped
+        *   Easier to read
+
+     *   Cons:
+
+        *   It looks more like content, especially on the first page (maybe that?s a good thing?)
+        *   I don?t know if I?d realized there was more below the first tier
+        *   It takes up a lot of space.
+        *   Not sure about the ordering
+
+
+
+Is there anything you feel is missing from either design?
+
+
+
+AND Please feel free to share comments beyond these guiding questions!
+
+
+
+  *   I wonder about the accessibility (keyboard, screen reader, etc.) of having the navigation on the right hand side of the secondary pages. For example a user would have to tab through all of the content before reaching the navigation.
+  *   I don?t understand the circle icon above ?Related Resources? and ?Further Readings? on the secondary page. It looks like a radio button.
+
+
+
+Thanks
+
+Justin
+
+
+
+On Sep 12, 2019, at 10:34 AM, Watkins, Caren <cwatkins at ocadu.ca<mailto:cwatkins at ocadu.ca>> wrote:
+
+
+
+Hi folks,
+
+The IDRC has been updating the design of the Inclusive Learning and Design Handbook (ILDH) website (https://handbook.floeproject.org/index.html) and your input would be valuable.
+
+
+
+The ILDH is created with and for teachers, content creators, web developers and learners.
+
+
+
+There are two possible visual designs for you to look at of a home page along with a secondary page design?Version 1 and Version 2.
+
+
+
+You can view the two versions through the following web links. You can leave comments directly on the files, send comments in an email or call the cell number in the signature below if you prefer voice to voice:
+
+https://xd.adobe.com/view/5dd89e40-f0a7-478f-4877-e677f3f7ebd3-2be9/
+
+https://xd.adobe.com/view/e2d8f1cd-4df0-4690-6e80-39474ac7760d-94e9/
+
+
+
+PDFs of the full pages are attached to this email as an alternative (please note that the dashed horizontal rule indicates where the screen crops the page before scrolling occurs).
+
+
+
+The following questions may help guide your feedback if you choose to participate:
+
+Which home page do you prefer and why?
+
+Are there changes you think could improve either design?
+
+Is there anything you feel is missing from either design?
+
+
+
+AND Please feel free to share comments beyond these guiding questions!
+
+
+
+Thanks so much.
+
+
+
+Sincerely,
+
+Caren
+
+
+
+
+
+
+
+________________________________
+
+
+
+CAREN WATKINS
+
+
+
+Inclusive Design Research Centre
+
+OCAD University
+205 Richmond Street West, 2nd Floor
+Toronto, ON   M5V 1V3
+
+idrc.ocadu.ca<http://idrc.ocadu.ca/>
+
+
+
+SNOW: Inclusive Education and Learning
+
+Learning with Technology since 1998
+
+snow.idrc.ocadu.ca/<https://snow.idrc.ocadu.ca/>
+
+
+
+FLOE: Flexible Learning for Open Education
+
+https://floeproject.org/
+
+
+
+cwatkins at ocadu.ca<mailto:cwatkins at ocadu.ca>
+
+
+
+T 416-520-1275
+
+________________________________
+
+<ILDH visual design VERSION 1.pdf><ILDH visual design VERSION 2.pdf>
+
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20190913/c641febb/attachment.html>
+
+From jhung at ocadu.ca  Mon Sep 16 18:00:27 2019
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 16 Sep 2019 18:00:27 +0000
+Subject: Community design crits - Sep 17 and 18 
+Message-ID: <YTBPR01MB2989AA6AF2FE36DC741F7D45D48C0@YTBPR01MB2989.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+This week we have two different design crits happening on two different days.
+
+On Tuesday September 17, 2pm to 3pm ET, we will be talking about strategies for accessible web notifications for changes of web content. This discussion will likely be technical and will involve talking about different implementations of code.
+
+On Wednesday September 18, 3pm to 4pm ET, we will be taking a look at some new IDRC website wireframes. We will be looking for feedback into the early designs and functionality of the website.
+
+Both these meetings will be hosted in the Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto, and online in this Vidyo web conference room<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> at the respective times mentioned in this email.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+- Jon.
+
+---
+Jonathan Hung, Inclusive Design Collaborator / Researcher
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20190916/a027c005/attachment.html>
+
+From cheryl.li at ocadu.ca  Tue Sep 17 21:34:55 2019
+From: cheryl.li at ocadu.ca (Li, Cheryl)
+Date: Tue, 17 Sep 2019 21:34:55 +0000
+Subject: Community design crits - Sep 17 and 18 
+In-Reply-To: <YTBPR01MB2989AA6AF2FE36DC741F7D45D48C0@YTBPR01MB2989.CANPRD01.PROD.OUTLOOK.COM>
+References: <YTBPR01MB2989AA6AF2FE36DC741F7D45D48C0@YTBPR01MB2989.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <0BF5C268-AF03-4416-BF24-C359EF2FE6D2@ocadu.ca>
+
+Hi All,
+
+
+
+Looking forward to the IDRC website wireframe crit tomorrow!
+
+Since we have a lot of material to go through, here are some materials in advance:
+
+
+
+Google slides: https://docs.google.com/presentation/d/1GXNT97yIdTNJhNm0x7InxK2JUYyleDjFLcuIXuM9eWE/edit?usp=sharing
+
+Figma file: https://www.figma.com/file/VjEeG0FZx7K2TtZJI4BhwS/IDRC-wireframes-design-crit-Sept-18-2019?node-id=0%3A1
+
+
+
+As you can see, things are still pretty rough and low-fidelity right now, and we don't have all the pages designed yet.
+
+Please feel free to leave comments on both applications, especially if you won't' be able to make it tomorrow but still want to take a peek / provide feedback!
+
+
+
+For some context, some of the questions we're trying to answer with the website are:
+
+- What projects does the IDRC work on?
+
+- What is inclusive design, and how to I learn more about it / apply them to my own practice?
+
+- What are the approaches, methods, or processes that the IDRC takes?
+
+- Are there opportunities to get involved with the IDRC? If so, what are they?
+
+- Who is on the team?
+
+- What exactly does the IDRC do?
+
+
+
+Looking forward to chatting tomorrow, or through the comments.
+
+
+
+Best,
+
+Cheryl
+
+
+From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> on behalf of "Hung, Jonathan" <jhung at ocadu.ca>
+Date: Monday, September 16, 2019 at 2:00 PM
+To: Fluid Work <fluid-work at fluidproject.org>
+Subject: Community design crits - Sep 17 and 18
+
+Hi everyone,
+
+This week we have two different design crits happening on two different days.
+
+On Tuesday September 17, 2pm to 3pm ET, we will be talking about strategies for accessible web notifications for changes of web content. This discussion will likely be technical and will involve talking about different implementations of code.
+
+On Wednesday September 18, 3pm to 4pm ET, we will be taking a look at some new IDRC website wireframes. We will be looking for feedback into the early designs and functionality of the website.
+
+Both these meetings will be hosted in the Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto, and online in this Vidyo web conference room<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> at the respective times mentioned in this email.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+- Jon.
+
+---
+Jonathan Hung, Inclusive Design Collaborator / Researcher
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20190917/78792105/attachment.html>
+
+From gmoss at ocadu.ca  Wed Sep 18 01:02:12 2019
+From: gmoss at ocadu.ca (Moss, Gregor)
+Date: Wed, 18 Sep 2019 01:02:12 +0000
+Subject: Potential options for addressing FLUID-6359: Make the dist
+ directory self contained
+In-Reply-To: <3FA641BD-5FE1-4224-A220-8F80BF3488FC@gmail.com>
+References: <3FA641BD-5FE1-4224-A220-8F80BF3488FC@gmail.com>
+Message-ID: <YQXPR01MB3399A52C01DFC021948D07C8CF8E0@YQXPR01MB3399.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi Justin,
+
+I?ve just tried out both releases in the Storytelling Tool, and I didn?t notice any issues. That said, my use of the dist directory is limited to pulling infusion-all.js and the following UIO CSS files:
+
+  *   Enactors.css
+  *   PrefsEditor.css
+  *   SeparatedPanelPrefsEditor.css
+
+With that in mind, the impact for my usage is minimal. The shorter paths in the collectedAssets release were nicer to look at, but that?s about it.
+
+I?m just marginally partial to Option 1 for a few reasons you?ve already mentioned. I appreciate that the files are in the same location within the dist directory that they would be in the source, so if I find a bug or would otherwise like to make a change, I don?t have to go hunting.
+
+Are there any examples of packages that have a dist directory with assets like CSS and images in them? I wasn?t able to find packages that weren?t related to IDRC or RTF. I?m curious to know if any such packages are simplifying their dist directories in favour of centralizing their assets versus mirroring the source structure.
+
+Cheers,
+Gregor
+
+From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> On Behalf Of Justin Obara
+Sent: September 6, 2019 09:44
+To: Fluid Work <fluid-work at fluidproject.org>
+Subject: Potential options for addressing FLUID-6359: Make the dist directory self contained
+
+We?ve been moving towards recommending NPM for pulling Infusion into web based projects. It simplifies the process of version tracking, updating, sourcing the latest or specific dev releases, and includes many common custom builds. However, the dist directory has not contained all of the resources required for use in web applications. Specifically things like HTML templates, JSON message bundles, and some CSS were not included in the dist/assets/ directory and needed to be referenced directly from src.
+
+Earlier this year I filed FLUID-6359<https://issues.fluidproject.org/browse/FLUID-6359> and have been tracking various options for addressing the issue of missing resources in dist/assets/. Today I?ve published a couple of dev releases from branches that take two approaches to solve the issue. I hope that you?ll take some time to test them out in your projects, let me know if there is anything missing or other bugs, and provide feedback on the approaches. For reference the current structure of the dist/ directory can be seen in the latest dev release 3.0.0-dev.20190905T163833Z.b024bff87<https://unpkg.com/browse/infusion at 3.0.0-dev.20190905T163833Z.b024bff87/dist/>.
+
+
+Options 1: Copy resources to dist/assets/ retaining the tree structure from src/
+
+In Option 1, we copy over required resources from the src/ directory to dist/assets/; including the CSS, Images, Templates, Messages, and some JS files not included in any of the compiled builds. This option retains the tree structure from source. An example of the structure can be seen in the 3.0.0-dev.20190906T123329Z.e5ad6fbc6.FLUID-6359-src<https://unpkg.com/browse/infusion at 3.0.0-dev.20190906T123329Z.e5ad6fbc6.FLUID-6359-src/dist/> dev release.
+
+Benefits:
+
+  *   Easier to find items if you already knew where they were in src/
+  *   Retains structure so you know which files are associated
+  *   Avoids potential collisions of files with the same name across components (currently do not have any name collisions)
+  *   Because the structure is the same, there are no issues with relative URL paths in CSS files
+
+Disadvantages:
+
+  *   Harder to see all of the files at a glance
+  *   Harder to find individual files, especially if you don?t already know the structure
+  *   Harder to write URL references of copy statements because of the added directory nesting
+
+
+Options 2: Copy resources to dist/assets/ grouped by type
+
+In Option 2, we copy over required resources from the src/ directory to dist/assets/ but regroup into directories based on their type. For example all CSS files are in dist/assets/css/. However, 3rd party resources will retain their tree structure and be put under dist/assets/lib/. We need to rewrite relative paths to lib resources in CSS, but the other resource were already, by convention, sourced from adjacent directories. An example of the structure can be seen in the 3.0.0-dev.20190906T123957Z.756c03fe5.FLUID-6359-collectedAssets<https://unpkg.com/browse/infusion at 3.0.0-dev.20190906T123957Z.756c03fe5.FLUID-6359-collectedAssets/dist/> dev release.
+
+Benefits:
+
+  *   Easier to find items
+  *   Easier for writing URLs and/or copy routines
+
+Disadvantages:
+
+  *   Potential collisions of files with the same name across components (currently do not have any name collisions)
+  *   Won?t necessarily know which files are related to which components; particularly the case for image files.
+  *   Need to rewrite relative URLs to the lib/ directory in CSS files.
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20190918/248f5bda/attachment.html>
+
+From obara.justin at gmail.com  Wed Sep 18 13:23:19 2019
+From: obara.justin at gmail.com (Justin Obara)
+Date: Wed, 18 Sep 2019 09:23:19 -0400
+Subject: Potential options for addressing FLUID-6359: Make the dist
+ directory self contained
+In-Reply-To: <YQXPR01MB3399A52C01DFC021948D07C8CF8E0@YQXPR01MB3399.CANPRD01.PROD.OUTLOOK.COM>
+References: <3FA641BD-5FE1-4224-A220-8F80BF3488FC@gmail.com>
+ <YQXPR01MB3399A52C01DFC021948D07C8CF8E0@YQXPR01MB3399.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <87D145EC-C568-475B-AE04-58542808F8CE@gmail.com>
+
+Hi Gregor,
+
+Thanks for testing things out. Regarding your question about other packages, below I?ve collected a handful of projects. Please suggest others as well.
+
+Angular <https://unpkg.com/browse/angular at 1.7.8/>
+No dist
+Backbone <https://unpkg.com/browse/backbone at 1.4.0/>
+No dist
+Bootstrap <https://unpkg.com/browse/bootstrap at 4.3.1/>
+dist directory separated into css and js directories.
+D3 <https://unpkg.com/browse/d3 at 5.12.0/>
+dist directory, only contains js builds
+Dojo <https://unpkg.com/browse/dojo at 1.15.0/>
+No dist
+Ember <https://unpkg.com/browse/ember at 1.0.3/>
+No dist
+Foundation <https://unpkg.com/browse/foundation at 4.2.1-1/>
+No dist
+jQuery <https://unpkg.com/browse/jquery at 3.4.1/>
+dist directory, only contains js builds
+KendoUI <https://unpkg.com/browse/kendo-ui-core at 2019.3.917/>
+No dist
+Leaflet <https://unpkg.com/browse/leaflet at 1.5.1/>
+dist directory, top level css and js builds, subdirectory for images
+React <https://unpkg.com/browse/react at 16.9.0/>
+No dist
+Semantic-UI <https://unpkg.com/browse/semantic-ui at 2.4.2/>
+dist directory, top level css and js builds, subdirectories for components and themes
+Skeleton <https://unpkg.com/browse/skeleton-css-webpack at 2.0.4/>
+No dist
+SproutCore <https://unpkg.com/browse/sproutcore at 1.11.2-25/>
+No dist
+Svelte <https://unpkg.com/browse/svelte at 3.12.1/>
+No dist
+TensorFlow <https://unpkg.com/browse/@tensorflow/tfjs-core at 1.2.9/>
+dist directory, top level builds, subdirectories for others
+UIkit <https://unpkg.com/browse/uikit at 3.2.0/>
+dist directory separated into css and js directories.
+Vuejs <https://unpkg.com/browse/vue at 2.6.10/>
+dist directory, only contains js builds
+
+As can be seen from above there are a few different approaches:
+No dist
+dist separated into directories
+dist with builds at the top level and subdirectories
+
+In some of the cases above, the structure of the node module is such that a dist isn?t needed or a simplified one is enough. Either the code base is small enough, or only the packaged contents are published. 
+
+The suggestions I made are most like "dist directory, top level builds, subdirectories for others?. Other than possibly TensorFlow, it doesn?t appear that the repos are replicating the src directory structure in dist.
+
+Thanks
+Justin
+
+> On Sep 17, 2019, at 9:02 PM, Moss, Gregor <gmoss at ocadu.ca> wrote:
+> 
+> Hi Justin,
+>  
+> I?ve just tried out both releases in the Storytelling Tool, and I didn?t notice any issues. That said, my use of the dist directory is limited to pulling infusion-all.js and the following UIO CSS files:
+> Enactors.css
+> PrefsEditor.css
+> SeparatedPanelPrefsEditor.css
+>  
+> With that in mind, the impact for my usage is minimal. The shorter paths in the collectedAssets release were nicer to look at, but that?s about it.
+>  
+> I?m just marginally partial to Option 1 for a few reasons you?ve already mentioned. I appreciate that the files are in the same location within the dist directory that they would be in the source, so if I find a bug or would otherwise like to make a change, I don?t have to go hunting.
+>  
+> Are there any examples of packages that have a dist directory with assets like CSS and images in them? I wasn?t able to find packages that weren?t related to IDRC or RTF. I?m curious to know if any such packages are simplifying their dist directories in favour of centralizing their assets versus mirroring the source structure.
+>  
+> Cheers,
+> Gregor
+>  
+> From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> On Behalf Of Justin Obara
+> Sent: September 6, 2019 09:44
+> To: Fluid Work <fluid-work at fluidproject.org>
+> Subject: Potential options for addressing FLUID-6359: Make the dist directory self contained
+>  
+> We?ve been moving towards recommending NPM for pulling Infusion into web based projects. It simplifies the process of version tracking, updating, sourcing the latest or specific dev releases, and includes many common custom builds. However, the dist directory has not contained all of the resources required for use in web applications. Specifically things like HTML templates, JSON message bundles, and some CSS were not included in the dist/assets/ directory and needed to be referenced directly from src. 
+>  
+> Earlier this year I filed FLUID-6359 <https://issues.fluidproject.org/browse/FLUID-6359> and have been tracking various options for addressing the issue of missing resources in dist/assets/. Today I?ve published a couple of dev releases from branches that take two approaches to solve the issue. I hope that you?ll take some time to test them out in your projects, let me know if there is anything missing or other bugs, and provide feedback on the approaches. For reference the current structure of the dist/ directory can be seen in the latest dev release 3.0.0-dev.20190905T163833Z.b024bff87 <https://unpkg.com/browse/infusion at 3.0.0-dev.20190905T163833Z.b024bff87/dist/>.
+>  
+>  
+> Options 1: Copy resources to dist/assets/ retaining the tree structure from src/
+>  
+> In Option 1, we copy over required resources from the src/ directory to dist/assets/; including the CSS, Images, Templates, Messages, and some JS files not included in any of the compiled builds. This option retains the tree structure from source. An example of the structure can be seen in the 3.0.0-dev.20190906T123329Z.e5ad6fbc6.FLUID-6359-src <https://unpkg.com/browse/infusion at 3.0.0-dev.20190906T123329Z.e5ad6fbc6.FLUID-6359-src/dist/> dev release.
+>  
+> Benefits:
+> Easier to find items if you already knew where they were in src/
+> Retains structure so you know which files are associated
+> Avoids potential collisions of files with the same name across components (currently do not have any name collisions)
+> Because the structure is the same, there are no issues with relative URL paths in CSS files
+>  
+> Disadvantages:
+> Harder to see all of the files at a glance
+> Harder to find individual files, especially if you don?t already know the structure
+> Harder to write URL references of copy statements because of the added directory nesting
+>  
+>  
+> Options 2: Copy resources to dist/assets/ grouped by type
+>  
+> In Option 2, we copy over required resources from the src/ directory to dist/assets/ but regroup into directories based on their type. For example all CSS files are in dist/assets/css/. However, 3rd party resources will retain their tree structure and be put under dist/assets/lib/. We need to rewrite relative paths to lib resources in CSS, but the other resource were already, by convention, sourced from adjacent directories. An example of the structure can be seen in the 3.0.0-dev.20190906T123957Z.756c03fe5.FLUID-6359-collectedAssets <https://unpkg.com/browse/infusion at 3.0.0-dev.20190906T123957Z.756c03fe5.FLUID-6359-collectedAssets/dist/> dev release.
+>  
+> Benefits:
+> Easier to find items
+> Easier for writing URLs and/or copy routines
+>  
+> Disadvantages:
+> Potential collisions of files with the same name across components (currently do not have any name collisions)
+> Won?t necessarily know which files are related to which components; particularly the case for image files.
+> Need to rewrite relative URLs to the lib/ directory in CSS files.
+>  
+> Thanks
+> Justin
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20190918/9931d1de/attachment.html>
+
+From obara.justin at gmail.com  Mon Sep 23 13:30:11 2019
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 23 Sep 2019 09:30:11 -0400
+Subject: Community Meeting ( Sep 25 ): Learning Circles
+Message-ID: <CCDCA4C1-C97E-466F-BE7E-B3447D812A78@gmail.com>
+
+At this week?s Community Meeting <https://wiki.fluidproject.org/display/fluid/Community+workshops> ( Sep 25, 2019 ) Grif Peterson from P2PU will be talking about Learning Circles and possible collaborations. Please note that this meeting will only be hosted remotely. Please join fluid_standup <https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> Vidyo video conference.
+
+Meeting Notes <https://wiki.fluidproject.org/display/fluid/Community+Meeting+(Sep+25,+2019):+Learning+Circles>
+
+Description:
+	
+This week, we'll be joined by Grif Peterson, executive director at Peer 2 Peer University <https://www.p2pu.org/en/> (P2PU). For the past four years, P2PU has been developing and supporting learning circles: groups of people who meet in public spaces like libraries to learn something together using online courses. Learning circles began at Chicago Public Library, and have since spread to more than 100 cities and towns around the world, including Toronto. Grif will briefly introduce the project, sharing some insights on how P2PU's conceptions of public space, online education, and peer learning have evolved during this project, with plenty of time for questions and discussion. He and Jutta have spoken a little bit about possible collaborations, and he'd love to explore that with others as well. 
+
+Time:
+2:30 - 4:00pm ET
+
+Location:
+Remotely: fluid_standup <https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> Vidyo video conference
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20190923/7e5d22be/attachment.html>
+
+From jhung at ocadu.ca  Mon Sep 23 19:29:50 2019
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 23 Sep 2019 19:29:50 +0000
+Subject: Community design crit - September 24, UN Sustainable Development
+ Goals for youth
+Message-ID: <YTBPR01MB29897C685A42E0D7587463DFD4850@YTBPR01MB2989.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+TakingITGlobal is developing action guides for youth based on the UN's Sustainable Development Goals. On September 24, join us in brainstorming and discussing the design of an accessible online version of these guides.
+Related resources:
+
+
+  *   UN Sustainable Development Goals website<https://sustainabledevelopment.un.org/>
+  *   Visual Example (link to PDF)<https://wiki.fluidproject.org/pages/viewpageattachments.action?pageId=79560733&preview=/79560733/183795879/envision-toolkit.pdf> - example of a possible visual approach to creating this youth-oriented guide.
+
+The meeting will be from 2pm to 3pm ET and will be hosted in the Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto, and online in this Vidyo web conference room<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+- Jon.
+---
+Jonathan Hung, Inclusive Design Collaborator / Researcher
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20190923/d0561e03/attachment.html>
+
+From jhung at ocadu.ca  Mon Sep 23 19:09:51 2019
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 23 Sep 2019 19:09:51 +0000
+Subject: Community design crit - Sep 24, UN Sustainable Development Goals for
+ youth
+Message-ID: <YTBPR01MB2989A5C58ECCEA5BDFDA1970D4850@YTBPR01MB2989.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+TakingITGlobal is developing action guides for youth based on the UN's Sustainable Development Goals. On September 24, join us in brainstorming and discussing the design of an accessible online version of these guides. The attached PDF is an example of a possible visual approach to creating this youth-oriented guide.
+
+Related resources:
+
+
+  *   UN Sustainable Development Goals website<https://sustainabledevelopment.un.org/>
+
+The meeting will be from 2pm to 3pm ET and will be hosted in the Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto, and online in this Vidyo web conference room<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+- Jon.
+
+---
+Jonathan Hung, Inclusive Design Collaborator / Researcher
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20190923/7b675551/attachment-0001.html>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: envision-toolkit.pdf
+Type: application/pdf
+Size: 3979941 bytes
+Desc: envision-toolkit.pdf
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20190923/7b675551/attachment-0001.pdf>
+
+From jhung at ocadu.ca  Mon Sep 30 19:15:44 2019
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 30 Sep 2019 19:15:44 +0000
+Subject: Community design crit - Oct 1, Storytelling Tool
+Message-ID: <YTBPR01MB298945C235E19DB85717C34AD4820@YTBPR01MB2989.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+For the design crit tomorrow, Tuesday October 1, we will be continuing the discussion on improvements and new features to the Storytelling Tool. Amoung the ideas to talk about is the addition of a formatting feature such as a rich editor or a formatting language like Markdown.
+
+The meeting will be from 2pm to 3pm ET and will be hosted in the Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto, and online in this Vidyo web conference room<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+- Jon.
+
+---
+Jonathan Hung, Inclusive Design Collaborator / Researcher
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20190930/302551be/attachment.html>
+
+From jhung at ocadu.ca  Mon Sep 30 21:20:45 2019
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 30 Sep 2019 21:20:45 +0000
+Subject: Community design crit - Oct 1, Storytelling Tool (topic change)
+Message-ID: <YTBPR01MB298947BBB98910652BA5D8D0D4820@YTBPR01MB2989.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+We have a change for the design crit for October 1. We will be postponing the chat about the Storytelling Tool for another date, and in its place we will be doing some sketching for Coding to Learn and Create (or C2LC) project.
+
+The purpose of the sketch session is to come up with ideas to make interaction with the coding robots more fun and engaging like gamifying the interaction (like a RPG with stories), and maybe talk about some system design too.
+
+The meeting time and location remains unchanged:
+
+2pm to 3pm ET and will be hosted in the Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto, and online in this Vidyo web conference room<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>.
+
+Thanks!
+
+-Jon.
+
+
+From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> On Behalf Of Hung, Jonathan
+Sent: September 30, 2019 3:16 PM
+To: Fluid Work <fluid-work at fluidproject.org>
+Subject: Community design crit - Oct 1, Storytelling Tool
+
+Hi everyone,
+
+For the design crit tomorrow, Tuesday October 1, we will be continuing the discussion on improvements and new features to the Storytelling Tool. Amoung the ideas to talk about is the addition of a formatting feature such as a rich editor or a formatting language like Markdown.
+The meeting will be from 2pm to 3pm ET and will be hosted in the Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto, and online in this Vidyo web conference room<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+- Jon.
+
+---
+Jonathan Hung, Inclusive Design Collaborator / Researcher
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20190930/66896260/attachment.html>
+

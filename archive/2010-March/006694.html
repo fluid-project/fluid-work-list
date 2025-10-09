@@ -1,0 +1,161 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> [Decapod] Image scaling and transformation of mixed content
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BDecapod%5D%20Image%20scaling%20and%20transformation%20of%20mixed%20content&In-Reply-To=%3Cee4dcf0b1003010818v26567e15y49456c423edf079%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="006691.html">
+   <LINK REL="Next"  HREF="006696.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>[Decapod] Image scaling and transformation of mixed content</H1>
+    <B>Jonathan Hung</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BDecapod%5D%20Image%20scaling%20and%20transformation%20of%20mixed%20content&In-Reply-To=%3Cee4dcf0b1003010818v26567e15y49456c423edf079%40mail.gmail.com%3E"
+       TITLE="[Decapod] Image scaling and transformation of mixed content">jonathan.hung at utoronto.ca
+       </A><BR>
+    <I>Mon Mar  1 16:18:21 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="006691.html">[Decapod] Image scaling and transformation of mixed content
+</A></li>
+        <LI>Next message: <A HREF="006696.html">[Decapod] Image scaling and transformation of mixed content
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6694">[ date ]</a>
+              <a href="thread.html#6694">[ thread ]</a>
+              <a href="subject.html#6694">[ subject ]</a>
+              <a href="author.html#6694">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>My comments and questions inline.
+
+On Mon, Mar 1, 2010 at 8:33 AM, Boyan Sheytanov &lt;
+<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">boyan.sheytanov at asteasolutions.com</A>&gt; wrote:
+
+&gt;<i> Hi all!
+</I>&gt;<i>
+</I>&gt;<i> My comments are inline below.
+</I>&gt;<i>
+</I>&gt;<i> On 26 February 2010 16:56, Thomas Breuel &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">tmbdev at gmail.com</A>&gt; wrote:
+</I>&gt;<i>
+</I>&gt;&gt;<i> Hi,
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> &gt; Image 1: 1200x2000 (content area: 1100x1900)
+</I>&gt;&gt;<i> &gt; Image 2: 1300x1700 (content area: 1200x1600)
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> I don't see how this can occur with our current use cases.  Neither
+</I>&gt;&gt;<i> Book Liberator nor stereo generate these kinds of images.  It also
+</I>&gt;&gt;<i> doesn't happen with flatbed scanners or common book scanners, if
+</I>&gt;&gt;<i> people used those to generate the original scans.  And it doesn't
+</I>&gt;&gt;<i> generally happen with the scanned books people can download from
+</I>&gt;&gt;<i> Google or the Internet Archive.
+</I>&gt;&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> I guess that the two images will always be the same size, but after
+</I>&gt;<i> cropping the resulting images might be different sizes (that will differ
+</I>&gt;<i> with several pixels in the general case). At least these are my impressions
+</I>&gt;<i> after doing automatic cropping with BookLiberator software on some sample
+</I>&gt;<i> images found on their site.
+</I>&gt;<i>
+</I>
+This case can happen if importing a directory from the local file system
+where images can be taken from various sources.
+
+I agree that out output should be uniform (like with IA and Google's books),
+but to get a uniform output we need to figure out what to do in this case.
+
+
+
+&gt;<i>
+</I>&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> &gt; What if the user imports 100 pages. Page 1 is 800x600. Page 2 is
+</I>&gt;&gt;<i> 1000x2000,
+</I>&gt;&gt;<i> &gt; 3 to 99 are 1200x2500, and the last one is 3000x5000.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Dealing with mixed size originals is out of scope for the entire
+</I>&gt;&gt;<i> project and it is far more complex than the simple image editing
+</I>&gt;&gt;<i> operations we need for books (where all pages are the same size).
+</I>&gt;&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> I agree with Thomas. If the user imports images with different sizes, it's
+</I>&gt;<i> his problem. We only need to clearly document this.
+</I>&gt;<i>
+</I>
+I agree as well that this is outside the scope of the project. However, if
+it is feasible to have such functionality (i.e. Decapod being able to
+support multiple aspect ratios and output a uniform book), then I think it's
+something worth investigating as it would make the use case of importing
+from a local disk much better.
+
+
+This brings up some other questions:
+
+1. What if a user captures with the camera, and then imports some images
+from disk. This may result in different image sizes. In this case should we
+disable importing from disk if capturing from cameras?
+
+2. If a user imports from disk and images are different sizes, and we import
+anyway and warn the user that some photos were stretched / scaled to fit.
+What is the page dimensions we are scaling to?
+
+Judging by this discussion, we should be restricting Decapod software to use
+a pair of cameras of the same model or image resolution. We will need to
+enforce this through the UI and document it.
+
+
+
+&gt;<i>
+</I>&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> &gt; Do we apply the dimension transformation to ALL images, or do
+</I>&gt;&gt;<i> &gt; transformations apply to just a pair/spread?
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Approach 3: return an error message.
+</I>&gt;&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> We only do the dimension transformation because we want to stitch to
+</I>&gt;<i> equally sized images. There's no point in applying in to all images.
+</I>&gt;<i>
+</I>
+But if we want export results that is uniform across all pages, we'll need
+to normalize page dimensions across the whole book. After auto-crop and
+stitch, it's possible that dimensions are different from spread to spread?
+
+
+&gt;<i>
+</I>&gt;<i>
+</I>-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20100301/a4920c86/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20100301/a4920c86/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="006691.html">[Decapod] Image scaling and transformation of mixed content
+</A></li>
+	<LI>Next message: <A HREF="006696.html">[Decapod] Image scaling and transformation of mixed content
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6694">[ date ]</a>
+              <a href="thread.html#6694">[ thread ]</a>
+              <a href="subject.html#6694">[ subject ]</a>
+              <a href="author.html#6694">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

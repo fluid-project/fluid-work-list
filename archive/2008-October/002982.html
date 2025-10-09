@@ -1,0 +1,108 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Uploader 2 tweaking from this afternoon
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Uploader%202%20tweaking%20from%20this%20afternoon&In-Reply-To=%3C1E65DEE4-3D7E-4D9C-98F4-53C79E1BFE8D%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="003015.html">
+   <LINK REL="Next"  HREF="002983.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Uploader 2 tweaking from this afternoon</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Uploader%202%20tweaking%20from%20this%20afternoon&In-Reply-To=%3C1E65DEE4-3D7E-4D9C-98F4-53C79E1BFE8D%40utoronto.ca%3E"
+       TITLE="Uploader 2 tweaking from this afternoon">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Sat Oct 25 19:15:06 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="003015.html">Next iteration of List Reorderer in Announcements posted...
+</A></li>
+        <LI>Next message: <A HREF="002983.html">Uploader 2 tweaking from this afternoon
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2982">[ date ]</a>
+              <a href="thread.html#2982">[ thread ]</a>
+              <a href="subject.html#2982">[ subject ]</a>
+              <a href="author.html#2982">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Eli,
+
+I'm doing a bit of work on Uploader 2 today. Here's a summary of what  
+I've done so far:
+
+* I tweaked numReadyFiles(), sizeOfUploadedFiles(), sizeOfReadyFiles()  
+to use the constant SWFUpload provides:  
+SWFUpload.FILE_STATUS.COMPLETE. It's probably better to use the  
+constant rather than the actual value, since it's both easier to read  
+and less risky in case of change. I also fixed a bug in those  
+functions where it was referring to file.status when the SWFUpload  
+documentation suggests that the status is stored in a variable called  
+&quot;filestatus.&quot; These functions also need tests. I've filed an issue to  
+cover it: FLUID-1708
+
+* In Uploader.js, I renamed &quot;uploaderStateElm&quot; to &quot;stateDisplay&quot;  
+because the original name seemed a bit redundant. If it's a selector,  
+it will always point to an element and since it lives in the  
+Uploader.js file, it's clear that it is part of the Uploader. I'm not  
+sure &quot;stateDisplay&quot; is perfectly descriptive, either. Ideas?
+
+* I moved all the CSS class names in to options.styles. I tried to  
+pick names that were very descriptive of function: queueEmptyState,  
+queueLoadedState, and queueBrowsingState.
+
+* I renamed updateState() to refreshView() and made it public, since  
+it's clear that this function is the main means of synchronizing model  
+state with view state. I expect that refreshView() may grow and need  
+to be refactored again a bit as time goes on.
+
+* I tweaked DemoUploadManagerTests to use queue.files instead of just  
+files, since we both missed that one in our respective commits and the  
+tests were failing. Oops.
+
+* I de-linted all the Uploader-related files.
+
+Next on my agenda is still to get Ray's server up and running and  
+finish the implementation of SWFUploadManager. Hopefully this weekend.
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="003015.html">Next iteration of List Reorderer in Announcements posted...
+</A></li>
+	<LI>Next message: <A HREF="002983.html">Uploader 2 tweaking from this afternoon
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2982">[ date ]</a>
+              <a href="thread.html#2982">[ thread ]</a>
+              <a href="subject.html#2982">[ subject ]</a>
+              <a href="author.html#2982">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

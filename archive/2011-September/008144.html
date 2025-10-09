@@ -1,0 +1,90 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Lamest Uploader bug ever (fixed) and testing on fast networks
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Lamest%20Uploader%20bug%20ever%20%28fixed%29%20and%20testing%20on%20fast%20networks&In-Reply-To=%3CAA23ECF6-7191-4A1A-BBFE-8A79E4FB9683%40ocad.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008162.html">
+   <LINK REL="Next"  HREF="008145.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Lamest Uploader bug ever (fixed) and testing on fast networks</H1>
+    <B>Clark, Colin</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Lamest%20Uploader%20bug%20ever%20%28fixed%29%20and%20testing%20on%20fast%20networks&In-Reply-To=%3CAA23ECF6-7191-4A1A-BBFE-8A79E4FB9683%40ocad.ca%3E"
+       TITLE="Lamest Uploader bug ever (fixed) and testing on fast networks">cclark at ocad.ca
+       </A><BR>
+    <I>Mon Sep 19 23:03:36 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008162.html">Infusion 1.4 QA status (Pause UIO and start Uploader Testing)
+</A></li>
+        <LI>Next message: <A HREF="008145.html">Lamest Uploader bug ever (fixed) and testing on fast networks
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8144">[ date ]</a>
+              <a href="thread.html#8144">[ thread ]</a>
+              <a href="subject.html#8144">[ subject ]</a>
+              <a href="author.html#8144">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi everyone,
+
+It looks like I caused (and fixed) the lamest Uploader bug ever, starting at Infusion 1.3 when we introduced the HTML5 implementation.
+
+Somehow, in my imagination, our Uploader had some crazy semantics for progress events, where it needed the number of bytes uploaded since the last progress event, rather than the total number of bytes complete. Instead of looking closely at the code, I just went ahead with the unnecessary effort of writing code to ensure this crazy information was passed by the HTML5Strategy to the FileQueueView. The result was unpredictable, reversing progress bars and summaries. 
+
+Erm, oops. Here's a pull request:
+
+<A HREF="https://github.com/fluid-project/infusion/pull/168">https://github.com/fluid-project/infusion/pull/168</A>
+
+We never really noticed this issue because we've been testing with locally-hosted servers and very fast networks. Running the Uploader server locally, the speed is just so fast that the browser will likely never fire more than one progress event. Even across OCAD's network to our build server, more than one progress event is unlikely for all but the hugest files. It was Heidi who caught this issue on her home network, and I was able to confirm while at a conference (you know how those networks are).
+
+So, I'm wondering if people have any suggestions for QA testing techniques we can use to simulate slower upload speeds without mocking out any of Uploader's actual implementation?
+
+Colin
+
+---
+Colin Clark
+Lead Software Architect,
+Inclusive Design Research Centre, OCAD University
+<A HREF="http://inclusivedesign.ca">http://inclusivedesign.ca</A>
+
+</PRE>
+
+
+
+
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008162.html">Infusion 1.4 QA status (Pause UIO and start Uploader Testing)
+</A></li>
+	<LI>Next message: <A HREF="008145.html">Lamest Uploader bug ever (fixed) and testing on fast networks
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8144">[ date ]</a>
+              <a href="thread.html#8144">[ thread ]</a>
+              <a href="subject.html#8144">[ subject ]</a>
+              <a href="author.html#8144">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

@@ -1,0 +1,244 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Inline Edit Samples?
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Inline%20Edit%20Samples%3F&In-Reply-To=%3C4e820f670907301222y1b1cb0d0m2619f9f525677540%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="004974.html">
+   <LINK REL="Next"  HREF="004966.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Inline Edit Samples?</H1>
+    <B>Aaron Zeckoski</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Inline%20Edit%20Samples%3F&In-Reply-To=%3C4e820f670907301222y1b1cb0d0m2619f9f525677540%40mail.gmail.com%3E"
+       TITLE="Inline Edit Samples?">aaronz at vt.edu
+       </A><BR>
+    <I>Thu Jul 30 19:22:43 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="004974.html">Inline Edit Samples?
+</A></li>
+        <LI>Next message: <A HREF="004966.html">HTML accessibility best practices?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4978">[ date ]</a>
+              <a href="thread.html#4978">[ thread ]</a>
+              <a href="subject.html#4978">[ subject ]</a>
+              <a href="author.html#4978">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>OK, here is my new code based on what you said:
+	AZ.initInlineEdit = function(editUrlPrefix, editContainerId, idSeparator) {
+		if (typeof editContainerId === 'undefined' || !editContainerId) {
+			editContainerId = 'inlineEdit-container';
+		}
+		if (typeof idSeparator === 'undefined' || !idSeparator) {
+			idSeparator = '_';
+		}
+		var saveInlineEdit = function(newValue, oldValue, editNode, viewNode) {
+			if (newValue !== oldValue) {
+				// only do the save when new and old values are different
+				var parts = viewNode.id.split(idSeparator);
+				var editId = parts[parts.length-1];
+				var editField = parts[parts.length-2];
+				var editURL = editUrlPrefix + &quot;/&quot; + editId;
+				var toSend = {};
+				toSend[editField] = newValue;
+				$.ajax( {
+					url: editURL,
+					type: &quot;POST&quot;,
+					data: toSend,
+					cache: false,
+					error: function(XMLHttpRequest, textStatus, errorThrown) {
+						alert(&quot;Could not save inline edit: &quot; + textStatus);
+					}
+				});
+			}
+		};
+		fluid.inlineEdits(&quot;#&quot; + editContainerId, {
+			useTooltip: true,
+			tooltipDelay: 250,
+			listeners: {
+				onFinishEdit: saveInlineEdit
+			}
+		});
+	};
+
+The markup looks like this:
+            &lt;div id=&quot;personList&quot; class=&quot;list&quot;&gt;
+...
+                            &lt;td class=&quot;flc-inlineEditable&quot;&gt;
+                                &lt;span id=&quot;item-edit_email_3&quot;
+
+class=&quot;flc-inlineEdit-text&quot;&gt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">person at email.com</A>&lt;/span&gt;
+                            &lt;/td&gt;
+...
+
+That seems to work for me now though I had to get Antranig to help me
+since the inlineEdit and inlineEdits seem to have different defaults.
+
+&gt;<i> C) There are two events associated with the 'finish edit': onFinishEdit and
+</I>&gt;<i> afterFinishEdit. The difference between 'on' and 'after' events is *when*
+</I>&gt;<i> they are fired in relation to the thing they are referring to. 'on' events
+</I>&gt;<i> fire *before* the action in question actually happens, and 'after' events
+</I>&gt;<i> are fire *after*. In your case, since you want to trigger a save, you should
+</I>&gt;<i> use the 'afterFinishEdit' event. The 'on' event is more suitable for
+</I>&gt;<i> validation-type handlers that might want to actually prevent the action from
+</I>&gt;<i> happening. In fact, in this particular case, the 'onFinishEdit' is fired
+</I>&gt;<i> before the new value is even stored in the model, so if you save then, you
+</I>&gt;<i> wouldn't be saving the new value.
+</I>
+I changed this just now, but it was saving correctly for me before I
+changed it. Maybe it gives the new value correctly in firefox or
+something but not other browsers?
+
+&gt;<i> You do not need to access the element to retrieve the new value. Your
+</I>&gt;<i> afterFinishEdit event handler, saveThing(), will be passed four parameters:
+</I>&gt;<i> newValue, oldValue, editNode, viewNode. (This is described in the Supported
+</I>&gt;<i> Events section of the API documentation.) You can simply save the newValue,
+</I>&gt;<i> if you like.
+</I>
+I am not accessing the value, I am getting the id of the backend
+object out of the id in the element (it is encoded in the id like
+this: item-edit_fieldname_id).
+
+Thanks!
+:<i>-)
+</I>-AZ
+
+
+On Thu, Jul 30, 2009 at 3:50 PM, Anastasia
+Cheetham&lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">a.cheetham at utoronto.ca</A>&gt; wrote:
+&gt;<i>
+</I>&gt;<i> [Side comment: I am so pleased to have someone looking at our documentation
+</I>&gt;<i> and asking questions! It is making the holes in the documentation very
+</I>&gt;<i> apparent, and I'm looking forward to plugging them.]
+</I>&gt;<i>
+</I>&gt;<i> On 30-Jul-09, at 8:53 AM, Aaron Zeckoski wrote:
+</I>&gt;<i>
+</I>&gt;&gt;<i> I was actually hoping for something a little like jquery does with
+</I>&gt;&gt;<i> their docs where they show simple usage. The tutorial seems to mostly
+</I>&gt;&gt;<i> just talk about the markup and how it needs to be changed to work with
+</I>&gt;&gt;<i> the inline edit stuff. That was somewhat helpful but it did not
+</I>&gt;&gt;<i> actually include the sample JS I was looking for.
+</I>&gt;<i>
+</I>&gt;<i> Aaron, this is a good point regarding our docs. We do need some very
+</I>&gt;<i> straightforward, complete examples along the line of &quot;If you want to do
+</I>&gt;<i> this, write that.&quot; And our tutorials and samples are definitely lacking
+</I>&gt;<i> information about the event handlers.
+</I>&gt;<i>
+</I>&gt;&gt;<i> 1) I mark all my things I want to be editable with an id like
+</I>&gt;&gt;<i> &quot;some-thing_date_111&quot; (where 111 is the id of the thing to be edited)
+</I>&gt;&gt;<i> and a class &quot;fluidInlineEdit&quot;.
+</I>&gt;<i>
+</I>&gt;<i> Another hole in the documentation... We don't really explain the various
+</I>&gt;<i> parts of markup that the InlineEdit component is interested in, and how they
+</I>&gt;<i> relate to each other, and which &#160;parts are required and which are optional.
+</I>&gt;<i>
+</I>&gt;<i> What is the basic markup that you want to make editable? If you provide a
+</I>&gt;<i> snippet, I can clarify which bits will need to have some kind of id or class
+</I>&gt;<i> on them.
+</I>&gt;<i>
+</I>&gt;<i> But basically:
+</I>&gt;<i> Yes, what you've described should work: On the container of each editable
+</I>&gt;<i> text, you could attach an id or a class, and use that id or class to
+</I>&gt;<i> identify the first parameter to fluid.inlineEdit() (see comment A below for
+</I>&gt;<i> more).
+</I>&gt;<i>
+</I>&gt;&gt;<i> 2) I use jquery to get all the thing elements and then call (where
+</I>&gt;&gt;<i> thingElement is my componentContainer which holds the text to be
+</I>&gt;&gt;<i> edited):
+</I>&gt;&gt;<i> fluid.inlineEdit(thingElement, {
+</I>&gt;&gt;<i> &#160; useTooltip : true,
+</I>&gt;&gt;<i> &#160; tooltipDelay : 500,
+</I>&gt;&gt;<i> &#160; listeners: {
+</I>&gt;&gt;<i> &#160; &#160; &#160;onFinishEdit: saveThing
+</I>&gt;&gt;<i> &#160; }
+</I>&gt;&gt;<i> });
+</I>&gt;<i>
+</I>&gt;<i> This is basically right, but with a few tweaks.
+</I>&gt;<i>
+</I>&gt;<i> A) You don't need to &quot;use jQuery to get all the thing elements&quot; yourself.
+</I>&gt;<i> The first parameter to fluid.inlineEdit() can be a jQuery object, but it
+</I>&gt;<i> could alternatively be a selector (e.g. &quot;#some-thing_date_111&quot;) or a DOM
+</I>&gt;<i> element. If you don't pass a jQuery object, the component will create one
+</I>&gt;<i> for you.
+</I>&gt;<i>
+</I>&gt;<i> B) If you have multiple things that you would like to have configured as
+</I>&gt;<i> inline-editable in the same fashion, there is a convenience method that will
+</I>&gt;<i> do all of them for you in one go:
+</I>&gt;<i>
+</I>&gt;<i> &#160; &#160;fluid.inlineEdits(editables, options)
+</I>&gt;<i>
+</I>&gt;<i> In this form, the editables parameter is an *array* of the
+</I>&gt;<i> elements/selectors/jQuery objects that you want to be editable. The return
+</I>&gt;<i> value will be an *array* of the InlineEdit components.
+</I>&gt;<i>
+</I>&gt;<i> C) There are two events associated with the 'finish edit': onFinishEdit and
+</I>&gt;<i> afterFinishEdit. The difference between 'on' and 'after' events is *when*
+</I>&gt;<i> they are fired in relation to the thing they are referring to. 'on' events
+</I>&gt;<i> fire *before* the action in question actually happens, and 'after' events
+</I>&gt;<i> are fire *after*. In your case, since you want to trigger a save, you should
+</I>&gt;<i> use the 'afterFinishEdit' event. The 'on' event is more suitable for
+</I>&gt;<i> validation-type handlers that might want to actually prevent the action from
+</I>&gt;<i> happening. In fact, in this particular case, the 'onFinishEdit' is fired
+</I>&gt;<i> before the new value is even stored in the model, so if you save then, you
+</I>&gt;<i> wouldn't be saving the new value.
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;&gt;<i> 3) I get the id from the viewNode and do the save in my saveThing
+</I>&gt;&gt;<i> function.
+</I>&gt;<i>
+</I>&gt;<i> You do not need to access the element to retrieve the new value. Your
+</I>&gt;<i> afterFinishEdit event handler, saveThing(), will be passed four parameters:
+</I>&gt;<i> newValue, oldValue, editNode, viewNode. (This is described in the Supported
+</I>&gt;<i> Events section of the API documentation.) You can simply save the newValue,
+</I>&gt;<i> if you like.
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> I hope this helps. Please keep the questions coming!
+</I>&gt;<i>
+</I>&gt;<i> --
+</I>&gt;<i> Anastasia Cheetham &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">a.cheetham at utoronto.ca</A>
+</I>&gt;<i> Software Designer, Fluid Project &#160; &#160;<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+</I>&gt;<i> Adaptive Technology Resource Centre / University of Toronto
+</I>&gt;<i>
+</I>&gt;<i>
+</I>
+
+
+-- 
+Aaron Zeckoski (azeckoski (at) vt.edu)
+Senior Research Engineer - CARET - University of Cambridge
+<A HREF="https://twitter.com/azeckoski">https://twitter.com/azeckoski</A> - <A HREF="http://www.linkedin.com/in/azeckoski">http://www.linkedin.com/in/azeckoski</A>
+<A HREF="http://aaronz-sakai.blogspot.com/">http://aaronz-sakai.blogspot.com/</A> - <A HREF="http://tinyurl.com/azprofile">http://tinyurl.com/azprofile</A>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="004974.html">Inline Edit Samples?
+</A></li>
+	<LI>Next message: <A HREF="004966.html">HTML accessibility best practices?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4978">[ date ]</a>
+              <a href="thread.html#4978">[ thread ]</a>
+              <a href="subject.html#4978">[ subject ]</a>
+              <a href="author.html#4978">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

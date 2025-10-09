@@ -1,0 +1,169 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Response to your last code review and FLUID-3116, FLUID-3117
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Response%20to%20your%20last%20code%20review%20and%20FLUID-3116%2C%20FLUID-3117&In-Reply-To=%3C4A8DA5F4.8000502%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005038.html">
+   <LINK REL="Next"  HREF="005097.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Response to your last code review and FLUID-3116, FLUID-3117</H1>
+    <B>Laurel A. Williams</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Response%20to%20your%20last%20code%20review%20and%20FLUID-3116%2C%20FLUID-3117&In-Reply-To=%3C4A8DA5F4.8000502%40utoronto.ca%3E"
+       TITLE="Response to your last code review and FLUID-3116, FLUID-3117">laurel.williams at utoronto.ca
+       </A><BR>
+    <I>Thu Aug 20 19:37:24 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005038.html">reminder that I'm hoping for a code reveiw
+</A></li>
+        <LI>Next message: <A HREF="005097.html">Response to your last code review and FLUID-3116, FLUID-3117
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5092">[ date ]</a>
+              <a href="thread.html#5092">[ thread ]</a>
+              <a href="subject.html#5092">[ subject ]</a>
+              <a href="author.html#5092">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Justin et al.
+
+Thanks for your compliments and your prompt response to my request for 
+review. I addressed your first two email points in the two jira's listed 
+in the subject line and have checked in those changes.
+
+
+I think you have a good point about the test data in builder.js but we 
+should discuss it further - Michelle and I also chatted about this data 
+structure, so it is worth bringing this question to her attention as well.
+
+As I'm sure you recall, the aim of the customBuild component is to to 
+populate the custom build page from the live data from the 
+build.properties file. For the demo that we've created, we provide two 
+ways to populate the page. The first technique provides the data via a 
+hard coded data structure 
+fluid.customBuild.demo.completeFluidInfusionData (which I guess is only 
+complete today and will likely change considerably over time). The 
+second technique provides the data live via the build properties file.
+
+You can see code to use the two different techniques in CustomBuild.html 
+and will recall that we have been commenting out the specific 
+builderInit lines depending on which technique we want to use - the 
+stand alone data structure works well for testing without dealing with 
+any of the php code.
+
+&lt;snip&gt;
+//to use test data use the following
+           builderInit(&quot;#customBuild&quot;, 
+fluid.customBuild.demo.completeFluidInfusionData);
+          
+//to use data from infusion json files use the following
+//           builderInit(&quot;#customBuild&quot;, fluid.customBuild.dependencies);
+&lt;/snip&gt;
+
+As I was working with the tests, I noted that we reproduced the exact 
+same data in the tests. I refactored to use only one copy of the data, 
+but perhaps it was a case of &quot;premature optimization&quot;.
+
+Note though, since this is a piece of demo code, the 
+fluid.customBuild.demo.completeFluidInfusionData data does not need to 
+change - it could stay the same even as infusion expands, since the data 
+for the 'live customBuilder' will always come from the build.properties 
+file and not from this data structure. However, I'm thinking that people 
+will be tempted to change the data as the real infusion expands, in 
+which case they will have to change the tests to reflect those 
+changes...and some of the hard coding will be a pain to change.
+
+I did try to address this somewhat by providing some constants for the 
+indexes of the specific modules in the data which you wrote tests 
+around. In customBuild-tests.js you can find:
+
+        var INLINE_EDIT_INDEX = 7;
+        var PAGER_INDEX = 8;
+        var PROGRESS_INDEX = 9;
+        var REORDERER_INDEX = 10;
+        var UIOPTIONS_INDEX = 12;
+
+So, I think that outlines all of the details around this data 
+structure...what do you think...should it simply be duplicated in both 
+the tests and the demo to prevent people from breaking the tests 
+inadvertently? I'm not convinced, but honestly don't think it is 
+critical one way or the other.
+
+Laurel
+
+Justin wrote:
+&gt;<i> Hello,
+</I>&gt;<i>
+</I>&gt;<i> I've looked over some of your commits, please see my comments below.
+</I>&gt;<i>
+</I>&gt;<i> customBuild.js
+</I>&gt;<i> ============
+</I>&gt;<i>
+</I>&gt;<i>     * the code for checkElementArray and unCheckElementArray seem to
+</I>&gt;<i>       be very similar. You could probably abstract that out into a
+</I>&gt;<i>       general function that is called with different parameters
+</I>&gt;<i>     * This is one of those things I thought about a while ago, but
+</I>&gt;<i>       forgot about. The onModelChange event should probably be renamed
+</I>&gt;<i>       to afterModelChanged or something like that.
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> customBuild-tests.js
+</I>&gt;<i> ================
+</I>&gt;<i>
+</I>&gt;<i>     * What is the strategy going forward for
+</I>&gt;<i>       fluid.customBuild.demo.completeFluidInfusionData. It probably
+</I>&gt;<i>       shouldn't pull data in from builder.js but have some test data
+</I>&gt;<i>       within the tests directory, or will this be pulling in some live
+</I>&gt;<i>       data in the future.
+</I>&gt;<i>     * Depending on the above, you may want to look into not having the
+</I>&gt;<i>       module indexes hardcoded for your tests.
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> It's looking good. Hope the feedback helps.
+</I>&gt;<i>
+</I>&gt;<i> - Justin
+</I>&gt;<i>
+</I>&gt;<i>
+</I>-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20090820/1596304b/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20090820/1596304b/attachment.html</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: laurel_williams.vcf
+Type: text/x-vcard
+Size: 269 bytes
+Desc: not available
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20090820/1596304b/attachment.vcf">http://fluidproject.org/pipermail/fluid-work/attachments/20090820/1596304b/attachment.vcf</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005038.html">reminder that I'm hoping for a code reveiw
+</A></li>
+	<LI>Next message: <A HREF="005097.html">Response to your last code review and FLUID-3116, FLUID-3117
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5092">[ date ]</a>
+              <a href="thread.html#5092">[ thread ]</a>
+              <a href="subject.html#5092">[ subject ]</a>
+              <a href="author.html#5092">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

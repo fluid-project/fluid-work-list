@@ -1,0 +1,218 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> More about XML-to-JSON
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20More%20about%20XML-to-JSON&In-Reply-To=%3C1245366623.4a3ac95f16848%40mail.caret.cam.ac.uk%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="004682.html">
+   <LINK REL="Next"  HREF="004680.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>More about XML-to-JSON</H1>
+    <B>antranig at caret.cam.ac.uk</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20More%20about%20XML-to-JSON&In-Reply-To=%3C1245366623.4a3ac95f16848%40mail.caret.cam.ac.uk%3E"
+       TITLE="More about XML-to-JSON">antranig at caret.cam.ac.uk
+       </A><BR>
+    <I>Thu Jun 18 23:10:23 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="004682.html">More about XML-to-JSON
+</A></li>
+        <LI>Next message: <A HREF="004680.html">modification to build.xml
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4689">[ date ]</a>
+              <a href="thread.html#4689">[ thread ]</a>
+              <a href="subject.html#4689">[ subject ]</a>
+              <a href="author.html#4689">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi there David - thanks for bringing this parser to our attention. I have
+added it to my general set of benchmarks as &quot;parseYusuke&quot;.
+<A HREF="https://source.fluidproject.org/svn/sandbox/engage-sketches/trunk/src/html/mapping.html">https://source.fluidproject.org/svn/sandbox/engage-sketches/trunk/src/html/mapping.html</A>
+Other than the anomalously quick result on Opera, the timings are general inline
+with my &quot;parseDOM&quot; method which uses a very similar strategy. On FF2 there is a
+speedup of perhaps 10% over &quot;parseDom&quot; but on FF3 I see no
+significant difference.
+This method isn't terribly interesting to us since it relies on a browser
+DOM for parsing, and it is most likely that our document conversion will
+be done on a standalone system.
+In general when doing timings you should take care to perform more iterations
+than 1, in order to stamp out variation and also average over garbage
+collection costs which can be irregular. There is some excellent discussion
+on John Resig's blog here:
+<A HREF="http://ejohn.org/blog/javascript-benchmark-quality/">http://ejohn.org/blog/javascript-benchmark-quality/</A>
+
+In general a test which takes less than a couple of seconds to run will be
+so subject to error that the results will be arguable.
+There are particular issues in Windows machines, with respect to clock
+granularity - Resig also discusses these on another blog posting.
+
+Cheers,
+Antranig.
+
+Quoting David Trelles &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">davetrey at gmail.com</A>&gt;:
+
+&gt;<i> I just want to share with you some performance tests with JKL parser (
+</I>&gt;<i> <A HREF="http://www.kawa.net/works/js/jkl/parsexml-e.html">http://www.kawa.net/works/js/jkl/parsexml-e.html</A>). It does the same as the
+</I>&gt;<i> others xml-to-json parsers. But I think is quite interesting, though. I've
+</I>&gt;<i> just converted McCord xml data into json object.
+</I>&gt;<i> Here you have some interesting links I've looking on Internet that you may
+</I>&gt;<i> find interesting:
+</I>&gt;<i>
+</I>&gt;<i> <A HREF="http://www.thomasfrank.se/xml_to_json.html">http://www.thomasfrank.se/xml_to_json.html</A> (already tested by Antranig).
+</I>&gt;<i>
+</I>&gt;<i> <A HREF="http://www.xml.com/pub/a/2006/05/31/converting-between-xml-and-json.html">http://www.xml.com/pub/a/2006/05/31/converting-between-xml-and-json.html</A>
+</I>&gt;<i>
+</I>&gt;<i> <A HREF="http://www.kawa.net/works/js/jkl/parsexml-e.html">http://www.kawa.net/works/js/jkl/parsexml-e.html</A>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> Here are my results:
+</I>&gt;<i>
+</I>&gt;<i> PERFORMANCE TESTS. XML TO JSON (using JKL).
+</I>&gt;<i>
+</I>&gt;<i> Local test (Using Wamp Server)
+</I>&gt;<i>
+</I>&gt;<i> Internet Explorer 7 (32bits)
+</I>&gt;<i>
+</I>&gt;<i> Headdress.xml | used time: 69ms
+</I>&gt;<i> Cartoon.xml | used time: 13 ms
+</I>&gt;<i> Photograph.xml | used time: 9 ms
+</I>&gt;<i> Snuffbox.xml | used time: 19 ms
+</I>&gt;<i> Total time conversion (4 xml docs): 110 ms
+</I>&gt;<i>
+</I>&gt;<i> ------------------------------------------
+</I>&gt;<i> ------------------------------------------
+</I>&gt;<i>
+</I>&gt;<i> FF3
+</I>&gt;<i>
+</I>&gt;<i> Headdress.xml | used time: 31ms
+</I>&gt;<i> Cartoon.xml | used time: 15 ms
+</I>&gt;<i> Photograph.xml | used time: 13 ms
+</I>&gt;<i> Snuffbox.xml | used time: 20 ms
+</I>&gt;<i> Total time conversion (4 xml docs): 79 ms
+</I>&gt;<i>
+</I>&gt;<i> -------------------------------------------
+</I>&gt;<i> -------------------------------------------
+</I>&gt;<i>
+</I>&gt;<i> Opera 9.64
+</I>&gt;<i>
+</I>&gt;<i> Headdress.xml | used time: 3ms
+</I>&gt;<i> Cartoon.xml | used time: 5 ms
+</I>&gt;<i> Photograph.xml | used time: 4 ms
+</I>&gt;<i> Snuffbox.xml | used time: 6 ms
+</I>&gt;<i> Total time conversion (4 xml docs): 18 ms
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> ------------------------------------------
+</I>&gt;<i> ------------------------------------------
+</I>&gt;<i> ------------------------------------------
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> Wireless Connection (3Mb/sec)
+</I>&gt;<i>
+</I>&gt;<i> Internet Explorer 7 (64bits)
+</I>&gt;<i>
+</I>&gt;<i> Headdress.xml | used time: 184ms
+</I>&gt;<i> Cartoon.xml | used time: 129 ms
+</I>&gt;<i> Photograph.xml | used time: 106 ms
+</I>&gt;<i> Snuffbox.xml | used time: 164 ms
+</I>&gt;<i> Total time conversion (4 xml docs): 583 ms
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> ------------------------------------------
+</I>&gt;<i> ------------------------------------------
+</I>&gt;<i>
+</I>&gt;<i> Opera 9.64
+</I>&gt;<i>
+</I>&gt;<i> Headdress.xml | used time: 113ms
+</I>&gt;<i> Cartoon.xml | used time: 164 ms
+</I>&gt;<i> Photograph.xml | used time: 89 ms
+</I>&gt;<i> Snuffbox.xml | used time: 137 ms
+</I>&gt;<i> Total time conversion (4 xml docs): 503 ms
+</I>&gt;<i>
+</I>&gt;<i> ------------------------------------------
+</I>&gt;<i> ------------------------------------------
+</I>&gt;<i>
+</I>&gt;<i> FF3
+</I>&gt;<i>
+</I>&gt;<i> Headdress.xml | used time: 249ms
+</I>&gt;<i> Cartoon.xml | used time: 536 ms
+</I>&gt;<i> Photograph.xml | used time: 169 ms
+</I>&gt;<i> Snuffbox.xml | used time: 1192 ms
+</I>&gt;<i> Total time conversion (4 xml docs): 2146 ms
+</I>&gt;<i>
+</I>&gt;<i> ------------------------------------------
+</I>&gt;<i> ------------------------------------------
+</I>&gt;<i> ------------------------------------------
+</I>&gt;<i>
+</I>&gt;<i> Perfomance tests. Second test. (30Mb/sec)
+</I>&gt;<i>
+</I>&gt;<i> FF3
+</I>&gt;<i>
+</I>&gt;<i> Headdress.xml | used time: 194ms
+</I>&gt;<i> Cartoon.xml | used time: 181 ms
+</I>&gt;<i> Photograph.xml | used time: 163 ms
+</I>&gt;<i> Snuffbox.xml | used time: 185 ms
+</I>&gt;<i> Total time conversion (4 xml docs): 723 ms
+</I>&gt;<i>
+</I>&gt;<i> --------------------------------------------
+</I>&gt;<i> --------------------------------------------
+</I>&gt;<i>
+</I>&gt;<i> Opera 9.64
+</I>&gt;<i>
+</I>&gt;<i> Headdress.xml | used time: 102ms
+</I>&gt;<i> Cartoon.xml | used time: 122 ms
+</I>&gt;<i> Photograph.xml | used time: 84 ms
+</I>&gt;<i> Snuffbox.xml | used time: 120 ms
+</I>&gt;<i> Total time conversion (4 xml docs): 428 ms
+</I>&gt;<i>
+</I>&gt;<i> ---------------------------------------------
+</I>&gt;<i> ---------------------------------------------
+</I>&gt;<i>
+</I>&gt;<i> Internet Explorer 7 (32bits)
+</I>&gt;<i>
+</I>&gt;<i> Headdress.xml | used time: 115ms
+</I>&gt;<i> Cartoon.xml | used time: 100 ms
+</I>&gt;<i> Photograph.xml | used time: 83 ms
+</I>&gt;<i> Snuffbox.xml | used time: 138 ms
+</I>&gt;<i> Total time conversion (4 xml docs): 437 ms
+</I>&gt;<i>
+</I>
+
+
+
+----------------------------------------------------------------
+This message was sent using IMP, the Internet Messaging Program.
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="004682.html">More about XML-to-JSON
+</A></li>
+	<LI>Next message: <A HREF="004680.html">modification to build.xml
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4689">[ date ]</a>
+              <a href="thread.html#4689">[ thread ]</a>
+              <a href="subject.html#4689">[ subject ]</a>
+              <a href="author.html#4689">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

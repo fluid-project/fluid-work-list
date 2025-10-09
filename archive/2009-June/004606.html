@@ -1,0 +1,125 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> IoC Speculations
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20IoC%20Speculations&In-Reply-To=%3C6EA2E626-52CB-4679-9FD2-95B8F53FAC3C%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="004558.html">
+   <LINK REL="Next"  HREF="004608.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>IoC Speculations</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20IoC%20Speculations&In-Reply-To=%3C6EA2E626-52CB-4679-9FD2-95B8F53FAC3C%40utoronto.ca%3E"
+       TITLE="IoC Speculations">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Sat Jun  6 22:08:43 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="004558.html">IoC Speculations
+</A></li>
+        <LI>Next message: <A HREF="004608.html">IoC Speculations
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4606">[ date ]</a>
+              <a href="thread.html#4606">[ thread ]</a>
+              <a href="subject.html#4606">[ subject ]</a>
+              <a href="author.html#4606">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hey,
+
+On 1-Jun-09, at 9:30 AM, <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">antranig at caret.cam.ac.uk</A> wrote:
+
+&gt;<i> I have created a small page where I have written up some of our recent
+</I>&gt;<i> discussions on the need/mechanism for IoC within our framework -
+</I>&gt;<i>
+</I>&gt;<i> <A HREF="http://wiki.fluidproject.org/display/fluid/IoC+Speculations">http://wiki.fluidproject.org/display/fluid/IoC+Speculations</A>
+</I>
+This looks really good. A slightly goofy but highly informative  
+document. ;)
+
+Here's my attempt to summarize it for those who haven't had a chance  
+to take an in-depth look:
+
+Inversion of control is a key technique for ensuring that Infusion  
+components can be wired up in a very loosely-coupled way, allowing  
+them to be adapted and configured easily. We've had a simple form of  
+IoC in Infusion since 0.5, but have found that it's not sufficient for  
+managing more complex interactions between components. In particular,  
+declaring a dependency is essentially unidirectional--parent to  
+child-- so code needs to be changed every time a child requires a new  
+dependency from its parent.
+
+We're proposing adding a more sophisticated IoC container to the  
+Infusion framework, but one that uniquely doesn't take away our users'  
+ability simply instantiate components in the familiar way. They can  
+still just invoke a component's creator function, and don't need to be  
+aware of the container's existence unless they want to be.  
+Dependencies will be declared on a per-context basis, using  
+&quot;constructor-style&quot; injection. Each component simply declares the  
+things it needs in given context, and components can be configured  
+differently depending on the type of their parent.
+
+All considered, this approach should simplify our code and improve our  
+ability to offer super-flexible components. This new IoC container  
+will also serve as the basis for a much more sophisticated approach to  
+progressive enhancement and customization with UI Options. We can add  
+it in while still preserving backwards compatibility, too.
+
+A couple of questions/comments for you, Antranig:
+
+  * Do we need to qualify properties with &quot;that,&quot; or can it simply be  
+assumed? Where else could a subcomponent pull dependencies from,  
+except from its parent? So for example, your code here:
+
+fluid.demands(&quot;fluid.pager&quot;, &quot;fluid.pager.renderedPageList&quot;,
+        [&quot;that.container&quot;, &quot;that.events&quot;, &quot;that.pagerBar.options&quot;,  
+fluid.COMPONENT_OPTIONS, &quot;that.options.strings&quot;);
+
+  * As far as naming goes, my vote is to call the dependency registrar  
+fluid.dependencies() or fluid.wiring()
+
+  * As it stands now, components need to specifically support  
+decorators, and the signature for all decorators is fixed. This  
+approach seems to provide us with a totally general system for  
+component decorators. Is that right?
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="004558.html">IoC Speculations
+</A></li>
+	<LI>Next message: <A HREF="004608.html">IoC Speculations
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4606">[ date ]</a>
+              <a href="thread.html#4606">[ thread ]</a>
+              <a href="subject.html#4606">[ subject ]</a>
+              <a href="author.html#4606">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

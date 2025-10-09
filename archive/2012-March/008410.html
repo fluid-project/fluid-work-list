@@ -1,0 +1,118 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Video player - Control video width/height
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Video%20player%20-%20Control%20video%20width/height&In-Reply-To=%3CB74E1349-5A03-428D-97B4-31AF08C2FE6E%40ocad.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008409.html">
+   <LINK REL="Next"  HREF="008411.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Video player - Control video width/height</H1>
+    <B>Li, Cindy</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Video%20player%20-%20Control%20video%20width/height&In-Reply-To=%3CB74E1349-5A03-428D-97B4-31AF08C2FE6E%40ocad.ca%3E"
+       TITLE="Video player - Control video width/height">cli at ocadu.ca
+       </A><BR>
+    <I>Thu Mar  1 21:10:33 UTC 2012</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008409.html">Video player - Control video width/height
+</A></li>
+        <LI>Next message: <A HREF="008411.html">Video player - Control video width/height
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8410">[ date ]</a>
+              <a href="thread.html#8410">[ thread ]</a>
+              <a href="subject.html#8410">[ subject ]</a>
+              <a href="author.html#8410">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Johnny,
+
+You brought up a very good point.
+
+While I was working on enlarging the videos using CSS. I noticed that with html5 &lt;video&gt; tag and non-html5 &lt;object&gt; tag for video playing, the &quot;width&quot; and &quot;height&quot; are tag attributes, rather than the styling property that can be directly controlled via CSS. The work-around is to place the &lt;video&gt; into a wrapper div, adjust the wrapper div's width/height meanwhile on the video itself, use &quot;width: 100%, height: 100%&quot; to stretch the video to fit the dimensions of the wrapper. By doing so purely in CSS (method 1), the video's auto-ratio-adjusting feature is no longer in use, the implementors have to take the video aspect ratios into account and provide proper width and height on wrapper div.
+
+Method 2 is simpler in this extend since the ratio would be programmatically calculated.
+
+If we decided on method 1, a good how-to documentation is certainly needed.
+
+Another reason for method 2?! :)
+
+Cindy
+
+On 2012-03-01, at 12:36 PM, Johnny Taylor wrote:
+
+Cindy,
+
+My first instinct follows the logic of your first point; less is better. So I'd say number two. However, in the past, I've had issues with browsers implementing a consistent height's on video's (which could very well have been related to any number of things, the browser, Vimeo, or even WordPress, I suppose, I didn't have time to find out) when one isn't provided. How reliable are browsers at keeping correct aspect ratios with video?
+
+Johnny
+
+On 2012-03-01, at 12:21 PM, Li, Cindy wrote:
+
+Hi,
+
+We currently have 2 different opinions on how the implementors control the video width/height:
+
+1. Via CSS. The video player scripts don't do anything. Instead, leave it to implementors to set the width or height via CSS. The advantage of using css power is quite obvious: 1. less code leads to less bugs; 2. more flexibility.
+
+2. The video player component provides an API:
+
+fluid.videoPlayer(&quot;.videoPlayer&quot;, {
+    video: {
+        width: 900,
+        height: 800,
+        &#8230;.
+    }
+});
+
+With 2, The implementors provides only a width or a height, the browser takes care of video ratio. The width and height could be all provided but not preferable since the video ratio is not maintained in that case. With API, the implementors can easily specify what they want at writing the initialization of the video player without the worry to look after CSS.
+
+Your thoughts please.
+
+Thanks.
+
+Cindy
+_______________________________________________________
+fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>&lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>&gt;
+To unsubscribe, change settings or access archives,
+see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120301/5cf8f4e6/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120301/5cf8f4e6/attachment.html</A>&gt;
+</PRE>
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008409.html">Video player - Control video width/height
+</A></li>
+	<LI>Next message: <A HREF="008411.html">Video player - Control video width/height
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8410">[ date ]</a>
+              <a href="thread.html#8410">[ thread ]</a>
+              <a href="subject.html#8410">[ subject ]</a>
+              <a href="author.html#8410">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

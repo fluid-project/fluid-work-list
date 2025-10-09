@@ -1,0 +1,150 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Engage 0.1: significant refactoring of Engage handlers
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Engage%200.1%3A%20significant%20refactoring%20of%20Engage%20handlers&In-Reply-To=%3C067FCD6B-CBC9-4243-BDA1-CD5DDF0A3CF7%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005359.html">
+   <LINK REL="Next"  HREF="005356.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Engage 0.1: significant refactoring of Engage handlers</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Engage%200.1%3A%20significant%20refactoring%20of%20Engage%20handlers&In-Reply-To=%3C067FCD6B-CBC9-4243-BDA1-CD5DDF0A3CF7%40gmail.com%3E"
+       TITLE="Engage 0.1: significant refactoring of Engage handlers">obara.justin at gmail.com
+       </A><BR>
+    <I>Tue Oct  6 17:00:24 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005359.html">Engage 0.1: significant refactoring of Engage handlers
+</A></li>
+        <LI>Next message: <A HREF="005356.html">JIRA &gt; FLUID-3225
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5360">[ date ]</a>
+              <a href="thread.html#5360">[ thread ]</a>
+              <a href="subject.html#5360">[ subject ]</a>
+              <a href="author.html#5360">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>I think all of those arguments are compelling enough to warrant its  
+inclusion on the bug parade for engage.
+
+I'll add it on now
+
+- Justin
+On 6-Oct-09, at 12:32 PM, Antranig Basman wrote:
+
+&gt;<i> Hi there - yes, I also strongly support the comission of these files  
+</I>&gt;<i> under ENGAGE-107. The original designer of Kettle left the framework  
+</I>&gt;<i> in rather an incomplete state - in particular, no clear model was  
+</I>&gt;<i> established for modularity of applications - since only one  
+</I>&gt;<i> application was written :)
+</I>&gt;<i> Without these changes it will be impossible to host more than one  
+</I>&gt;<i> application at a time without falling back to non-portable  
+</I>&gt;<i> infrastructure.
+</I>&gt;<i>
+</I>&gt;<i> Cheers,
+</I>&gt;<i> A.
+</I>&gt;<i>
+</I>&gt;<i> Yura Zenevich wrote:
+</I>&gt;<i> &gt; Hey Colin,
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; I looked at the patches and the utility functions look great, this  
+</I>&gt;<i> is exactly the commonality that the javascript webapps were lacking.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; Yura
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; On Mon, Oct 5, 2009 at 8:50 PM, Colin Clark  
+</I>&gt;<i> &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">colinbdclark at gmail.com</A>&gt; wrote:
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt;     Hey all,
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt;     Over the past few days I've been delving more into Kettle's  
+</I>&gt;<i> current implementation, chatting about it with Antranig and  
+</I>&gt;<i> Michelle, and learning more about URL routing and application  
+</I>&gt;<i> structure in particular. As it becomes clearer, I've been  
+</I>&gt;<i> refactoring Engage's code and architecture to better suit Kettle- 
+</I>&gt;<i> based deployment.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt;     Here's a JIRA ticket with some details:
+</I>&gt;<i> &gt;     <A HREF="http://issues.fluidproject.org/browse/ENGAGE-107">http://issues.fluidproject.org/browse/ENGAGE-107</A>
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt;     In short, Kettle is design to have a single &quot;front controller&quot;  
+</I>&gt;<i> servlet registered in web.xml, and a single Application per webapp.  
+</I>&gt;<i> As we've got it set up currently, there's a separate Application and  
+</I>&gt;<i> servlet registration for each service within the system. So we've  
+</I>&gt;<i> got apps and servlets for Artifact View, Browse, and their  
+</I>&gt;<i> respective data feeds.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt;     This causes a fair bit of extra duplication within the code,  
+</I>&gt;<i> and has caused problems with mounting these services at sane URLs.  
+</I>&gt;<i> As a result, I've modified the current code so that there is a  
+</I>&gt;<i> single Application (located in EngageApp.js) and a single associated  
+</I>&gt;<i> servlet registration in web.xml.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt;     Then, I wrote some very simple pseudo-framework code to  
+</I>&gt;<i> initialize services by invoking registered init functions from the  
+</I>&gt;<i> Engage app's configuration file. The EngageApp is also responsible  
+</I>&gt;<i> for loading shared resources once.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt;     I've written a couple of low-level utility functions,  
+</I>&gt;<i> mountHandler() and mountAcceptor() to make URL routing a little bit  
+</I>&gt;<i> easier. I expect all of these to be removed from end-user code as we  
+</I>&gt;<i> start to build up a more resource-oriented abstraction for carving  
+</I>&gt;<i> up the URL space and registering handlers for particular resources  
+</I>&gt;<i> and representations of them. But this will do the trick for Engage  
+</I>&gt;<i> 0.1.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt;     This particular issue isn't on the Engage 0.1 Bug Parade, but  
+</I>&gt;<i> it addresses the root cause of many of the issues that are on bug  
+</I>&gt;<i> parade. Since I can't commit against non-parade issues, I've  
+</I>&gt;<i> attached a couple of patches that show my progress. I've got  
+</I>&gt;<i> Artifact View and its associated data feed working nicely, and  
+</I>&gt;<i> Browse is close.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt;     <A HREF="http://issues.fluidproject.org/secure/ManageAttachments.jspa?id=13582">http://issues.fluidproject.org/secure/ManageAttachments.jspa?id=13582</A>
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt;     I'd love feedback and suggestions on this work. Given that  
+</I>&gt;<i> it's so fundamental and coming along so well, do you think it's  
+</I>&gt;<i> worth considering for inclusion on the Engage 0.1 bug parade?
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt;     Colin
+</I>&gt;<i> &gt;
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005359.html">Engage 0.1: significant refactoring of Engage handlers
+</A></li>
+	<LI>Next message: <A HREF="005356.html">JIRA &gt; FLUID-3225
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5360">[ date ]</a>
+              <a href="thread.html#5360">[ thread ]</a>
+              <a href="subject.html#5360">[ subject ]</a>
+              <a href="author.html#5360">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

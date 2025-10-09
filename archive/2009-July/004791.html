@@ -1,0 +1,128 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> FLUID-2936
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-2936&In-Reply-To=%3Cfa55c07a0907091250r401bcf15vf115843e23e2c2e6%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="004789.html">
+   <LINK REL="Next"  HREF="004792.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>FLUID-2936</H1>
+    <B>Alison Benjamin</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-2936&In-Reply-To=%3Cfa55c07a0907091250r401bcf15vf115843e23e2c2e6%40mail.gmail.com%3E"
+       TITLE="FLUID-2936">alison.benjamin at gmail.com
+       </A><BR>
+    <I>Thu Jul  9 19:50:56 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="004789.html">[Decapod] Upcoming prototype testing - looking for volunteers!
+</A></li>
+        <LI>Next message: <A HREF="004792.html">FLUID-2936
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4791">[ date ]</a>
+              <a href="thread.html#4791">[ thread ]</a>
+              <a href="subject.html#4791">[ subject ]</a>
+              <a href="author.html#4791">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi,
+
+This is a patch Colin and I have put together to address
+<A HREF="http://issues.fluidproject.org/browse/FLUID-2936">http://issues.fluidproject.org/browse/FLUID-2936</A>
+
+This improves the indications a JAWS user will get about progress. It
+doesn't solve the problem of the user needing an indication of when progress
+is done. We suspect this problem lies with JAWS. Testing with another screen
+reader like orca, which also has ARIA support, could help isolate the
+issue...
+
+Thanks,
+Alison
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20090709/713066cb/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20090709/713066cb/attachment.html</A>&gt;
+-------------- next part --------------
+Index: webapp/components/progress/js/Progress.js
+===================================================================
+--- webapp/components/progress/js/Progress.js	(revision 7545)
++++ webapp/components/progress/js/Progress.js	(working copy)
+@@ -84,11 +84,10 @@
+     };
+         
+     var initARIA = function (ariaElement) {
++		// aria-live and aria-busy are not necessary
+         ariaElement.attr(&quot;role&quot;, &quot;progressbar&quot;);
+         ariaElement.attr(&quot;aria-valuemin&quot;, &quot;0&quot;);
+         ariaElement.attr(&quot;aria-valuemax&quot;, &quot;100&quot;);
+-        ariaElement.attr(&quot;aria-live&quot;, &quot;assertive&quot;);
+-        ariaElement.attr(&quot;aria-busy&quot;, &quot;false&quot;);
+         ariaElement.attr(&quot;aria-valuenow&quot;, &quot;0&quot;);
+         ariaElement.attr(&quot;aria-valuetext&quot;, &quot;&quot;);
+     };
+@@ -98,10 +97,10 @@
+         that.ariaElement.attr(&quot;aria-busy&quot;, busy);
+         that.ariaElement.attr(&quot;aria-valuenow&quot;, percent);    
+         if (busy) {
+-            var busyString = fluid.stringTemplate(that.options.ariaBusyText, {percentComplete : percent});                  
++            var busyString = fluid.stringTemplate(that.options.ariaBusyText, {percentComplete : percent});           
+             that.ariaElement.attr(&quot;aria-valuetext&quot;, busyString);
+         } else if (percent === 100) {
+-            that.ariaElement.attr(&quot;aria-valuetext&quot;, that.options.ariaDoneText);
++            that.ariaElement.attr(&quot;aria-valuetext&quot;, that.options.ariaDoneText); // we suspect there is an issue with JAWS not providing a &quot;Progress is complete&quot; message to the user.
+         }
+     };
+         
+Index: webapp/standalone-demos/progress/js/progress-sample.js
+===================================================================
+--- webapp/standalone-demos/progress/js/progress-sample.js	(revision 7332)
++++ webapp/standalone-demos/progress/js/progress-sample.js	(working copy)
+@@ -49,14 +49,14 @@
+                 anIllusionOfProgress(aProgress, percent, steps);
+             });
+         } else {
+-            myProgress.hide(2000);
++           // myProgress.hide(2000);
+         }
+         
+     };
+     
+     var bindButtonHandlers = function () {
+         $(&quot;#showButton&quot;).click(function () {
+-            anIllusionOfProgress(myProgress, 0, 20);
++            anIllusionOfProgress(myProgress, 0, 200);
+             $(&quot;#showButton&quot;).blur();
+         });   
+     };
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="004789.html">[Decapod] Upcoming prototype testing - looking for volunteers!
+</A></li>
+	<LI>Next message: <A HREF="004792.html">FLUID-2936
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4791">[ date ]</a>
+              <a href="thread.html#4791">[ thread ]</a>
+              <a href="subject.html#4791">[ subject ]</a>
+              <a href="author.html#4791">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

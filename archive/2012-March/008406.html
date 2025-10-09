@@ -1,0 +1,103 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Media panel integration ready for assessment
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Media%20panel%20integration%20ready%20for%20assessment&In-Reply-To=%3C4F4F54FE.9090401%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   
+   <LINK REL="Next"  HREF="008407.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Media panel integration ready for assessment</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Media%20panel%20integration%20ready%20for%20assessment&In-Reply-To=%3C4F4F54FE.9090401%40colorado.edu%3E"
+       TITLE="Media panel integration ready for assessment">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Thu Mar  1 10:52:46 UTC 2012</I>
+    <P><UL>
+        
+        <LI>Next message: <A HREF="008407.html">Media panel integration ready for assessment
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8406">[ date ]</a>
+              <a href="thread.html#8406">[ thread ]</a>
+              <a href="subject.html#8406">[ subject ]</a>
+              <a href="author.html#8406">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>I've pushed to my branch (amb26/demo-integration-sketch) a seemingly working version of our media panel 
+integration... it correctly broadcasts events relating to volume, language and transcript settings.
+
+<A HREF="https://github.com/amb26/videoPlayer/tree/demo-integration-sketch">https://github.com/amb26/videoPlayer/tree/demo-integration-sketch</A>
+
+There has been significant rewriting of the logic of the related parts of the video player, mostly 
+simplifying them. In particular, all updates to the video volume are handled directly through the model, 
+which seems to have been set up to be shared across all subcomponents in any case. &quot;Backwash protection&quot; 
+avoiding infinite loops between reads and writes of the volume state by UI components is helped by some 
+utility functions, which right now are in VideoPlayer_controllers.js, but will be shortly pushed out into 
+the core framework -
+
+fluid.hasChangeSource - assesses whether a change event came from a particular source
+fluid.addSourceGuardedListener - adds a change listener that only fires for changes not from a source
+fluid.fireSourcedChange - fires a change event with a particular source noted.
+
+This kind of scheme should be our preferred one for various other kinds of updates, removing the need for 
+dedicated named events relating to each kind of update (which, after all, was the purpose of the 
+ChangeApplier in the first place). In future, we will be also able to separate the models sent to different 
+components in a set, by means of something like the &quot;relay&quot; system which is currently used to connect 
+UIOptions with VideoPlayer. These will all find their way into the framework relatively soon with some 
+suitable declarative syntax - in the meantime the utilities are free to use.
+
+
+I took the opportunity to knock off a number of other very annoying bugs - for example toolbar 4. &quot;selecting 
+the already select option does not hide the menu for transcripts and captions&quot;, various superfluous code was 
+removed from the MenuBar to enable this
+
+&quot;volume slider needs a background - too easy to have it disappear when trying to change the volume&quot; and
+&quot;volume slider should be above scrubbing handle&quot; set by CSS rules on &quot;.fl-videoPlayer-volumeControl&quot;
+
+&quot;multiple quick hovers cause ghosting of appearance/disappearance of controls&quot; fixed by appropriate use of 
+jQuery.stop()
+
+I've only given this branch light testing so far - in particular, I haven't tested captions or keyboard-a11y 
+very much and so may have missed a few facilities during simplification work. Please take a look and supply 
+fixes/comments - more tomorrow, assuming no bigger problems, I'll next turn to &quot;mute should move the volume 
+slider to the bottom and sliding the volume to the bottom change the icon to mute&quot; as well as ensuring that 
+the MyInfusion.js can be produced by means of some reasonable kind of framework build. It depends on two 
+fixes for which there are currently pull requests as well as various other changes to UIOptions and 
+ChangeApplier utility functions.
+
+Antranig
+
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	
+	<LI>Next message: <A HREF="008407.html">Media panel integration ready for assessment
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8406">[ date ]</a>
+              <a href="thread.html#8406">[ thread ]</a>
+              <a href="subject.html#8406">[ subject ]</a>
+              <a href="author.html#8406">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

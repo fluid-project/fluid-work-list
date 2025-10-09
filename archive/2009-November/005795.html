@@ -1,0 +1,91 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Bug Parade Component Review
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Bug%20Parade%20Component%20Review&In-Reply-To=%3C1EB24E3B-86A4-4E5F-B6D5-2207B79DEB81%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005804.html">
+   <LINK REL="Next"  HREF="005800.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Bug Parade Component Review</H1>
+    <B>Michelle</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Bug%20Parade%20Component%20Review&In-Reply-To=%3C1EB24E3B-86A4-4E5F-B6D5-2207B79DEB81%40utoronto.ca%3E"
+       TITLE="Bug Parade Component Review">michelle.dsouza at utoronto.ca
+       </A><BR>
+    <I>Tue Nov 24 22:10:06 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005804.html">Rendering Headings Issue
+</A></li>
+        <LI>Next message: <A HREF="005800.html">Bug Parade Component Review
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5795">[ date ]</a>
+              <a href="thread.html#5795">[ thread ]</a>
+              <a href="subject.html#5795">[ subject ]</a>
+              <a href="author.html#5795">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Joan,
+
+I've taken a quick look at the bug parade component. I need to spend a little more time with it before I can give you some more in depth feedback. Here are a few starting points that you could knock off quickly in the mean time. 
+
+1. I think you've left some testing code behind in the parade.html file such as the afterRender listener and the 'inlineRichTextEditSetup' whose contents should just be in 'demo.initInlineEdit'. 
+
+2. You don't need to use fluid.wrap to wrap your selector when creating a component. The call to 'fluid.initView' will find the container for you.
+
+3. The 'go' function has a couple of problems. It is not in a namespace which in the javascript world means that it is in the global namespace. It is also being bound to the button in the html tag. It's better to add click handlers to a button in an init block instead of mixing javascript code in html. It seems to me in this case that the button would be something of interest to the component. I would add it to the selectors for the component and bind the click handler in the component creator function. 
+
+4. We generally try to create our components so that they 'work' to some degree when simply loaded from the file system. This helps to involve more people in the component development process - for example there is no reason to require a back end for someone who is working on look and feel for a page. It looks like you've got some demo data in the component so perhaps when loaded from the file system you can use demo data instead of doing an actual search.
+
+5. Use jslint.com to check your javascript. I generally select 'good parts', 'assume a browser' and deselect 'one var per function'. We tried to create a list of things to select in the wiki but jsLint is continually evolving and improving so that list may be a little out of date. Some of the things that jsLint will tell you will be minor like whitespace issues. These are nice to follow just so that everything is consistent in the repository. Note that Crockford's convention (which we follow) is to use 4 spaces instead of tabs. You can configure eclipse to do that automatically. Other problems that jsLint will point out seem minor but can result in cross browser bugs. For example trailing commas in object literals will throw errors in IE. I recommend that you take a look at Crockford's 'Good Parts' book or watch his javascript videos because he points out lots of interesting and useful details about the language. 
+
+Hope this is useful,
+
+Michelle
+
+
+
+
+
+------------------------------------------------------
+Michelle D'Souza
+Software Developer, Fluid Project
+Adaptive Technology Resource Centre
+University of Toronto
+
+
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005804.html">Rendering Headings Issue
+</A></li>
+	<LI>Next message: <A HREF="005800.html">Bug Parade Component Review
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5795">[ date ]</a>
+              <a href="thread.html#5795">[ thread ]</a>
+              <a href="subject.html#5795">[ subject ]</a>
+              <a href="author.html#5795">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

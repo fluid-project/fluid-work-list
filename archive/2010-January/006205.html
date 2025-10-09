@@ -1,0 +1,132 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Sketching out the successor	to	fluid.engage.renderUtils.createRendererFunction()
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Sketching%20out%20the%20successor%0A%09to%09fluid.engage.renderUtils.createRendererFunction%28%29&In-Reply-To=%3C4B5F4101.7060601%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="006199.html">
+   <LINK REL="Next"  HREF="006200.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Sketching out the successor	to	fluid.engage.renderUtils.createRendererFunction()</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Sketching%20out%20the%20successor%0A%09to%09fluid.engage.renderUtils.createRendererFunction%28%29&In-Reply-To=%3C4B5F4101.7060601%40colorado.edu%3E"
+       TITLE="Sketching out the successor	to	fluid.engage.renderUtils.createRendererFunction()">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Tue Jan 26 19:22:41 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="006199.html">Sketching out the successor to	fluid.engage.renderUtils.createRendererFunction()
+</A></li>
+        <LI>Next message: <A HREF="006200.html">kiosk UI meeting?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6205">[ date ]</a>
+              <a href="thread.html#6205">[ thread ]</a>
+              <a href="subject.html#6205">[ subject ]</a>
+              <a href="author.html#6205">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>On 26/01/2010 11:11, Colin Clark wrote:
+&gt;<i> Hi all,
+</I>&gt;<i>
+</I>&gt;<i> Justin and chatted today about the big picture view for his very helpful createRendererFunction() utility in Engage. This picks up from a conversation that Michelle, Antranig, and I had during the framework sprint in Boulder back in November.
+</I>&gt;<i>
+</I>&gt;<i> In short, createRendererFunction() is intended so significantly simplify the process of using the Renderer by automatically generating cutpoints from a list of DOM Binder selectors. A pattern of use has been emerging in many of the components that use it:
+</I>&gt;<i>
+</I>&gt;<i> fluid.engage.myComponent = function (container, options) {
+</I>&gt;<i>     var that = fluid.initView(...);
+</I>&gt;<i>
+</I>&gt;<i>     that.render = fluid.engage.renderUtils.createRenderFunction(container, that.options.selectors, {
+</I>&gt;<i>        selectorsToIgnore: [&quot;foo&quot;, &quot;bar&quot;],
+</I>&gt;<i>        repeatedSelectors: [&quot;bazes&quot;]
+</I>&gt;<i>     });
+</I>&gt;<i> };
+</I>&gt;<i>
+</I>&gt;<i> It seems pretty clear that this is functionality we could offer free to users as part of Infusion's own initView(). Here are some sketches of what it might look like, to stimulate discussion. Antranig and Michelle, feel free to jump in if I'm missing any details from our &quot;Egg And I&quot; conversation. I'll use the Navigation List as an example.
+</I>&gt;<i>
+</I>&gt;<i> 1. Define a new special location in the options that house renderer-specific selectors. The standard &quot;selectors&quot; object would be used for selectors that aren't needed for rendering the initial view. We'll also need some kind of notation to identify repeating selectors.
+</I>&gt;<i>
+</I>&gt;<i> selectors: {
+</I>&gt;<i>      gridToggle: &quot;.flc-navigationList-gridToggle&quot;,
+</I>&gt;<i>      linkContainer: &quot;.flc-navigationList-linkContainer&quot;
+</I>&gt;<i> },
+</I>&gt;<i>
+</I>&gt;<i> rendererSelectors: {
+</I>&gt;<i>      listItems: { // This is a fairly awkward notation for repeating selectors; suggestions for alternatives?
+</I>&gt;<i>          selector: , &quot;.flc-navigationList-listItem&quot;
+</I>&gt;<i>          repeat: true
+</I>&gt;<i>     },
+</I>&gt;<i>     image: &quot;.flc-navigationList-image&quot;,
+</I>&gt;<i>     title: &quot;.flc-navigationList-title&quot;,
+</I>&gt;<i>     description: &quot;.flc-navigationList-desc&quot;
+</I>&gt;<i> }
+</I>
+Yes, it is pretty awkward. One option might be to allow substructure 
+within the &quot;selectors&quot; block - this would also retain the existing 
+top-level options structure - perhaps something like:
+
+selectors: {
+    gridToggle: &quot;.flc-navigationList-gridToggle&quot;,
+    linkContainer: &quot;.flc-navigationList-linkContainer&quot;,
+    renderer: {
+      image: &quot;.flc-navigationList-image&quot;,
+      title: &quot;.flc-navigationList-title&quot;,
+      description: &quot;.flc-navigationList-desc&quot;
+      },
+    repeatedRenderer: {
+       listItems: &quot;.flc-navigationList-listItem&quot;
+       }
+    }
+
+I should note that with respect to yesterday's work on 
+makeProtoExpander, colons are no longer required when used as the key/ID 
+of a repeating set in the component tree. They are, however, still 
+required when parsing the markup template, which is a rather harder 
+problem to solve.
+
+&gt;<i> 2. We'd need to modify fluid.initView() to merge the &quot;selectors&quot; and &quot;rendererSelectors&quot; into a unified DOM Binder. There's one catch here--some selectors may not correctly match after rendering. For example, the description element in Navigation List won't be rendered if it's not present in the model. We'd need to implement some kind of selector-rewriting algorithm to make this work ideally.
+</I>
+Yes, that's right, but to clarify, I don't think we would visibly 
+rewrite the selector - we would just fix up the DOM binder so that it 
+knew how to continue to find the &quot;same nodes&quot; after the markup is 
+rewritten. People should not expect to just randomly reach into a 
+&quot;selectors&quot; block and operate the selectors by themselves.
+
+&gt;<i> 3. If rendererSelectors is present, attach a render() function to the components (perhaps along with some way to customize the Renderer options as well).
+</I>&gt;<i>
+</I>&gt;<i> Thoughts?
+</I>&gt;<i>
+</I>&gt;<i> Colin
+</I>
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="006199.html">Sketching out the successor to	fluid.engage.renderUtils.createRendererFunction()
+</A></li>
+	<LI>Next message: <A HREF="006200.html">kiosk UI meeting?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6205">[ date ]</a>
+              <a href="thread.html#6205">[ thread ]</a>
+              <a href="subject.html#6205">[ subject ]</a>
+              <a href="author.html#6205">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

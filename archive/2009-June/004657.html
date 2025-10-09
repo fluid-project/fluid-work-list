@@ -1,0 +1,146 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> aria roles and marking up important content
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20aria%20roles%20and%20marking%20up%20important%20content&In-Reply-To=%3C2B938A27BB91494EA4223733C3DA13FC2D6E493643%40ARBOREXCH01.UTORARBOR.UTORAD.Utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="004652.html">
+   <LINK REL="Next"  HREF="004659.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>aria roles and marking up important content</H1>
+    <B>Jacob Farber</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20aria%20roles%20and%20marking%20up%20important%20content&In-Reply-To=%3C2B938A27BB91494EA4223733C3DA13FC2D6E493643%40ARBOREXCH01.UTORARBOR.UTORAD.Utoronto.ca%3E"
+       TITLE="aria roles and marking up important content">jacob.farber at utoronto.ca
+       </A><BR>
+    <I>Tue Jun 16 13:17:55 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="004652.html">aria roles and marking up important content
+</A></li>
+        <LI>Next message: <A HREF="004659.html">aria roles and marking up important content
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4657">[ date ]</a>
+              <a href="thread.html#4657">[ thread ]</a>
+              <a href="subject.html#4657">[ subject ]</a>
+              <a href="author.html#4657">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Thanks very much for this Clayton, it seems more and more like piggybacking on ARIA or semantic class names seems a likely route for this scenario.
+Im wondering if we were to roll with ARIA, would we really need to conflict with other people's usage of it (assuming they are using it in the first place)? Could we not look towards their usage of ARIA as THE pattern we should base filtering on? It might not be as straightforward as a hunting down a single ARIA role, but it seems like that's what we would want to do - if someone took the time to use ARIA as best they could, couldn't we just roll with that?
+
+I hope I'm not misunderstanding anything.
+Jacob
+
+From: Clayton H Lewis [mailto:<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">Clayton.Lewis at Colorado.EDU</A>]
+Sent: Monday, June 15, 2009 11:24 PM
+To: heidi hazelton; Jacob Farber; Fluid Work
+Subject: aria roles and marking up important content
+
+there's an approach that's been hiding in plain sight (from me, anyway)
+
+among the ARIA roles are &quot;main&quot; and &quot;complementary&quot;
+they are intended to do what we want, marking the more and less central content in a page
+
+only one thing in a doc is supposed to be tagged &quot;main&quot;, so that's not very flexible
+but lots of things can be tagged &quot;complementary&quot;
+
+since roles are attributes that CSS can select on, it is easy to style out anything tagged &quot;complementary&quot;
+
+this very simple example page shows this:
+
+&lt;html&gt;
+&lt;head&gt;
+            &lt;title&gt;Role Styling Test&lt;/title&gt;
+            &lt;style type=&quot;text/css&quot;&gt;
+                        div[role=&quot;complementary&quot;] {display:none}
+            &lt;/style&gt;
+
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div role=&quot;complementary&quot;&gt;
+This is secondary text.
+&lt;/div&gt;
+&lt;div&gt;
+This is important text.
+&lt;/div&gt;
+&lt;div role=&quot;complementary&quot;&gt;
+This is secondary text.
+&lt;/div&gt;
+&lt;div&gt;
+This is secondary text not marked &quot;complementary&quot;.
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+A drawback to using &quot;complementary&quot; in this way would be that if we were dealing with content someone else had tagged for ARIA, say with a screen reader in mind, they'd be using &quot;complementary&quot; differently, that is, NOT to mean &quot;don't show this on an iPhone&quot;. so we'd have to mess with their tags. We can use RDFa to coin our own role tags that no-one else would use, as in this example page:
+
+&lt;html&gt;
+&lt;head&gt;
+            &lt;title&gt;Role Styling Test&lt;/title&gt;
+            &lt;style type=&quot;text/css&quot;&gt;
+                        div[property=&quot;fe:complementary&quot;] {display:none}
+            &lt;/style&gt;
+
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div role=&quot;complementary&quot;&gt;
+This is secondary text marked with the ARIA &quot;complementary&quot; tag. It's visible in this version.
+&lt;/div&gt;
+&lt;div&gt;
+This is important text.
+&lt;/div&gt;
+&lt;div&gt;
+There follows some text marked with our very own &quot;fe:complementary&quot; property. It should be invisible.
+&lt;div property=&quot;fe:complementary&quot;&gt;
+This is secondary text marked &quot;fe:complementary&quot;.
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+
+
+Clayton Lewis
+Professor of Computer Science
+Scientist in Residence, Coleman Institute for Cognitive Disabilities
+University of Colorado
+<A HREF="http://www.cs.colorado.edu/~clayton">http://www.cs.colorado.edu/~clayton</A>
+
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20090616/1b3472b8/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20090616/1b3472b8/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="004652.html">aria roles and marking up important content
+</A></li>
+	<LI>Next message: <A HREF="004659.html">aria roles and marking up important content
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4657">[ date ]</a>
+              <a href="thread.html#4657">[ thread ]</a>
+              <a href="subject.html#4657">[ subject ]</a>
+              <a href="author.html#4657">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

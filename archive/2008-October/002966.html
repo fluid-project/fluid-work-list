@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Rich text inline editing
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Rich%20text%20inline%20editing&In-Reply-To=%3C8E7DF193-1B6A-4F7B-AA25-0993C00FB350%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002965.html">
+   <LINK REL="Next"  HREF="002967.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Rich text inline editing</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Rich%20text%20inline%20editing&In-Reply-To=%3C8E7DF193-1B6A-4F7B-AA25-0993C00FB350%40utoronto.ca%3E"
+       TITLE="Rich text inline editing">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Mon Oct 20 20:11:35 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002965.html">RASCAL ftp transport migrating to http
+</A></li>
+        <LI>Next message: <A HREF="002967.html">Rich text inline editing
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2966">[ date ]</a>
+              <a href="thread.html#2966">[ thread ]</a>
+              <a href="subject.html#2966">[ subject ]</a>
+              <a href="author.html#2966">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hey all,
+
+Recently, I've heard a lot of interest in the prospect of using  
+Fluid's Inline Edit component with a rich text editor. So far, it's a  
+feature we've done some preliminary design work for, but not something  
+we've looked at in depth or implemented yet.
+
+I wanted to explore how well Inline Edit's current architecture would  
+support this use case. In the end, it was really easy to get it  
+working, and only involved minor changes to the code. Here are the  
+things I did:
+
+1. I wrote a simple new TinyMCE plugin for jQuery. The existing one  
+was quite broken.
+2. I created some HTML markup for my inline rich text editor,  
+consisting of a textarea and save/cancel buttons.
+3. I used my TinyMCE jQuery plugin to unobtrusively turn this textarea  
+into a rich text editor.
+4. I added a public cancel() method to InlineEdit.js, and bound it to  
+my Cancel button
+5. I refactored any code in InlineEdit that assumed we were working  
+with plain text and plain old &lt;input&gt; tags. This code now lives in  
+separate methods for getting/setting values on both the view and the  
+edit elements.
+6. I wrote two lines of TinyMCE-specific code to correctly get/set  
+values from it.
+
+That's it. They key is Inline Edit's flexibility with markup, and  
+making sure that any assumptions can be overridden for different  
+contexts. To make this code cleaner, we may eventually want to break  
+Inline Edit up into separate views responsible for handling different  
+types of content and editors.
+
+While I think it's too early to release the whole thing as a fully- 
+supported option for Inline Edit, I think the underlying changes to  
+the component are useful. I've posted a patch with an example of this  
+code, and I'd appreciate it if others in the community could take a  
+look and let me know what you think. In particular, check out:
+
+isEditing()
+cancel()
+setValueOnEditField()
+getValueForEditField()
+setValueOnViewText()
+getValueOnViewText()
+
+Apologies for the hard-coded paths in the patch. Has anyone else  
+figured out how to get Eclipse to create a diff that uses relative  
+paths?
+
+Thanks,
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002965.html">RASCAL ftp transport migrating to http
+</A></li>
+	<LI>Next message: <A HREF="002967.html">Rich text inline editing
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2966">[ date ]</a>
+              <a href="thread.html#2966">[ thread ]</a>
+              <a href="subject.html#2966">[ subject ]</a>
+              <a href="author.html#2966">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

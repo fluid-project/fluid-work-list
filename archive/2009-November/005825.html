@@ -1,0 +1,151 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Renderer decorators, component listeners
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Renderer%20decorators%2C%20component%20listeners&In-Reply-To=%3C4B10A354.4080303%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005819.html">
+   <LINK REL="Next"  HREF="005827.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Renderer decorators, component listeners</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Renderer%20decorators%2C%20component%20listeners&In-Reply-To=%3C4B10A354.4080303%40colorado.edu%3E"
+       TITLE="Renderer decorators, component listeners">Antranig.Basman at colorado.edu
+       </A><BR>
+    <I>Sat Nov 28 04:13:08 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005819.html">Renderer decorators, component listeners
+</A></li>
+        <LI>Next message: <A HREF="005827.html">Renderer decorators, component listeners
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5825">[ date ]</a>
+              <a href="thread.html#5825">[ thread ]</a>
+              <a href="subject.html#5825">[ subject ]</a>
+              <a href="author.html#5825">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi there Boyan... I had a look over the code in SVN but the workflow 
+seems a bit confused... firstly there seem to be attempts to instantiate 
+a reorderer both from outside the rendering loop and then as a decorator 
+from inside the tree. The reorderer written at top level binds to the 
+markup before it is rendered... and so instantiates a reorderer which 
+only binds to one element. I tried exchanging the order of rendering and 
+the reorderer decorator, and this produced an example which seemed to 
+work. However, you seem to have written a decorator *INSIDE* the 
+fluid.transform call - which actually instantiates four separate 
+reorderers where I assume only one is required. Perhaps there is an 
+indentation problem in the file? I notice that the file Capture.js 
+contains a mixture of tab and space characters which generally makes for 
+problems when interpreting, at least to humans - unfortunately this is 
+notoriously difficult to fix within Eclipse since the various Javascript 
+editors have various conventions for how to control whitespace - but see 
+if you can somehow manage to find the correct options to select spaces 
+only for you.
+
+Really only ONE fluid.reorderImages decorator should be supplied, so it 
+should be written outside the transform loop - but since it is happy to 
+bind at a higher level than any node which is actually rendered, there 
+is really not an architectural problem simply instantiating the 
+reorderer as a separate activity to rendering - the best version I 
+produced from your code commented out the decorator entirely, and 
+exchanged the order of the calls to &quot;render&quot; and the initSubcomponents 
+call. This instantiates a single reorderer which seems to work correctly.
+
+In terms of your &quot;returnedOptions&quot; question, this is a method of making 
+configuration more declarative by returning options from a subcomponent 
+to a top-level component - the alternative to this is to issue standard 
+function calls, say, to register listeners in code rather than in 
+configuration. In Fluid we are generally attempting to move as much 
+infrastructure into configuration as possible as opposed to writing code 
+- but we generally admit that the &quot;returnedOptions&quot; scheme is not an 
+ideal design and will be amongst the several things which will be 
+superseded by the new IoC system in the new release - so I would not 
+invest too much effort in trying to understand it :)
+
+&quot;bindHandlers&quot; is a not terribly official convention for part of a 
+component's workflow that involves attaching listeners to DOM elements. 
+I think part of your confusion between &quot;returnedOptions&quot; and 
+&quot;bindHandlers&quot; comes from not distinguishing between &quot;Fluid events&quot; and 
+&quot;DOM events&quot;. &quot;returnedOptions&quot; is a scheme which is primarily useful 
+for getting handlers registered to Fluid events - Fluid events exist 
+primarily at the model level (M of MVC) and are do not in general 
+interact with the DOM. Whereas &quot;bindHandlers&quot; is typically used for 
+registering listeners to the DOM (V of MVC).
+
+There is a good guide to &quot;Events&quot; (Fluid Events) on the &quot;Framework 
+Concepts&quot; page on the wiki:
+
+<A HREF="http://wiki.fluidproject.org/display/fluid/Framework+Concepts">http://wiki.fluidproject.org/display/fluid/Framework+Concepts</A>
+
+Let me know if this resolved the issues you are having and answered your 
+questions,
+Cheers,
+A.
+
+Boyan Sheytanov wrote:
+&gt;<i> Hi Michelle!
+</I>&gt;<i> 
+</I>&gt;<i> I've moved the code from thumbBrowser to Capture and all of a sudden
+</I>&gt;<i> it stopped working! The markup is rendered correctly but the image
+</I>&gt;<i> reorderer does not work. I've added a fluid decorator to the component
+</I>&gt;<i> tree just as I did in thumbBrowser. Still, it doesn't seem to work,
+</I>&gt;<i> while the same code in the thumbBrowser works. I think I'm hitting an
+</I>&gt;<i> obvious blocker that I cannot see because of looking at the same code
+</I>&gt;<i> over and over again. Will you please have a look? I've commited the
+</I>&gt;<i> code in the repository:
+</I>&gt;<i> <A HREF="http://source.fluidproject.org/svn/scratchpad/decapod/components/capture/js/Capture.js">http://source.fluidproject.org/svn/scratchpad/decapod/components/capture/js/Capture.js</A>
+</I>&gt;<i> 
+</I>&gt;<i> Another topic I'm uncertain about is the bindHandlers method (in the
+</I>&gt;<i> same Capture.js file). I saw something similar in another component
+</I>&gt;<i> and tried to reuse it, but am not sure what exactly the
+</I>&gt;<i> that.returnedOptions statement is about and why it does the job. An
+</I>&gt;<i> explanation on this would be quite helpful. Suggestion for a better
+</I>&gt;<i> way for implementing the same functionality is welcome (now there are
+</I>&gt;<i> no meaningful handlers bound, but if you write alert(&quot;it works&quot;), it
+</I>&gt;<i> works :)).
+</I>&gt;<i> 
+</I>&gt;<i> Any help will be appreciated.
+</I>&gt;<i> 
+</I>&gt;<i> Greetings,
+</I>&gt;<i> 
+</I>&gt;<i> Boyan
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005819.html">Renderer decorators, component listeners
+</A></li>
+	<LI>Next message: <A HREF="005827.html">Renderer decorators, component listeners
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5825">[ date ]</a>
+              <a href="thread.html#5825">[ thread ]</a>
+              <a href="subject.html#5825">[ subject ]</a>
+              <a href="author.html#5825">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

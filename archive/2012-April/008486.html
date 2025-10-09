@@ -1,0 +1,193 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Dummy Site
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Dummy%20Site&In-Reply-To=%3C4F810DFE.7030800%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008483.html">
+   <LINK REL="Next"  HREF="008487.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Dummy Site</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Dummy%20Site&In-Reply-To=%3C4F810DFE.7030800%40colorado.edu%3E"
+       TITLE="Dummy Site">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Sun Apr  8 04:03:10 UTC 2012</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008483.html">Updating the framework to jQuery 1.7.2 and jQuery UI 1.8.18
+</A></li>
+        <LI>Next message: <A HREF="008487.html">FLUID-4692 Sentinelization fix
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8486">[ date ]</a>
+              <a href="thread.html#8486">[ thread ]</a>
+              <a href="subject.html#8486">[ subject ]</a>
+              <a href="author.html#8486">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Nick - the reason for this is that you have additional nodes which match the module selector &quot;zone&quot; 
+inside the #layout-wrapper - in particular at line 55 in your header you have
+
+     &lt;div id=&quot;header&quot;&gt;
+         &lt;div class=&quot;zone zone-header&quot;&gt;&lt;h1 id=&quot;branding&quot;&gt;&lt;a href=&quot;./&quot;&gt;Test&lt;/a&gt;&lt;/h1&gt;&lt;/div&gt;
+     &lt;/div&gt;
+
+On 07/04/2012 16:01, Nicholas Mayne wrote:
+&gt;<i> It happened in a demo, the orchard chaps caught me offline and nick named it Balistic Widgets :)
+</I>&gt;<i>
+</I>&gt;<i> Another wierd behaviour... in orchard-portlets.js within the demo I sent you, try changing
+</I>&gt;<i>
+</I>&gt;<i> fluid.reorderLayout(&quot;#layout-tripel&quot;, {
+</I>&gt;<i>              selectors: {
+</I>&gt;<i>                  columns: &quot;.zone&quot;,
+</I>&gt;<i>                  modules: &quot;.widget&quot;,
+</I>&gt;<i>                  grabHandle: &quot;header&quot;
+</I>&gt;<i>              },
+</I>&gt;<i>
+</I>&gt;<i> To
+</I>&gt;<i>
+</I>&gt;<i> fluid.reorderLayout(&quot;#layout-wrapper&quot;, {
+</I>&gt;<i>              selectors: {
+</I>&gt;<i>                  columns: &quot;.zone&quot;,
+</I>&gt;<i>                  modules: &quot;.widget&quot;,
+</I>&gt;<i>                  grabHandle: &quot;header&quot;
+</I>&gt;<i>              },
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> What happens is that the widgets alway focus on the first zone, but the information reported back from Fluid
+</I>&gt;<i> says there are 7 zones...
+</I>&gt;<i>
+</I>&gt;<i> I will log this one for you too. I have tried to add extra info to current jira tickets if I find anything
+</I>&gt;<i> relevant.
+</I>&gt;<i>
+</I>&gt;<i> Cheers, Nick
+</I>&gt;<i>
+</I>&gt;<i> On Sat, Apr 7, 2012 at 9:59 PM, Antranig Basman &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">antranig.basman at colorado.edu</A>
+</I>&gt;<i> &lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">antranig.basman at colorado.edu</A>&gt;&gt; wrote:
+</I>&gt;<i>
+</I>&gt;<i>     I saw it in Firefox 11 myself as well, when I was using the back-version of jQuery UI
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>     On 07/04/2012 08:05, Nicholas Mayne wrote:
+</I>&gt;<i>
+</I>&gt;<i>         I found the problem with the sticky widets... Its Firefox 12 causing the issues, It seems that there
+</I>&gt;<i>         is a
+</I>&gt;<i>         problem with Firefox 12 and one of the jQuery UI javascript files.
+</I>&gt;<i>
+</I>&gt;<i>         So all good :) Thanks Nick
+</I>&gt;<i>
+</I>&gt;<i>         On Fri, Apr 6, 2012 at 10:23 PM, Nicholas Mayne &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jetski5822 at gmail.com</A> &lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jetski5822 at gmail.com</A>&gt;
+</I>&gt;<i>         &lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jetski5822 at gmail.com</A> &lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jetski5822 at gmail.com</A>&gt;&gt;&gt; wrote:
+</I>&gt;<i>
+</I>&gt;<i>             Hey Antranig,
+</I>&gt;<i>
+</I>&gt;<i>             You were right, the three problems were solved with upgrading jQueryUI to 1.8.18 and merging  the
+</I>&gt;<i>             additional branch in.
+</I>&gt;<i>
+</I>&gt;<i>             However, when dragging a widget around, the widget will not release when you release the
+</I>&gt;<i>         mouse... I have
+</I>&gt;<i>             again attached a demo site for you too see.
+</I>&gt;<i>
+</I>&gt;<i>             Let me know what oyu think.
+</I>&gt;<i>
+</I>&gt;<i>             Cheers, Nick
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>             On Fri, Apr 6, 2012 at 4:21 PM, Nicholas Mayne &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jetski5822 at gmail.com</A>
+</I>&gt;<i>         &lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jetski5822 at gmail.com</A>&gt; &lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jetski5822 at gmail.com</A> &lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jetski5822 at gmail.com</A>&gt;&gt;&gt; wrote:
+</I>&gt;<i>
+</I>&gt;<i>                 Hey there Antranig, I thought I was using jQuery UI 1.8.18!! lol I just looked and im on
+</I>&gt;<i>         1.8.16 so I
+</I>&gt;<i>                 have raised a bug with the Orchard team to upgrade them
+</I>&gt;<i>         (<A HREF="http://orchard.codeplex.com/__workitem/18612">http://orchard.codeplex.com/__workitem/18612</A> &lt;<A HREF="http://orchard.codeplex.com/workitem/18612">http://orchard.codeplex.com/workitem/18612</A>&gt;)
+</I>&gt;<i>
+</I>&gt;<i>                 I have merge the two change sets and all looks good bar the Jquery UI stuff!! Will let you
+</I>&gt;<i>         know if I
+</I>&gt;<i>                 have any more issues :)
+</I>&gt;<i>
+</I>&gt;<i>                 Thanks again for you help so far.
+</I>&gt;<i>
+</I>&gt;<i>                 Nick
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>                 On Fri, Apr 6, 2012 at 3:20 PM, Antranig Basman &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">antranig.basman at colorado.edu</A>
+</I>&gt;<i>         &lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">antranig.basman at colorado.edu</A>&gt;
+</I>&gt;<i>         &lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">antranig.basman at __colorado.edu</A> &lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">antranig.basman at colorado.edu</A>&gt;&gt;&gt; wrote:
+</I>&gt;<i>
+</I>&gt;<i>                     On 06/04/2012 06:35, Nicholas Mayne wrote:
+</I>&gt;<i>
+</I>&gt;<i>                         Hey Bosmon
+</I>&gt;<i>
+</I>&gt;<i>                         Thanks for looking in to these JS issues im having
+</I>&gt;<i>
+</I>&gt;<i>                         I have noticed a few things which I will log as issues on Jira for ya.
+</I>&gt;<i>
+</I>&gt;<i>                         1. It seems like the double flicker is back in your latest branch
+</I>&gt;<i>                         (<A HREF="https://github.com/amb26/____infusion/tree/FLUID-4684">https://github.com/amb26/____infusion/tree/FLUID-4684</A>
+</I>&gt;<i>         &lt;<A HREF="https://github.com/amb26/__infusion/tree/FLUID-4684">https://github.com/amb26/__infusion/tree/FLUID-4684</A>&gt;
+</I>&gt;<i>         &lt;<A HREF="https://github.com/amb26/__infusion/tree/FLUID-4684">https://github.com/amb26/__infusion/tree/FLUID-4684</A>
+</I>&gt;<i>         &lt;<A HREF="https://github.com/amb26/infusion/tree/FLUID-4684">https://github.com/amb26/infusion/tree/FLUID-4684</A>&gt;&gt;) - I think this is because you have made
+</I>&gt;<i>
+</I>&gt;<i>                         the tinymce
+</I>&gt;<i>                         changes to a separate branch. Shall I take those changes as well to stop double flicker?
+</I>&gt;<i>                         2. Tooltips cause content to disappear
+</I>&gt;<i>                         3. It looks like the Layout Reorderer still forces back to the first column
+</I>&gt;<i>
+</I>&gt;<i>                         I have attached all my code in a dummy site within the zip for you to take a look at
+</I>&gt;<i>         as jira
+</I>&gt;<i>                         tickets can be
+</I>&gt;<i>                         a little vague.
+</I>&gt;<i>
+</I>&gt;<i>                         Let me know what you think.
+</I>&gt;<i>
+</I>&gt;<i>                         Cheers, Nick
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>                     Hi there Nick - looks like you haven't updated to the latest jQuery UI, 1.8.18, as I
+</I>&gt;<i>         suggested
+</I>&gt;<i>                     in my mail - do this and you should see that those issues (2 + 3) should go away. For 1,
+</I>&gt;<i>         yes,
+</I>&gt;<i>                     you will need to merge the branches together... I guess I should start to make a &quot;NickMayne&quot;
+</I>&gt;<i>                     branch myself, but perhaps you will like to look after it :)
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008483.html">Updating the framework to jQuery 1.7.2 and jQuery UI 1.8.18
+</A></li>
+	<LI>Next message: <A HREF="008487.html">FLUID-4692 Sentinelization fix
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8486">[ date ]</a>
+              <a href="thread.html#8486">[ thread ]</a>
+              <a href="subject.html#8486">[ subject ]</a>
+              <a href="author.html#8486">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

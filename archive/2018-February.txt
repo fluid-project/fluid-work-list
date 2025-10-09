@@ -1,0 +1,3206 @@
+From obara.justin at gmail.com  Thu Feb  1 17:50:43 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 1 Feb 2018 09:50:43 -0800
+Subject: Icon font building
+In-Reply-To: <CAG0oyYLHSs2d7XB8b_hQ=M1FeNgH=zLjc3uTfBxsaK-tX5BoQw@mail.gmail.com>
+References: <CAG0oyY+bQPDviKcfXZ8f3AupJYdM1dKh0kd5g4Zpm161my2YLw@mail.gmail.com>
+ <CAE9TW9BHNMiQne0Qg3kpQFo8pu4T_Z_j1BG19ny5Yb8fZFN1Bg@mail.gmail.com>
+ <CAG0oyYLHSs2d7XB8b_hQ=M1FeNgH=zLjc3uTfBxsaK-tX5BoQw@mail.gmail.com>
+Message-ID: <CAG0oyY+Ho9N54atnfzW0BjOR33oQpnKPvkS2MW550xe19Grjbg@mail.gmail.com>
+
+Hi Tony,
+
+I was thinking about this more today and I?m not sure it will work in the
+same repo. Basically the issue is that it uses a grunt task to do the font
+generation while relying on fontforge and ttfautohint installed separately
+on the machine. The issue of course is the npm install required and
+bridging across a host and vm. We use grunt for other build tasks that have
+been run on the host machine and probably won?t want to force anyone to
+have to use the vm.
+
+I?m wondering now if we just add something to the Infusion-Icons repo for
+building fonts. We could require that fontforge and ttfautohint are
+installed, or setup a vm option. Any thoughts?
+
+Thanks
+Justin
+
+On January 26, 2018 at 8:13:45 AM, Justin Obara (obara.justin at gmail.com)
+wrote:
+
+Hi Tony,
+
+Thanks for this suggestion. The VM approach seems like a good option. I
+don?t think it will be something that we run that frequently, so the
+overhead of the VM shouldn?t be too much to worry about.
+
+Regarding location, I think I?d prefer having it in the main repo. I feel
+like it will be easier to update the icons if the build process is
+colocated, and it should be fine to version the icons alongside Infusion. I
+suppose if we break Infusion out into a monorepo we could explore
+separating the icons into their own package(s) (there will likely be
+separate fonts for each component that uses icons in order to keep file
+sizes to a minimum). I?m open to other ideas though.
+
+Thanks
+Justin
+
+
+On January 26, 2018 at 3:38:36 AM, Tony Atkins (tony at raisingthefloor.org)
+wrote:
+
+Thanks for the writeup, Justin.
+
+I think the obvious solution here is to use our existing VM infrastructure
+to make it easy to build the font regardless of the host platform.  There
+are fontforge packages for Linux, we just need to have a Vagrant VM that
+installs fontforge as part of its setup steps.  I'd suggest using the Linux
+VM because it's more amenable to using vagrant ssh commands as part of npm
+script definitions.  We could add a vagrant:buildFont script or the like
+that runs the build within the VM.   Just like coverage reports and other
+artefacts created from within the VM, the final icon font would be
+available from the host machine at the end of the build process.
+
+I can't imagine us writing a tool to verify whether an icon looks
+reasonable or not, so manual intervention is still required whatever we
+do.  To assist in the review, we could create a page that displays all
+icons, ideally with something like the UIOptions component so we can test
+high contrast.  I would imagine that whomever is running the build would
+review this, and then we have a decision about how to publish it.
+
+To me, it makes sense to move the icon font to a small repo (or small part
+of a monorepo) and then manually publish a versioned release of the icon
+font.  As we don't want to get in the business of managing constant
+releases, I'd imagine us making use of fluid-publish, and creating dev
+releases to test with work in progress.
+
+I understand this might be a bit of a reach, I could also see us setting up
+additional commands that run against the linux VM we use to test infusion
+itself and leaving it in the main repo.  In that scenario, the font can be
+updated by any commit, and the version is simply pinned to whichever dev or
+standard release other packages pull in.
+
+Happy to discuss here or in a future meeting, if we agreed that the VM
+approach is worth doing somewhere, and then define "somewhere", I'd imagine
+this being a pretty easy thing to set up.
+
+Cheers,
+
+
+Tony
+
+
+
+On 25 January 2018 at 20:35, Justin Obara <obara.justin at gmail.com> wrote:
+
+> Recently we?ve been working on a couple of tasks to add new preferences to
+> the prefs framework: letter-spacing (FLUID-6204
+> <https://issues.fluidproject.org/browse/FLUID-6204>) and syllabification (
+> FLUID-6240 <https://issues.fluidproject.org/browse/FLUID-6240>). For both
+> of these new preferences we?ll need to provide a new icon for the adjuster.
+>
+> Icons for the preferences framework are added using an icon font. The
+> current icon font was pre-generated with the required icons included.
+> However, we found that it was hard to maintain when new icons are needed.
+> To that end, work was done to implement a repository of icons (
+> Infusion-Icons <https://github.com/fluid-project/infusion-icons>) from
+> which we could run a build step to generate the icon font. (see:
+> FLUID-5555 <https://issues.fluidproject.org/browse/FLUID-5555>).
+>
+> As part of my recent work, I?ve been looking at incorporating a build step
+> in Infusion to generate the icon fonts using icons from the Infusion-Icons
+> repo. We?re taking this opportunity to update and unify the icons as well,
+> and along the way have learned a lot about how icons should be constructed.
+> (see: Standard workflow in maintaining and creating icon fonts
+> <https://wiki.fluidproject.org/display/fluid/Standard+workflow+in+maintaining+and+creating+icon+fonts>
+>  and Infusion Icons Visual Style Guide
+> <https://wiki.fluidproject.org/display/fluid/Infusion+Icons+Visual+Style+Guide>).
+> However, it seems that the build system we were hoping for lacks the
+> robustness required for it to be a build step in Infusion.
+>
+> The original hope and expectation was to use grunt-webfont
+> <https://github.com/sapegin/grunt-webfont> and it?s node engine based off
+> of svgicons2svgfont <https://github.com/nfroidure/svgicons2svgfont> to
+> generate the icon font. With much research and trial and error we have yet
+> to be able to produce an acceptable icon font, in particular when complex
+> glyphs are required some of the glyphs become distorted and jumbled. See
+> ?icon output.png? attached for an example of a distorted icon. To
+> experiment with this directly you can run the attached ?size.svg? through
+> http://nfroidure.github.io/svgiconfont/ with ?Font height? set to 512.
+>
+> Fortunately grunt-webfont provides the option to use an alternative
+> engine, fontforge <https://fontforge.github.io/en-US/>  In experimenting
+> with our new icon set, I?ve found that fontforge actually produces a proper
+> icon font. However, there is a trade off. Although fontforge is available
+> for macOS, Linux, and Windows, it is a manual process to install it because
+> it isn?t an NPM module. Unless there is a straightforward way to install
+> the platform specific versions of fontforge as part of the "npm install"
+> for Infusion, I don?t think it is safe to add font generation as a build
+> step. It would be very unfortunate if the icons were broken in a release
+> because the fontforge dependency was missing. (NOTE: It seems that if
+> fontforge is missing it will fall back to using the node engine).
+>
+> Barring any suggestions for ensuring that fontforge is installed, I think
+> we should continue to manually updated the icon font(s) used in Infusion.
+> However, we should start generating the font using the Infusion-Icons repo
+> and grunt-webfont with the fontforge engine. We may also want to commit a codepoints
+> file <https://github.com/sapegin/grunt-webfont#codepointsfile> to the
+> Infusion repo alongside the generated font to help keep track of which
+> icons are included and what codepoint refers to them. I believe this will
+> help make the icon fonts easier to generate, consistent and stable. It?s
+> not quite as convenient as having it part of the Infusion build, but it
+> should mean that the icons are always valid.
+>
+> Let us know what you think.
+>
+> Thanks
+> Justin
+>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180201/e83fb91d/attachment.html>
+
+From obara.justin at gmail.com  Thu Feb  1 21:10:47 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 1 Feb 2018 13:10:47 -0800
+Subject: Icon font building
+In-Reply-To: <CAG0oyY+Ho9N54atnfzW0BjOR33oQpnKPvkS2MW550xe19Grjbg@mail.gmail.com>
+References: <CAG0oyY+bQPDviKcfXZ8f3AupJYdM1dKh0kd5g4Zpm161my2YLw@mail.gmail.com>
+ <CAE9TW9BHNMiQne0Qg3kpQFo8pu4T_Z_j1BG19ny5Yb8fZFN1Bg@mail.gmail.com>
+ <CAG0oyYLHSs2d7XB8b_hQ=M1FeNgH=zLjc3uTfBxsaK-tX5BoQw@mail.gmail.com>
+ <CAG0oyY+Ho9N54atnfzW0BjOR33oQpnKPvkS2MW550xe19Grjbg@mail.gmail.com>
+Message-ID: <CAG0oyYJBPvoHAzmPMoVafiXhuPM816z+-eticLd3-E3g+3vPrw@mail.gmail.com>
+
+I?ve filed a FLUID-6244 <https://issues.fluidproject.org/browse/FLUID-6244> to
+address this, at least as an initial step, by adding a grunt build process
+to the Infusion-Icons <https://github.com/fluid-project/infusion-icons>
+ repo.
+
+Here's the suggestion for the new process:
+
+   - In Infusion-Icons add a grunt task to generate an icon font that
+   includes all of the icons
+   - In Infusion-Icons add a grunt task for building a custom icon font
+   based on a config file
+      - The config file will be versioned in the project's repo (e.g.
+      Infusion), and include the paths to the SVGs to use, and their codepoints
+      - The config file would be able to contain any configuration that is
+      valid for grunt-webfont task
+   - After an icon font is generated, the implementor will need to manually
+   place it in the specific project repo
+
+Example Config:
+{
+    src: [
+        "svg/contrast.svg",
+        "svg/reset-undo-arrow.svg",
+        "svg/line-space-expanded.svg",
+        "svg/line-space-condensed.svg",
+        "svg/line-space.svg"
+    ],
+    options: {
+        font: "custom-icons",
+        codepoints: {
+            "contrast": 0xE005,
+            "reset-undo-arrow": 0xE008,
+            "line-space-expanded": 0xE009,
+            "line-space-condensed": 0xE00a,
+            "line-space": 0xE00b
+        }
+    }
+}
+
+I understand this isn?t the most elegant solution, but I think it will at
+least, in the short term, provide a workable solution that still preserves
+the configuration for generating the icon font and make it easier to see
+which icons are included at which codepoints. As we have time in the
+future, I think we should look for ways to improve this workflow, including
+adding the VM option to remove the need to manually install fontforge and
+ttfautohint.
+
+Thanks
+Justin
+
+On February 1, 2018 at 12:50:44 PM, Justin Obara (obara.justin at gmail.com)
+wrote:
+
+
+Hi Tony,
+
+I was thinking about this more today and I?m not sure it will work in the
+same repo. Basically the issue is that it uses a grunt task to do the font
+generation while relying on fontforge and ttfautohint installed separately
+on the machine. The issue of course is the npm install required and
+bridging across a host and vm. We use grunt for other build tasks that have
+been run on the host machine and probably won?t want to force anyone to
+have to use the vm.
+
+I?m wondering now if we just add something to the Infusion-Icons repo for
+building fonts. We could require that fontforge and ttfautohint are
+installed, or setup a vm option. Any thoughts?
+
+Thanks
+Justin
+
+On January 26, 2018 at 8:13:45 AM, Justin Obara (obara.justin at gmail.com)
+wrote:
+
+Hi Tony,
+
+Thanks for this suggestion. The VM approach seems like a good option. I
+don?t think it will be something that we run that frequently, so the
+overhead of the VM shouldn?t be too much to worry about.
+
+Regarding location, I think I?d prefer having it in the main repo. I feel
+like it will be easier to update the icons if the build process is
+colocated, and it should be fine to version the icons alongside Infusion. I
+suppose if we break Infusion out into a monorepo we could explore
+separating the icons into their own package(s) (there will likely be
+separate fonts for each component that uses icons in order to keep file
+sizes to a minimum). I?m open to other ideas though.
+
+Thanks
+Justin
+
+
+On January 26, 2018 at 3:38:36 AM, Tony Atkins (tony at raisingthefloor.org)
+wrote:
+
+Thanks for the writeup, Justin.
+
+I think the obvious solution here is to use our existing VM infrastructure
+to make it easy to build the font regardless of the host platform.  There
+are fontforge packages for Linux, we just need to have a Vagrant VM that
+installs fontforge as part of its setup steps.  I'd suggest using the Linux
+VM because it's more amenable to using vagrant ssh commands as part of npm
+script definitions.  We could add a vagrant:buildFont script or the like
+that runs the build within the VM.   Just like coverage reports and other
+artefacts created from within the VM, the final icon font would be
+available from the host machine at the end of the build process.
+
+I can't imagine us writing a tool to verify whether an icon looks
+reasonable or not, so manual intervention is still required whatever we
+do.  To assist in the review, we could create a page that displays all
+icons, ideally with something like the UIOptions component so we can test
+high contrast.  I would imagine that whomever is running the build would
+review this, and then we have a decision about how to publish it.
+
+To me, it makes sense to move the icon font to a small repo (or small part
+of a monorepo) and then manually publish a versioned release of the icon
+font.  As we don't want to get in the business of managing constant
+releases, I'd imagine us making use of fluid-publish, and creating dev
+releases to test with work in progress.
+
+I understand this might be a bit of a reach, I could also see us setting up
+additional commands that run against the linux VM we use to test infusion
+itself and leaving it in the main repo.  In that scenario, the font can be
+updated by any commit, and the version is simply pinned to whichever dev or
+standard release other packages pull in.
+
+Happy to discuss here or in a future meeting, if we agreed that the VM
+approach is worth doing somewhere, and then define "somewhere", I'd imagine
+this being a pretty easy thing to set up.
+
+Cheers,
+
+
+Tony
+
+
+
+On 25 January 2018 at 20:35, Justin Obara <obara.justin at gmail.com> wrote:
+
+> Recently we?ve been working on a couple of tasks to add new preferences to
+> the prefs framework: letter-spacing (FLUID-6204
+> <https://issues.fluidproject.org/browse/FLUID-6204>) and syllabification (
+> FLUID-6240 <https://issues.fluidproject.org/browse/FLUID-6240>). For both
+> of these new preferences we?ll need to provide a new icon for the adjuster.
+>
+> Icons for the preferences framework are added using an icon font. The
+> current icon font was pre-generated with the required icons included.
+> However, we found that it was hard to maintain when new icons are needed.
+> To that end, work was done to implement a repository of icons (
+> Infusion-Icons <https://github.com/fluid-project/infusion-icons>) from
+> which we could run a build step to generate the icon font. (see:
+> FLUID-5555 <https://issues.fluidproject.org/browse/FLUID-5555>).
+>
+> As part of my recent work, I?ve been looking at incorporating a build step
+> in Infusion to generate the icon fonts using icons from the Infusion-Icons
+> repo. We?re taking this opportunity to update and unify the icons as well,
+> and along the way have learned a lot about how icons should be constructed.
+> (see: Standard workflow in maintaining and creating icon fonts
+> <https://wiki.fluidproject.org/display/fluid/Standard+workflow+in+maintaining+and+creating+icon+fonts>
+>  and Infusion Icons Visual Style Guide
+> <https://wiki.fluidproject.org/display/fluid/Infusion+Icons+Visual+Style+Guide>).
+> However, it seems that the build system we were hoping for lacks the
+> robustness required for it to be a build step in Infusion.
+>
+> The original hope and expectation was to use grunt-webfont
+> <https://github.com/sapegin/grunt-webfont> and it?s node engine based off
+> of svgicons2svgfont <https://github.com/nfroidure/svgicons2svgfont> to
+> generate the icon font. With much research and trial and error we have yet
+> to be able to produce an acceptable icon font, in particular when complex
+> glyphs are required some of the glyphs become distorted and jumbled. See
+> ?icon output.png? attached for an example of a distorted icon. To
+> experiment with this directly you can run the attached ?size.svg? through
+> http://nfroidure.github.io/svgiconfont/ with ?Font height? set to 512.
+>
+> Fortunately grunt-webfont provides the option to use an alternative
+> engine, fontforge <https://fontforge.github.io/en-US/>  In experimenting
+> with our new icon set, I?ve found that fontforge actually produces a proper
+> icon font. However, there is a trade off. Although fontforge is available
+> for macOS, Linux, and Windows, it is a manual process to install it because
+> it isn?t an NPM module. Unless there is a straightforward way to install
+> the platform specific versions of fontforge as part of the "npm install"
+> for Infusion, I don?t think it is safe to add font generation as a build
+> step. It would be very unfortunate if the icons were broken in a release
+> because the fontforge dependency was missing. (NOTE: It seems that if
+> fontforge is missing it will fall back to using the node engine).
+>
+> Barring any suggestions for ensuring that fontforge is installed, I think
+> we should continue to manually updated the icon font(s) used in Infusion.
+> However, we should start generating the font using the Infusion-Icons repo
+> and grunt-webfont with the fontforge engine. We may also want to commit a codepoints
+> file <https://github.com/sapegin/grunt-webfont#codepointsfile> to the
+> Infusion repo alongside the generated font to help keep track of which
+> icons are included and what codepoint refers to them. I believe this will
+> help make the icon fonts easier to generate, consistent and stable. It?s
+> not quite as convenient as having it part of the Infusion build, but it
+> should mean that the icons are always valid.
+>
+> Let us know what you think.
+>
+> Thanks
+> Justin
+>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180201/4f599d46/attachment.html>
+
+From tony at raisingthefloor.org  Fri Feb  2 09:54:53 2018
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Fri, 2 Feb 2018 10:54:53 +0100
+Subject: Icon font building
+In-Reply-To: <CAG0oyY+Ho9N54atnfzW0BjOR33oQpnKPvkS2MW550xe19Grjbg@mail.gmail.com>
+References: <CAG0oyY+bQPDviKcfXZ8f3AupJYdM1dKh0kd5g4Zpm161my2YLw@mail.gmail.com>
+ <CAE9TW9BHNMiQne0Qg3kpQFo8pu4T_Z_j1BG19ny5Yb8fZFN1Bg@mail.gmail.com>
+ <CAG0oyYLHSs2d7XB8b_hQ=M1FeNgH=zLjc3uTfBxsaK-tX5BoQw@mail.gmail.com>
+ <CAG0oyY+Ho9N54atnfzW0BjOR33oQpnKPvkS2MW550xe19Grjbg@mail.gmail.com>
+Message-ID: <CAE9TW9DSXKZoeaMYrAtr6nHFPw9Higgyd83aJgSvatT-SM1h2w@mail.gmail.com>
+
+Hi, Justin.
+
+I'm definitely a bigger fan of making it possible to use the VM for this,
+even if some of us choose to install the libraries and run the commands on
+their machine.  We can express (in the VM configuration) the dependencies
+that are required in a clear way that can be tested.  There should
+definitely be something in the docs as well, but IMO the testing part is
+key.  We can add the font building to our CI, know that the build
+succeeded, and have the fonts available as an artefact associated with a
+successful build.
+
+I'd suggest setting up an npm script that we can run locally, and another
+that runs that script in the VM, as we've done with our "test:vagrant" and
+other script definitions.
+
+Cheers,
+
+
+Tony
+
+On 1 February 2018 at 18:50, Justin Obara <obara.justin at gmail.com> wrote:
+
+>
+> Hi Tony,
+>
+> I was thinking about this more today and I?m not sure it will work in the
+> same repo. Basically the issue is that it uses a grunt task to do the font
+> generation while relying on fontforge and ttfautohint installed separately
+> on the machine. The issue of course is the npm install required and
+> bridging across a host and vm. We use grunt for other build tasks that have
+> been run on the host machine and probably won?t want to force anyone to
+> have to use the vm.
+>
+> I?m wondering now if we just add something to the Infusion-Icons repo for
+> building fonts. We could require that fontforge and ttfautohint are
+> installed, or setup a vm option. Any thoughts?
+>
+> Thanks
+> Justin
+>
+>
+> On January 26, 2018 at 8:13:45 AM, Justin Obara (obara.justin at gmail.com)
+> wrote:
+>
+> Hi Tony,
+>
+> Thanks for this suggestion. The VM approach seems like a good option. I
+> don?t think it will be something that we run that frequently, so the
+> overhead of the VM shouldn?t be too much to worry about.
+>
+> Regarding location, I think I?d prefer having it in the main repo. I feel
+> like it will be easier to update the icons if the build process is
+> colocated, and it should be fine to version the icons alongside Infusion. I
+> suppose if we break Infusion out into a monorepo we could explore
+> separating the icons into their own package(s) (there will likely be
+> separate fonts for each component that uses icons in order to keep file
+> sizes to a minimum). I?m open to other ideas though.
+>
+> Thanks
+> Justin
+>
+>
+> On January 26, 2018 at 3:38:36 AM, Tony Atkins (tony at raisingthefloor.org)
+> wrote:
+>
+> Thanks for the writeup, Justin.
+>
+> I think the obvious solution here is to use our existing VM infrastructure
+> to make it easy to build the font regardless of the host platform.  There
+> are fontforge packages for Linux, we just need to have a Vagrant VM that
+> installs fontforge as part of its setup steps.  I'd suggest using the Linux
+> VM because it's more amenable to using vagrant ssh commands as part of npm
+> script definitions.  We could add a vagrant:buildFont script or the like
+> that runs the build within the VM.   Just like coverage reports and other
+> artefacts created from within the VM, the final icon font would be
+> available from the host machine at the end of the build process.
+>
+> I can't imagine us writing a tool to verify whether an icon looks
+> reasonable or not, so manual intervention is still required whatever we
+> do.  To assist in the review, we could create a page that displays all
+> icons, ideally with something like the UIOptions component so we can test
+> high contrast.  I would imagine that whomever is running the build would
+> review this, and then we have a decision about how to publish it.
+>
+> To me, it makes sense to move the icon font to a small repo (or small part
+> of a monorepo) and then manually publish a versioned release of the icon
+> font.  As we don't want to get in the business of managing constant
+> releases, I'd imagine us making use of fluid-publish, and creating dev
+> releases to test with work in progress.
+>
+> I understand this might be a bit of a reach, I could also see us setting
+> up additional commands that run against the linux VM we use to test
+> infusion itself and leaving it in the main repo.  In that scenario, the
+> font can be updated by any commit, and the version is simply pinned to
+> whichever dev or standard release other packages pull in.
+>
+> Happy to discuss here or in a future meeting, if we agreed that the VM
+> approach is worth doing somewhere, and then define "somewhere", I'd imagine
+> this being a pretty easy thing to set up.
+>
+> Cheers,
+>
+>
+> Tony
+>
+>
+>
+> On 25 January 2018 at 20:35, Justin Obara <obara.justin at gmail.com> wrote:
+>
+>> Recently we?ve been working on a couple of tasks to add new preferences
+>> to the prefs framework: letter-spacing (FLUID-6204
+>> <https://issues.fluidproject.org/browse/FLUID-6204>) and syllabification
+>> (FLUID-6240 <https://issues.fluidproject.org/browse/FLUID-6240>). For
+>> both of these new preferences we?ll need to provide a new icon for the
+>> adjuster.
+>>
+>> Icons for the preferences framework are added using an icon font. The
+>> current icon font was pre-generated with the required icons included.
+>> However, we found that it was hard to maintain when new icons are needed.
+>> To that end, work was done to implement a repository of icons (
+>> Infusion-Icons <https://github.com/fluid-project/infusion-icons>) from
+>> which we could run a build step to generate the icon font. (see:
+>> FLUID-5555 <https://issues.fluidproject.org/browse/FLUID-5555>).
+>>
+>> As part of my recent work, I?ve been looking at incorporating a build
+>> step in Infusion to generate the icon fonts using icons from the
+>> Infusion-Icons repo. We?re taking this opportunity to update and unify the
+>> icons as well, and along the way have learned a lot about how icons should
+>> be constructed. (see: Standard workflow in maintaining and creating icon
+>> fonts
+>> <https://wiki.fluidproject.org/display/fluid/Standard+workflow+in+maintaining+and+creating+icon+fonts>
+>>  and Infusion Icons Visual Style Guide
+>> <https://wiki.fluidproject.org/display/fluid/Infusion+Icons+Visual+Style+Guide>).
+>> However, it seems that the build system we were hoping for lacks the
+>> robustness required for it to be a build step in Infusion.
+>>
+>> The original hope and expectation was to use grunt-webfont
+>> <https://github.com/sapegin/grunt-webfont> and it?s node engine based
+>> off of svgicons2svgfont <https://github.com/nfroidure/svgicons2svgfont> to
+>> generate the icon font. With much research and trial and error we have yet
+>> to be able to produce an acceptable icon font, in particular when complex
+>> glyphs are required some of the glyphs become distorted and jumbled. See
+>> ?icon output.png? attached for an example of a distorted icon. To
+>> experiment with this directly you can run the attached ?size.svg? through
+>> http://nfroidure.github.io/svgiconfont/ with ?Font height? set to 512.
+>>
+>> Fortunately grunt-webfont provides the option to use an alternative
+>> engine, fontforge <https://fontforge.github.io/en-US/>  In experimenting
+>> with our new icon set, I?ve found that fontforge actually produces a proper
+>> icon font. However, there is a trade off. Although fontforge is available
+>> for macOS, Linux, and Windows, it is a manual process to install it because
+>> it isn?t an NPM module. Unless there is a straightforward way to install
+>> the platform specific versions of fontforge as part of the "npm install"
+>> for Infusion, I don?t think it is safe to add font generation as a build
+>> step. It would be very unfortunate if the icons were broken in a release
+>> because the fontforge dependency was missing. (NOTE: It seems that if
+>> fontforge is missing it will fall back to using the node engine).
+>>
+>> Barring any suggestions for ensuring that fontforge is installed, I think
+>> we should continue to manually updated the icon font(s) used in Infusion.
+>> However, we should start generating the font using the Infusion-Icons repo
+>> and grunt-webfont with the fontforge engine. We may also want to commit a codepoints
+>> file <https://github.com/sapegin/grunt-webfont#codepointsfile> to the
+>> Infusion repo alongside the generated font to help keep track of which
+>> icons are included and what codepoint refers to them. I believe this will
+>> help make the icon fonts easier to generate, consistent and stable. It?s
+>> not quite as convenient as having it part of the Infusion build, but it
+>> should mean that the icons are always valid.
+>>
+>> Let us know what you think.
+>>
+>> Thanks
+>> Justin
+>>
+>>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>> To unsubscribe, change settings or access archives,
+>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>
+>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180202/d2d93f94/attachment.html>
+
+From tony at raisingthefloor.org  Fri Feb  2 09:56:45 2018
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Fri, 2 Feb 2018 10:56:45 +0100
+Subject: Icon font building
+In-Reply-To: <CAG0oyYJBPvoHAzmPMoVafiXhuPM816z+-eticLd3-E3g+3vPrw@mail.gmail.com>
+References: <CAG0oyY+bQPDviKcfXZ8f3AupJYdM1dKh0kd5g4Zpm161my2YLw@mail.gmail.com>
+ <CAE9TW9BHNMiQne0Qg3kpQFo8pu4T_Z_j1BG19ny5Yb8fZFN1Bg@mail.gmail.com>
+ <CAG0oyYLHSs2d7XB8b_hQ=M1FeNgH=zLjc3uTfBxsaK-tX5BoQw@mail.gmail.com>
+ <CAG0oyY+Ho9N54atnfzW0BjOR33oQpnKPvkS2MW550xe19Grjbg@mail.gmail.com>
+ <CAG0oyYJBPvoHAzmPMoVafiXhuPM816z+-eticLd3-E3g+3vPrw@mail.gmail.com>
+Message-ID: <CAE9TW9AB49Ts30sN=vZYrRvs1vQ9AWmCTtQ0FrJV8nc_6HFh4Q@mail.gmail.com>
+
+Hi, Justin:
+
+It's incredibly trivial to set up a Vagrantfile with Alfredo's new plugin.
+Let me know once you have the grunt script setup and I can submit a pull
+against your branch or otherwise assist.
+
+Cheers,
+
+
+Tony
+
+On 1 February 2018 at 22:10, Justin Obara <obara.justin at gmail.com> wrote:
+
+> I?ve filed a FLUID-6244
+> <https://issues.fluidproject.org/browse/FLUID-6244> to address this, at
+> least as an initial step, by adding a grunt build process to the
+> Infusion-Icons <https://github.com/fluid-project/infusion-icons> repo.
+>
+> Here's the suggestion for the new process:
+>
+>    - In Infusion-Icons add a grunt task to generate an icon font that
+>    includes all of the icons
+>    - In Infusion-Icons add a grunt task for building a custom icon font
+>    based on a config file
+>       - The config file will be versioned in the project's repo (e.g.
+>       Infusion), and include the paths to the SVGs to use, and their codepoints
+>       - The config file would be able to contain any configuration that
+>       is valid for grunt-webfont task
+>    - After an icon font is generated, the implementor will need to
+>    manually place it in the specific project repo
+>
+> Example Config:
+> {
+>     src: [
+>         "svg/contrast.svg",
+>         "svg/reset-undo-arrow.svg",
+>         "svg/line-space-expanded.svg",
+>         "svg/line-space-condensed.svg",
+>         "svg/line-space.svg"
+>     ],
+>     options: {
+>         font: "custom-icons",
+>         codepoints: {
+>             "contrast": 0xE005,
+>             "reset-undo-arrow": 0xE008,
+>             "line-space-expanded": 0xE009,
+>             "line-space-condensed": 0xE00a,
+>             "line-space": 0xE00b
+>         }
+>     }
+> }
+>
+> I understand this isn?t the most elegant solution, but I think it will at
+> least, in the short term, provide a workable solution that still preserves
+> the configuration for generating the icon font and make it easier to see
+> which icons are included at which codepoints. As we have time in the
+> future, I think we should look for ways to improve this workflow, including
+> adding the VM option to remove the need to manually install fontforge and
+> ttfautohint.
+>
+> Thanks
+> Justin
+>
+> On February 1, 2018 at 12:50:44 PM, Justin Obara (obara.justin at gmail.com)
+> wrote:
+>
+>
+> Hi Tony,
+>
+> I was thinking about this more today and I?m not sure it will work in the
+> same repo. Basically the issue is that it uses a grunt task to do the font
+> generation while relying on fontforge and ttfautohint installed separately
+> on the machine. The issue of course is the npm install required and
+> bridging across a host and vm. We use grunt for other build tasks that have
+> been run on the host machine and probably won?t want to force anyone to
+> have to use the vm.
+>
+> I?m wondering now if we just add something to the Infusion-Icons repo for
+> building fonts. We could require that fontforge and ttfautohint are
+> installed, or setup a vm option. Any thoughts?
+>
+> Thanks
+> Justin
+>
+> On January 26, 2018 at 8:13:45 AM, Justin Obara (obara.justin at gmail.com)
+> wrote:
+>
+> Hi Tony,
+>
+> Thanks for this suggestion. The VM approach seems like a good option. I
+> don?t think it will be something that we run that frequently, so the
+> overhead of the VM shouldn?t be too much to worry about.
+>
+> Regarding location, I think I?d prefer having it in the main repo. I feel
+> like it will be easier to update the icons if the build process is
+> colocated, and it should be fine to version the icons alongside Infusion. I
+> suppose if we break Infusion out into a monorepo we could explore
+> separating the icons into their own package(s) (there will likely be
+> separate fonts for each component that uses icons in order to keep file
+> sizes to a minimum). I?m open to other ideas though.
+>
+> Thanks
+> Justin
+>
+>
+> On January 26, 2018 at 3:38:36 AM, Tony Atkins (tony at raisingthefloor.org)
+> wrote:
+>
+> Thanks for the writeup, Justin.
+>
+> I think the obvious solution here is to use our existing VM infrastructure
+> to make it easy to build the font regardless of the host platform.  There
+> are fontforge packages for Linux, we just need to have a Vagrant VM that
+> installs fontforge as part of its setup steps.  I'd suggest using the Linux
+> VM because it's more amenable to using vagrant ssh commands as part of npm
+> script definitions.  We could add a vagrant:buildFont script or the like
+> that runs the build within the VM.   Just like coverage reports and other
+> artefacts created from within the VM, the final icon font would be
+> available from the host machine at the end of the build process.
+>
+> I can't imagine us writing a tool to verify whether an icon looks
+> reasonable or not, so manual intervention is still required whatever we
+> do.  To assist in the review, we could create a page that displays all
+> icons, ideally with something like the UIOptions component so we can test
+> high contrast.  I would imagine that whomever is running the build would
+> review this, and then we have a decision about how to publish it.
+>
+> To me, it makes sense to move the icon font to a small repo (or small part
+> of a monorepo) and then manually publish a versioned release of the icon
+> font.  As we don't want to get in the business of managing constant
+> releases, I'd imagine us making use of fluid-publish, and creating dev
+> releases to test with work in progress.
+>
+> I understand this might be a bit of a reach, I could also see us setting
+> up additional commands that run against the linux VM we use to test
+> infusion itself and leaving it in the main repo.  In that scenario, the
+> font can be updated by any commit, and the version is simply pinned to
+> whichever dev or standard release other packages pull in.
+>
+> Happy to discuss here or in a future meeting, if we agreed that the VM
+> approach is worth doing somewhere, and then define "somewhere", I'd imagine
+> this being a pretty easy thing to set up.
+>
+> Cheers,
+>
+>
+> Tony
+>
+>
+>
+> On 25 January 2018 at 20:35, Justin Obara <obara.justin at gmail.com> wrote:
+>
+>> Recently we?ve been working on a couple of tasks to add new preferences
+>> to the prefs framework: letter-spacing (FLUID-6204
+>> <https://issues.fluidproject.org/browse/FLUID-6204>) and syllabification
+>> (FLUID-6240 <https://issues.fluidproject.org/browse/FLUID-6240>). For
+>> both of these new preferences we?ll need to provide a new icon for the
+>> adjuster.
+>>
+>> Icons for the preferences framework are added using an icon font. The
+>> current icon font was pre-generated with the required icons included.
+>> However, we found that it was hard to maintain when new icons are needed.
+>> To that end, work was done to implement a repository of icons (
+>> Infusion-Icons <https://github.com/fluid-project/infusion-icons>) from
+>> which we could run a build step to generate the icon font. (see:
+>> FLUID-5555 <https://issues.fluidproject.org/browse/FLUID-5555>).
+>>
+>> As part of my recent work, I?ve been looking at incorporating a build
+>> step in Infusion to generate the icon fonts using icons from the
+>> Infusion-Icons repo. We?re taking this opportunity to update and unify the
+>> icons as well, and along the way have learned a lot about how icons should
+>> be constructed. (see: Standard workflow in maintaining and creating icon
+>> fonts
+>> <https://wiki.fluidproject.org/display/fluid/Standard+workflow+in+maintaining+and+creating+icon+fonts>
+>>  and Infusion Icons Visual Style Guide
+>> <https://wiki.fluidproject.org/display/fluid/Infusion+Icons+Visual+Style+Guide>).
+>> However, it seems that the build system we were hoping for lacks the
+>> robustness required for it to be a build step in Infusion.
+>>
+>> The original hope and expectation was to use grunt-webfont
+>> <https://github.com/sapegin/grunt-webfont> and it?s node engine based
+>> off of svgicons2svgfont <https://github.com/nfroidure/svgicons2svgfont> to
+>> generate the icon font. With much research and trial and error we have yet
+>> to be able to produce an acceptable icon font, in particular when complex
+>> glyphs are required some of the glyphs become distorted and jumbled. See
+>> ?icon output.png? attached for an example of a distorted icon. To
+>> experiment with this directly you can run the attached ?size.svg? through
+>> http://nfroidure.github.io/svgiconfont/ with ?Font height? set to 512.
+>>
+>> Fortunately grunt-webfont provides the option to use an alternative
+>> engine, fontforge <https://fontforge.github.io/en-US/>  In experimenting
+>> with our new icon set, I?ve found that fontforge actually produces a proper
+>> icon font. However, there is a trade off. Although fontforge is available
+>> for macOS, Linux, and Windows, it is a manual process to install it because
+>> it isn?t an NPM module. Unless there is a straightforward way to install
+>> the platform specific versions of fontforge as part of the "npm install"
+>> for Infusion, I don?t think it is safe to add font generation as a build
+>> step. It would be very unfortunate if the icons were broken in a release
+>> because the fontforge dependency was missing. (NOTE: It seems that if
+>> fontforge is missing it will fall back to using the node engine).
+>>
+>> Barring any suggestions for ensuring that fontforge is installed, I think
+>> we should continue to manually updated the icon font(s) used in Infusion.
+>> However, we should start generating the font using the Infusion-Icons repo
+>> and grunt-webfont with the fontforge engine. We may also want to commit a codepoints
+>> file <https://github.com/sapegin/grunt-webfont#codepointsfile> to the
+>> Infusion repo alongside the generated font to help keep track of which
+>> icons are included and what codepoint refers to them. I believe this will
+>> help make the icon fonts easier to generate, consistent and stable. It?s
+>> not quite as convenient as having it part of the Infusion build, but it
+>> should mean that the icons are always valid.
+>>
+>> Let us know what you think.
+>>
+>> Thanks
+>> Justin
+>>
+>>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>> To unsubscribe, change settings or access archives,
+>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>
+>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180202/8f4ba711/attachment.html>
+
+From obara.justin at gmail.com  Fri Feb  2 12:18:24 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Fri, 2 Feb 2018 04:18:24 -0800
+Subject: Icon font building
+In-Reply-To: <CAE9TW9AB49Ts30sN=vZYrRvs1vQ9AWmCTtQ0FrJV8nc_6HFh4Q@mail.gmail.com>
+References: <CAG0oyY+bQPDviKcfXZ8f3AupJYdM1dKh0kd5g4Zpm161my2YLw@mail.gmail.com>
+ <CAE9TW9BHNMiQne0Qg3kpQFo8pu4T_Z_j1BG19ny5Yb8fZFN1Bg@mail.gmail.com>
+ <CAG0oyYLHSs2d7XB8b_hQ=M1FeNgH=zLjc3uTfBxsaK-tX5BoQw@mail.gmail.com>
+ <CAG0oyY+Ho9N54atnfzW0BjOR33oQpnKPvkS2MW550xe19Grjbg@mail.gmail.com>
+ <CAG0oyYJBPvoHAzmPMoVafiXhuPM816z+-eticLd3-E3g+3vPrw@mail.gmail.com>
+ <CAE9TW9AB49Ts30sN=vZYrRvs1vQ9AWmCTtQ0FrJV8nc_6HFh4Q@mail.gmail.com>
+Message-ID: <CAG0oyYJCL40W_eeXXtH+jx1sqGiGyHVn0qFm2vkc1MfYXd6iAg@mail.gmail.com>
+
+Hi Tony,
+
+Thanks for your help. I?ll get the grunt script setup. It will be some
+extra work to get things to work with an external config file, but I?m
+hoping not much extra. Anyways I?ll check in with you once that?s in place.
+
+
+We can add the font building to our CI, know that the build succeeded, and
+have the fonts available as an artefact associated with a successful build.
+
+
+I?m not sure if that would work in the process I described, but I guess we
+can touch base on it once there?s something in place to work from.
+
+Thanks
+Justin
+
+On February 2, 2018 at 4:57:26 AM, Tony Atkins (tony at raisingthefloor.org)
+wrote:
+
+Hi, Justin:
+
+It's incredibly trivial to set up a Vagrantfile with Alfredo's new plugin.
+Let me know once you have the grunt script setup and I can submit a pull
+against your branch or otherwise assist.
+
+Cheers,
+
+
+Tony
+
+On 1 February 2018 at 22:10, Justin Obara <obara.justin at gmail.com> wrote:
+
+> I?ve filed a FLUID-6244
+> <https://issues.fluidproject.org/browse/FLUID-6244> to address this, at
+> least as an initial step, by adding a grunt build process to the
+> Infusion-Icons <https://github.com/fluid-project/infusion-icons> repo.
+>
+> Here's the suggestion for the new process:
+>
+>    - In Infusion-Icons add a grunt task to generate an icon font that
+>    includes all of the icons
+>    - In Infusion-Icons add a grunt task for building a custom icon font
+>    based on a config file
+>    -
+>       - The config file will be versioned in the project's repo (e.g.
+>       Infusion), and include the paths to the SVGs to use, and their codepoints
+>       - The config file would be able to contain any configuration that
+>       is valid for grunt-webfont task
+>    - After an icon font is generated, the implementor will need to
+>    manually place it in the specific project repo
+>
+> Example Config:
+> {
+>     src: [
+>         "svg/contrast.svg",
+>         "svg/reset-undo-arrow.svg",
+>         "svg/line-space-expanded.svg",
+>         "svg/line-space-condensed.svg",
+>         "svg/line-space.svg"
+>     ],
+>     options: {
+>         font: "custom-icons",
+>         codepoints: {
+>             "contrast": 0xE005,
+>             "reset-undo-arrow": 0xE008,
+>             "line-space-expanded": 0xE009,
+>             "line-space-condensed": 0xE00a,
+>             "line-space": 0xE00b
+>         }
+>     }
+> }
+>
+> I understand this isn?t the most elegant solution, but I think it will at
+> least, in the short term, provide a workable solution that still preserves
+> the configuration for generating the icon font and make it easier to see
+> which icons are included at which codepoints. As we have time in the
+> future, I think we should look for ways to improve this workflow, including
+> adding the VM option to remove the need to manually install fontforge and
+> ttfautohint.
+>
+> Thanks
+> Justin
+>
+> On February 1, 2018 at 12:50:44 PM, Justin Obara (obara.justin at gmail.com)
+> wrote:
+>
+>
+> Hi Tony,
+>
+> I was thinking about this more today and I?m not sure it will work in the
+> same repo. Basically the issue is that it uses a grunt task to do the font
+> generation while relying on fontforge and ttfautohint installed separately
+> on the machine. The issue of course is the npm install required and
+> bridging across a host and vm. We use grunt for other build tasks that have
+> been run on the host machine and probably won?t want to force anyone to
+> have to use the vm.
+>
+> I?m wondering now if we just add something to the Infusion-Icons repo for
+> building fonts. We could require that fontforge and ttfautohint are
+> installed, or setup a vm option. Any thoughts?
+>
+> Thanks
+> Justin
+>
+> On January 26, 2018 at 8:13:45 AM, Justin Obara (obara.justin at gmail.com)
+> wrote:
+>
+> Hi Tony,
+>
+> Thanks for this suggestion. The VM approach seems like a good option. I
+> don?t think it will be something that we run that frequently, so the
+> overhead of the VM shouldn?t be too much to worry about.
+>
+> Regarding location, I think I?d prefer having it in the main repo. I feel
+> like it will be easier to update the icons if the build process is
+> colocated, and it should be fine to version the icons alongside Infusion. I
+> suppose if we break Infusion out into a monorepo we could explore
+> separating the icons into their own package(s) (there will likely be
+> separate fonts for each component that uses icons in order to keep file
+> sizes to a minimum). I?m open to other ideas though.
+>
+> Thanks
+> Justin
+>
+>
+> On January 26, 2018 at 3:38:36 AM, Tony Atkins (tony at raisingthefloor.org)
+> wrote:
+>
+> Thanks for the writeup, Justin.
+>
+> I think the obvious solution here is to use our existing VM infrastructure
+> to make it easy to build the font regardless of the host platform.  There
+> are fontforge packages for Linux, we just need to have a Vagrant VM that
+> installs fontforge as part of its setup steps.  I'd suggest using the Linux
+> VM because it's more amenable to using vagrant ssh commands as part of npm
+> script definitions.  We could add a vagrant:buildFont script or the like
+> that runs the build within the VM.   Just like coverage reports and other
+> artefacts created from within the VM, the final icon font would be
+> available from the host machine at the end of the build process.
+>
+> I can't imagine us writing a tool to verify whether an icon looks
+> reasonable or not, so manual intervention is still required whatever we
+> do.  To assist in the review, we could create a page that displays all
+> icons, ideally with something like the UIOptions component so we can test
+> high contrast.  I would imagine that whomever is running the build would
+> review this, and then we have a decision about how to publish it.
+>
+> To me, it makes sense to move the icon font to a small repo (or small part
+> of a monorepo) and then manually publish a versioned release of the icon
+> font.  As we don't want to get in the business of managing constant
+> releases, I'd imagine us making use of fluid-publish, and creating dev
+> releases to test with work in progress.
+>
+> I understand this might be a bit of a reach, I could also see us setting
+> up additional commands that run against the linux VM we use to test
+> infusion itself and leaving it in the main repo.  In that scenario, the
+> font can be updated by any commit, and the version is simply pinned to
+> whichever dev or standard release other packages pull in.
+>
+> Happy to discuss here or in a future meeting, if we agreed that the VM
+> approach is worth doing somewhere, and then define "somewhere", I'd imagine
+> this being a pretty easy thing to set up.
+>
+> Cheers,
+>
+>
+> Tony
+>
+>
+>
+> On 25 January 2018 at 20:35, Justin Obara <obara.justin at gmail.com> wrote:
+>
+>> Recently we?ve been working on a couple of tasks to add new preferences
+>> to the prefs framework: letter-spacing (FLUID-6204
+>> <https://issues.fluidproject.org/browse/FLUID-6204>) and syllabification
+>> (FLUID-6240 <https://issues.fluidproject.org/browse/FLUID-6240>). For
+>> both of these new preferences we?ll need to provide a new icon for the
+>> adjuster.
+>>
+>> Icons for the preferences framework are added using an icon font. The
+>> current icon font was pre-generated with the required icons included.
+>> However, we found that it was hard to maintain when new icons are needed.
+>> To that end, work was done to implement a repository of icons (
+>> Infusion-Icons <https://github.com/fluid-project/infusion-icons>) from
+>> which we could run a build step to generate the icon font. (see:
+>> FLUID-5555 <https://issues.fluidproject.org/browse/FLUID-5555>).
+>>
+>> As part of my recent work, I?ve been looking at incorporating a build
+>> step in Infusion to generate the icon fonts using icons from the
+>> Infusion-Icons repo. We?re taking this opportunity to update and unify the
+>> icons as well, and along the way have learned a lot about how icons should
+>> be constructed. (see: Standard workflow in maintaining and creating icon
+>> fonts
+>> <https://wiki.fluidproject.org/display/fluid/Standard+workflow+in+maintaining+and+creating+icon+fonts>
+>>  and Infusion Icons Visual Style Guide
+>> <https://wiki.fluidproject.org/display/fluid/Infusion+Icons+Visual+Style+Guide>).
+>> However, it seems that the build system we were hoping for lacks the
+>> robustness required for it to be a build step in Infusion.
+>>
+>> The original hope and expectation was to use grunt-webfont
+>> <https://github.com/sapegin/grunt-webfont> and it?s node engine based
+>> off of svgicons2svgfont <https://github.com/nfroidure/svgicons2svgfont> to
+>> generate the icon font. With much research and trial and error we have yet
+>> to be able to produce an acceptable icon font, in particular when complex
+>> glyphs are required some of the glyphs become distorted and jumbled. See
+>> ?icon output.png? attached for an example of a distorted icon. To
+>> experiment with this directly you can run the attached ?size.svg? through
+>> http://nfroidure.github.io/svgiconfont/ with ?Font height? set to 512.
+>>
+>> Fortunately grunt-webfont provides the option to use an alternative
+>> engine, fontforge <https://fontforge.github.io/en-US/>  In experimenting
+>> with our new icon set, I?ve found that fontforge actually produces a proper
+>> icon font. However, there is a trade off. Although fontforge is available
+>> for macOS, Linux, and Windows, it is a manual process to install it because
+>> it isn?t an NPM module. Unless there is a straightforward way to install
+>> the platform specific versions of fontforge as part of the "npm install"
+>> for Infusion, I don?t think it is safe to add font generation as a build
+>> step. It would be very unfortunate if the icons were broken in a release
+>> because the fontforge dependency was missing. (NOTE: It seems that if
+>> fontforge is missing it will fall back to using the node engine).
+>>
+>> Barring any suggestions for ensuring that fontforge is installed, I think
+>> we should continue to manually updated the icon font(s) used in Infusion.
+>> However, we should start generating the font using the Infusion-Icons repo
+>> and grunt-webfont with the fontforge engine. We may also want to commit a codepoints
+>> file <https://github.com/sapegin/grunt-webfont#codepointsfile> to the
+>> Infusion repo alongside the generated font to help keep track of which
+>> icons are included and what codepoint refers to them. I believe this will
+>> help make the icon fonts easier to generate, consistent and stable. It?s
+>> not quite as convenient as having it part of the Infusion build, but it
+>> should mean that the icons are always valid.
+>>
+>> Let us know what you think.
+>>
+>> Thanks
+>> Justin
+>>
+>>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>> To unsubscribe, change settings or access archives,
+>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>
+>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180202/efd30f3a/attachment.html>
+
+From aharnum at ocadu.ca  Fri Feb  2 13:17:43 2018
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Fri, 2 Feb 2018 13:17:43 +0000
+Subject: RunKit - like Codepen or jsfiddle for NPM / Node
+Message-ID: <D5E41DBA-253B-4223-A3A1-148C33E61E5C@ocadu.ca>
+
+https://runkit.com/home
+
+Very handy for fast prototypes or experiments.
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180202/961fc407/attachment.html>
+
+From obara.justin at gmail.com  Mon Feb  5 14:54:10 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 5 Feb 2018 09:54:10 -0500
+Subject: Community Meeting ( Feb 7 ): Co-production & Co-design
+Message-ID: <CAG0oyYJNn4M4QN4kc9bg2q0cxawFxkkOiZhqFgmCJg_oiJKxHw@mail.gmail.com>
+
+At this week?s Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( Feb 7,
+2018 ) we?ll be discussing co-production and co-design with Values into
+Action <http://www.valuesintoaction.org/>.
+
+Meeting Notes
+<https://wiki.fluidproject.org/pages/viewpage.action?pageId=154075228>
+
+Time:
+
+2:30 - 4:00pm ET
+
+
+Location:
+
+Locally: IDRC Office <http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup
+<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo
+video conference
+
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180205/7b8e3f25/attachment.html>
+
+From obara.justin at gmail.com  Mon Feb  5 16:33:46 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 5 Feb 2018 11:33:46 -0500
+Subject: Icon font building
+In-Reply-To: <CAG0oyYJCL40W_eeXXtH+jx1sqGiGyHVn0qFm2vkc1MfYXd6iAg@mail.gmail.com>
+References: <CAG0oyY+bQPDviKcfXZ8f3AupJYdM1dKh0kd5g4Zpm161my2YLw@mail.gmail.com>
+ <CAE9TW9BHNMiQne0Qg3kpQFo8pu4T_Z_j1BG19ny5Yb8fZFN1Bg@mail.gmail.com>
+ <CAG0oyYLHSs2d7XB8b_hQ=M1FeNgH=zLjc3uTfBxsaK-tX5BoQw@mail.gmail.com>
+ <CAG0oyY+Ho9N54atnfzW0BjOR33oQpnKPvkS2MW550xe19Grjbg@mail.gmail.com>
+ <CAG0oyYJBPvoHAzmPMoVafiXhuPM816z+-eticLd3-E3g+3vPrw@mail.gmail.com>
+ <CAE9TW9AB49Ts30sN=vZYrRvs1vQ9AWmCTtQ0FrJV8nc_6HFh4Q@mail.gmail.com>
+ <CAG0oyYJCL40W_eeXXtH+jx1sqGiGyHVn0qFm2vkc1MfYXd6iAg@mail.gmail.com>
+Message-ID: <CAG0oyYJLxt7SMJqwOU3kZb9p5pRbb+of0YhtotJrg3cQtDCHMg@mail.gmail.com>
+
+Hi Tony,
+
+I have the grunt tasks working for generating a the icon fonts. You can
+either generate a font with all the icons or a custom font based off a
+supplied config file.
+
+https://github.com/jobara/infusion-icons/tree/FLUID-6244
+
+Thanks again for the help with the VM setup.
+
+Thanks
+Justin
+
+
+On February 2, 2018 at 7:18:24 AM, Justin Obara (obara.justin at gmail.com)
+wrote:
+
+Hi Tony,
+
+Thanks for your help. I?ll get the grunt script setup. It will be some
+extra work to get things to work with an external config file, but I?m
+hoping not much extra. Anyways I?ll check in with you once that?s in place.
+
+
+We can add the font building to our CI, know that the build succeeded, and
+have the fonts available as an artefact associated with a successful build.
+
+
+I?m not sure if that would work in the process I described, but I guess we
+can touch base on it once there?s something in place to work from.
+
+Thanks
+Justin
+
+On February 2, 2018 at 4:57:26 AM, Tony Atkins (tony at raisingthefloor.org)
+wrote:
+
+Hi, Justin:
+
+It's incredibly trivial to set up a Vagrantfile with Alfredo's new plugin.
+Let me know once you have the grunt script setup and I can submit a pull
+against your branch or otherwise assist.
+
+Cheers,
+
+
+Tony
+
+On 1 February 2018 at 22:10, Justin Obara <obara.justin at gmail.com> wrote:
+
+> I?ve filed a FLUID-6244
+> <https://issues.fluidproject.org/browse/FLUID-6244> to address this, at
+> least as an initial step, by adding a grunt build process to the
+> Infusion-Icons <https://github.com/fluid-project/infusion-icons> repo.
+>
+> Here's the suggestion for the new process:
+>
+>    - In Infusion-Icons add a grunt task to generate an icon font that
+>    includes all of the icons
+>    - In Infusion-Icons add a grunt task for building a custom icon font
+>    based on a config file
+>    -
+>       - The config file will be versioned in the project's repo (e.g.
+>       Infusion), and include the paths to the SVGs to use, and their codepoints
+>       - The config file would be able to contain any configuration that
+>       is valid for grunt-webfont task
+>    - After an icon font is generated, the implementor will need to
+>    manually place it in the specific project repo
+>
+> Example Config:
+> {
+>     src: [
+>         "svg/contrast.svg",
+>         "svg/reset-undo-arrow.svg",
+>         "svg/line-space-expanded.svg",
+>         "svg/line-space-condensed.svg",
+>         "svg/line-space.svg"
+>     ],
+>     options: {
+>         font: "custom-icons",
+>         codepoints: {
+>             "contrast": 0xE005,
+>             "reset-undo-arrow": 0xE008,
+>             "line-space-expanded": 0xE009,
+>             "line-space-condensed": 0xE00a,
+>             "line-space": 0xE00b
+>         }
+>     }
+> }
+>
+> I understand this isn?t the most elegant solution, but I think it will at
+> least, in the short term, provide a workable solution that still preserves
+> the configuration for generating the icon font and make it easier to see
+> which icons are included at which codepoints. As we have time in the
+> future, I think we should look for ways to improve this workflow, including
+> adding the VM option to remove the need to manually install fontforge and
+> ttfautohint.
+>
+> Thanks
+> Justin
+>
+> On February 1, 2018 at 12:50:44 PM, Justin Obara (obara.justin at gmail.com)
+> wrote:
+>
+>
+> Hi Tony,
+>
+> I was thinking about this more today and I?m not sure it will work in the
+> same repo. Basically the issue is that it uses a grunt task to do the font
+> generation while relying on fontforge and ttfautohint installed separately
+> on the machine. The issue of course is the npm install required and
+> bridging across a host and vm. We use grunt for other build tasks that have
+> been run on the host machine and probably won?t want to force anyone to
+> have to use the vm.
+>
+> I?m wondering now if we just add something to the Infusion-Icons repo for
+> building fonts. We could require that fontforge and ttfautohint are
+> installed, or setup a vm option. Any thoughts?
+>
+> Thanks
+> Justin
+>
+> On January 26, 2018 at 8:13:45 AM, Justin Obara (obara.justin at gmail.com)
+> wrote:
+>
+> Hi Tony,
+>
+> Thanks for this suggestion. The VM approach seems like a good option. I
+> don?t think it will be something that we run that frequently, so the
+> overhead of the VM shouldn?t be too much to worry about.
+>
+> Regarding location, I think I?d prefer having it in the main repo. I feel
+> like it will be easier to update the icons if the build process is
+> colocated, and it should be fine to version the icons alongside Infusion. I
+> suppose if we break Infusion out into a monorepo we could explore
+> separating the icons into their own package(s) (there will likely be
+> separate fonts for each component that uses icons in order to keep file
+> sizes to a minimum). I?m open to other ideas though.
+>
+> Thanks
+> Justin
+>
+>
+> On January 26, 2018 at 3:38:36 AM, Tony Atkins (tony at raisingthefloor.org)
+> wrote:
+>
+> Thanks for the writeup, Justin.
+>
+> I think the obvious solution here is to use our existing VM infrastructure
+> to make it easy to build the font regardless of the host platform.  There
+> are fontforge packages for Linux, we just need to have a Vagrant VM that
+> installs fontforge as part of its setup steps.  I'd suggest using the Linux
+> VM because it's more amenable to using vagrant ssh commands as part of npm
+> script definitions.  We could add a vagrant:buildFont script or the like
+> that runs the build within the VM.   Just like coverage reports and other
+> artefacts created from within the VM, the final icon font would be
+> available from the host machine at the end of the build process.
+>
+> I can't imagine us writing a tool to verify whether an icon looks
+> reasonable or not, so manual intervention is still required whatever we
+> do.  To assist in the review, we could create a page that displays all
+> icons, ideally with something like the UIOptions component so we can test
+> high contrast.  I would imagine that whomever is running the build would
+> review this, and then we have a decision about how to publish it.
+>
+> To me, it makes sense to move the icon font to a small repo (or small part
+> of a monorepo) and then manually publish a versioned release of the icon
+> font.  As we don't want to get in the business of managing constant
+> releases, I'd imagine us making use of fluid-publish, and creating dev
+> releases to test with work in progress.
+>
+> I understand this might be a bit of a reach, I could also see us setting
+> up additional commands that run against the linux VM we use to test
+> infusion itself and leaving it in the main repo.  In that scenario, the
+> font can be updated by any commit, and the version is simply pinned to
+> whichever dev or standard release other packages pull in.
+>
+> Happy to discuss here or in a future meeting, if we agreed that the VM
+> approach is worth doing somewhere, and then define "somewhere", I'd imagine
+> this being a pretty easy thing to set up.
+>
+> Cheers,
+>
+>
+> Tony
+>
+>
+>
+> On 25 January 2018 at 20:35, Justin Obara <obara.justin at gmail.com> wrote:
+>
+>> Recently we?ve been working on a couple of tasks to add new preferences
+>> to the prefs framework: letter-spacing (FLUID-6204
+>> <https://issues.fluidproject.org/browse/FLUID-6204>) and syllabification
+>> (FLUID-6240 <https://issues.fluidproject.org/browse/FLUID-6240>). For
+>> both of these new preferences we?ll need to provide a new icon for the
+>> adjuster.
+>>
+>> Icons for the preferences framework are added using an icon font. The
+>> current icon font was pre-generated with the required icons included.
+>> However, we found that it was hard to maintain when new icons are needed.
+>> To that end, work was done to implement a repository of icons (
+>> Infusion-Icons <https://github.com/fluid-project/infusion-icons>) from
+>> which we could run a build step to generate the icon font. (see:
+>> FLUID-5555 <https://issues.fluidproject.org/browse/FLUID-5555>).
+>>
+>> As part of my recent work, I?ve been looking at incorporating a build
+>> step in Infusion to generate the icon fonts using icons from the
+>> Infusion-Icons repo. We?re taking this opportunity to update and unify the
+>> icons as well, and along the way have learned a lot about how icons should
+>> be constructed. (see: Standard workflow in maintaining and creating icon
+>> fonts
+>> <https://wiki.fluidproject.org/display/fluid/Standard+workflow+in+maintaining+and+creating+icon+fonts>
+>>  and Infusion Icons Visual Style Guide
+>> <https://wiki.fluidproject.org/display/fluid/Infusion+Icons+Visual+Style+Guide>).
+>> However, it seems that the build system we were hoping for lacks the
+>> robustness required for it to be a build step in Infusion.
+>>
+>> The original hope and expectation was to use grunt-webfont
+>> <https://github.com/sapegin/grunt-webfont> and it?s node engine based
+>> off of svgicons2svgfont <https://github.com/nfroidure/svgicons2svgfont> to
+>> generate the icon font. With much research and trial and error we have yet
+>> to be able to produce an acceptable icon font, in particular when complex
+>> glyphs are required some of the glyphs become distorted and jumbled. See
+>> ?icon output.png? attached for an example of a distorted icon. To
+>> experiment with this directly you can run the attached ?size.svg? through
+>> http://nfroidure.github.io/svgiconfont/ with ?Font height? set to 512.
+>>
+>> Fortunately grunt-webfont provides the option to use an alternative
+>> engine, fontforge <https://fontforge.github.io/en-US/>  In experimenting
+>> with our new icon set, I?ve found that fontforge actually produces a proper
+>> icon font. However, there is a trade off. Although fontforge is available
+>> for macOS, Linux, and Windows, it is a manual process to install it because
+>> it isn?t an NPM module. Unless there is a straightforward way to install
+>> the platform specific versions of fontforge as part of the "npm install"
+>> for Infusion, I don?t think it is safe to add font generation as a build
+>> step. It would be very unfortunate if the icons were broken in a release
+>> because the fontforge dependency was missing. (NOTE: It seems that if
+>> fontforge is missing it will fall back to using the node engine).
+>>
+>> Barring any suggestions for ensuring that fontforge is installed, I think
+>> we should continue to manually updated the icon font(s) used in Infusion.
+>> However, we should start generating the font using the Infusion-Icons repo
+>> and grunt-webfont with the fontforge engine. We may also want to commit a codepoints
+>> file <https://github.com/sapegin/grunt-webfont#codepointsfile> to the
+>> Infusion repo alongside the generated font to help keep track of which
+>> icons are included and what codepoint refers to them. I believe this will
+>> help make the icon fonts easier to generate, consistent and stable. It?s
+>> not quite as convenient as having it part of the Infusion build, but it
+>> should mean that the icons are always valid.
+>>
+>> Let us know what you think.
+>>
+>> Thanks
+>> Justin
+>>
+>>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>> To unsubscribe, change settings or access archives,
+>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>
+>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180205/67f53a49/attachment.html>
+
+From obara.justin at gmail.com  Mon Feb  5 19:39:39 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 5 Feb 2018 14:39:39 -0500
+Subject: [community] Community Meeting ( Feb 7 ): An introduction to
+ Pattern Languages
+In-Reply-To: <CAG0oyYJNn4M4QN4kc9bg2q0cxawFxkkOiZhqFgmCJg_oiJKxHw@mail.gmail.com>
+References: <CAG0oyYJNn4M4QN4kc9bg2q0cxawFxkkOiZhqFgmCJg_oiJKxHw@mail.gmail.com>
+Message-ID: <CAG0oyY+x_whtYCznOFVhXeVwW4v0VfTx08iWC48f=ruPEM-rTA@mail.gmail.com>
+
+Unfortunately we?ve had to reschedule the community meetings. The original
+topic for this week, Co-Production & Co-Design, will now take place at next
+week?s community meeting (Feb 14, 2018). Sorry about the inconvenience.
+
+At this week?s Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( Feb 7,
+2018 ) Simon will be providing an introduction to pattern languages and
+leading a discussion on a Pattern Language for Infusion
+<https://wiki.fluidproject.org/display/fluid/An+Infusion+Pattern+Language>.
+
+Meeting Notes
+<https://wiki.fluidproject.org/display/fluid/Community+Meeting+Notes+%28Feb+7%2C+2018%29+-+An+introduction+to+Pattern+Languages>
+
+Time:
+
+2:30 - 4:00pm ET
+
+
+Location:
+
+Locally: IDRC Office <http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup
+<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo
+video conference
+
+
+Thanks
+Justin
+
+
+On February 5, 2018 at 9:54:10 AM, Justin Obara (obara.justin at gmail.com)
+wrote:
+
+At this week?s Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( Feb 7,
+2018 ) we?ll be discussing co-production and co-design with Values into
+Action <http://www.valuesintoaction.org/>.
+
+Meeting Notes
+<https://wiki.fluidproject.org/pages/viewpage.action?pageId=154075228>
+
+Time:
+
+2:30 - 4:00pm ET
+
+
+Location:
+
+Locally: IDRC Office <http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup
+<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo
+video conference
+
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180205/94ec2fa5/attachment.html>
+
+From jhung at ocadu.ca  Mon Feb  5 20:11:01 2018
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 5 Feb 2018 20:11:01 +0000
+Subject: Community design crit - February 6, cancelled
+Message-ID: <YQXPR0101MB181441DDCFD0761D6095CA0AD4FE0@YQXPR0101MB1814.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+Currently there isn't a topic scheduled for tomorrow's design crit, so there will not be a meeting for Tuesday February 6.
+
+If anyone has a design they would like to share in the future please let me know.
+
+Thanks!
+
+- Jon.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180205/f1c52f48/attachment.html>
+
+From obara.justin at gmail.com  Wed Feb  7 14:35:28 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Wed, 7 Feb 2018 06:35:28 -0800
+Subject: Icon font building
+In-Reply-To: <CAG0oyYJLxt7SMJqwOU3kZb9p5pRbb+of0YhtotJrg3cQtDCHMg@mail.gmail.com>
+References: <CAG0oyY+bQPDviKcfXZ8f3AupJYdM1dKh0kd5g4Zpm161my2YLw@mail.gmail.com>
+ <CAE9TW9BHNMiQne0Qg3kpQFo8pu4T_Z_j1BG19ny5Yb8fZFN1Bg@mail.gmail.com>
+ <CAG0oyYLHSs2d7XB8b_hQ=M1FeNgH=zLjc3uTfBxsaK-tX5BoQw@mail.gmail.com>
+ <CAG0oyY+Ho9N54atnfzW0BjOR33oQpnKPvkS2MW550xe19Grjbg@mail.gmail.com>
+ <CAG0oyYJBPvoHAzmPMoVafiXhuPM816z+-eticLd3-E3g+3vPrw@mail.gmail.com>
+ <CAE9TW9AB49Ts30sN=vZYrRvs1vQ9AWmCTtQ0FrJV8nc_6HFh4Q@mail.gmail.com>
+ <CAG0oyYJCL40W_eeXXtH+jx1sqGiGyHVn0qFm2vkc1MfYXd6iAg@mail.gmail.com>
+ <CAG0oyYJLxt7SMJqwOU3kZb9p5pRbb+of0YhtotJrg3cQtDCHMg@mail.gmail.com>
+Message-ID: <CAG0oyYJ8odgdRKdrYvtnMQ2k4=vaPcuWY9zTTBHixVkYd8FJuA@mail.gmail.com>
+
+I?ve filed a PR <https://github.com/fluid-project/infusion-icons/pull/4> for
+my current build scripts. It would be great if we could include the VM
+setup in this PR, but if not, we can file a separate JIRA to add it later.
+
+Thanks
+Justin
+
+
+On February 5, 2018 at 11:33:46 AM, Justin Obara (obara.justin at gmail.com)
+wrote:
+
+Hi Tony,
+
+I have the grunt tasks working for generating a the icon fonts. You can
+either generate a font with all the icons or a custom font based off a
+supplied config file.
+
+https://github.com/jobara/infusion-icons/tree/FLUID-6244
+
+Thanks again for the help with the VM setup.
+
+Thanks
+Justin
+
+
+On February 2, 2018 at 7:18:24 AM, Justin Obara (obara.justin at gmail.com)
+wrote:
+
+Hi Tony,
+
+Thanks for your help. I?ll get the grunt script setup. It will be some
+extra work to get things to work with an external config file, but I?m
+hoping not much extra. Anyways I?ll check in with you once that?s in place.
+
+
+We can add the font building to our CI, know that the build succeeded, and
+have the fonts available as an artefact associated with a successful build.
+
+
+I?m not sure if that would work in the process I described, but I guess we
+can touch base on it once there?s something in place to work from.
+
+Thanks
+Justin
+
+On February 2, 2018 at 4:57:26 AM, Tony Atkins (tony at raisingthefloor.org)
+wrote:
+
+Hi, Justin:
+
+It's incredibly trivial to set up a Vagrantfile with Alfredo's new plugin.
+Let me know once you have the grunt script setup and I can submit a pull
+against your branch or otherwise assist.
+
+Cheers,
+
+
+Tony
+
+On 1 February 2018 at 22:10, Justin Obara <obara.justin at gmail.com> wrote:
+
+> I?ve filed a FLUID-6244
+> <https://issues.fluidproject.org/browse/FLUID-6244> to address this, at
+> least as an initial step, by adding a grunt build process to the
+> Infusion-Icons <https://github.com/fluid-project/infusion-icons> repo.
+>
+> Here's the suggestion for the new process:
+>
+>    - In Infusion-Icons add a grunt task to generate an icon font that
+>    includes all of the icons
+>    - In Infusion-Icons add a grunt task for building a custom icon font
+>    based on a config file
+>    -
+>       - The config file will be versioned in the project's repo (e.g.
+>       Infusion), and include the paths to the SVGs to use, and their codepoints
+>       - The config file would be able to contain any configuration that
+>       is valid for grunt-webfont task
+>    - After an icon font is generated, the implementor will need to
+>    manually place it in the specific project repo
+>
+> Example Config:
+> {
+>     src: [
+>         "svg/contrast.svg",
+>         "svg/reset-undo-arrow.svg",
+>         "svg/line-space-expanded.svg",
+>         "svg/line-space-condensed.svg",
+>         "svg/line-space.svg"
+>     ],
+>     options: {
+>         font: "custom-icons",
+>         codepoints: {
+>             "contrast": 0xE005,
+>             "reset-undo-arrow": 0xE008,
+>             "line-space-expanded": 0xE009,
+>             "line-space-condensed": 0xE00a,
+>             "line-space": 0xE00b
+>         }
+>     }
+> }
+>
+> I understand this isn?t the most elegant solution, but I think it will at
+> least, in the short term, provide a workable solution that still preserves
+> the configuration for generating the icon font and make it easier to see
+> which icons are included at which codepoints. As we have time in the
+> future, I think we should look for ways to improve this workflow, including
+> adding the VM option to remove the need to manually install fontforge and
+> ttfautohint.
+>
+> Thanks
+> Justin
+>
+> On February 1, 2018 at 12:50:44 PM, Justin Obara (obara.justin at gmail.com)
+> wrote:
+>
+>
+> Hi Tony,
+>
+> I was thinking about this more today and I?m not sure it will work in the
+> same repo. Basically the issue is that it uses a grunt task to do the font
+> generation while relying on fontforge and ttfautohint installed separately
+> on the machine. The issue of course is the npm install required and
+> bridging across a host and vm. We use grunt for other build tasks that have
+> been run on the host machine and probably won?t want to force anyone to
+> have to use the vm.
+>
+> I?m wondering now if we just add something to the Infusion-Icons repo for
+> building fonts. We could require that fontforge and ttfautohint are
+> installed, or setup a vm option. Any thoughts?
+>
+> Thanks
+> Justin
+>
+> On January 26, 2018 at 8:13:45 AM, Justin Obara (obara.justin at gmail.com)
+> wrote:
+>
+> Hi Tony,
+>
+> Thanks for this suggestion. The VM approach seems like a good option. I
+> don?t think it will be something that we run that frequently, so the
+> overhead of the VM shouldn?t be too much to worry about.
+>
+> Regarding location, I think I?d prefer having it in the main repo. I feel
+> like it will be easier to update the icons if the build process is
+> colocated, and it should be fine to version the icons alongside Infusion. I
+> suppose if we break Infusion out into a monorepo we could explore
+> separating the icons into their own package(s) (there will likely be
+> separate fonts for each component that uses icons in order to keep file
+> sizes to a minimum). I?m open to other ideas though.
+>
+> Thanks
+> Justin
+>
+>
+> On January 26, 2018 at 3:38:36 AM, Tony Atkins (tony at raisingthefloor.org)
+> wrote:
+>
+> Thanks for the writeup, Justin.
+>
+> I think the obvious solution here is to use our existing VM infrastructure
+> to make it easy to build the font regardless of the host platform.  There
+> are fontforge packages for Linux, we just need to have a Vagrant VM that
+> installs fontforge as part of its setup steps.  I'd suggest using the Linux
+> VM because it's more amenable to using vagrant ssh commands as part of npm
+> script definitions.  We could add a vagrant:buildFont script or the like
+> that runs the build within the VM.   Just like coverage reports and other
+> artefacts created from within the VM, the final icon font would be
+> available from the host machine at the end of the build process.
+>
+> I can't imagine us writing a tool to verify whether an icon looks
+> reasonable or not, so manual intervention is still required whatever we
+> do.  To assist in the review, we could create a page that displays all
+> icons, ideally with something like the UIOptions component so we can test
+> high contrast.  I would imagine that whomever is running the build would
+> review this, and then we have a decision about how to publish it.
+>
+> To me, it makes sense to move the icon font to a small repo (or small part
+> of a monorepo) and then manually publish a versioned release of the icon
+> font.  As we don't want to get in the business of managing constant
+> releases, I'd imagine us making use of fluid-publish, and creating dev
+> releases to test with work in progress.
+>
+> I understand this might be a bit of a reach, I could also see us setting
+> up additional commands that run against the linux VM we use to test
+> infusion itself and leaving it in the main repo.  In that scenario, the
+> font can be updated by any commit, and the version is simply pinned to
+> whichever dev or standard release other packages pull in.
+>
+> Happy to discuss here or in a future meeting, if we agreed that the VM
+> approach is worth doing somewhere, and then define "somewhere", I'd imagine
+> this being a pretty easy thing to set up.
+>
+> Cheers,
+>
+>
+> Tony
+>
+>
+>
+> On 25 January 2018 at 20:35, Justin Obara <obara.justin at gmail.com> wrote:
+>
+>> Recently we?ve been working on a couple of tasks to add new preferences
+>> to the prefs framework: letter-spacing (FLUID-6204
+>> <https://issues.fluidproject.org/browse/FLUID-6204>) and syllabification
+>> (FLUID-6240 <https://issues.fluidproject.org/browse/FLUID-6240>). For
+>> both of these new preferences we?ll need to provide a new icon for the
+>> adjuster.
+>>
+>> Icons for the preferences framework are added using an icon font. The
+>> current icon font was pre-generated with the required icons included.
+>> However, we found that it was hard to maintain when new icons are needed.
+>> To that end, work was done to implement a repository of icons (
+>> Infusion-Icons <https://github.com/fluid-project/infusion-icons>) from
+>> which we could run a build step to generate the icon font. (see:
+>> FLUID-5555 <https://issues.fluidproject.org/browse/FLUID-5555>).
+>>
+>> As part of my recent work, I?ve been looking at incorporating a build
+>> step in Infusion to generate the icon fonts using icons from the
+>> Infusion-Icons repo. We?re taking this opportunity to update and unify the
+>> icons as well, and along the way have learned a lot about how icons should
+>> be constructed. (see: Standard workflow in maintaining and creating icon
+>> fonts
+>> <https://wiki.fluidproject.org/display/fluid/Standard+workflow+in+maintaining+and+creating+icon+fonts>
+>>  and Infusion Icons Visual Style Guide
+>> <https://wiki.fluidproject.org/display/fluid/Infusion+Icons+Visual+Style+Guide>).
+>> However, it seems that the build system we were hoping for lacks the
+>> robustness required for it to be a build step in Infusion.
+>>
+>> The original hope and expectation was to use grunt-webfont
+>> <https://github.com/sapegin/grunt-webfont> and it?s node engine based
+>> off of svgicons2svgfont <https://github.com/nfroidure/svgicons2svgfont> to
+>> generate the icon font. With much research and trial and error we have yet
+>> to be able to produce an acceptable icon font, in particular when complex
+>> glyphs are required some of the glyphs become distorted and jumbled. See
+>> ?icon output.png? attached for an example of a distorted icon. To
+>> experiment with this directly you can run the attached ?size.svg? through
+>> http://nfroidure.github.io/svgiconfont/ with ?Font height? set to 512.
+>>
+>> Fortunately grunt-webfont provides the option to use an alternative
+>> engine, fontforge <https://fontforge.github.io/en-US/>  In experimenting
+>> with our new icon set, I?ve found that fontforge actually produces a proper
+>> icon font. However, there is a trade off. Although fontforge is available
+>> for macOS, Linux, and Windows, it is a manual process to install it because
+>> it isn?t an NPM module. Unless there is a straightforward way to install
+>> the platform specific versions of fontforge as part of the "npm install"
+>> for Infusion, I don?t think it is safe to add font generation as a build
+>> step. It would be very unfortunate if the icons were broken in a release
+>> because the fontforge dependency was missing. (NOTE: It seems that if
+>> fontforge is missing it will fall back to using the node engine).
+>>
+>> Barring any suggestions for ensuring that fontforge is installed, I think
+>> we should continue to manually updated the icon font(s) used in Infusion.
+>> However, we should start generating the font using the Infusion-Icons repo
+>> and grunt-webfont with the fontforge engine. We may also want to commit a codepoints
+>> file <https://github.com/sapegin/grunt-webfont#codepointsfile> to the
+>> Infusion repo alongside the generated font to help keep track of which
+>> icons are included and what codepoint refers to them. I believe this will
+>> help make the icon fonts easier to generate, consistent and stable. It?s
+>> not quite as convenient as having it part of the Infusion build, but it
+>> should mean that the icons are always valid.
+>>
+>> Let us know what you think.
+>>
+>> Thanks
+>> Justin
+>>
+>>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>> To unsubscribe, change settings or access archives,
+>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>
+>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180207/04089b52/attachment.html>
+
+From tony at raisingthefloor.org  Thu Feb  8 10:14:16 2018
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Thu, 8 Feb 2018 11:14:16 +0100
+Subject: Icon font building
+In-Reply-To: <CAG0oyYJ8odgdRKdrYvtnMQ2k4=vaPcuWY9zTTBHixVkYd8FJuA@mail.gmail.com>
+References: <CAG0oyY+bQPDviKcfXZ8f3AupJYdM1dKh0kd5g4Zpm161my2YLw@mail.gmail.com>
+ <CAE9TW9BHNMiQne0Qg3kpQFo8pu4T_Z_j1BG19ny5Yb8fZFN1Bg@mail.gmail.com>
+ <CAG0oyYLHSs2d7XB8b_hQ=M1FeNgH=zLjc3uTfBxsaK-tX5BoQw@mail.gmail.com>
+ <CAG0oyY+Ho9N54atnfzW0BjOR33oQpnKPvkS2MW550xe19Grjbg@mail.gmail.com>
+ <CAG0oyYJBPvoHAzmPMoVafiXhuPM816z+-eticLd3-E3g+3vPrw@mail.gmail.com>
+ <CAE9TW9AB49Ts30sN=vZYrRvs1vQ9AWmCTtQ0FrJV8nc_6HFh4Q@mail.gmail.com>
+ <CAG0oyYJCL40W_eeXXtH+jx1sqGiGyHVn0qFm2vkc1MfYXd6iAg@mail.gmail.com>
+ <CAG0oyYJLxt7SMJqwOU3kZb9p5pRbb+of0YhtotJrg3cQtDCHMg@mail.gmail.com>
+ <CAG0oyYJ8odgdRKdrYvtnMQ2k4=vaPcuWY9zTTBHixVkYd8FJuA@mail.gmail.com>
+Message-ID: <CAE9TW9DL59-4vu7DJFT63nEKeF=Qdit+4v69OfmN4pugn=PTbA@mail.gmail.com>
+
+Hi, All:
+
+As I didn't want to block Justin's work, I went ahead and added the Vagrant
+configuration and docs this morning.  See my pull against his pull here:
+
+https://github.com/jobara/infusion-icons/pull/1
+
+Cheers,
+
+
+Tony
+
+On 7 February 2018 at 15:35, Justin Obara <obara.justin at gmail.com> wrote:
+
+> I?ve filed a PR <https://github.com/fluid-project/infusion-icons/pull/4> for
+> my current build scripts. It would be great if we could include the VM
+> setup in this PR, but if not, we can file a separate JIRA to add it later.
+>
+> Thanks
+> Justin
+>
+>
+> On February 5, 2018 at 11:33:46 AM, Justin Obara (obara.justin at gmail.com)
+> wrote:
+>
+> Hi Tony,
+>
+> I have the grunt tasks working for generating a the icon fonts. You can
+> either generate a font with all the icons or a custom font based off a
+> supplied config file.
+>
+> https://github.com/jobara/infusion-icons/tree/FLUID-6244
+>
+> Thanks again for the help with the VM setup.
+>
+> Thanks
+> Justin
+>
+>
+> On February 2, 2018 at 7:18:24 AM, Justin Obara (obara.justin at gmail.com)
+> wrote:
+>
+> Hi Tony,
+>
+> Thanks for your help. I?ll get the grunt script setup. It will be some
+> extra work to get things to work with an external config file, but I?m
+> hoping not much extra. Anyways I?ll check in with you once that?s in place.
+>
+>
+> We can add the font building to our CI, know that the build succeeded, and
+> have the fonts available as an artefact associated with a successful build.
+>
+>
+> I?m not sure if that would work in the process I described, but I guess we
+> can touch base on it once there?s something in place to work from.
+>
+> Thanks
+> Justin
+>
+> On February 2, 2018 at 4:57:26 AM, Tony Atkins (tony at raisingthefloor.org)
+> wrote:
+>
+> Hi, Justin:
+>
+> It's incredibly trivial to set up a Vagrantfile with Alfredo's new
+> plugin.  Let me know once you have the grunt script setup and I can submit
+> a pull against your branch or otherwise assist.
+>
+> Cheers,
+>
+>
+> Tony
+>
+> On 1 February 2018 at 22:10, Justin Obara <obara.justin at gmail.com> wrote:
+>
+>> I?ve filed a FLUID-6244
+>> <https://issues.fluidproject.org/browse/FLUID-6244> to address this, at
+>> least as an initial step, by adding a grunt build process to the
+>> Infusion-Icons <https://github.com/fluid-project/infusion-icons> repo.
+>>
+>> Here's the suggestion for the new process:
+>>
+>>    - In Infusion-Icons add a grunt task to generate an icon font that
+>>    includes all of the icons
+>>    - In Infusion-Icons add a grunt task for building a custom icon font
+>>    based on a config file
+>>    -
+>>       - The config file will be versioned in the project's repo (e.g.
+>>       Infusion), and include the paths to the SVGs to use, and their codepoints
+>>       - The config file would be able to contain any configuration that
+>>       is valid for grunt-webfont task
+>>    - After an icon font is generated, the implementor will need to
+>>    manually place it in the specific project repo
+>>
+>> Example Config:
+>> {
+>>     src: [
+>>         "svg/contrast.svg",
+>>         "svg/reset-undo-arrow.svg",
+>>         "svg/line-space-expanded.svg",
+>>         "svg/line-space-condensed.svg",
+>>         "svg/line-space.svg"
+>>     ],
+>>     options: {
+>>         font: "custom-icons",
+>>         codepoints: {
+>>             "contrast": 0xE005,
+>>             "reset-undo-arrow": 0xE008,
+>>             "line-space-expanded": 0xE009,
+>>             "line-space-condensed": 0xE00a,
+>>             "line-space": 0xE00b
+>>         }
+>>     }
+>> }
+>>
+>> I understand this isn?t the most elegant solution, but I think it will at
+>> least, in the short term, provide a workable solution that still preserves
+>> the configuration for generating the icon font and make it easier to see
+>> which icons are included at which codepoints. As we have time in the
+>> future, I think we should look for ways to improve this workflow, including
+>> adding the VM option to remove the need to manually install fontforge and
+>> ttfautohint.
+>>
+>> Thanks
+>> Justin
+>>
+>> On February 1, 2018 at 12:50:44 PM, Justin Obara (obara.justin at gmail.com)
+>> wrote:
+>>
+>>
+>> Hi Tony,
+>>
+>> I was thinking about this more today and I?m not sure it will work in the
+>> same repo. Basically the issue is that it uses a grunt task to do the font
+>> generation while relying on fontforge and ttfautohint installed separately
+>> on the machine. The issue of course is the npm install required and
+>> bridging across a host and vm. We use grunt for other build tasks that have
+>> been run on the host machine and probably won?t want to force anyone to
+>> have to use the vm.
+>>
+>> I?m wondering now if we just add something to the Infusion-Icons repo for
+>> building fonts. We could require that fontforge and ttfautohint are
+>> installed, or setup a vm option. Any thoughts?
+>>
+>> Thanks
+>> Justin
+>>
+>> On January 26, 2018 at 8:13:45 AM, Justin Obara (obara.justin at gmail.com)
+>> wrote:
+>>
+>> Hi Tony,
+>>
+>> Thanks for this suggestion. The VM approach seems like a good option. I
+>> don?t think it will be something that we run that frequently, so the
+>> overhead of the VM shouldn?t be too much to worry about.
+>>
+>> Regarding location, I think I?d prefer having it in the main repo. I feel
+>> like it will be easier to update the icons if the build process is
+>> colocated, and it should be fine to version the icons alongside Infusion. I
+>> suppose if we break Infusion out into a monorepo we could explore
+>> separating the icons into their own package(s) (there will likely be
+>> separate fonts for each component that uses icons in order to keep file
+>> sizes to a minimum). I?m open to other ideas though.
+>>
+>> Thanks
+>> Justin
+>>
+>>
+>> On January 26, 2018 at 3:38:36 AM, Tony Atkins (tony at raisingthefloor.org)
+>> wrote:
+>>
+>> Thanks for the writeup, Justin.
+>>
+>> I think the obvious solution here is to use our existing VM
+>> infrastructure to make it easy to build the font regardless of the host
+>> platform.  There are fontforge packages for Linux, we just need to have a
+>> Vagrant VM that installs fontforge as part of its setup steps.  I'd suggest
+>> using the Linux VM because it's more amenable to using vagrant ssh commands
+>> as part of npm script definitions.  We could add a vagrant:buildFont script
+>> or the like that runs the build within the VM.   Just like coverage reports
+>> and other artefacts created from within the VM, the final icon font would
+>> be available from the host machine at the end of the build process.
+>>
+>> I can't imagine us writing a tool to verify whether an icon looks
+>> reasonable or not, so manual intervention is still required whatever we
+>> do.  To assist in the review, we could create a page that displays all
+>> icons, ideally with something like the UIOptions component so we can test
+>> high contrast.  I would imagine that whomever is running the build would
+>> review this, and then we have a decision about how to publish it.
+>>
+>> To me, it makes sense to move the icon font to a small repo (or small
+>> part of a monorepo) and then manually publish a versioned release of the
+>> icon font.  As we don't want to get in the business of managing constant
+>> releases, I'd imagine us making use of fluid-publish, and creating dev
+>> releases to test with work in progress.
+>>
+>> I understand this might be a bit of a reach, I could also see us setting
+>> up additional commands that run against the linux VM we use to test
+>> infusion itself and leaving it in the main repo.  In that scenario, the
+>> font can be updated by any commit, and the version is simply pinned to
+>> whichever dev or standard release other packages pull in.
+>>
+>> Happy to discuss here or in a future meeting, if we agreed that the VM
+>> approach is worth doing somewhere, and then define "somewhere", I'd imagine
+>> this being a pretty easy thing to set up.
+>>
+>> Cheers,
+>>
+>>
+>> Tony
+>>
+>>
+>>
+>> On 25 January 2018 at 20:35, Justin Obara <obara.justin at gmail.com> wrote:
+>>
+>>> Recently we?ve been working on a couple of tasks to add new preferences
+>>> to the prefs framework: letter-spacing (FLUID-6204
+>>> <https://issues.fluidproject.org/browse/FLUID-6204>) and
+>>> syllabification (FLUID-6240
+>>> <https://issues.fluidproject.org/browse/FLUID-6240>). For both of these
+>>> new preferences we?ll need to provide a new icon for the adjuster.
+>>>
+>>> Icons for the preferences framework are added using an icon font. The
+>>> current icon font was pre-generated with the required icons included.
+>>> However, we found that it was hard to maintain when new icons are needed.
+>>> To that end, work was done to implement a repository of icons (
+>>> Infusion-Icons <https://github.com/fluid-project/infusion-icons>) from
+>>> which we could run a build step to generate the icon font. (see:
+>>> FLUID-5555 <https://issues.fluidproject.org/browse/FLUID-5555>).
+>>>
+>>> As part of my recent work, I?ve been looking at incorporating a build
+>>> step in Infusion to generate the icon fonts using icons from the
+>>> Infusion-Icons repo. We?re taking this opportunity to update and unify the
+>>> icons as well, and along the way have learned a lot about how icons should
+>>> be constructed. (see: Standard workflow in maintaining and creating
+>>> icon fonts
+>>> <https://wiki.fluidproject.org/display/fluid/Standard+workflow+in+maintaining+and+creating+icon+fonts>
+>>>  and Infusion Icons Visual Style Guide
+>>> <https://wiki.fluidproject.org/display/fluid/Infusion+Icons+Visual+Style+Guide>).
+>>> However, it seems that the build system we were hoping for lacks the
+>>> robustness required for it to be a build step in Infusion.
+>>>
+>>> The original hope and expectation was to use grunt-webfont
+>>> <https://github.com/sapegin/grunt-webfont> and it?s node engine based
+>>> off of svgicons2svgfont <https://github.com/nfroidure/svgicons2svgfont> to
+>>> generate the icon font. With much research and trial and error we have yet
+>>> to be able to produce an acceptable icon font, in particular when complex
+>>> glyphs are required some of the glyphs become distorted and jumbled. See
+>>> ?icon output.png? attached for an example of a distorted icon. To
+>>> experiment with this directly you can run the attached ?size.svg? through
+>>> http://nfroidure.github.io/svgiconfont/ with ?Font height? set to 512.
+>>>
+>>> Fortunately grunt-webfont provides the option to use an alternative
+>>> engine, fontforge <https://fontforge.github.io/en-US/>  In
+>>> experimenting with our new icon set, I?ve found that fontforge actually
+>>> produces a proper icon font. However, there is a trade off. Although
+>>> fontforge is available for macOS, Linux, and Windows, it is a manual
+>>> process to install it because it isn?t an NPM module. Unless there is a
+>>> straightforward way to install the platform specific versions of fontforge
+>>> as part of the "npm install" for Infusion, I don?t think it is safe to add
+>>> font generation as a build step. It would be very unfortunate if the icons
+>>> were broken in a release because the fontforge dependency was missing.
+>>> (NOTE: It seems that if fontforge is missing it will fall back to using the
+>>> node engine).
+>>>
+>>> Barring any suggestions for ensuring that fontforge is installed, I
+>>> think we should continue to manually updated the icon font(s) used in
+>>> Infusion. However, we should start generating the font using the
+>>> Infusion-Icons repo and grunt-webfont with the fontforge engine. We may
+>>> also want to commit a codepoints file
+>>> <https://github.com/sapegin/grunt-webfont#codepointsfile> to the
+>>> Infusion repo alongside the generated font to help keep track of which
+>>> icons are included and what codepoint refers to them. I believe this will
+>>> help make the icon fonts easier to generate, consistent and stable. It?s
+>>> not quite as convenient as having it part of the Infusion build, but it
+>>> should mean that the icons are always valid.
+>>>
+>>> Let us know what you think.
+>>>
+>>> Thanks
+>>> Justin
+>>>
+>>>
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>>> To unsubscribe, change settings or access archives,
+>>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>>
+>>
+>>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180208/4a24693e/attachment.html>
+
+From obara.justin at gmail.com  Thu Feb  8 15:12:54 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 8 Feb 2018 07:12:54 -0800
+Subject: Icon font building
+In-Reply-To: <CAE9TW9DL59-4vu7DJFT63nEKeF=Qdit+4v69OfmN4pugn=PTbA@mail.gmail.com>
+References: <CAG0oyY+bQPDviKcfXZ8f3AupJYdM1dKh0kd5g4Zpm161my2YLw@mail.gmail.com>
+ <CAE9TW9BHNMiQne0Qg3kpQFo8pu4T_Z_j1BG19ny5Yb8fZFN1Bg@mail.gmail.com>
+ <CAG0oyYLHSs2d7XB8b_hQ=M1FeNgH=zLjc3uTfBxsaK-tX5BoQw@mail.gmail.com>
+ <CAG0oyY+Ho9N54atnfzW0BjOR33oQpnKPvkS2MW550xe19Grjbg@mail.gmail.com>
+ <CAG0oyYJBPvoHAzmPMoVafiXhuPM816z+-eticLd3-E3g+3vPrw@mail.gmail.com>
+ <CAE9TW9AB49Ts30sN=vZYrRvs1vQ9AWmCTtQ0FrJV8nc_6HFh4Q@mail.gmail.com>
+ <CAG0oyYJCL40W_eeXXtH+jx1sqGiGyHVn0qFm2vkc1MfYXd6iAg@mail.gmail.com>
+ <CAG0oyYJLxt7SMJqwOU3kZb9p5pRbb+of0YhtotJrg3cQtDCHMg@mail.gmail.com>
+ <CAG0oyYJ8odgdRKdrYvtnMQ2k4=vaPcuWY9zTTBHixVkYd8FJuA@mail.gmail.com>
+ <CAE9TW9DL59-4vu7DJFT63nEKeF=Qdit+4v69OfmN4pugn=PTbA@mail.gmail.com>
+Message-ID: <CAG0oyYLORwL2VzoXLBLkePMZXp3n=APfHYmj9SoPEoAD+OH=4g@mail.gmail.com>
+
+Thanks Tony,
+
+That was really quick. I?ll take a look at it.
+
+Thanks
+Justin
+
+
+On February 8, 2018 at 5:14:57 AM, Tony Atkins (tony at raisingthefloor.org)
+wrote:
+
+Hi, All:
+
+As I didn't want to block Justin's work, I went ahead and added the Vagrant
+configuration and docs this morning.  See my pull against his pull here:
+
+https://github.com/jobara/infusion-icons/pull/1
+
+Cheers,
+
+
+Tony
+
+On 7 February 2018 at 15:35, Justin Obara <obara.justin at gmail.com> wrote:
+
+> I?ve filed a PR <https://github.com/fluid-project/infusion-icons/pull/4> for
+> my current build scripts. It would be great if we could include the VM
+> setup in this PR, but if not, we can file a separate JIRA to add it later.
+>
+> Thanks
+> Justin
+>
+>
+> On February 5, 2018 at 11:33:46 AM, Justin Obara (obara.justin at gmail.com)
+> wrote:
+>
+> Hi Tony,
+>
+> I have the grunt tasks working for generating a the icon fonts. You can
+> either generate a font with all the icons or a custom font based off a
+> supplied config file.
+>
+> https://github.com/jobara/infusion-icons/tree/FLUID-6244
+>
+> Thanks again for the help with the VM setup.
+>
+> Thanks
+> Justin
+>
+>
+> On February 2, 2018 at 7:18:24 AM, Justin Obara (obara.justin at gmail.com)
+> wrote:
+>
+> Hi Tony,
+>
+> Thanks for your help. I?ll get the grunt script setup. It will be some
+> extra work to get things to work with an external config file, but I?m
+> hoping not much extra. Anyways I?ll check in with you once that?s in place.
+>
+>
+> We can add the font building to our CI, know that the build succeeded, and
+> have the fonts available as an artefact associated with a successful build.
+>
+>
+> I?m not sure if that would work in the process I described, but I guess we
+> can touch base on it once there?s something in place to work from.
+>
+> Thanks
+> Justin
+>
+> On February 2, 2018 at 4:57:26 AM, Tony Atkins (tony at raisingthefloor.org)
+> wrote:
+>
+> Hi, Justin:
+>
+> It's incredibly trivial to set up a Vagrantfile with Alfredo's new
+> plugin.  Let me know once you have the grunt script setup and I can submit
+> a pull against your branch or otherwise assist.
+>
+> Cheers,
+>
+>
+> Tony
+>
+> On 1 February 2018 at 22:10, Justin Obara <obara.justin at gmail.com> wrote:
+>
+>> I?ve filed a FLUID-6244
+>> <https://issues.fluidproject.org/browse/FLUID-6244> to address this, at
+>> least as an initial step, by adding a grunt build process to the
+>> Infusion-Icons <https://github.com/fluid-project/infusion-icons> repo.
+>>
+>> Here's the suggestion for the new process:
+>>
+>>    - In Infusion-Icons add a grunt task to generate an icon font that
+>>    includes all of the icons
+>>    - In Infusion-Icons add a grunt task for building a custom icon font
+>>    based on a config file
+>>    -
+>>       - The config file will be versioned in the project's repo (e.g.
+>>       Infusion), and include the paths to the SVGs to use, and their codepoints
+>>       - The config file would be able to contain any configuration that
+>>       is valid for grunt-webfont task
+>>    - After an icon font is generated, the implementor will need to
+>>    manually place it in the specific project repo
+>>
+>> Example Config:
+>> {
+>>     src: [
+>>         "svg/contrast.svg",
+>>         "svg/reset-undo-arrow.svg",
+>>         "svg/line-space-expanded.svg",
+>>         "svg/line-space-condensed.svg",
+>>         "svg/line-space.svg"
+>>     ],
+>>     options: {
+>>         font: "custom-icons",
+>>         codepoints: {
+>>             "contrast": 0xE005,
+>>             "reset-undo-arrow": 0xE008,
+>>             "line-space-expanded": 0xE009,
+>>             "line-space-condensed": 0xE00a,
+>>             "line-space": 0xE00b
+>>         }
+>>     }
+>> }
+>>
+>> I understand this isn?t the most elegant solution, but I think it will at
+>> least, in the short term, provide a workable solution that still preserves
+>> the configuration for generating the icon font and make it easier to see
+>> which icons are included at which codepoints. As we have time in the
+>> future, I think we should look for ways to improve this workflow, including
+>> adding the VM option to remove the need to manually install fontforge and
+>> ttfautohint.
+>>
+>> Thanks
+>> Justin
+>>
+>> On February 1, 2018 at 12:50:44 PM, Justin Obara (obara.justin at gmail.com)
+>> wrote:
+>>
+>>
+>> Hi Tony,
+>>
+>> I was thinking about this more today and I?m not sure it will work in the
+>> same repo. Basically the issue is that it uses a grunt task to do the font
+>> generation while relying on fontforge and ttfautohint installed separately
+>> on the machine. The issue of course is the npm install required and
+>> bridging across a host and vm. We use grunt for other build tasks that have
+>> been run on the host machine and probably won?t want to force anyone to
+>> have to use the vm.
+>>
+>> I?m wondering now if we just add something to the Infusion-Icons repo for
+>> building fonts. We could require that fontforge and ttfautohint are
+>> installed, or setup a vm option. Any thoughts?
+>>
+>> Thanks
+>> Justin
+>>
+>> On January 26, 2018 at 8:13:45 AM, Justin Obara (obara.justin at gmail.com)
+>> wrote:
+>>
+>> Hi Tony,
+>>
+>> Thanks for this suggestion. The VM approach seems like a good option. I
+>> don?t think it will be something that we run that frequently, so the
+>> overhead of the VM shouldn?t be too much to worry about.
+>>
+>> Regarding location, I think I?d prefer having it in the main repo. I feel
+>> like it will be easier to update the icons if the build process is
+>> colocated, and it should be fine to version the icons alongside Infusion. I
+>> suppose if we break Infusion out into a monorepo we could explore
+>> separating the icons into their own package(s) (there will likely be
+>> separate fonts for each component that uses icons in order to keep file
+>> sizes to a minimum). I?m open to other ideas though.
+>>
+>> Thanks
+>> Justin
+>>
+>>
+>> On January 26, 2018 at 3:38:36 AM, Tony Atkins (tony at raisingthefloor.org)
+>> wrote:
+>>
+>> Thanks for the writeup, Justin.
+>>
+>> I think the obvious solution here is to use our existing VM
+>> infrastructure to make it easy to build the font regardless of the host
+>> platform.  There are fontforge packages for Linux, we just need to have a
+>> Vagrant VM that installs fontforge as part of its setup steps.  I'd suggest
+>> using the Linux VM because it's more amenable to using vagrant ssh commands
+>> as part of npm script definitions.  We could add a vagrant:buildFont script
+>> or the like that runs the build within the VM.   Just like coverage reports
+>> and other artefacts created from within the VM, the final icon font would
+>> be available from the host machine at the end of the build process.
+>>
+>> I can't imagine us writing a tool to verify whether an icon looks
+>> reasonable or not, so manual intervention is still required whatever we
+>> do.  To assist in the review, we could create a page that displays all
+>> icons, ideally with something like the UIOptions component so we can test
+>> high contrast.  I would imagine that whomever is running the build would
+>> review this, and then we have a decision about how to publish it.
+>>
+>> To me, it makes sense to move the icon font to a small repo (or small
+>> part of a monorepo) and then manually publish a versioned release of the
+>> icon font.  As we don't want to get in the business of managing constant
+>> releases, I'd imagine us making use of fluid-publish, and creating dev
+>> releases to test with work in progress.
+>>
+>> I understand this might be a bit of a reach, I could also see us setting
+>> up additional commands that run against the linux VM we use to test
+>> infusion itself and leaving it in the main repo.  In that scenario, the
+>> font can be updated by any commit, and the version is simply pinned to
+>> whichever dev or standard release other packages pull in.
+>>
+>> Happy to discuss here or in a future meeting, if we agreed that the VM
+>> approach is worth doing somewhere, and then define "somewhere", I'd imagine
+>> this being a pretty easy thing to set up.
+>>
+>> Cheers,
+>>
+>>
+>> Tony
+>>
+>>
+>>
+>> On 25 January 2018 at 20:35, Justin Obara <obara.justin at gmail.com> wrote:
+>>
+>>> Recently we?ve been working on a couple of tasks to add new preferences
+>>> to the prefs framework: letter-spacing (FLUID-6204
+>>> <https://issues.fluidproject.org/browse/FLUID-6204>) and
+>>> syllabification (FLUID-6240
+>>> <https://issues.fluidproject.org/browse/FLUID-6240>). For both of these
+>>> new preferences we?ll need to provide a new icon for the adjuster.
+>>>
+>>> Icons for the preferences framework are added using an icon font. The
+>>> current icon font was pre-generated with the required icons included.
+>>> However, we found that it was hard to maintain when new icons are needed.
+>>> To that end, work was done to implement a repository of icons (
+>>> Infusion-Icons <https://github.com/fluid-project/infusion-icons>) from
+>>> which we could run a build step to generate the icon font. (see:
+>>> FLUID-5555 <https://issues.fluidproject.org/browse/FLUID-5555>).
+>>>
+>>> As part of my recent work, I?ve been looking at incorporating a build
+>>> step in Infusion to generate the icon fonts using icons from the
+>>> Infusion-Icons repo. We?re taking this opportunity to update and unify the
+>>> icons as well, and along the way have learned a lot about how icons should
+>>> be constructed. (see: Standard workflow in maintaining and creating
+>>> icon fonts
+>>> <https://wiki.fluidproject.org/display/fluid/Standard+workflow+in+maintaining+and+creating+icon+fonts>
+>>>  and Infusion Icons Visual Style Guide
+>>> <https://wiki.fluidproject.org/display/fluid/Infusion+Icons+Visual+Style+Guide>).
+>>> However, it seems that the build system we were hoping for lacks the
+>>> robustness required for it to be a build step in Infusion.
+>>>
+>>> The original hope and expectation was to use grunt-webfont
+>>> <https://github.com/sapegin/grunt-webfont> and it?s node engine based
+>>> off of svgicons2svgfont <https://github.com/nfroidure/svgicons2svgfont> to
+>>> generate the icon font. With much research and trial and error we have yet
+>>> to be able to produce an acceptable icon font, in particular when complex
+>>> glyphs are required some of the glyphs become distorted and jumbled. See
+>>> ?icon output.png? attached for an example of a distorted icon. To
+>>> experiment with this directly you can run the attached ?size.svg? through
+>>> http://nfroidure.github.io/svgiconfont/ with ?Font height? set to 512.
+>>>
+>>> Fortunately grunt-webfont provides the option to use an alternative
+>>> engine, fontforge <https://fontforge.github.io/en-US/>  In
+>>> experimenting with our new icon set, I?ve found that fontforge actually
+>>> produces a proper icon font. However, there is a trade off. Although
+>>> fontforge is available for macOS, Linux, and Windows, it is a manual
+>>> process to install it because it isn?t an NPM module. Unless there is a
+>>> straightforward way to install the platform specific versions of fontforge
+>>> as part of the "npm install" for Infusion, I don?t think it is safe to add
+>>> font generation as a build step. It would be very unfortunate if the icons
+>>> were broken in a release because the fontforge dependency was missing.
+>>> (NOTE: It seems that if fontforge is missing it will fall back to using the
+>>> node engine).
+>>>
+>>> Barring any suggestions for ensuring that fontforge is installed, I
+>>> think we should continue to manually updated the icon font(s) used in
+>>> Infusion. However, we should start generating the font using the
+>>> Infusion-Icons repo and grunt-webfont with the fontforge engine. We may
+>>> also want to commit a codepoints file
+>>> <https://github.com/sapegin/grunt-webfont#codepointsfile> to the
+>>> Infusion repo alongside the generated font to help keep track of which
+>>> icons are included and what codepoint refers to them. I believe this will
+>>> help make the icon fonts easier to generate, consistent and stable. It?s
+>>> not quite as convenient as having it part of the Infusion build, but it
+>>> should mean that the icons are always valid.
+>>>
+>>> Let us know what you think.
+>>>
+>>> Thanks
+>>> Justin
+>>>
+>>>
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>>> To unsubscribe, change settings or access archives,
+>>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>>
+>>
+>>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180208/cf3ad004/attachment.html>
+
+From gtirloni at ocadu.ca  Thu Feb  8 15:38:09 2018
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Thu, 8 Feb 2018 15:38:09 +0000
+Subject: vagrant and 404 metadata warnings
+Message-ID: <YQXPR0101MB078937AB2563567BDB1FC3F8A6F30@YQXPR0101MB0789.CANPRD01.PROD.OUTLOOK.COM>
+
+Hello,
+
+  If you're seeing this warning during `vagrant up`:
+
+==> default: There was a problem while downloading the metadata for your box
+==> default: to check for updates. This is not an error, since it is usually due
+==> default: to temporary network problems. This is just a warning. The problem
+==> default: encountered was:
+==> default:
+==> default: The requested URL returned error: 404 Not Found
+==> default:
+==> default: If you want to check for box updates, verify your network connection
+==> default: is valid and try again.
+
+  Here's VagrantCloud support response:
+
+     "Please upgrade to latest version of Vagrant. We did change the end point of the vagrant cloud, so you may need to re-add those boxes to rid off those errors."
+
+  After updating to v2.0.2, remove the boxes (unfortunately you'll have to download everything again):
+
+vagrant box remove centos/7
+vagrant box remove inclusivedesign/fedora26
+vagrant box remove inclusivedesign/fedora27
+vagrant box remove inclusivedesign/windows10-eval-x64-Apps
+
+  Until we have new box versions, it's okay to ignore this warning but it probably means Vagrant won't auto update the boxes in the future if you don't remove them at some point. Rather annoying.
+
+Regards,
+Giovanni
+
+From tony at raisingthefloor.org  Fri Feb  9 09:56:22 2018
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Fri, 9 Feb 2018 10:56:22 +0100
+Subject: vagrant and 404 metadata warnings
+In-Reply-To: <YQXPR0101MB078937AB2563567BDB1FC3F8A6F30@YQXPR0101MB0789.CANPRD01.PROD.OUTLOOK.COM>
+References: <YQXPR0101MB078937AB2563567BDB1FC3F8A6F30@YQXPR0101MB0789.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <CAE9TW9DNBpxPQ816tK0Asc1qCRTm4aA__rM1EfD4oHmcU6_5LQ@mail.gmail.com>
+
+Very helpful, Gio.  Thanks for getting out ahead of this before it
+surprised people down the road.
+
+Cheers,
+
+
+Tony
+
+On 8 February 2018 at 16:38, Tirloni, Giovanni <gtirloni at ocadu.ca> wrote:
+
+> Hello,
+>
+>   If you're seeing this warning during `vagrant up`:
+>
+> ==> default: There was a problem while downloading the metadata for your
+> box
+> ==> default: to check for updates. This is not an error, since it is
+> usually due
+> ==> default: to temporary network problems. This is just a warning. The
+> problem
+> ==> default: encountered was:
+> ==> default:
+> ==> default: The requested URL returned error: 404 Not Found
+> ==> default:
+> ==> default: If you want to check for box updates, verify your network
+> connection
+> ==> default: is valid and try again.
+>
+>   Here's VagrantCloud support response:
+>
+>      "Please upgrade to latest version of Vagrant. We did change the end
+> point of the vagrant cloud, so you may need to re-add those boxes to rid
+> off those errors."
+>
+>   After updating to v2.0.2, remove the boxes (unfortunately you'll have to
+> download everything again):
+>
+> vagrant box remove centos/7
+> vagrant box remove inclusivedesign/fedora26
+> vagrant box remove inclusivedesign/fedora27
+> vagrant box remove inclusivedesign/windows10-eval-x64-Apps
+>
+>   Until we have new box versions, it's okay to ignore this warning but it
+> probably means Vagrant won't auto update the boxes in the future if you
+> don't remove them at some point. Rather annoying.
+>
+> Regards,
+> Giovanni
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180209/c5f64ff7/attachment.html>
+
+From gtirloni at ocadu.ca  Fri Feb  9 10:52:04 2018
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Fri, 9 Feb 2018 10:52:04 +0000
+Subject: JIRA and Confluence updated
+Message-ID: <YQXPR0101MB0789BC90ACDD4C04BDB15A4DA6F20@YQXPR0101MB0789.CANPRD01.PROD.OUTLOOK.COM>
+
+Hello,
+
+    JIRA has been updated to v7.7.1 and Confluence to v6.7.0
+
+    https://confluence.atlassian.com/doc/confluence-6-7-release-notes-943529910.html
+    https://confluence.atlassian.com/jirasoftware/jira-software-7-7-x-upgrade-notes-941594485.html
+
+    Please report any issues here.
+
+Regards,
+Giovanni
+
+From obara.justin at gmail.com  Mon Feb 12 13:52:18 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 12 Feb 2018 08:52:18 -0500
+Subject: Community Meeting ( Feb 14 ): Co-production & Co-design
+Message-ID: <CAG0oyYJNbQPGE_ekuy0Tu6UQsiLmsf+K3vBN40VrDttoCz9g9A@mail.gmail.com>
+
+At this week?s Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( Feb 14,
+2018 ) we?ll be discussing co-production and co-design with Values into
+Action <http://www.valuesintoaction.org/>.
+
+Link to Notes
+<https://wiki.fluidproject.org/pages/viewpage.action?pageId=154075228>
+
+Time:
+
+2:30 - 4:00pm ET
+
+
+Location:
+
+Locally: IDRC Office <http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup
+<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo
+video conference
+
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180212/c0d7fc04/attachment.html>
+
+From aharnum at ocadu.ca  Mon Feb 12 15:14:29 2018
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Mon, 12 Feb 2018 15:14:29 +0000
+Subject: Considerate Pair Programming (3-parter)
+Message-ID: <EBCC420A-2300-4954-A594-934402030225@ocadu.ca>
+
+Interesting recent series on pair programming dynamics:
+
+  *   http://sedano.org/toddsedano/2017/10/24/considerate-pair-programming.html
+  *   http://sedano.org/toddsedano/2017/10/23/considerate-pair-programming.html
+  *   http://sedano.org/toddsedano/2017/10/22/considerate-pair-programming.html
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180212/2ec1cc25/attachment.html>
+
+From tony at raisingthefloor.org  Tue Feb 13 09:27:00 2018
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Tue, 13 Feb 2018 10:27:00 +0100
+Subject: Considerate Pair Programming (3-parter)
+In-Reply-To: <EBCC420A-2300-4954-A594-934402030225@ocadu.ca>
+References: <EBCC420A-2300-4954-A594-934402030225@ocadu.ca>
+Message-ID: <CAE9TW9Dzins_+_kJqrT6mY+hk5Kv3nV+ZiTztUEPe26aYgcjWQ@mail.gmail.com>
+
+Hi, Alan:
+
+Thanks very much for sharing this.  I am taking the time over the next few
+days to read each entry and think it over, the first entry was both a good
+introduction and already very insightful and useful.
+
+Although some of the mechanics and the intensity described are unique to
+sustained face-to-face pair programming sessions, this also seems very
+relevant to pull requests and community discussions in general.
+
+Thanks again,
+
+
+Tony
+
+On 12 February 2018 at 16:14, Harnum, Alan <aharnum at ocadu.ca> wrote:
+
+> Interesting recent series on pair programming dynamics:
+>
+>    - http://sedano.org/toddsedano/2017/10/24/considerate-pair-
+>    programming.html
+>    - http://sedano.org/toddsedano/2017/10/23/considerate-pair-
+>    programming.html
+>    - http://sedano.org/toddsedano/2017/10/22/considerate-pair-
+>    programming.html
+>
+>
+>
+>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180213/f05a9e66/attachment.html>
+
+From obara.justin at gmail.com  Tue Feb 13 14:12:05 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 13 Feb 2018 09:12:05 -0500
+Subject: Community Meeting ( Feb 14 ): Cancelled
+In-Reply-To: <CAG0oyYJNbQPGE_ekuy0Tu6UQsiLmsf+K3vBN40VrDttoCz9g9A@mail.gmail.com>
+References: <CAG0oyYJNbQPGE_ekuy0Tu6UQsiLmsf+K3vBN40VrDttoCz9g9A@mail.gmail.com>
+Message-ID: <CAG0oyYJFS0VHvOkAfQDxXGLMnzRwm5ezaxBAgG3Y70r3JxQv+Q@mail.gmail.com>
+
+Unfortunately due to a scheduling conflict at the IDRC, we?ve had to cancel
+this weeks community meeting. We plan to reschedule the co-production &
+co-design topic for a future date. See the Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> page for
+updates.
+
+Sorry for the inconvenience.
+
+Thanks
+Justin
+
+On February 12, 2018 at 8:52:18 AM, Justin Obara (obara.justin at gmail.com)
+wrote:
+
+At this week?s Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( Feb 14,
+2018 ) we?ll be discussing co-production and co-design with Values into
+Action <http://www.valuesintoaction.org/>.
+
+Link to Notes
+<https://wiki.fluidproject.org/pages/viewpage.action?pageId=154075228>
+
+Time:
+
+2:30 - 4:00pm ET
+
+
+Location:
+
+Locally: IDRC Office <http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup
+<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo
+video conference
+
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180213/b95f3fe6/attachment.html>
+
+From aharnum at ocadu.ca  Wed Feb 14 20:14:40 2018
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Wed, 14 Feb 2018 20:14:40 +0000
+Subject: Clayton Lewis at Benetech
+Message-ID: <981A3E26-7F9D-4050-9F74-EC0A96B286DF@ocadu.ca>
+
+?I recently sat down with Clayton Lewis, Professor of Computer Science and Fellow at the Institute of Cognitive Science at the University of Colorado Boulder, who is serving as an advisor to Benetech?s DIAGRAM Center<http://www.diagramcenter.org/> for six months. Clayton?s expertise in human computer interaction, inclusive design, and assistive technology for students with learning differences will help drive new frontiers for DIAGRAM.?
+
+https://benetech.org/clayton-lewis-inclusive-design/
+
+Mentions GPII and some of the work we?ve been exploring with programming environments for children.
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180214/3f1d5908/attachment.html>
+
+From eguerrero at ocadu.ca  Mon Feb 19 21:02:28 2018
+From: eguerrero at ocadu.ca (Guerrero, Eloisa)
+Date: Mon, 19 Feb 2018 21:02:28 +0000
+Subject: Community Meeting ( Feb 21 ): Digital health surveillance and rights
+Message-ID: <A2650B70-6293-4EDD-B626-79C24FFE986F@ocadu.ca>
+
+At this week?s Community Meeting<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( Feb 21, 2018 ) we?ll be discussing co-production and co-design with Ellie Marshall.
+
+Link to Notes<https://wiki.fluidproject.org/display/fluid/Community+Meeting+Notes+(Feb+21,+2018)+-+Digital+Health+Surveillance+and+Digital+Rights>
+
+Time:
+2:30 - 4:00pm ET
+
+Location:
+Locally: IDRC Office<http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> Vidyo video conference
+
+Thanks,
+
+Eloisa
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180219/570b8c46/attachment.html>
+
+From eguerrero at ocadu.ca  Mon Feb 19 21:06:26 2018
+From: eguerrero at ocadu.ca (Guerrero, Eloisa)
+Date: Mon, 19 Feb 2018 21:06:26 +0000
+Subject: Community Meeting ( Feb 21 ): Digital health surveillance and
+ rights
+In-Reply-To: <A2650B70-6293-4EDD-B626-79C24FFE986F@ocadu.ca>
+References: <A2650B70-6293-4EDD-B626-79C24FFE986F@ocadu.ca>
+Message-ID: <8F5CAD0A-4343-4905-B12A-4BE8C3A93EEF@ocadu.ca>
+
+Apologies ? as per the subject, we will be discussing digital health surveillance and digital rights, presented by Ellie Marshall.
+
+
+On Feb 19, 2018, at 16:02, Guerrero, Eloisa <eguerrero at ocadu.ca<mailto:eguerrero at ocadu.ca>> wrote:
+
+At this week?s Community Meeting<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( Feb 21, 2018 ) we?ll be discussing co-production and co-design with Ellie Marshall.
+
+Link to Notes<https://wiki.fluidproject.org/display/fluid/Community+Meeting+Notes+(Feb+21,+2018)+-+Digital+Health+Surveillance+and+Digital+Rights>
+
+Time:
+2:30 - 4:00pm ET
+
+Location:
+Locally: IDRC Office<http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> Vidyo video conference
+
+Thanks,
+
+Eloisa
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>
+To unsubscribe, change settings or access archives,
+see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180219/ad1091d7/attachment.html>
+
+From jhung at ocadu.ca  Tue Feb 20 14:18:18 2018
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Tue, 20 Feb 2018 14:18:18 +0000
+Subject: Community design crit - Feb 20 cancelled
+Message-ID: <YQXPR0101MB1814A4F96E9CA02153A1AD37D4CF0@YQXPR0101MB1814.CANPRD01.PROD.OUTLOOK.COM>
+
+There will not be a design crit today February 20.
+
+
+If anyone has a design they would like to share in the future please let me know.
+
+Thanks!
+
+
+- Jon.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180220/633a9f93/attachment.html>
+
+From obara.justin at gmail.com  Thu Feb 22 12:39:12 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 22 Feb 2018 07:39:12 -0500
+Subject: Fwd: [GSoC Mentors] Unusual student behavior trying to prevent others
+ from applying for GSoC
+Message-ID: <CAG0oyYKc2QcANb_D5YYughHzBqsjnVV2ijtNrD0O_Q4G51iRVA@mail.gmail.com>
+
+Hello everyone,
+
+I?m forwarding this e-mail from the GSoC mentors list as it?s something
+that could potentially affect our community. I?m hopeful that nothing of
+this sort will befall us, but wanted to make sure everyone was aware and
+prepared.
+
+Please review the Inclusion in the Fluid Community
+<https://wiki.fluidproject.org/display/fluid/Inclusion+in+the+Fluid+Community>
+document.
+If there are any GSoC specific issues, please also notify myself, Alan or
+Cindy.
+
+Thanks
+Justin
+
+
+On February 21, 2018 at 8:21:21 PM, 'sttaylor' via Google Summer of Code
+Mentors List (google-summer-of-code-mentors-list at googlegroups.com) wrote:
+
+*Hi all,*
+
+*We had a report from a GSoC org of some unusual behavior by some
+"students". The behavior was definitely a CoC situation for the
+organization. We think it is an important topic to address so with the
+org's permission I am posting their odd situation below.*
+
+* A person started sending personal messages to the our chat channel and
+depending how much a person responded, they sent more or fewer insults.
+This person also made it sound like they were not going to review any new
+applications so don't bother applying - acting as if they were associated
+with the org to try and scare off other students from participating with
+the org. *(Likely to try and have less competition for themselves...)*
+
+* Another person used a similar name to one of the Org Admins and stating
+they were a relative of the OA (they weren't) and sent a batch of PMs,
+trying to convince students that ORG A was no longer doing GSoC and they
+shouldn't apply and also generally being insulting and unpleasant, etc.
+
+I think we've managed to handle these two incidents pretty well within our
+community, but I wouldn't be surprised if (A) these people do the same
+thing with other communities and/or attempt to do GSoC with another org or
+(B) this is a thing that starts happening more because some people
+somewhere have started popularizing the idea that you need to scare away
+other applicants to get into GSoC.  So, I wanted to pass on the info.
+
+I'm not sure there's much you can do to help prevent this from happening
+elsewhere (I doubt these folks read the program rules), but figured I'd
+pass it on in case what we've been seeing isn't an isolated incident.
+
+
+*If you have something similar occur in your community during this GSoC
+period please email us directly at gsoc-support at google.com
+<gsoc-support at google.com> Thanks.*
+
+*Best,*
+*Stephanie*
+--
+You received this message because you are subscribed to the Google Groups
+"Google Summer of Code Mentors List" group.
+To unsubscribe from this group and stop receiving emails from it, send an
+email to google-summer-of-code-mentors-list+unsubscribe at googlegroups.com.
+To post to this group, send email to
+google-summer-of-code-mentors-list at googlegroups.com.
+Visit this group at
+https://groups.google.com/group/google-summer-of-code-mentors-list.
+To view this discussion on the web visit
+https://groups.google.com/d/msgid/google-summer-of-code-mentors-list/38992f30-bec2-4522-b3b2-581fb6261def%40googlegroups.com
+<https://groups.google.com/d/msgid/google-summer-of-code-mentors-list/38992f30-bec2-4522-b3b2-581fb6261def%40googlegroups.com?utm_medium=email&utm_source=footer>
+.
+For more options, visit https://groups.google.com/d/optout.
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180222/e0648438/attachment.html>
+
+From aharnum at ocadu.ca  Thu Feb 22 16:01:03 2018
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Thu, 22 Feb 2018 16:01:03 +0000
+Subject: Brili, gamification of children's routines, targeted at learning
+ disabilities
+Message-ID: <B9C37C9E-0C9B-418F-BE39-14A1C1B0B863@ocadu.ca>
+
+Found via this article: https://www.thememo.com/2018/02/09/autism-apps-adhd-kids-apps-brili-app-technology-for-good/, with a somewhat more detailed article at https://betakit.com/tech-for-good-brili-applies-enterprise-tech-to-child-psychology/
+
+Site is here: https://brili.com/
+
+Aspects of interest for a number of projects the IDRC is working on in particular (MyL3, SJRK).
+
+Positive impression: the child of the founder is credited as the ?Product Testing Lead? (https://brili.com/team/); I think that?s pretty cool from a co-design perspective
+
+Negative impression ? big data surveillance culture seems kinda embedded in the product (I believe this quite common with these kinds of parental apps), conflation of parental oversight with big-data analysis: ?What?s great is that kids get to take ownership of the app, responding to prompts when they need to commit to eating breakfast, or doing chores, and benefitting at the end when excess minutes are added on to the free time? What?s more, the platform also uses IBM?s Cloud to let parents see their kids activity in real-time, empowering parents to feel a greater sense of patience and control around their child?s progress.?
+
+ALAN HARNUM
+SENIOR INCLUSIVE DEVELOPER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+E aharnum at ocadu.ca<mailto:aharnum at ocadu.ca>
+OCAD UNIVERSITY
+100 McCaul Street, Toronto, Canada, M5T 1W1
+www.ocadu.ca<http://ocadu.ca/>
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180222/a3c02da4/attachment.html>
+
+From aharnum at ocadu.ca  Fri Feb 23 22:47:34 2018
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Fri, 23 Feb 2018 22:47:34 +0000
+Subject: Draggable - New #a11y drag-and-drop library from Shopify
+Message-ID: <89998DA7-F3CF-46C5-9A6C-F5B91D01847B@ocadu.ca>
+
+Of interest: https://shopify.github.io/draggable/#a11yTour
+
+Haven?t looked beyond splashy splash page yet myself.
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180223/87e21931/attachment.html>
+
+From tony at raisingthefloor.org  Mon Feb 26 09:55:22 2018
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Mon, 26 Feb 2018 10:55:22 +0100
+Subject: Draggable - New #a11y drag-and-drop library from Shopify
+In-Reply-To: <89998DA7-F3CF-46C5-9A6C-F5B91D01847B@ocadu.ca>
+References: <89998DA7-F3CF-46C5-9A6C-F5B91D01847B@ocadu.ca>
+Message-ID: <CAE9TW9AktsyOgNnm=+g8gOXUuka2qy7QopSorku9-rdVFOpQWA@mail.gmail.com>
+
+Hi, Alan.
+
+I looked beyond the splashy page.  They do seem to add a smattering of ARAI
+roles as claimed, but my impression after navigating their demos with a
+keyboard is not all that good.  At least in their demos, most draggable
+elements do seem to support keyboard focus, but there doesn't seem to be a
+key binding to actually move a draggable element with the keyboard.  I
+tried a-Z, A-Z ctrl+a-z, arrows, enter, space, numbers, function keys,
+nothing makes a difference.  Turns out I'm not the only one to point this
+out, there's already an issue on GitHub:
+
+https://github.com/Shopify/draggable/issues/48
+
+Hopefully they will follow up on this in short order, as it does otherwise
+look interesting.
+
+Cheers,
+
+
+Tony
+
+On 23 February 2018 at 23:47, Harnum, Alan <aharnum at ocadu.ca> wrote:
+
+> Of interest: https://shopify.github.io/draggable/#a11yTour
+>
+>
+>
+> Haven?t looked beyond splashy splash page yet myself.
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180226/a74999ca/attachment.html>
+
+From obara.justin at gmail.com  Mon Feb 26 15:02:44 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 26 Feb 2018 10:02:44 -0500
+Subject: Community Meeting ( Feb 28 ): Co-creating 8 80 Cities: How to
+ meaningfully engage communities to build inclusive cities
+Message-ID: <CAG0oyYLqG71UTY8EMDQObBL9UftJQwhGO56VW2bBSng2=54-5w@mail.gmail.com>
+
+At this week?s Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( Feb 28,
+2018 ) Ryan O?Connor from 8 80 Cities <https://www.880cities.org> will be
+talking about "How to meaningfully engage communities to build inclusive
+cities?.
+
+Meeting Notes
+<https://wiki.fluidproject.org/display/fluid/Community+Meeting+Notes+%28Feb+28%2C+2018%29+-+Co-creating+8+80+Cities%3A+How+to+meaningfully+engage+communities+to+build+inclusive+cities>
+
+Description:
+
+8 80 Cities believes that if everything we did in our cities ? from
+building parks to designing transportation systems - was great for eight
+year-olds and eighty year-olds, then we would create inclusive and thriving
+cities that work for everyone. Creating 8 80 Cities begins with meaningful
+and inclusive community engagement. This presentation will describe our
+unique approach to community engagement, which focuses on building trust
+and ensuring everyone has a voice in the city building process. Through
+case studies and stories from our own work in cities across North America,
+we?ll share how engagement can lead to the inclusive design of streets and
+public spaces that work for all community members.
+
+
+Time:
+
+2:30 - 4:00pm ET
+
+
+Location:
+
+Locally: IDRC Office <http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup
+<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo
+video conference
+
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180226/94d61be7/attachment.html>
+
+From jhung at ocadu.ca  Mon Feb 26 19:10:21 2018
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 26 Feb 2018 19:10:21 +0000
+Subject: Community design crit - Feb. 27, PhET Keyboard prototype, and
+ Wordpress editor
+Message-ID: <YQXPR0101MB18141299BF44995A3941AAE7D4C10@YQXPR0101MB1814.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+For the design crit Tuesday February 27th, I will be sharing about a new keyboard prototype for Faraday's Law, and also the new opportunities for Floe authoring tools in the new Gutenberg editor for Wordpress.
+
+Relevant links:
+
+  *   Keyboard prototype for Faraday's Law<https://www.colorado.edu/physics/phet/dev/html/faradays-law/1.4.0-keyboard_jump.3/phet/faradays-law_en_phet.html?accessibility> (note: not fully screen reader accessible)
+  *   Wordpress Gutenberg front end demo<https://frontenberg.tomjn.com/> @ Tomjn
+
+
+The meeting will be from 10:00am to 11:00am ET and will be hosted in the Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto, and online in the Fluid-Standup Vidyo room.
+
+To join us online, visit the fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> Vidyo web conference room. If you have technical issues related to audio or video, please try Google Chrome to access the conference room.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+- Jon.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180226/c694e57a/attachment.html>
+
+From gtirloni at ocadu.ca  Wed Feb 28 16:50:12 2018
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Wed, 28 Feb 2018 16:50:12 +0000
+Subject: Fedora/CentOS vagrant boxes updated
+Message-ID: <YQXPR0101MB07899844F0E931A23A11246EA6C70@YQXPR0101MB0789.CANPRD01.PROD.OUTLOOK.COM>
+
+Hello,
+
+The following Vagrant boxes have been updated (v20180228):
+
+  * inclusivedesign/centos7
+  * inclusivedesign/fedora26
+  * inclusivedesign/fedora27
+
+They have been built/tested with:
+
+  * VirtualBox 5.2.8 (needed for Linux 4.15)
+  * vagrant 2.0.2
+
+You can update them by running these commands:
+
+  $ vagrant box update --box inclusivedesign/centos7
+  $ vagrant box update --box inclusivedesign/fedora26
+  $ vagrant box update --box inclusivedesign/fedora27
+
+You projects will need to be destroyed and recreated, please make backups if needed (vagrant destroy; vagrant up).
+
+To verify that all your boxes are up to date:
+
+  $ vagrant box outdated --global
+
+To remove old versions automatically:
+
+  $ vagrant box prune
+
+Best Regards,
+Giovanni
+
+From clown at alum.mit.edu  Wed Feb 28 19:18:32 2018
+From: clown at alum.mit.edu (Joseph Scheuhammer)
+Date: Wed, 28 Feb 2018 14:18:32 -0500
+Subject: Fedora/CentOS vagrant boxes updated
+In-Reply-To: <YQXPR0101MB07899844F0E931A23A11246EA6C70@YQXPR0101MB0789.CANPRD01.PROD.OUTLOOK.COM>
+References: <YQXPR0101MB07899844F0E931A23A11246EA6C70@YQXPR0101MB0789.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <155094f4-eb4e-9113-b3e5-a2b18130e9a7@alum.mit.edu>
+
+Hey Giovanni,
+
+On 2018-02-28 11:50 AM, Tirloni, Giovanni wrote:
+> They have been built/tested with:
+>
+>   * VirtualBox 5.2.8 (needed for Linux 4.15)
+
+Does this mean
+
+ 1. If your host OS is Linux 4.15, you need? VirtualBox 5.2.8, or
+ 2. If your Linux VM is Linux 4.15, you need? VirtualBox 5.2.8 ?
+
+I suppose "both" is a possibility as well.
+
+Put another way, my host is macOS (Hi Sierra).? Do I need to use
+VirtualBox 5.2.8 when I upgrade to the latest Vagrant boxes?
+
+Thanks.
+
+-- 
+;;;;joseph.
+
+'Call me hobophobic, but I don't think two vagrants should be allowed to marry.'
+                               - J. Tiedrich -
+
+
+From gtirloni at ocadu.ca  Wed Feb 28 19:31:36 2018
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Wed, 28 Feb 2018 19:31:36 +0000
+Subject: Fedora/CentOS vagrant boxes updated
+References: <YQXPR0101MB07899844F0E931A23A11246EA6C70@YQXPR0101MB0789.CANPRD01.PROD.OUTLOOK.COM>
+ <155094f4-eb4e-9113-b3e5-a2b18130e9a7@alum.mit.edu>
+Message-ID: <YQXPR0101MB0789E313D6D85399643161ADA6C70@YQXPR0101MB0789.CANPRD01.PROD.OUTLOOK.COM>
+
+On 02/28/2018 04:19 PM, Joseph Scheuhammer wrote:
+> Hey Giovanni,
+> Does this mean
+> 
+>   1. If your host OS is Linux 4.15, you need? VirtualBox 5.2.8, or
+>   2. If your Linux VM is Linux 4.15, you need? VirtualBox 5.2.8 ?
+> 
+> I suppose "both" is a possibility as well.
+> 
+> Put another way, my host is macOS (Hi Sierra).? Do I need to use
+> VirtualBox 5.2.8 when I upgrade to the latest Vagrant boxes?
+
+VirtualBox 5.2.8 is only needed inside the VM to install the Guest Additions on a 4.15 kernel. Fedora 27 recently updated to 4.15 so that was necessary while building the vagrant base box with all updates.
+
+You don't need to update. Usually having a moderately recent version of VirtualBox running on the host is enough to work with the newest VM/guest additions.
+
+From clown at alum.mit.edu  Wed Feb 28 19:32:57 2018
+From: clown at alum.mit.edu (Joseph Scheuhammer)
+Date: Wed, 28 Feb 2018 14:32:57 -0500
+Subject: Fedora/CentOS vagrant boxes updated
+In-Reply-To: <YQXPR0101MB0789E313D6D85399643161ADA6C70@YQXPR0101MB0789.CANPRD01.PROD.OUTLOOK.COM>
+References: <YQXPR0101MB07899844F0E931A23A11246EA6C70@YQXPR0101MB0789.CANPRD01.PROD.OUTLOOK.COM>
+ <155094f4-eb4e-9113-b3e5-a2b18130e9a7@alum.mit.edu>
+ <YQXPR0101MB0789E313D6D85399643161ADA6C70@YQXPR0101MB0789.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <a240e286-ed9c-f396-a17a-5a8f009db028@alum.mit.edu>
+
+On 2018-02-28 2:31 PM, Tirloni, Giovanni wrote:
+> On 02/28/2018 04:19 PM, Joseph Scheuhammer wrote:
+>> Hey Giovanni,
+>> Does this mean
+>>
+>>   1. If your host OS is Linux 4.15, you need? VirtualBox 5.2.8, or
+>>   2. If your Linux VM is Linux 4.15, you need? VirtualBox 5.2.8 ?
+>>
+>> I suppose "both" is a possibility as well.
+>>
+>> Put another way, my host is macOS (Hi Sierra).? Do I need to use
+>> VirtualBox 5.2.8 when I upgrade to the latest Vagrant boxes?
+> VirtualBox 5.2.8 is only needed inside the VM to install the Guest Additions on a 4.15 kernel. Fedora 27 recently updated to 4.15 so that was necessary while building the vagrant base box with all updates.
+>
+> You don't need to update. Usually having a moderately recent version of VirtualBox running on the host is enough to work with the newest VM/guest additions.
+>
+Got it.? Thanks, Giovanni
+
+-- 
+;;;;joseph.
+
+'Call me hobophobic, but I don't think two vagrants should be allowed to marry.'
+                               - J. Tiedrich -
+
+

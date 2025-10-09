@@ -1,0 +1,135 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> What should be in Fluid-all.js?
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20What%20should%20be%20in%20Fluid-all.js%3F&In-Reply-To=%3C9EF51AF4-3C86-4170-84CF-EDCA1A21E18A%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="003419.html">
+   <LINK REL="Next"  HREF="003405.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>What should be in Fluid-all.js?</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20What%20should%20be%20in%20Fluid-all.js%3F&In-Reply-To=%3C9EF51AF4-3C86-4170-84CF-EDCA1A21E18A%40utoronto.ca%3E"
+       TITLE="What should be in Fluid-all.js?">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Tue Jan 20 16:35:54 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="003419.html">What should be in Fluid-all.js?
+</A></li>
+        <LI>Next message: <A HREF="003405.html">JIRA Gardening: Fix for 0.6 and 0.7
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3421">[ date ]</a>
+              <a href="thread.html#3421">[ thread ]</a>
+              <a href="subject.html#3421">[ subject ]</a>
+              <a href="author.html#3421">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hey,
+
+On 20-Jan-09, at 11:02 AM, Anastasia Cheetham wrote:
+&gt;&gt;<i> There are a couple of javascript files that we ship in our bundle  
+</I>&gt;&gt;<i> that are not included in Fluid-all:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> InlineEditIntegrations.js
+</I>&gt;<i>
+</I>&gt;<i> Oops, maybe?
+</I>&gt;<i>
+</I>&gt;&gt;<i> jquery.tinymce.js
+</I>&gt;<i>
+</I>&gt;<i> Possibly oops...
+</I>
+I suggested that we leave both of these out of the Infusion 0.7 build  
+until we'd had this discussion. Given that they're still evolving, I  
+think this is reasonable.
+
+&gt;&gt;<i> They can do that today but not if they want to use rich text inline  
+</I>&gt;&gt;<i> edit. Fair enough since rich text inline edit is in sneak peak mode  
+</I>&gt;&gt;<i> but what about going forward? It would be crazy to include all  
+</I>&gt;&gt;<i> possible rich text editors but do we want to include one?
+</I>&gt;<i>
+</I>&gt;<i> This is a good question. I'm trying to remember the discussions we  
+</I>&gt;<i> had at the time we put together the rich-text inline edit. If I  
+</I>&gt;<i> recall, the *idea* was that we were delivering an Inline Edit that  
+</I>&gt;<i> could have a rich-text editor plugged in, but not delivering the  
+</I>&gt;<i> rich-text editors. That's why the file is called  
+</I>&gt;<i> InlineEditIntegrations instead of RichTextInlineEdit. But we do need  
+</I>&gt;<i> to figure out the correct path forward.
+</I>
+There are a few reasons why I'd suggest not including any of the rich  
+text editors themselves in Fluid-all.js:
+
+1. They're huge.
+2. They have very different licenses
+3. They're pretty hacky in terms of how they initialize themselves,   
+and merging them into Fluid-all is likely to be error-prone
+
+It seems to me that if InlineEditIntegrations.js and jquery.tinymce.js  
+don't force any hard dependencies on FCK or Tiny, we're safe to  
+include them in Fluid-all. This means that our users would simply have  
+to link to their favourite rich text editor and Fluid-all.js into  
+their page to get it all working.
+
+Just taking a quick look at the code, it looks like the  
+FluidInlineEditIntegrations.js does not force a hard dependency on  
+either rich text editor. My jquery.tinymce plugin does, however. This  
+would be a super-easy fix, but we should run a test to ensure my  
+reading of the code is correct.
+
+All of this will need to be refined again when we integrate Simon  
+Wang's new modular build scripts into the process. I'd like that to be  
+a feature of this next release.
+
+&gt;&gt;<i> In essence that's what we are doing with Uploader. We include swf  
+</I>&gt;&gt;<i> but not Gears. Regardless of what we decide we really need to  
+</I>&gt;&gt;<i> document this somewhere.
+</I>
+At this point, Uploader is a slightly different case. The Gears  
+support isn't finished yet, so we don't ship it with the Uploader. But  
+when it's done, I expect that both Gears and Flash support will ship  
+out of the box. We'll even leverage our graceful degradation support  
+to check for Gears, then fall back to Flash, then finally fall back to  
+plain old HTML.
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="003419.html">What should be in Fluid-all.js?
+</A></li>
+	<LI>Next message: <A HREF="003405.html">JIRA Gardening: Fix for 0.6 and 0.7
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3421">[ date ]</a>
+              <a href="thread.html#3421">[ thread ]</a>
+              <a href="subject.html#3421">[ subject ]</a>
+              <a href="author.html#3421">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

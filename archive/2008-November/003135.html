@@ -1,0 +1,110 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Signing Javascript
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Signing%20Javascript&In-Reply-To=%3Cac1fd8b40811280945h2932c1d4w389c05ef7fd46636%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="003134.html">
+   <LINK REL="Next"  HREF="003136.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Signing Javascript</H1>
+    <B>David Makalsky</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Signing%20Javascript&In-Reply-To=%3Cac1fd8b40811280945h2932c1d4w389c05ef7fd46636%40mail.gmail.com%3E"
+       TITLE="Signing Javascript">dmakalsky at gmail.com
+       </A><BR>
+    <I>Fri Nov 28 17:45:04 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="003134.html">SVN problems - Resolved
+</A></li>
+        <LI>Next message: <A HREF="003136.html">Signing Javascript
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3135">[ date ]</a>
+              <a href="thread.html#3135">[ thread ]</a>
+              <a href="subject.html#3135">[ subject ]</a>
+              <a href="author.html#3135">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi,
+
+I am running into some issues when I am calling my Java Applet
+functions from within a JS function.
+
+(All Source available at <A HREF="http://rascal.xymbo.com">http://rascal.xymbo.com</A> and view source)
+
+For example, when I call the following function:
+function startRecordingApplet(){
+	document.rascal.startRecording();
+}
+
+it is supposed to call the startRecording() method from within the
+ScreencastApplet class.
+
+I am getting the following stack trace:
+
+java.security.PrivilegedActionException:
+java.lang.reflect.InvocationTargetException
+	at java.security.AccessController.doPrivileged(Native Method)
+	at sun.plugin.liveconnect.SecureInvocation$2.run(Unknown Source)
+	at java.security.AccessController.doPrivileged(Native Method)
+	at sun.plugin.liveconnect.SecureInvocation.CallMethod(Unknown Source)
+Caused by: java.lang.reflect.InvocationTargetException
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at sun.plugin.javascript.JSInvoke.invoke(Unknown Source)
+	at sun.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at sun.plugin.javascript.JSClassLoader.invoke(Unknown Source)
+	at sun.plugin.liveconnect.PrivilegedCallMethodAction.run(Unknown Source)
+	... 4 more
+Caused by: java.security.AccessControlException: access denied
+(java.util.PropertyPermission user.dir read)
+	at java.security.AccessControlContext.checkPermission(Unknown Source)
+	at java.security.AccessController.checkPermission(Unknown Source)
+
+
+After doing some research online, I have come to the conclusion that
+the Javascript which calls Applet functionality which needs the applet
+to be signed, itself needs to be signed as well.
+
+Do we have a fluid standard for signing javascript?  Does anyone have
+any experience signing javascript?
+
+Any assistance would be appreciated.
+-- 
+David Makalsky
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="003134.html">SVN problems - Resolved
+</A></li>
+	<LI>Next message: <A HREF="003136.html">Signing Javascript
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3135">[ date ]</a>
+              <a href="thread.html#3135">[ thread ]</a>
+              <a href="subject.html#3135">[ subject ]</a>
+              <a href="author.html#3135">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

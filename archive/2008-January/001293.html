@@ -1,0 +1,133 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Keyboard Interaction for Re-ordering Portlets
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Keyboard%20Interaction%20for%20Re-ordering%20Portlets&In-Reply-To=%3C478D2995.6000508%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="001284.html">
+   <LINK REL="Next"  HREF="001294.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Keyboard Interaction for Re-ordering Portlets</H1>
+    <B>Shaw-Han Liem</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Keyboard%20Interaction%20for%20Re-ordering%20Portlets&In-Reply-To=%3C478D2995.6000508%40utoronto.ca%3E"
+       TITLE="Keyboard Interaction for Re-ordering Portlets">shawhan.liem at utoronto.ca
+       </A><BR>
+    <I>Tue Jan 15 21:45:57 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="001284.html">Tabindex plugin for jQuery
+</A></li>
+        <LI>Next message: <A HREF="001294.html">Keyboard Interaction for Re-ordering Portlets
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#1293">[ date ]</a>
+              <a href="thread.html#1293">[ thread ]</a>
+              <a href="subject.html#1293">[ subject ]</a>
+              <a href="author.html#1293">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Everyone,
+
+We are currently working on preparing the Fluid Reorderer for
+integration with the latest version of uPortal. Today, the ATRC team had
+an interesting discussion about the keyboard interaction for re-ordering
+portlets in a portal environment. It raised a couple of questions about
+the interaction that I'd like to put out to the community.
+
+Our current mouse interaction is based on the Yahoo Drag and Drop
+Modules pattern. Check it out here:
+
+- The Pattern: <A HREF="http://tinyurl.com/k9mpy">http://tinyurl.com/k9mpy</A>
+- An example implementation: <A HREF="http://my.yahoo.com">http://my.yahoo.com</A>
+
+Our challenge is to come up with an equivalent set of keyboard
+interactions that access this functionality.
+
+In our previous implementation of the Reorderer (the lightbox image 
+organizer), we treated the &quot;set of reorderable items&quot; as a grouped 
+element. The user tabs through the page until they reach the group of 
+items, and then uses arrow keys within the list to select which image 
+they would like to act on (similar to the keyboard interaction for a menu).
+
+When dealing with a portal, the issue becomes a little more complicated. 
+Each portlet has arbitrary html content (links, images - perhaps even 
+another reorderer) that the user will need to navigate through. Further, 
+the user may not percieve the portlets as 'seperate spaces' at all, but 
+expect to be able to tab through all portlet contents as on a simple 
+static website.
+
+Here is our initial thought about how this interaction might work with 
+the keyboard:
+
+- Tab key works as it does on My Yahoo or uPortal currently, focusing 
+first on the portlet's container, and then each internal link in 
+sequence. For the purposes of the reorderer, if a link within a portlet 
+is in focus, we treat that portlet as 'selected'. When the last link in 
+a portlet is focused, and the tab key is pressed, we should move to the 
+first link in the next portlet.
+
+- When a portlet is selected, the arrow keys are used to select adjacent 
+portlets. When a new portlet is selected, we change focus to the portlet 
+container.
+
+- When a portlet is selected, ctrl+arrow is used to move portlets as in 
+the lightbox.
+
+We are not changing the tab behaviour here on the assumption that users 
+expect a portal to function as a 'normal' website does. The arrow keys 
+act as short-cuts that allow the user to skip to the next portlet, and 
+also facilitate the 'move' action.
+
+I'll be working on some mockups over the next day or so to help 
+illustrate this, but I wanted to post these thoughts to the community in 
+order to get some input on the interaction before we got too far into 
+the implementation.
+
+Also, for anyone on the list who is newish to ARIA and DHTML 
+accessibility (as I am), I've updated the &quot;UX Resources&quot; wiki page with 
+some links I found particularly useful in my research.
+
+<A HREF="http://wiki.fluidproject.org/x/hAIa">http://wiki.fluidproject.org/x/hAIa</A>
+
+Thanks,
+
+Shaw-Han
+
+
+-- 
+Shaw-Han Liem
+Adaptive Technology Resource Centre
+University of Toronto
+<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">shawhan.liem at utoronto.ca</A> / 416-946-0423
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="001284.html">Tabindex plugin for jQuery
+</A></li>
+	<LI>Next message: <A HREF="001294.html">Keyboard Interaction for Re-ordering Portlets
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#1293">[ date ]</a>
+              <a href="thread.html#1293">[ thread ]</a>
+              <a href="subject.html#1293">[ subject ]</a>
+              <a href="author.html#1293">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

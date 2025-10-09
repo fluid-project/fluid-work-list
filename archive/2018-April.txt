@@ -1,0 +1,3128 @@
+From clown at alum.mit.edu  Mon Apr  2 13:11:44 2018
+From: clown at alum.mit.edu (Joseph Scheuhammer)
+Date: Mon, 2 Apr 2018 09:11:44 -0400
+Subject: Fedora/CentOS vagrant boxes updated
+In-Reply-To: <YQXPR0101MB0789D6ABEB52808E64E19823A6A00@YQXPR0101MB0789.CANPRD01.PROD.OUTLOOK.COM>
+References: <YQXPR0101MB07899844F0E931A23A11246EA6C70@YQXPR0101MB0789.CANPRD01.PROD.OUTLOOK.COM>
+ <YQXPR0101MB07894F54A130B6C7D2E0013AA6A90@YQXPR0101MB0789.CANPRD01.PROD.OUTLOOK.COM>
+ <YQXPR0101MB0789D6ABEB52808E64E19823A6A00@YQXPR0101MB0789.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <feb9dda0-46c4-f83d-24b0-d8f893a7ba3f@alum.mit.edu>
+
+PackageKit is used by the Linux implementation of the GPII
+DeviceReporter.? So, there are two configurations:? PackageKit is not
+required for infusion VMs (AFAIK), but it is for GPII/Linux VMs.?
+Perhaps that can be handled by different provisioning scripts.
+
+On 2018-03-30 8:02 PM, Tirloni, Giovanni wrote:
+> Fedora 27 v20180330 released (tested with infusion and universal)
+>
+> This version disables PackageKit [0] which is the service that, among other things, keeps checking for software updates and is not necessary in the context of vagrant boxes (since we release periodic updates).
+>
+> PackageKit was consuming >250MB of memory (in a VM limited to 2GB, leaving only ~700MB free) and triggering out of memory errors in CI. Packages can still be installed normally through the package manager (dnf).
+>
+> If anyone wants to enable PackageKit, this is the command: vagrant ssh -c 'sudo systemctl unmask packagekit'
+>
+> Same instructions for updating boxes listed in previous emails still apply (see below).
+>
+> 0 - https://www.freedesktop.org/software/PackageKit/
+>
+> On 03/22/2018 04:25 PM, Tirloni, Giovanni wrote:
+>> Hi,
+>>
+>>    These boxes have been updated:
+>>
+>>    *inclusivedesign/centos7
+>>    * inclusivedesign/fedora27
+>>
+>>    Both now include Docker CE 18.03 (previous version was 1.13).
+>>
+>>    Additionally, F27 was updated to include Chrome 65 and Firefox 59.
+>>
+>>    F27 was tested with GPII/universal and fluid-project/infusion. CentOS7 was tested with GPII/nexus.
+>>
+>>    See below for instructions on how to update.
+>>
+>> Regards,
+>> Giovanni
+>>
+>>
+>> On 02/28/2018 01:50 PM, Tirloni, Giovanni wrote:
+>>> Hello,
+>>>
+>>> The following Vagrant boxes have been updated (v20180228):
+>>>
+>>>     * inclusivedesign/centos7
+>>>     * inclusivedesign/fedora26
+>>>     * inclusivedesign/fedora27
+>>>
+>>> They have been built/tested with:
+>>>
+>>>     * VirtualBox 5.2.8 (needed for Linux 4.15)
+>>>     * vagrant 2.0.2
+>>>
+>>> You can update them by running these commands:
+>>>
+>>>     $ vagrant box update --box inclusivedesign/centos7
+>>>     $ vagrant box update --box inclusivedesign/fedora26
+>>>     $ vagrant box update --box inclusivedesign/fedora27
+>>>
+>>> You projects will need to be destroyed and recreated, please make backups if needed (vagrant destroy; vagrant up).
+>>>
+>>> To verify that all your boxes are up to date:
+>>>
+>>>     $ vagrant box outdated --global
+>>>
+>>> To remove old versions automatically:
+>>>
+>>>     $ vagrant box prune
+>>>
+>>> Best Regards,
+>>> Giovanni
+>>>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+
+-- 
+;;;;joseph.
+
+'Call me hobophobic, but I don't think two vagrants should be allowed to marry.'
+                               - J. Tiedrich -
+
+
+From gtirloni at ocadu.ca  Mon Apr  2 13:42:22 2018
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Mon, 2 Apr 2018 13:42:22 +0000
+Subject: Fedora/CentOS vagrant boxes updated
+References: <YQXPR0101MB07899844F0E931A23A11246EA6C70@YQXPR0101MB0789.CANPRD01.PROD.OUTLOOK.COM>
+ <YQXPR0101MB07894F54A130B6C7D2E0013AA6A90@YQXPR0101MB0789.CANPRD01.PROD.OUTLOOK.COM>
+ <YQXPR0101MB0789D6ABEB52808E64E19823A6A00@YQXPR0101MB0789.CANPRD01.PROD.OUTLOOK.COM>
+ <feb9dda0-46c4-f83d-24b0-d8f893a7ba3f@alum.mit.edu>
+Message-ID: <YQXPR0101MB078943FAE49B6B74E6A82D6FA6A60@YQXPR0101MB0789.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi Joseph,
+
+  I'm preparing a PR to the GPII provisioning code (https://github.com/gpii-ops/ansible-gpii-framework).
+
+  Thanks for the heads up!
+
+Regards,
+Giovanni
+
+On 04/02/2018 10:12 AM, Joseph Scheuhammer wrote:
+> PackageKit is used by the Linux implementation of the GPII
+> DeviceReporter.? So, there are two configurations:? PackageKit is not
+> required for infusion VMs (AFAIK), but it is for GPII/Linux VMs.
+> Perhaps that can be handled by different provisioning scripts.
+> 
+> On 2018-03-30 8:02 PM, Tirloni, Giovanni wrote:
+>> Fedora 27 v20180330 released (tested with infusion and universal)
+>>
+>> This version disables PackageKit [0] which is the service that, among other things, keeps checking for software updates and is not necessary in the context of vagrant boxes (since we release periodic updates).
+>>
+>> PackageKit was consuming >250MB of memory (in a VM limited to 2GB, leaving only ~700MB free) and triggering out of memory errors in CI. Packages can still be installed normally through the package manager (dnf).
+>>
+>> If anyone wants to enable PackageKit, this is the command: vagrant ssh -c 'sudo systemctl unmask packagekit'
+>>
+>> Same instructions for updating boxes listed in previous emails still apply (see below).
+>>
+>> 0 - https://www.freedesktop.org/software/PackageKit/
+>>
+>> On 03/22/2018 04:25 PM, Tirloni, Giovanni wrote:
+>>> Hi,
+>>>
+>>>     These boxes have been updated:
+>>>
+>>>     *inclusivedesign/centos7
+>>>     * inclusivedesign/fedora27
+>>>
+>>>     Both now include Docker CE 18.03 (previous version was 1.13).
+>>>
+>>>     Additionally, F27 was updated to include Chrome 65 and Firefox 59.
+>>>
+>>>     F27 was tested with GPII/universal and fluid-project/infusion. CentOS7 was tested with GPII/nexus.
+>>>
+>>>     See below for instructions on how to update.
+>>>
+>>> Regards,
+>>> Giovanni
+>>>
+>>>
+>>> On 02/28/2018 01:50 PM, Tirloni, Giovanni wrote:
+>>>> Hello,
+>>>>
+>>>> The following Vagrant boxes have been updated (v20180228):
+>>>>
+>>>>      * inclusivedesign/centos7
+>>>>      * inclusivedesign/fedora26
+>>>>      * inclusivedesign/fedora27
+>>>>
+>>>> They have been built/tested with:
+>>>>
+>>>>      * VirtualBox 5.2.8 (needed for Linux 4.15)
+>>>>      * vagrant 2.0.2
+>>>>
+>>>> You can update them by running these commands:
+>>>>
+>>>>      $ vagrant box update --box inclusivedesign/centos7
+>>>>      $ vagrant box update --box inclusivedesign/fedora26
+>>>>      $ vagrant box update --box inclusivedesign/fedora27
+>>>>
+>>>> You projects will need to be destroyed and recreated, please make backups if needed (vagrant destroy; vagrant up).
+>>>>
+>>>> To verify that all your boxes are up to date:
+>>>>
+>>>>      $ vagrant box outdated --global
+>>>>
+>>>> To remove old versions automatically:
+>>>>
+>>>>      $ vagrant box prune
+>>>>
+>>>> Best Regards,
+>>>> Giovanni
+>>>>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>> To unsubscribe, change settings or access archives,
+>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>
+> 
+
+From clown at alum.mit.edu  Mon Apr  2 14:25:08 2018
+From: clown at alum.mit.edu (Joseph Scheuhammer)
+Date: Mon, 2 Apr 2018 10:25:08 -0400
+Subject: Fedora/CentOS vagrant boxes updated
+In-Reply-To: <YQXPR0101MB078943FAE49B6B74E6A82D6FA6A60@YQXPR0101MB0789.CANPRD01.PROD.OUTLOOK.COM>
+References: <YQXPR0101MB07899844F0E931A23A11246EA6C70@YQXPR0101MB0789.CANPRD01.PROD.OUTLOOK.COM>
+ <YQXPR0101MB07894F54A130B6C7D2E0013AA6A90@YQXPR0101MB0789.CANPRD01.PROD.OUTLOOK.COM>
+ <YQXPR0101MB0789D6ABEB52808E64E19823A6A00@YQXPR0101MB0789.CANPRD01.PROD.OUTLOOK.COM>
+ <feb9dda0-46c4-f83d-24b0-d8f893a7ba3f@alum.mit.edu>
+ <YQXPR0101MB078943FAE49B6B74E6A82D6FA6A60@YQXPR0101MB0789.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <44e93a33-6d01-9f58-ab88-76f59ac543d0@alum.mit.edu>
+
+Cool.? Thanks Giovanni!
+
+On 2018-04-02 9:42 AM, Tirloni, Giovanni wrote:
+> Hi Joseph,
+>
+>   I'm preparing a PR to the GPII provisioning code (https://github.com/gpii-ops/ansible-gpii-framework).
+>
+>   Thanks for the heads up!
+>
+> Regards,
+> Giovanni
+>
+> On 04/02/2018 10:12 AM, Joseph Scheuhammer wrote:
+>> PackageKit is used by the Linux implementation of the GPII
+>> DeviceReporter.? So, there are two configurations:? PackageKit is not
+>> required for infusion VMs (AFAIK), but it is for GPII/Linux VMs.
+>> Perhaps that can be handled by different provisioning scripts.
+>>
+>> On 2018-03-30 8:02 PM, Tirloni, Giovanni wrote:
+>>> Fedora 27 v20180330 released (tested with infusion and universal)
+>>>
+>>> This version disables PackageKit [0] which is the service that, among other things, keeps checking for software updates and is not necessary in the context of vagrant boxes (since we release periodic updates).
+>>>
+>>> PackageKit was consuming >250MB of memory (in a VM limited to 2GB, leaving only ~700MB free) and triggering out of memory errors in CI. Packages can still be installed normally through the package manager (dnf).
+>>>
+>>> If anyone wants to enable PackageKit, this is the command: vagrant ssh -c 'sudo systemctl unmask packagekit'
+>>>
+>>> Same instructions for updating boxes listed in previous emails still apply (see below).
+>>>
+>>> 0 - https://www.freedesktop.org/software/PackageKit/
+>>>
+>>> On 03/22/2018 04:25 PM, Tirloni, Giovanni wrote:
+>>>> Hi,
+>>>>
+>>>>     These boxes have been updated:
+>>>>
+>>>>     *inclusivedesign/centos7
+>>>>     * inclusivedesign/fedora27
+>>>>
+>>>>     Both now include Docker CE 18.03 (previous version was 1.13).
+>>>>
+>>>>     Additionally, F27 was updated to include Chrome 65 and Firefox 59.
+>>>>
+>>>>     F27 was tested with GPII/universal and fluid-project/infusion. CentOS7 was tested with GPII/nexus.
+>>>>
+>>>>     See below for instructions on how to update.
+>>>>
+>>>> Regards,
+>>>> Giovanni
+>>>>
+>>>>
+>>>> On 02/28/2018 01:50 PM, Tirloni, Giovanni wrote:
+>>>>> Hello,
+>>>>>
+>>>>> The following Vagrant boxes have been updated (v20180228):
+>>>>>
+>>>>>      * inclusivedesign/centos7
+>>>>>      * inclusivedesign/fedora26
+>>>>>      * inclusivedesign/fedora27
+>>>>>
+>>>>> They have been built/tested with:
+>>>>>
+>>>>>      * VirtualBox 5.2.8 (needed for Linux 4.15)
+>>>>>      * vagrant 2.0.2
+>>>>>
+>>>>> You can update them by running these commands:
+>>>>>
+>>>>>      $ vagrant box update --box inclusivedesign/centos7
+>>>>>      $ vagrant box update --box inclusivedesign/fedora26
+>>>>>      $ vagrant box update --box inclusivedesign/fedora27
+>>>>>
+>>>>> You projects will need to be destroyed and recreated, please make backups if needed (vagrant destroy; vagrant up).
+>>>>>
+>>>>> To verify that all your boxes are up to date:
+>>>>>
+>>>>>      $ vagrant box outdated --global
+>>>>>
+>>>>> To remove old versions automatically:
+>>>>>
+>>>>>      $ vagrant box prune
+>>>>>
+>>>>> Best Regards,
+>>>>> Giovanni
+>>>>>
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>>> To unsubscribe, change settings or access archives,
+>>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>>
+
+-- 
+;;;;joseph.
+
+'Call me hobophobic, but I don't think two vagrants should be allowed to marry.'
+                               - J. Tiedrich -
+
+
+From jhung at ocadu.ca  Mon Apr  2 17:35:05 2018
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 2 Apr 2018 17:35:05 +0000
+Subject: Community design crit - April 3, ILDH restructuring
+Message-ID: <YTOPR0101MB2060C0AFE55E5BD1EB0FA104D4A60@YTOPR0101MB2060.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+
+For the design crit Tuesday April 3rd, Sepideh will be sharing designs for restructuring the content on the Inclusive Learning Design Handbook (or ILDH).
+
+The meeting will be from 10:00am to 11:00am ET and will be hosted in the Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto, and online in the Fluid-Standup Vidyo room.
+
+To join us online, visit the fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> Vidyo web conference room. If you have technical issues related to audio or video, please try Google Chrome to access the conference room.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+- Jon.
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180402/acf70b92/attachment.html>
+
+From obara.justin at gmail.com  Tue Apr  3 12:22:54 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 3 Apr 2018 05:22:54 -0700
+Subject: Community Meeting ( April 4 ): Design Guides Activities
+Message-ID: <CAG0oyYLszfrLoniqG0cBdk_K=t=d-G8CmkKx6ZMHKNDo2TZHYQ@mail.gmail.com>
+
+At this week?s Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( April
+4, 2018 ) Dana and Sepideh will be taking us through some of the activities
+from the Inclusive Design Guides <https://guide.inclusivedesign.ca>.
+
+Time:
+
+2:30 - 4:00pm ET
+
+
+Location:
+
+Locally: IDRC Office <http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup
+<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo
+video conference
+
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180403/9b64d9cd/attachment.html>
+
+From obara.justin at gmail.com  Tue Apr  3 19:35:47 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 3 Apr 2018 12:35:47 -0700
+Subject: CLA service for Fluid GitHub repos
+Message-ID: <CAG0oyYJNDnPrWt5J_xT9h4XDEq0b0M35Vw3H-k8GHeks-hBE-Q@mail.gmail.com>
+
+Hi everyone,
+
+We?ve been talking about simplifying the process of getting CLAs signed for
+some time now. Below I?ll provide a summary of the current process as well
+as the two leading CLA service contenders. We?d really appreciate your
+feedback and suggestions on which approach to take. Also, if you have any
+question or would like further clarification on any part, please let me
+know.
+
+Thanks
+Justin
+
+Current Process - paper based
+
+   - A contributor is directed to the Fluid Licensing
+   <https://wiki.fluidproject.org/display/fluid/Fluid+Licensing#FluidLicensing-ContributorLicenseAgreements>
+   wiki page to sign either the CLA or the CCLA
+   - The contributor downloads the CLA or CCLA
+   - The contributor fills out the CLA or CCLA and scans or faxes it back
+   to the IDRC
+   - We print off a copy of the CLA or CCLA and physically store it
+
+Current Process - paper based
+
+Our current process has been in place for many years now is essentially
+paper based.
+Process for a contributor
+
+*A contributor is directed to the Fluid Licensing
+<https://wiki.fluidproject.org/display/fluid/Fluid+Licensing#FluidLicensing-ContributorLicenseAgreements>
+wiki page to sign either the CLA or the CCLA *The contributor downloads the
+CLA or CCLA *The contributor fills out the CLA or CCLA and scans or faxes
+it back to the IDRC *We print off a copy of the CLA or CCLA and physically
+store it
+Pros
+
+   - Official document signed with all of the contributors key details
+   filled out
+   - physical copy stored
+
+Cons
+
+   - hard to co-ordinate with contributors, especially if they are in
+   different timezones and/or they are contributing a single small change
+   - hard to determine if a contributor has signed a CLA before
+   - our current CLA doesn?t record GitHub ID
+
+CLA Assistant
+
+CLA Assistant <https://cla-assistant.io> is an online service created by
+the GitHub team at SAP. It?s an open source project and we would have the
+option to run our own instance if we choose.
+
+https://github.com/cla-assistant/cla-assistant
+Process to setup
+
+   - One of our repo admins would save a CLA in a Gist on GitHub (I believe
+   it can be public or private)
+   - One of our repo admins would login to CLA Assistant with their GitHub
+   account and link the repos to the CLA
+
+Process for a contributor
+
+You can test by submitting a PR to
+https://github.com/jobara/cla-assistant-testRepo
+
+   - contributor submits a PR
+   - CLA Assistant checks if the contributor has signed a CLA. It will mark
+   the PR to indicate if it needs to be signed or not. (e.g.
+   https://github.com/jobara/cla-assistant-testRepo/pull/1#issuecomment?378346476
+   )
+   - If a CLA hasn?t been signed by the contributor, they are also e-mailed
+   a notice that they are required to sign it.
+   - The contributor clicks a link from the PR or the e-mail and they are
+   shown the CLA and can click a button to sign it using their GitHub
+   credentials.
+
+Pros
+
+   - Easy to manage, it is all handled automatically
+   - Can import existing contributors with a CSV file
+   - Admins can log into the CLA Assistant interface to get a list of all
+   of the contributors who have signed the CLA
+   - Admins can export the list of contributors
+
+Cons
+
+   - CLA Assistant requires a lot of access to our GitHub repos including
+   being able to write to everything
+
+CLAHub
+
+CLAHub <https://www.clahub.com> is an open source project and online
+service now maintained
+<http://blog.clahub.com/post/141010202340/i-am-excited-to-share-that-the-berkman-center-for>
+by the Berkman Centre for Internet and Society at Harvard University
+<https://t.umblr.com/redirect?z=https%3A%2F%2Fcyber.law.harvard.edu%2F&t=NTllNjNlNTkyODQyMDZhZmRlZGYwNjQ4NWFhNzcxNGE3ODBhMzg1NSxRMDNRWkJWcw%3D%3D&b=t%3ArMn9v3DhLi-L8O2AL5K94Q&p=http%3A%2F%2Fblog.clahub.com%2Fpost%2F141010202340%2Fi-am-excited-to-share-that-the-berkman-center-for&m=1>.
+We should also be able to setup our own instance if need be.
+
+https://github.com/clahub/clahub
+Process to setup
+
+   - One of our repo admins would login to CLAHub with their GitHub
+   credentials and register each repo
+   - The admin would need to fill in the CLA text for each repo that is
+   added.
+   - The admin can also choose extra fields required to be signed (e-mail,
+   name, mailing address, country, phone or Skype, Type ?I AGREE?, Type your
+   initials, and Corporate Contributor Information)
+
+Process for a contributor
+
+You can test by submitting a PR to https://github.com/jobara/clahub-testRepo
+
+   - contributor submits a PR
+   - CLAHub checks if the contributor has signed a CLA. It will mark the PR
+   to indicate if it needs to be signed or not. (e.g.
+   https://github.com/jobara/clahub-testRepo/pull/1 )
+   - The contributor clicks a link from the PR or contributing.md file in
+   the repo and they are shown the CLA and can click a button to sign it using
+   their GitHub credentials. The contributor must fill in all the extra fields
+   we requested.
+
+Pros
+
+   - Easy to manage, it is all handled automatically
+   - Admins can log into the CLA Assistant interface to get a list of all
+   of the contributors who have signed the CLA
+   - Admins can export the list of contributors
+   - can provide the link to the CLA to signup from anywhere, e.g. a link
+   in the contributing file
+   - can require additional information from a contributor like their
+   corporate affiliation
+
+Cons
+
+   - CLAHub requires some access to GitHub repos
+   - There doesn?t seem to be a way to import contributor data
+   - Requirement to sign CLA only shows up as a failed check on the PR. No
+   comment is left, and no e-mail sent to the contributor.
+   - CLAHub hasn?t been updated for over a year
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180403/2f5c8562/attachment.html>
+
+From swgithen at mtu.edu  Tue Apr  3 21:07:40 2018
+From: swgithen at mtu.edu (Steven Githens)
+Date: Tue, 3 Apr 2018 14:07:40 -0700
+Subject: Correct way to push to an array in a model
+Message-ID: <9B20FFAF-207E-4A8F-908D-892B5AB8BC95@mtu.edu>
+
+Hi Fluid,
+
+Just popping in to check on the correct way to push a value to an array using the change applier.
+In the snippet below, I assume using fluid.copy is the correct way to do this, so I'm not editing the model in place outside of the change applier.
+
+    var curUnsavedChanges = fluid.copy(that.model.unsavedChanges);
+    curUnsavedChanges.push({
+        description: description
+    });
+    that.applier.change("unsavedChanges", curUnsavedChanges);
+
+Do we think in the future we might have a few change applier types that could deal with something like this so it's not necessary to copy the item ( even in the future where models are immutable data structures ).
+
+So you might go like:
+
+that.applier.change("unsavedChanges", { description: description}, "ARRAY_PUSH");
+
+And if unsavedChanges wasn't an array it would maybe fail, complain, or just assign it if the current val is a primitive.
+
+Cheers,
+Steve
+
+From sbates at ocadu.ca  Wed Apr  4 14:53:20 2018
+From: sbates at ocadu.ca (Bates, Simon)
+Date: Wed, 4 Apr 2018 14:53:20 +0000
+Subject: CLA service for Fluid GitHub repos
+In-Reply-To: <CAG0oyYJNDnPrWt5J_xT9h4XDEq0b0M35Vw3H-k8GHeks-hBE-Q@mail.gmail.com>
+References: <CAG0oyYJNDnPrWt5J_xT9h4XDEq0b0M35Vw3H-k8GHeks-hBE-Q@mail.gmail.com>
+Message-ID: <YTXPR0101MB094253E173A503DECF668570B8A40@YTXPR0101MB0942.CANPRD01.PROD.OUTLOOK.COM>
+
+Something that we may want to take into consideration is the implementation language/technology (if we end up hosting an instance ourselves).
+
+cla-assistant is JavaScript Node.js with MongoDB for persistence
+
+and clahub is Ruby on Rails
+
+Simon
+
+________________________________________
+From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> on behalf of Justin Obara <obara.justin at gmail.com>
+Sent: April 3, 2018 3:35 PM
+To: Fluid Work
+Subject: CLA service for Fluid GitHub repos
+
+Hi everyone,
+
+We?ve been talking about simplifying the process of getting CLAs signed for some time now. Below I?ll provide a summary of the current process as well as the two leading CLA service contenders. We?d really appreciate your feedback and suggestions on which approach to take. Also, if you have any question or would like further clarification on any part, please let me know.
+
+Thanks
+Justin
+
+
+Current Process - paper based
+
+  *   A contributor is directed to the Fluid Licensing<https://wiki.fluidproject.org/display/fluid/Fluid+Licensing#FluidLicensing-ContributorLicenseAgreements> wiki page to sign either the CLA or the CCLA
+  *   The contributor downloads the CLA or CCLA
+  *   The contributor fills out the CLA or CCLA and scans or faxes it back to the IDRC
+  *   We print off a copy of the CLA or CCLA and physically store it
+
+Current Process - paper based
+
+Our current process has been in place for many years now is essentially paper based.
+
+Process for a contributor
+
+A contributor is directed to the Fluid Licensing<https://wiki.fluidproject.org/display/fluid/Fluid+Licensing#FluidLicensing-ContributorLicenseAgreements> wiki page to sign either the CLA or the CCLA The contributor downloads the CLA or CCLA The contributor fills out the CLA or CCLA and scans or faxes it back to the IDRC We print off a copy of the CLA or CCLA and physically store it
+
+Pros
+
+  *   Official document signed with all of the contributors key details filled out
+  *   physical copy stored
+
+Cons
+
+  *   hard to co-ordinate with contributors, especially if they are in different timezones and/or they are contributing a single small change
+  *   hard to determine if a contributor has signed a CLA before
+  *   our current CLA doesn?t record GitHub ID
+
+CLA Assistant
+
+CLA Assistant<https://cla-assistant.io> is an online service created by the GitHub team at SAP. It?s an open source project and we would have the option to run our own instance if we choose.
+
+https://github.com/cla-assistant/cla-assistant
+
+Process to setup
+
+  *   One of our repo admins would save a CLA in a Gist on GitHub (I believe it can be public or private)
+  *   One of our repo admins would login to CLA Assistant with their GitHub account and link the repos to the CLA
+
+Process for a contributor
+
+You can test by submitting a PR to https://github.com/jobara/cla-assistant-testRepo
+
+  *   contributor submits a PR
+  *   CLA Assistant checks if the contributor has signed a CLA. It will mark the PR to indicate if it needs to be signed or not. (e.g. https://github.com/jobara/cla-assistant-testRepo/pull/1#issuecomment?378346476<https://github.com/jobara/cla-assistant-testRepo/pull/1#issuecomment%E2%80%93378346476> )
+  *   If a CLA hasn?t been signed by the contributor, they are also e-mailed a notice that they are required to sign it.
+  *   The contributor clicks a link from the PR or the e-mail and they are shown the CLA and can click a button to sign it using their GitHub credentials.
+
+Pros
+
+  *   Easy to manage, it is all handled automatically
+  *   Can import existing contributors with a CSV file
+  *   Admins can log into the CLA Assistant interface to get a list of all of the contributors who have signed the CLA
+  *   Admins can export the list of contributors
+
+Cons
+
+  *   CLA Assistant requires a lot of access to our GitHub repos including being able to write to everything
+
+CLAHub
+
+CLAHub<https://www.clahub.com> is an open source project and online service now maintained<http://blog.clahub.com/post/141010202340/i-am-excited-to-share-that-the-berkman-center-for> by the Berkman Centre for Internet and Society at Harvard University<https://t.umblr.com/redirect?z=https%3A%2F%2Fcyber.law.harvard.edu%2F&t=NTllNjNlNTkyODQyMDZhZmRlZGYwNjQ4NWFhNzcxNGE3ODBhMzg1NSxRMDNRWkJWcw%3D%3D&b=t%3ArMn9v3DhLi-L8O2AL5K94Q&p=http%3A%2F%2Fblog.clahub.com%2Fpost%2F141010202340%2Fi-am-excited-to-share-that-the-berkman-center-for&m=1>. We should also be able to setup our own instance if need be.
+
+https://github.com/clahub/clahub
+
+Process to setup
+
+  *   One of our repo admins would login to CLAHub with their GitHub credentials and register each repo
+  *   The admin would need to fill in the CLA text for each repo that is added.
+  *   The admin can also choose extra fields required to be signed (e-mail, name, mailing address, country, phone or Skype, Type ?I AGREE?, Type your initials, and Corporate Contributor Information)
+
+Process for a contributor
+
+You can test by submitting a PR to https://github.com/jobara/clahub-testRepo
+
+  *   contributor submits a PR
+  *   CLAHub checks if the contributor has signed a CLA. It will mark the PR to indicate if it needs to be signed or not. (e.g. https://github.com/jobara/clahub-testRepo/pull/1 )
+  *   The contributor clicks a link from the PR or contributing.md<http://contributing.md> file in the repo and they are shown the CLA and can click a button to sign it using their GitHub credentials. The contributor must fill in all the extra fields we requested.
+
+Pros
+
+  *   Easy to manage, it is all handled automatically
+  *   Admins can log into the CLA Assistant interface to get a list of all of the contributors who have signed the CLA
+  *   Admins can export the list of contributors
+  *   can provide the link to the CLA to signup from anywhere, e.g. a link in the contributing file
+  *   can require additional information from a contributor like their corporate affiliation
+
+Cons
+
+  *   CLAHub requires some access to GitHub repos
+  *   There doesn?t seem to be a way to import contributor data
+  *   Requirement to sign CLA only shows up as a failed check on the PR. No comment is left, and no e-mail sent to the contributor.
+  *   CLAHub hasn?t been updated for over a year
+
+From sshahi at ocadu.ca  Wed Apr  4 16:17:57 2018
+From: sshahi at ocadu.ca (Shahi, Sepideh)
+Date: Wed, 4 Apr 2018 16:17:57 +0000
+Subject: Second Level Navigation in Doc Files
+Message-ID: <DAC5E903-2065-4936-85A0-83822CB288AC@ocadu.ca>
+
+Hi everyone,
+I have been working on restructuring the content of ILDH<https://handbook.floeproject.org/index.html>. As part of this work, some of the current tabs on the site (Accessible Standardized Testing<https://handbook.floeproject.org/AccessibleStandardizedTesting.html> and Inclusive EPUB3<https://handbook.floeproject.org/InclusiveEPUB3.html>) are removed and instead included as menu items in the side bar navigation. However, each of these items include several sub-pages, which need to be visible on the side bar navigation menu as well.
+I?d really appreciate your suggestions on how to accommodate a second level navigation in our doc files, so we can include a link to these sub pages on the side bar navigation.
+
+Thanks,
+
+
+SEPIDEH SHAHI
+
+INCLUSIVE DESIGNER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+T: 416 977 6000 x3951
+E: sshahi at ocadu.ca<mailto:sshahi at ocadu.ca>
+
+www.ocadu.ca
+www.idrc.ocad.ca
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180404/ba190abd/attachment.html>
+
+From gmoss at ocadu.ca  Wed Apr  4 17:15:18 2018
+From: gmoss at ocadu.ca (Moss, Gregor)
+Date: Wed, 4 Apr 2018 17:15:18 +0000
+Subject: Correct way to push to an array in a model
+In-Reply-To: <9B20FFAF-207E-4A8F-908D-892B5AB8BC95@mtu.edu>
+References: <9B20FFAF-207E-4A8F-908D-892B5AB8BC95@mtu.edu>
+Message-ID: <YTXPR0101MB16958D6D511CCD28F1E2C6F7CFA40@YTXPR0101MB1695.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi all,
+
+I'm also interested in seeing what the "right" way to handle such a situation is. I recently encountered a case which was similar. I needed to create a fresh array and then add that to a model path, though I will almost certainly need to make modifications to that path in the future so some shorthand to accomplish that would be great.
+
+Cheers,
+Gregor
+
+-----Original Message-----
+From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> On Behalf Of Steven Githens
+Sent: April 3, 2018 17:08
+To: Fluid Work <fluid-work at fluidproject.org>
+Subject: Correct way to push to an array in a model
+
+Hi Fluid,
+
+Just popping in to check on the correct way to push a value to an array using the change applier.
+In the snippet below, I assume using fluid.copy is the correct way to do this, so I'm not editing the model in place outside of the change applier.
+
+    var curUnsavedChanges = fluid.copy(that.model.unsavedChanges);
+    curUnsavedChanges.push({
+        description: description
+    });
+    that.applier.change("unsavedChanges", curUnsavedChanges);
+
+Do we think in the future we might have a few change applier types that could deal with something like this so it's not necessary to copy the item ( even in the future where models are immutable data structures ).
+
+So you might go like:
+
+that.applier.change("unsavedChanges", { description: description}, "ARRAY_PUSH");
+
+And if unsavedChanges wasn't an array it would maybe fail, complain, or just assign it if the current val is a primitive.
+
+Cheers,
+Steve
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca To unsubscribe, change settings or access archives, see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+From antranig.basman at colorado.edu  Wed Apr  4 17:30:39 2018
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Wed, 4 Apr 2018 18:30:39 +0100
+Subject: Correct way to push to an array in a model
+In-Reply-To: <YTXPR0101MB16958D6D511CCD28F1E2C6F7CFA40@YTXPR0101MB1695.CANPRD01.PROD.OUTLOOK.COM>
+References: <9B20FFAF-207E-4A8F-908D-892B5AB8BC95@mtu.edu>
+ <YTXPR0101MB16958D6D511CCD28F1E2C6F7CFA40@YTXPR0101MB1695.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <7e52af9b-2680-0208-7513-78c2315bd60e@colorado.edu>
+
+Yes, what you've written is OK, although a shallow copy will be 
+perfectly fine that is,
+curUnsavedChanges = that.model.unsavedChanges.concat([{description: 
+description}]) or so.
+Yes, there will indeed be new dedicated change types as planned at 
+https://issues.fluidproject.org/browse/FLUID-3504 - note that this issue 
+is only 8 years old!
+
+This suggests that another scheme for appending to the array would be
+
+that.applier.change("unsavedChanges." + 
+that.model.unsavedChanges.length, {description: description});
+
+but of course this is only a reasonable solution for the append case.
+
+On 04/04/2018 18:15, Moss, Gregor wrote:
+> Hi all,
+> 
+> I'm also interested in seeing what the "right" way to handle such a situation is. I recently encountered a case which was similar. I needed to create a fresh array and then add that to a model path, though I will almost certainly need to make modifications to that path in the future so some shorthand to accomplish that would be great.
+> 
+> Cheers,
+> Gregor
+> 
+> -----Original Message-----
+> From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> On Behalf Of Steven Githens
+> Sent: April 3, 2018 17:08
+> To: Fluid Work <fluid-work at fluidproject.org>
+> Subject: Correct way to push to an array in a model
+> 
+> Hi Fluid,
+> 
+> Just popping in to check on the correct way to push a value to an array using the change applier.
+> In the snippet below, I assume using fluid.copy is the correct way to do this, so I'm not editing the model in place outside of the change applier.
+> 
+>      var curUnsavedChanges = fluid.copy(that.model.unsavedChanges);
+>      curUnsavedChanges.push({
+>          description: description
+>      });
+>      h
+> 
+> Do we think in the future we might have a few change applier types that could deal with something like this so it's not necessary to copy the item ( even in the future where models are immutable data structures ).
+> 
+> So you might go like:
+> 
+> that.applier.change("unsavedChanges", { description: description}, "ARRAY_PUSH");
+> 
+> And if unsavedChanges wasn't an array it would maybe fail, complain, or just assign it if the current val is a primitive.
+> 
+> Cheers,
+> Steve
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca To unsubscribe, change settings or access archives, see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+> 
+
+
+From obara.justin at gmail.com  Thu Apr  5 13:04:28 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 5 Apr 2018 06:04:28 -0700
+Subject: Second Level Navigation in Doc Files
+In-Reply-To: <DAC5E903-2065-4936-85A0-83822CB288AC@ocadu.ca>
+References: <DAC5E903-2065-4936-85A0-83822CB288AC@ocadu.ca>
+Message-ID: <CAG0oyYJq08NryWn=m-ebb7Rq-GcE9JwcJ3VWuQD_CGRRcaJNow@mail.gmail.com>
+
+Hi Sepideh,
+
+Would it work to have the navigation like in the Infusion Docs
+<https://docs.fluidproject.org/infusion/development/> site where the
+navigation is broken up into sections?
+
+Thanks
+Justin
+
+
+On April 4, 2018 at 12:18:28 PM, Shahi, Sepideh (sshahi at ocadu.ca) wrote:
+
+Hi everyone,
+I have been working on restructuring the content of ILDH
+<https://handbook.floeproject.org/index.html>. As part of this work, some
+of the current tabs on the site (Accessible Standardized Testing
+<https://handbook.floeproject.org/AccessibleStandardizedTesting.html>
+and Inclusive
+EPUB3 <https://handbook.floeproject.org/InclusiveEPUB3.html>) are removed
+and instead included as menu items in the side bar navigation. However,
+each of these items include several sub-pages, which need to be visible on
+the side bar navigation menu as well.
+I?d really appreciate your suggestions on how to accommodate a second level
+navigation in our doc files, so we can include a link to these sub pages on
+the side bar navigation.
+
+Thanks,
+
+
+SEPIDEH SHAHI
+
+INCLUSIVE DESIGNER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+T: 416 977 6000 x3951
+E: sshahi at ocadu.ca
+
+www.ocadu.ca
+www.idrc.ocad.ca
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+To unsubscribe, change settings or access archives,
+see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180405/9aab49e8/attachment.html>
+
+From sshahi at ocadu.ca  Thu Apr  5 13:29:42 2018
+From: sshahi at ocadu.ca (Shahi, Sepideh)
+Date: Thu, 5 Apr 2018 13:29:42 +0000
+Subject: Second Level Navigation in Doc Files
+In-Reply-To: <CAG0oyYJq08NryWn=m-ebb7Rq-GcE9JwcJ3VWuQD_CGRRcaJNow@mail.gmail.com>
+References: <DAC5E903-2065-4936-85A0-83822CB288AC@ocadu.ca>
+ <CAG0oyYJq08NryWn=m-ebb7Rq-GcE9JwcJ3VWuQD_CGRRcaJNow@mail.gmail.com>
+Message-ID: <F5A041AF-2254-4424-9F4C-671A71681DCB@ocadu.ca>
+
+Hi Justin,
+We have currently broken it down to sections, similar to the navigation in the Infusion Docs. However, we still need another level of menu items. I have attached two images; the first one displays what I have got so far with the sections, and the second one shows what I hope to achieve with a second level navigation.
+
+Thanks,
+
+[cid:8192069A-B284-4B3B-B71A-5C3F4A66272A]
+[cid:50B74491-5EF4-47AB-9C78-1C155982E6D7]
+
+SEPIDEH SHAHI
+
+INCLUSIVE DESIGNER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+T: 416 977 6000 x3951
+E: sshahi at ocadu.ca<mailto:sshahi at ocadu.ca>
+
+www.ocadu.ca<http://www.ocadu.ca/>
+www.idrc.ocad.ca<http://www.idrc.ocad.ca/>
+
+On Apr 5, 2018, at 9:04 AM, Justin Obara <obara.justin at gmail.com<mailto:obara.justin at gmail.com>> wrote:
+
+Hi Sepideh,
+
+Would it work to have the navigation like in the Infusion Docs<https://docs.fluidproject.org/infusion/development/> site where the navigation is broken up into sections?
+
+Thanks
+Justin
+
+
+
+On April 4, 2018 at 12:18:28 PM, Shahi, Sepideh (sshahi at ocadu.ca<mailto:sshahi at ocadu.ca>) wrote:
+
+Hi everyone,
+I have been working on restructuring the content of ILDH<https://handbook.floeproject.org/index.html>. As part of this work, some of the current tabs on the site (Accessible Standardized Testing<https://handbook.floeproject.org/AccessibleStandardizedTesting.html> and Inclusive EPUB3<https://handbook.floeproject.org/InclusiveEPUB3.html>) are removed and instead included as menu items in the side bar navigation. However, each of these items include several sub-pages, which need to be visible on the side bar navigation menu as well.
+I?d really appreciate your suggestions on how to accommodate a second level navigation in our doc files, so we can include a link to these sub pages on the side bar navigation.
+
+Thanks,
+
+SEPIDEH SHAHI
+
+INCLUSIVE DESIGNER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+T: 416 977 6000 x3951
+E: sshahi at ocadu.ca<mailto:sshahi at ocadu.ca>
+
+www.ocadu.ca<http://www.ocadu.ca/>
+www.idrc.ocad.ca<http://www.idrc.ocad.ca/>
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>
+To unsubscribe, change settings or access archives,
+see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180405/879c6e4f/attachment.html>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: Side bar navigation with sections.png
+Type: image/png
+Size: 201356 bytes
+Desc: Side bar navigation with sections.png
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180405/879c6e4f/attachment.png>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: Side bar navigation with second level navigation.jpg
+Type: image/jpeg
+Size: 219837 bytes
+Desc: Side bar navigation with second level navigation.jpg
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180405/879c6e4f/attachment.jpg>
+
+From obara.justin at gmail.com  Thu Apr  5 13:35:08 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 5 Apr 2018 06:35:08 -0700
+Subject: Second Level Navigation in Doc Files
+In-Reply-To: <F5A041AF-2254-4424-9F4C-671A71681DCB@ocadu.ca>
+References: <DAC5E903-2065-4936-85A0-83822CB288AC@ocadu.ca>
+ <CAG0oyYJq08NryWn=m-ebb7Rq-GcE9JwcJ3VWuQD_CGRRcaJNow@mail.gmail.com>
+ <F5A041AF-2254-4424-9F4C-671A71681DCB@ocadu.ca>
+Message-ID: <CAG0oyYLvL7TXH+WE=ZCueQDzNb9M4yx6D_LO+Hoc+dyNiRs1Pw@mail.gmail.com>
+
+Thanks for the clarification. For the one with the second level, how will
+the ?current page? indicator be displayed?
+
+Thanks
+Justin
+
+
+On April 5, 2018 at 9:29:44 AM, Shahi, Sepideh (sshahi at ocadu.ca) wrote:
+
+Hi Justin,
+We have currently broken it down to sections, similar to the navigation in
+the Infusion Docs. However, we still need another level of menu items. I
+have attached two images; the first one displays what I have got so far
+with the sections, and the second one shows what I hope to achieve with a
+second level navigation.
+
+Thanks,
+
+
+*SEPIDEH SHAHI*
+INCLUSIVE DESIGNER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+*T:* 416 977 6000 x3951
+*E:* sshahi at ocadu.ca
+
+www.ocadu.ca
+www.idrc.ocad.ca
+
+On Apr 5, 2018, at 9:04 AM, Justin Obara <obara.justin at gmail.com> wrote:
+
+Hi Sepideh,
+
+Would it work to have the navigation like in the Infusion Docs
+<https://docs.fluidproject.org/infusion/development/> site where the
+navigation is broken up into sections?
+
+Thanks
+Justin
+
+
+On April 4, 2018 at 12:18:28 PM, Shahi, Sepideh (sshahi at ocadu.ca) wrote:
+
+Hi everyone,
+I have been working on restructuring the content of ILDH
+<https://handbook.floeproject.org/index.html>. As part of this work, some
+of the current tabs on the site (Accessible Standardized Testing
+<https://handbook.floeproject.org/AccessibleStandardizedTesting.html>
+and Inclusive
+EPUB3 <https://handbook.floeproject.org/InclusiveEPUB3.html>) are removed
+and instead included as menu items in the side bar navigation. However,
+each of these items include several sub-pages, which need to be visible on
+the side bar navigation menu as well.
+I?d really appreciate your suggestions on how to accommodate a second level
+navigation in our doc files, so we can include a link to these sub pages on
+the side bar navigation.
+
+Thanks,
+
+SEPIDEH SHAHI
+
+INCLUSIVE DESIGNER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+T: 416 977 6000 x3951
+E: sshahi at ocadu.ca
+
+www.ocadu.ca
+www.idrc.ocad.ca
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+To unsubscribe, change settings or access archives,
+see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180405/29f73db4/attachment-0001.html>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: 8192069A-B284-4B3B-B71A-5C3F4A66272A
+Type: application/octet-stream
+Size: 201356 bytes
+Desc: not available
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180405/29f73db4/attachment-0002.obj>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: 50B74491-5EF4-47AB-9C78-1C155982E6D7
+Type: application/octet-stream
+Size: 219837 bytes
+Desc: not available
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180405/29f73db4/attachment-0003.obj>
+
+From obara.justin at gmail.com  Mon Apr  9 13:15:38 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 9 Apr 2018 09:15:38 -0400
+Subject: Community Meeting ( April 11 ): Disability Policy
+Message-ID: <CAG0oyYJ1K2dy_kjfG0LAa+UmZ7AiWVrs4yMnsbX1nHD8QUSs9g@mail.gmail.com>
+
+At this week?s Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( April
+11, 2018 ) Rachel Heeb will be joining us to talk about her research on
+disability policy through an occupational lens. Rachel?s dissertation can
+be found as an attachment to this e-mail and can also be downloaded from
+the Meeting Notes wiki page.
+
+Meeting Notes
+<https://wiki.fluidproject.org/display/fluid/Community+Meeting+Notes+%28April+11%2C+2018%29+-+Disability+Policy>
+
+Description:
+Topic Description
+
+Time:
+
+2:30 - 4:00pm ET
+
+
+Location:
+
+Locally: IDRC Office <http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup
+<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo
+video conference
+
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180409/3ef27613/attachment-0001.html>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: Heeb Manuscript 3.25.18.docx
+Type: application/octet-stream
+Size: 2258283 bytes
+Desc: not available
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180409/3ef27613/attachment-0001.obj>
+
+From jhung at ocadu.ca  Mon Apr  9 13:31:09 2018
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 9 Apr 2018 13:31:09 +0000
+Subject: Community Design Crit - April 10, Inclusive Combination Locks
+Message-ID: <YTOPR0101MB2060A9606AC10312B0606C95D4BF0@YTOPR0101MB2060.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+
+For the design crit Tuesday April 10th, Claire will be sharing designs for inclusive combination locks.
+
+The meeting will be from 10:00am to 11:00am ET and will be hosted in the Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto, and online in the Fluid-Standup Vidyo room.
+
+To join us online, visit the fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> Vidyo web conference room. If you have technical issues related to audio or video, please try Google Chrome to access the conference room.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+- Jon.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180409/7b1d8047/attachment.html>
+
+From tony at raisingthefloor.org  Mon Apr  9 14:51:55 2018
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Mon, 9 Apr 2018 16:51:55 +0200
+Subject: Community Design Crit - April 10, Inclusive Combination Locks
+In-Reply-To: <YTOPR0101MB2060A9606AC10312B0606C95D4BF0@YTOPR0101MB2060.CANPRD01.PROD.OUTLOOK.COM>
+References: <YTOPR0101MB2060A9606AC10312B0606C95D4BF0@YTOPR0101MB2060.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <CAE9TW9BR4mQg=O6bcCJ+SB2-LOW_X_RM0WnV_B63AGBFhyv4bg@mail.gmail.com>
+
+Hi, All:
+
+Very interesting topic.  I chatted with Jonathan about this, but wanted to
+share with the group, I bought one of these a few years ago just because I
+was so excited that something like it was available for a few dollars at a
+non-specialty store:
+
+https://www.masterlock.com/personal-use/product/1500iD
+
+You enter a combination of motions along the cardinal points to unlock it.
+It's indexed so that you can only push along the cardinal directions and
+there's a good "click" when you have pushed the stick far enough.  All you
+need to feel is which way is up, which is pretty obvious as the metal of
+the lock is always "up" and feels different than the body.  I've unlocked
+it in the dark and one handed, it's a good design.
+
+Anyway,  sadly the timing never works out for me to attend the design
+crits, but I hope to see the slides at least as I am really interested in
+the topic.
+
+Cheers,
+
+
+Tony
+
+On 9 April 2018 at 15:31, Hung, Jonathan <jhung at ocadu.ca> wrote:
+
+> Hi everyone,
+>
+> For the design crit Tuesday April 10th, Claire will be sharing
+> designs for inclusive combination locks.
+>
+> The meeting will be from 10:00am to 11:00am ET and will be hosted in the
+> Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto,
+> and online in the Fluid-Standup Vidyo room.
+>
+> To join us online, visit the fluid_standup
+> <https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> Vidyo
+> web conference room. If you have technical issues related to audio or
+> video, please try Google Chrome to access the conference room.
+>
+> For more information on the Community design crits, please visit the
+> Design Crit wiki page <https://wiki.fluidproject.org/x/HQC_B>.
+>
+> Thanks!
+>
+> - Jon.
+>
+>
+> ---
+> Jonathan Hung, Inclusive Designer
+> Email: jhung at ocadu.ca
+> OCAD University
+> Inclusive Design Research Centre
+>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180409/37d8ae24/attachment.html>
+
+From eguerrero at ocadu.ca  Mon Apr  9 19:18:19 2018
+From: eguerrero at ocadu.ca (Guerrero, Eloisa)
+Date: Mon, 9 Apr 2018 19:18:19 +0000
+Subject: User Interface Options - Comic Sans Font Preference
+Message-ID: <6094554D-4B26-42AA-B8C8-BCC8383788FC@ocadu.ca>
+
+Hello everyone,
+
+We have an open JIRA here https://issues.fluidproject.org/browse/FLUID-5525 for replacing the Comic Sans font in UIO with OpenDyslexic. Originally, we thought of Comic Sans as a friendlier alternative for those with language-based reading limitations such as dyslexia, but what we didn?t realise was that anyone could choose Comic Sans for any reason and I think the power of UIO (and correct me if I?m wrong) lies in allowing the user to choose their own preferences regardless of any reasons they may or may not have.
+
+However, not all platforms do not or no longer natively support Comic Sans, so we have the dilemma of finding a fall back font for it on systems such as iOS. Would anyone have thoughts on possible options, potential fonts, or any suggestions in general on how we can address this issue?
+
+That being said, we think it would now also be of use to not necessarily replace Comic Sans, but to add OpenDyslexic as a font preference to target that specific concern as well. There was also a suggestion to be able to easily customise UIO to change, add, or remove the fonts. Does anyone have thoughts on this?
+
+We gladly welcome your input!
+
+Thank you!
+
+Eloisa
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180409/2fdcbed5/attachment.html>
+
+From antranig.basman at colorado.edu  Tue Apr 10 09:35:20 2018
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Tue, 10 Apr 2018 11:35:20 +0200
+Subject: Community Design Crit - April 10, Inclusive Combination Locks
+In-Reply-To: <CAE9TW9BR4mQg=O6bcCJ+SB2-LOW_X_RM0WnV_B63AGBFhyv4bg@mail.gmail.com>
+References: <YTOPR0101MB2060A9606AC10312B0606C95D4BF0@YTOPR0101MB2060.CANPRD01.PROD.OUTLOOK.COM>
+ <CAE9TW9BR4mQg=O6bcCJ+SB2-LOW_X_RM0WnV_B63AGBFhyv4bg@mail.gmail.com>
+Message-ID: <9b34029b-c1ae-abfe-3ff4-b01322feaf22@colorado.edu>
+
+I wondered how it worked, and appears to be a form of "mechanical hash 
+function" -
+https://toool.nl/images/e/e5/The_New_Master_Lock_Combination_Padlock_V2.0.pdf
+
+"The number of combinations is unlimited, but the number of 
+mechanically-possible states is markedly finite: 7,501 to be exact. mh 
+likens this to the mechanical version of a hash function. I can't think 
+of a more concise allegory for it."
+
+On 09/04/2018 16:51, Tony Atkins wrote:
+> Hi, All:
+> 
+> Very interesting topic.? I chatted with Jonathan about this, but wanted 
+> to share with the group, I bought one of these a few years ago just 
+> because I was so excited that something like it was available for a few 
+> dollars at a non-specialty store:
+> 
+> https://www.masterlock.com/personal-use/product/1500iD
+> 
+> You enter a combination of motions along the cardinal points to unlock 
+> it.? It's indexed so that you can only push along the cardinal 
+> directions and there's a good "click" when you have pushed the stick far 
+> enough.? All you need to feel is which way is up, which is pretty 
+> obvious as the metal of the lock is always "up" and feels different than 
+> the body.? I've unlocked it in the dark and one handed, it's a good design.
+> 
+> Anyway,? sadly the timing never works out for me to attend the design 
+> crits, but I hope to see the slides at least as I am really interested 
+> in the topic.
+> 
+> Cheers,
+> 
+> 
+> Tony
+> 
+
+From obara.justin at gmail.com  Tue Apr 10 11:21:46 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 10 Apr 2018 07:21:46 -0400
+Subject: wiki is down
+Message-ID: <CAG0oyY+XHVQ7Gu9Bh_oFd_G-MsPMMMTJBa+iYg0SXhUi7gqcTQ@mail.gmail.com>
+
+Hi Everyone,
+
+It appears that the fluid project wiki <https://wiki.fluidproject.org> is
+currently down. It seems that confluence couldn?t be started.
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180410/c9d4594c/attachment.html>
+
+From gtirloni at ocadu.ca  Tue Apr 10 13:51:05 2018
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Tue, 10 Apr 2018 13:51:05 +0000
+Subject: wiki is down - back
+References: <CAG0oyY+XHVQ7Gu9Bh_oFd_G-MsPMMMTJBa+iYg0SXhUi7gqcTQ@mail.gmail.com>
+Message-ID: <YTOPR01MB0058F082871B73585CC4C1E7A6BE0@YTOPR01MB0058.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi Justin,
+
+  Confluence is back again. Root cause was an out of memory error while running a critical task.
+
+  More specifically, Confluence ran out of heap memory while running the ClusterSafetyJob thread [0] which likely caused the out of sync error in the cluster safety table. There were no errors prior to that so it's hard to say what exactly in Confluence started using all that memory (but the heap was too small in any case).
+
+  I've increased the JVM heap space from 1GB to 4GB [1].
+
+Regards,
+Giovanni
+
+0 - "executeJob Unhandled exception thrown by job QueuedJob[jobId=ClusterSafetyJob,deadline=1523306258345] java.lang.OutOfMemoryError: Java heap space"
+1 - https://wiki.fluidproject.org/admin/systeminfo.action
+
+On 04/10/2018 08:21 AM, Justin Obara wrote:
+> 
+> Hi Everyone,
+> 
+> It appears that the fluid project wiki <https://wiki.fluidproject.org>?is currently down. It seems that confluence couldn?t be started.
+> 
+> Thanks
+> Justin
+
+From obara.justin at gmail.com  Tue Apr 10 13:52:38 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 10 Apr 2018 06:52:38 -0700
+Subject: wiki is down - back
+In-Reply-To: <YTOPR01MB0058F082871B73585CC4C1E7A6BE0@YTOPR01MB0058.CANPRD01.PROD.OUTLOOK.COM>
+References: <CAG0oyY+XHVQ7Gu9Bh_oFd_G-MsPMMMTJBa+iYg0SXhUi7gqcTQ@mail.gmail.com>
+ <YTOPR01MB0058F082871B73585CC4C1E7A6BE0@YTOPR01MB0058.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <CAG0oyY+6=Kzf8ng+MEj-m5u+6V0Q32AFRDbwzrqqiKecgZWp9w@mail.gmail.com>
+
+Hi Gio,
+
+Thanks for fixing it.
+
+Thanks
+Justin
+
+
+On April 10, 2018 at 9:51:07 AM, Tirloni, Giovanni (gtirloni at ocadu.ca)
+wrote:
+
+Hi Justin,
+
+Confluence is back again. Root cause was an out of memory error while
+running a critical task.
+
+More specifically, Confluence ran out of heap memory while running the
+ClusterSafetyJob thread [0] which likely caused the out of sync error in
+the cluster safety table. There were no errors prior to that so it's hard
+to say what exactly in Confluence started using all that memory (but the
+heap was too small in any case).
+
+I've increased the JVM heap space from 1GB to 4GB [1].
+
+Regards,
+Giovanni
+
+0 - "executeJob Unhandled exception thrown by job
+QueuedJob[jobId=ClusterSafetyJob,deadline=1523306258345]
+java.lang.OutOfMemoryError: Java heap space"
+1 - https://wiki.fluidproject.org/admin/systeminfo.action
+
+On 04/10/2018 08:21 AM, Justin Obara wrote:
+>
+> Hi Everyone,
+>
+> It appears that the fluid project wiki <https://wiki.fluidproject.org> is
+currently down. It seems that confluence couldn?t be started.
+>
+> Thanks
+> Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180410/6b54ccc1/attachment.html>
+
+From aharnum at ocadu.ca  Tue Apr 10 15:21:59 2018
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Tue, 10 Apr 2018 15:21:59 +0000
+Subject: Summary of academic research on remote teams
+Message-ID: <YTOPR0101MB1131BF25A7BC9C22B80F7035C6BE0@YTOPR0101MB1131.CANPRD01.PROD.OUTLOOK.COM>
+
+Possibly of interest, by a researcher doing work on remote teams:
+https://medium.com/@beccadownes/remote-teams-45038339ac68
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180410/5d4098e4/attachment.html>
+
+From aharnum at ocadu.ca  Tue Apr 10 15:58:37 2018
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Tue, 10 Apr 2018 15:58:37 +0000
+Subject: User Interface Options - Comic Sans Font Preference
+In-Reply-To: <6094554D-4B26-42AA-B8C8-BCC8383788FC@ocadu.ca>
+References: <6094554D-4B26-42AA-B8C8-BCC8383788FC@ocadu.ca>
+Message-ID: <YTOPR0101MB1131694483F134DCF29C4B1CC6BE0@YTOPR0101MB1131.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi Eloisa,
+
+Thanks for starting this conversation - the question of typographic usability is a very large one, and I would contend we?re in a better position to support the idea of users making the choice that feels right for them then to try and suggest ?best? options.
+
+A +1 to having some improved documentation on customizing the font choices when deploying UIO ? this might be most easily demonstrated with demo code similar to what we did for multilingual UIO (https://github.com/waharnum/uio-multilingual).
+
+From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> On Behalf Of Guerrero, Eloisa
+Sent: April 9, 2018 3:18 PM
+To: fluid-work at lists.idrc.ocad.ca
+Subject: User Interface Options - Comic Sans Font Preference
+
+Hello everyone,
+
+We have an open JIRA here https://issues.fluidproject.org/browse/FLUID-5525 for replacing the Comic Sans font in UIO with OpenDyslexic. Originally, we thought of Comic Sans as a friendlier alternative for those with language-based reading limitations such as dyslexia, but what we didn?t realise was that anyone could choose Comic Sans for any reason and I think the power of UIO (and correct me if I?m wrong) lies in allowing the user to choose their own preferences regardless of any reasons they may or may not have.
+
+However, not all platforms do not or no longer natively support Comic Sans, so we have the dilemma of finding a fall back font for it on systems such as iOS. Would anyone have thoughts on possible options, potential fonts, or any suggestions in general on how we can address this issue?
+
+That being said, we think it would now also be of use to not necessarily replace Comic Sans, but to add OpenDyslexic as a font preference to target that specific concern as well. There was also a suggestion to be able to easily customise UIO to change, add, or remove the fonts. Does anyone have thoughts on this?
+
+We gladly welcome your input!
+
+Thank you!
+
+Eloisa
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180410/5ada663c/attachment.html>
+
+From obara.justin at gmail.com  Tue Apr 10 16:12:43 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 10 Apr 2018 09:12:43 -0700
+Subject: CLA service for Fluid GitHub repos
+In-Reply-To: <YTXPR0101MB094253E173A503DECF668570B8A40@YTXPR0101MB0942.CANPRD01.PROD.OUTLOOK.COM>
+References: <CAG0oyYJNDnPrWt5J_xT9h4XDEq0b0M35Vw3H-k8GHeks-hBE-Q@mail.gmail.com>
+ <YTXPR0101MB094253E173A503DECF668570B8A40@YTXPR0101MB0942.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <CAG0oyYKFHfOViNF41ekJm4AjkYSvxc85ZWb2-M3K8zGrGHPb7w@mail.gmail.com>
+
+Thanks Simon,
+
+I wonder if Gio, Avtar, Alan or others might have thoughts on that.
+
+Thanks
+Justin
+
+On April 4, 2018 at 10:53:21 AM, Bates, Simon (sbates at ocadu.ca) wrote:
+
+Something that we may want to take into consideration is the implementation
+language/technology (if we end up hosting an instance ourselves).
+
+cla-assistant is JavaScript Node.js with MongoDB for persistence
+
+and clahub is Ruby on Rails
+
+Simon
+
+________________________________________
+From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> on behalf of
+Justin Obara <obara.justin at gmail.com>
+Sent: April 3, 2018 3:35 PM
+To: Fluid Work
+Subject: CLA service for Fluid GitHub repos
+
+Hi everyone,
+
+We?ve been talking about simplifying the process of getting CLAs signed for
+some time now. Below I?ll provide a summary of the current process as well
+as the two leading CLA service contenders. We?d really appreciate your
+feedback and suggestions on which approach to take. Also, if you have any
+question or would like further clarification on any part, please let me
+know.
+
+Thanks
+Justin
+
+
+Current Process - paper based
+
+* A contributor is directed to the Fluid Licensing<
+https://wiki.fluidproject.org/display/fluid/Fluid+Licensing#FluidLicensing-ContributorLicenseAgreements>
+wiki page to sign either the CLA or the CCLA
+* The contributor downloads the CLA or CCLA
+* The contributor fills out the CLA or CCLA and scans or faxes it back to
+the IDRC
+* We print off a copy of the CLA or CCLA and physically store it
+
+Current Process - paper based
+
+Our current process has been in place for many years now is essentially
+paper based.
+
+Process for a contributor
+
+A contributor is directed to the Fluid Licensing<
+https://wiki.fluidproject.org/display/fluid/Fluid+Licensing#FluidLicensing-ContributorLicenseAgreements>
+wiki page to sign either the CLA or the CCLA The contributor downloads the
+CLA or CCLA The contributor fills out the CLA or CCLA and scans or faxes it
+back to the IDRC We print off a copy of the CLA or CCLA and physically
+store it
+
+Pros
+
+* Official document signed with all of the contributors key details filled
+out
+* physical copy stored
+
+Cons
+
+* hard to co-ordinate with contributors, especially if they are in
+different timezones and/or they are contributing a single small change
+* hard to determine if a contributor has signed a CLA before
+* our current CLA doesn?t record GitHub ID
+
+CLA Assistant
+
+CLA Assistant<https://cla-assistant.io> is an online service created by the
+GitHub team at SAP. It?s an open source project and we would have the
+option to run our own instance if we choose.
+
+https://github.com/cla-assistant/cla-assistant
+
+Process to setup
+
+* One of our repo admins would save a CLA in a Gist on GitHub (I believe it
+can be public or private)
+* One of our repo admins would login to CLA Assistant with their GitHub
+account and link the repos to the CLA
+
+Process for a contributor
+
+You can test by submitting a PR to
+https://github.com/jobara/cla-assistant-testRepo
+
+* contributor submits a PR
+* CLA Assistant checks if the contributor has signed a CLA. It will mark
+the PR to indicate if it needs to be signed or not. (e.g.
+https://github.com/jobara/cla-assistant-testRepo/pull/1#issuecomment?378346476
+<
+https://github.com/jobara/cla-assistant-testRepo/pull/1#issuecomment%E2%80%93378346476>
+)
+* If a CLA hasn?t been signed by the contributor, they are also e-mailed a
+notice that they are required to sign it.
+* The contributor clicks a link from the PR or the e-mail and they are
+shown the CLA and can click a button to sign it using their GitHub
+credentials.
+
+Pros
+
+* Easy to manage, it is all handled automatically
+* Can import existing contributors with a CSV file
+* Admins can log into the CLA Assistant interface to get a list of all of
+the contributors who have signed the CLA
+* Admins can export the list of contributors
+
+Cons
+
+* CLA Assistant requires a lot of access to our GitHub repos including
+being able to write to everything
+
+CLAHub
+
+CLAHub<https://www.clahub.com> is an open source project and online service
+now maintained<
+http://blog.clahub.com/post/141010202340/i-am-excited-to-share-that-the-berkman-center-for>
+by the Berkman Centre for Internet and Society at Harvard University<
+https://t.umblr.com/redirect?z=https%3A%2F%2Fcyber.law.harvard.edu%2F&t=NTllNjNlNTkyODQyMDZhZmRlZGYwNjQ4NWFhNzcxNGE3ODBhMzg1NSxRMDNRWkJWcw%3D%3D&b=t%3ArMn9v3DhLi-L8O2AL5K94Q&p=http%3A%2F%2Fblog.clahub.com%2Fpost%2F141010202340%2Fi-am-excited-to-share-that-the-berkman-center-for&m=1>.
+We should also be able to setup our own instance if need be.
+
+https://github.com/clahub/clahub
+
+Process to setup
+
+* One of our repo admins would login to CLAHub with their GitHub
+credentials and register each repo
+* The admin would need to fill in the CLA text for each repo that is added.
+* The admin can also choose extra fields required to be signed (e-mail,
+name, mailing address, country, phone or Skype, Type ?I AGREE?, Type your
+initials, and Corporate Contributor Information)
+
+Process for a contributor
+
+You can test by submitting a PR to https://github.com/jobara/clahub-testRepo
+
+* contributor submits a PR
+* CLAHub checks if the contributor has signed a CLA. It will mark the PR to
+indicate if it needs to be signed or not. (e.g.
+https://github.com/jobara/clahub-testRepo/pull/1 )
+* The contributor clicks a link from the PR or contributing.md<
+http://contributing.md> file in the repo and they are shown the CLA and can
+click a button to sign it using their GitHub credentials. The contributor
+must fill in all the extra fields we requested.
+
+Pros
+
+* Easy to manage, it is all handled automatically
+* Admins can log into the CLA Assistant interface to get a list of all of
+the contributors who have signed the CLA
+* Admins can export the list of contributors
+* can provide the link to the CLA to signup from anywhere, e.g. a link in
+the contributing file
+* can require additional information from a contributor like their
+corporate affiliation
+
+Cons
+
+* CLAHub requires some access to GitHub repos
+* There doesn?t seem to be a way to import contributor data
+* Requirement to sign CLA only shows up as a failed check on the PR. No
+comment is left, and no e-mail sent to the contributor.
+* CLAHub hasn?t been updated for over a year
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180410/58188aa5/attachment.html>
+
+From steve at opendirective.com  Tue Apr 10 16:26:15 2018
+From: steve at opendirective.com (Steve Lee)
+Date: Tue, 10 Apr 2018 17:26:15 +0100
+Subject: User Interface Options - Comic Sans Font Preference
+In-Reply-To: <6094554D-4B26-42AA-B8C8-BCC8383788FC@ocadu.ca>
+References: <6094554D-4B26-42AA-B8C8-BCC8383788FC@ocadu.ca>
+Message-ID: <CAEsWMvRbG-Cijyi8Xmcz=O_zC9pQ0XswEoj_J8HUnHz-h=hYHA@mail.gmail.com>
+
+> However, not all platforms do not or no longer natively support Comic Sans, so we have the dilemma of finding a fall back font for it on systems such as iOS. Would anyone have thoughts on possible options, potential fonts, or any suggestions in general on how we can address this issue?
+
+Well i decided to use this fallback for iOS
+
+https://github.com/AlwaysInMind/aim-web-app/blob/ee757102966bb5d646167d60a8fde129fa3d800b/client/src/components/App.css#L5
+
+but have not evidence either fonts are particularly suitable. Ditto OpenDyslexic
+
+Steve
+Steve Lee
+OpenDirective http://opendirective.com
+
+
+On 9 April 2018 at 20:18, Guerrero, Eloisa <eguerrero at ocadu.ca> wrote:
+> Hello everyone,
+>
+> We have an open JIRA here https://issues.fluidproject.org/browse/FLUID-5525
+> for replacing the Comic Sans font in UIO with OpenDyslexic. Originally, we
+> thought of Comic Sans as a friendlier alternative for those with
+> language-based reading limitations such as dyslexia, but what we didn?t
+> realise was that anyone could choose Comic Sans for any reason and I think
+> the power of UIO (and correct me if I?m wrong) lies in allowing the user to
+> choose their own preferences regardless of any reasons they may or may not
+> have.
+>
+> However, not all platforms do not or no longer natively support Comic Sans,
+> so we have the dilemma of finding a fall back font for it on systems such as
+> iOS. Would anyone have thoughts on possible options, potential fonts, or any
+> suggestions in general on how we can address this issue?
+>
+> That being said, we think it would now also be of use to not necessarily
+> replace Comic Sans, but to add OpenDyslexic as a font preference to target
+> that specific concern as well. There was also a suggestion to be able to
+> easily customise UIO to change, add, or remove the fonts. Does anyone have
+> thoughts on this?
+>
+> We gladly welcome your input!
+>
+> Thank you!
+>
+> Eloisa
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+From gtirloni at ocadu.ca  Tue Apr 10 16:36:48 2018
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Tue, 10 Apr 2018 16:36:48 +0000
+Subject: CLA service for Fluid GitHub repos
+References: <CAG0oyYJNDnPrWt5J_xT9h4XDEq0b0M35Vw3H-k8GHeks-hBE-Q@mail.gmail.com>
+ <YTXPR0101MB094253E173A503DECF668570B8A40@YTXPR0101MB0942.CANPRD01.PROD.OUTLOOK.COM>
+ <CAG0oyYKFHfOViNF41ekJm4AjkYSvxc85ZWb2-M3K8zGrGHPb7w@mail.gmail.com>
+Message-ID: <YTOPR01MB0058993CB969E379BC8E3965A6BE0@YTOPR01MB0058.CANPRD01.PROD.OUTLOOK.COM>
+
+Hello,
+
+On one hand, cla-assistant introduces a new database for us (MongoDB). On the other, clahub is in Ruby and we have more people with JS knowledge. New database vs. New language. It's hard to say.
+
+Moving on to ecosystem analysis...
+
+  * clahub last commit was in Feb 2017 and they have 14 contributors.
+  * cla-assistant last commit was 3 hours ago and they have 30 contributors. Besides SAP backing it, they have PRs from Microsoft too. A bunch of code coverage, test and dependency checks in their README.
+
+I'm thinking the cla-assistant project might be in better shape but I haven't tried to deploy either one.
+
+Regards,
+Giovanni
+
+On 04/10/2018 01:12 PM, Justin Obara wrote:
+> Thanks Simon,
+> 
+> I wonder if Gio, Avtar, Alan or others might have thoughts on that.
+> 
+> Thanks
+> Justin
+> 
+> On April 4, 2018 at 10:53:21 AM, Bates, Simon (sbates at ocadu.ca <mailto:sbates at ocadu.ca>) wrote:
+> 
+>> Something that we may want to take into consideration is the implementation language/technology (if we end up hosting an instance ourselves).
+>>
+>> cla-assistant is JavaScript Node.js with MongoDB for persistence
+>>
+>> and clahub is Ruby on Rails
+>>
+>> Simon
+>>
+>> ________________________________________
+>> From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca <mailto:fluid-work-bounces at lists.idrc.ocad.ca>> on behalf of Justin Obara <obara.justin at gmail.com <mailto:obara.justin at gmail.com>>
+>> Sent: April 3, 2018 3:35 PM
+>> To: Fluid Work
+>> Subject: CLA service for Fluid GitHub repos
+>>
+>> Hi everyone,
+>>
+>> We?ve been talking about simplifying the process of getting CLAs signed for some time now. Below I?ll provide a summary of the current process as well as the two leading CLA service contenders. We?d really appreciate your feedback and suggestions on which approach to take. Also, if you have any question or would like further clarification on any part, please let me know.
+>>
+>> Thanks
+>> Justin
+>>
+>>
+>> Current Process - paper based
+>>
+>> * A contributor is directed to the Fluid Licensing<https://wiki.fluidproject.org/display/fluid/Fluid+Licensing#FluidLicensing-ContributorLicenseAgreements> wiki page to sign either the CLA or the CCLA
+>> * The contributor downloads the CLA or CCLA
+>> * The contributor fills out the CLA or CCLA and scans or faxes it back to the IDRC
+>> * We print off a copy of the CLA or CCLA and physically store it
+>>
+>> Current Process - paper based
+>>
+>> Our current process has been in place for many years now is essentially paper based.
+>>
+>> Process for a contributor
+>>
+>> A contributor is directed to the Fluid Licensing<https://wiki.fluidproject.org/display/fluid/Fluid+Licensing#FluidLicensing-ContributorLicenseAgreements> wiki page to sign either the CLA or the CCLA The contributor downloads the CLA or CCLA The contributor fills out the CLA or CCLA and scans or faxes it back to the IDRC We print off a copy of the CLA or CCLA and physically store it
+>>
+>> Pros
+>>
+>> * Official document signed with all of the contributors key details filled out
+>> * physical copy stored
+>>
+>> Cons
+>>
+>> * hard to co-ordinate with contributors, especially if they are in different timezones and/or they are contributing a single small change
+>> * hard to determine if a contributor has signed a CLA before
+>> * our current CLA doesn?t record GitHub ID
+>>
+>> CLA Assistant
+>>
+>> CLA Assistant<https://cla-assistant.io> is an online service created by the GitHub team at SAP. It?s an open source project and we would have the option to run our own instance if we choose.
+>>
+>> https://github.com/cla-assistant/cla-assistant
+>>
+>> Process to setup
+>>
+>> * One of our repo admins would save a CLA in a Gist on GitHub (I believe it can be public or private)
+>> * One of our repo admins would login to CLA Assistant with their GitHub account and link the repos to the CLA
+>>
+>> Process for a contributor
+>>
+>> You can test by submitting a PR to https://github.com/jobara/cla-assistant-testRepo
+>>
+>> * contributor submits a PR
+>> * CLA Assistant checks if the contributor has signed a CLA. It will mark the PR to indicate if it needs to be signed or not. (e.g. https://github.com/jobara/cla-assistant-testRepo/pull/1#issuecomment?378346476 <https://github.com/jobara/cla-assistant-testRepo/pull/1#issuecomment%E2%80%93378346476><https://github.com/jobara/cla-assistant-testRepo/pull/1#issuecomment%E2%80%93378346476> )
+>> * If a CLA hasn?t been signed by the contributor, they are also e-mailed a notice that they are required to sign it.
+>> * The contributor clicks a link from the PR or the e-mail and they are shown the CLA and can click a button to sign it using their GitHub credentials.
+>>
+>> Pros
+>>
+>> * Easy to manage, it is all handled automatically
+>> * Can import existing contributors with a CSV file
+>> * Admins can log into the CLA Assistant interface to get a list of all of the contributors who have signed the CLA
+>> * Admins can export the list of contributors
+>>
+>> Cons
+>>
+>> * CLA Assistant requires a lot of access to our GitHub repos including being able to write to everything
+>>
+>> CLAHub
+>>
+>> CLAHub<https://www.clahub.com> is an open source project and online service now maintained<http://blog.clahub.com/post/141010202340/i-am-excited-to-share-that-the-berkman-center-for> by the Berkman Centre for Internet and Society at Harvard University<https://t.umblr.com/redirect?z=https%3A%2F%2Fcyber.law.harvard.edu%2F&t=NTllNjNlNTkyODQyMDZhZmRlZGYwNjQ4NWFhNzcxNGE3ODBhMzg1NSxRMDNRWkJWcw%3D%3D&b=t%3ArMn9v3DhLi-L8O2AL5K94Q&p=http%3A%2F%2Fblog.clahub.com%2Fpost%2F141010202340%2Fi-am-excited-to-share-that-the-berkman-center-for&m=1>. We should also be able to setup our own instance if need be.
+>>
+>> https://github.com/clahub/clahub
+>>
+>> Process to setup
+>>
+>> * One of our repo admins would login to CLAHub with their GitHub credentials and register each repo
+>> * The admin would need to fill in the CLA text for each repo that is added.
+>> * The admin can also choose extra fields required to be signed (e-mail, name, mailing address, country, phone or Skype, Type ?I AGREE?, Type your initials, and Corporate Contributor Information)
+>>
+>> Process for a contributor
+>>
+>> You can test by submitting a PR to https://github.com/jobara/clahub-testRepo
+>>
+>> * contributor submits a PR
+>> * CLAHub checks if the contributor has signed a CLA. It will mark the PR to indicate if it needs to be signed or not. (e.g. https://github.com/jobara/clahub-testRepo/pull/1 )
+>> * The contributor clicks a link from the PR or contributing.md<http://contributing.md> file in the repo and they are shown the CLA and can click a button to sign it using their GitHub credentials. The contributor must fill in all the extra fields we requested.
+>>
+>> Pros
+>>
+>> * Easy to manage, it is all handled automatically
+>> * Admins can log into the CLA Assistant interface to get a list of all of the contributors who have signed the CLA
+>> * Admins can export the list of contributors
+>> * can provide the link to the CLA to signup from anywhere, e.g. a link in the contributing file
+>> * can require additional information from a contributor like their corporate affiliation
+>>
+>> Cons
+>>
+>> * CLAHub requires some access to GitHub repos
+>> * There doesn?t seem to be a way to import contributor data
+>> * Requirement to sign CLA only shows up as a failed check on the PR. No comment is left, and no e-mail sent to the contributor.
+>> * CLAHub hasn?t been updated for over a year
+
+From obara.justin at gmail.com  Tue Apr 10 17:03:15 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 10 Apr 2018 10:03:15 -0700
+Subject: User Interface Options - Comic Sans Font Preference
+In-Reply-To: <CAEsWMvRbG-Cijyi8Xmcz=O_zC9pQ0XswEoj_J8HUnHz-h=hYHA@mail.gmail.com>
+References: <6094554D-4B26-42AA-B8C8-BCC8383788FC@ocadu.ca>
+ <CAEsWMvRbG-Cijyi8Xmcz=O_zC9pQ0XswEoj_J8HUnHz-h=hYHA@mail.gmail.com>
+Message-ID: <CAG0oyY+RS0-zL8_Xuscj+AKi4Tv9tymjuOZ4HijtaZfkZQxXng@mail.gmail.com>
+
+Hi Steve,
+
+Thanks for the feedback. Falling back to chalkboard or something like that
+is an option. It would provide a font that has a similar appearance.
+
+Part of the issue though is that we do not know why a user chose a specific
+font. Is it easier read, is it emotionally gratifying, etc. So a fallback
+to chalkboard may satisfy the latter but not the former.  I found
+https://www.dailydot.com/via/iso-9-san-francisco-font/ to be an interesting
+read about Apple?s San Francisco font. It?s the default system font on
+recent iOS and macOS systems and is hopefully both attractive and readable.
+So potentially a fall back to San Francisco might be a more readable
+option, but would look nothing like comic sans.
+
+A future looking option may be to allow the user to select the system font;
+however, this isn?t so straight forward to do at the moment, but there has
+been a request to add ?system? as generic font name to pick up the systems
+font.
+https://lists.w3.org/Archives/Public/www-style/2015Jul/0169.html
+
+Thanks
+Justin
+
+
+On April 10, 2018 at 12:26:59 PM, Steve Lee (steve at opendirective.com) wrote:
+
+> However, not all platforms do not or no longer natively support Comic
+Sans, so we have the dilemma of finding a fall back font for it on systems
+such as iOS. Would anyone have thoughts on possible options, potential
+fonts, or any suggestions in general on how we can address this issue?
+
+Well i decided to use this fallback for iOS
+
+https://github.com/AlwaysInMind/aim-web-app/blob/ee757102966bb5d646167d60a8fde129fa3d800b/client/src/components/App.css#L5
+
+but have not evidence either fonts are particularly suitable. Ditto
+OpenDyslexic
+
+Steve
+Steve Lee
+OpenDirective http://opendirective.com
+
+
+On 9 April 2018 at 20:18, Guerrero, Eloisa <eguerrero at ocadu.ca> wrote:
+> Hello everyone,
+>
+> We have an open JIRA here
+https://issues.fluidproject.org/browse/FLUID-5525
+> for replacing the Comic Sans font in UIO with OpenDyslexic. Originally, we
+> thought of Comic Sans as a friendlier alternative for those with
+> language-based reading limitations such as dyslexia, but what we didn?t
+> realise was that anyone could choose Comic Sans for any reason and I think
+> the power of UIO (and correct me if I?m wrong) lies in allowing the user
+to
+> choose their own preferences regardless of any reasons they may or may not
+> have.
+>
+> However, not all platforms do not or no longer natively support Comic
+Sans,
+> so we have the dilemma of finding a fall back font for it on systems such
+as
+> iOS. Would anyone have thoughts on possible options, potential fonts, or
+any
+> suggestions in general on how we can address this issue?
+>
+> That being said, we think it would now also be of use to not necessarily
+> replace Comic Sans, but to add OpenDyslexic as a font preference to target
+> that specific concern as well. There was also a suggestion to be able to
+> easily customise UIO to change, add, or remove the fonts. Does anyone have
+> thoughts on this?
+>
+> We gladly welcome your input!
+>
+> Thank you!
+>
+> Eloisa
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+To unsubscribe, change settings or access archives,
+see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180410/26b5b1e3/attachment.html>
+
+From agill at ocadu.ca  Tue Apr 10 18:46:06 2018
+From: agill at ocadu.ca (Gill, Avtar)
+Date: Tue, 10 Apr 2018 18:46:06 +0000
+Subject: CLA service for Fluid GitHub repos
+In-Reply-To: <YTOPR01MB0058993CB969E379BC8E3965A6BE0@YTOPR01MB0058.CANPRD01.PROD.OUTLOOK.COM>
+References: <CAG0oyYJNDnPrWt5J_xT9h4XDEq0b0M35Vw3H-k8GHeks-hBE-Q@mail.gmail.com>
+ <YTXPR0101MB094253E173A503DECF668570B8A40@YTXPR0101MB0942.CANPRD01.PROD.OUTLOOK.COM>
+ <CAG0oyYKFHfOViNF41ekJm4AjkYSvxc85ZWb2-M3K8zGrGHPb7w@mail.gmail.com>
+ <YTOPR01MB0058993CB969E379BC8E3965A6BE0@YTOPR01MB0058.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <YTXPR0101MB12465DE1CDBDFD7CDF594069C5BE0@YTXPR0101MB1246.CANPRD01.PROD.OUTLOOK.COM>
+
+Do people have any mild, medium, or strong feelings about this project? https://colineberhardt.github.io/cla-bot/
+
+>From the project's page:
+
+* The approved contributor list can be maintained in various ways including JSON files or a webhook
+* Provides a fully-hosted solution, you don't have to maintain your own bit installation
+
+Avtar
+
+
+-----Original Message-----
+From: Tirloni, Giovanni 
+Sent: Tuesday, April 10, 2018 12:37 PM
+To: Justin Obara <obara.justin at gmail.com>; Bates, Simon <sbates at ocadu.ca>
+Cc: Fluid Work <fluid-work at fluidproject.org>; Gill, Avtar <agill at ocadu.ca>; Harnum, Alan <aharnum at ocadu.ca>
+Subject: Re: CLA service for Fluid GitHub repos
+
+Hello,
+
+On one hand, cla-assistant introduces a new database for us (MongoDB). On the other, clahub is in Ruby and we have more people with JS knowledge. New database vs. New language. It's hard to say.
+
+Moving on to ecosystem analysis...
+
+  * clahub last commit was in Feb 2017 and they have 14 contributors.
+  * cla-assistant last commit was 3 hours ago and they have 30 contributors. Besides SAP backing it, they have PRs from Microsoft too. A bunch of code coverage, test and dependency checks in their README.
+
+I'm thinking the cla-assistant project might be in better shape but I haven't tried to deploy either one.
+
+Regards,
+Giovanni
+
+On 04/10/2018 01:12 PM, Justin Obara wrote:
+> Thanks Simon,
+> 
+> I wonder if Gio, Avtar, Alan or others might have thoughts on that.
+> 
+> Thanks
+> Justin
+> 
+> On April 4, 2018 at 10:53:21 AM, Bates, Simon (sbates at ocadu.ca <mailto:sbates at ocadu.ca>) wrote:
+> 
+>> Something that we may want to take into consideration is the implementation language/technology (if we end up hosting an instance ourselves).
+>>
+>> cla-assistant is JavaScript Node.js with MongoDB for persistence
+>>
+>> and clahub is Ruby on Rails
+>>
+>> Simon
+>>
+>> ________________________________________
+>> From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca <mailto:fluid-work-bounces at lists.idrc.ocad.ca>> on behalf of Justin Obara <obara.justin at gmail.com <mailto:obara.justin at gmail.com>>
+>> Sent: April 3, 2018 3:35 PM
+>> To: Fluid Work
+>> Subject: CLA service for Fluid GitHub repos
+>>
+>> Hi everyone,
+>>
+>> We've been talking about simplifying the process of getting CLAs signed for some time now. Below I'll provide a summary of the current process as well as the two leading CLA service contenders. We'd really appreciate your feedback and suggestions on which approach to take. Also, if you have any question or would like further clarification on any part, please let me know.
+>>
+>> Thanks
+>> Justin
+>>
+>>
+>> Current Process - paper based
+>>
+>> * A contributor is directed to the Fluid Licensing<https://wiki.fluidproject.org/display/fluid/Fluid+Licensing#FluidLicensing-ContributorLicenseAgreements> wiki page to sign either the CLA or the CCLA
+>> * The contributor downloads the CLA or CCLA
+>> * The contributor fills out the CLA or CCLA and scans or faxes it back to the IDRC
+>> * We print off a copy of the CLA or CCLA and physically store it
+>>
+>> Current Process - paper based
+>>
+>> Our current process has been in place for many years now is essentially paper based.
+>>
+>> Process for a contributor
+>>
+>> A contributor is directed to the Fluid Licensing<https://wiki.fluidproject.org/display/fluid/Fluid+Licensing#FluidLicensing-ContributorLicenseAgreements> wiki page to sign either the CLA or the CCLA The contributor downloads the CLA or CCLA The contributor fills out the CLA or CCLA and scans or faxes it back to the IDRC We print off a copy of the CLA or CCLA and physically store it
+>>
+>> Pros
+>>
+>> * Official document signed with all of the contributors key details filled out
+>> * physical copy stored
+>>
+>> Cons
+>>
+>> * hard to co-ordinate with contributors, especially if they are in different timezones and/or they are contributing a single small change
+>> * hard to determine if a contributor has signed a CLA before
+>> * our current CLA doesn't record GitHub ID
+>>
+>> CLA Assistant
+>>
+>> CLA Assistant<https://cla-assistant.io> is an online service created by the GitHub team at SAP. It's an open source project and we would have the option to run our own instance if we choose.
+>>
+>> https://github.com/cla-assistant/cla-assistant
+>>
+>> Process to setup
+>>
+>> * One of our repo admins would save a CLA in a Gist on GitHub (I believe it can be public or private)
+>> * One of our repo admins would login to CLA Assistant with their GitHub account and link the repos to the CLA
+>>
+>> Process for a contributor
+>>
+>> You can test by submitting a PR to https://github.com/jobara/cla-assistant-testRepo
+>>
+>> * contributor submits a PR
+>> * CLA Assistant checks if the contributor has signed a CLA. It will mark the PR to indicate if it needs to be signed or not. (e.g. https://github.com/jobara/cla-assistant-testRepo/pull/1#issuecomment-378346476 <https://github.com/jobara/cla-assistant-testRepo/pull/1#issuecomment%E2%80%93378346476><https://github.com/jobara/cla-assistant-testRepo/pull/1#issuecomment%E2%80%93378346476> )
+>> * If a CLA hasn't been signed by the contributor, they are also e-mailed a notice that they are required to sign it.
+>> * The contributor clicks a link from the PR or the e-mail and they are shown the CLA and can click a button to sign it using their GitHub credentials.
+>>
+>> Pros
+>>
+>> * Easy to manage, it is all handled automatically
+>> * Can import existing contributors with a CSV file
+>> * Admins can log into the CLA Assistant interface to get a list of all of the contributors who have signed the CLA
+>> * Admins can export the list of contributors
+>>
+>> Cons
+>>
+>> * CLA Assistant requires a lot of access to our GitHub repos including being able to write to everything
+>>
+>> CLAHub
+>>
+>> CLAHub<https://www.clahub.com> is an open source project and online service now maintained<http://blog.clahub.com/post/141010202340/i-am-excited-to-share-that-the-berkman-center-for> by the Berkman Centre for Internet and Society at Harvard University<https://t.umblr.com/redirect?z=https%3A%2F%2Fcyber.law.harvard.edu%2F&t=NTllNjNlNTkyODQyMDZhZmRlZGYwNjQ4NWFhNzcxNGE3ODBhMzg1NSxRMDNRWkJWcw%3D%3D&b=t%3ArMn9v3DhLi-L8O2AL5K94Q&p=http%3A%2F%2Fblog.clahub.com%2Fpost%2F141010202340%2Fi-am-excited-to-share-that-the-berkman-center-for&m=1>. We should also be able to setup our own instance if need be.
+>>
+>> https://github.com/clahub/clahub
+>>
+>> Process to setup
+>>
+>> * One of our repo admins would login to CLAHub with their GitHub credentials and register each repo
+>> * The admin would need to fill in the CLA text for each repo that is added.
+>> * The admin can also choose extra fields required to be signed (e-mail, name, mailing address, country, phone or Skype, Type "I AGREE", Type your initials, and Corporate Contributor Information)
+>>
+>> Process for a contributor
+>>
+>> You can test by submitting a PR to https://github.com/jobara/clahub-testRepo
+>>
+>> * contributor submits a PR
+>> * CLAHub checks if the contributor has signed a CLA. It will mark the PR to indicate if it needs to be signed or not. (e.g. https://github.com/jobara/clahub-testRepo/pull/1 )
+>> * The contributor clicks a link from the PR or contributing.md<http://contributing.md> file in the repo and they are shown the CLA and can click a button to sign it using their GitHub credentials. The contributor must fill in all the extra fields we requested.
+>>
+>> Pros
+>>
+>> * Easy to manage, it is all handled automatically
+>> * Admins can log into the CLA Assistant interface to get a list of all of the contributors who have signed the CLA
+>> * Admins can export the list of contributors
+>> * can provide the link to the CLA to signup from anywhere, e.g. a link in the contributing file
+>> * can require additional information from a contributor like their corporate affiliation
+>>
+>> Cons
+>>
+>> * CLAHub requires some access to GitHub repos
+>> * There doesn't seem to be a way to import contributor data
+>> * Requirement to sign CLA only shows up as a failed check on the PR. No comment is left, and no e-mail sent to the contributor.
+>> * CLAHub hasn't been updated for over a year
+
+From tony at raisingthefloor.org  Wed Apr 11 09:12:03 2018
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Wed, 11 Apr 2018 11:12:03 +0200
+Subject: CLA service for Fluid GitHub repos
+In-Reply-To: <YTXPR0101MB12465DE1CDBDFD7CDF594069C5BE0@YTXPR0101MB1246.CANPRD01.PROD.OUTLOOK.COM>
+References: <CAG0oyYJNDnPrWt5J_xT9h4XDEq0b0M35Vw3H-k8GHeks-hBE-Q@mail.gmail.com>
+ <YTXPR0101MB094253E173A503DECF668570B8A40@YTXPR0101MB0942.CANPRD01.PROD.OUTLOOK.COM>
+ <CAG0oyYKFHfOViNF41ekJm4AjkYSvxc85ZWb2-M3K8zGrGHPb7w@mail.gmail.com>
+ <YTOPR01MB0058993CB969E379BC8E3965A6BE0@YTOPR01MB0058.CANPRD01.PROD.OUTLOOK.COM>
+ <YTXPR0101MB12465DE1CDBDFD7CDF594069C5BE0@YTXPR0101MB1246.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <CAE9TW9DvFnYAJpg6Q74tyPMkCqjrT=0Y0xV__5-cM2byBarguw@mail.gmail.com>
+
+Hi, Avtar:
+
+I took at look at their docs and presence on GitHub.  It looks well done,
+and they seem responsive, but there are exactly two committers.  All
+projects had to start somewhere, this might simply mean that they're doing
+something new and better than other groups and it's just early days, but
+it's something I would keep in mind once we get down to the ease of use,
+features, etc.  and are narrowing down to a final candidate.
+
+Cheers,
+
+
+Tony
+
+On 10 April 2018 at 20:46, Gill, Avtar <agill at ocadu.ca> wrote:
+
+> Do people have any mild, medium, or strong feelings about this project?
+> https://colineberhardt.github.io/cla-bot/
+>
+> From the project's page:
+>
+> * The approved contributor list can be maintained in various ways
+> including JSON files or a webhook
+> * Provides a fully-hosted solution, you don't have to maintain your own
+> bit installation
+>
+> Avtar
+>
+>
+> -----Original Message-----
+> From: Tirloni, Giovanni
+> Sent: Tuesday, April 10, 2018 12:37 PM
+> To: Justin Obara <obara.justin at gmail.com>; Bates, Simon <sbates at ocadu.ca>
+> Cc: Fluid Work <fluid-work at fluidproject.org>; Gill, Avtar <agill at ocadu.ca>;
+> Harnum, Alan <aharnum at ocadu.ca>
+> Subject: Re: CLA service for Fluid GitHub repos
+>
+> Hello,
+>
+> On one hand, cla-assistant introduces a new database for us (MongoDB). On
+> the other, clahub is in Ruby and we have more people with JS knowledge. New
+> database vs. New language. It's hard to say.
+>
+> Moving on to ecosystem analysis...
+>
+>   * clahub last commit was in Feb 2017 and they have 14 contributors.
+>   * cla-assistant last commit was 3 hours ago and they have 30
+> contributors. Besides SAP backing it, they have PRs from Microsoft too. A
+> bunch of code coverage, test and dependency checks in their README.
+>
+> I'm thinking the cla-assistant project might be in better shape but I
+> haven't tried to deploy either one.
+>
+> Regards,
+> Giovanni
+>
+> On 04/10/2018 01:12 PM, Justin Obara wrote:
+> > Thanks Simon,
+> >
+> > I wonder if Gio, Avtar, Alan or others might have thoughts on that.
+> >
+> > Thanks
+> > Justin
+> >
+> > On April 4, 2018 at 10:53:21 AM, Bates, Simon (sbates at ocadu.ca <mailto:
+> sbates at ocadu.ca>) wrote:
+> >
+> >> Something that we may want to take into consideration is the
+> implementation language/technology (if we end up hosting an instance
+> ourselves).
+> >>
+> >> cla-assistant is JavaScript Node.js with MongoDB for persistence
+> >>
+> >> and clahub is Ruby on Rails
+> >>
+> >> Simon
+> >>
+> >> ________________________________________
+> >> From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca <mailto:
+> fluid-work-bounces at lists.idrc.ocad.ca>> on behalf of Justin Obara <
+> obara.justin at gmail.com <mailto:obara.justin at gmail.com>>
+> >> Sent: April 3, 2018 3:35 PM
+> >> To: Fluid Work
+> >> Subject: CLA service for Fluid GitHub repos
+> >>
+> >> Hi everyone,
+> >>
+> >> We've been talking about simplifying the process of getting CLAs signed
+> for some time now. Below I'll provide a summary of the current process as
+> well as the two leading CLA service contenders. We'd really appreciate your
+> feedback and suggestions on which approach to take. Also, if you have any
+> question or would like further clarification on any part, please let me
+> know.
+> >>
+> >> Thanks
+> >> Justin
+> >>
+> >>
+> >> Current Process - paper based
+> >>
+> >> * A contributor is directed to the Fluid Licensing<https://wiki.
+> fluidproject.org/display/fluid/Fluid+Licensing#FluidLicensing-
+> ContributorLicenseAgreements> wiki page to sign either the CLA or the CCLA
+> >> * The contributor downloads the CLA or CCLA
+> >> * The contributor fills out the CLA or CCLA and scans or faxes it back
+> to the IDRC
+> >> * We print off a copy of the CLA or CCLA and physically store it
+> >>
+> >> Current Process - paper based
+> >>
+> >> Our current process has been in place for many years now is essentially
+> paper based.
+> >>
+> >> Process for a contributor
+> >>
+> >> A contributor is directed to the Fluid Licensing<https://wiki.
+> fluidproject.org/display/fluid/Fluid+Licensing#FluidLicensing-
+> ContributorLicenseAgreements> wiki page to sign either the CLA or the
+> CCLA The contributor downloads the CLA or CCLA The contributor fills out
+> the CLA or CCLA and scans or faxes it back to the IDRC We print off a copy
+> of the CLA or CCLA and physically store it
+> >>
+> >> Pros
+> >>
+> >> * Official document signed with all of the contributors key details
+> filled out
+> >> * physical copy stored
+> >>
+> >> Cons
+> >>
+> >> * hard to co-ordinate with contributors, especially if they are in
+> different timezones and/or they are contributing a single small change
+> >> * hard to determine if a contributor has signed a CLA before
+> >> * our current CLA doesn't record GitHub ID
+> >>
+> >> CLA Assistant
+> >>
+> >> CLA Assistant<https://cla-assistant.io> is an online service created
+> by the GitHub team at SAP. It's an open source project and we would have
+> the option to run our own instance if we choose.
+> >>
+> >> https://github.com/cla-assistant/cla-assistant
+> >>
+> >> Process to setup
+> >>
+> >> * One of our repo admins would save a CLA in a Gist on GitHub (I
+> believe it can be public or private)
+> >> * One of our repo admins would login to CLA Assistant with their GitHub
+> account and link the repos to the CLA
+> >>
+> >> Process for a contributor
+> >>
+> >> You can test by submitting a PR to https://github.com/jobara/cla-
+> assistant-testRepo
+> >>
+> >> * contributor submits a PR
+> >> * CLA Assistant checks if the contributor has signed a CLA. It will
+> mark the PR to indicate if it needs to be signed or not. (e.g.
+> https://github.com/jobara/cla-assistant-testRepo/pull/1#
+> issuecomment-378346476 <https://github.com/jobara/
+> cla-assistant-testRepo/pull/1#issuecomment%E2%80%93378346476><
+> https://github.com/jobara/cla-assistant-testRepo/pull/1#
+> issuecomment%E2%80%93378346476> )
+> >> * If a CLA hasn't been signed by the contributor, they are also
+> e-mailed a notice that they are required to sign it.
+> >> * The contributor clicks a link from the PR or the e-mail and they are
+> shown the CLA and can click a button to sign it using their GitHub
+> credentials.
+> >>
+> >> Pros
+> >>
+> >> * Easy to manage, it is all handled automatically
+> >> * Can import existing contributors with a CSV file
+> >> * Admins can log into the CLA Assistant interface to get a list of all
+> of the contributors who have signed the CLA
+> >> * Admins can export the list of contributors
+> >>
+> >> Cons
+> >>
+> >> * CLA Assistant requires a lot of access to our GitHub repos including
+> being able to write to everything
+> >>
+> >> CLAHub
+> >>
+> >> CLAHub<https://www.clahub.com> is an open source project and online
+> service now maintained<http://blog.clahub.com/post/141010202340/i-am-
+> excited-to-share-that-the-berkman-center-for> by the Berkman Centre for
+> Internet and Society at Harvard University<https://t.umblr.
+> com/redirect?z=https%3A%2F%2Fcyber.law.harvard.edu%2F&t=
+> NTllNjNlNTkyODQyMDZhZmRlZGYwNjQ4NWFhNzcxNGE3ODBhMzg1NSxRMDNR
+> WkJWcw%3D%3D&b=t%3ArMn9v3DhLi-L8O2AL5K94Q&p=http%3A%2F%
+> 2Fblog.clahub.com%2Fpost%2F141010202340%2Fi-am-excited-
+> to-share-that-the-berkman-center-for&m=1>. We should also be able to
+> setup our own instance if need be.
+> >>
+> >> https://github.com/clahub/clahub
+> >>
+> >> Process to setup
+> >>
+> >> * One of our repo admins would login to CLAHub with their GitHub
+> credentials and register each repo
+> >> * The admin would need to fill in the CLA text for each repo that is
+> added.
+> >> * The admin can also choose extra fields required to be signed (e-mail,
+> name, mailing address, country, phone or Skype, Type "I AGREE", Type your
+> initials, and Corporate Contributor Information)
+> >>
+> >> Process for a contributor
+> >>
+> >> You can test by submitting a PR to https://github.com/jobara/
+> clahub-testRepo
+> >>
+> >> * contributor submits a PR
+> >> * CLAHub checks if the contributor has signed a CLA. It will mark the
+> PR to indicate if it needs to be signed or not. (e.g.
+> https://github.com/jobara/clahub-testRepo/pull/1 )
+> >> * The contributor clicks a link from the PR or contributing.md<http://
+> contributing.md> file in the repo and they are shown the CLA and can
+> click a button to sign it using their GitHub credentials. The contributor
+> must fill in all the extra fields we requested.
+> >>
+> >> Pros
+> >>
+> >> * Easy to manage, it is all handled automatically
+> >> * Admins can log into the CLA Assistant interface to get a list of all
+> of the contributors who have signed the CLA
+> >> * Admins can export the list of contributors
+> >> * can provide the link to the CLA to signup from anywhere, e.g. a link
+> in the contributing file
+> >> * can require additional information from a contributor like their
+> corporate affiliation
+> >>
+> >> Cons
+> >>
+> >> * CLAHub requires some access to GitHub repos
+> >> * There doesn't seem to be a way to import contributor data
+> >> * Requirement to sign CLA only shows up as a failed check on the PR. No
+> comment is left, and no e-mail sent to the contributor.
+> >> * CLAHub hasn't been updated for over a year
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180411/ade1ee62/attachment.html>
+
+From gtirloni at ocadu.ca  Wed Apr 11 10:32:02 2018
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Wed, 11 Apr 2018 10:32:02 +0000
+Subject: Confluence updated
+Message-ID: <YTOPR01MB0058A561E6FA5A335D7837E1A6BD0@YTOPR01MB0058.CANPRD01.PROD.OUTLOOK.COM>
+
+Confluence updated to version 6.8.1. This version supports a mobile app now!
+
+App Store: https://itunes.apple.com/us/app/id1288365159?mt=8
+Google Play: https://play.google.com/store/apps/details?id=com.atlassian.confluence.server
+
+Release notes: https://confluence.atlassian.com/doc/confluence-6-8-release-notes-946014166.html
+
+From obara.justin at gmail.com  Wed Apr 11 14:36:45 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Wed, 11 Apr 2018 07:36:45 -0700
+Subject: CLA service for Fluid GitHub repos
+In-Reply-To: <CAE9TW9DvFnYAJpg6Q74tyPMkCqjrT=0Y0xV__5-cM2byBarguw@mail.gmail.com>
+References: <CAG0oyYJNDnPrWt5J_xT9h4XDEq0b0M35Vw3H-k8GHeks-hBE-Q@mail.gmail.com>
+ <YTXPR0101MB094253E173A503DECF668570B8A40@YTXPR0101MB0942.CANPRD01.PROD.OUTLOOK.COM>
+ <CAG0oyYKFHfOViNF41ekJm4AjkYSvxc85ZWb2-M3K8zGrGHPb7w@mail.gmail.com>
+ <YTOPR01MB0058993CB969E379BC8E3965A6BE0@YTOPR01MB0058.CANPRD01.PROD.OUTLOOK.COM>
+ <YTXPR0101MB12465DE1CDBDFD7CDF594069C5BE0@YTXPR0101MB1246.CANPRD01.PROD.OUTLOOK.COM>
+ <CAE9TW9DvFnYAJpg6Q74tyPMkCqjrT=0Y0xV__5-cM2byBarguw@mail.gmail.com>
+Message-ID: <CAG0oyYLntKC71KOVRnDgWfSj4TzLxCfCim4WF+8Rnmtk8Bh_6g@mail.gmail.com>
+
+Hello,
+
+I?ve added a cla-bot test repo now and have provided my initial summary of
+it, similar to what I did for cla-assistant and clahub.
+
+Thanks
+Justin
+
+cla-bot
+
+cla-bot <https://colineberhardt.github.io/cla-bot/> is a GitHub application
+for automating CLAs. It is open source and licensed unert MIT.
+
+https://github.com/ColinEberhardt/cla-bot
+Process to setup
+
+   - One of our repo admins would go to the app page
+   https://github.com/apps/cla-bot and install it
+   - It can be added to an entire organization or per repo.
+   - Configuration is handled through a .clabot file in each repo (
+   https://colineberhardt.github.io/cla-bot/#configuration-options )
+   - Need to either add contributors to the .clabot config file or updated
+   a service on our end that returns
+
+Process for a contributor
+
+You can test by submitting a PR to https://github.com/jobara/clahub-testRepo
+
+   - contributor submits a PR
+   - cla-bot checks if the contributor has signed a CLA. It will indicate
+   on the check if it passes or not.
+   - If the check fails, the contributor is e-mailed a message about
+   signing the CLA
+
+Pros
+
+   - Easy to install
+   - Can setup for the entire organization or per repo
+
+Cons
+
+   - need to add a .clabot file to each repo
+   - need to either manually update the contributors list in each .clabot
+   file or setup a service that can handle the look up
+   - need to manually handle distribution and collection of CLAs. Probably
+   the best we could do is provide a link to or the contents of the CLA in the
+   message that is e-mailed to the contributor. But we?d still need to
+   manually ensure that it was returned and update the .clabot files or our
+   own verification service for the check to pass.
+   - only two contributors to cla-bot so far, but it?s a new project
+
+
+
+On April 11, 2018 at 5:12:44 AM, Tony Atkins (tony at raisingthefloor.org)
+wrote:
+
+Hi, Avtar:
+
+I took at look at their docs and presence on GitHub.  It looks well done,
+and they seem responsive, but there are exactly two committers.  All
+projects had to start somewhere, this might simply mean that they're doing
+something new and better than other groups and it's just early days, but
+it's something I would keep in mind once we get down to the ease of use,
+features, etc.  and are narrowing down to a final candidate.
+
+Cheers,
+
+
+Tony
+
+On 10 April 2018 at 20:46, Gill, Avtar <agill at ocadu.ca> wrote:
+
+> Do people have any mild, medium, or strong feelings about this project?
+> https://colineberhardt.github.io/cla-bot/
+>
+> From the project's page:
+>
+> * The approved contributor list can be maintained in various ways
+> including JSON files or a webhook
+> * Provides a fully-hosted solution, you don't have to maintain your own
+> bit installation
+>
+> Avtar
+>
+>
+> -----Original Message-----
+> From: Tirloni, Giovanni
+> Sent: Tuesday, April 10, 2018 12:37 PM
+> To: Justin Obara <obara.justin at gmail.com>; Bates, Simon <sbates at ocadu.ca>
+> Cc: Fluid Work <fluid-work at fluidproject.org>; Gill, Avtar <agill at ocadu.ca>;
+> Harnum, Alan <aharnum at ocadu.ca>
+> Subject: Re: CLA service for Fluid GitHub repos
+>
+> Hello,
+>
+> On one hand, cla-assistant introduces a new database for us (MongoDB). On
+> the other, clahub is in Ruby and we have more people with JS knowledge. New
+> database vs. New language. It's hard to say.
+>
+> Moving on to ecosystem analysis...
+>
+>   * clahub last commit was in Feb 2017 and they have 14 contributors.
+>   * cla-assistant last commit was 3 hours ago and they have 30
+> contributors. Besides SAP backing it, they have PRs from Microsoft too. A
+> bunch of code coverage, test and dependency checks in their README.
+>
+> I'm thinking the cla-assistant project might be in better shape but I
+> haven't tried to deploy either one.
+>
+> Regards,
+> Giovanni
+>
+> On 04/10/2018 01:12 PM, Justin Obara wrote:
+> > Thanks Simon,
+> >
+> > I wonder if Gio, Avtar, Alan or others might have thoughts on that.
+> >
+> > Thanks
+> > Justin
+> >
+> > On April 4, 2018 at 10:53:21 AM, Bates, Simon (sbates at ocadu.ca <mailto:
+> sbates at ocadu.ca>) wrote:
+> >
+> >> Something that we may want to take into consideration is the
+> implementation language/technology (if we end up hosting an instance
+> ourselves).
+> >>
+> >> cla-assistant is JavaScript Node.js with MongoDB for persistence
+> >>
+> >> and clahub is Ruby on Rails
+> >>
+> >> Simon
+> >>
+> >> ________________________________________
+> >> From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca <mailto:
+> fluid-work-bounces at lists.idrc.ocad.ca>> on behalf of Justin Obara <
+> obara.justin at gmail.com <mailto:obara.justin at gmail.com>>
+> >> Sent: April 3, 2018 3:35 PM
+> >> To: Fluid Work
+> >> Subject: CLA service for Fluid GitHub repos
+> >>
+> >> Hi everyone,
+> >>
+> >> We've been talking about simplifying the process of getting CLAs signed
+> for some time now. Below I'll provide a summary of the current process as
+> well as the two leading CLA service contenders. We'd really appreciate your
+> feedback and suggestions on which approach to take. Also, if you have any
+> question or would like further clarification on any part, please let me
+> know.
+> >>
+> >> Thanks
+> >> Justin
+> >>
+> >>
+> >> Current Process - paper based
+> >>
+> >> * A contributor is directed to the Fluid Licensing<https://wiki.
+> fluidproject.org/display/fluid/Fluid+Licensing#FluidLicensing-
+> ContributorLicenseAgreements> wiki page to sign either the CLA or the CCLA
+> >> * The contributor downloads the CLA or CCLA
+> >> * The contributor fills out the CLA or CCLA and scans or faxes it back
+> to the IDRC
+> >> * We print off a copy of the CLA or CCLA and physically store it
+> >>
+> >> Current Process - paper based
+> >>
+> >> Our current process has been in place for many years now is essentially
+> paper based.
+> >>
+> >> Process for a contributor
+> >>
+> >> A contributor is directed to the Fluid Licensing<https://wiki.
+> fluidproject.org/display/fluid/Fluid+Licensing#FluidLicensing-
+> ContributorLicenseAgreements> wiki page to sign either the CLA or the
+> CCLA The contributor downloads the CLA or CCLA The contributor fills out
+> the CLA or CCLA and scans or faxes it back to the IDRC We print off a copy
+> of the CLA or CCLA and physically store it
+> >>
+> >> Pros
+> >>
+> >> * Official document signed with all of the contributors key details
+> filled out
+> >> * physical copy stored
+> >>
+> >> Cons
+> >>
+> >> * hard to co-ordinate with contributors, especially if they are in
+> different timezones and/or they are contributing a single small change
+> >> * hard to determine if a contributor has signed a CLA before
+> >> * our current CLA doesn't record GitHub ID
+> >>
+> >> CLA Assistant
+> >>
+> >> CLA Assistant<https://cla-assistant.io> is an online service created
+> by the GitHub team at SAP. It's an open source project and we would have
+> the option to run our own instance if we choose.
+> >>
+> >> https://github.com/cla-assistant/cla-assistant
+> >>
+> >> Process to setup
+> >>
+> >> * One of our repo admins would save a CLA in a Gist on GitHub (I
+> believe it can be public or private)
+> >> * One of our repo admins would login to CLA Assistant with their GitHub
+> account and link the repos to the CLA
+> >>
+> >> Process for a contributor
+> >>
+> >> You can test by submitting a PR to https://github.com/jobara/cla-
+> assistant-testRepo
+> >>
+> >> * contributor submits a PR
+> >> * CLA Assistant checks if the contributor has signed a CLA. It will
+> mark the PR to indicate if it needs to be signed or not. (e.g.
+> https://github.com/jobara/cla-assistant-testRepo/pull/1#
+> issuecomment-378346476 <https://github.com/jobara/
+> cla-assistant-testRepo/pull/1#issuecomment%E2%80%93378346476><
+> https://github.com/jobara/cla-assistant-testRepo/pull/1#
+> issuecomment%E2%80%93378346476> )
+> >> * If a CLA hasn't been signed by the contributor, they are also
+> e-mailed a notice that they are required to sign it.
+> >> * The contributor clicks a link from the PR or the e-mail and they are
+> shown the CLA and can click a button to sign it using their GitHub
+> credentials.
+> >>
+> >> Pros
+> >>
+> >> * Easy to manage, it is all handled automatically
+> >> * Can import existing contributors with a CSV file
+> >> * Admins can log into the CLA Assistant interface to get a list of all
+> of the contributors who have signed the CLA
+> >> * Admins can export the list of contributors
+> >>
+> >> Cons
+> >>
+> >> * CLA Assistant requires a lot of access to our GitHub repos including
+> being able to write to everything
+> >>
+> >> CLAHub
+> >>
+> >> CLAHub<https://www.clahub.com> is an open source project and online
+> service now maintained<http://blog.clahub.com/post/141010202340/i-am-
+> excited-to-share-that-the-berkman-center-for> by the Berkman Centre for
+> Internet and Society at Harvard University<https://t.umblr.
+> com/redirect?z=https%3A%2F%2Fcyber.law.harvard.edu%2F&t=
+> NTllNjNlNTkyODQyMDZhZmRlZGYwNjQ4NWFhNzcxNGE3ODBhMzg1NSxRMDNR
+> WkJWcw%3D%3D&b=t%3ArMn9v3DhLi-L8O2AL5K94Q&p=http%3A%2F%
+> 2Fblog.clahub.com%2Fpost%2F141010202340%2Fi-am-excited-
+> to-share-that-the-berkman-center-for&m=1>. We should also be able to
+> setup our own instance if need be.
+> >>
+> >> https://github.com/clahub/clahub
+> >>
+> >> Process to setup
+> >>
+> >> * One of our repo admins would login to CLAHub with their GitHub
+> credentials and register each repo
+> >> * The admin would need to fill in the CLA text for each repo that is
+> added.
+> >> * The admin can also choose extra fields required to be signed (e-mail,
+> name, mailing address, country, phone or Skype, Type "I AGREE", Type your
+> initials, and Corporate Contributor Information)
+> >>
+> >> Process for a contributor
+> >>
+> >> You can test by submitting a PR to https://github.com/jobara/
+> clahub-testRepo
+> >>
+> >> * contributor submits a PR
+> >> * CLAHub checks if the contributor has signed a CLA. It will mark the
+> PR to indicate if it needs to be signed or not. (e.g.
+> https://github.com/jobara/clahub-testRepo/pull/1 )
+> >> * The contributor clicks a link from the PR or contributing.md<http://
+> contributing.md> file in the repo and they are shown the CLA and can
+> click a button to sign it using their GitHub credentials. The contributor
+> must fill in all the extra fields we requested.
+> >>
+> >> Pros
+> >>
+> >> * Easy to manage, it is all handled automatically
+> >> * Admins can log into the CLA Assistant interface to get a list of all
+> of the contributors who have signed the CLA
+> >> * Admins can export the list of contributors
+> >> * can provide the link to the CLA to signup from anywhere, e.g. a link
+> in the contributing file
+> >> * can require additional information from a contributor like their
+> corporate affiliation
+> >>
+> >> Cons
+> >>
+> >> * CLAHub requires some access to GitHub repos
+> >> * There doesn't seem to be a way to import contributor data
+> >> * Requirement to sign CLA only shows up as a failed check on the PR. No
+> comment is left, and no e-mail sent to the contributor.
+> >> * CLAHub hasn't been updated for over a year
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180411/84ec0d17/attachment.html>
+
+From gtirloni at ocadu.ca  Mon Apr 16 18:57:43 2018
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Mon, 16 Apr 2018 18:57:43 +0000
+Subject: Planned outage: IDRC firewall update - 2018-04-19 10:00 EDT / 14:00
+ UTC (Thursday)
+Message-ID: <YTOPR01MB00581FD1DE996BB36E7282BAA6B00@YTOPR01MB0058.CANPRD01.PROD.OUTLOOK.COM>
+
+START: 2018-04-19 10:00 EDT / 14:00 UTC (Thursday)
+
+
+EXPECTED DURATION: 30-60 minutes
+
+
+REASON FOR OUTAGE: Firewall security updates
+
+
+AFFECTED SERVICES: Network connectivity will be impacted and **ALL**
+services hosted at the IDRC datacenter will be unavailable for the
+duration of this maintenance.
+
+
+CONTACT INFORMATION: Please join #fluid-work on irc.freenode.net or
+reply to this e-mail with any concerns.
+
+From jhung at ocadu.ca  Mon Apr 16 19:09:30 2018
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 16 Apr 2018 19:09:30 +0000
+Subject: Community design crit - April 17, neurodevelopmental citizen research
+Message-ID: <YTOPR0101MB20604CA39358F1872062BA06D4B00@YTOPR0101MB2060.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+For the design crit Tuesday April 17th, Aaron Engelberg will be sharing about a citizen science project for neurodevelopmental research. Here is a link to a Zip file containing PDFs<https://wiki.fluidproject.org/download/attachments/79560733/Design%20Crit%20-%20April%2017%202018.zip?version=1&modificationDate=1523898556133&api=v2> related to the project including some wireframes and a project description.
+
+The meeting will be from 10:00am to 11:00am ET and will be hosted in the Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto, and online in the Fluid-Standup Vidyo room.
+
+To join us online, visit the fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> Vidyo web conference room. If you have technical issues related to audio or video, please try Google Chrome to access the conference room.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+- Jon.
+
+
+PS. This is my second attempt at sending this email. Apologies if you receive this twice.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180416/0ec43297/attachment.html>
+
+From eguerrero at ocadu.ca  Mon Apr 16 19:14:28 2018
+From: eguerrero at ocadu.ca (Guerrero, Eloisa)
+Date: Mon, 16 Apr 2018 19:14:28 +0000
+Subject: Community Meeting ( April 18 ): Kwentong Bayan: Caregiver Series
+ Comics
+Message-ID: <50e339b7-7e13-4afe-a052-64dbbed4bd4f@Spark>
+
+At this week?s Community Meeting<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( April 18, 2018 ) Althea Balmes of the Kwentong Bayan collective http://www.lcpcomicbook.com/ will be talking about their Caregiver Series, using comics to tell stories.
+
+
+Time:
+
+
+2:30 - 4:00pm ET
+
+
+Location:
+
+
+Locally: IDRC Office<http://idrc.ocadu.ca/about-the-idrc/contact-us>
+
+Remotely: fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> Vidyo video conference
+
+
+Thanks,
+
+Eloisa
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180416/08e8b146/attachment.html>
+
+From jhung at ocadu.ca  Mon Apr 16 17:16:17 2018
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 16 Apr 2018 17:16:17 +0000
+Subject: Community design crit - April 17, neurodevelopmental citizen research
+Message-ID: <YTOPR0101MB2060673A1832355374B13136D4BE0@YTOPR0101MB2060.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+For the design crit Tuesday April 17th, Aaron Engelberg will be sharing about a citizen science project for neurodevelopmental research. Attached is a ZIP file of PDFs related to the project including some wireframes and a project description.
+
+The meeting will be from 10:00am to 11:00am ET and will be hosted in the Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto, and online in the Fluid-Standup Vidyo room.
+
+To join us online, visit the fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> Vidyo web conference room. If you have technical issues related to audio or video, please try Google Chrome to access the conference room.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+
+- Jon.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180416/3877bfb7/attachment-0001.html>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: Design Crit - April 17 2018.zip
+Type: application/zip
+Size: 1062397 bytes
+Desc: Design Crit - April 17 2018.zip
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180416/3877bfb7/attachment-0001.zip>
+
+From jhung at ocadu.ca  Tue Apr 17 13:36:44 2018
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Tue, 17 Apr 2018 13:36:44 +0000
+Subject: Community design crit - Cancelled, Apr 17 (today)
+Message-ID: <YTOPR0101MB2060A31A2341C3C9E8B72979D4B70@YTOPR0101MB2060.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+
+Due to a last minute illness, we will be cancelling today's design crit. We will reschedule the topic for a future date.
+
+
+Apologies for any inconvenience this may have caused.
+
+
+- Jon.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180417/43ef70d4/attachment.html>
+
+From gtirloni at ocadu.ca  Wed Apr 18 21:40:16 2018
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Wed, 18 Apr 2018 21:40:16 +0000
+Subject: Planned outage: IDRC firewall update - 2018-04-19 10:00 EDT / 14:00
+ UTC (Thursday) - Postponed
+References: <YTOPR01MB00581FD1DE996BB36E7282BAA6B00@YTOPR01MB0058.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <YTOPR01MB00586A3473F933661646D726A6B60@YTOPR01MB0058.CANPRD01.PROD.OUTLOOK.COM>
+
+The maintenance will have to be postponed. I'll send the new date/time (probably next week).
+
+Sorry for the short notice.
+
+On 04/16/2018 03:57 PM, Tirloni, Giovanni wrote:
+> START: 2018-04-19 10:00 EDT / 14:00 UTC (Thursday)
+> 
+> 
+> EXPECTED DURATION: 30-60 minutes
+> 
+> 
+> REASON FOR OUTAGE: Firewall security updates
+> 
+> 
+> AFFECTED SERVICES: Network connectivity will be impacted and **ALL**
+> services hosted at the IDRC datacenter will be unavailable for the
+> duration of this maintenance.
+> 
+> 
+> CONTACT INFORMATION: Please join #fluid-work on irc.freenode.net or
+> reply to this e-mail with any concerns.
+> 
+
+From eguerrero at ocadu.ca  Mon Apr 23 16:16:52 2018
+From: eguerrero at ocadu.ca (Guerrero, Eloisa)
+Date: Mon, 23 Apr 2018 16:16:52 +0000
+Subject: Community Meeting ( April 25 ): Andre Baynes: Speculative Storytellig
+Message-ID: <dd3ae7dd-c8ec-4b87-b72b-893782812b3a@Spark>
+
+At this week?s Community Meeting<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( April 25, 2018 ) Andre Baynes will be talking about his work and speculative storytelling. http://cleversociety.com<http://cleversociety.com/>
+
+
+Time:
+
+
+2:30 - 4:00pm ET
+
+
+Location:
+
+
+Locally: IDRC Office<http://idrc.ocadu.ca/about-the-idrc/contact-us>
+
+Remotely: fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> Vidyo video conference
+
+
+Thanks,
+
+Eloisa
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180423/f0dc8329/attachment.html>
+
+From sshahi at ocadu.ca  Mon Apr 23 15:25:42 2018
+From: sshahi at ocadu.ca (Shahi, Sepideh)
+Date: Mon, 23 Apr 2018 15:25:42 +0000
+Subject: Community design crit - April 24, neurodevelopmental citizen research
+References: <YTOPR0101MB2060673A1832355374B13136D4BE0@YTOPR0101MB2060.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <DAC9A591-3A0C-4AAC-AF44-39D8C4DB9165@ocadu.ca>
+
+Hi everyone,
+
+For the design crit Tuesday April 24th, Aaron Engelberg will be sharing about a citizen science project for neurodevelopmental research. Attached is a ZIP file of PDFs related to the project including some wireframes and a project description.
+
+The meeting will be from 10:00am to 11:00am ET and will be hosted in the Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto, and online in the Fluid-Standup Vidyo room.
+
+To join us online, visit the fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> Vidyo web conference room. If you have technical issues related to audio or video, please try Google Chrome to access the conference room.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks,
+Sepideh Shahi
+
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>
+To unsubscribe, change settings or access archives,
+see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180423/11b0047a/attachment-0001.html>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: Design Crit - April 17 2018.zip
+Type: application/zip
+Size: 1062397 bytes
+Desc: Design Crit - April 17 2018.zip
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180423/11b0047a/attachment-0001.zip>
+
+From obara.justin at gmail.com  Mon Apr 23 17:01:21 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 23 Apr 2018 10:01:21 -0700
+Subject: Community design crit - April 24, neurodevelopmental citizen research
+Message-ID: <CAG0oyY+V+5xq_x-Y-RVg_QshH80PsodhZte6wmy9DY9BNNgKpQ@mail.gmail.com>
+
+Hi everyone,
+
+For the design crit Tuesday April 24th, Aaron Engelberg will be sharing
+about a citizen science project for neurodevelopmental research. Attached
+is a ZIP file of PDFs related to the project including some wireframes and
+a project description.
+
+The meeting will be from 10 - 11am EDT and will be hosted in the
+Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto,
+and online in the Fluid-Standup Vidyo room.
+
+To join us online, visit the fluid_standup
+<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo
+web conference room. If you have technical issues related to audio or
+video, please try Google Chrome to access the conference room.
+
+For more information on the Community design crits, please visit the Design
+Crit <https://wiki.fluidproject.org/x/HQC_B> wiki page.
+
+Thanks!
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180423/4763bda8/attachment-0001.html>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: Design Crit - April 17 2018.zip
+Type: application/octet-stream
+Size: 1062397 bytes
+Desc: not available
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180423/4763bda8/attachment-0001.obj>
+
+From kunalmohta1818 at gmail.com  Thu Apr 26 17:33:40 2018
+From: kunalmohta1818 at gmail.com (Kunal Mohta)
+Date: Thu, 26 Apr 2018 23:03:40 +0530
+Subject: Introduction - Google Summer of Code 2018 student
+Message-ID: <CAOZCm33RaUn6+meskoPFiLyAi4_a03+ya6g6O34d+fShujmVwg@mail.gmail.com>
+
+Hello everyone,
+
+Hello everyone, I am Kunal Mohta, from India.
+I have been selected as Google Summer of Code student this year for the
+project "Build a Service for Adaptive Content and Learning Supports" under
+the mentorship of Alan Harnum.
+
+I am looking forward to getting answers to my queries related to Infusion
+and Kettle Frameworks, as they will be used in the GSoC Project.
+
+I am very glad to be a part of this community, and hope we have a great
+Summer together.
+
+Regards,
+Kunal
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180426/7894839f/attachment.html>
+
+From obara.justin at gmail.com  Fri Apr 27 11:17:44 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Fri, 27 Apr 2018 07:17:44 -0400
+Subject: Introduction - Google Summer of Code 2018 student
+In-Reply-To: <CAOZCm33RaUn6+meskoPFiLyAi4_a03+ya6g6O34d+fShujmVwg@mail.gmail.com>
+References: <CAOZCm33RaUn6+meskoPFiLyAi4_a03+ya6g6O34d+fShujmVwg@mail.gmail.com>
+Message-ID: <CAG0oyYKKY+uFOeH7C6UNLnHYUp7gP6iz0esxCEJFJHK92zzWgA@mail.gmail.com>
+
+Hi Kunal,
+
+Congratulations on being accepted. Best of luck with your project.
+
+Thanks
+Justin
+
+
+On April 26, 2018 at 1:34:39 PM, Kunal Mohta (kunalmohta1818 at gmail.com)
+wrote:
+
+Hello everyone,
+
+Hello everyone, I am Kunal Mohta, from India.
+I have been selected as Google Summer of Code student this year for the
+project "Build a Service for Adaptive Content and Learning Supports" under
+the mentorship of Alan Harnum.
+
+I am looking forward to getting answers to my queries related to Infusion
+and Kettle Frameworks, as they will be used in the GSoC Project.
+
+I am very glad to be a part of this community, and hope we have a great
+Summer together.
+
+Regards,
+Kunal
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+To unsubscribe, change settings or access archives,
+see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180427/334e2fb9/attachment.html>
+
+From aharnum at ocadu.ca  Fri Apr 27 15:25:39 2018
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Fri, 27 Apr 2018 15:25:39 +0000
+Subject: Introduction - Google Summer of Code 2018 student
+In-Reply-To: <CAOZCm33RaUn6+meskoPFiLyAi4_a03+ya6g6O34d+fShujmVwg@mail.gmail.com>
+References: <CAOZCm33RaUn6+meskoPFiLyAi4_a03+ya6g6O34d+fShujmVwg@mail.gmail.com>
+Message-ID: <94688009-0975-4282-8F4D-0218594F0B69@ocadu.ca>
+
+Hi Kunal,
+
+Welcome aboard! We?re very glad to have you, and I?m looking forward to mentoring you on the project this summer.
+
+Kunal?s work this year will be on the project described at https://wiki.fluidproject.org/display/fluid/Google+Summer+of+Code+2018+with+the+Fluid+Project#GoogleSummerofCode2018withtheFluidProject-Buildaserviceforadaptivecontentandlearningsupports, which is aiming to demonstrate an approach to making it easier for a wide variety of applications to make use of content adaptation services to support personalized learning.
+
+In the wider context this comes out of some of the conversations that have happened between Justin, myself and others in terms of issues like dictionary lookup, content simplification, etc.
+
+Alan
+
+From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> on behalf of Kunal Mohta <kunalmohta1818 at gmail.com>
+Date: Thursday, April 26, 2018 at 1:34 PM
+To: "fluid-work at lists.idrc.ocad.ca" <fluid-work at lists.idrc.ocad.ca>
+Subject: Introduction - Google Summer of Code 2018 student
+
+Hello everyone,
+
+Hello everyone, I am Kunal Mohta, from India.
+I have been selected as Google Summer of Code student this year for the project "Build a Service for Adaptive Content and Learning Supports" under the mentorship of Alan Harnum.
+
+I am looking forward to getting answers to my queries related to Infusion and Kettle Frameworks, as they will be used in the GSoC Project.
+
+I am very glad to be a part of this community, and hope we have a great Summer together.
+
+Regards,
+Kunal
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180427/5c794580/attachment.html>
+
+From obara.justin at gmail.com  Mon Apr 30 11:47:53 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 30 Apr 2018 04:47:53 -0700
+Subject: Community Meeting ( May 2 ): Design Guides Activities: Part 2
+Message-ID: <CAG0oyY+yz_2st0xea5LFwwrb8w7TxKJRAbjcEOryA2ESjwxnRQ@mail.gmail.com>
+
+At this week?s Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( May 2,
+2018 ) Dana and Sepideh will be leading us through the second part of the
+design guide activities.
+
+Design Guides <https://guide.inclusivedesign.ca/>
+
+Time:
+
+2:30 - 4:00pm ET
+
+
+Location:
+
+Locally: IDRC Office <http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup
+<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo
+video conference
+
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180430/aeb27d50/attachment.html>
+
+From jhung at ocadu.ca  Mon Apr 30 19:13:23 2018
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 30 Apr 2018 19:13:23 +0000
+Subject: Community design crit - May 1st, Sidewalk Project and Storytelling
+ Tool
+Message-ID: <YTOPR0101MB2060186733C3B29D28F46BE3D4820@YTOPR0101MB2060.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+For the design crit Tuesday May 1st, we will be talking about the Sidewalk Project, and if time permits the Story Telling tool.
+
+Relevant links:
+
+  *   Sidewalk Toronto Public Consultation Question List Draft<https://docs.google.com/document/d/1mD-jG5j3XWNoxiC1ZW6W7pcI5Pl71HVbqzfTg2H67eQ/edit> (Google Docs)
+  *   Storytelling Tool website<https://stories.floeproject.org/>
+  *   Storytelling Tool wireframes (image PDFs):
+     *   Website Wireframe<https://files.inclusivedesign.ca/s/krVQ1TGydvcpzSO>
+     *   Mobile Wireframe<https://files.inclusivedesign.ca/s/Pp8aFj76L79fMcT>
+     *   Story view<https://files.inclusivedesign.ca/s/B8xnZ8hf9ZTnT8R>
+
+The meeting will be from 10:00am to 11:00am ET and will be hosted in the Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto, and online in the Fluid-Standup Vidyo room.
+
+To join us online, visit the fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> Vidyo web conference room. If you have technical issues related to audio or video, please try Google Chrome to access the conference room.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+
+- Jon.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180430/09b6cb7b/attachment.html>
+

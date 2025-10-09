@@ -1,0 +1,92 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> DocPad HOSTNAME issue
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20DocPad%20HOSTNAME%20issue&In-Reply-To=%3C30439F1C517CDB4D9D6993D3504E1B08015C414502%40ocadmail-maildb.ocad.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010114.html">
+   <LINK REL="Next"  HREF="010100.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>DocPad HOSTNAME issue</H1>
+    <B>Bates, Simon</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20DocPad%20HOSTNAME%20issue&In-Reply-To=%3C30439F1C517CDB4D9D6993D3504E1B08015C414502%40ocadmail-maildb.ocad.ca%3E"
+       TITLE="DocPad HOSTNAME issue">sbates at ocadu.ca
+       </A><BR>
+    <I>Mon Sep 12 18:57:36 UTC 2016</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010114.html">Nominating Simon Bates for commit access
+</A></li>
+        <LI>Next message: <A HREF="010100.html">Community design crit - Sep. 13 2016
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10099">[ date ]</a>
+              <a href="thread.html#10099">[ thread ]</a>
+              <a href="subject.html#10099">[ subject ]</a>
+              <a href="author.html#10099">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>On Friday, I hit a problem running DocPad on Linux that I'd like to share in case others hit the same issue.
+
+I was running DocPad for infusion-docs but the issue I hit is independent of infusion-docs.
+
+When running the DocPad built-in server, I was seeing this error message:
+
+Error: getaddrinfo ENOTFOUND &lt;hostname of my computer&gt;
+  at errnoException (dns.js:27:10)
+  at GetAddrInfoReqWrap.onlookup [as oncomplete] (dns.js:78:26)
+
+I was able to trace the problem to the following logic in DocPad:
+
+getHostname: -&gt;
+    return @getConfig().hostname ? require('hostenv').HOSTNAME ? '0.0.0.0'
+
+<A HREF="https://github.com/docpad/docpad/blob/fe3fbfface36a1c64330cdffaa4716edee776432/src/lib/docpad.coffee#L1774-L1775">https://github.com/docpad/docpad/blob/fe3fbfface36a1c64330cdffaa4716edee776432/src/lib/docpad.coffee#L1774-L1775</A>
+
+Which I think (my CoffeeScript isn't super strong) means use hostname from the config if it's set, otherwise the value of the HOSTNAME environment variable, and if that's not set, then default to 0.0.0.0.
+
+In my case, my Linux box sets HOSTNAME to my computer hostname but there is no DNS mapping for it. So, when DocPad tries to bind to that address, the DNS lookup fails and I get the error.
+
+To work around this issue, I can use my shell's (bash) per-command environment overriding as in:
+
+$ HOSTNAME=localhost npm run docpad
+
+Simon
+</PRE>
+
+
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010114.html">Nominating Simon Bates for commit access
+</A></li>
+	<LI>Next message: <A HREF="010100.html">Community design crit - Sep. 13 2016
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10099">[ date ]</a>
+              <a href="thread.html#10099">[ thread ]</a>
+              <a href="subject.html#10099">[ subject ]</a>
+              <a href="author.html#10099">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

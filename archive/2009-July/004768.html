@@ -1,0 +1,144 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Code for review svn commit: 7499 and svn commit: 7500
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Code%20for%20review%20svn%20commit%3A%207499%20and%20svn%20commit%3A%207500&In-Reply-To=%3C4A536060.20204%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="004765.html">
+   <LINK REL="Next"  HREF="004770.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Code for review svn commit: 7499 and svn commit: 7500</H1>
+    <B>Laurel A. Williams</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Code%20for%20review%20svn%20commit%3A%207499%20and%20svn%20commit%3A%207500&In-Reply-To=%3C4A536060.20204%40utoronto.ca%3E"
+       TITLE="Code for review svn commit: 7499 and svn commit: 7500">laurel.williams at utoronto.ca
+       </A><BR>
+    <I>Tue Jul  7 14:49:04 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="004765.html">Code for review svn commit: 7499 and svn commit: 7500
+</A></li>
+        <LI>Next message: <A HREF="004770.html">FLUID-3005
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4768">[ date ]</a>
+              <a href="thread.html#4768">[ thread ]</a>
+              <a href="subject.html#4768">[ subject ]</a>
+              <a href="author.html#4768">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Agg - I clicked email before I was finished. Please ignore my previous 
+attempt to reply.
+
+Let me try again.
+
+&gt;<i> Great help Colin,
+</I>&gt;<i>
+</I>&gt;<i> Here are some thoughts inline below...
+</I>&gt;<i>
+</I>&gt;<i> Laurel
+</I>&gt;<i>
+</I>&gt;<i> Colin Clark wrote:
+</I>&gt;&gt;<i> Hi Laurel,
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> I've take a look at the commits you mentioned below. I'd like Jacob 
+</I>&gt;&gt;<i> to take a look at them when he gets a chance, too.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> It's really nice to see the Builder server-side coding coming along 
+</I>&gt;&gt;<i> well. A couple of quick comments and questions...
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> I can't quite tell why you've structured your BuilderUtilityClass as 
+</I>&gt;&gt;<i> a full-fledged class with instance methods. There seems to be no 
+</I>&gt;&gt;<i> state here, just a couple of standalone utility functions. Indeed the 
+</I>&gt;&gt;<i> naming suggests as much--it's not an object with any real identity, 
+</I>&gt;&gt;<i> just a collection of functions. Maybe it's easier to ditch the class 
+</I>&gt;&gt;<i> and just invoke these functions directly? Or perhaps there's a bit 
+</I>&gt;&gt;<i> more thinking about how to structure the various bits of logic in 
+</I>&gt;&gt;<i> your code?
+</I>
+I appreciate the point about the BuilderUtilityClass - It was a first 
+pass at getting the unit tests to work - all the SimpleTest examples 
+used a Class rather than a collection of functions, so I modelled the 
+examples without thinking. I will revise that in my next iteration.
+
+&gt;&gt;<i>
+</I>&gt;&gt;<i> You've got the list of available modules hardcoded at the moment, but 
+</I>&gt;&gt;<i> I notice that you've got a comment in the code saying that this will 
+</I>&gt;&gt;<i> change later. How will you determine these module values? From 
+</I>&gt;&gt;<i> parsing Infusion's Ant build.properties file?
+</I>
+I had intended to determine the list of modules from the ant 
+build.properties file as you suggest. Since I needed to revise the 
+jsonProcessor (which also parses the ant build file) I thought I would 
+tackle those tasks concurrently.
+
+&gt;&gt;<i>
+</I>&gt;&gt;<i> I notice that you always return true from your processPostVariables() 
+</I>&gt;&gt;<i> method, but then this value is checked in case any errors occurred. 
+</I>&gt;&gt;<i> Looks like a bug to me, or perhaps something you haven't had a chance 
+</I>&gt;&gt;<i> to implement yet.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> $successPost = processPostVariables();
+</I>&gt;&gt;<i> if (!$successPost)
+</I>&gt;&gt;<i> {
+</I>&gt;&gt;<i>     returnError(&quot;Cannot process input variables&quot;);
+</I>&gt;&gt;<i>     exit (1);
+</I>&gt;&gt;<i> }
+</I>If you look carefully at processPostVariables line 37, you will note 
+that if the post variable does not exist, the function returns false. 
+However you are correct that I didn't check the other post variables and 
+return false if they had a problem. Thx for catching that.
+&gt;&gt;<i>
+</I>&gt;&gt;<i> In postProcessor.php, I notice that you define $minified and 
+</I>&gt;&gt;<i> $includes as global variables. How come? If it's necessary, is there 
+</I>&gt;&gt;<i> a way you can define a class instead that will store this state and 
+</I>&gt;&gt;<i> the methods that depend on it without requiring globals?
+</I>&gt;&gt;<i>
+</I>I also agree with your comment about the global variables and will work 
+them into some other data structure. It was necessary to declare them 
+global to access them in the way I did, but of course, that isn't the 
+only way to do it, and certainly not the best way. I think a class 
+defining the output results, $minified, $includes and $excludes would be 
+much better.
+&gt;&gt;<i> Hope this helps,
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Colin
+</I>&gt;<i>
+</I>
+-- 
+Laurel A. Williams
+Adaptive Technology Resource Centre
+University of Toronto
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="004765.html">Code for review svn commit: 7499 and svn commit: 7500
+</A></li>
+	<LI>Next message: <A HREF="004770.html">FLUID-3005
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4768">[ date ]</a>
+              <a href="thread.html#4768">[ thread ]</a>
+              <a href="subject.html#4768">[ subject ]</a>
+              <a href="author.html#4768">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

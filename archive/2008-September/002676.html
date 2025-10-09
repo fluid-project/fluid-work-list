@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> jQuery pattern for DOM building (from strings)?
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20jQuery%20pattern%20for%20DOM%20building%20%28from%20strings%29%3F&In-Reply-To=%3C8F2748B6-91EB-404E-9115-ABFA91598960%40umich.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002665.html">
+   <LINK REL="Next"  HREF="002679.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>jQuery pattern for DOM building (from strings)?</H1>
+    <B>Noah Botimer</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20jQuery%20pattern%20for%20DOM%20building%20%28from%20strings%29%3F&In-Reply-To=%3C8F2748B6-91EB-404E-9115-ABFA91598960%40umich.edu%3E"
+       TITLE="jQuery pattern for DOM building (from strings)?">botimer at umich.edu
+       </A><BR>
+    <I>Wed Sep 10 20:02:00 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002665.html">FLUID-1492
+</A></li>
+        <LI>Next message: <A HREF="002679.html">jQuery pattern for DOM building (from strings)?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2676">[ date ]</a>
+              <a href="thread.html#2676">[ thread ]</a>
+              <a href="subject.html#2676">[ subject ]</a>
+              <a href="author.html#2676">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi folks,
+
+I can't think of a more qualified group to offer insight here.  When  
+doing some modular DOM building, I hit an interesting jQuery thing.   
+Specifically, I'm building up small chunks of DOM (from string) and  
+returning them where they are being dropped in a larger chunk of DOM,  
+etc.  I'm wondering if I'm what I'm doing is halfway clean, naive, or  
+ill-advised.
+
+It's roughly like a decorator pattern.  What I'm running into is  
+that, when I build up a given DOM chunk, it's at the top level in the  
+jQuery object.  This forces me to make a decision between find() and  
+filter() to attach events and so on.  It also makes append() / after 
+() seem a little flaky.  So, I hacked it...
+
+My simple hack around this has been to start with something like var  
+dom = $('&lt;div&gt;&lt;/div&gt;'); and then doing append()s to that.  I can then  
+do find() unconditionally, but I end up returning dom.children().   
+Included p.s. is a contrived example of my technique, with respectful  
+nods to Steve G.
+
+Does anyone have any particular opinion about this?  Are the Fluid  
+components handling this in some super elegant way?
+
+Also, can someone advise about the warning about escaping slashes in  
+strings going to DOM/jQuery objects: $('...markup...')? <A HREF="http://">http://</A> 
+docs.jquery.com/Core/jQuery#jQuery.28.C2.A0html_.29
+
+Thanks,
+-Noah
+
+
+$(document).ready(function() { $('body').append(buildPanel 
+('awesome!')); });
+
+function buildPanel(someParam) {
+   var dom = $('&lt;div&gt;&lt;/div&gt;');
+   dom.append('&lt;div class=&quot;awesomePanel&quot;&gt;&lt;/div&gt;');
+   dom.find('div.awesomePanel').append(buildTitleBar());
+   var awesomeData = {};  //go get some awesome data based on someParam
+   dom.find('div.awesomePanel').append(buildPanelBody(awesomeData));
+   return dom.children();
+}
+
+function buildTitleBar() {
+   var dom = $('&lt;div&gt;&lt;/div&gt;');
+   dom.append('&lt;div class=&quot;awesomeTitle&quot;&gt;&lt;/div&gt;');
+   dom.find('div.awesomeTitle').hover(...);
+   return dom.children();
+}
+
+function buildPanelBody(data) {
+   var dom = $('&lt;div&gt;&lt;/div&gt;');
+   //make a table of the awesome data
+   dom.append('&lt;table class=&quot;awesomeTable&quot;&gt;...&lt;/table&gt;');
+   return dom.children();
+}
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002665.html">FLUID-1492
+</A></li>
+	<LI>Next message: <A HREF="002679.html">jQuery pattern for DOM building (from strings)?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2676">[ date ]</a>
+              <a href="thread.html#2676">[ thread ]</a>
+              <a href="subject.html#2676">[ subject ]</a>
+              <a href="author.html#2676">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

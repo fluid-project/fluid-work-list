@@ -1,0 +1,168 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Fwd: Thumbnail preview in Capture
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Fwd%3A%20Thumbnail%20preview%20in%20Capture&In-Reply-To=%3Cd52268ae0912022326o3cf5b1f7g67e427aa1bff6944%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005832.html">
+   <LINK REL="Next"  HREF="005833.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Fwd: Thumbnail preview in Capture</H1>
+    <B>Boyan Sheytanov</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Fwd%3A%20Thumbnail%20preview%20in%20Capture&In-Reply-To=%3Cd52268ae0912022326o3cf5b1f7g67e427aa1bff6944%40mail.gmail.com%3E"
+       TITLE="Fwd: Thumbnail preview in Capture">boyan.sheytanov at asteasolutions.com
+       </A><BR>
+    <I>Thu Dec  3 07:26:43 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005832.html">Fwd: Thumbnail preview in Capture
+</A></li>
+        <LI>Next message: <A HREF="005833.html">Engage / ArtifactView / Comments / Storing documents in couchdb and	other things
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5862">[ date ]</a>
+              <a href="thread.html#5862">[ thread ]</a>
+              <a href="subject.html#5862">[ subject ]</a>
+              <a href="author.html#5862">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>It's terrible to have four e-mails and choose the right one for the
+message you want to send. See below for the original message.
+
+
+---------- Forwarded message ----------
+From:  &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work-owner at fluidproject.org</A>&gt;
+Date: 2009/12/3
+Subject: Re: Thumbnail preview in Capture
+To: <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">bsheytanov at gmail.com</A>
+
+
+Thank you for posting to the fluid-work mailing list. Unfortunately,
+we are unable to post your message because you are not a member of the
+list. Please join the fluid-work mailing list
+(<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>) and repost your
+message, or contact the list administrators
+<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work-owner at fluidproject.org</A> for help.
+
+
+
+
+---------- Forwarded message ----------
+From:&#160;Boyan Sheytanov &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">bsheytanov at gmail.com</A>&gt;
+To:&#160;Michelle &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">michelle.dsouza at utoronto.ca</A>&gt;
+Date:&#160;Thu, 3 Dec 2009 09:21:10 +0200
+Subject:&#160;Re: Thumbnail preview in Capture
+Hi again!
+
+Look inline for my comments.
+
+2009/12/2 Michelle &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">michelle.dsouza at utoronto.ca</A>&gt;:
+&gt;<i> Hi Boyan,
+</I>&gt;<i>
+</I>&gt;<i> I've replied inline below.
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> On 2009-12-01, at 5:43 AM, Boyan Sheytanov wrote:
+</I>&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> 1. Is there a way to prevent the default action of an event without
+</I>&gt;&gt;<i> having the event itself? I am listening for the &quot;onSelect&quot; event of
+</I>&gt;&gt;<i> the Reorderer, which has a single argument - the item selected. I do
+</I>&gt;&gt;<i> not want to follow the link but couldn't find a way to prevent the
+</I>&gt;&gt;<i> default action since I do not have the event object (I had changed the
+</I>&gt;&gt;<i> href to &quot;#&quot; in order to stay on the same page).
+</I>&gt;<i>
+</I>&gt;<i> Returning 'false' from your event listener should stop the default action. Try that and let me know if it works - if not I'll need to dig into the code a little.
+</I>&gt;<i>
+</I>
+Returning false from the event listener didn't stop the default action.
+
+&gt;<i>
+</I>&gt;&gt;<i> 2. How do you approach error handling? I receive the item that is
+</I>&gt;&gt;<i> selected in the Reorderer and look for an image tag. What if due to
+</I>&gt;&gt;<i> some reason there is no such tag (or there are two)? I added a check
+</I>&gt;&gt;<i> for that, invoking fluid.fail, but since I didn't see many similar
+</I>&gt;&gt;<i> calls in other components so I am wondering if I have done the right
+</I>&gt;&gt;<i> thing.
+</I>&gt;<i>
+</I>
+I'm currently keeping the fluid.fail so that we know there's a special
+case that needs to be handled. However, this is not an error that
+would be caused by the user. Rather than that, a change in the
+reorderer would trigger it (e.g. if the movable item contains two
+images). So I expect this won't be an error that is likely to show up
+at all. It's just kind of defensive programming. Not sure if it is a
+designer decision, but Jonathan, what's your opinion about it?
+
+&gt;<i> I think we should bring in a designer to decide how to deal with errors. 'fluid.fail' is a hard failure - I'm not certain you want to do that. You likely want to give a helpful message and recover the best you can. Perhaps a conversation with Jonathan is in order.
+</I>&gt;<i>
+</I>&gt;&gt;<i> 3. I am using primarily jQuery to extract and substitute the source
+</I>&gt;&gt;<i> from the image tag. Should I try to use the model of the component
+</I>&gt;&gt;<i> (the list of images instead)? This would require to add some indexing
+</I>&gt;&gt;<i> (probably a hidden input field) and synchronization of the model after
+</I>&gt;&gt;<i> reordering.
+</I>&gt;<i>
+</I>&gt;<i> Can you let me know a little more about about this? Why are you changing the source? Is it when the user selects a thumbnail?
+</I>
+Yes, I am changing the source of the preview when the user selects a
+thumbnail. I'll be leaving it with jQuery for now, but we can always
+change it later.
+
+&gt;<i>
+</I>&gt;<i> I'll be online early tomorrow morning so we could talk about these things in the channel or on Skype if that's easier.
+</I>&gt;<i>
+</I>
+My university schedule this week is a bit messed up (a lot of projects
+there need my attention), so my availability is changing rapidly on
+the run. I'll try to be online though, so that we can have some
+discussion on these.
+
+&gt;<i> Michelle
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> ------------------------------------------------------
+</I>&gt;<i> Michelle D'Souza
+</I>&gt;<i> Software Developer, Fluid Project
+</I>&gt;<i> Adaptive Technology Resource Centre
+</I>&gt;<i> University of Toronto
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>
+Greetings, Boyan
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005832.html">Fwd: Thumbnail preview in Capture
+</A></li>
+	<LI>Next message: <A HREF="005833.html">Engage / ArtifactView / Comments / Storing documents in couchdb and	other things
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5862">[ date ]</a>
+              <a href="thread.html#5862">[ thread ]</a>
+              <a href="subject.html#5862">[ subject ]</a>
+              <a href="author.html#5862">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

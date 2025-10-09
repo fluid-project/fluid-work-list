@@ -1,0 +1,125 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Uploader, the strange case of when Cancel is Done
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Uploader%2C%20the%20strange%20case%20of%20when%20Cancel%20is%20Done&In-Reply-To=%3C5F56C30F-1737-4280-AB92-1EA739EA8DE0%40media.berkeley.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="003933.html">
+   <LINK REL="Next"  HREF="003915.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Uploader, the strange case of when Cancel is Done</H1>
+    <B>Eli Cochran</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Uploader%2C%20the%20strange%20case%20of%20when%20Cancel%20is%20Done&In-Reply-To=%3C5F56C30F-1737-4280-AB92-1EA739EA8DE0%40media.berkeley.edu%3E"
+       TITLE="Uploader, the strange case of when Cancel is Done">eli at media.berkeley.edu
+       </A><BR>
+    <I>Fri Mar 13 04:18:25 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="003933.html">List Reorderer storyboard walkthrough
+</A></li>
+        <LI>Next message: <A HREF="003915.html">Uploader, the strange case of when Cancel is Done
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3913">[ date ]</a>
+              <a href="thread.html#3913">[ thread ]</a>
+              <a href="subject.html#3913">[ subject ]</a>
+              <a href="author.html#3913">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>I'm in the middle of implementing the Done and Cancel buttons for  
+Uploader Storyboard - Simple Upload and
+Uploader Storyboard - Upload and Cancel.
+
+For the Simple Upload storyboard this seems really straight forward.  
+The Done button needs a done action -- proceed to the next thing, and  
+the Cancel button needs a cancel action -- go back to the previous  
+thing.
+
+So I defined two actions:
+- options.actions.done
+- options.actions.cancel
+
+The default action for each is null, since we can't predict what an  
+integrator will want to do with the buttons, but there they are ready  
+for a developer to do the right thing. And the Uploader displays the  
+right button at the right time in the life cycle of the component. I'm  
+happy, but...
+
+Looking at the storyboard for Upload and Cancel and it gets a bit more  
+interesting.
+
+On the final screen, the Cancel Remaining Uploads button isn't really  
+a cancel action at all, it's a done action, or maybe it's a done  
+action. This is what I'm trying to figure out.
+
+Seems to me that in most cases this button would probably do exactly  
+what the Done button would do. Examples: close the dialog, go to the  
+next screen, refresh the page, send a message to the server to do the  
+next things, etc.
+
+Can I just map the done action to that button and be done with it? Can  
+we imagine another action, a different action, for the button? Or  
+perhaps we should provide another action even if we can't imagine one,  
+because someone using the Uploader might?
+
+The options I've considered:
+
+Two actions, cancel and done. That's what you get.
+
+Three actions, cancelBeforeAnyUploads, cancelAfterAnyUploads and done.  
+If there isn't a cancelAfterAnyUploads then we use done.
+
+Three actions, cancelBeforeAnyUploads, cancelAfterAnyUploads and done.  
+We make no assumptions about done filling in for a missing  
+cancelAfterAnyUploads.
+
+(Suggestions for better naming will be gratefully accepted.)
+
+If you followed all this you're a better man than I, even those of you  
+who are not men.
+
+Thank you and good night,
+Eli
+
+. . . . . . . . . . .  .  .   .    .      .         .              .                     .
+
+Eli Cochran
+user interaction developer
+ETS, UC Berkeley
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20090312/c13feb23/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20090312/c13feb23/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="003933.html">List Reorderer storyboard walkthrough
+</A></li>
+	<LI>Next message: <A HREF="003915.html">Uploader, the strange case of when Cancel is Done
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3913">[ date ]</a>
+              <a href="thread.html#3913">[ thread ]</a>
+              <a href="subject.html#3913">[ subject ]</a>
+              <a href="author.html#3913">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

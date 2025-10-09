@@ -1,0 +1,140 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> FLUID-5082 &quot;Soft namespaces&quot;
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-5082%20%22Soft%20namespaces%22&In-Reply-To=%3C51ED9942.1070605%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009132.html">
+   <LINK REL="Next"  HREF="009134.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>FLUID-5082 &quot;Soft namespaces&quot;</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-5082%20%22Soft%20namespaces%22&In-Reply-To=%3C51ED9942.1070605%40colorado.edu%3E"
+       TITLE="FLUID-5082 &quot;Soft namespaces&quot;">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Mon Jul 22 16:42:42 EDT 2013</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009132.html">alex on assembla
+</A></li>
+        <LI>Next message: <A HREF="009134.html">Essential Design Principles for Felines
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9133">[ date ]</a>
+              <a href="thread.html#9133">[ thread ]</a>
+              <a href="subject.html#9133">[ subject ]</a>
+              <a href="author.html#9133">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>An incomplete version of this facility got committed on Friday, but it was found to immediately conflict 
+with the refactored pager from FLUID-4035. A corrected version has been committed today.
+
+The purpose of this facility is to help 3rd (and higher) parties to override particular listeners that 
+appear in configuration. The more our component configuration becomes declarative, we tend to accumulate 
+long lists of listeners, especially to &quot;onCreate&quot; functions - whilst these are better than their equivalents 
+written in code in the former &quot;init functions&quot; (to be deprecated), given that they are out in the open and 
+can be inspected by tools, etc. they are still inadequate in that unless the original author gave a 
+namespace to the listeners, it would be impossible for someone adapting the component to single out just 
+that one listener for overriding.
+
+<A HREF="http://wiki.fluidproject.org/display/Infusion14/Infusion+Event+System">http://wiki.fluidproject.org/display/Infusion14/Infusion+Event+System</A>
+
+Rather than force the original author to think up fresh namespaces for every listener attached to a 
+component, it seemed desirable for FLUID-5082 to implement a &quot;soft namespaces&quot; system where a namespace was 
+invented for every listener which did not have one. These namespaces are &quot;soft&quot; because of the crucial rule 
+that &quot;no listener assigned with a soft namespace can override another one with a soft namespace&quot;. In order 
+to override a soft-namespaced listener, one must supply a listener with a &quot;hard namespace&quot; (that is, a 
+traditional event namespace supplied with the &quot;namespace&quot; key, argument to &quot;addListener&quot; or else a string 
+following the event name with &quot;.&quot; as with the jQuery convention for event namespaces) that agrees exactly 
+with the soft namespace assigned by the framework.
+
+<A HREF="http://www.learningjquery.com/2007/09/namespace-your-events">http://www.learningjquery.com/2007/09/namespace-your-events</A>
+
+Last week's implementation of FLUID-5082 was defective because the namespaces chosen were too short and led 
+to unanticipated collisions - three listeners were discovered in the new Pager design which had all been 
+assigned a namespace of &quot;onModelChange&quot;.
+
+Under the new rules, the fully-qualified name of the component (defaults record) holding the listener record 
+forms the start of every soft namespace. The rest of the namespace is derived from either the 
+&quot;func&quot;/&quot;funcName&quot;/&quot;listener&quot; element of the listener record, or in the case of a &quot;this-ist&quot; record, from the 
+&quot;this&quot; and &quot;method&quot; elements.
+
+
+For a traditional listener record, the last soft namespace segment is taken from the last path segment of 
+the &quot;func&quot;/&quot;funcName&quot;/&quot;listener&quot; entry. For a &quot;this-ist&quot; record, it is taken by adding the &quot;method&quot; entry to 
+the end of the last path segment of the &quot;this&quot; entry.
+
+For example, in the following listener block:
+
+     fluid.defaults(&quot;fluid.tests.FLUID5082Parent&quot;, {
+...
+         listeners: {
+             testEvent: [{
+                 funcName: &quot;fluid.tests.FLUID5082func&quot;,
+                 args: [&quot;{that}&quot;, 1]
+             }, {
+                 func: &quot;{that}.FLUID5082invoker&quot;,
+                 args: [&quot;{that}&quot;, 2]
+             }, {
+                 &quot;this&quot;: &quot;{that}.self&quot;,
+                 method: &quot;FLUID5082invoker2&quot;,
+                 args: [&quot;{that}&quot;, 3]
+             }
+
+the first listener gets a soft namespace of &quot;fluid.tests.FLUID5082Parent.FLUID5082func&quot;, the 2nd listener 
+gets a soft namespace of &quot;fluid.tests.FLUID5082Parent.FLUID5082invoker&quot; and the 3rd gets 
+&quot;fluid.tests.FLUID5082Parent.self.FLUID5082invoker2&quot; under the special &quot;this-ist&quot; rules.
+
+
+Right now, this framework facility is expected to be mainly &quot;ideological&quot; rather than practical - our chain 
+of users and integrators don't stretch far enough away from the core community to cause this kind of 
+adaptation to be happening very frequently, but as, for example, the UIOptions family of components comes 
+into wider and wider use, we expect the requirement to provide this kind of fine-scaled customisation to 
+arise. In the meantime, we expect existing work to be unaffected by it - in fact, an important criterion for 
+this patch was that all the code (configuration) written so far could continue to be accepted without a 
+change of meaning.
+
+As a side-note, with the &quot;new renderer&quot; delivered with FLUID-5047, we expect these very long lists of 
+listeners attached in &quot;onCreate&quot; to go away in favour of a dedicated &quot;decorators&quot; system, but this is still 
+some months off.
+
+Those interested in the details of how soft namespaced listeners override might like to work through the 
+test case for this facility at
+
+<A HREF="https://github.com/fluid-project/infusion/blob/master/src/webapp/tests/framework-tests/core/js/FluidIoCTests.js#L866-L930">https://github.com/fluid-project/infusion/blob/master/src/webapp/tests/framework-tests/core/js/FluidIoCTests.js#L866-L930</A>
+
+Cheers,
+Antranig.
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009132.html">alex on assembla
+</A></li>
+	<LI>Next message: <A HREF="009134.html">Essential Design Principles for Felines
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9133">[ date ]</a>
+              <a href="thread.html#9133">[ thread ]</a>
+              <a href="subject.html#9133">[ subject ]</a>
+              <a href="author.html#9133">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

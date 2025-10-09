@@ -1,0 +1,181 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Moving away from Markdown to straight HTML for Inclusive Design Guide site
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Moving%20away%20from%20Markdown%20to%20straight%20HTML%20for%20Inclusive%20Design%0A%20Guide%20site&In-Reply-To=%3CC7E2A6F8-9DAB-49F3-BF7A-33584615FF89%40ocadu.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010126.html">
+   <LINK REL="Next"  HREF="010128.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Moving away from Markdown to straight HTML for Inclusive Design Guide site</H1>
+    <B>Harnum, Alan</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Moving%20away%20from%20Markdown%20to%20straight%20HTML%20for%20Inclusive%20Design%0A%20Guide%20site&In-Reply-To=%3CC7E2A6F8-9DAB-49F3-BF7A-33584615FF89%40ocadu.ca%3E"
+       TITLE="Moving away from Markdown to straight HTML for Inclusive Design Guide site">aharnum at ocadu.ca
+       </A><BR>
+    <I>Thu Oct  6 14:07:24 UTC 2016</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010126.html">Moving away from Markdown to straight HTML for Inclusive Design Guide site
+</A></li>
+        <LI>Next message: <A HREF="010128.html">Moving away from Markdown to straight HTML for Inclusive Design Guide site
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10127">[ date ]</a>
+              <a href="thread.html#10127">[ thread ]</a>
+              <a href="subject.html#10127">[ subject ]</a>
+              <a href="author.html#10127">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>I like the direction of Tony&#8217;s thinking here - having some well-documented custom block helpers for our common use cases (like the icon list, and the figure/figcaption you mention below) could simplify the page maintenance and the creation of new pages, and let us avoid some of the current need to hand-roll largely identical blocks of HTML.
+
+Looking at the markup on <A HREF="https://guide.inclusivedesign.ca/activities/InclusiveDesignMapping.html">https://guide.inclusivedesign.ca/activities/InclusiveDesignMapping.html</A> we&#8217;d probably have something like the following:
+
+{{{figcaptionHelper &#8220;/images/InclusiveDesignMappingTool01.png&#8221; &#8220;&lt;em&gt;Figure 1:&lt;/em&gt; Inclusive Design Mapping Tool - Choosing the Facets&quot; }}}
+
+That helper would then generate the appropriate block of markup using the image URL plus the caption text.
+
+Given docpad&#8217;s architecture we should be able to create something like a &#8220;fluid-helpers&#8221; plugin that could be shared between various docpad-based projects.
+
+On Oct 6, 2016, at 9:50 AM, Hung, Jonathan &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jhung at ocadu.ca</A>&lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jhung at ocadu.ca</A>&gt;&gt; wrote:
+
+Thanks Tony, this is really insightful.
+
+Any idea how we might handle the &lt;figure&gt;&lt;img&gt;&lt;/img&gt;&lt;figcaption&gt;&lt;/figcaption&gt;&lt;/figure&gt; scenario in Markdown?
+
+- Jon.
+
+---
+Jonathan Hung, Inclusive Designer
+Email: <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jhung at ocadu.ca</A>&lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jhung at ocadu.ca</A>&gt;
+OCAD University
+Inclusive Design Research Centre
+
+From: Tony Atkins &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">tony at raisingthefloor.org</A>&gt;&lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">tony at raisingthefloor.org</A>&gt;
+Date: October 6, 2016 at 8:05:18 AM
+To: Hung, Jonathan &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jhung at ocadu.ca</A>&gt;&lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jhung at ocadu.ca</A>&gt;
+Cc: Fluid Work &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>&gt;&lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>&gt;
+Subject:  Re: Moving away from Markdown to straight HTML for Inclusive Design Guide site
+
+Hi, Jonathan:
+
+I agree with a lot of Alan's points, moving to pure HTML seems like a step we should only consider once we have reasonably exhausted the remaining options.  Thankfully, I can already think of a few options off the top of my head that would get us back to more pure markdown.
+
+Let's start with the markup from the &quot;Cause and Effect&quot; page&lt;<A HREF="https://github.com/inclusive-design/guide.inclusivedesign.ca/blob/master/src/documents/activities/CauseAndEffect.html.md.handlebars#L35">https://github.com/inclusive-design/guide.inclusivedesign.ca/blob/master/src/documents/activities/CauseAndEffect.html.md.handlebars#L35</A>&gt;:
+
+&lt;ul class=&quot;idg-articleContentUseWhyHow&quot;&gt;
+&lt;li&gt;
+&lt;span role=&quot;presentation&quot; class=&quot;idg-iconInsights&quot;&gt;{{{getCategoryIcon &quot;insights&quot;}}}&lt;/span&gt;
+[Interconnectedness](/insights/Interconnectedness.html)
+&lt;/li&gt;
+&lt;li&gt;
+&lt;span role=&quot;presentation&quot; class=&quot;idg-iconInsights&quot;&gt;{{{getCategoryIcon &quot;insights&quot;}}}&lt;/span&gt;
+[Virtuous Cycles](/insights/VirtuousCycles.html)
+&lt;/li&gt;
+&lt;/ul&gt;
+
+What I see here is that we need to:
+
+  1.  add a class to the list
+  2.  add classes and roles to each list item.
+
+The underlying markdown rendering engine supports overriding individual rendering methods&lt;<A HREF="https://github.com/chjj/marked#overriding-renderer-methods">https://github.com/chjj/marked#overriding-renderer-methods</A>&gt;, including both &quot;list&quot; and &quot;listitem&quot;.  Assuming you can use generic class names, that would give you the option to use pure markdown lists for everything, as in:
+
+# [Interconnectedness](/insights/Interconnectedness.html)
+# [Virtuous Cycles](/insights/VirtuousCycles.html)
+
+You could also handle at least the list items with a more helpful block helper&lt;<A HREF="http://handlebarsjs.com/block_helpers.html">http://handlebarsjs.com/block_helpers.html</A>&gt;, one that also generated the span.  Block helpers can be called with literal strings, so assuming that overriding &quot;list&quot; works, you'd end up with markdown like:
+
+# {{{myIconHelper &quot;insights&quot; &quot;idg-iconInsights&quot;}}}[Interconnectedness](/insights/Interconnectedness.html)
+# {{{myIconHelper &quot;insights&quot; &quot;idg-iconInsights&quot;}}}[Virtuous Cycles](/insights/VirtuousCycles.html)
+
+This is not to suggest this approach, only to suggest that if markdown alone won't work, perhaps mixing markdown and block helpers is more palatable.
+
+Anyway, keep the discussion going, I suspect with a few more details about why those classes are needed we can figure out how to meet our goals without giving up on markdown.
+
+Cheers,
+
+
+Tony
+
+On Wed, Oct 5, 2016 at 7:33 PM, Hung, Jonathan &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jhung at ocadu.ca</A>&lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jhung at ocadu.ca</A>&gt;&gt; wrote:
+Hi everyone,
+
+For the Inclusive Design Guide site we have been using a combination of both markdown and native HTML in the source document files.
+
+Examples of mixed HTML and Markdown:
+
+Cause and Effect&lt;<A HREF="https://github.com/inclusive-design/guide.inclusivedesign.ca/blob/master/src/documents/activities/CauseAndEffect.html.md.handlebars">https://github.com/inclusive-design/guide.inclusivedesign.ca/blob/master/src/documents/activities/CauseAndEffect.html.md.handlebars</A>&gt; - typical example (Design Guide)
+Virtuous Cycles&lt;<A HREF="https://github.com/inclusive-design/guide.inclusivedesign.ca/blob/master/src/documents/insights/VirtuousCycles.html.md.handlebars">https://github.com/inclusive-design/guide.inclusivedesign.ca/blob/master/src/documents/insights/VirtuousCycles.html.md.handlebars</A>&gt; - example with images (Design Guide)
+Metadata&lt;<A HREF="https://github.com/fluid-project/docs-inclusive-learning/blob/master/src/documents/Metadata.html.md.handlebars">https://github.com/fluid-project/docs-inclusive-learning/blob/master/src/documents/Metadata.html.md.handlebars</A>&gt; - also in the Inclusive Learning Design Handbook and elsewhere (ILDH)
+
+The main motivation for using Markdown was to make it easy for contributors to author content without having to know HTML. However, because of our styling and formatting requirements, we have both HTML and Markdown in the same files. Thus requiring the author to use both formats in a document.
+
+To complicate matters for authors of all skill levels, Markdown is very particular how you mix HTML - nesting Markdown inside a block level HTML element causes it not to render properly as described by Point #3 of this article &#8220;Three Markdown Gotchas&lt;<A HREF="https://blog.stackoverflow.com/2008/06/three-markdown-gotcha/">https://blog.stackoverflow.com/2008/06/three-markdown-gotcha/</A>&gt;&#8221;.
+
+Given our increasing need to control style and formatting in our documentation, I wonder if it would be beneficial to switch to straight HTML within documentation source files for the Inclusive Design Guides site?
+
+Transitioning to straight HTML would also make the task of creating print-ready duplexed layouts easier as we would be able to use block level containers and not worry about the content not rendering.
+
+Any thoughts?
+
+- Jon.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jhung at ocadu.ca</A>&lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jhung at ocadu.ca</A>&gt;
+OCAD University
+Inclusive Design Research Centre
+
+_______________________________________________________
+fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&gt;
+To unsubscribe, change settings or access archives,
+see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+
+_______________________________________________________
+fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&gt;
+To unsubscribe, change settings or access archives,
+see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20161006/19de3741/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20161006/19de3741/attachment.html</A>&gt;
+</PRE>
+
+
+
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010126.html">Moving away from Markdown to straight HTML for Inclusive Design Guide site
+</A></li>
+	<LI>Next message: <A HREF="010128.html">Moving away from Markdown to straight HTML for Inclusive Design Guide site
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10127">[ date ]</a>
+              <a href="thread.html#10127">[ thread ]</a>
+              <a href="subject.html#10127">[ subject ]</a>
+              <a href="author.html#10127">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

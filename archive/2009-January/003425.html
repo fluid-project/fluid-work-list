@@ -1,0 +1,178 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Whats Your Development Env. ?
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Whats%20Your%20Development%20Env.%20%3F&In-Reply-To=%3C5c09da50901201449i4835a004p54e057fc3d6189b4%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="003423.html">
+   <LINK REL="Next"  HREF="003461.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Whats Your Development Env. ?</H1>
+    <B>Carl Forde</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Whats%20Your%20Development%20Env.%20%3F&In-Reply-To=%3C5c09da50901201449i4835a004p54e057fc3d6189b4%40mail.gmail.com%3E"
+       TITLE="Whats Your Development Env. ?">cforde at stormlantern.ca
+       </A><BR>
+    <I>Tue Jan 20 22:49:02 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="003423.html">Whats Your Development Env. ?
+</A></li>
+        <LI>Next message: <A HREF="003461.html">Whats Your Development Env. ?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3425">[ date ]</a>
+              <a href="thread.html#3425">[ thread ]</a>
+              <a href="subject.html#3425">[ subject ]</a>
+              <a href="author.html#3425">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Blake, here's how we do it:
+
+svn:
+each project has a separate set of code trees:
+eg. <A HREF="svn://host/project/trunk">svn://host/project/trunk</A> , <A HREF="svn://host/project/tags">svn://host/project/tags</A> ,
+<A HREF="svn://host/project/branches">svn://host/project/branches</A>
+each developer has read/write access to the projects they're working on
+
+
+Development: (developers only)
+dev server has its own database server
+each developer has an account on the dev server and checks out the
+code repository into their own file space which is accessed via sftp
+and ssh
+I use MacFuse to mount the directory on my Mac so I can use TextMate
+etc, others login and use vi to edit their files (they could just as
+easily use vi on their Mac or whatever suits)
+eg. svn co <A HREF="svn://host/project/trunk">svn://host/project/trunk</A> /home/developer/www/project
+apache has virtual host entries for each developer &amp; project like this:
+<A HREF="http://project.developer.dev/">http://project.developer.dev/</A> maps to /home/developer/www/project
+
+this way every developer can work independently of every other
+developer and everyone else
+
+
+Test: (developers &amp; testers &amp; other interested people)
+test server has its own database server
+projects are checked out into separate directories in the web tree
+eg. svn co <A HREF="svn://host/project/trunk">svn://host/project/trunk</A> /home/apache/www/project
+apache has a virtual host entry for each project like this:
+<A HREF="http://project.test/">http://project.test/</A> maps to /home/apache/www/project
+
+this gives testers and others a stable environment for their use
+it can be updated as needed or on a predictable schedule appropriate
+for each project
+
+
+Production: (public facing)
+production servers share a single database server
+set up like test with host names changed as appropriate
+
+
+Development work is never done on live. All changes start on dev, are
+commited to svn and migrated through to live.
+
+Some advantages: all code stays on managed servers, database accesss
+can be secured to the appropriate servers, developers can work
+completely independently (possible exception of some database
+changes), developers don't have to worry about apache
+configuration/administration, consistent development environment for
+everyone, developers don't have to worry if they have the right
+modules and versions required
+
+Some disadvantages: dev server has multiple copies of the code base,
+some additional apache administration to set up the virtual hosts on
+dev, assumes a formal arrangement with each developer
+
+
+Alternatively, each developer could set up their own database and
+apache server, check out the code base onto their own machines and
+test locally. For FOSS appilcations, this is probably the better
+choice. It sounds to me like you're missing the 'test locally' part.
+If you're on a Mac you might be able to use the apache environment
+that ships with it. If not, you can probably update apache etc to the
+required version levels. If you're doing some low-level system stuff
+that might not be good enough. If you're on an Intel system you could
+use VMWare and install an appropriately configured LAMP stack. If
+you're on Windows, you will almost certainly have to do that.
+
+Hope that helps,
+Carl
+
+
+On Tue, Jan 20, 2009 at 1:14 PM, electBlake &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">electblake at gmail.com</A>&gt; wrote:
+&gt;<i> Calling All Code Junkies!
+</I>&gt;<i> Blake here, from the VULab project and I'm having problems figuring out a
+</I>&gt;<i> good way to setup my development workflow.
+</I>&gt;<i> My Preference.
+</I>&gt;<i> I enjoy working on a live development server so I can fully see how my php
+</I>&gt;<i> code is going to behave on a standard LAMP situation, as such I also enjoy
+</I>&gt;<i> using an integrated ftp code writing client.
+</I>&gt;<i> The Problem.
+</I>&gt;<i> York University, where VULab is hosted is like many other private and secure
+</I>&gt;<i> server clusters that don't allow the ftp protocol to be used to access their
+</I>&gt;<i> servers. The sftp option falls short as with my current permissions I need
+</I>&gt;<i> to sudo &lt;cmd&gt; to have write access.
+</I>&gt;<i> The Current Situation.
+</I>&gt;<i> Currently I am biting the bullet and I am developing the site locally, and
+</I>&gt;<i> then submitting my patches to svn and after the patches have been committed
+</I>&gt;<i> I ssh into the server (vulab.yorku.ca) and checkout the latest from the svn.
+</I>&gt;<i> This works but like I stated in My Preference, I enjoy seeing my code on the
+</I>&gt;<i> final server setup asap.
+</I>&gt;<i>
+</I>&gt;<i> The Solution(s)?
+</I>&gt;<i> I am curious as to how you other fluid'ers are developing and what your
+</I>&gt;<i> workflow is. Be as details or straight forward as possible. I am new to
+</I>&gt;<i> working within a svn workflow so I feel like I am missing something.
+</I>&gt;<i>
+</I>&gt;<i> Thanks!
+</I>&gt;<i> - Blake
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>
+
+
+-- 
+Start by doing what's necessary;
+then do what's possible;
+and suddenly you are doing the impossible.
+-- Saint Francis of Assisi
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="003423.html">Whats Your Development Env. ?
+</A></li>
+	<LI>Next message: <A HREF="003461.html">Whats Your Development Env. ?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3425">[ date ]</a>
+              <a href="thread.html#3425">[ thread ]</a>
+              <a href="subject.html#3425">[ subject ]</a>
+              <a href="author.html#3425">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

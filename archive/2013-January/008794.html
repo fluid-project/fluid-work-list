@@ -1,0 +1,210 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> [Architecture] Doubts about gpii architecture - Fluid.js
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BArchitecture%5D%20Doubts%20about%20gpii%20architecture%20-%20Fluid.js&In-Reply-To=%3C510AD705.8050407%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008793.html">
+   
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>[Architecture] Doubts about gpii architecture - Fluid.js</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BArchitecture%5D%20Doubts%20about%20gpii%20architecture%20-%20Fluid.js&In-Reply-To=%3C510AD705.8050407%40colorado.edu%3E"
+       TITLE="[Architecture] Doubts about gpii architecture - Fluid.js">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Thu Jan 31 15:41:41 EST 2013</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008793.html">Progressive Enhancement in the framework
+</A></li>
+        
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8794">[ date ]</a>
+              <a href="thread.html#8794">[ thread ]</a>
+              <a href="subject.html#8794">[ subject ]</a>
+              <a href="author.html#8794">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi, Guillem! Thanks for these insightful questions, they are very welcome and show that you have been 
+looking at the framework in some detail. I'll give a first pass at answers to start with, and then direct to 
+some community resources (I've cross-posted this reply to the main discussion list for Fluid work, 
+&quot;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>&quot;).
+
+1. This is as a result of a framework deficiency/bug which doesn't allow the resolution of demands blocks to 
+react to context names which are higher in the grade hierarchy. It is described on this JIRA -
+<A HREF="http://issues.fluidproject.org/browse/FLUID-4636">http://issues.fluidproject.org/browse/FLUID-4636</A>
+In fact we were discussing this precise bug yesterday, as Yura brought it up at our community meeting (2.30 
+EST, to which all are welcome) with the Fluid group. It is certainly an annoyance, since in many cases one 
+wants to resolve onto a component purely on the basis that it is a &quot;data source&quot; rather than having to be 
+aware of which precise derived class (grade) it is of. This is one of the many bugs that will be resolved as 
+part of a big framework work package which is underway - the core branch is named after
+<A HREF="http://issues.fluidproject.org/browse/FLUID-4330">http://issues.fluidproject.org/browse/FLUID-4330</A> but it will also resolve FLUID-4392, FLUID-4636 and 
+numerous other issues.
+
+You can track work underway in the branch at <A HREF="https://github.com/amb26/infusion/tree/FLUID-4330">https://github.com/amb26/infusion/tree/FLUID-4330</A> - we expect 
+this will be merged into Infusion before the end of February and into GPII shortly thereafter.
+
+2. resolveEnvironment and withEnvironment are functions with a somewhat awkward status within the framework. 
+In older framework revisions, they were the only way to achieve certain effects, and although we prefer 
+other schemes these days, there is enough old code around in related projects that we can't get rid of them 
+very soon. They will not be disappearing for at least several months even though their use is highlighted as 
+deprecated. Their use these days has mostly been for constructing integration environments for the purpose 
+of testing - for this use case it will be preferable to use the scheme in the new testing framework
+<A HREF="http://issues.fluidproject.org/browse/FLUID-4850">http://issues.fluidproject.org/browse/FLUID-4850</A>
+This has already been merged into Infusion master, and a node.js compatible version of it appears in the 
+branch at <A HREF="https://github.com/amb26/universal/tree/GPII-77">https://github.com/amb26/universal/tree/GPII-77</A> - this will be merged into the GPII master soon 
+after we managed to finish work for the 0.1 release which is leading to code freeze.
+
+3. Debugging complex component trees is another issue to which we've devoted a few Fluid community meetings, 
+as well as the next one on Feb 6th. The demands block format is designed to be very easy for a tool chain to 
+read, but right now the only tools remain human eyeballs :)
+
+The main preferences server is at
+<A HREF="https://github.com/GPII/universal/blob/master/gpii/node_modules/preferencesServer/src/preferencesServer.js">https://github.com/GPII/universal/blob/master/gpii/node_modules/preferencesServer/src/preferencesServer.js</A>
+
+It's indeed a little confusing as laid out, but given there are so many options for deploying the different 
+GPII components, all of the crucial information needs to be pushed out into configuration - for example, the 
+server may or may not be running on the same server as the other GPII components, or even running on the 
+local device.
+
+In this case the configurations we support are held in the &quot;configs&quot; directory at the base - for example, 
+this is the standard configuration used in the development case:
+
+<A HREF="https://github.com/GPII/universal/blob/master/gpii/configs/fm.ps.sr.dr.mm.os.development.json">https://github.com/GPII/universal/blob/master/gpii/configs/fm.ps.sr.dr.mm.os.development.json</A>
+
+This then refers us to this preferences server configuration:
+
+<A HREF="https://github.com/GPII/universal/blob/master/gpii/node_modules/preferencesServer/configs/development.json">https://github.com/GPII/universal/blob/master/gpii/node_modules/preferencesServer/configs/development.json</A>
+
+This reveals that the preferences server is operated by the standard gpii &quot;URL dataSource&quot; - pointing in 
+this case at the filesystem. So in this case the &quot;userGet&quot; request resolves onto the following definition 
+for &quot;gpii.dataSource.get&quot;
+<A HREF="https://github.com/GPII/universal/blob/master/gpii/node_modules/gpiiFramework/dataSource.js#L292">https://github.com/GPII/universal/blob/master/gpii/node_modules/gpiiFramework/dataSource.js#L292</A>
+
+which in turn is finally handled by the gpii.dataSource.URL.handle method below on line 323.
+
+We hope to soon have better tooling that will aid the developer and user when browsing the framework 
+dependencies in cases just as this.
+
+
+In general since you are asking questions at such a level of detail, it would be great to have you in closer 
+contact with the team, and you are very welcome in particular to hang out at our IRC channels fluid-work and 
+or fluid-tech -
+<A HREF="http://wiki.fluidproject.org/display/fluid/IRC+Channel">http://wiki.fluidproject.org/display/fluid/IRC+Channel</A>
+
+There is usually somebody around at most times to chat with who will be happy to talk about such questions 
+and give you answers much more quickly.
+
+In general other Fluid resources which are useful for describing the issues you are looking at are -
+
+<A HREF="http://wiki.fluidproject.org/display/docs/Demand+Resolution">http://wiki.fluidproject.org/display/docs/Demand+Resolution</A>
+
+and
+
+<A HREF="http://wiki.fluidproject.org/display/fluid/The+IoC+Testing+Framework">http://wiki.fluidproject.org/display/fluid/The+IoC+Testing+Framework</A>
+
+Thanks, Guillem, and feel welcome to ask more questions/for clarification - sorry for the late reply
+
+Cheers,
+Antranig
+
+On 30/01/2013 02:01, Guillem Serra Autonell wrote:
+&gt;<i> Dear All,
+</I>&gt;<i>
+</I>&gt;<i> I've joined recently Barcelona Digital as the leader of AIL (Active Independent Living) department,
+</I>&gt;<i> responsible of Cloud4All related projects among others. Specifically, in Cloud4All we are working on WP103,
+</I>&gt;<i> WP302 and WP303.
+</I>&gt;<i>
+</I>&gt;<i> Regarding WP103 we are thinking in developing an architecture where the context data is pushed from the
+</I>&gt;<i> device to the plattform, uses predefined rules and modifies at realtime the user-profile to adapt to the
+</I>&gt;<i> device context. Now we are gathering the requeriments, one of our options is using the same gpii
+</I>&gt;<i> (nodejs+fluidjs) to develop it.
+</I>&gt;<i>
+</I>&gt;<i> At this moment we are analysing gpii and fluidjs and some doubts have arisen. I would appreciate a lot some
+</I>&gt;<i> help.
+</I>&gt;<i>
+</I>&gt;<i> Questions:
+</I>&gt;<i>
+</I>&gt;<i> 1.- Why sometimes you define a &quot;nickname&quot; in addition to defaults(&quot;nickname&quot;,..)? (for example in app.js)
+</I>&gt;<i>
+</I>&gt;<i> 2.- Are resolveEnvironment and withEnvironment deprecated? Is there a newer version of gpii? When will it be
+</I>&gt;<i> merged to master?
+</I>&gt;<i>
+</I>&gt;<i> 3.- Debugging gpii using:
+</I>&gt;<i>   node --debug-brk gpii/node_modules/gpiiFramework/init.js gpii/node_modules/flowManager/configs/
+</I>&gt;<i>
+</I>&gt;<i> I am trying to understand all the workflow between different components. I am lost when the application
+</I>&gt;<i> access to userGet in preferencesServer after &quot;gpii.dataSource.URL.handle.url&quot;. I try to find the
+</I>&gt;<i> &quot;userSource.get&quot; method in &quot;userGet.js&quot; and where is the actual method and where it's defined but I am quite
+</I>&gt;<i> confused at this point.
+</I>&gt;<i>
+</I>&gt;<i> Sorry for the newbie questions.
+</I>&gt;<i>
+</I>&gt;<i> --
+</I>&gt;<i> *GUILLEM SERRA AUTONELL
+</I>&gt;<i>
+</I>&gt;<i> **Manager**
+</I>&gt;<i> R&amp;D Health
+</I>&gt;<i>
+</I>&gt;<i> BARCELONA DIGITAL TECHNOLOGY CENTRE
+</I>&gt;<i> **www.bdigital.org &lt;<A HREF="http://www.bdigital.org/">http://www.bdigital.org/</A>&gt;*
+</I>&gt;<i> 	*Phone**.*+34 93 553 45 40  Ext. *2224**
+</I>&gt;<i> M.*636 45 04 41*
+</I>&gt;<i> **TW:*@norbak*
+</I>&gt;<i> *<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">gserra at bdigital.org</A> &lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">gserra at bdigital.org</A>&gt;
+</I>&gt;<i> &lt;<A HREF="http://twitter.com/bdigital">http://twitter.com/bdigital</A>&gt; 	&lt;<A HREF="http://www.linkedin.com/groups?gid=3755107&amp;trk=hb_side_g">http://www.linkedin.com/groups?gid=3755107&amp;trk=hb_side_g</A>&gt;
+</I>&gt;<i> &lt;<A HREF="http://www.youtube.com/user/BarcelonaDigital?feature=mhum">http://www.youtube.com/user/BarcelonaDigital?feature=mhum</A>&gt; 	&lt;<A HREF="http://www.flickr.com/photos/barcelonadigital/">http://www.flickr.com/photos/barcelonadigital/</A>&gt;
+</I>&gt;<i>
+</I>&gt;<i> &lt;<A HREF="http://www.bdigital.org/">http://www.bdigital.org/</A>&gt; 	&lt;<A HREF="http://www.acc10.cat/tecnio">http://www.acc10.cat/tecnio</A>&gt; 	
+</I>&gt;<i> *In Barcelona
+</I>&gt;<i> (headquarters):*
+</I>&gt;<i> Media-TIC building.
+</I>&gt;<i> C/ Roc Boronat 117, 5th floor
+</I>&gt;<i> 08018 Barcelona (Spain)
+</I>&gt;<i> Phone(+34) 93 553 45 40
+</I>&gt;<i> Fax (+34) 93 553 45 41	*In Lleida:*
+</I>&gt;<i> Scientific and Technological Agro-food Park.
+</I>&gt;<i> Gardeny Park.
+</I>&gt;<i> ICT building, ground floor
+</I>&gt;<i> 25071 Lleida (Spain)
+</I>&gt;<i> Phone(+34) 973 19 36 60	*In Girona:*
+</I>&gt;<i> Scientific and Technological
+</I>&gt;<i> Park of Girona University.
+</I>&gt;<i> Narc&#237;s Monturiol building.
+</I>&gt;<i> C/ Emili Grahit, 91
+</I>&gt;<i> 17003 Girona (Spain)
+</I>&gt;<i> Phone(+34) 972 41 64 78
+</I>&gt;<i>
+</I>
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008793.html">Progressive Enhancement in the framework
+</A></li>
+	
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8794">[ date ]</a>
+              <a href="thread.html#8794">[ thread ]</a>
+              <a href="subject.html#8794">[ subject ]</a>
+              <a href="author.html#8794">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

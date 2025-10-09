@@ -1,0 +1,197 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Using jqMock to test AJAX calls
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Using%20jqMock%20to%20test%20AJAX%20calls&In-Reply-To=%3C48D5EF85-8AD8-4743-A497-9FFC86F24BA4%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="004975.html">
+   <LINK REL="Next"  HREF="004984.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Using jqMock to test AJAX calls</H1>
+    <B>Anastasia Cheetham</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Using%20jqMock%20to%20test%20AJAX%20calls&In-Reply-To=%3C48D5EF85-8AD8-4743-A497-9FFC86F24BA4%40utoronto.ca%3E"
+       TITLE="Using jqMock to test AJAX calls">a.cheetham at utoronto.ca
+       </A><BR>
+    <I>Thu Jul 30 17:47:36 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="004975.html">HTML accessibility best practices?
+</A></li>
+        <LI>Next message: <A HREF="004984.html">Using jqMock to test AJAX calls
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4976">[ date ]</a>
+              <a href="thread.html#4976">[ thread ]</a>
+              <a href="subject.html#4976">[ subject ]</a>
+              <a href="author.html#4976">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>
+Unit testing AJAX calls is troublesome, because an AJAX call is  
+typically used to communicate with a server, and when unit testing,  
+you usually don't usually have a server to test against.
+
+jqMock (<A HREF="http://jqmock.googlecode.com/svn/trunk/docs/userguide.html">http://jqmock.googlecode.com/svn/trunk/docs/userguide.html</A> )  
+is a jqUnit-based testing framework that can help with this. I have  
+started to use it a little bit in CollectionSpace, and thought I'd  
+share what I've learned so far, in case it helps anyone.
+
+How can jqMock help with AJAX testing?
+--------------------------------------
+
+jqMock can be used to intercept calls to a function that is out of  
+your control, and verify that you sent it the expected parameters. So  
+you can use it to intercept calls to jQuery.ajax(), for example, and  
+at the very least verify that your code constructed the options block  
+properly. You don't have much control over what the server does with  
+your request, so really, this is about all you can test anyway.
+
+
+How do I add jqMock to the testing framework?
+---------------------------------------------
+
+jqMock was written to work with the version of jqUnit that is in the  
+Google repository. The version we have in Infusion has changed, so I  
+did have to add one extension to our jqUnit to make it work: jqMock  
+calls jqUnit's &quot;ok()&quot; function, which calls qUnit's &quot;ok()&quot;, and which  
+we removed from jqUnit. When I added it back, all was fine. (NOTE: I  
+made this mod in CollectionSpace, not in Fluid's trunk.)
+
+The documentation for jqMock suggests calling jqMock.addShortcut(),  
+but I couldn't get that to work. That simply meant that instead of  
+using  'is' and 'expect', you have to use 'jqMock.is' and  
+'jqMock.expect'
+
+
+How do I set up a test for an ajax call using jqMock?
+-----------------------------------------------------
+
+There are 5 basic steps to this process:
+1) Create the mock object for the ajax call
+2) Set your expectations
+3) Execute your tests
+4) Verify that the expectations were met
+5) Release the ajax interception
+
+1) Create the mock object for the ajax call:
+
+    var ajaxMock = new jqMock.Mock(jQuery, &quot;ajax&quot;);  // will intercept  
+calls to the &quot;ajax&quot; function of jQuery
+
+2) Set your expectations:
+
+    ajaxMock.modify().args(&lt;object matching what you expect the  
+arguments to the ajax call to be&gt;);
+
+3) Execute your tests:
+
+    Obviously, this depends on your code. In CollectionSpace, I'm  
+testing the DataContext's update call, which builds up the parameters  
+to an ajax call, so it looks like this:
+
+     testContext.update(modelPath);
+
+4) Verify that the expectations were met:
+
+     ajaxMock.verify();
+
+5) Release the ajax interception:
+
+     ajaxMock.restore();   // this prevents your mock object from  
+intercepting any more ajax calls
+
+
+Notes
+-----
+
+1) You can set up multiple expectations on a single mock object,  
+roughly corresponding to multiple test calls. So in CollectionSpace,  
+if I want to test my update() function with different model paths, I  
+might have something like this:
+
+     ajaxMock.modify().args(expectedParams_1);
+     ajaxMock.modify().args(expectedParams_2);
+     ajaxMock.modify().args(expectedParams_3);
+     testContest.update(testModelPath_1);
+     testContest.update(testModelPath_2);
+     testContest.update(testModelPath_3);
+     ajaxMock.verify();
+
+Note that there is only one verify() regardless of the number of  
+expectations. In the results, this will be treated as one test, with  
+multiple sub-results.
+
+2) Event handlers
+
+I haven't figured out how to verify functions (if you even can), so  
+the 'success' and 'error' options to the ajax call are troublesome.  
+For now, you can verify a subset of the fields in an object using  
+something called &quot;is.objectThatIncludes()&quot; in your expectation. You  
+can use this to verify the subset of object fields that *can* be  
+verified, for example:
+
+     var expectedParams = {
+         url: theTestUrlIExpectMyAppToCreate,
+         type: &quot;GET&quot;,
+         dataType: &quot;json&quot;,
+         data: JSON.stringify(myTestData)
+     }
+      
+ajaxMock.modify().args(jqMock.is.objectThatIncludes(expectedParams));
+
+This will check the four fields I specified against the actual options  
+block, but ignore the rest.
+
+3) Results display:
+
+- A failure report shows the expected value, but doesn't include the  
+*actual* wrong value, which makes diagnosing the error harder. I've  
+filed an issue requesting this enhancement with the project.
+
+- In FF3 on Mac OS X at least, there is a bug in the display of the  
+failure report that makes it difficult to read, but it's still  
+possible. I've filed an issue with the project about this.
+
+
+
+I hope this all makes some sense. Please, if you do try to use jqMock  
+and this doesn't make sense, just ask.
+
+-- 
+Anastasia Cheetham                   <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">a.cheetham at utoronto.ca</A>
+Software Designer, Fluid Project    <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+Adaptive Technology Resource Centre / University of Toronto
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="004975.html">HTML accessibility best practices?
+</A></li>
+	<LI>Next message: <A HREF="004984.html">Using jqMock to test AJAX calls
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4976">[ date ]</a>
+              <a href="thread.html#4976">[ thread ]</a>
+              <a href="subject.html#4976">[ subject ]</a>
+              <a href="author.html#4976">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

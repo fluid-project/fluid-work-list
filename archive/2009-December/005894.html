@@ -1,0 +1,166 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> enhancing screen reader ux of inline edit
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20enhancing%20screen%20reader%20ux%20of%20inline%20edit&In-Reply-To=%3Cfa55c07a0912081851w4cee5439hf74d2a227df5f6a0%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005848.html">
+   <LINK REL="Next"  HREF="005898.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>enhancing screen reader ux of inline edit</H1>
+    <B>Alison Benjamin</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20enhancing%20screen%20reader%20ux%20of%20inline%20edit&In-Reply-To=%3Cfa55c07a0912081851w4cee5439hf74d2a227df5f6a0%40mail.gmail.com%3E"
+       TITLE="enhancing screen reader ux of inline edit">alison.benjamin at gmail.com
+       </A><BR>
+    <I>Wed Dec  9 02:51:17 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005848.html">enhancing screen reader ux of inline edit
+</A></li>
+        <LI>Next message: <A HREF="005898.html">enhancing screen reader ux of inline edit
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5894">[ date ]</a>
+              <a href="thread.html#5894">[ thread ]</a>
+              <a href="subject.html#5894">[ subject ]</a>
+              <a href="author.html#5894">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Good evening,
+
+I did a quick walkthrough of the inline edit demo with a Jaws user. Because
+of peripheral incompatibility - we needed to test on my computer as I have
+the appropriate version of JAWS and the user's keyboard couldn't hookup to
+my laptop - we skipped doing a more formal usability test.  However, we
+played around with the component together and I learned something about
+Inline Edit behavior I missed before:
+
+FF3
+- after an edit is saved, &quot;undo&quot; is read
+- but the specific edit a user has made, along with the sentence it is
+embedded in, is not read back to the user - what is being undone?
+- using the arrow keys, it is possible to go back and read the sentence
+where the edit was made
+- but, JAWS will not read  the newly saved edit (although visually it's
+clear the edit is saved).
+
+IE8
+- after an edit is saved, the original editable text is read (not the edit
+made); &quot;undo&quot; isn't read (maybe a IE/live region issue).
+- using the arrows can get JAWS to read the change made
+- going back into edit mode works
+- after the edit is saved, once more, the original text that was there when
+the page is loaded is read, and &quot;undo&quot; isn't read
+- but using the arrows can get JAWS to read the latest change made.
+
+I think some of this oddness can be attributed to a JAWS buffer problem,
+which must be manually refreshed. Justin has also suggested experimenting
+more with live regions.  Please feel free to try and replicate this
+behaviour or give me suggestions for directions to go next.
+
+I created this ticket which has a small patch, based on some suggestions
+from the user:
+<A HREF="http://issues.fluidproject.org/browse/FLUID-3421">http://issues.fluidproject.org/browse/FLUID-3421</A>
+
+Thanks,
+Alison B
+
+On Wed, Dec 2, 2009 at 9:22 AM, Justin Obara &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">obara.justin at gmail.com</A>&gt; wrote:
+
+&gt;<i> Thanks for all the work on this Alison, and I think you have it all
+</I>&gt;<i> covered.
+</I>&gt;<i>
+</I>&gt;<i> - Justin
+</I>&gt;<i> On 2009-12-01, at 4:04 PM, Alison Benjamin wrote:
+</I>&gt;<i>
+</I>&gt;<i> &gt; Hello
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; A little bit of background, I have flip-flopped a bit over what ARIA role
+</I>&gt;<i> an inline edit should have. ARIA role of button for the inline edit is
+</I>&gt;<i> actually best... because having the view and edit mode be the same makes the
+</I>&gt;<i> screen reader suggest that you can edit in view mode (when you can't).
+</I>&gt;<i> Anyway, Laurie and I must have missed this problem when I suggested the role
+</I>&gt;<i> being a textbox.  Thanks Justin for pointing this out! Now that's settled,
+</I>&gt;<i> so
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; -following the advice of dojo, I added a title=&quot;editable button&quot; to the
+</I>&gt;<i> class that contains the inline edit selector
+</I>&gt;<i> &gt; -worked with two different JAWS configurations to test
+</I>&gt;<i> &gt;     Config manager &gt; set options &gt; HTML options &gt; links: &quot;use title&quot; and
+</I>&gt;<i> ...&gt; links: &quot;use screen text&quot;
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; Results:
+</I>&gt;<i> &gt; - FF3 reads titles, IE8 does not (??)
+</I>&gt;<i> &gt; - NVDA &amp; FF3 reads titles.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; details:
+</I>&gt;<i> &gt; FF3/JAWS 10
+</I>&gt;<i> &gt; -Navigating with arrow keys, user hears:
+</I>&gt;<i> &gt; &quot;Blockquote. The quick brown fox jumped over the lazy dogs [BUTTON] and
+</I>&gt;<i> then dot dot dot. &quot;
+</I>&gt;<i> &gt; - tabbing and shift tabbing to the inline edit reads the title I give,
+</I>&gt;<i> &quot;editable button&quot;
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; IE8/JAWS 10
+</I>&gt;<i> &gt; -Navigating with arrow keys, user hears:
+</I>&gt;<i> &gt; &quot;Blockquote. The quick brown fox jumped over the lazy dogs [BUTTON] and
+</I>&gt;<i> then dot dot dot.
+</I>&gt;<i> &gt; - shift tabbing and tabbing to inline edit reads &quot;over the lazy dogs
+</I>&gt;<i> [BUTTON]&quot;.&quot; i.e.: regardless of JAWS' configuration, the title added is not
+</I>&gt;<i> read. ???
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; Next steps:
+</I>&gt;<i> &gt; - user testing
+</I>&gt;<i> &gt; - enhance Fluid's inline edit demos with titles so they're UX test-ready
+</I>&gt;<i> &amp; close FLUID-2652.
+</I>&gt;<i> &gt; - What is a meaningful title attribute for an inline edit? Some
+</I>&gt;<i> possibilities: &quot;Editable button&quot;. &quot;Editable text&quot;. I'll be asking this to
+</I>&gt;<i> the testers.
+</I>&gt;<i> &gt; - update API so end users account for need for titles?
+</I>&gt;<i> &gt; - graceful degredation for browsers/ATs that don't support ARIA?
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; Any other suggestions or issues? Justin did I miss anything?
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; Thanks,
+</I>&gt;<i> &gt; Alison
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; _______________________________________________________
+</I>&gt;<i> &gt; fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> &gt; To unsubscribe, change settings or access archives,
+</I>&gt;<i> &gt; see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20091208/146e242b/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20091208/146e242b/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005848.html">enhancing screen reader ux of inline edit
+</A></li>
+	<LI>Next message: <A HREF="005898.html">enhancing screen reader ux of inline edit
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5894">[ date ]</a>
+              <a href="thread.html#5894">[ thread ]</a>
+              <a href="subject.html#5894">[ subject ]</a>
+              <a href="author.html#5894">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

@@ -1,0 +1,110 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> FLUID-4174-ii - Options chewing for Uploader backwards compatibility
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-4174-ii%20-%20Options%20chewing%20for%20Uploader%20backwards%20compatibility&In-Reply-To=%3C4DC779DB.4080404%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007910.html">
+   <LINK REL="Next"  HREF="007912.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>FLUID-4174-ii - Options chewing for Uploader backwards compatibility</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-4174-ii%20-%20Options%20chewing%20for%20Uploader%20backwards%20compatibility&In-Reply-To=%3C4DC779DB.4080404%40colorado.edu%3E"
+       TITLE="FLUID-4174-ii - Options chewing for Uploader backwards compatibility">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Mon May  9 05:21:31 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007910.html">New UI Options test page
+</A></li>
+        <LI>Next message: <A HREF="007912.html">Refactoring Engage's Screen Navigator
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7911">[ date ]</a>
+              <a href="thread.html#7911">[ thread ]</a>
+              <a href="subject.html#7911">[ subject ]</a>
+              <a href="author.html#7911">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Colin,
+I tried out your options chewing branch... one way of looking at the issue is that the IoC configuration to 
+designate the chewing in the IoC-driven case isn't the official one - as in the ModelTransformation tests, 
+the &quot;official method&quot; is to issue a demands block against the &quot;nearly fictitious function&quot; 
+&quot;fluid.transformOptions&quot; - if you change your demands block at line 88 in UploaderCompatibility to the following
+
+     fluid.demands(&quot;fluid.transformOptions&quot;, [&quot;fluid.uploaderImpl&quot;, &quot;fluid.uploader.fluid_1_2&quot;], {
+         options: {
+             transformer: &quot;fluid.model.transformWithRules&quot;,
+             config: fluid.compat.fluid_1_2.uploader.optionsRules
+         }
+     });
+
+the tests will then work.
+
+I'm trying to reconstruct my line of reasoning when I decided on this method... the general idea was that 
+since options transformation needed to APPLY to parts, and not all, of the pre-merged options stack, it 
+can't be possible to specify the transformation record as a result of options which are only to be found 
+AFTER merging has finished. In the non-IoC driven case we get away with looking at the user's literal 
+options instead, but when delivering these via demands blocks was can't find them reliably.
+
+The other issue with the mergePolicy is that mergePolicies are ONLY honoured when found in fluid.defaults - 
+by a similar line of argument, if they were only discovered &quot;later&quot; during options merging and resolution of 
+demands blocks, it would be too late to apply them.
+
+
+
+
+That said, &quot;there doesn't seem any really great reason why something like what you wrote shouldn't work&quot;, 
+and in trying to trace it through, I found various other things that looked like bugs in the IoC system, in 
+particular oddities with interacting with the &quot;alias&quot; construction and resolving the &quot;options&quot; fields. So I 
+have checked into my branch <A HREF="https://github.com/amb26/infusion/tree/FLUID-4174-ii">https://github.com/amb26/infusion/tree/FLUID-4174-ii</A> a partially fixed version 
+of IoC so that at least the following demands block will work:
+
+     fluid.demands(&quot;fluid.uploader&quot;, &quot;fluid.uploader.fluid_1_2&quot;, {
+         mergeOptions: {
+             transformOptions: {
+                 transformer: &quot;fluid.model.transformWithRules&quot;,
+                 config: fluid.compat.fluid_1_2.uploader.optionsRules
+             }
+         }
+     });
+
+Due to some oddity with the &quot;alias&quot; system it is currently necessary to use &quot;mergeOptions&quot; rather than plain 
+&quot;options&quot;. If you think it's worth carrying on with this I can try to fix up the impl further. I also 
+rewrote the tests a bit so the labelling is clearer.
+
+
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007910.html">New UI Options test page
+</A></li>
+	<LI>Next message: <A HREF="007912.html">Refactoring Engage's Screen Navigator
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7911">[ date ]</a>
+              <a href="thread.html#7911">[ thread ]</a>
+              <a href="subject.html#7911">[ subject ]</a>
+              <a href="author.html#7911">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

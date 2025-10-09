@@ -1,0 +1,150 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Data model for personal collections - ENGAGE-162
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Data%20model%20for%20personal%20collections%20-%20ENGAGE-162&In-Reply-To=%3C4B0BE35B.7010400%40asteasolutions.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005788.html">
+   <LINK REL="Next"  HREF="005779.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Data model for personal collections - ENGAGE-162</H1>
+    <B>Svetoslav Nedkov</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Data%20model%20for%20personal%20collections%20-%20ENGAGE-162&In-Reply-To=%3C4B0BE35B.7010400%40asteasolutions.com%3E"
+       TITLE="Data model for personal collections - ENGAGE-162">snedkov at asteasolutions.com
+       </A><BR>
+    <I>Tue Nov 24 13:44:59 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005788.html">DIA Wireframes: Iteration 04 Design Review
+</A></li>
+        <LI>Next message: <A HREF="005779.html">Fwd: Data model for personal collections - ENGAGE-162
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5778">[ date ]</a>
+              <a href="thread.html#5778">[ thread ]</a>
+              <a href="subject.html#5778">[ subject ]</a>
+              <a href="author.html#5778">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>
+Hello Colin and Justin,
+
+I'm taking a step further in developing My Collections view by isolating 
+the information about user collections in a new database on my machine. 
+My idea is that the user information needs to be centralized in some 
+way, but as we spoke Justin there might be a better solution.
+
+Here is an example of the simple &quot;schema&quot; I've come with so far:
+
+{
+   &quot;type&quot;: &quot;User Collection&quot;,
+   &quot;collection&quot;: {
+       &quot;artefacts&quot;: [
+           {
+               &quot;museum&quot;: &quot;mmi&quot;,
+               &quot;_id&quot;: &quot;04878166b320666ecd5186a6492fcadd&quot;
+           },
+           {
+               &quot;museum&quot;: &quot;mmi&quot;,
+               &quot;_id&quot;: &quot;0664dd085f0f72d4f71bde8594ac2aa5&quot;
+           },
+           {
+               &quot;museum&quot;: &quot;mccord&quot;,
+               &quot;_id&quot;: &quot;4a318108713f7918c5cc45f9a1ba4d61&quot;
+           },
+           {
+               &quot;museum&quot;: &quot;mmi&quot;,
+               &quot;_id&quot;: &quot;07a23f144336549c3278d8c8bf4b9c81&quot;
+           },
+           {
+               &quot;museum&quot;: &quot;mccord&quot;,
+               &quot;_id&quot;: &quot;7287e417c2521ae758e2779b25393ee8&quot;
+           },
+           {
+               &quot;museum&quot;: &quot;mccord&quot;,
+               &quot;_id&quot;: &quot;725c85cb7297abbc4955148d15c908ef&quot;
+           }
+       ]
+   },
+   &quot;userid&quot;: 0
+}
+
+{
+   &quot;type&quot;: &quot;User Collection&quot;,
+   &quot;userid&quot;: 1,
+   &quot;collection&quot;: {
+       &quot;artefacts&quot;: [
+           {
+               &quot;museum&quot;: &quot;mccord&quot;,
+               &quot;_id&quot;: &quot;7b465156683c369d32bc1f270654f0f6&quot;
+           },
+           {
+               &quot;museum&quot;: &quot;mmi&quot;,
+               &quot;_id&quot;: &quot;0435739b589f35f07f2fa28a304f826e&quot;
+           },
+           {
+               &quot;museum&quot;: &quot;mccord&quot;,
+               &quot;_id&quot;: &quot;34a4a33a08136f6a5b9c2f30a9c6b414&quot;
+           },
+           {
+               &quot;museum&quot;: &quot;mccord&quot;,
+               &quot;_id&quot;: &quot;a6bc1bc2aee6cc620b3ab09756033762&quot;
+           },
+           {
+               &quot;museum&quot;: &quot;mmi&quot;,
+               &quot;_id&quot;: &quot;04878166b320666ecd5186a6492fcadd&quot;
+           }
+       ]
+   }
+}
+
+
+
+What I plan to do with this data is query it with something like - 
+<A HREF="http://localhost:5984/users/_fti/lucene/by_user_collection?include_docs=true&amp;q=type:">http://localhost:5984/users/_fti/lucene/by_user_collection?include_docs=true&amp;q=type:</A>&quot;User 
+Collection&quot; userid:0.
+Then the resulting rows need to be grouped by database they refer to and 
+another query should be issued to obtain the artifact data. Last the 
+artifact data needs to be merged and returned. Some limit as to how many 
+artifacts are returned by the first query can be imposed too.
+
+Those are my thoughts so far. Please tell me what you think. Any 
+suggestions are welcome.
+
+
+Regards,
+
+Svetoslav
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005788.html">DIA Wireframes: Iteration 04 Design Review
+</A></li>
+	<LI>Next message: <A HREF="005779.html">Fwd: Data model for personal collections - ENGAGE-162
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5778">[ date ]</a>
+              <a href="thread.html#5778">[ thread ]</a>
+              <a href="subject.html#5778">[ subject ]</a>
+              <a href="author.html#5778">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

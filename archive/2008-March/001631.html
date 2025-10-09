@@ -1,0 +1,145 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Slow Resources rendering time in 2-5-x
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Slow%20Resources%20rendering%20time%20in%202-5-x&In-Reply-To=%3CABCEEB96-05E1-46DD-928E-6C9C3C54CDEC%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="001628.html">
+   <LINK REL="Next"  HREF="001625.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Slow Resources rendering time in 2-5-x</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Slow%20Resources%20rendering%20time%20in%202-5-x&In-Reply-To=%3CABCEEB96-05E1-46DD-928E-6C9C3C54CDEC%40utoronto.ca%3E"
+       TITLE="Slow Resources rendering time in 2-5-x">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Mon Mar 31 01:45:10 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="001628.html">Slow Resources rendering time in 2-5-x
+</A></li>
+        <LI>Next message: <A HREF="001625.html">Image Gallery phase 2 now relocated
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#1631">[ date ]</a>
+              <a href="thread.html#1631">[ thread ]</a>
+              <a href="subject.html#1631">[ subject ]</a>
+              <a href="author.html#1631">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi all,
+
+Sorry for the delay in responding. I've been really sick with the flu  
+for the past several days...
+
+On 27-Mar-08, at 2:09 PM, Clay Fenlason wrote:
+&gt;&gt;<i> Are the dojo/dijit buttons a dead-end or can they be improved?
+</I>&gt;<i>
+</I>&gt;<i> I don't know, but perhaps a JS maven on the Fluid lists might have
+</I>&gt;<i> some suggestions.  Colin or Eli?  Client-side caching of some sort?
+</I>
+A quick profiling with Firebug does show an *awful* lot of cycles  
+being sunk into the Dojo rendering process. My first suggestion is to  
+upgrade to Dojo 1.1. I know they did a lot of performance tweaking for  
+1.0 and beyond. It's likely a trivial upgrade, and worth a shot as a  
+quick fix.
+
+As for Dijit's long-term prospects for improvement, that's an  
+difficult question. It's a great toolkit, and I have colleagues who  
+have invested a lot of hard work and diligence in making it the first  
+accessible DHTML toolkit. But I'll be honest in saying that it can be  
+very heavyweight. One of the reasons it can be slow is that It always  
+imposes a significant amount of client-side template rendering, even  
+for simple cases where the server could have easily produced a fully- 
+baked DOM for the widget.
+
+Indeed, this is one of the reasons I've encouraged markup over JSON in  
+many circumstances. It's faster and it has the potential to degrade  
+gracefully.
+
+If the Dojo 1.1 version doesn't improve the performance problems, I'd  
+suggest we proceed first by re-evaluating the user interface a little  
+bit. Why are we using custom-built menu widgets in the first place? Is  
+there anything they provide that a standard HTML select drop-drown  
+can't?
+
+If we want to stick with a custom DHTML widget instead of a standard  
+form element, I'd be willing to help roll a simple alternative to the  
+Dijit drop-down button. Fluid's recent work on jQuery accessibility  
+plugins will be pretty useful for this. Here's a simple sketch of what  
+I'm thinking:
+
+Some decently semantic, Velocity-rendered markup for the drop-down:
+
+&lt;span id=&quot;drop-down-button&quot;&gt;
+	&lt;a href=&quot;#&quot;&gt;Add...&lt;/a&gt;
+	&lt;ol id=&quot;menuItems&quot; class=&quot;closed&quot;&gt;
+		&lt;li&gt;&lt;a href=&quot;...&quot;&gt;Upload Files&lt;/a&gt;&lt;/li&gt;
+		&lt;li&gt;&lt;a href=&quot;...&quot;&gt;Create Folders&lt;/a&gt;&lt;/li&gt;
+		&lt;li&gt;&lt;a href=&quot;...&quot;&gt;Add Web Links (URLs)&lt;/a&gt;&lt;/li&gt;
+		&lt;li&gt;&lt;a href=&quot;...&quot;&gt;Add Citation List&lt;/a&gt;&lt;/li&gt;
+		&lt;li&gt;&lt;a href=&quot;...&quot;&gt;Create HTML Page&lt;/a&gt;&lt;/li&gt;
+		&lt;li&gt;&lt;a href=&quot;...&quot;&gt;Create Text Document&lt;/a&gt;&lt;/li&gt;
+	&lt;/ol&gt;
+&lt;/span&gt;
+
+And some simple JavaScript code using my plugin to make it keyboard  
+navigable:
+
+initComboButton: function (buttonId) {
+	var buttonContainer = $(&quot;#&quot; + buttonId);
+	buttonContainer.tabbable(); // Put the button in the tab order
+	buttonContainer.activatable(activateButton); // Make it activatable  
+with Enter &amp; Space
+	
+	var menuItems = $(&quot;#menuItems &gt; li&quot;, buttonContainer);
+         // Make each menu items selectable with the arrow keys
+	menuItems.selectable(buttonContainer, selectionHandlers());
+	menuItems.activatable(activateOption);
+}
+
+Add some ARIA semantics using the jARIA plugin, and we're pretty much  
+done.
+
+Hope this helps,
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="001628.html">Slow Resources rendering time in 2-5-x
+</A></li>
+	<LI>Next message: <A HREF="001625.html">Image Gallery phase 2 now relocated
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#1631">[ date ]</a>
+              <a href="thread.html#1631">[ thread ]</a>
+              <a href="subject.html#1631">[ subject ]</a>
+              <a href="author.html#1631">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

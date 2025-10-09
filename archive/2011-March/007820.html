@@ -1,0 +1,180 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> jQuery 1.5.1 testing
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20jQuery%201.5.1%20testing&In-Reply-To=%3CAANLkTikvx92GHYdqY1XPy0e_pKe6E1p0u6_eWUuueuRP%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007819.html">
+   <LINK REL="Next"  HREF="007821.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>jQuery 1.5.1 testing</H1>
+    <B>John Kremer</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20jQuery%201.5.1%20testing&In-Reply-To=%3CAANLkTikvx92GHYdqY1XPy0e_pKe6E1p0u6_eWUuueuRP%40mail.gmail.com%3E"
+       TITLE="jQuery 1.5.1 testing">jkkremer at gmail.com
+       </A><BR>
+    <I>Tue Mar 22 13:58:14 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007819.html">jQuery 1.5.1 testing
+</A></li>
+        <LI>Next message: <A HREF="007821.html">Firefox 4 officially released
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7820">[ date ]</a>
+              <a href="thread.html#7820">[ thread ]</a>
+              <a href="subject.html#7820">[ subject ]</a>
+              <a href="author.html#7820">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Antranig,
+
+I will write up those tests and get them up on Friday and will take a look
+at your fix as well.
+
+Appreciate the input!
+
+John
+
+On Tue, Mar 22, 2011 at 3:04 AM, Antranig Basman &lt;
+<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">antranig.basman at colorado.edu</A>&gt; wrote:
+
+&gt;<i> Thanks for looking into these issues, John. Currently our implementation of
+</I>&gt;<i> fluid.value() will not pass these tests either, since it defers to the base
+</I>&gt;<i> jQuery.val() implementation in the case the node does not represent a radio
+</I>&gt;<i> button or a checkbox. However, it will be easy enough to upgrade our
+</I>&gt;<i> implementation of fluid.value() so that it adapts over the failings of the
+</I>&gt;<i> jQuery 1.5.1 implementation. Please could you also expand your test case
+</I>&gt;<i> coverage so that it deals with radio buttons and checkboxes also.
+</I>&gt;<i>
+</I>&gt;<i> I'm dubious about your 3rd test case... &quot;&quot; is a value, even though a falsy
+</I>&gt;<i> one, and the behaviour should be to operate val() as a setter and hence
+</I>&gt;<i> return the jQuery as per the docs, rather than the test_value as your test
+</I>&gt;<i> tests. The only real contract bug in 1.5.1 is the one relating to the
+</I>&gt;<i> handling of &quot;undefined&quot; as far as I can see.
+</I>&gt;<i>
+</I>&gt;<i> I've just &quot;opportunistically&quot; pushed a fix for this issue to Infusion trunk
+</I>&gt;<i> - let me know if this succeeds in letting fluid.value() adapt to all
+</I>&gt;<i> manifestations of this issue.
+</I>&gt;<i>
+</I>&gt;<i> Thanks,
+</I>&gt;<i> Antranig.
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> On 21/03/2011 16:41, John Kremer wrote:
+</I>&gt;<i>
+</I>&gt;&gt;<i> Hey Colin,
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Thanks for the details. I will check them out tomorrow when I get in and
+</I>&gt;&gt;<i> write up and run some more tests to see if that may solve the problem.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> John
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> On Mon, Mar 21, 2011 at 5:51 PM, Colin Clark&lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">colinbdclark at gmail.com</A>&gt;
+</I>&gt;&gt;<i>  wrote:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>  Hi John,
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Thanks for the detective work. There's a function in DataBinding.js,
+</I>&gt;&gt;&gt;<i> fluid.value(), which advertises itself as a &quot;generalization&quot; of
+</I>&gt;&gt;&gt;<i> jQuery.val(). Does it pass your tests? And if so, do you think
+</I>&gt;&gt;&gt;<i> fluid.value()
+</I>&gt;&gt;&gt;<i> is a suitable replacement for jQuery.val() in the places where we're
+</I>&gt;&gt;&gt;<i> currently seeing regressions?
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> If so, maybe can promote it to the core Fluid.js file and just never use
+</I>&gt;&gt;&gt;<i> jQuery.val() again.
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Too bad jQuery broke the contract on val() and filed it &quot;won't fix.&quot; :(
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Colin
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> On 2011-03-21, at 5:27 PM, John Kremer wrote:
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i>  Just wrote a few jQuery 1.5.1 tests for .val():
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i>  var test_value = &quot;abc&quot;;
+</I>&gt;&gt;&gt;&gt;<i>            jqUnit.assertEquals(&quot;Testing textbox value&quot;, test_value,
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> $(&quot;#textbox-with-value&quot;).val());
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i>            jqUnit.assertEquals(&quot;Testing textbox value&quot;, test_value,
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> $(&quot;#textbox-with-value&quot;).val(undefined));
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i>            jqUnit.assertEquals(&quot;Testing textbox value&quot;, test_value,
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> $(&quot;#textbox-with-value&quot;).val(&quot;&quot;));
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i>         });
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> The only passing test is the top one, and passing a falsy returns the
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> jQuery object as oppose to the value of the object.
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> There are many tests that are failing in the migration over to 1.5.1 due
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> to this issue.
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> <A HREF="https://github.com/jkkremer/infusion/tree/FLUID-4113">https://github.com/jkkremer/infusion/tree/FLUID-4113</A>
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> <A HREF="https://github.com/jkkremer/infusion/commit/39a684870854dfe205f8a6589b2c1526aba47697">https://github.com/jkkremer/infusion/commit/39a684870854dfe205f8a6589b2c1526aba47697</A>
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> ---
+</I>&gt;&gt;&gt;<i> Colin Clark
+</I>&gt;&gt;&gt;<i> Technical Lead, Fluid Project
+</I>&gt;&gt;&gt;<i> <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> _______________________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20110322/8f91c975/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20110322/8f91c975/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007819.html">jQuery 1.5.1 testing
+</A></li>
+	<LI>Next message: <A HREF="007821.html">Firefox 4 officially released
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7820">[ date ]</a>
+              <a href="thread.html#7820">[ thread ]</a>
+              <a href="subject.html#7820">[ subject ]</a>
+              <a href="author.html#7820">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

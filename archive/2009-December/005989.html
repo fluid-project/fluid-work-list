@@ -1,0 +1,137 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Couch access, ENGAGE-213, etc.
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Couch%20access%2C%20ENGAGE-213%2C%20etc.&In-Reply-To=%3C4B2A77C9.9080304%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005987.html">
+   <LINK REL="Next"  HREF="005990.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Couch access, ENGAGE-213, etc.</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Couch%20access%2C%20ENGAGE-213%2C%20etc.&In-Reply-To=%3C4B2A77C9.9080304%40colorado.edu%3E"
+       TITLE="Couch access, ENGAGE-213, etc.">Antranig.Basman at colorado.edu
+       </A><BR>
+    <I>Thu Dec 17 18:26:17 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005987.html">ENGAGE-213 and Re: Fluid Engage nightly build broken
+</A></li>
+        <LI>Next message: <A HREF="005990.html">Couch access, ENGAGE-213, etc.
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5989">[ date ]</a>
+              <a href="thread.html#5989">[ thread ]</a>
+              <a href="subject.html#5989">[ subject ]</a>
+              <a href="author.html#5989">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Colin Clark wrote:
+&gt;<i> Hey Antranig,
+</I>&gt;<i> 
+</I>&gt;<i> On 15-Dec-09, at 4:16 AM, Antranig Basman wrote:
+</I>&gt;<i> 
+</I>&gt;&gt;<i> Actually although everything looks hot, it is in fact not - we have a 
+</I>&gt;&gt;<i> recurrence of the &quot;excessive path depth&quot; syndrome in the mounted URLs 
+</I>&gt;&gt;<i> which will mean that the standalone version of Engage is almost 
+</I>&gt;&gt;<i> certainly broken again. Here is a standard link from the head of the 
+</I>&gt;&gt;<i> page below:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> &lt;link type=&quot;text/css&quot; rel=&quot;stylesheet&quot; 
+</I>&gt;&gt;<i> href=&quot;../../../../fluid-infusion/src/webapp/framework/fss/css/fss-layout.css&quot;&gt;&lt;/link&gt; 
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> As you can see it has grown four up-segments where only two are 
+</I>&gt;&gt;<i> required. I've filed ENGAGE-216 and also want to draw attention to 
+</I>&gt;&gt;<i> Justin's ENGAGE-193.
+</I>&gt;<i> 
+</I>&gt;<i> Can you elaborate on ENGAGE-216? You say that the &quot;standalone version of 
+</I>&gt;<i> Engage is almost certainly broken again,&quot; but the daily build link I 
+</I>&gt;<i> sent along earlier is indeed the standalone version of Engage. It seems 
+</I>&gt;<i> to be working just fine. The Eclpise build is similarly working.
+</I>
+OK, then I should have said the standalone version is *certainly* broken
+since it is from that markup that I pasted the text above with the
+broken recursion depth. This probably means that *all* configurations
+are currently broken and only appearing to work through being given a
+path depth greater than that in any current URL mount.
+
+&gt;&gt;<i> In this patch are also the beginnings of a rudimentary Couch &quot;API&quot; 
+</I>&gt;&gt;<i> similar to some of Joan's work in the scratchpad, including 
+</I>&gt;&gt;<i> demonstration of how to issue an HTTP HEAD request to retrieve a 
+</I>&gt;&gt;<i> document revision number from etags supplied by Couch. We should talk 
+</I>&gt;&gt;<i> about these directions further at the tech meeting on Thursday.
+</I>&gt;<i> 
+</I>&gt;<i> Tell us more about how this new code relates to the couch.js and 
+</I>&gt;<i> jquery.couch.js utilities that ship directly with Couch?
+</I>&gt;<i> 
+</I>&gt;<i> <A HREF="http://titan.atrc.utoronto.ca:5984/_utils/script/couch.js">http://titan.atrc.utoronto.ca:5984/_utils/script/couch.js</A>
+</I>&gt;<i> <A HREF="http://titan.atrc.utoronto.ca:5984/_utils/script/jquery.couch.js">http://titan.atrc.utoronto.ca:5984/_utils/script/jquery.couch.js</A>
+</I>
+Well, looking over the code in these files, one important difference
+seems to be that the Couch shipping utils appear to be entirely unsafe
+for use on the server. couch.js for example uses a single globally
+shared cached array of document uuids which will become corrupted by
+multi-threaded access. However it does show an interesting strategy for
+assigning the document id - it appears Couch does not need to see that a
+document revision submitted agrees with a particular one in the
+database, but only requires that it is &quot;recent enough&quot; - see the
+workflow leading from &quot;this.save&quot; to newUuuids in couch.js. We will need
+something like this cache, but it will need to be implemented differently.
+
+The JQuery couch code on the other hand *does* appear to be thread-safe,
+at least from a general eyeball (hard to *prove* that code is
+thread-safe) but on the other hand does not make any attempt to help the
+issue of a PUT to an already existing document - in particular I don't
+see any functionality to quickly acquire the version info for an
+existing document using for example the HEAD/getResponseHeader combo
+that I had written in my version. The JQuery plugin is unusually
+repetitive for code connected to the JQuery base - perhaps we can ship a
+condensed version back to them :P
+I see the beginnings of a &quot;ViewParameters&quot; like system in the
+&quot;encodeOptions&quot; call at the base of jquery.couch.js ... in general, I
+suggest we use these two files as inspiration and perhaps even API
+contract but perhaps not use them directly. The JQuery one at least
+could be cleaned up I suppose, by being given docs and a code sweeping.
+
+&gt;<i> It's clear that, for the low-level database access, we'll want as little 
+</I>&gt;<i> of our own code as possible--either of these seem to be a suitable 
+</I>&gt;<i> alternative to Joan's database.js. At the high level, you and Michelle 
+</I>&gt;<i> and I have chatted about some exciting framework supports for data 
+</I>&gt;<i> access that I still need to document in the wiki. Expect more in the new 
+</I>&gt;<i> year for sure.
+</I>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005987.html">ENGAGE-213 and Re: Fluid Engage nightly build broken
+</A></li>
+	<LI>Next message: <A HREF="005990.html">Couch access, ENGAGE-213, etc.
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5989">[ date ]</a>
+              <a href="thread.html#5989">[ thread ]</a>
+              <a href="subject.html#5989">[ subject ]</a>
+              <a href="author.html#5989">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

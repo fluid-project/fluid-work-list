@@ -1,0 +1,112 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Memory consumption issue
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocadu.ca?Subject=Re%3A%20Memory%20consumption%20issue&In-Reply-To=%3C1435884285.1786157.314051897.171E6AD2%40webmail.messagingengine.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   
+   <LINK REL="Next"  HREF="009722.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Memory consumption issue</H1>
+    <B>Tirloni, Giovanni</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocadu.ca?Subject=Re%3A%20Memory%20consumption%20issue&In-Reply-To=%3C1435884285.1786157.314051897.171E6AD2%40webmail.messagingengine.com%3E"
+       TITLE="Memory consumption issue">gtirloni at ocadu.ca
+       </A><BR>
+    <I>Thu Jul  2 20:44:21 EDT 2015</I>
+    <P><UL>
+        
+        <LI>Next message: <A HREF="009722.html">Memory consumption issue
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9721">[ date ]</a>
+              <a href="thread.html#9721">[ thread ]</a>
+              <a href="subject.html#9721">[ subject ]</a>
+              <a href="author.html#9721">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hello,
+
+ While running load tests on the preferences server (for benchmark and
+ capacity planning purposes), the memory consumption of the node
+ processes started to climb very quickly. To work around it and keep the
+ tests going, we were restarting the processes when they reached
+ 100-200MB (which coincided with CPU usage nearing 85-95%). At some
+ point the monitoring script was restarting processes every 10 seconds
+ and it did not seem worth it anymore. This was done using the latest
+ code from gpii/universal (2015-07-01), the dependencies specified in
+ the package.json file and node 0.10.36.
+
+ I deployed the same code on my desktop, primed the CouchDB database
+ with the testData and tried to reproduce the issue with a simple test
+ (curl <A HREF="http://localhost:8081/preferences/elaine">http://localhost:8081/preferences/elaine</A>). I ran a few tests,
+ varying the wait time between the requests to increase the pressure, as
+ shown below. You can see in the graph a few 30-second plateaus between
+ tests. I then left the preferences server sitting idle for 6 minutes,
+ and the memory usage stayed flat at around 700MB, there were no
+ connections active at that time. The attached file contains the CSV
+ data (in KB) and the generated chart. 
+
+19:55:30 - 19:56:30 - wait 500ms
+19:57:00 - 19:58:00 - wait 250ms
+19:58:30 - 19:59:30 - wait 100ms
+20:00:00 - 20:01:00 - wait  50ms
+20:01:30 - 20:02:30 - wait  25ms
+20:03:00 - 20:05:00 - wait  10ms
+20:05:00 - 20:11:00 - no activity
+
+ I tried my hand at tracing/profiling the code but unfortunately I'm
+ closer to a JS newbie than an expert and I couldn't discover anything
+ Earth shattering. I did notice the number of  array/string/closure
+ objects accounted for most of the memory used. I also collected heap
+ snapshots using the 'heapdump' library (three samples available here:
+ <A HREF="http://1drv.ms/1f6Rmfp">http://1drv.ms/1f6Rmfp</A>)
+
+Regards,
+Giovanni
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: prefs_memory.png
+Type: image/png
+Size: 15293 bytes
+Desc: prefs_memory.png
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150703/dd4b34ad/attachment.png">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150703/dd4b34ad/attachment.png</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: node_gpii_memory.csv
+Type: text/csv
+Size: 25057 bytes
+Desc: node_gpii_memory.csv
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150703/dd4b34ad/attachment.csv">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150703/dd4b34ad/attachment.csv</A>&gt;
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	
+	<LI>Next message: <A HREF="009722.html">Memory consumption issue
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9721">[ date ]</a>
+              <a href="thread.html#9721">[ thread ]</a>
+              <a href="subject.html#9721">[ subject ]</a>
+              <a href="author.html#9721">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

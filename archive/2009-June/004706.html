@@ -1,0 +1,183 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Can someone fix this?
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Can%20someone%20fix%20this%3F&In-Reply-To=%3C3341FC2C-BF27-4445-B7D2-1D1C51BB881A%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="004704.html">
+   <LINK REL="Next"  HREF="004707.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Can someone fix this?</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Can%20someone%20fix%20this%3F&In-Reply-To=%3C3341FC2C-BF27-4445-B7D2-1D1C51BB881A%40utoronto.ca%3E"
+       TITLE="Can someone fix this?">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Thu Jun 25 18:18:57 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="004704.html">Can someone fix this?
+</A></li>
+        <LI>Next message: <A HREF="004707.html">Can someone fix this?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4706">[ date ]</a>
+              <a href="thread.html#4706">[ thread ]</a>
+              <a href="subject.html#4706">[ subject ]</a>
+              <a href="author.html#4706">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Cindy,
+
+Aaron was right that this was probably a bug in the documentation, but  
+in a slightly different respect.
+
+The code does work if you specify your &quot;decorators&quot; options as an  
+array. Here's a revised version of your configuration block that  
+correctly loads the browse button image from the ATutor server:
+
+             var myUploader =  
+fluid.progressiveEnhanceableUploader(&quot;.flc-uploader&quot;, &quot;.fl-progEnhance- 
+basic&quot;, {
+                 demo: true,
+                  uploadManager: {
+                      type: &quot;fluid.swfUploadManager&quot;,
+
+		                 options: {
+		                     // This option points to the location of the  
+SWFUpload Flash object that ships with Fluid Infusion.
+		                     flashURL: &quot;<A HREF="http://atutor.ca/swfupload.swf">http://atutor.ca/swfupload.swf</A>&quot;
+			               }
+			           },
+
+                  decorators: [{
+                      type: &quot;fluid.swfUploadSetupDecorator&quot;,
+                      options: {
+                          // This option points to the location of the  
+Browse Files button used with Flash 10 clients.
+                          flashButtonImageURL: &quot;<A HREF="http://atutor.ca/browse.png">http://atutor.ca/browse.png</A> 
+&quot;
+                      }
+                  }]
+             });
+
+I hope this helps. Let me know if it works,
+
+Colin
+
+On 25-Jun-09, at 8:34 AM, Cindy Qi Li wrote:
+
+&gt;<i> That's great. Attached is my test code, modified from the sample  
+</I>&gt;<i> uploder code in fluid wiki page. Thanks.
+</I>&gt;<i>
+</I>&gt;<i> ----- Original Message ----- From: &quot;Colin Clark&quot; &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">colin.clark at utoronto.ca</A> 
+</I>&gt;<i> &gt;
+</I>&gt;<i> To: &quot;Cindy Qi Li&quot; &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">cindyqi.li at utoronto.ca</A>&gt;
+</I>&gt;<i> Cc: &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>&gt;
+</I>&gt;<i> Sent: Thursday, June 25, 2009 8:29 AM
+</I>&gt;<i> Subject: Re: Can someone fix this?
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;&gt;<i> Hi Cindy,
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Erin and Daphne were the designers rather than the developers of  
+</I>&gt;&gt;<i> the code. I'll try to take a look at your issue today. In the  
+</I>&gt;&gt;<i> meantime,  can you send along a copy of the configuration block  
+</I>&gt;&gt;<i> you're using for  the Uploader, showing us how you've got it it set  
+</I>&gt;&gt;<i> up?
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Colin
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> On 24-Jun-09, at 4:16 PM, Cindy Qi Li wrote:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Hi  Erin &amp; Daphne, I see your names listed on the bug tracker  
+</I>&gt;&gt;&gt;<i> that  you are coordinating on file uploader. After a few rounds  
+</I>&gt;&gt;&gt;<i> of  discussion with Aaron, the same problem still persists. Would  
+</I>&gt;&gt;&gt;<i> you be  able to help us or point us to the right person? Thanks a  
+</I>&gt;&gt;&gt;<i> lot.
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> ----- Original Message ----- From: &quot;Aaron Brown&quot; &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">aaron at thebrownproject.com</A>
+</I>&gt;&gt;&gt;<i> &gt;
+</I>&gt;&gt;&gt;<i> To: &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>&gt;
+</I>&gt;&gt;&gt;<i> Sent: Wednesday, June 24, 2009 11:04 AM
+</I>&gt;&gt;&gt;<i> Subject: Re: Can someone fix this?
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> Cindy Qi Li wrote:
+</I>&gt;&gt;&gt;&gt;&gt;<i> We are just about to release ATutor and want to upgrade the fluid
+</I>&gt;&gt;&gt;&gt;&gt;<i> library to the latest version but this bug is preventing us  
+</I>&gt;&gt;&gt;&gt;&gt;<i> from  doing
+</I>&gt;&gt;&gt;&gt;&gt;<i> so. We only have a few days before the code freezes for the coming
+</I>&gt;&gt;&gt;&gt;&gt;<i> release. We'd like to include fluid now because it will be  
+</I>&gt;&gt;&gt;&gt;&gt;<i> another 6
+</I>&gt;&gt;&gt;&gt;&gt;<i> months before the next release. We hope someone could help us   
+</I>&gt;&gt;&gt;&gt;&gt;<i> resolve
+</I>&gt;&gt;&gt;&gt;&gt;<i> this bug quickly.
+</I>&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;<i> <A HREF="http://issues.fluidproject.org/browse/FLUID-2938">http://issues.fluidproject.org/browse/FLUID-2938</A>
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> I'm pretty sure I was the one who submitted that bug in the first  
+</I>&gt;&gt;&gt;&gt;<i> place.
+</I>&gt;&gt;&gt;&gt;<i> It turns out it's a matter of proper configuration, and was more  
+</I>&gt;&gt;&gt;&gt;<i> a  bug
+</I>&gt;&gt;&gt;&gt;<i> in the wiki than the code.  The wiki manual has been updated and   
+</I>&gt;&gt;&gt;&gt;<i> shows
+</I>&gt;&gt;&gt;&gt;<i> the proper way to set those preferences.  If you follow the  
+</I>&gt;&gt;&gt;&gt;<i> current wiki
+</I>&gt;&gt;&gt;&gt;<i> example, it ought to work.  It does for me, anyway.
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> <A HREF="http://wiki.fluidproject.org/display/fluid/Uploader+Tutorial">http://wiki.fluidproject.org/display/fluid/Uploader+Tutorial</A>
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> The key section is in the Tutorial, step 2, the &quot;uploadManager:&quot;  
+</I>&gt;&gt;&gt;&gt;<i> and
+</I>&gt;&gt;&gt;&gt;<i> &quot;decorators:&quot; keys both require &quot;options&quot; elements within them,  
+</I>&gt;&gt;&gt;&gt;<i> and  you
+</I>&gt;&gt;&gt;&gt;<i> set your preferences there.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> ---
+</I>&gt;&gt;<i> Colin Clark
+</I>&gt;&gt;<i> Technical Lead, Fluid Project
+</I>&gt;&gt;<i> Adaptive Technology Resource Centre, University of Toronto
+</I>&gt;&gt;<i> <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+</I>&gt;&gt;<i>
+</I>&gt;<i> &lt;uploader.html&gt;
+</I>
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="004704.html">Can someone fix this?
+</A></li>
+	<LI>Next message: <A HREF="004707.html">Can someone fix this?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4706">[ date ]</a>
+              <a href="thread.html#4706">[ thread ]</a>
+              <a href="subject.html#4706">[ subject ]</a>
+              <a href="author.html#4706">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

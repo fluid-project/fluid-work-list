@@ -1,0 +1,190 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> RASCAL Data Streaming Backend -- Which Technology to use?
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20RASCAL%20Data%20Streaming%20Backend%20--%20Which%20Technology%20to%20use%3F&In-Reply-To=%3C967ED9EE-B50D-4656-A2D9-4DF5E367CA73%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002932.html">
+   <LINK REL="Next"  HREF="002937.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>RASCAL Data Streaming Backend -- Which Technology to use?</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20RASCAL%20Data%20Streaming%20Backend%20--%20Which%20Technology%20to%20use%3F&In-Reply-To=%3C967ED9EE-B50D-4656-A2D9-4DF5E367CA73%40utoronto.ca%3E"
+       TITLE="RASCAL Data Streaming Backend -- Which Technology to use?">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Mon Oct  6 22:30:03 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002932.html">RASCAL Data Streaming Backend -- Which Technology to use?
+</A></li>
+        <LI>Next message: <A HREF="002937.html">RASCAL Data Streaming Backend -- Which Technology to use?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2929">[ date ]</a>
+              <a href="thread.html#2929">[ thread ]</a>
+              <a href="subject.html#2929">[ subject ]</a>
+              <a href="author.html#2929">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi David,
+
+Thanks for outlining the issue so clearly. It's been a few years since  
+I've had to handle large file uploads on the server, but here is some  
+general advice. I'm sure others on the list will have more detailed  
+suggestions.
+
+Sending passwords in the clear is a big drag, and most sysadmins will  
+chafe at the prospect of using it. An FTP-style approach also  
+encourages the likelihood that your application code will get  
+fractured into lots of hard-to-manage pieces including cron jobs,  
+shell scripts, etc. Building a web app to receive your videos, encode  
+them, and organize them is a more straightforward approach.
+
+I think that you'll find streaming large binaries from a Java applet  
+to the server via JDBC is also not particularly scalable for a number  
+of reasons. From my experience building imaging systems awhile back, I  
+found that storing large BLOBs in the database is slow and immensely  
+awkward. Also, a two-tier architecture like this tends to be more  
+brittle because it requires a closer coupling between your applet and  
+database, without the benefit of a mediating data service layer.
+
+I think you'll find that streaming your videos via HTTP will be more  
+effective and straightforward. You can build your file upload process  
+so that it is essentially stateless, avoiding the worry about session  
+replication. It's easy, its straightforward, and it will allow you to  
+consolidate the upload, processing, and filing workflow into a single  
+application. I think you'll find that your options for scaling with  
+standard HTTP are far greater as well.
+
+I hope this helps,
+
+Colin
+
+On 3-Oct-08, at 5:52 PM, David Makalsky wrote:
+
+&gt;<i> Hi,
+</I>&gt;<i>
+</I>&gt;<i> We have a functional requirement in RASCAL for data to be streamed
+</I>&gt;<i> from the clients' browser (applet) to the server.  This is the data
+</I>&gt;<i> that will be converted into the video of the users' desktop (and audio
+</I>&gt;<i> from the microphone).  This functionality is essential, since without
+</I>&gt;<i> it, the data wouldn't get to the server.
+</I>&gt;<i>
+</I>&gt;<i> Currently, this solution is implemented via ftp.  An ftp connection is
+</I>&gt;<i> established from the client to the server and the data is uploaded in
+</I>&gt;<i> a separate thread in 1 MB chunks.  We chose this solution for various
+</I>&gt;<i> reasons (discussion in the table below) but would like to open this up
+</I>&gt;<i> to the fluid community.  Which of the proposed solutions below would
+</I>&gt;<i> you suggest, or are there other completely different solutions that we
+</I>&gt;<i> should consider?
+</I>&gt;<i>
+</I>&gt;<i> Regards,
+</I>&gt;<i>
+</I>&gt;<i> David Makalsky
+</I>&gt;<i>
+</I>&gt;<i> FTP
+</I>&gt;<i> ===
+</I>&gt;<i>
+</I>&gt;<i> Pros:
+</I>&gt;<i> - Already implemented
+</I>&gt;<i> - Many java libraries available (license compatible)
+</I>&gt;<i> - Only virtual user needs to be created with only write access granted
+</I>&gt;<i> - Simple to implement
+</I>&gt;<i>
+</I>&gt;<i> Cons:
+</I>&gt;<i> - Password is sent as plaintext
+</I>&gt;<i> - There is a maximum simultaneous connection limit
+</I>&gt;<i> - Not transactional
+</I>&gt;<i>
+</I>&gt;<i> SFTP
+</I>&gt;<i> ====
+</I>&gt;<i>
+</I>&gt;<i> Pros:
+</I>&gt;<i> - Password is encrypted
+</I>&gt;<i> - Simple to implement (if you have a good library)
+</I>&gt;<i>
+</I>&gt;<i> Cons:
+</I>&gt;<i> - No License Compatible java libraries
+</I>&gt;<i> - Same cons as FTP except password is encrypted
+</I>&gt;<i>
+</I>&gt;<i> Message Queue
+</I>&gt;<i> =============
+</I>&gt;<i>
+</I>&gt;<i> Pros:
+</I>&gt;<i> - Transactional
+</I>&gt;<i> - Secure
+</I>&gt;<i> - Easy to implement on the client side
+</I>&gt;<i> - Scalable
+</I>&gt;<i>
+</I>&gt;<i> Cons:
+</I>&gt;<i> - Significant administration and installation effort
+</I>&gt;<i> - Resource-intensive
+</I>&gt;<i>
+</I>&gt;<i> JDBC
+</I>&gt;<i> ====
+</I>&gt;<i>
+</I>&gt;<i> Pros:
+</I>&gt;<i> - Scalable
+</I>&gt;<i> - Secure
+</I>&gt;<i> - Easy to implement on both sides
+</I>&gt;<i> - Transactional
+</I>&gt;<i>
+</I>&gt;<i> Cons:
+</I>&gt;<i> - Database will grow quite big unless blobs are written out to files
+</I>&gt;<i> regularly and cleaned from database
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> HTTP
+</I>&gt;<i> ====
+</I>&gt;<i>
+</I>&gt;<i> Pros:
+</I>&gt;<i> - transactional
+</I>&gt;<i> - fairly easy to implement
+</I>&gt;<i>
+</I>&gt;<i> Cons:
+</I>&gt;<i> - Bad for streaming large chunks of data
+</I>&gt;<i> - Puts a large strain on http server
+</I>&gt;<i> - not scalable easily (will have to cluster web servers with session
+</I>&gt;<i> affinity)
+</I>&gt;<i> _______________________________________________
+</I>&gt;<i> fluid-work mailing list
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002932.html">RASCAL Data Streaming Backend -- Which Technology to use?
+</A></li>
+	<LI>Next message: <A HREF="002937.html">RASCAL Data Streaming Backend -- Which Technology to use?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2929">[ date ]</a>
+              <a href="thread.html#2929">[ thread ]</a>
+              <a href="subject.html#2929">[ subject ]</a>
+              <a href="author.html#2929">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

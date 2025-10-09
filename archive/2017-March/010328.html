@@ -1,0 +1,104 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Infusion release tags
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Infusion%20release%20tags&In-Reply-To=%3CCAG0oyYJReq%3D64pjZh76aUxFSt5PwMMkAdeLrqMwqKE9KHeS4kw%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010338.html">
+   <LINK REL="Next"  HREF="010329.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Infusion release tags</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Infusion%20release%20tags&In-Reply-To=%3CCAG0oyYJReq%3D64pjZh76aUxFSt5PwMMkAdeLrqMwqKE9KHeS4kw%40mail.gmail.com%3E"
+       TITLE="Infusion release tags">obara.justin at gmail.com
+       </A><BR>
+    <I>Wed Mar  8 17:52:00 UTC 2017</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010338.html">SVG Icons
+</A></li>
+        <LI>Next message: <A HREF="010329.html">URLs in HTML fragments
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10328">[ date ]</a>
+              <a href="thread.html#10328">[ thread ]</a>
+              <a href="subject.html#10328">[ subject ]</a>
+              <a href="author.html#10328">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>We&#8217;ve been exploring releasing versioned instanced of our documentation.
+However, while exploring this, we noticed that the tag names for the
+release versions across the repos didn&#8217;t match and that the names didn&#8217;t
+align with the semver based version numbers used in the package.json files.
+Not to mention that the tags changed format from &#8220;fluid-&lt;version&gt;&#8221; to
+&#8220;infusion-&lt;version&gt;&#8221; along the way.
+
+To rectify this, I&#8217;ve created new tags for both repos with tag names like
+&#8220;v2.0.0&#8221;. All of the previous tags are still in place, but we&#8217;ll be keeping
+this new tagging scheme going forward. I&#8217;ve also updated the Releases
+&lt;<A HREF="https://github.com/fluid-project/infusion/releases">https://github.com/fluid-project/infusion/releases</A>&gt; page on GitHub to
+point the releases at the new tags, and updated the release documentation
+&lt;<A HREF="https://wiki.fluidproject.org/display/fluid/Release+Process+-+Tag%2C+Package+and+Test+the+Release">https://wiki.fluidproject.org/display/fluid/Release+Process+-+Tag%2C+Package+and+Test+the+Release</A>&gt;
+.
+
+In generating the new tags, I&#8217;ve attempted to keep all the information from
+the original. For example original tagger and date. I was able to do this
+with a command that looked like the following:
+
+GIT_COMMITTER_DATE=&quot;Wed, 7 Dec 2016 10:59:26 -0500&quot;
+GIT_COMMITTER_NAME=&quot;Justin Obara&quot; GIT_COMMITTER_EMAIL=&quot;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">obarajustin at gmail.com</A>&quot;
+git tag -a v2.0.0 $(git rev-list -n 1 infusion-2.0) -m &quot;NOJIRA: Tagging
+v2.0.0&#8221;;
+
+Unfortunately most of the tags for Infusion were created from release
+branches when we moved from SVN to GIT. These seem to be lightweight tags
+which don&#8217;t have all of the authorship information. For those I used a
+command like the following to create new lightweight tags:
+
+GIT_COMMITTER_DATE=&quot;$(git show fluid-1.0 --format=%aD | head -1)&quot;
+GIT_COMMITTER_NAME=&quot;$(git show fluid-1.0 --format=%aN | head -1)&quot;
+GIT_COMMITTER_EMAIL=&quot;$(git show fluid-1.0 --format=%aE | head -1)&quot; git tag
+v1.0.0 $(git rev-list -n 1 fluid-1.0);
+
+Although it&#8217;s likely that the committer name and e-mail didn&#8217;t translate to
+anything in the tag, I thought it useful to attempt to preserve them. The
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170308/e5c290ed/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170308/e5c290ed/attachment.html</A>&gt;
+</PRE>
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010338.html">SVG Icons
+</A></li>
+	<LI>Next message: <A HREF="010329.html">URLs in HTML fragments
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10328">[ date ]</a>
+              <a href="thread.html#10328">[ thread ]</a>
+              <a href="subject.html#10328">[ subject ]</a>
+              <a href="author.html#10328">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

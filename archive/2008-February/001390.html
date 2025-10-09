@@ -1,0 +1,141 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Interesting JavaScript development resources.
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Interesting%20JavaScript%20development%20resources.&In-Reply-To=%3CEBE96638-0D5A-48C2-A409-DF74E8D99AA6%40media.berkeley.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="001389.html">
+   <LINK REL="Next"  HREF="001395.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Interesting JavaScript development resources.</H1>
+    <B>Eli Cochran</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Interesting%20JavaScript%20development%20resources.&In-Reply-To=%3CEBE96638-0D5A-48C2-A409-DF74E8D99AA6%40media.berkeley.edu%3E"
+       TITLE="Interesting JavaScript development resources.">eli at media.berkeley.edu
+       </A><BR>
+    <I>Tue Feb  5 21:19:13 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="001389.html">Interesting JavaScript development resources.
+</A></li>
+        <LI>Next message: <A HREF="001395.html">OpenCollection contact
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#1390">[ date ]</a>
+              <a href="thread.html#1390">[ thread ]</a>
+              <a href="subject.html#1390">[ subject ]</a>
+              <a href="author.html#1390">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>I sent an email about this to Sakai-Dev recently, entitled  
+&quot;Javascript minified vs. packed (and gzipped)&quot;.
+
+Here's what I said&quot;
+
+I just noticed that Sakai is using the packed version of jQuery, as  
+opposed to minified. (packed JS has been run through a redundancy  
+reduction algorithm but has to be run (eval) on the browser side in  
+order to be instantiated, while minified simply removes redundant  
+returns, whitespace and comments).
+
+General consensus right now in the JS community is that packing was a  
+great idea but in real world practice takes more time to eval than  
+the time savings to download and that minified is better route,  
+usually coming with in 15%, or so, of the packed version, especially  
+when combined with gzip.
+
+I've linked to one of the shorter articles on this subject (there are  
+many others): <A HREF="http://www.ericmmartin.com/comparison-of-javascript-">http://www.ericmmartin.com/comparison-of-javascript-</A> 
+compression-methods/
+
+I don't think that we're using gzip right now on our JS source, I  
+might be wrong. It's worth looking into if folks are worried about  
+making small performance increases in download times. I would suspect  
+that there are a lot of other things that we could do first that  
+would have a greater impact on improving the speed of Sakai.
+
+- Eli
+
+
+On Feb 5, 2008, at 12:56 PM, Jonathan Hung wrote:
+
+&gt;<i> Hi everyone.
+</I>&gt;<i>
+</I>&gt;<i> I have been researching ways of minifying / packing the Fluid code  
+</I>&gt;<i> and came across some interesting resources in the process.
+</I>&gt;<i>
+</I>&gt;<i> CompressorRater (<A HREF="http://compressorrater.thruhere.net/">http://compressorrater.thruhere.net/</A>)
+</I>&gt;<i> - takes your javascript source code and compresses it using the top  
+</I>&gt;<i> 4 JS compressors (JSMin, Dojo ShrinkSafe, Packer, and YUI  
+</I>&gt;<i> Compressor) and gives you a comparison of the results.
+</I>&gt;<i>
+</I>&gt;<i> YSlow (<A HREF="http://developer.yahoo.com/yslow/">http://developer.yahoo.com/yslow/</A>)
+</I>&gt;<i> - a FireBug plugin that allows you to examine a website and  
+</I>&gt;<i> determine why it is slow. It will report &quot;violations&quot; like poor  
+</I>&gt;<i> CSS, too many HTTP requests, and un-minified JavaScript.
+</I>&gt;<i> - YSlow also has JSLint built in to validate your JavaScript.
+</I>&gt;<i>
+</I>&gt;<i> Ant Script to JSMinify, Compress, and JSLint (<A HREF="http://henke.ws/">http://henke.ws/</A> 
+</I>&gt;<i> machblog/index.cfm? 
+</I>&gt;<i> event=showEntry&amp;entryId=FF861D0D-188B-4E84-15F0F8C8EBBF61FD)
+</I>&gt;<i> - an ant script that runs JSLint, JSMin, and YUI Compressor
+</I>&gt;<i> - interesting that they run BOTH JSMin and YUI Compressor. YUI  
+</I>&gt;<i> Compressor is supposed to be &quot;as safe as JSMin, but better  
+</I>&gt;<i> compression&quot;, so I wonder about the motivation for using both  
+</I>&gt;<i> minifiers?
+</I>&gt;<i>
+</I>&gt;<i> Just thought I'd share some of these resources. Please feel free to  
+</I>&gt;<i> share your own resources as well. If there's enough interest, then  
+</I>&gt;<i> perhaps this can make it into the Wiki.
+</I>&gt;<i>
+</I>&gt;<i> - Jonathan.
+</I>&gt;<i>
+</I>&gt;<i> -- 
+</I>&gt;<i> Jonathan Hung / <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">jonathan.hung at utoronto.ca</A>
+</I>&gt;<i> University of Toronto - ATRC
+</I>&gt;<i> Tel: (416) 946-3002
+</I>&gt;<i> _______________________________________________
+</I>&gt;<i> fluid-work mailing list
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+. . . . . . . . . . .  .  .   .    .      .         .              .     
+                  .
+
+Eli Cochran
+user interaction developer
+ETS, UC Berkeley
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20080205/6c97e9f5/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20080205/6c97e9f5/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="001389.html">Interesting JavaScript development resources.
+</A></li>
+	<LI>Next message: <A HREF="001395.html">OpenCollection contact
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#1390">[ date ]</a>
+              <a href="thread.html#1390">[ thread ]</a>
+              <a href="subject.html#1390">[ subject ]</a>
+              <a href="author.html#1390">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

@@ -1,0 +1,94 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> API Changes in the Tooltip
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20API%20Changes%20in%20the%20Tooltip&In-Reply-To=%3C54FBBC46-8FDA-40A0-81F7-4D5AA033140F%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007373.html">
+   <LINK REL="Next"  HREF="007378.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>API Changes in the Tooltip</H1>
+    <B>Michelle D'Souza</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20API%20Changes%20in%20the%20Tooltip&In-Reply-To=%3C54FBBC46-8FDA-40A0-81F7-4D5AA033140F%40gmail.com%3E"
+       TITLE="API Changes in the Tooltip">michelled33 at gmail.com
+       </A><BR>
+    <I>Fri Nov 26 01:56:21 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007373.html">Request for Feedback: Pager demo
+</A></li>
+        <LI>Next message: <A HREF="007378.html">API Changes in the Tooltip
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7374">[ date ]</a>
+              <a href="thread.html#7374">[ thread ]</a>
+              <a href="subject.html#7374">[ subject ]</a>
+              <a href="author.html#7374">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi,
+
+The accessibility improvements in 1.3 required a fix to the tooltip that we used. When the author was contacted, we found out that the tooltip code base we had been depending on had been end of lined and that there was a new tooltip plugin that would be shipping with jQuery UI 1.9.  We have switched to using this new tooltip in both Inline Edit and Pager and have found that the keyboard accessibility in the new tooltip is greatly improved. 
+
+With the switch has come some API change. The three things that are not available in the new plugin are:
+1. a tooltip styling option
+2. a delay option
+3. a tooltip ID which allowed the user to specify the ID of the tooltip DOM node
+
+Inline Edit is a production component so we preserved both the styling and delay options in the API. The code to preserve this API is currently in the Inline Edit codebase. We decided to remove the tooltip ID option since it is actually a buggy API that when used results in invalid markup if there are more then one Inline Edits on a page. 
+
+Pager, on the other hand, is a preview component whose API we expect to change. Currently, we have not preserved any of the three API changes above. Instead, we exposed the entire options structure for the new tooltip plugin in the Pager options. This choice may result in future API change especially since the tooltip plugin is still pre-release. 
+
+I have a few questions about these choices:
+
+1. Is it reasonable to remove an API that would actually not work in most uses of the component?
+2. Should we expose the new tooltip options in the Pager options? What about in Inline Edit's options?
+3. Should we preserve the delay and tooltip styling options in Pager? 
+
+Other comments?
+
+Thanks,
+
+Michelle
+
+
+
+
+------------------------------------------------------
+Michelle D'Souza
+Software Coach, Fluid Project
+Inclusive Design Research Centre
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007373.html">Request for Feedback: Pager demo
+</A></li>
+	<LI>Next message: <A HREF="007378.html">API Changes in the Tooltip
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7374">[ date ]</a>
+              <a href="thread.html#7374">[ thread ]</a>
+              <a href="subject.html#7374">[ subject ]</a>
+              <a href="author.html#7374">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

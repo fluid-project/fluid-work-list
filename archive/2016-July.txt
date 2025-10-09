@@ -1,0 +1,1942 @@
+From l.dinukadesilva at gmail.com  Fri Jul  1 12:15:25 2016
+From: l.dinukadesilva at gmail.com (Dinuka Desilva)
+Date: Fri, 1 Jul 2016 17:45:25 +0530
+Subject: How about having a generic demo component
+Message-ID: <CAFqAMgveg0_h6nRAJm4A4X=svPZXtXUvUhGWwKqN=hDmo5WiaA@mail.gmail.com>
+
+Hi all,
+
+When I go through infusion documentation, i felt like it's quit difficult
+to get a clear understanding of the infusion syntax and components since
+most of them are textual descriptions. Also I felt even lazy when I have to
+setup everything when I wanted to try out something. Actually I really had
+a need of having a live example available in the documentations.
+
+I had the same need even for my GSOC project and I came up with kind of an
+implementation like which is in this page
+http://dinukadesilva.github.io/music-ctrls/demo/piano.html.
+
+As a starting point of improving documentation pages, I think it would be
+great having a generic component which is capable in generating a live
+editor and a preview for a given code sample. So, that we can have this
+integrated into our documentations as well.
+
+Also using this, we can build a library which generates demo pages for
+front end libraries which expands to another project.
+
+Let me know your thoughts......
+
+Thanks
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160701/740f7828/attachment.html>
+
+From l.dinukadesilva at gmail.com  Fri Jul  1 12:30:08 2016
+From: l.dinukadesilva at gmail.com (Dinuka Desilva)
+Date: Fri, 1 Jul 2016 18:00:08 +0530
+Subject: infusion-tooltip-sample
+Message-ID: <CAFqAMgsEqLSTrx8rz_DhLzrvmqS-Ry0kMBg+m=9BnckQZR03mQ@mail.gmail.com>
+
+Hi all,
+
+Since I could find enough simple examples of infusion tool-tips, I thought
+of sharing the example which I did for others advantage.
+
+https://github.com/dinukadesilva/infusion-tooltip-sample
+https://dinukadesilva.github.io/infusion-tooltip-sample/
+
+Appreciate your help and contributions to optimize this since still it's
+not fully completed and accurate.
+
+
+Thanks.
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160701/4a88889d/attachment.html>
+
+From tony at raisingthefloor.org  Mon Jul  4 08:03:59 2016
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Mon, 4 Jul 2016 10:03:59 +0200
+Subject: infusion-tooltip-sample
+In-Reply-To: <CAFqAMgsEqLSTrx8rz_DhLzrvmqS-Ry0kMBg+m=9BnckQZR03mQ@mail.gmail.com>
+References: <CAFqAMgsEqLSTrx8rz_DhLzrvmqS-Ry0kMBg+m=9BnckQZR03mQ@mail.gmail.com>
+Message-ID: <CAE9TW9DWhxyfqLZx8DX2DZ1tka3_OdhvAKzVLOtiAtsMunqv_A@mail.gmail.com>
+
+Hi, Dinuka:
+
+Thanks for setting up the demo site, that makes it really easy to give
+feedback.  The first thing I tried was keyboard navigation, which needs a
+little work.
+
+Neither of your demo buttons has a tabindex attribute, which means you
+can't get to them with the keyboard, at least not in the version of Chrome
+I tested with.  I manually edited the markup using the developer console,
+and added "tabindex=0" to both "buttons" (actually links), to confirm that
+that is enough to make the "buttons" addressable.  Once I did that I was
+able to focus on each of them in turn, but the code to check for loss of
+focus seems not to handle "tabbing away" correctly.
+
+Thankfully, you don't need to do all of this yourself.  There is already
+code to help with handling focus and blur via the keyboard.  It's used in
+the "5 star" demo included with Infusion.  Here, from that sample, is an
+example of calling "fluid.activatable" when the component is created:
+
+https://github.com/fluid-project/infusion/blob/9f515ec9ed448e1f7f0c6380b1209a20eb398647/demos/keyboard-a11y/js/five-star.js#L122
+
+Whatever method you use, I would suggest at least manually testing
+mouse-only navigation, keyboard-only navigation, and combinations of the
+two (focusing using the mouse, then tabbing away, for example).
+
+Cheers,
+
+
+Tony
+
+On Fri, Jul 1, 2016 at 2:30 PM, Dinuka Desilva <l.dinukadesilva at gmail.com>
+wrote:
+
+> Hi all,
+>
+> Since I could find enough simple examples of infusion tool-tips, I thought
+> of sharing the example which I did for others advantage.
+>
+> https://github.com/dinukadesilva/infusion-tooltip-sample
+> https://dinukadesilva.github.io/infusion-tooltip-sample/
+>
+> Appreciate your help and contributions to optimize this since still it's
+> not fully completed and accurate.
+>
+>
+> Thanks.
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160704/4ba95d7d/attachment.html>
+
+From tony at raisingthefloor.org  Mon Jul  4 08:19:05 2016
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Mon, 4 Jul 2016 10:19:05 +0200
+Subject: How about having a generic demo component
+In-Reply-To: <CAFqAMgveg0_h6nRAJm4A4X=svPZXtXUvUhGWwKqN=hDmo5WiaA@mail.gmail.com>
+References: <CAFqAMgveg0_h6nRAJm4A4X=svPZXtXUvUhGWwKqN=hDmo5WiaA@mail.gmail.com>
+Message-ID: <CAE9TW9AjgMwy=h1aMJTmckE94nQUo56wUX2w_C-_wr18Ar7cOQ@mail.gmail.com>
+
+Hi, Dinuka:
+
+Earlier in my own learning process, I worked on something similar, a
+sandbox for working with a Fluid component:
+
+https://github.com/the-t-in-rtf/fluid-sandbox
+
+That sandbox will let you make configuration changes to a component and see
+the changes on screen.  It works for model changes, events, and view
+components at the moment.
+
+If you have a little time to collaborate and can think of topics that were
+hard to learn, I'm happy to set up a couple of pairing sessions and work on
+some live tutorials together.
+
+Cheers,
+
+
+Tony
+
+On Fri, Jul 1, 2016 at 2:15 PM, Dinuka Desilva <l.dinukadesilva at gmail.com>
+wrote:
+
+> Hi all,
+>
+> When I go through infusion documentation, i felt like it's quit difficult
+> to get a clear understanding of the infusion syntax and components since
+> most of them are textual descriptions. Also I felt even lazy when I have to
+> setup everything when I wanted to try out something. Actually I really had
+> a need of having a live example available in the documentations.
+>
+> I had the same need even for my GSOC project and I came up with kind of an
+> implementation like which is in this page
+> http://dinukadesilva.github.io/music-ctrls/demo/piano.html.
+>
+> As a starting point of improving documentation pages, I think it would be
+> great having a generic component which is capable in generating a live
+> editor and a preview for a given code sample. So, that we can have this
+> integrated into our documentations as well.
+>
+> Also using this, we can build a library which generates demo pages for
+> front end libraries which expands to another project.
+>
+> Let me know your thoughts......
+>
+> Thanks
+>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160704/5e5b94bf/attachment.html>
+
+From obara.justin at gmail.com  Mon Jul  4 13:02:25 2016
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 4 Jul 2016 09:02:25 -0400
+Subject: Proposal to move community Design Critiques to Tuesday 10am ET
+In-Reply-To: <8274D32E-7A6E-4686-B4E4-E23AF758AB68@ocadu.ca>
+References: <etPan.57715c96.34939fbf.5ccf@ocadu.ca>
+ <8274D32E-7A6E-4686-B4E4-E23AF758AB68@ocadu.ca>
+Message-ID: <CAG0oyYKC-HzRTRNTaOY+Oq_-0ndDnjwJwdcUdSgZCp=6AOfYOw@mail.gmail.com>
+
+When will this change take effect?
+
+Thanks
+Justin
+
+
+On June 29, 2016 at 11:12:53 AM, Ayotte, Dana (dayotte at ocadu.ca) wrote:
+
+sounds great to me, thanks.
+
+
+On Jun 27, 2016, at 11:04 AM, Hung, Jonathan <jhung at ocadu.ca> wrote:
+
+Hi everyone,
+
+I would like to propose to move the community Design Critiques from the
+current Monday 1pm ET time, to Tuesday 10am ET. The reason for this
+proposal is to better accommodate schedules and timezones of collaborators
+on current projects.
+
+I also propose to reduce the scheduled time from 1.5 hours to 1 hour
+(traditionally we have rarely gone over 1 hour).
+
+See the community Design Critiques wiki page
+<https://wiki.fluidproject.org/display/fluid/Community+Design+Critiques> for
+more information about these meetings and for past notes.
+
+Please share your input.
+
+
+- Jon.
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160704/ea74ea7a/attachment.html>
+
+From jhung at ocadu.ca  Mon Jul  4 14:17:28 2016
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 4 Jul 2016 14:17:28 +0000
+Subject: Proposal to move community Design Critiques to Tuesday 10am ET
+In-Reply-To: <CAG0oyYKC-HzRTRNTaOY+Oq_-0ndDnjwJwdcUdSgZCp=6AOfYOw@mail.gmail.com>
+References: <etPan.57715c96.34939fbf.5ccf@ocadu.ca>
+ <8274D32E-7A6E-4686-B4E4-E23AF758AB68@ocadu.ca>
+ <CAG0oyYKC-HzRTRNTaOY+Oq_-0ndDnjwJwdcUdSgZCp=6AOfYOw@mail.gmail.com>
+Message-ID: <etPan.577a6ff7.7cc6779f.51c@ocadu.ca>
+
+It won?t happen this week because I don?t feel there?s been enough consensus (also there were some holidays too).
+
+I recommend that next week?s design crit would be the first at the new time and day.
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+
+
+On July 4, 2016 at 9:02:34 AM, Justin Obara (obara.justin at gmail.com<mailto:obara.justin at gmail.com>) wrote:
+
+When will this change take effect?
+
+Thanks
+Justin
+
+
+
+On June 29, 2016 at 11:12:53 AM, Ayotte, Dana (dayotte at ocadu.ca<mailto:dayotte at ocadu.ca>) wrote:
+
+sounds great to me, thanks.
+
+
+On Jun 27, 2016, at 11:04 AM, Hung, Jonathan <jhung at ocadu.ca<mailto:jhung at ocadu.ca>> wrote:
+
+Hi everyone,
+
+I would like to propose to move the community Design Critiques from the current Monday 1pm ET time, to Tuesday 10am ET. The reason for this proposal is to better accommodate schedules and timezones of collaborators on current projects.
+
+I also propose to reduce the scheduled time from 1.5 hours to 1 hour (traditionally we have rarely gone over 1 hour).
+
+See the community Design Critiques wiki page<https://wiki.fluidproject.org/display/fluid/Community+Design+Critiques> for more information about these meetings and for past notes.
+
+Please share your input.
+
+
+- Jon.
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160704/e8385bc3/attachment.html>
+
+From jhung at ocadu.ca  Mon Jul  4 16:41:40 2016
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 4 Jul 2016 16:41:40 +0000
+Subject: Community Design Critiques July 4th Cancelled
+Message-ID: <etPan.577a91cb.5e3d6b4b.51c@ocadu.ca>
+
+Hi everyone.
+
+Today?s Design Crit has been cancelled. It will resume next week possibly at the new day and time (Tuesday, 10 am Eastern). Please refer to the ?Proposal to move community design critiques?? thread in the mailing list to give your input.
+
+If you have designs you would like to share and have feedback given, please let us know.
+
+Thanks!
+
+- Jon.
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160704/01b8702a/attachment.html>
+
+From obara.justin at gmail.com  Tue Jul  5 15:20:02 2016
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 5 Jul 2016 08:20:02 -0700
+Subject: Community Meeting ( July 6 ): Discussion: Screen Reader Strategies
+Message-ID: <CAG0oyY+ciz41VvKAP=xZT9HxLw7PkJ6TXQ3iOio5Jszo4QPL7g@mail.gmail.com>
+
+At this week?s Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( July
+6 ), Jon Hung will be leading a discussion on Screen Reader Strategies. We
+will be looking over
+http://www.heydonworks.com/article/responses-to-the-screen-reader-strategy-survey
+posted
+on heydonworks.com.
+
+Time:
+2:30 <http://airmail.calendar/2016-07-05%2014:30:00%20EDT> - 4pm EDT
+<http://airmail.calendar/2016-07-05%2016:00:00%20EDT>
+
+Join:
+Locally: IDRC Office<http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup<
+https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo video conference
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160705/53d12c74/attachment.html>
+
+From tony at raisingthefloor.org  Wed Jul  6 12:17:56 2016
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Wed, 6 Jul 2016 14:17:56 +0200
+Subject: How about having a generic demo component
+In-Reply-To: <CAFpPCBNi2bbhU0-4UC-S=rXAXGfVo0X+Yu6NEXLhD9wgP09qYQ@mail.gmail.com>
+References: <CAFqAMgveg0_h6nRAJm4A4X=svPZXtXUvUhGWwKqN=hDmo5WiaA@mail.gmail.com>
+ <CAE9TW9AjgMwy=h1aMJTmckE94nQUo56wUX2w_C-_wr18Ar7cOQ@mail.gmail.com>
+ <CAFpPCBNi2bbhU0-4UC-S=rXAXGfVo0X+Yu6NEXLhD9wgP09qYQ@mail.gmail.com>
+Message-ID: <CAE9TW9ANe0d_EuTsiBgVHWCuYhFA0iNtUhMZCTJSMhLiQEaAUQ@mail.gmail.com>
+
+Hi, Michelle:
+
+There are no formal plans that I'm aware of.  There is some work that would
+need to be done to make this possible, mainly adding the ability to load an
+initial "starting point" per topic.  Once that is done, someone would need
+to actually create the "starting point" for each topic.    Given that many
+of our tutorials and documentation already contain examples, there might be
+room to reuse some of those (and to add tests for our example code, which
+would be a big improvement).
+
+I'll bring up the topic in tonight's architecture team meeting as well, but
+if anyone has time and interest in working on, please reach out.  If there
+are at least a few people who are willing to contribute sandbox content,
+I'm happy to kick things off by pushing the work I did on the sandbox into
+a shared repository, and working the "starting point" loading code.
+
+Cheers,
+
+
+
+Tony
+
+On Tue, Jul 5, 2016 at 8:40 PM, Michelle Brennan <nachtigallen at gmail.com>
+wrote:
+
+> Has there been discussion of making a hosted version of this sandbox
+> available for folks as part of the Infusion developer documentation, or on
+> the Fluid Infusion project web page?
+>
+> It seems like this could be super helpful for getting new devs up to
+> speed.
+>
+> Michelle
+>
+> On Mon, Jul 4, 2016 at 3:19 AM, Tony Atkins <tony at raisingthefloor.org>
+> wrote:
+>
+>> Hi, Dinuka:
+>>
+>> Earlier in my own learning process, I worked on something similar, a
+>> sandbox for working with a Fluid component:
+>>
+>> https://github.com/the-t-in-rtf/fluid-sandbox
+>>
+>> That sandbox will let you make configuration changes to a component and
+>> see the changes on screen.  It works for model changes, events, and view
+>> components at the moment.
+>>
+>> If you have a little time to collaborate and can think of topics that
+>> were hard to learn, I'm happy to set up a couple of pairing sessions and
+>> work on some live tutorials together.
+>>
+>> Cheers,
+>>
+>>
+>> Tony
+>>
+>> On Fri, Jul 1, 2016 at 2:15 PM, Dinuka Desilva <l.dinukadesilva at gmail.com
+>> > wrote:
+>>
+>>> Hi all,
+>>>
+>>> When I go through infusion documentation, i felt like it's quit
+>>> difficult to get a clear understanding of the infusion syntax and
+>>> components since most of them are textual descriptions. Also I felt even
+>>> lazy when I have to setup everything when I wanted to try out something.
+>>> Actually I really had a need of having a live example available in the
+>>> documentations.
+>>>
+>>> I had the same need even for my GSOC project and I came up with kind of
+>>> an implementation like which is in this page
+>>> http://dinukadesilva.github.io/music-ctrls/demo/piano.html.
+>>>
+>>> As a starting point of improving documentation pages, I think it would
+>>> be great having a generic component which is capable in generating a live
+>>> editor and a preview for a given code sample. So, that we can have this
+>>> integrated into our documentations as well.
+>>>
+>>> Also using this, we can build a library which generates demo pages for
+>>> front end libraries which expands to another project.
+>>>
+>>> Let me know your thoughts......
+>>>
+>>> Thanks
+>>>
+>>>
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>>> To unsubscribe, change settings or access archives,
+>>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>>
+>>
+>>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>
+>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160706/3c55bb6d/attachment.html>
+
+From obara.justin at gmail.com  Wed Jul  6 12:41:01 2016
+From: obara.justin at gmail.com (Justin Obara)
+Date: Wed, 6 Jul 2016 05:41:01 -0700
+Subject: How about having a generic demo component
+In-Reply-To: <CAE9TW9ANe0d_EuTsiBgVHWCuYhFA0iNtUhMZCTJSMhLiQEaAUQ@mail.gmail.com>
+References: <CAFqAMgveg0_h6nRAJm4A4X=svPZXtXUvUhGWwKqN=hDmo5WiaA@mail.gmail.com>
+ <CAE9TW9AjgMwy=h1aMJTmckE94nQUo56wUX2w_C-_wr18Ar7cOQ@mail.gmail.com>
+ <CAFpPCBNi2bbhU0-4UC-S=rXAXGfVo0X+Yu6NEXLhD9wgP09qYQ@mail.gmail.com>
+ <CAE9TW9ANe0d_EuTsiBgVHWCuYhFA0iNtUhMZCTJSMhLiQEaAUQ@mail.gmail.com>
+Message-ID: <CAG0oyYJXykbUZvDpWJmyfTR6fSk79M=c0noOtNNcVZXee5wuqw@mail.gmail.com>
+
+Hi Tony,
+
+The infusion repo includes a directory of examples. These were, and I
+believe in some cases are, intended to be used with the infusion
+documentation. Hopefully it?s the type of thing you were hoping for as the
+sandbox content.
+
+https://github.com/fluid-project/infusion/tree/master/examples
+
+Thanks
+Justin
+
+On July 6, 2016 at 8:18:52 AM, Tony Atkins (tony at raisingthefloor.org) wrote:
+
+Hi, Michelle:
+
+There are no formal plans that I'm aware of.  There is some work that would
+need to be done to make this possible, mainly adding the ability to load an
+initial "starting point" per topic.  Once that is done, someone would need
+to actually create the "starting point" for each topic.    Given that many
+of our tutorials and documentation already contain examples, there might be
+room to reuse some of those (and to add tests for our example code, which
+would be a big improvement).
+
+I'll bring up the topic in tonight's architecture team meeting as well, but
+if anyone has time and interest in working on, please reach out.  If there
+are at least a few people who are willing to contribute sandbox content,
+I'm happy to kick things off by pushing the work I did on the sandbox into
+a shared repository, and working the "starting point" loading code.
+
+Cheers,
+
+
+
+Tony
+
+On Tue, Jul 5, 2016 at 8:40 PM, Michelle Brennan <nachtigallen at gmail.com>
+wrote:
+
+> Has there been discussion of making a hosted version of this sandbox
+> available for folks as part of the Infusion developer documentation, or on
+> the Fluid Infusion project web page?
+>
+> It seems like this could be super helpful for getting new devs up to
+> speed.
+>
+> Michelle
+>
+> On Mon, Jul 4, 2016 at 3:19 AM, Tony Atkins <tony at raisingthefloor.org>
+> wrote:
+>
+>> Hi, Dinuka:
+>>
+>> Earlier in my own learning process, I worked on something similar, a
+>> sandbox for working with a Fluid component:
+>>
+>> https://github.com/the-t-in-rtf/fluid-sandbox
+>>
+>> That sandbox will let you make configuration changes to a component and
+>> see the changes on screen.  It works for model changes, events, and view
+>> components at the moment.
+>>
+>> If you have a little time to collaborate and can think of topics that
+>> were hard to learn, I'm happy to set up a couple of pairing sessions and
+>> work on some live tutorials together.
+>>
+>> Cheers,
+>>
+>>
+>> Tony
+>>
+>> On Fri, Jul 1, 2016 at 2:15 PM, Dinuka Desilva <l.dinukadesilva at gmail.com
+>> > wrote:
+>>
+>>> Hi all,
+>>>
+>>> When I go through infusion documentation, i felt like it's quit
+>>> difficult to get a clear understanding of the infusion syntax and
+>>> components since most of them are textual descriptions. Also I felt even
+>>> lazy when I have to setup everything when I wanted to try out something.
+>>> Actually I really had a need of having a live example available in the
+>>> documentations.
+>>>
+>>> I had the same need even for my GSOC project and I came up with kind of
+>>> an implementation like which is in this page
+>>> http://dinukadesilva.github.io/music-ctrls/demo/piano.html.
+>>>
+>>> As a starting point of improving documentation pages, I think it would
+>>> be great having a generic component which is capable in generating a live
+>>> editor and a preview for a given code sample. So, that we can have this
+>>> integrated into our documentations as well.
+>>>
+>>> Also using this, we can build a library which generates demo pages for
+>>> front end libraries which expands to another project.
+>>>
+>>> Let me know your thoughts......
+>>>
+>>> Thanks
+>>>
+>>>
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>>> To unsubscribe, change settings or access archives,
+>>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>>
+>>
+>>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>
+>
+>
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160706/a80a8f99/attachment.html>
+
+From jhung at ocadu.ca  Wed Jul  6 14:04:21 2016
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Wed, 6 Jul 2016 14:04:21 +0000
+Subject: Community Meeting ( July 6 ): Discussion: Screen Reader Strategies
+In-Reply-To: <CAG0oyY+ciz41VvKAP=xZT9HxLw7PkJ6TXQ3iOio5Jszo4QPL7g@mail.gmail.com>
+References: <CAG0oyY+ciz41VvKAP=xZT9HxLw7PkJ6TXQ3iOio5Jszo4QPL7g@mail.gmail.com>
+Message-ID: <etPan.577d0fe4.5bb88302.98d@ocadu.ca>
+
+For today?s community meeting, we will be doing some activities using a computer. If you have a computer or device, please bring it along.
+
+If you will not have access to a computer, feel free to pair with someone or follow along in the discussion.
+
+Thanks!
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+
+
+On July 5, 2016 at 11:20:41 AM, Justin Obara (obara.justin at gmail.com<mailto:obara.justin at gmail.com>) wrote:
+
+
+At this week?s Community Meeting<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( July 6 ), Jon Hung will be leading a discussion on Screen Reader Strategies. We will be looking over http://www.heydonworks.com/article/responses-to-the-screen-reader-strategy-survey posted on heydonworks.com<http://heydonworks.com>.
+
+Time:
+2:30<http://airmail.calendar/2016-07-05%2014:30:00%20EDT> - 4pm EDT<http://airmail.calendar/2016-07-05%2016:00:00%20EDT>
+
+Join:
+Locally: IDRC Office<http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> Vidyo video conference
+
+Thanks
+Justin
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160706/2bc697f0/attachment.html>
+
+From tony at raisingthefloor.org  Wed Jul  6 14:16:14 2016
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Wed, 6 Jul 2016 16:16:14 +0200
+Subject: How about having a generic demo component
+In-Reply-To: <CAG0oyYJXykbUZvDpWJmyfTR6fSk79M=c0noOtNNcVZXee5wuqw@mail.gmail.com>
+References: <CAFqAMgveg0_h6nRAJm4A4X=svPZXtXUvUhGWwKqN=hDmo5WiaA@mail.gmail.com>
+ <CAE9TW9AjgMwy=h1aMJTmckE94nQUo56wUX2w_C-_wr18Ar7cOQ@mail.gmail.com>
+ <CAFpPCBNi2bbhU0-4UC-S=rXAXGfVo0X+Yu6NEXLhD9wgP09qYQ@mail.gmail.com>
+ <CAE9TW9ANe0d_EuTsiBgVHWCuYhFA0iNtUhMZCTJSMhLiQEaAUQ@mail.gmail.com>
+ <CAG0oyYJXykbUZvDpWJmyfTR6fSk79M=c0noOtNNcVZXee5wuqw@mail.gmail.com>
+Message-ID: <CAE9TW9BjpdQq_YzJk_iWfpc771YPxrvy1a+=WC9meVFR3GNU8A@mail.gmail.com>
+
+Thanks, Justin.
+
+The sandbox is good for learning about things that are based on
+ViewComponent, so these might be good starting points.  However, the
+sandbox was designed to only allow changes through configuration, and a few
+of these require code beyond just instantiating the component with its
+options (the Progress component
+<https://github.com/fluid-project/infusion/blob/master/examples/components/progress/bidirectionalAnimation/index.html>,
+for example).  In a quick review, it seems like something like the Reorderer
+<https://github.com/fluid-project/infusion/blob/master/examples/components/reorderer/tableRow/index.html>
+is a good first candidate, as it just requires markup and instantiating the
+component.
+
+Anyway, depending on how it goes I might have a little time to spike the
+"starting point" loader one morning next week.  Still looking for partners,
+though... ;)
+
+Cheers,
+
+
+Tony
+
+On Wed, Jul 6, 2016 at 2:41 PM, Justin Obara <obara.justin at gmail.com> wrote:
+
+> Hi Tony,
+>
+> The infusion repo includes a directory of examples. These were, and I
+> believe in some cases are, intended to be used with the infusion
+> documentation. Hopefully it?s the type of thing you were hoping for as the
+> sandbox content.
+>
+> https://github.com/fluid-project/infusion/tree/master/examples
+>
+> Thanks
+> Justin
+>
+> On July 6, 2016 at 8:18:52 AM, Tony Atkins (tony at raisingthefloor.org)
+> wrote:
+>
+> Hi, Michelle:
+>
+> There are no formal plans that I'm aware of.  There is some work that
+> would need to be done to make this possible, mainly adding the ability to
+> load an initial "starting point" per topic.  Once that is done, someone
+> would need to actually create the "starting point" for each topic.    Given
+> that many of our tutorials and documentation already contain examples,
+> there might be room to reuse some of those (and to add tests for our
+> example code, which would be a big improvement).
+>
+> I'll bring up the topic in tonight's architecture team meeting as well,
+> but if anyone has time and interest in working on, please reach out.  If
+> there are at least a few people who are willing to contribute sandbox
+> content, I'm happy to kick things off by pushing the work I did on the
+> sandbox into a shared repository, and working the "starting point" loading
+> code.
+>
+> Cheers,
+>
+>
+>
+> Tony
+>
+> On Tue, Jul 5, 2016 at 8:40 PM, Michelle Brennan <nachtigallen at gmail.com>
+> wrote:
+>
+>> Has there been discussion of making a hosted version of this sandbox
+>> available for folks as part of the Infusion developer documentation, or on
+>> the Fluid Infusion project web page?
+>>
+>> It seems like this could be super helpful for getting new devs up to
+>> speed.
+>>
+>> Michelle
+>>
+>> On Mon, Jul 4, 2016 at 3:19 AM, Tony Atkins <tony at raisingthefloor.org>
+>> wrote:
+>>
+>>> Hi, Dinuka:
+>>>
+>>> Earlier in my own learning process, I worked on something similar, a
+>>> sandbox for working with a Fluid component:
+>>>
+>>> https://github.com/the-t-in-rtf/fluid-sandbox
+>>>
+>>> That sandbox will let you make configuration changes to a component and
+>>> see the changes on screen.  It works for model changes, events, and view
+>>> components at the moment.
+>>>
+>>> If you have a little time to collaborate and can think of topics that
+>>> were hard to learn, I'm happy to set up a couple of pairing sessions and
+>>> work on some live tutorials together.
+>>>
+>>> Cheers,
+>>>
+>>>
+>>> Tony
+>>>
+>>> On Fri, Jul 1, 2016 at 2:15 PM, Dinuka Desilva <
+>>> l.dinukadesilva at gmail.com> wrote:
+>>>
+>>>> Hi all,
+>>>>
+>>>> When I go through infusion documentation, i felt like it's quit
+>>>> difficult to get a clear understanding of the infusion syntax and
+>>>> components since most of them are textual descriptions. Also I felt even
+>>>> lazy when I have to setup everything when I wanted to try out something.
+>>>> Actually I really had a need of having a live example available in the
+>>>> documentations.
+>>>>
+>>>> I had the same need even for my GSOC project and I came up with kind of
+>>>> an implementation like which is in this page
+>>>> http://dinukadesilva.github.io/music-ctrls/demo/piano.html.
+>>>>
+>>>> As a starting point of improving documentation pages, I think it would
+>>>> be great having a generic component which is capable in generating a live
+>>>> editor and a preview for a given code sample. So, that we can have this
+>>>> integrated into our documentations as well.
+>>>>
+>>>> Also using this, we can build a library which generates demo pages for
+>>>> front end libraries which expands to another project.
+>>>>
+>>>> Let me know your thoughts......
+>>>>
+>>>> Thanks
+>>>>
+>>>>
+>>>> _______________________________________________________
+>>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>>>> To unsubscribe, change settings or access archives,
+>>>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>>>
+>>>
+>>>
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>>> To unsubscribe, change settings or access archives,
+>>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>>
+>>
+>>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160706/46c00caa/attachment.html>
+
+From jhung at ocadu.ca  Wed Jul  6 15:13:40 2016
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Wed, 6 Jul 2016 15:13:40 +0000
+Subject: Community Meeting ( July 6 ): Discussion: Screen Reader Strategies
+In-Reply-To: <etPan.577d0fe4.5bb88302.98d@ocadu.ca>
+References: <CAG0oyY+ciz41VvKAP=xZT9HxLw7PkJ6TXQ3iOio5Jszo4QPL7g@mail.gmail.com>
+ <etPan.577d0fe4.5bb88302.98d@ocadu.ca>
+Message-ID: <etPan.577d2023.6494616.98d@ocadu.ca>
+
+We will be using this Google Doc to help guide our discussion today: Community Meeting July 6 - Screen Reader Strategy Survey<https://docs.google.com/document/d/1jRpUkuQratJfFcYq7EyeqSVdo_NGREaYaEsXdJImzUI/edit?usp=sharing>
+
+ Feel free to edit, add, and make notes in that document.
+
+
+On July 6, 2016 at 10:04:22 AM, Hung, Jonathan (jhung at ocadu.ca<mailto:jhung at ocadu.ca>) wrote:
+
+For today?s community meeting, we will be doing some activities using a computer. If you have a computer or device, please bring it along.
+
+If you will not have access to a computer, feel free to pair with someone or follow along in the discussion.
+
+Thanks!
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+
+
+On July 5, 2016 at 11:20:41 AM, Justin Obara (obara.justin at gmail.com<mailto:obara.justin at gmail.com>) wrote:
+
+
+At this week?s Community Meeting<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( July 6 ), Jon Hung will be leading a discussion on Screen Reader Strategies. We will be looking over http://www.heydonworks.com/article/responses-to-the-screen-reader-strategy-survey posted on heydonworks.com<http://heydonworks.com>.
+
+Time:
+2:30<http://airmail.calendar/2016-07-05%2014:30:00%20EDT> - 4pm EDT<http://airmail.calendar/2016-07-05%2016:00:00%20EDT>
+
+Join:
+Locally: IDRC Office<http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> Vidyo video conference
+
+Thanks
+Justin
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160706/209954b5/attachment.html>
+
+From jhung at ocadu.ca  Thu Jul  7 15:18:07 2016
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Thu, 7 Jul 2016 15:18:07 +0000
+Subject: Proposal to move community Design Critiques to Tuesday 10am ET
+In-Reply-To: <8274D32E-7A6E-4686-B4E4-E23AF758AB68@ocadu.ca>
+References: <etPan.57715c96.34939fbf.5ccf@ocadu.ca>
+ <8274D32E-7A6E-4686-B4E4-E23AF758AB68@ocadu.ca>
+Message-ID: <etPan.577e72b0.29056d03.98d@ocadu.ca>
+
++1 for me.
+
+At this moment I have not heard any objections to the change in time. Lazy consensus will carry this proposal 4pm ET today unless I hear otherwise.
+
+Thanks for your responses!
+
+- Jon.
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+
+
+On June 29, 2016 at 11:12:34 AM, Ayotte, Dana (dayotte at ocadu.ca<mailto:dayotte at ocadu.ca>) wrote:
+
+sounds great to me, thanks.
+
+
+On Jun 27, 2016, at 11:04 AM, Hung, Jonathan <jhung at ocadu.ca<mailto:jhung at ocadu.ca>> wrote:
+
+Hi everyone,
+
+I would like to propose to move the community Design Critiques from the current Monday 1pm ET time, to Tuesday 10am ET. The reason for this proposal is to better accommodate schedules and timezones of collaborators on current projects.
+
+I also propose to reduce the scheduled time from 1.5 hours to 1 hour (traditionally we have rarely gone over 1 hour).
+
+See the community Design Critiques wiki page<https://wiki.fluidproject.org/display/fluid/Community+Design+Critiques> for more information about these meetings and for past notes.
+
+Please share your input.
+
+
+- Jon.
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160707/dae7b9b6/attachment.html>
+
+From stanislav.nikolaev.shterev at gmail.com  Thu Jul  7 15:23:52 2016
+From: stanislav.nikolaev.shterev at gmail.com (Stanislav Shterev)
+Date: Thu, 7 Jul 2016 18:23:52 +0300
+Subject: GSOC UIO Mobile - pull request and feedback
+Message-ID: <CABO5A6Un7V=x9SO76wCqbONva8OAxAmn=V1sZmGOYzjGakvaFA@mail.gmail.com>
+
+Hello everyone,
+
+I am working on the responsive version of the UI options as part of the
+Google Summer of Code program. I made a pull request with all the changes
+that I have done so far (https://github.com/fluid-project/infusion/pull/726).
+I will be very thankful is some of you can have a look at it and give some
+feedback.
+
+Thank you in advance,
+Stanislav Shterev
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160707/1eaf9766/attachment.html>
+
+From sshahi at ocadu.ca  Thu Jul  7 17:15:29 2016
+From: sshahi at ocadu.ca (Shahi, Sepideh)
+Date: Thu, 7 Jul 2016 17:15:29 +0000
+Subject: Ideas for the "Introduction to Design" Community Workshop
+Message-ID: <D480E014-9707-4B4C-842C-6216EC6D1E93@ocadu.ca>
+
+Hello Everyone,
+There has been a general interest to have a community workshop about ?Design Principles? or ?Introduction to Design? within the context of inclusive design. Dana and I will be leading a workshop about this topic on July 27th and we were curious about what the Fluid community would like to know or discuss about design.
+So we?d like to throw a few questions out to start the conversation about this topic. However, you are not limited to these questions; let us know if there are other design related topics/issues you would like to be discussed in the workshop:
+
+  1.  What are the big or small questions you have about design? These can be related to design processes, methods, tools, specific fields, etc.
+  2.  Are you interested in knowing how you could benefit from design in your field?
+  3.  Are you interested in doing some hands-on activities? We can try some of the ?Inclusive Design Guide? activities as a group or some of the tools created by Jutta.
+
+We are eagerly looking forward to hearing from you.
+
+Best,
+
+SEPIDEH SHAHI
+
+INCLUSIVE DESIGNER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+T: 416 977 6000 x3951
+E: sshahi at ocadu.ca<mailto:sshahi at ocadu.ca>
+
+www.ocadu.ca<http://www.ocadu.ca/>
+www.idrc.ocad.ca<http://www.idrc.ocad.ca/>
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160707/4866c980/attachment.html>
+
+From sparshpaliwal123 at gmail.com  Sat Jul  9 16:33:34 2016
+From: sparshpaliwal123 at gmail.com (sparsh paliwal)
+Date: Sat, 9 Jul 2016 22:03:34 +0530
+Subject: Re[Ideas for the "Introduction to Design" Community Workshop]
+Message-ID: <CAJHDvuyBCWJNJEk+JPEiZrSNqpt8R8DRxMvEK2UFmVXhAtwJtQ@mail.gmail.com>
+
+Hello,
+
+I am very excited about the Workshop. I would love if you can cover some of
+these-
+
+1. Some important principles of Interaction Design like Fitts's law,
+Gestalts law and others with practical implications. And how to involve
+these in our works.
+2. I would love to know about the different design process that you follow
+for approaching a functionally rich solution to a problem.
+3. Wire-framing tools for making our mock-ups more interactive and
+presentable.
+
+Hope this is not out of scope of discussion of the meeting.
+
+Regards,
+Sparsh
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160709/3bd727e5/attachment.html>
+
+From jhung at ocadu.ca  Mon Jul 11 13:26:10 2016
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 11 Jul 2016 13:26:10 +0000
+Subject: Ideas for the "Introduction to Design" Community Workshop
+In-Reply-To: <D480E014-9707-4B4C-842C-6216EC6D1E93@ocadu.ca>
+References: <D480E014-9707-4B4C-842C-6216EC6D1E93@ocadu.ca>
+Message-ID: <etPan.57839e77.14f98213.2030@ocadu.ca>
+
+Hi Sepideh,
+
+We have some folks related to the PhET project visiting on July 19-22. I think they would very much like to be part of this and learn what they can from our processes.
+
+Since they are here before the meeting on the 27th, perhaps they will be a good audience to help refine the workshop?
+
+- Jon.
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+
+
+On July 7, 2016 at 1:15:47 PM, Shahi, Sepideh (sshahi at ocadu.ca<mailto:sshahi at ocadu.ca>) wrote:
+
+Hello Everyone,
+There has been a general interest to have a community workshop about ?Design Principles? or ?Introduction to Design? within the context of inclusive design. Dana and I will be leading a workshop about this topic on July 27th and we were curious about what the Fluid community would like to know or discuss about design.
+So we?d like to throw a few questions out to start the conversation about this topic. However, you are not limited to these questions; let us know if there are other design related topics/issues you would like to be discussed in the workshop:
+
+  1.  What are the big or small questions you have about design? These can be related to design processes, methods, tools, specific fields, etc.
+  2.  Are you interested in knowing how you could benefit from design in your field?
+  3.  Are you interested in doing some hands-on activities? We can try some of the ?Inclusive Design Guide? activities as a group or some of the tools created by Jutta.
+
+We are eagerly looking forward to hearing from you.
+
+Best,
+
+SEPIDEH SHAHI
+
+INCLUSIVE DESIGNER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+T: 416 977 6000 x3951
+E: sshahi at ocadu.ca<mailto:sshahi at ocadu.ca>
+
+www.ocadu.ca<http://www.ocadu.ca/>
+www.idrc.ocad.ca<http://www.idrc.ocad.ca/>
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160711/59355bb5/attachment.html>
+
+From sshahi at ocadu.ca  Mon Jul 11 13:43:08 2016
+From: sshahi at ocadu.ca (Shahi, Sepideh)
+Date: Mon, 11 Jul 2016 13:43:08 +0000
+Subject: Ideas for the "Introduction to Design" Community Workshop
+In-Reply-To: <etPan.57839e77.14f98213.2030@ocadu.ca>
+References: <D480E014-9707-4B4C-842C-6216EC6D1E93@ocadu.ca>
+ <etPan.57839e77.14f98213.2030@ocadu.ca>
+Message-ID: <26435D4C-8299-460E-9ACA-C204BCE01C5E@ocadu.ca>
+
+Jon,
+I think that?s a great idea! I?m not aware of their schedule when they are visiting. So please kindly let me know, whenever you found an availability to discuss the workshop topic with them.
+
+Thanks,
+
+SEPIDEH SHAHI
+
+INCLUSIVE DESIGNER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+T: 416 977 6000 x3951
+E: sshahi at ocadu.ca<mailto:sshahi at ocadu.ca>
+
+www.ocadu.ca<http://www.ocadu.ca/>
+www.idrc.ocad.ca<http://www.idrc.ocad.ca/>
+
+On Jul 11, 2016, at 9:26 AM, Hung, Jonathan <jhung at ocadu.ca<mailto:jhung at ocadu.ca>> wrote:
+
+Hi Sepideh,
+
+We have some folks related to the PhET project visiting on July 19-22. I think they would very much like to be part of this and learn what they can from our processes.
+
+Since they are here before the meeting on the 27th, perhaps they will be a good audience to help refine the workshop?
+
+- Jon.
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+
+
+On July 7, 2016 at 1:15:47 PM, Shahi, Sepideh (sshahi at ocadu.ca<mailto:sshahi at ocadu.ca>) wrote:
+
+Hello Everyone,
+There has been a general interest to have a community workshop about ?Design Principles? or ?Introduction to Design? within the context of inclusive design. Dana and I will be leading a workshop about this topic on July 27th and we were curious about what the Fluid community would like to know or discuss about design.
+So we?d like to throw a few questions out to start the conversation about this topic. However, you are not limited to these questions; let us know if there are other design related topics/issues you would like to be discussed in the workshop:
+
+  1.  What are the big or small questions you have about design? These can be related to design processes, methods, tools, specific fields, etc.
+  2.  Are you interested in knowing how you could benefit from design in your field?
+  3.  Are you interested in doing some hands-on activities? We can try some of the ?Inclusive Design Guide? activities as a group or some of the tools created by Jutta.
+
+We are eagerly looking forward to hearing from you.
+
+Best,
+
+SEPIDEH SHAHI
+
+INCLUSIVE DESIGNER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+T: 416 977 6000 x3951
+E: sshahi at ocadu.ca<mailto:sshahi at ocadu.ca>
+
+www.ocadu.ca<http://www.ocadu.ca/>
+www.idrc.ocad.ca<http://www.idrc.ocad.ca/>
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160711/66188322/attachment.html>
+
+From obara.justin at gmail.com  Mon Jul 11 16:24:00 2016
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 11 Jul 2016 09:24:00 -0700
+Subject: Community Meeting ( July 13 ): Discussion of use cases for built-in
+ a11y features on Windows and Mac
+Message-ID: <CAG0oyYJedoohjSL6La-3AeNnwjdEdmYMr7k2nSBOBaHyc+8KhQ@mail.gmail.com>
+
+At this weeks Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> Julia
+Foster will be leading a discussion on use cases for built-in a11y features
+on Windows and Mac. This is a continuation from the June 22 Community
+Meeting. It will walk through the accessibility features in Windows and
+brainstorms on who would use them, in what context, for what purpose (i.e.
+condition/function, environment, activity/task being done, etc.).
+
+Time:
+2:30 - 4pm EDT
+
+Join:
+Locally: IDRC Office<http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup<
+https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo video conference
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160711/089c88b9/attachment.html>
+
+From jhung at ocadu.ca  Mon Jul 11 16:29:27 2016
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 11 Jul 2016 16:29:27 +0000
+Subject: Proposal to move community Design Critiques to Tuesday 10am ET
+In-Reply-To: <etPan.577e72b0.29056d03.98d@ocadu.ca>
+References: <etPan.57715c96.34939fbf.5ccf@ocadu.ca>
+ <8274D32E-7A6E-4686-B4E4-E23AF758AB68@ocadu.ca>
+ <etPan.577e72b0.29056d03.98d@ocadu.ca>
+Message-ID: <etPan.5783c96c.640e685a.2030@ocadu.ca>
+
+Hi everyone,
+
+The Community Design Critiques have been moved to Tuesdays 10am ET and will be for a duration of 1 hour.
+
+For more information please see the Community Design Critiques wiki page<https://wiki.fluidproject.org/display/fluid/Community+Design+Critiques>.
+
+Thanks!
+
+- Jon.
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+
+
+On July 7, 2016 at 11:18:07 AM, Hung, Jonathan (jhung at ocadu.ca<mailto:jhung at ocadu.ca>) wrote:
+
++1 for me.
+
+At this moment I have not heard any objections to the change in time. Lazy consensus will carry this proposal 4pm ET today unless I hear otherwise.
+
+Thanks for your responses!
+
+- Jon.
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+
+
+On June 29, 2016 at 11:12:34 AM, Ayotte, Dana (dayotte at ocadu.ca<mailto:dayotte at ocadu.ca>) wrote:
+
+sounds great to me, thanks.
+
+
+On Jun 27, 2016, at 11:04 AM, Hung, Jonathan <jhung at ocadu.ca<mailto:jhung at ocadu.ca>> wrote:
+
+Hi everyone,
+
+I would like to propose to move the community Design Critiques from the current Monday 1pm ET time, to Tuesday 10am ET. The reason for this proposal is to better accommodate schedules and timezones of collaborators on current projects.
+
+I also propose to reduce the scheduled time from 1.5 hours to 1 hour (traditionally we have rarely gone over 1 hour).
+
+See the community Design Critiques wiki page<https://wiki.fluidproject.org/display/fluid/Community+Design+Critiques> for more information about these meetings and for past notes.
+
+Please share your input.
+
+
+- Jon.
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160711/43684ff8/attachment.html>
+
+From godfrey.wong at mail.utoronto.ca  Mon Jul 11 20:19:51 2016
+From: godfrey.wong at mail.utoronto.ca (godfrey wong)
+Date: Mon, 11 Jul 2016 16:19:51 -0400
+Subject: Meeting Summary - Inclusive Learning Design Handbook & Inclusive
+ Design Guidelines
+Message-ID: <CAG1mqW1eayN_6gOPq-BT8MoHyGRTP397Suqs5LAJ6ONStLG-TA@mail.gmail.com>
+
+Hi all,
+
+Tim and I, the two occupational therapy students on placement at IDRC are
+currently taking a look through the Inclusive Design Guidelines as well as
+the Inclusive Learning Design Handbook. We had a discussion with Dana and
+Sepideh in regards to what can be addressed to further develop the two
+resources. The following provides a summary of what was discussed:
+
+
+   -
+
+   The Inclusive Design Guidelines currently refers to the Inclusive
+   Learning Design Handbook but not vice versa
+   -
+
+      Include references to Inclusive Design Guidelines where applicable in
+      the Inclusive Learning Design Handbook
+      -
+
+   There are some overlaps between the Inclusive Learning Design Handbook
+   and the Inclusive Design Guidelines
+   -
+
+      Establish what needs to be repeated, and what needs to be
+      differentiated amongst the two resources
+      -
+
+   Possible addition of assistive device information to Inclusive Design
+   Learning Handbook
+   -
+
+      Might be referencing existing external sources as opposed to creating
+      our own
+      -
+
+   Incorporating vignettes into sections of the Inclusive Learning Design
+   Handbook
+   -
+
+      Create ?before and after? example for design recommendations to
+      demonstrate possible end user experience
+      -
+
+   Occupational students to keep a running list of inconsistencies between
+   the two resources as well as identify content that can be modified or
+   rephrased to be made more understandable to audience members outside of the
+   community
+
+
+We welcome any feedback or thoughts about this project.
+
+Godfrey and Tim
+
+MScOT Candidates
+University of Toronto
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160711/664fd53a/attachment.html>
+
+From jmitchell at ocadu.ca  Mon Jul 11 20:27:17 2016
+From: jmitchell at ocadu.ca (Mitchell, Jess)
+Date: Mon, 11 Jul 2016 20:27:17 +0000
+Subject: Meeting Summary - Inclusive Learning Design Handbook &
+ Inclusive Design Guidelines
+In-Reply-To: <CAG1mqW1eayN_6gOPq-BT8MoHyGRTP397Suqs5LAJ6ONStLG-TA@mail.gmail.com>
+References: <CAG1mqW1eayN_6gOPq-BT8MoHyGRTP397Suqs5LAJ6ONStLG-TA@mail.gmail.com>
+Message-ID: <EFE4FE43-4FF9-4BA9-8A10-33831D26A205@ocadu.ca>
+
+Godfrey and Tim,
+
+Welcome!
+
+I?m particularly interested in this item on your list:
+
+> 	? Incorporating vignettes into sections of the Inclusive Learning Design Handbook
+> 		? Create ?before and after? example for design recommendations to demonstrate possible end user experience
+
+I?m not sure if it means what I think it means, but I think it?d be really useful and cool to see a kind of OT-specifically designed example of the ILDH and the guide ? in other words, if you were to take these tools into a clinical setting, how would you reconfigure them or redesign them or customize them to meet the context? For OTs? For patients?
+
+Best,
+Jess
+
+
+~~~~~~~~~~~~~~~~~~~~~~
+Jess Mitchell
+(GMT - 4:00)
+Senior Manager, R&D + Design
+OCAD University, Toronto
+Inclusive Design Research Centre
+jmitchell at ocadu.ca
+skype: jesshmitchell
+http://idrc.ocad.ca/
+http://inclusivedesign.ca/
+http://fluidproject.org
+~~~~~~~~~~~~~~~~~~~~~~
+
+
+
+From jhung at ocadu.ca  Tue Jul 12 13:53:45 2016
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Tue, 12 Jul 2016 13:53:45 +0000
+Subject: Meeting Summary - Inclusive Learning Design Handbook &
+ Inclusive Design Guidelines
+In-Reply-To: <CAG1mqW1eayN_6gOPq-BT8MoHyGRTP397Suqs5LAJ6ONStLG-TA@mail.gmail.com>
+References: <CAG1mqW1eayN_6gOPq-BT8MoHyGRTP397Suqs5LAJ6ONStLG-TA@mail.gmail.com>
+Message-ID: <etPan.5784f668.1d6bff56.101@ocadu.ca>
+
+This is really good, thank you!
+
+I feel like we need to do some cleaning up of the structure of the information on the ILDH.  Just one example, ?Video Content and Learning<http://handbook.floeproject.org/VideoContentAndLearning.html>? is a topic located under the ?Methods? category, but ?EPUB? is its own category. To me they should be on the same level since they?re both related to delivery of content via a specific medium.
+
+
+  *
+     *   Establish what needs to be repeated, and what needs to be differentiated amongst the two resources
+
+I think now would be a good time to refine and refocus the ILDH. The ILDH can feel a bit scattered, so it?ll be good to clean it up in light of what the Guides now offer us.
+
+- Jon.
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+
+
+On July 11, 2016 at 4:21:04 PM, godfrey wong (godfrey.wong at mail.utoronto.ca<mailto:godfrey.wong at mail.utoronto.ca>) wrote:
+
+Hi all,
+
+
+Tim and I, the two occupational therapy students on placement at IDRC are currently taking a look through the Inclusive Design Guidelines as well as the Inclusive Learning Design Handbook. We had a discussion with Dana and Sepideh in regards to what can be addressed to further develop the two resources. The following provides a summary of what was discussed:
+
+
+  *   The Inclusive Design Guidelines currently refers to the Inclusive Learning Design Handbook but not vice versa
+
+  *
+     *   Include references to Inclusive Design Guidelines where applicable in the Inclusive Learning Design Handbook
+
+  *   There are some overlaps between the Inclusive Learning Design Handbook and the Inclusive Design Guidelines
+
+  *
+     *   Establish what needs to be repeated, and what needs to be differentiated amongst the two resources
+
+  *   Possible addition of assistive device information to Inclusive Design Learning Handbook
+
+  *
+     *   Might be referencing existing external sources as opposed to creating our own
+
+  *   Incorporating vignettes into sections of the Inclusive Learning Design Handbook
+
+  *
+     *   Create ?before and after? example for design recommendations to demonstrate possible end user experience
+
+  *   Occupational students to keep a running list of inconsistencies between the two resources as well as identify content that can be modified or rephrased to be made more understandable to audience members outside of the community
+
+
+We welcome any feedback or thoughts about this project.
+
+
+Godfrey and Tim
+
+MScOT Candidates
+
+University of Toronto
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160712/d3f53cf0/attachment.html>
+
+From jhung at ocadu.ca  Thu Jul 14 20:23:57 2016
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Thu, 14 Jul 2016 20:23:57 +0000
+Subject: CAST Figuration v1.0.0 released
+Message-ID: <etPan.5787f4dc.14d81288.ffe@ocadu.ca>
+
+Hi everyone,
+
+CAST<http://www.cast.org/> has released Figuration<http://figuration.org/> - an accessible front end framework based off of Bootstrap.
+
+Here?s a quote from their project description<http://aem.cast.org/creating/cast-figuration.html>:
+
+"CAST Figuration is a package of CSS and Javascript that can be used as a starting point for building an accessible, cross-device, interactive web site.  It contains styles for text and buttons; interactive elements such as menus, tabs, sliders, and modal dialogs; column and grid layouts that adapt to the screen and device in use; color schemes that pass WCAG contrast checks; and advanced components such as an HTML5 audio and video player with interactive captions.  All components are built to be usable via mouse, keyboard, or touch interaction as well as accessible to screen readers and other assistive technology.?
+
+V1.0.0 can be downloaded from the Figuration website, and the source<https://github.com/cast-org/figuration> is also available on github.
+
+I?d be interested in hearing your thoughts if you use it in projects.
+
+- Jon.
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160714/4c1c2ceb/attachment.html>
+
+From dayotte at ocadu.ca  Fri Jul 15 12:56:08 2016
+From: dayotte at ocadu.ca (Ayotte, Dana)
+Date: Fri, 15 Jul 2016 12:56:08 +0000
+Subject: notes from design crit - First Discovery Game
+Message-ID: <8377EE69-4C84-47AB-8260-F26BB9748439@ocadu.ca>
+
+Hi All,
+
+Thanks for your feedback on the first discovery game so far. Here is the google doc that we went through at the design crit this week - you?ll find the discussion notes from the crit towards the bottom of the doc, and some additional comments from Jim (thanks Jim!).
+
+Please let us know if we missed anything and provide any further feedback you may have directly in the doc or here on the list.
+
+https://docs.google.com/document/d/1S8VUkWdqrUBA7ARZmLo5yceu_z1Ok9fXVzDdoSxp1R4/edit?usp=sharing
+
+Dana
+
+
+Dana Ayotte
+Inclusive Designer
+Inclusive Design Research Centre
+OCAD University
+www.idrc.ocad.ca<http://www.idrc.ocad.ca/>
+www.ocadu.ca<http://www.ocadu.ca/>
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160715/d3e10bc6/attachment.html>
+
+From jhung at ocadu.ca  Tue Jul 19 13:49:45 2016
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Tue, 19 Jul 2016 13:49:45 +0000
+Subject: July 19 community design crit - IDRC website typography, colours,
+ and more
+Message-ID: <etPan.578e2ff9.78ab4c78.110@ocadu.ca>
+
+Hi everyone,
+
+For today?s community design crit at 10am ET, Lisa will be sharing some recent mockups of the IDRC website, as well as selections for typography and colour.
+
+We will be meeting in the fluid-standup room on Vidyo. Please visit this link on how to join: https://wiki.fluidproject.org/display/fluid/Community+Design+Critiques
+
+- Jon.
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160719/81a382d4/attachment.html>
+
+From dayotte at ocadu.ca  Wed Jul 20 19:59:42 2016
+From: dayotte at ocadu.ca (Ayotte, Dana)
+Date: Wed, 20 Jul 2016 19:59:42 +0000
+Subject: Re[Ideas for the "Introduction to Design" Community Workshop]
+In-Reply-To: <CAJHDvuyBCWJNJEk+JPEiZrSNqpt8R8DRxMvEK2UFmVXhAtwJtQ@mail.gmail.com>
+References: <CAJHDvuyBCWJNJEk+JPEiZrSNqpt8R8DRxMvEK2UFmVXhAtwJtQ@mail.gmail.com>
+Message-ID: <DD3AEFE0-ED99-4A94-98C8-C1E0F8BCACBA@ocadu.ca>
+
+Hi Sparsh,
+
+Thanks so much for your reply. Neither Sepideh and I feel particularly qualified to talk about Fitt?s law or Gestalt theory, although these are definitely  interesting subjects. If anyone out there is more familiar with applying these kinds of laws to design, perhaps we could have a community meeting about them at a later date. Please feel free to share any resources you may have with the list!
+
+We were thinking to discuss design principles more broadly from an inclusive design perspective, and probably based around the Inclusive Design guide that we recently created. We?ll be sending out an email shortly with more details.
+
+Regarding your second point - we will definitely cover this in some way next week.
+
+And regarding your third point, I think a discussion around wireframing tools would also be useful, but we probably won?t have time to cover this next week. We generally use Adobe Illustrator to create mockups, occasionally we collaboratively sketch using Google Draw. For prototyping we?ve tried a number of different things, including PowerPoint, InVision, and more recently FramerJS. If anyone wants to share other tools they use and like here (and especially those that are more accessible), that would be great. We can definitely discuss this further and perhaps make this a topic of a future meeting.
+
+Dana
+
+
+Dana Ayotte
+Inclusive Designer
+Inclusive Design Research Centre
+OCAD University
+www.idrc.ocad.ca<http://www.idrc.ocad.ca/>
+www.ocadu.ca<http://www.ocadu.ca/>
+
+On Jul 9, 2016, at 10:33 AM, sparsh paliwal <sparshpaliwal123 at gmail.com<mailto:sparshpaliwal123 at gmail.com>> wrote:
+
+Hello,
+
+I am very excited about the Workshop. I would love if you can cover some of these-
+
+1. Some important principles of Interaction Design like Fitts's law, Gestalts law and others with practical implications. And how to involve these in our works.
+2. I would love to know about the different design process that you follow for approaching a functionally rich solution to a problem.
+3. Wire-framing tools for making our mock-ups more interactive and presentable.
+
+Hope this is not out of scope of discussion of the meeting.
+
+Regards,
+Sparsh
+
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160720/1bec33f3/attachment.html>
+
+From dana.ayotte at gmail.com  Wed Jul 20 20:30:58 2016
+From: dana.ayotte at gmail.com (Dana Ayotte)
+Date: Wed, 20 Jul 2016 14:30:58 -0600
+Subject: Ideas for the "Introduction to Design" Community Workshop
+In-Reply-To: <D480E014-9707-4B4C-842C-6216EC6D1E93@ocadu.ca>
+References: <D480E014-9707-4B4C-842C-6216EC6D1E93@ocadu.ca>
+Message-ID: <51B693A1-5089-4161-BD56-46F7FFB722F0@gmail.com>
+
+Hi All,
+
+Sepideh and I are planning the community meeting next week. There had been a request to talk about design principles, and Sepideh sent an email out a couple of weeks ago soliciting ideas for what you would like to discuss. 
+
+We didn?t hear back from many of you, so we wanted to let you know what we are currently planning, and if you have any additional suggestions please let us know.
+
+We were thinking to discuss some of the Principles and Practices that we have included in the Inclusive Design Guide <http://guide.inclusivedesign.ca/index.html>, with particular focus on the challenges that we encounter when using/applying them. We?d like to acknowledge these challenges and brainstorm some solutions. In a number of cases, we have defined brief activities related to the principles, and we are planning to work through these activities as part of the process. We would also like to get your feedback on the effectiveness of these activities, and any suggestions you may have for new ones.
+
+We look forward to talking with you next week!
+
+Dana
+
+
+Dana Ayotte
+Inclusive Designer
+Inclusive Design Research Centre
+OCAD University
+www.idrc.ocad.ca <http://www.idrc.ocad.ca/>
+www.ocadu.ca <http://www.ocadu.ca/>
+
+
+> On Jul 7, 2016, at 11:15 AM, Shahi, Sepideh <sshahi at ocadu.ca> wrote:
+> 
+> Hello Everyone,
+> There has been a general interest to have a community workshop about ?Design Principles? or ?Introduction to Design? within the context of inclusive design. Dana and I will be leading a workshop about this topic on July 27th and we were curious about what the Fluid community would like to know or discuss about design. 
+> So we?d like to throw a few questions out to start the conversation about this topic. However, you are not limited to these questions; let us know if there are other design related topics/issues you would like to be discussed in the workshop:
+> What are the big or small questions you have about design? These can be related to design processes, methods, tools, specific fields, etc.
+> Are you interested in knowing how you could benefit from design in your field?
+> Are you interested in doing some hands-on activities? We can try some of the ?Inclusive Design Guide? activities as a group or some of the tools created by Jutta. 
+> We are eagerly looking forward to hearing from you.
+> 
+> Best,
+> SEPIDEH SHAHI
+> 
+> INCLUSIVE DESIGNER
+> INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+> 
+> T: 416 977 6000 x3951 <>
+> E: sshahi at ocadu.ca <mailto:sshahi at ocadu.ca>
+>  
+> www.ocadu.ca <http://www.ocadu.ca/>
+> www.idrc.ocad.ca <http://www.idrc.ocad.ca/>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160720/c27b3f2c/attachment.html>
+
+From jmitchell at ocadu.ca  Wed Jul 20 20:41:32 2016
+From: jmitchell at ocadu.ca (Mitchell, Jess)
+Date: Wed, 20 Jul 2016 20:41:32 +0000
+Subject: Ideas for the "Introduction to Design" Community Workshop
+In-Reply-To: <51B693A1-5089-4161-BD56-46F7FFB722F0@gmail.com>
+References: <D480E014-9707-4B4C-842C-6216EC6D1E93@ocadu.ca>
+ <51B693A1-5089-4161-BD56-46F7FFB722F0@gmail.com>
+Message-ID: <6369935E-A20F-456F-9586-D0083009564E@ocadu.ca>
+
+Dana and Sepideh!
+
+Can you also talk about what we ran into in making the cards ? what we learned and re-learned and how we reached out for diverse feedback?
+
+I think it?s a pretty cool story too.
+
+Looking forward to it.
+
+
+~~~~~~~~~~~~~~~~~~~~~~
+Jess Mitchell
+(GMT - 4:00)
+Senior Manager, R&D + Design
+OCAD University, Toronto
+Inclusive Design Research Centre
+jmitchell at ocadu.ca
+skype: jesshmitchell
+http://idrc.ocad.ca/
+http://inclusivedesign.ca/
+http://fluidproject.org
+~~~~~~~~~~~~~~~~~~~~~~
+
+> On Jul 20, 2016, at 4:30 PM, Dana Ayotte <dana.ayotte at gmail.com> wrote:
+> 
+> We were thinking to discuss some of the Principles and Practices that we have included in the Inclusive Design Guide, with particular focus on the challenges that we encounter when using/applying them. We?d like to acknowledge these challenges and brainstorm some solutions. In a number of cases, we have defined brief activities related to the principles, and we are planning to work through these activities as part of the process. We would also like to get your feedback on the effectiveness of these activities, and any suggestions you may have for new ones.
+> 
+
+
+From dana.ayotte at gmail.com  Thu Jul 21 17:10:01 2016
+From: dana.ayotte at gmail.com (Dana Ayotte)
+Date: Thu, 21 Jul 2016 11:10:01 -0600
+Subject: Ideas for the "Introduction to Design" Community Workshop
+In-Reply-To: <6369935E-A20F-456F-9586-D0083009564E@ocadu.ca>
+References: <D480E014-9707-4B4C-842C-6216EC6D1E93@ocadu.ca>
+ <51B693A1-5089-4161-BD56-46F7FFB722F0@gmail.com>
+ <6369935E-A20F-456F-9586-D0083009564E@ocadu.ca>
+Message-ID: <23628CD7-EDBD-4ACB-B9CD-73DEFEC993F5@gmail.com>
+
+Sure, Jess. I think it provides a good example of applying the inclusive design principles to the designing of the cards themselves, including the challenges that go/went along with it. 
+
+Dana
+
+
+> On Jul 20, 2016, at 2:41 PM, Mitchell, Jess <jmitchell at ocadu.ca> wrote:
+> 
+> Dana and Sepideh!
+> 
+> Can you also talk about what we ran into in making the cards ? what we learned and re-learned and how we reached out for diverse feedback?
+> 
+> I think it?s a pretty cool story too.
+> 
+> Looking forward to it.
+> 
+> 
+> ~~~~~~~~~~~~~~~~~~~~~~
+> Jess Mitchell
+> (GMT - 4:00)
+> Senior Manager, R&D + Design
+> OCAD University, Toronto
+> Inclusive Design Research Centre
+> jmitchell at ocadu.ca
+> skype: jesshmitchell
+> http://idrc.ocad.ca/
+> http://inclusivedesign.ca/
+> http://fluidproject.org
+> ~~~~~~~~~~~~~~~~~~~~~~
+> 
+>> On Jul 20, 2016, at 4:30 PM, Dana Ayotte <dana.ayotte at gmail.com> wrote:
+>> 
+>> We were thinking to discuss some of the Principles and Practices that we have included in the Inclusive Design Guide, with particular focus on the challenges that we encounter when using/applying them. We?d like to acknowledge these challenges and brainstorm some solutions. In a number of cases, we have defined brief activities related to the principles, and we are planning to work through these activities as part of the process. We would also like to get your feedback on the effectiveness of these activities, and any suggestions you may have for new ones.
+>> 
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From gtirloni at ocadu.ca  Mon Jul 25 13:24:24 2016
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Mon, 25 Jul 2016 13:24:24 +0000
+Subject: VirtualBox 5.1 and Vagrant 1.8.5 - please avoid these versions
+Message-ID: <B33B5A49961EDF49A04A4FCBE5F578557DF038F0@ocadmail-maildb.ocad.ca>
+
+Hi,
+
+ Today I was testing the new releases of VirtualBox and Vagrant. They have many issues independently (previous non-Vagrant VMs fail to start, vagrant can't provision new boxes, etc).
+
+ The last known versions to work properly seem to be VirtualBox 5.0.24 (or possibly .26) and Vagrant 1.8.4
+
+ For anyone that installed the updates and wants to downgrade, you can grab the old installers/packages here:
+
+https://releases.hashicorp.com/vagrant/1.8.4/
+https://www.virtualbox.org/wiki/Download_Old_Builds_5_0
+
+Regards,
+Giovanni
+
+From dana.ayotte at gmail.com  Mon Jul 25 15:41:49 2016
+From: dana.ayotte at gmail.com (Dana Ayotte)
+Date: Mon, 25 Jul 2016 09:41:49 -0600
+Subject: Ideas for the "Introduction to Design" Community Workshop
+In-Reply-To: <51B693A1-5089-4161-BD56-46F7FFB722F0@gmail.com>
+References: <D480E014-9707-4B4C-842C-6216EC6D1E93@ocadu.ca>
+ <51B693A1-5089-4161-BD56-46F7FFB722F0@gmail.com>
+Message-ID: <B63888E9-E48C-48AF-9B0E-101F58812763@gmail.com>
+
+Hi Everyone,
+
+We have decided to move this meeting to Wednesday, Aug 10, so that we can include the students who will be on-site for the Masters intensive.
+
+There has also been a suggestion that we may need more than one session, so we?ll start with the one on Aug 10 and add a second one if need be.
+
+Thanks,
+
+Dana
+
+
+> On Jul 20, 2016, at 2:30 PM, Dana Ayotte <dana.ayotte at gmail.com> wrote:
+> 
+> Hi All,
+> 
+> Sepideh and I are planning the community meeting next week. There had been a request to talk about design principles, and Sepideh sent an email out a couple of weeks ago soliciting ideas for what you would like to discuss. 
+> 
+> We didn?t hear back from many of you, so we wanted to let you know what we are currently planning, and if you have any additional suggestions please let us know.
+> 
+> We were thinking to discuss some of the Principles and Practices that we have included in the Inclusive Design Guide <http://guide.inclusivedesign.ca/index.html>, with particular focus on the challenges that we encounter when using/applying them. We?d like to acknowledge these challenges and brainstorm some solutions. In a number of cases, we have defined brief activities related to the principles, and we are planning to work through these activities as part of the process. We would also like to get your feedback on the effectiveness of these activities, and any suggestions you may have for new ones.
+> 
+> We look forward to talking with you next week!
+> 
+> Dana
+> 
+> 
+> Dana Ayotte
+> Inclusive Designer
+> Inclusive Design Research Centre
+> OCAD University
+> www.idrc.ocad.ca <http://www.idrc.ocad.ca/>
+> www.ocadu.ca <http://www.ocadu.ca/>
+> 
+> 
+>> On Jul 7, 2016, at 11:15 AM, Shahi, Sepideh <sshahi at ocadu.ca <mailto:sshahi at ocadu.ca>> wrote:
+>> 
+>> Hello Everyone,
+>> There has been a general interest to have a community workshop about ?Design Principles? or ?Introduction to Design? within the context of inclusive design. Dana and I will be leading a workshop about this topic on July 27th and we were curious about what the Fluid community would like to know or discuss about design. 
+>> So we?d like to throw a few questions out to start the conversation about this topic. However, you are not limited to these questions; let us know if there are other design related topics/issues you would like to be discussed in the workshop:
+>> What are the big or small questions you have about design? These can be related to design processes, methods, tools, specific fields, etc.
+>> Are you interested in knowing how you could benefit from design in your field?
+>> Are you interested in doing some hands-on activities? We can try some of the ?Inclusive Design Guide? activities as a group or some of the tools created by Jutta. 
+>> We are eagerly looking forward to hearing from you.
+>> 
+>> Best,
+>> SEPIDEH SHAHI
+>> 
+>> INCLUSIVE DESIGNER
+>> INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+>> 
+>> T: 416 977 6000 x3951 <>
+>> E: sshahi at ocadu.ca <mailto:sshahi at ocadu.ca>
+>>  
+>> www.ocadu.ca <http://www.ocadu.ca/>
+>> www.idrc.ocad.ca <http://www.idrc.ocad.ca/>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160725/a4dc3dd7/attachment.html>
+
+From dana.ayotte at gmail.com  Mon Jul 25 16:02:16 2016
+From: dana.ayotte at gmail.com (Dana Ayotte)
+Date: Mon, 25 Jul 2016 10:02:16 -0600
+Subject: Ideas for the "Introduction to Design" Community Workshop
+In-Reply-To: <B63888E9-E48C-48AF-9B0E-101F58812763@gmail.com>
+References: <D480E014-9707-4B4C-842C-6216EC6D1E93@ocadu.ca>
+ <51B693A1-5089-4161-BD56-46F7FFB722F0@gmail.com>
+ <B63888E9-E48C-48AF-9B0E-101F58812763@gmail.com>
+Message-ID: <A8795391-B4C8-4BF3-922B-C085A1C88742@gmail.com>
+
+Just realised I?ve been sending this to the wrong fluid list address, so forwarding again here.
+
+> On Jul 25, 2016, at 9:41 AM, Dana Ayotte <dana.ayotte at gmail.com> wrote:
+> 
+> Hi Everyone,
+> 
+> We have decided to move this meeting to Wednesday, Aug 10, so that we can include the students who will be on-site for the Masters intensive.
+> 
+> There has also been a suggestion that we may need more than one session, so we?ll start with the one on Aug 10 and add a second one if need be.
+> 
+> Thanks,
+> 
+> Dana
+> 
+> 
+>> On Jul 20, 2016, at 2:30 PM, Dana Ayotte <dana.ayotte at gmail.com <mailto:dana.ayotte at gmail.com>> wrote:
+>> 
+>> Hi All,
+>> 
+>> Sepideh and I are planning the community meeting next week. There had been a request to talk about design principles, and Sepideh sent an email out a couple of weeks ago soliciting ideas for what you would like to discuss. 
+>> 
+>> We didn?t hear back from many of you, so we wanted to let you know what we are currently planning, and if you have any additional suggestions please let us know.
+>> 
+>> We were thinking to discuss some of the Principles and Practices that we have included in the Inclusive Design Guide <http://guide.inclusivedesign.ca/index.html>, with particular focus on the challenges that we encounter when using/applying them. We?d like to acknowledge these challenges and brainstorm some solutions. In a number of cases, we have defined brief activities related to the principles, and we are planning to work through these activities as part of the process. We would also like to get your feedback on the effectiveness of these activities, and any suggestions you may have for new ones.
+>> 
+>> We look forward to talking with you next week!
+>> 
+>> Dana
+>> 
+>> 
+>> Dana Ayotte
+>> Inclusive Designer
+>> Inclusive Design Research Centre
+>> OCAD University
+>> www.idrc.ocad.ca <http://www.idrc.ocad.ca/>
+>> www.ocadu.ca <http://www.ocadu.ca/>
+>> 
+>> 
+>>> On Jul 7, 2016, at 11:15 AM, Shahi, Sepideh <sshahi at ocadu.ca <mailto:sshahi at ocadu.ca>> wrote:
+>>> 
+>>> Hello Everyone,
+>>> There has been a general interest to have a community workshop about ?Design Principles? or ?Introduction to Design? within the context of inclusive design. Dana and I will be leading a workshop about this topic on July 27th and we were curious about what the Fluid community would like to know or discuss about design. 
+>>> So we?d like to throw a few questions out to start the conversation about this topic. However, you are not limited to these questions; let us know if there are other design related topics/issues you would like to be discussed in the workshop:
+>>> What are the big or small questions you have about design? These can be related to design processes, methods, tools, specific fields, etc.
+>>> Are you interested in knowing how you could benefit from design in your field?
+>>> Are you interested in doing some hands-on activities? We can try some of the ?Inclusive Design Guide? activities as a group or some of the tools created by Jutta. 
+>>> We are eagerly looking forward to hearing from you.
+>>> 
+>>> Best,
+>>> SEPIDEH SHAHI
+>>> 
+>>> INCLUSIVE DESIGNER
+>>> INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+>>> 
+>>> T: 416 977 6000 x3951 <>
+>>> E: sshahi at ocadu.ca <mailto:sshahi at ocadu.ca>
+>>>  
+>>> www.ocadu.ca <http://www.ocadu.ca/>
+>>> www.idrc.ocad.ca <http://www.idrc.ocad.ca/>
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+>>> To unsubscribe, change settings or access archives,
+>>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+> 
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160725/e1ff0c93/attachment.html>
+
+From obara.justin at gmail.com  Mon Jul 25 18:28:29 2016
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 25 Jul 2016 14:28:29 -0400
+Subject: Community Meeting ( July 27 ): Introduction and Discussion of the
+ GPII Nexus
+Message-ID: <CAG0oyYKrWS53ZWHHCJG8+=549BYW_2xiB6kcOZpfhrzx+0KJRw@mail.gmail.com>
+
+At this weeks Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> Simon
+Bates will be Introducing the Nexus and leading a discussion about ideas
+for ways to make use of it.
+
+The GPII Nexus Integration Technology allows the interconnection of
+arbitrary sources and sinks of state via HTTP and WebSockets. The Nexus is
+still in development and can be found in Simon?s GitHub repo
+https://github.com/simonbates/nexus
+
+Time:
+2:30 - 4pm EDT
+
+Join:
+Locally: IDRC Office<http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup<
+https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo video conference
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160725/986aa8a6/attachment.html>
+
+From jhung at ocadu.ca  Tue Jul 26 14:00:11 2016
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Tue, 26 Jul 2016 14:00:11 +0000
+Subject: Community Design Critique July 26 10am ET
+Message-ID: <etPan.57976ceb.5310b150.1658@ocadu.ca>
+
+Hi everyone.
+
+Today?s Community Design Critique will be at 10am Eastern time until 11am. We will be meeting in the Collaboration Room, and on Vidyo (see here for instructions on how to join<https://wiki.fluidproject.org/display/fluid/Community+Design+Critiques>).
+
+Today we will be talking about the Energy Skate Park PhET sim.
+
+Thank you in advance for letting me send out this last minute email.
+
+- Jon.
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160726/a30aa4d1/attachment.html>
+

@@ -1,0 +1,138 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> [Decapod] RESTful API
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BDecapod%5D%20RESTful%20API&In-Reply-To=%3Cd52268ae1001270655g5734bec9hd266aa146ad74ff4%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="006193.html">
+   <LINK REL="Next"  HREF="006222.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>[Decapod] RESTful API</H1>
+    <B>Boyan Sheytanov</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BDecapod%5D%20RESTful%20API&In-Reply-To=%3Cd52268ae1001270655g5734bec9hd266aa146ad74ff4%40mail.gmail.com%3E"
+       TITLE="[Decapod] RESTful API">boyan.sheytanov at asteasolutions.com
+       </A><BR>
+    <I>Wed Jan 27 14:55:57 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="006193.html">[Decapod] RESTful API
+</A></li>
+        <LI>Next message: <A HREF="006222.html">[Decapod] RESTful API
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6208">[ date ]</a>
+              <a href="thread.html#6208">[ thread ]</a>
+              <a href="subject.html#6208">[ subject ]</a>
+              <a href="author.html#6208">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi and welcome to the updated version of Decapod's client-server
+communication interface!
+
+To make them more intuitive, the URLs might look as:
+
+/images/ - a collection of all resources, currently known as model. JSON
+object (contains a list of objects, containing paths to image files).
+/images/0/ - a collection of all resources for a given image (full, thumb,
+fixed). JSON object (contains paths to each of the three image files).
+/images/0/full, /images/0/thumb, /images/0/fixed - each one corresponds to
+an image resource (image/jpeg).
+
+These will use the standard HTTP methods, which can now be intuitively
+mapped to an action (e.g. POST /images/0/fixed will create a new resource -
+dewarped image).
+
+Will be happy to discuss these tomorrow.
+
+Greetings,
+
+Boyan
+
+2010/1/26 Boyan Sheytanov &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">boyan.sheytanov at asteasolutions.com</A>&gt;
+
+&gt;<i> Hi Colin et al!
+</I>&gt;<i>
+</I>&gt;<i> As I finished the client-side UI for the Fix image functionality
+</I>&gt;<i> (FLUID-3478 now resolved), I moved on to the server-side. Before writing a
+</I>&gt;<i> script for fixing images, I thought it would be good to devise the URI API
+</I>&gt;<i> so that we can finalize it and document it (would be useful to Thomas' team
+</I>&gt;<i> as well). Having spent some time thinking over, reading and recalling
+</I>&gt;<i> RESTful concepts, I am now at a fork in the road to RESTfulness.
+</I>&gt;<i>
+</I>&gt;<i> The left path is kind of tricky - it doesn't make the application RESTful,
+</I>&gt;<i> only makes the URLs more resource oriented (i.e. we will have DELETE
+</I>&gt;<i> <A HREF="http://www.myDecapodServer.com/images/13">http://www.myDecapodServer.com/images/13</A> instead of GET
+</I>&gt;<i> <A HREF="http://www.myDecapodServer.com/delete?fileIndex=13">http://www.myDecapodServer.com/delete?fileIndex=13</A>). The right road leads
+</I>&gt;<i> us to internal peace by moving the model from the Capture component to the
+</I>&gt;<i> server and keeping only the currently selected image in the client, thus
+</I>&gt;<i> conforming to all REST constraints. I'm inclined to take the right turn so
+</I>&gt;<i> here's a detailed description of where it leads:
+</I>&gt;<i>
+</I>&gt;<i> The model is kept server-side (model = an array of items, each item having
+</I>&gt;<i> a path to the full-sized, thumbnail, and dewarped images). Each item in the
+</I>&gt;<i> model is the representation (in REST terms) of a resource. Each resource can
+</I>&gt;<i> be accessed by a unique ID (the index it has in the model). The only state
+</I>&gt;<i> kept in the client is the index of the currently selected image. Then, we
+</I>&gt;<i> can have the following API (all of the URIs are prefixed by the server
+</I>&gt;<i> name):
+</I>&gt;<i>
+</I>&gt;<i> POST /images/ - takes a new picture, generates a thumbnail, saves both to
+</I>&gt;<i> the file system, returns an id (index in the model).
+</I>&gt;<i> PUT /images/ - generates PDF, returns path to it.
+</I>&gt;<i> GET /images/3 - returns the representation of an image. That is an object
+</I>&gt;<i> with fullImage, thumbImage and fixedImage properties.
+</I>&gt;<i> DELETE /images/3 - deletes the image at the specified index in the model.
+</I>&gt;<i> POST /images/3 - recaptures an image, returns new representation.
+</I>&gt;<i> PUT /images/3 - fixes image, returns new representation.
+</I>&gt;<i>
+</I>&gt;<i> Pros - using only standard HTTP methods, all paths represent resources.
+</I>&gt;<i> Cons - actions not intuitively mapped to methods (this is not standard CRUD
+</I>&gt;<i> as in many RESTful applications), not easily extensible if a lot more
+</I>&gt;<i> actions come up in the future.
+</I>&gt;<i>
+</I>&gt;<i> Thought of something like POST /images/0/fix, etc, but didn't like it
+</I>&gt;<i> because paths do not always represent a resource. Might reconsider it
+</I>&gt;<i> though.
+</I>&gt;<i>
+</I>&gt;<i> Does any of the above make sense? I'd appreciate your answers (or questions
+</I>&gt;<i> - I feel I didn't express my ideas well enough).
+</I>&gt;<i>
+</I>&gt;<i> Greetings,
+</I>&gt;<i>
+</I>&gt;<i> Boyan
+</I>&gt;<i>
+</I>-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20100127/435a8a2d/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20100127/435a8a2d/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="006193.html">[Decapod] RESTful API
+</A></li>
+	<LI>Next message: <A HREF="006222.html">[Decapod] RESTful API
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6208">[ date ]</a>
+              <a href="thread.html#6208">[ thread ]</a>
+              <a href="subject.html#6208">[ subject ]</a>
+              <a href="author.html#6208">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

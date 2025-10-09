@@ -1,0 +1,164 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> CouchDB - managing design documents?
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20CouchDB%20-%20managing%20design%20documents%3F&In-Reply-To=%3CCAE9TW9DomeKHK9k%2BFn726DCCewF7JMT08JXDKGTSDTJ8M-7c5w%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010443.html">
+   <LINK REL="Next"  HREF="010448.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>CouchDB - managing design documents?</H1>
+    <B>Tony Atkins</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20CouchDB%20-%20managing%20design%20documents%3F&In-Reply-To=%3CCAE9TW9DomeKHK9k%2BFn726DCCewF7JMT08JXDKGTSDTJ8M-7c5w%40mail.gmail.com%3E"
+       TITLE="CouchDB - managing design documents?">tony at raisingthefloor.org
+       </A><BR>
+    <I>Mon Aug 28 11:32:23 UTC 2017</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010443.html">CouchDB - managing design documents?
+</A></li>
+        <LI>Next message: <A HREF="010448.html">CouchDB - managing design documents?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10447">[ date ]</a>
+              <a href="thread.html#10447">[ thread ]</a>
+              <a href="subject.html#10447">[ subject ]</a>
+              <a href="author.html#10447">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi, Alan:
+
+Thanks again for starting yet another interesting and important
+discussion.  I've had to do a lot of this in my own work, and have
+alternated between:
+
+   1. Storing the design documents as raw JSON (mainly for testing).  This
+   is similar to the approach used in the example you shared.
+   2. Writing design documents using couchapp
+   &lt;<A HREF="https://github.com/couchapp/couchapp">https://github.com/couchapp/couchapp</A>&gt;.
+
+The first approach seems easy enough, but is a bit tedious on a few fronts:
+
+   1. It's difficult to write even moderately complex functions as escaped
+   strings.
+   2. Replacing an existing design document is a bit tedious, as it
+   involves either looking up the current document's _rev or DELETEing and
+   then POSTing the replacement.
+   3. Although it's possible to require libraries from a design document
+   &lt;<A HREF="http://docs.couchdb.org/en/2.0.0/query-server/javascript.html#require">http://docs.couchdb.org/en/2.0.0/query-server/javascript.html#require</A>&gt;,
+   this is pretty hard to manage using raw JSON files.
+
+Couchapp makes each of these easier:
+
+   1. You just save your functions to a file, which you can run through our
+   standard linting and more easily check for syntax errors.  You can even
+   write unit tests against the functions you plan to use in your design
+   documents.  This is especially helpful when developing reduce functions,
+   which can be a bear to troubleshoot with CouchDB or PouchDB.
+   2. Although it's trivial, couchapp makes it very easy to update design
+   docs repeatedly.
+   3. Couchapp makes it easier to bundle dependencies as part of your
+   design document (basically by deploying them to a &quot;lib&quot; or similar
+   directory within a design document's directory).
+
+That being said, couchapp is something I have only relied on reluctantly.
+I don't use it in tests, for example, as it seems a bit much to me to
+introduce a whole stack of dependencies (python, required libraries) just
+to solve what's a fairly simple use case.  Antranig and I have previously
+talked about building a Fluid component to assist with creating design
+documents, and it seems like a good time to broaden and refresh that
+discussion.
+
+Regardless of whomever else is interested, I would be very happy to work
+together with you (and I'm assuming Antranig) on a ticket outlining the use
+cases in more detail.  Depending on the scope of what we agree is needed, I
+might end up simply building it the next time I need to work on a batch of
+design documents.  I'd also be very happy to help review something someone
+else builds and test that in my own work.
+
+Cheers,
+
+
+Tony
+
+On Thu, Aug 24, 2017 at 4:16 PM, Harnum, Alan &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">aharnum at ocadu.ca</A>&gt; wrote:
+
+&gt;<i> Hi all,
+</I>&gt;<i>
+</I>&gt;<i> We (Greg Moss &amp; myself) are curious to know the opinions of others who've
+</I>&gt;<i> worked with it (especially in the context of Infusion / Kettle) about how
+</I>&gt;<i> to best manage design documents when using CouchDB as part of an
+</I>&gt;<i> application.
+</I>&gt;<i>
+</I>&gt;<i> Specifically, what approaches have worked for externalizing design
+</I>&gt;<i> document code, ensuring the database has the latest design document code,
+</I>&gt;<i> etc?
+</I>&gt;<i>
+</I>&gt;<i> I know one example of doing this is in gpii-oauth2-datastore, which is a
+</I>&gt;<i> JSON externalization of the views that is imported to the DB as part of
+</I>&gt;<i> application provisioning, described at: <A HREF="https://github.com/GPII/un">https://github.com/GPII/un</A>
+</I>&gt;<i> iversal/tree/master/gpii/node_modules/gpii-oauth2/gpii-oauth
+</I>&gt;<i> 2-datastore/dbViews
+</I>&gt;<i>
+</I>&gt;<i> I am wondering if people have seen or considered other approaches.
+</I>&gt;<i>
+</I>&gt;<i> My own feeling is that it would be useful to be able to model an expected
+</I>&gt;<i> CouchDB database design document as an Infusion component, with the
+</I>&gt;<i> component taking responsibility for ensuring a set of view functions are
+</I>&gt;<i> present in the specified DB, but I don't feel a great certainty about this.
+</I>&gt;<i>
+</I>&gt;<i> Curious as to the thoughts of others!
+</I>&gt;<i>
+</I>&gt;<i> Alan
+</I>&gt;<i>
+</I>&gt;<i> *ALAN HARNUM*
+</I>&gt;<i> SENIOR INCLUSIVE DEVELOPER
+</I>&gt;<i> INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+</I>&gt;<i>
+</I>&gt;<i> *E *<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">aharnum at ocadu.ca</A> &lt;//<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">aharnum at ocadu.ca</A>&gt;
+</I>&gt;<i>
+</I>&gt;<i> *OCAD UNIVERSITY*
+</I>&gt;<i> 100 McCaul Street, Toronto, Canada, M5T 1W1
+</I>&gt;<i> www.ocadu.ca &lt;<A HREF="http://ocadu.ca/">http://ocadu.ca/</A>&gt;
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170828/13f32e25/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170828/13f32e25/attachment.html</A>&gt;
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010443.html">CouchDB - managing design documents?
+</A></li>
+	<LI>Next message: <A HREF="010448.html">CouchDB - managing design documents?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10447">[ date ]</a>
+              <a href="thread.html#10447">[ thread ]</a>
+              <a href="subject.html#10447">[ subject ]</a>
+              <a href="author.html#10447">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

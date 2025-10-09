@@ -1,0 +1,277 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> GitHub Actions
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20GitHub%20Actions&In-Reply-To=%3CEFF91604-8ADD-4068-A8B6-7B52157E4DB5%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="011219.html">
+   <LINK REL="Next"  HREF="011221.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>GitHub Actions</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20GitHub%20Actions&In-Reply-To=%3CEFF91604-8ADD-4068-A8B6-7B52157E4DB5%40gmail.com%3E"
+       TITLE="GitHub Actions">obara.justin at gmail.com
+       </A><BR>
+    <I>Mon Jun 22 12:04:24 UTC 2020</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="011219.html">GitHub Actions
+</A></li>
+        <LI>Next message: <A HREF="011221.html">Migration of Infusion docs repository to 11ty
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#11220">[ date ]</a>
+              <a href="thread.html#11220">[ thread ]</a>
+              <a href="subject.html#11220">[ subject ]</a>
+              <a href="author.html#11220">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi all,
+
+I just wanted to expand on Gio&#8217;s point about secrets, as it prevents/limits some integrations with Pull Requests (PRs) from forks. For example, you need a secret for the action to comment on a PR, so this type of action would not be possible with a PR from a fork. The GITHUB_TOKEN &lt;<A HREF="https://help.github.com/en/actions/configuring-and-managing-workflows/authenticating-with-the-github_token#permissions-for-the-github_token">https://help.github.com/en/actions/configuring-and-managing-workflows/authenticating-with-the-github_token#permissions-for-the-github_token</A>&gt; is available to PRs from forks; however, access is read only. 
+
+For clarification, a PR from a fork is how we typically work in our community. We have a project repository that contains the canonical source. A contributor will fork this repo to their own GitHub space, create a branch from their fork to make the changes, and submit a Pull Request back to the project&#8217;s repository. Because the source, for these PRs, doesn&#8217;t reside in the project repository, for security purposes they won&#8217;t have access to the secrets. Which is reasonable to prevent logging or distributing the secret just by submitting a PR (if the GitHub Action is modified in the PR). Or causing other project wide issues like modifications that the GITHUB_TOKEN might provide if write access was available.
+
+I&#8217;m actually running into this right now as I&#8217;m looking at adding Lighthouse CI integration &lt;<A HREF="https://github.com/inclusive-design/wecount.inclusivedesign.ca/issues/267">https://github.com/inclusive-design/wecount.inclusivedesign.ca/issues/267</A>&gt; into the WeCount &lt;<A HREF="https://wecount.inclusivedesign.ca/">https://wecount.inclusivedesign.ca/</A>&gt; site. The Lighthouse GitHub Action will communicate with the Lighthouse GitHub App &lt;<A HREF="https://github.com/apps/lighthouse-ci">https://github.com/apps/lighthouse-ci</A>&gt; to add status checks for the results, but requires a secret to do so. So we&#8217;re not able to make use of this feature for our PRs.
+
+See: <A HREF="https://github.community/t/github-actions-are-severely-limited-on-prs/18179">https://github.community/t/github-actions-are-severely-limited-on-prs/18179</A> &lt;<A HREF="https://github.community/t/github-actions-are-severely-limited-on-prs/18179">https://github.community/t/github-actions-are-severely-limited-on-prs/18179</A>&gt;
+
+It doesn&#8217;t look like this has affected any of our current transitions. However, it&#8217;s worth being aware of for setting up your own GitHub Actions jobs. Some work arounds I&#8217;ve seen suggested:
+
+Expose the secret as plain text ( I wouldn&#8217;t suggest doing this )
+Possibly mediate through a GitHub App, or move that action to a GitHub App. For example the Netlify GitHub App &lt;<A HREF="https://github.com/apps/netlify">https://github.com/apps/netlify</A>&gt; handles deploying the PRs.
+
+Thanks
+Justin
+
+&gt;<i> On Jun 20, 2020, at 10:40 AM, Giovanni Tirloni &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">gtirloni at ocadu.ca</A>&gt; wrote:
+</I>&gt;<i> 
+</I>&gt;<i> It runs automatically, there's no authorization required.
+</I>&gt;<i> 
+</I>&gt;<i> This would be a problem with Jenkins runners because that meant arbitrary code could be executed on our infrastructure.
+</I>&gt;<i> 
+</I>&gt;<i> It's less of a problem with GitHub Actions because the CI jobs run on GitHub-owned runners (so they deal with any abuse, not us) and PRs from other repositories do not have access to the secrets stored in our repositories (i.e. even if a PR were to trigger a deploy job, it wouldn't have access to, say, the SSH private key or some other token required for that).
+</I>&gt;<i> 
+</I>&gt;<i> From: Antranig Basman &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">antranig.basman at colorado.edu</A>&gt;
+</I>&gt;<i> Sent: Saturday, June 20, 2020 05:47
+</I>&gt;<i> To: <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A> &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&gt;; Giovanni Tirloni &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">gtirloni at ocadu.ca</A>&gt;
+</I>&gt;<i> Subject: Re: GitHub Actions
+</I>&gt;<i>  
+</I>&gt;<i> Cheers, this is brilliant work and great to reduce our dependence on 
+</I>&gt;<i> Jenkins. Does the CI job run automatically for every update to a PR, or 
+</I>&gt;<i> is there some equivalent of the old &quot;ok to test&quot; system?
+</I>&gt;<i> 
+</I>&gt;<i> On 19/06/2020 13:31, Giovanni Tirloni wrote:
+</I>&gt;<i> &gt; Hi Tony,
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; I translated the Jenkins configuration that lived in the ci-service 
+</I>&gt;<i> &gt; repository:
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; <A HREF="https://github.com/fluid-project/ci-service/blob/master/jenkins_jobs/infusion-pull-request.yml">https://github.com/fluid-project/ci-service/blob/master/jenkins_jobs/infusion-pull-request.yml</A> &lt;<A HREF="https://github.com/fluid-project/ci-service/blob/master/jenkins_jobs/infusion-pull-request.yml">https://github.com/fluid-project/ci-service/blob/master/jenkins_jobs/infusion-pull-request.yml</A>&gt;
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; Into the GitHub Actions workflow configuration that lives in each code 
+</I>&gt;<i> &gt; repository:
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; <A HREF="https://github.com/fluid-project/infusion/blob/master/.github/workflows/main.yml">https://github.com/fluid-project/infusion/blob/master/.github/workflows/main.yml</A> &lt;<A HREF="https://github.com/fluid-project/infusion/blob/master/.github/workflows/main.yml">https://github.com/fluid-project/infusion/blob/master/.github/workflows/main.yml</A>&gt;
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; Instead of using our Jenkins node (located in the IDRC datacenter), it's 
+</I>&gt;<i> &gt; using the GitHub-hosted runners.
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; Here we say the workflow should run on pushes and PRs for the master 
+</I>&gt;<i> &gt; branch only:
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; on: push: branches: [ master ] pull_request: branches: [ master ]
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; The CI job runs on ubuntu-latest (for now, there's a PR to run it on 
+</I>&gt;<i> &gt; Windows as well):
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; jobs: build: runs-on: ubuntu-latest
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; The build strategy means GitHub will template/duplicate the build 
+</I>&gt;<i> &gt; definition for each of these values. They are just strings but it means 
+</I>&gt;<i> &gt; we're testing against Node.js 10.x and 12.x:
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; strategy: matrix: node-version: [10.x, 12.x]
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; We pass the HEADLESS env var so our tests run in Firefox/Chrome headless:
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; env: HEADLESS: true
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; Then come the actual build instructions. We first do a Git checkout of 
+</I>&gt;<i> &gt; the repo:
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; steps: - uses: actions/<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">checkout at v2</A>
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; Then we install the Node.js version we want, based on that matrix 
+</I>&gt;<i> &gt; definition above.
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; - name: Use Node.js ${{ matrix.node-version }} uses: 
+</I>&gt;<i> &gt; actions/<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">setup-node at v1</A> with: node-version: ${{ matrix.node-version }}
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; And the usual build commands in separate Steps:
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; - name: Install Node.js dependencies run: npm install - name: Code 
+</I>&gt;<i> &gt; linter run: $(npm bin)/grunt lint - name: Browser tests run: $(npm 
+</I>&gt;<i> &gt; bin)/testem ci --file tests/testem.js - name: Node.js tests run: $(npm 
+</I>&gt;<i> &gt; bin)/nyc node tests/node-tests/basic-node-tests.js
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; We are not using any special Action but there's a marketplace of them: 
+</I>&gt;<i> &gt; <A HREF="https://github.com/marketplace?type=actions">https://github.com/marketplace?type=actions</A> &lt;<A HREF="https://github.com/marketplace?type=actions">https://github.com/marketplace?type=actions</A>&gt; . They are basically Git 
+</I>&gt;<i> &gt; repos with docker images or Javascript to run arbitrary code.
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; The syntax reference for Workflow files is here: 
+</I>&gt;<i> &gt; <A HREF="https://help.github.com/en/actions/reference/workflow-syntax-for-github-actions">https://help.github.com/en/actions/reference/workflow-syntax-for-github-actions</A> &lt;<A HREF="https://help.github.com/en/actions/reference/workflow-syntax-for-github-actions">https://help.github.com/en/actions/reference/workflow-syntax-for-github-actions</A>&gt;
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; Regards,
+</I>&gt;<i> &gt; Giovanni
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; ------------------------------------------------------------------------
+</I>&gt;<i> &gt; *From:* Tony Atkins &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">tony at raisingthefloor.org</A>&gt;
+</I>&gt;<i> &gt; *Sent:* Friday, June 19, 2020 06:20
+</I>&gt;<i> &gt; *To:* Giovanni Tirloni &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">gtirloni at ocadu.ca</A>&gt;
+</I>&gt;<i> &gt; *Cc:* <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A> &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&gt;
+</I>&gt;<i> &gt; *Subject:* Re: GitHub Actions
+</I>&gt;<i> &gt; Hi, Gio.
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; Great to hear this.  I know we could all work our way through the 
+</I>&gt;<i> &gt; documentation and experiment with our own projects in time, but It'd be 
+</I>&gt;<i> &gt; great for maintainers in the community to save time by learning from 
+</I>&gt;<i> &gt; what you had to do.  Would you be able to briefly write up what you had 
+</I>&gt;<i> &gt; to do or possibly demo/present briefly in an upcoming meeting?
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; Cheers,
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; Tony
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; On Tue, 16 Jun 2020 at 21:46, Giovanni Tirloni &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">gtirloni at ocadu.ca</A> 
+</I>&gt;<i> &gt; &lt;mailto:<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">gtirloni at ocadu.ca</A> &lt;mailto:<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">gtirloni at ocadu.ca</A>&gt;&gt;&gt; wrote:
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt;     Hello,
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt;     It seems GitHub Actions is working as expected.
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt;     With that in mind, I'd like to disable Jenkins for the two Fluid
+</I>&gt;<i> &gt;     repos that have builds enabled: Infusion and Kettle.
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt;     Please let me know if there are any concerns.
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt;     Regards,
+</I>&gt;<i> &gt;     Giovanni
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt;     ------------------------------------------------------------------------
+</I>&gt;<i> &gt;     *From:* Giovanni Tirloni &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">gtirloni at ocadu.ca</A> &lt;mailto:<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">gtirloni at ocadu.ca</A> &lt;mailto:<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">gtirloni at ocadu.ca</A>&gt;&gt;&gt;
+</I>&gt;<i> &gt;     *Sent:* Monday, April 20, 2020 18:10
+</I>&gt;<i> &gt;     *To:* <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>
+</I>&gt;<i> &gt;     &lt;mailto:<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A> &lt;mailto:<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&gt;&gt;
+</I>&gt;<i> &gt;     &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A> &lt;mailto:<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A> &lt;mailto:<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&gt;&gt;&gt;
+</I>&gt;<i> &gt;     *Subject:* GitHub Actions
+</I>&gt;<i> &gt;     Hello,
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt;     We're running an experiment to see if GitHub Actions [0] is a good
+</I>&gt;<i> &gt;     replacement for our current Jenkins-based CI system.
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt;     I've enabled Actions in the fluid-project/infusion repository today.
+</I>&gt;<i> &gt;     Every new PR (and updates to old PRs) and commits to the master
+</I>&gt;<i> &gt;     branch will trigger CI builds in both GitHub Actions and Jenkins.
+</I>&gt;<i> &gt;     We'll run them in parallel for a while to collect usage data.
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt;     The GitHub Actions workflow has a few benefits for us:
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt;       * GitHub-owned runners so we don't need to worry about maintaining
+</I>&gt;<i> &gt;         our own servers
+</I>&gt;<i> &gt;       * Configuration As Code: the CI configuration lives in the
+</I>&gt;<i> &gt;         repository and can be modified with PRs
+</I>&gt;<i> &gt;       * Better integration with the GitHub UI
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt;     We'll be trying more customizations in the near future but for now
+</I>&gt;<i> &gt;     the GitHub Actions workflow in the Infusion repository more or less
+</I>&gt;<i> &gt;     mimics the actions of the Jenkins-based pipeline configuration in
+</I>&gt;<i> &gt;     the fluid-project/ci-service repository. For example, it doesn't yet
+</I>&gt;<i> &gt;     publish a new Infusion build when commits are made to the master
+</I>&gt;<i> &gt;     branch, that's coming next as it requires changes to how we do
+</I>&gt;<i> &gt;     deployments.
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt;     If you notice any issues or have any feedback, please feel free to
+</I>&gt;<i> &gt;     reach out. If we have a good experience with Actions, we'll add it
+</I>&gt;<i> &gt;     to more repositories.
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt;     0 - <A HREF="https://github.com/features/actions">https://github.com/features/actions</A> &lt;<A HREF="https://github.com/features/actions">https://github.com/features/actions</A>&gt;
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt;     Regards,
+</I>&gt;<i> &gt;     *Giovanni Tirloni*
+</I>&gt;<i> &gt;     DevOps Engineer
+</I>&gt;<i> &gt;     Inclusive Design Research Centre, OCAD University
+</I>&gt;<i> &gt;     <A HREF="https://idrc.ocadu.ca">https://idrc.ocadu.ca</A> &lt;<A HREF="https://idrc.ocadu.ca/">https://idrc.ocadu.ca/</A>&gt; &lt;<A HREF="https://idrc.ocadu.ca/">https://idrc.ocadu.ca/</A> &lt;<A HREF="https://idrc.ocadu.ca/">https://idrc.ocadu.ca/</A>&gt;&gt;
+</I>&gt;<i> &gt;     _______________________________________________________
+</I>&gt;<i> &gt;     fluid-work mailing list - <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>
+</I>&gt;<i> &gt;     &lt;mailto:<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A> &lt;mailto:<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&gt;&gt;
+</I>&gt;<i> &gt;     To unsubscribe, change settings or access archives,
+</I>&gt;<i> &gt;     see <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A> &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>&gt;
+</I>&gt;<i> &gt;     &lt;<A HREF="https://secure-web.cisco.com/1Fy-8-ua8W6t3cX3JF5jTBrt88lp9HKvCSV88HJAKxL7x75oqEU4qXmAa_9sgV6xQku8aZu8pnTzBjqNSlXP4DN1CWek1LTAPA5l1EGY0qilcVP6rOKfAkT2izCYY63UYigTB2DTH5Bf6xssOBCLbM_ADTukmeMoifPbqB0VtX1UP4q4QuVz709QJiBzTbJAIaHm1NqcoyEtThtgvrNxQCYLHesamfYcbGNWlii_k2JQS3fTbbpfSG6GsGYJAmkOp5ctLbPjiWWKHK7WscDf4P2eewODDIl-MChsRIxzNIAXUz0HbaqxFGQArrXImWpuUo6XVFoJtFNJIrmVhDWJS4rnCTgAfyax2wXJKBV2lFcCnfofkTpjwanxh67e8aWA_qOChtYtb5Tqwhjlu87DJBvtjQZAOh_5lChfHUcrgq8OaCy9rOBwIK8ZOnTIrtyKZemKQhMeC1MnbULvZHgRpBg/https%3A%2F%2Flists.idrc.ocad.ca%2Fmailman%2Flistinfo%2Ffluid-work">https://secure-web.cisco.com/1Fy-8-ua8W6t3cX3JF5jTBrt88lp9HKvCSV88HJAKxL7x75oqEU4qXmAa_9sgV6xQku8aZu8pnTzBjqNSlXP4DN1CWek1LTAPA5l1EGY0qilcVP6rOKfAkT2izCYY63UYigTB2DTH5Bf6xssOBCLbM_ADTukmeMoifPbqB0VtX1UP4q4QuVz709QJiBzTbJAIaHm1NqcoyEtThtgvrNxQCYLHesamfYcbGNWlii_k2JQS3fTbbpfSG6GsGYJAmkOp5ctLbPjiWWKHK7WscDf4P2eewODDIl-MChsRIxzNIAXUz0HbaqxFGQArrXImWpuUo6XVFoJtFNJIrmVhDWJS4rnCTgAfyax2wXJKBV2lFcCnfofkTpjwanxh67e8aWA_qOChtYtb5Tqwhjlu87DJBvtjQZAOh_5lChfHUcrgq8OaCy9rOBwIK8ZOnTIrtyKZemKQhMeC1MnbULvZHgRpBg/https%3A%2F%2Flists.idrc.ocad.ca%2Fmailman%2Flistinfo%2Ffluid-work</A> &lt;<A HREF="https://secure-web.cisco.com/1Fy-8-ua8W6t3cX3JF5jTBrt88lp9HKvCSV88HJAKxL7x75oqEU4qXmAa_9sgV6xQku8aZu8pnTzBjqNSlXP4DN1CWek1LTAPA5l1EGY0qilcVP6rOKfAkT2izCYY63UYigTB2DTH5Bf6xssOBCLbM_ADTukmeMoifPbqB0VtX1UP4q4QuVz709QJiBzTbJAIaHm1NqcoyEtThtgvrNxQCYLHesamfYcbGNWlii_k2JQS3fTbbpfSG6GsGYJAmkOp5ctLbPjiWWKHK7WscDf4P2eewODDIl-MChsRIxzNIAXUz0HbaqxFGQArrXImWpuUo6XVFoJtFNJIrmVhDWJS4rnCTgAfyax2wXJKBV2lFcCnfofkTpjwanxh67e8aWA_qOChtYtb5Tqwhjlu87DJBvtjQZAOh_5lChfHUcrgq8OaCy9rOBwIK8ZOnTIrtyKZemKQhMeC1MnbULvZHgRpBg/https%3A%2F%2Flists.idrc.ocad.ca%2Fmailman%2Flistinfo%2Ffluid-work">https://secure-web.cisco.com/1Fy-8-ua8W6t3cX3JF5jTBrt88lp9HKvCSV88HJAKxL7x75oqEU4qXmAa_9sgV6xQku8aZu8pnTzBjqNSlXP4DN1CWek1LTAPA5l1EGY0qilcVP6rOKfAkT2izCYY63UYigTB2DTH5Bf6xssOBCLbM_ADTukmeMoifPbqB0VtX1UP4q4QuVz709QJiBzTbJAIaHm1NqcoyEtThtgvrNxQCYLHesamfYcbGNWlii_k2JQS3fTbbpfSG6GsGYJAmkOp5ctLbPjiWWKHK7WscDf4P2eewODDIl-MChsRIxzNIAXUz0HbaqxFGQArrXImWpuUo6XVFoJtFNJIrmVhDWJS4rnCTgAfyax2wXJKBV2lFcCnfofkTpjwanxh67e8aWA_qOChtYtb5Tqwhjlu87DJBvtjQZAOh_5lChfHUcrgq8OaCy9rOBwIK8ZOnTIrtyKZemKQhMeC1MnbULvZHgRpBg/https%3A%2F%2Flists.idrc.ocad.ca%2Fmailman%2Flistinfo%2Ffluid-work</A>&gt;&gt;
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; 
+</I>&gt;<i> &gt; _______________________________________________________
+</I>&gt;<i> &gt; fluid-work mailing list - <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>
+</I>&gt;<i> &gt; To unsubscribe, change settings or access archives,
+</I>&gt;<i> &gt; see <A HREF="https://secure-web.cisco.com/1Fy-8-ua8W6t3cX3JF5jTBrt88lp9HKvCSV88HJAKxL7x75oqEU4qXmAa_9sgV6xQku8aZu8pnTzBjqNSlXP4DN1CWek1LTAPA5l1EGY0qilcVP6rOKfAkT2izCYY63UYigTB2DTH5Bf6xssOBCLbM_ADTukmeMoifPbqB0VtX1UP4q4QuVz709QJiBzTbJAIaHm1NqcoyEtThtgvrNxQCYLHesamfYcbGNWlii_k2JQS3fTbbpfSG6GsGYJAmkOp5ctLbPjiWWKHK7WscDf4P2eewODDIl-MChsRIxzNIAXUz0HbaqxFGQArrXImWpuUo6XVFoJtFNJIrmVhDWJS4rnCTgAfyax2wXJKBV2lFcCnfofkTpjwanxh67e8aWA_qOChtYtb5Tqwhjlu87DJBvtjQZAOh_5lChfHUcrgq8OaCy9rOBwIK8ZOnTIrtyKZemKQhMeC1MnbULvZHgRpBg/https%3A%2F%2Flists.idrc.ocad.ca%2Fmailman%2Flistinfo%2Ffluid-work">https://secure-web.cisco.com/1Fy-8-ua8W6t3cX3JF5jTBrt88lp9HKvCSV88HJAKxL7x75oqEU4qXmAa_9sgV6xQku8aZu8pnTzBjqNSlXP4DN1CWek1LTAPA5l1EGY0qilcVP6rOKfAkT2izCYY63UYigTB2DTH5Bf6xssOBCLbM_ADTukmeMoifPbqB0VtX1UP4q4QuVz709QJiBzTbJAIaHm1NqcoyEtThtgvrNxQCYLHesamfYcbGNWlii_k2JQS3fTbbpfSG6GsGYJAmkOp5ctLbPjiWWKHK7WscDf4P2eewODDIl-MChsRIxzNIAXUz0HbaqxFGQArrXImWpuUo6XVFoJtFNJIrmVhDWJS4rnCTgAfyax2wXJKBV2lFcCnfofkTpjwanxh67e8aWA_qOChtYtb5Tqwhjlu87DJBvtjQZAOh_5lChfHUcrgq8OaCy9rOBwIK8ZOnTIrtyKZemKQhMeC1MnbULvZHgRpBg/https%3A%2F%2Flists.idrc.ocad.ca%2Fmailman%2Flistinfo%2Ffluid-work</A> &lt;<A HREF="https://secure-web.cisco.com/1Fy-8-ua8W6t3cX3JF5jTBrt88lp9HKvCSV88HJAKxL7x75oqEU4qXmAa_9sgV6xQku8aZu8pnTzBjqNSlXP4DN1CWek1LTAPA5l1EGY0qilcVP6rOKfAkT2izCYY63UYigTB2DTH5Bf6xssOBCLbM_ADTukmeMoifPbqB0VtX1UP4q4QuVz709QJiBzTbJAIaHm1NqcoyEtThtgvrNxQCYLHesamfYcbGNWlii_k2JQS3fTbbpfSG6GsGYJAmkOp5ctLbPjiWWKHK7WscDf4P2eewODDIl-MChsRIxzNIAXUz0HbaqxFGQArrXImWpuUo6XVFoJtFNJIrmVhDWJS4rnCTgAfyax2wXJKBV2lFcCnfofkTpjwanxh67e8aWA_qOChtYtb5Tqwhjlu87DJBvtjQZAOh_5lChfHUcrgq8OaCy9rOBwIK8ZOnTIrtyKZemKQhMeC1MnbULvZHgRpBg/https%3A%2F%2Flists.idrc.ocad.ca%2Fmailman%2Flistinfo%2Ffluid-work">https://secure-web.cisco.com/1Fy-8-ua8W6t3cX3JF5jTBrt88lp9HKvCSV88HJAKxL7x75oqEU4qXmAa_9sgV6xQku8aZu8pnTzBjqNSlXP4DN1CWek1LTAPA5l1EGY0qilcVP6rOKfAkT2izCYY63UYigTB2DTH5Bf6xssOBCLbM_ADTukmeMoifPbqB0VtX1UP4q4QuVz709QJiBzTbJAIaHm1NqcoyEtThtgvrNxQCYLHesamfYcbGNWlii_k2JQS3fTbbpfSG6GsGYJAmkOp5ctLbPjiWWKHK7WscDf4P2eewODDIl-MChsRIxzNIAXUz0HbaqxFGQArrXImWpuUo6XVFoJtFNJIrmVhDWJS4rnCTgAfyax2wXJKBV2lFcCnfofkTpjwanxh67e8aWA_qOChtYtb5Tqwhjlu87DJBvtjQZAOh_5lChfHUcrgq8OaCy9rOBwIK8ZOnTIrtyKZemKQhMeC1MnbULvZHgRpBg/https%3A%2F%2Flists.idrc.ocad.ca%2Fmailman%2Flistinfo%2Ffluid-work</A>&gt;
+</I>&gt;<i> &gt; 
+</I>&gt;<i> 
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20200622/987db8be/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20200622/987db8be/attachment.html</A>&gt;
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="011219.html">GitHub Actions
+</A></li>
+	<LI>Next message: <A HREF="011221.html">Migration of Infusion docs repository to 11ty
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#11220">[ date ]</a>
+              <a href="thread.html#11220">[ thread ]</a>
+              <a href="subject.html#11220">[ subject ]</a>
+              <a href="author.html#11220">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

@@ -1,0 +1,394 @@
+From jhung at ocadu.ca  Mon Jun  5 14:46:09 2017
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 5 Jun 2017 14:46:09 +0000
+Subject: Community Design Crit - June 6
+Message-ID: <YQBPR01MB05134BCE37AE0EB068229FDBD4CA0@YQBPR01MB0513.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+For the design crit this week, we will be taking a look at the accessibility work being done with the Build an Atom PhET simulation. In particular we will look at the keyboard access and text descriptions.
+
+Relevant link:
+
+  *   Existing Build-an-Atom simulation<https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_en.html> (has no keyboard or text descriptions)
+
+The meeting will be from 10:00am to 11:00am ET on June 6 and will be hosted in the Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto, and online in the Fluid-Standup Vidyo room.
+
+To join the conversation online, please download and install the Vidyo app<https://conf.inclusivedesign.ca/> on your computer or portable device first. Then join the Vidyo conference in the fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI><https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> room.
+
+For more information on the Community design crits, please visit the DesignCrit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+
+- Jon.
+
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170605/09a0c683/attachment.html>
+
+From obara.justin at gmail.com  Mon Jun  5 16:29:43 2017
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 5 Jun 2017 12:29:43 -0400
+Subject: Community Meeting ( June 07 ): accessible online courses and
+ screenshot diagram book
+Message-ID: <CAG0oyYJhTUzPVwXPhnD5_QGXweESd2soZLy-Cpq8eYqSN00+dg@mail.gmail.com>
+
+At this week?s Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( June
+07, 2017 ) Tom Dekker and Ken Sudhues from iHabilitation will be talking
+about accessible online courses, as well as the screenshot diagram book
+they developed.
+
+Time:
+
+2:30 - 4:00pm ET
+
+
+Location:
+
+Locally: IDRC Office <http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup
+<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo
+video conference
+
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170605/4fd0e159/attachment.html>
+
+From gtirloni at ocadu.ca  Tue Jun  6 14:01:40 2017
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Tue, 6 Jun 2017 14:01:40 +0000
+Subject: [Architecture] Headless mode coming for Chrome...
+References: <CAE9TW9AuP6xuMUv73JAGiRuknjDPhs=EG2rqBqoR7ybSoeGyCg@mail.gmail.com>
+Message-ID: <YQXPR01MB0296297AD79CF307A7219AD5A6CB0@YQXPR01MB0296.CANPRD01.PROD.OUTLOOK.COM>
+
+On 07/11/2016 05:56 AM, Tony Atkins wrote:
+> To continue our ongoing discussions around browser testing, I wanted to point out the upcoming release of a "headless" mode for Chromium.
+> https://bugs.chromium.org/p/chromium/issues/detail?id=546953
+
+Hello,
+
+  I tested Chrome 59 and Firefox 55 Nightly in headless mode [0][1]. Everything worked fine with Chrome (all tests pass).
+
+  Firefox is not quite there yet (multiple failures in Infusion and OAuth2 fail in GPII/universal).
+
+  This should greatly simplify our CI setup, once it's ready (no need for Xorg/Xfvb, the browser could be in a container image).
+
+
+0 - https://bugzilla.mozilla.org/show_bug.cgi?id=1338004
+1 - https://www.mozilla.org/en-US/firefox/channel/desktop/
+
+Regards,
+Giovanni
+
+
+
+#GPII/universal/tests/web/testem_qi.json:
+
+{
+     "test_page": "tests/web/html/all-tests.html",
+     "reporter": "tap",
+     "report_file": "report.tap",
+     "browser_args": {
+        "Chrome": [ "--headless", "--disable-gpu", "--remote-debugging-port=9222" ]
+     },
+     "launchers": {
+         "Firefox Nightly": {
+             "command": "/home/gtirloni/Downloads/firefox-nightly/firefox/firefox --headless <url>",
+             "protocol": "browser"
+         }
+     }
+
+}
+
+# fluid-project/infusion/tests/testem.json
+
+{
+     "test_page": "tests/all-tests.html",
+     "timeout": 300,
+     "reporter": "tap",
+     "report_file": "report.tap",
+     "browser_args": {
+        "Chrome": [ "--headless", "--disable-gpu", "--remote-debugging-port=9222" ]
+     },
+     "launchers": {
+         "Node Module Basic Packaging Tests": {
+             "command": "node tests/node-tests/basic-node-tests.js --tap",
+             "protocol": "tap"
+         },
+         "Firefox Nightly": {
+             "command": "/home/gtirloni/Downloads/firefox-nightly/firefox/firefox --headless <url>",
+             "protocol": "browser"
+         }
+     }
+}
+
+
+
+From jhung at ocadu.ca  Mon Jun 12 19:39:46 2017
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 12 Jun 2017 19:39:46 +0000
+Subject: Community Design Crit - June 13
+Message-ID: <YQXPR01MB0519C8F1D344E59A3CB3BA67D4CD0@YQXPR01MB0519.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone.
+
+For the design crit on June 13, we will be talking about content simplification for the UI Options browser plugin.
+
+The meeting will be from 10:00am to 11:00am ET on June 13.
+
+Change of venue:
+
+Please note that the Collaboration room at 205 Richmond Street West (IDRC offices) will not be available during the regular meeting time.
+
+Instead, please use Vidyo web conferencing by download ing and installing the Vidyo app<https://conf.inclusivedesign.ca/> on your computer or portable device first. Then join the Vidyo conference in the fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI><https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> room.
+
+For more information on the Community design crits, please visit the DesignCrit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+- Jon.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170612/bde76e2c/attachment.html>
+
+From jhung at ocadu.ca  Mon Jun 19 19:33:25 2017
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 19 Jun 2017 19:33:25 +0000
+Subject: Community Design Crit - June 20, 2017
+Message-ID: <YTOPR01MB004194F2F36FB351146C437ED4C40@YTOPR01MB0041.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone.
+
+For the design crit on June 20, we will be talking about some concepts for auditory interaction for the Energy Skate Park PhET sim.
+
+Relevant links:
+
+  *   Energy Skate Park Basics on PhET<http://phet.colorado.edu/sims/html/energy-skate-park-basics/latest/energy-skate-park-basics_en.html> (give it a try)
+
+The meeting will be from 10:00am to 11:00am ET on June 20.
+
+Change of venue:
+
+Please note that the Collaboration room at 205 Richmond Street West (IDRC offices) may not be available during the regular meeting time.
+
+Instead, please use Vidyo web conferencing by downloading and installing the Vidyo app<http://conf.inclusivedesign.ca/> on your computer or portable device first. Then join the Vidyo conference in the fluid_standup room<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+- Jon.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170619/a26c42f9/attachment.html>
+
+From gtirloni at ocadu.ca  Tue Jun 20 14:42:20 2017
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Tue, 20 Jun 2017 14:42:20 +0000
+Subject: Planned outage: Security updates - 2017-06-21 6pm EDT / 10pm UTC
+Message-ID: <YQXPR01MB02964CE0C3A1662124891E5DA6C50@YQXPR01MB0296.CANPRD01.PROD.OUTLOOK.COM>
+
+START: 2017-06-21 06:00PM EDT / 10:00PM UTC
+
+EXPECTED DURATION: 60 minutes
+
+REASON FOR OUTAGE: Apply various security updates
+
+AFFECTED SERVICES: All applications currently hosted at the IDRC
+datacenter will be unavailable, except Vidyo conferencing.
+
+CONTACT INFORMATION: Please join #fluid-work on irc.freenode.net or
+reply to this e-mail with any concerns.
+
+
+From gtirloni at ocadu.ca  Wed Jun 21 23:40:31 2017
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Wed, 21 Jun 2017 23:40:31 +0000
+Subject: Planned outage: Security updates - 2017-06-21 6pm EDT / 10pm UTC -
+ Completed
+References: <YQXPR01MB02964CE0C3A1662124891E5DA6C50@YQXPR01MB0296.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <YQBPR01MB02908EA0577E72273BE1719AA6DA0@YQBPR01MB0290.CANPRD01.PROD.OUTLOOK.COM>
+
+Maintenance completed
+
+
+More information:
+https://access.redhat.com/errata/RHSA-2017:1484
+https://access.redhat.com/errata/RHSA-2017:1481
+
+
+On 06/20/2017 11:42 AM, Tirloni, Giovanni wrote:
+> START: 2017-06-21 06:00PM EDT / 10:00PM UTC
+> 
+> EXPECTED DURATION: 60 minutes
+> 
+> REASON FOR OUTAGE: Apply various security updates
+> 
+> AFFECTED SERVICES: All applications currently hosted at the IDRC
+> datacenter will be unavailable, except Vidyo conferencing.
+> 
+> CONTACT INFORMATION: Please join #fluid-work on irc.freenode.net or
+> reply to this e-mail with any concerns.
+> 
+> 
+
+From dayotte at ocadu.ca  Mon Jun 26 15:26:40 2017
+From: dayotte at ocadu.ca (Ayotte, Dana)
+Date: Mon, 26 Jun 2017 15:26:40 +0000
+Subject: Community Design Crit - June 27
+Message-ID: <383205CF-F552-447B-94B4-F28598C28CD9@ocadu.ca>
+
+Hi everyone,
+
+For the design crit on June 27, we will be talking about the MyL3 Self-assessment project and specifically about some early explorations into an approach to building/instrumenting personalised "data queries".
+
+Relevant links:
+
+  *   Touch-notes and Query Exploration Mockup<https://wiki.fluidproject.org/display/fluid/(Floe)+Preference+Exploration+and+Self-Assessment?preview=/46203145/142213162/Self-reflection%20Playground.pdf>s<https://wiki.fluidproject.org/display/fluid/(Floe)+Preference+Exploration+and+Self-Assessment?preview=/46203145/142213162/Self-reflection%20Playground.pdf>
+  *   Balsamiq Mockups - Partial Query Workflow Exploration<https://wiki.fluidproject.org/display/fluid/(Floe)+Preference+Exploration+and+Self-Assessment?preview=/46203145/142213161/MyL3%20Queries.pdf#>
+
+The meeting will be from 10:00am to 11:00am ET on June 27.
+
+The meeting will take place in the Collaboration room at 205 Richmond Street West (IDRC offices).
+
+If you are joining remotely, please use Vidyo web conferencing by downloading and installing the Vidyo app<http://conf.inclusivedesign.ca/> on your computer or portable device first. Then join the Vidyo conference in the fluid_standup room<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+Dana
+
+Dana Ayotte
+Inclusive Designer
+Inclusive Design Research Centre
+OCAD University
+www.idrc.ocad.ca<http://www.idrc.ocad.ca/>
+www.ocadu.ca<http://www.ocadu.ca/>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170626/21d448d1/attachment.html>
+
+From jhung at ocadu.ca  Tue Jun 27 13:13:35 2017
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Tue, 27 Jun 2017 13:13:35 +0000
+Subject: Community Design Crit - June 27
+Message-ID: <YTXPR01MB0048581C2877BA88A60BAE13D4DC0@YTXPR01MB0048.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+For the design crit today June 27, we will be taking a look at the design work happening on My Lifelong Learning (or MyL3).
+
+Relevant link:
+
+  *   Touch notes and query exploration mockups<https://wiki.fluidproject.org/display/fluid/(Floe)+Preference+Exploration+and+Self-Assessment?preview=/46203145/142213162/Self-reflection%20Playground.pdf>
+  *   Mockups - Partial Query Workflow<https://wiki.fluidproject.org/display/fluid/(Floe)+Preference+Exploration+and+Self-Assessment?preview=/46203145/142213161/MyL3%20Queries.pdf>
+
+The meeting will be from 10:00am to 11:00am ET on June 6 and will be hosted in the Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto, and online in the Fluid-Standup Vidyo room.
+
+To join the conversation online, please download and install the Vidyo app<https://conf.inclusivedesign.ca/> on your computer or portable device first. Then join the Vidyo conference in the fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI><https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> room.
+
+For more information on the Community design crits, please visit the DesignCrit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+- Jon.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170627/739f557e/attachment.html>
+
+From gtirloni at ocadu.ca  Thu Jun 29 21:27:19 2017
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Thu, 29 Jun 2017 21:27:19 +0000
+Subject: Planned outage: Security updates - 2017-06-29 6pm EDT / 10pm UTC
+ (Today)
+Message-ID: <YQXPR01MB029624A6F9A49E5DF8D43245A6D20@YQXPR01MB0296.CANPRD01.PROD.OUTLOOK.COM>
+
+Sorry for the short notice but we shouldn't postpone the security updates that were just released.
+
+-----
+
+START: 2017-06-29 06:00PM EDT / 10:00PM UTC
+
+EXPECTED DURATION: 60 minutes
+
+REASON FOR OUTAGE: Apply various security updates
+
+AFFECTED SERVICES: All applications currently hosted at the IDRC
+datacenter will be unavailable, except Vidyo conferencing.
+
+CONTACT INFORMATION: Please join #fluid-work on irc.freenode.net or
+reply to this e-mail with any concerns.
+
+
+
+From gtirloni at ocadu.ca  Thu Jun 29 22:43:54 2017
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Thu, 29 Jun 2017 22:43:54 +0000
+Subject: Planned outage: Security updates - 2017-06-29 6pm EDT / 10pm UTC -
+ Completed
+References: <YQXPR01MB029624A6F9A49E5DF8D43245A6D20@YQXPR01MB0296.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <YQXPR01MB02960B11AB9D479A89645556A6D20@YQXPR01MB0296.CANPRD01.PROD.OUTLOOK.COM>
+
+Maintenance completed.
+
+More details at: https://access.redhat.com/errata/RHSA-2017:1615
+
+On 06/29/2017 06:27 PM, Tirloni, Giovanni wrote:
+> Sorry for the short notice but we shouldn't postpone the security updates that were just released.
+> 
+> -----
+> 
+> START: 2017-06-29 06:00PM EDT / 10:00PM UTC
+> 
+> EXPECTED DURATION: 60 minutes
+> 
+> REASON FOR OUTAGE: Apply various security updates
+> 
+> AFFECTED SERVICES: All applications currently hosted at the IDRC
+> datacenter will be unavailable, except Vidyo conferencing.
+> 
+> CONTACT INFORMATION: Please join #fluid-work on irc.freenode.net or
+> reply to this e-mail with any concerns.
+> 
+> 
+> 
+

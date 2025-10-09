@@ -1,0 +1,169 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Springy developers choose DWR
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Springy%20developers%20choose%20DWR&In-Reply-To=%3C1175557649.4611961111bb5%40mail.caret.cam.ac.uk%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="000007.html">
+   <LINK REL="Next"  HREF="000010.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Springy developers choose DWR</H1>
+    <B>antranig at caret.cam.ac.uk</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Springy%20developers%20choose%20DWR&In-Reply-To=%3C1175557649.4611961111bb5%40mail.caret.cam.ac.uk%3E"
+       TITLE="Springy developers choose DWR">antranig at caret.cam.ac.uk
+       </A><BR>
+    <I>Mon Apr  2 23:47:29 UTC 2007</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="000007.html">Springy developers choose DWR
+</A></li>
+        <LI>Next message: <A HREF="000010.html">Springy developers choose DWR
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9">[ date ]</a>
+              <a href="thread.html#9">[ thread ]</a>
+              <a href="subject.html#9">[ subject ]</a>
+              <a href="author.html#9">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Replying to Colin and Ray:
+
+Quoting Colin Clark &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">colin.clark at utoronto.ca</A>&gt;:
+
+&gt;<i> Hi Ray and Antranig,
+</I>&gt;<i>
+</I>&gt;<i> We're planning to dig into DWR a bit more in the next little while,
+</I>&gt;<i> and I'm also interested to hear how your own research goes. I've
+</I>&gt;<i> heard very good reviews of it, although my one concern was the fact
+</I>&gt;<i> that it's rather closely bound to Java running on the server side.
+</I>&gt;<i> Integration with non-Java applications is not a deliverable in the
+</I>&gt;<i> initial 2 years of the project, but as much as possible I'd like to
+</I>&gt;<i> emphasize loose-coupling between the client side and the whatever
+</I>&gt;<i> language is running on the server.
+</I>
+Yes well, a port of RSF to PHP is something that I have been slightly
+more than semi-seriously promoting to people :P Certainly I think we
+would have more luck than with DWR which is *clearly* Java-bound - it
+is Java-side code that fabricates the JS lumps after all. I believe
+&quot;in theory&quot; one could wrote code processing RSF binding fairly easily
+in any language on the server-side. I have some half-cracked idea for
+&quot;compiling&quot; Spring contexts into native PHP contexts also... as you say,
+not a near-term deliverable.
+
+&gt;<i> Antranig, do you want to provide us with a bit of an overview of the
+</I>&gt;<i> Universal View Bus?
+</I>&gt;<i>
+</I>&gt;<i> Colin
+</I>
+&gt;<i> Had a feeling I'd be hearing from you on this one, Antranig!  :)  I
+</I>&gt;<i> hope I can get a chance for a Real Life compare-and-contrast of the
+</I>&gt;<i> two approaches sometime soon. As a naive consumer of propaganda from
+</I>&gt;<i> both sides, I should keep my mouth shut till I get my hands dirty....
+</I>
+&gt;<i> I'd gotten the impression that Spring Web Flow developers were
+</I>&gt;<i> generally a happy lot, so I had been wondering what was up with the
+</I>&gt;<i> RSF integration. On paper, they do seem complementary. I admit,
+</I>&gt;<i> though, it's been a while since anyone's done programming on paper.
+</I>
+&gt;<i> BTW, DWR + Spring configuration is another thing that seems to have
+</I>&gt;<i> improved in DWR recently (not too surprising, given the Spring
+</I>&gt;<i> opinions I cited). You might want to give it another look.
+</I>Ray
+
+OK, read up on the new Spring 2-schema driven stuff.
+
+I don't doubt that DWR(2) + Spring is really quite slick, but it
+could never really be as slick as doing nothing at all. The &quot;secret&quot;
+fact is that RSF form submissions have always proceeded by a DWR-like
+scheme since day 1, and so support for this kind of &quot;direct remoting&quot;
+idiom is just a matter of defining what kind of form you want the
+AJAX response to take. The &quot;UVBView.xml&quot; (around 4 lines of XML and 30
+of Java) is just one, admittedly tolerably universal possibility.
+Where there is room for more work with UVB is in the serialization
+of complex objects, which currently would be done into XML.
+
+In terms of Colin's request for a general overview, the point to
+bear in mind is that an RSF form consists of a &quot;minimally annotated&quot;
+absolutely standard HTML form. The minimal annotations take the form
+of a set of hidden fields of various simple forms (I have already
+written client-side code to parse these as part of rsf.js) which
+explain the mapping of the form controls to named parts of the
+server-side request model. This naming is done via RSF EL, which is
+just a set of named bean paths.
+
+So when I see client-side artefacts like this:
+
+&lt;script type='text/javascript'
+xsrc='/dwrPath/interface/productManager.js&#146;&gt;&lt;/script&gt;
+&lt;script type=&#146;text/javascript&#146; xsrc=&#146;/dwrPath/engine.js&#146;&gt;&lt;/script&gt;
+
+I worry somewhat since this represents coupling to a particular
+framework and application structure. Note that this isn't just a
+single static framework js file, but a particular synthesized one
+derived dynamically from the application structure. Who knows what's
+in it!
+
+Similarly at the top end, we have dwr-dependence in the app schema:
+ &lt;dwr:remote javascript=&quot;SampleBean&quot;/&gt;
+
+&gt;<i>From *my* view, all of these approaches to the problem, all separately
+</I>admirable suffer from the problem that they are all rather fragmentary.
+DWR defines no particular rendering model, SpringMVC defines no
+particular application representation, and has even less to say about
+URL structure. It's very easy to &quot;cobble together&quot; the bits of them
+so they work moderately well, but the resulting structure always has
+undesirably unnavigable dependencies sticking out of the sides, and
+could never work as well as a system that was designed to operate
+harmoniously from the start. Oh well, no point carrying on thumping
+the tub :P
+
+My view when making RSF was for every part of it to represent the
+minimum intrusion on its environment, and yet represent a complete
+end-to-end &quot;idiom&quot; that makes everyone's responsibilities clear.
+It's perhaps &quot;semi-&quot;incidental that this ended up pushing lots of
+&quot;standard&quot; desirable conceptions to the forefront (RESTful
+URL structures, plain HTML, strong use of IoC), but somewhat hard
+to say!
+
+
+Will you be able to drop in on the video-conference tomorrow, Ray?
+
+Cheers,
+A.
+
+----------------------------------------------------------------
+This message was sent using IMP, the Internet Messaging Program.
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="000007.html">Springy developers choose DWR
+</A></li>
+	<LI>Next message: <A HREF="000010.html">Springy developers choose DWR
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9">[ date ]</a>
+              <a href="thread.html#9">[ thread ]</a>
+              <a href="subject.html#9">[ subject ]</a>
+              <a href="author.html#9">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

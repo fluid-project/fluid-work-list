@@ -1,0 +1,210 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> GitHub Actions
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20GitHub%20Actions&In-Reply-To=%3C74431888-7B79-4E29-A1CC-03251C1C2D38%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="011216.html">
+   <LINK REL="Next"  HREF="011218.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>GitHub Actions</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20GitHub%20Actions&In-Reply-To=%3C74431888-7B79-4E29-A1CC-03251C1C2D38%40gmail.com%3E"
+       TITLE="GitHub Actions">colinbdclark at gmail.com
+       </A><BR>
+    <I>Fri Jun 19 14:42:47 UTC 2020</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="011216.html">GitHub Actions
+</A></li>
+        <LI>Next message: <A HREF="011218.html">GitHub Actions
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#11217">[ date ]</a>
+              <a href="thread.html#11217">[ thread ]</a>
+              <a href="subject.html#11217">[ subject ]</a>
+              <a href="author.html#11217">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Thank you, this is a really helpful breakdown of the process! Congrats on making so much progress with reducing our dependency on Jenkins.
+
+Colin
+
+
+&gt;<i> On Jun 19, 2020, at 8:31 AM, Giovanni Tirloni &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">gtirloni at ocadu.ca</A>&gt; wrote:
+</I>&gt;<i> 
+</I>&gt;<i> Hi Tony,
+</I>&gt;<i> 
+</I>&gt;<i> I translated the Jenkins configuration that lived in the ci-service repository:
+</I>&gt;<i> 
+</I>&gt;<i> <A HREF="https://github.com/fluid-project/ci-service/blob/master/jenkins_jobs/infusion-pull-request.yml">https://github.com/fluid-project/ci-service/blob/master/jenkins_jobs/infusion-pull-request.yml</A> &lt;<A HREF="https://github.com/fluid-project/ci-service/blob/master/jenkins_jobs/infusion-pull-request.yml">https://github.com/fluid-project/ci-service/blob/master/jenkins_jobs/infusion-pull-request.yml</A>&gt;
+</I>&gt;<i> 
+</I>&gt;<i> Into the GitHub Actions workflow configuration that lives in each code repository:
+</I>&gt;<i> 
+</I>&gt;<i> <A HREF="https://github.com/fluid-project/infusion/blob/master/.github/workflows/main.yml">https://github.com/fluid-project/infusion/blob/master/.github/workflows/main.yml</A> &lt;<A HREF="https://github.com/fluid-project/infusion/blob/master/.github/workflows/main.yml">https://github.com/fluid-project/infusion/blob/master/.github/workflows/main.yml</A>&gt;
+</I>&gt;<i> 
+</I>&gt;<i> Instead of using our Jenkins node (located in the IDRC datacenter), it's using the GitHub-hosted runners.
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> Here we say the workflow should run on pushes and PRs for the master branch only:
+</I>&gt;<i> 
+</I>&gt;<i> on:
+</I>&gt;<i>   push:
+</I>&gt;<i>     branches: [ master ]
+</I>&gt;<i>   pull_request:
+</I>&gt;<i>     branches: [ master ]
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> The CI job runs on ubuntu-latest (for now, there's a PR to run it on Windows as well):
+</I>&gt;<i> 
+</I>&gt;<i> jobs:
+</I>&gt;<i>   build:
+</I>&gt;<i>     runs-on: ubuntu-latest
+</I>&gt;<i> 
+</I>&gt;<i> The build strategy means GitHub will template/duplicate the build definition for each of these values. They are just strings but it means we're testing against Node.js 10.x and 12.x:
+</I>&gt;<i> 
+</I>&gt;<i>     strategy:
+</I>&gt;<i>       matrix:
+</I>&gt;<i>         node-version: [10.x, 12.x]
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> We pass the HEADLESS env var so our tests run in Firefox/Chrome headless:
+</I>&gt;<i> 
+</I>&gt;<i>     env:
+</I>&gt;<i>       HEADLESS: true
+</I>&gt;<i> 
+</I>&gt;<i> Then come the actual build instructions. We first do a Git checkout of the repo:
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i>     steps:
+</I>&gt;<i>     - uses: actions/<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">checkout at v2</A>
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> Then we install the Node.js version we want, based on that matrix definition above.
+</I>&gt;<i> 
+</I>&gt;<i>     - name: Use Node.js ${{ matrix.node-version }}
+</I>&gt;<i>       uses: actions/<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">setup-node at v1</A>
+</I>&gt;<i>       with:
+</I>&gt;<i>         node-version: ${{ matrix.node-version }}
+</I>&gt;<i> 
+</I>&gt;<i> And the usual build commands in separate Steps:
+</I>&gt;<i>     - name: Install Node.js dependencies
+</I>&gt;<i>       run: npm install
+</I>&gt;<i> 
+</I>&gt;<i>     - name: Code linter
+</I>&gt;<i>       run: $(npm bin)/grunt lint
+</I>&gt;<i> 
+</I>&gt;<i>     - name: Browser tests
+</I>&gt;<i>       run: $(npm bin)/testem ci --file tests/testem.js
+</I>&gt;<i> 
+</I>&gt;<i>     - name: Node.js tests
+</I>&gt;<i>       run: $(npm bin)/nyc node tests/node-tests/basic-node-tests.js
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> We are not using any special Action but there's a marketplace of them: <A HREF="https://github.com/marketplace?type=actions">https://github.com/marketplace?type=actions</A> &lt;<A HREF="https://github.com/marketplace?type=actions">https://github.com/marketplace?type=actions</A>&gt; . They are basically Git repos with docker images or Javascript to run arbitrary code.
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> The syntax reference for Workflow files is here: <A HREF="https://help.github.com/en/actions/reference/workflow-syntax-for-github-actions">https://help.github.com/en/actions/reference/workflow-syntax-for-github-actions</A> &lt;<A HREF="https://help.github.com/en/actions/reference/workflow-syntax-for-github-actions">https://help.github.com/en/actions/reference/workflow-syntax-for-github-actions</A>&gt;
+</I>&gt;<i> 
+</I>&gt;<i> Regards,
+</I>&gt;<i> Giovanni
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> From: Tony Atkins &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">tony at raisingthefloor.org</A>&gt;
+</I>&gt;<i> Sent: Friday, June 19, 2020 06:20
+</I>&gt;<i> To: Giovanni Tirloni &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">gtirloni at ocadu.ca</A>&gt;
+</I>&gt;<i> Cc: <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A> &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&gt;
+</I>&gt;<i> Subject: Re: GitHub Actions
+</I>&gt;<i>  
+</I>&gt;<i> Hi, Gio.
+</I>&gt;<i> 
+</I>&gt;<i> Great to hear this.  I know we could all work our way through the documentation and experiment with our own projects in time, but It'd be great for maintainers in the community to save time by learning from what you had to do.  Would you be able to briefly write up what you had to do or possibly demo/present briefly in an upcoming meeting?
+</I>&gt;<i> 
+</I>&gt;<i> Cheers,
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> Tony
+</I>&gt;<i> 
+</I>&gt;<i> On Tue, 16 Jun 2020 at 21:46, Giovanni Tirloni &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">gtirloni at ocadu.ca</A> &lt;mailto:<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">gtirloni at ocadu.ca</A>&gt;&gt; wrote:
+</I>&gt;<i> Hello,
+</I>&gt;<i> 
+</I>&gt;<i> It seems GitHub Actions is working as expected.
+</I>&gt;<i> 
+</I>&gt;<i> With that in mind, I'd like to disable Jenkins for the two Fluid repos that have builds enabled: Infusion and Kettle.
+</I>&gt;<i> 
+</I>&gt;<i> Please let me know if there are any concerns.
+</I>&gt;<i> 
+</I>&gt;<i> Regards,
+</I>&gt;<i> Giovanni
+</I>&gt;<i> 
+</I>&gt;<i> From: Giovanni Tirloni &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">gtirloni at ocadu.ca</A> &lt;mailto:<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">gtirloni at ocadu.ca</A>&gt;&gt;
+</I>&gt;<i> Sent: Monday, April 20, 2020 18:10
+</I>&gt;<i> To: <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A> &lt;mailto:<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&gt; &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A> &lt;mailto:<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&gt;&gt;
+</I>&gt;<i> Subject: GitHub Actions
+</I>&gt;<i>  
+</I>&gt;<i> Hello,
+</I>&gt;<i> 
+</I>&gt;<i> We're running an experiment to see if GitHub Actions [0] is a good replacement for our current Jenkins-based CI system.
+</I>&gt;<i> 
+</I>&gt;<i> I've enabled Actions in the fluid-project/infusion repository today. Every new PR (and updates to old PRs) and commits to the master branch will trigger CI builds in both GitHub Actions and Jenkins. We'll run them in parallel for a while to collect usage data.
+</I>&gt;<i> 
+</I>&gt;<i> The GitHub Actions workflow has a few benefits for us:
+</I>&gt;<i> GitHub-owned runners so we don't need to worry about maintaining our own servers
+</I>&gt;<i> Configuration As Code: the CI configuration lives in the repository and can be modified with PRs
+</I>&gt;<i> Better integration with the GitHub UI
+</I>&gt;<i> We'll be trying more customizations in the near future but for now the GitHub Actions workflow in the Infusion repository more or less mimics the actions of the Jenkins-based pipeline configuration in the fluid-project/ci-service repository. For example, it doesn't yet publish a new Infusion build when commits are made to the master branch, that's coming next as it requires changes to how we do deployments.
+</I>&gt;<i> 
+</I>&gt;<i> If you notice any issues or have any feedback, please feel free to reach out. If we have a good experience with Actions, we'll add it to more repositories.
+</I>&gt;<i> 
+</I>&gt;<i> 0 - <A HREF="https://github.com/features/actions">https://github.com/features/actions</A> &lt;<A HREF="https://github.com/features/actions">https://github.com/features/actions</A>&gt;
+</I>&gt;<i> 
+</I>&gt;<i> Regards,
+</I>&gt;<i> Giovanni Tirloni
+</I>&gt;<i> DevOps Engineer
+</I>&gt;<i> Inclusive Design Research Centre, OCAD University
+</I>&gt;<i> <A HREF="https://idrc.ocadu.ca">https://idrc.ocadu.ca</A> &lt;<A HREF="https://idrc.ocadu.ca/">https://idrc.ocadu.ca/</A>&gt;_______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A> &lt;mailto:<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&gt;
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A> &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>&gt;_______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20200619/f72e8a63/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20200619/f72e8a63/attachment.html</A>&gt;
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="011216.html">GitHub Actions
+</A></li>
+	<LI>Next message: <A HREF="011218.html">GitHub Actions
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#11217">[ date ]</a>
+              <a href="thread.html#11217">[ thread ]</a>
+              <a href="subject.html#11217">[ subject ]</a>
+              <a href="author.html#11217">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

@@ -1,0 +1,115 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Flickering and sizing in UIOptions
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Flickering%20and%20sizing%20in%20UIOptions&In-Reply-To=%3C8E00277F-C534-4418-8688-DC58A8802A60%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008090.html">
+   <LINK REL="Next"  HREF="008091.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Flickering and sizing in UIOptions</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Flickering%20and%20sizing%20in%20UIOptions&In-Reply-To=%3C8E00277F-C534-4418-8688-DC58A8802A60%40gmail.com%3E"
+       TITLE="Flickering and sizing in UIOptions">obara.justin at gmail.com
+       </A><BR>
+    <I>Thu Aug 11 14:43:14 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008090.html">Flickering and sizing in UIOptions
+</A></li>
+        <LI>Next message: <A HREF="008091.html">Suggestions regarding Image Editor Keyboard Accessibility
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8093">[ date ]</a>
+              <a href="thread.html#8093">[ thread ]</a>
+              <a href="subject.html#8093">[ subject ]</a>
+              <a href="author.html#8093">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>I've been meaning to chat with you about this all week. It's great that you got a head start on it. Seems like we've been playing IM tag for a while. :)
+
+I have some  comments inline below.
+
+Thanks
+Justin
+
+On 2011-08-11, at 1:26 AM, Antranig Basman wrote:
+
+&gt;<i> I have been investigating FLUID-4397 to deal with the last of the issues Colin reported during his integration with WordPress over the weekend. My impression is that the issue is not what it seems... for a start, in grilling various community members this evening I haven't found a clear impression of why exactly the panel is made visible on startup and only hidden after the components have fully loaded.
+</I>&gt;<i> 
+</I>&gt;<i> Some accounts pointed to this code in the UIEnhancer -
+</I>&gt;<i> (line 268)
+</I>&gt;<i> 
+</I>&gt;<i>    fluid.uiEnhancer.textSizer.calcInitSize = function (that) {
+</I>&gt;<i>        that.initialSize = fluid.uiEnhancer.getTextSize(that.container);
+</I>&gt;<i>    };
+</I>&gt;<i> 
+</I>&gt;<i> but there doesn't seem a clear reason why this information
+</I>&gt;<i> 
+</I>&gt;<i>    fluid.uiEnhancer.getTextSize = function (container) {
+</I>&gt;<i>        return parseFloat(container.css(&quot;font-size&quot;));
+</I>&gt;<i>    };
+</I>&gt;<i> 
+</I>&gt;<i> wouldn't be available as soon as the markup loaded, whether visible or not.
+</I>&gt;<i> 
+</I>&gt;<i> Indeed, simply adjusting the markup at
+</I>&gt;<i> 
+</I>&gt;<i> demos/uiOptions/FatPanelUIOptions/html/uiOptions.html   line 52
+</I>&gt;<i> 
+</I>&gt;<i> to read
+</I>&gt;<i> 
+</I>&gt;<i>     &lt;div id=&quot;myUIOptions&quot; class=&quot;flc-slidingPanel-panel flc-uiOptions-iframe&quot; style=&quot;display:none&quot;&gt;&lt;/div&gt;
+</I>&gt;<i> 
+</I>&gt;<i> appears to resolve the headline JIRA in that the jumping no longer occurs. The component appears to work perfectly well with this change, but perhaps someone more familiar with the expected oddities could try this out and point to something I have missed.
+</I>
+So this issue materialized as a fix to the issue where the text size and line spacing wasn't being calculated properly on instantiation. (note that this was only an issue in Firefox). We had discussed this problem at one of the dev meetings and the suggestion was to initialize the iframe and uio first, offscreen. After that had been completed, we would init the sliding panel and  put the iframe back on the screen. 
+
+Cindy has since removed the code that did the initialization  offscreen, so things may some how have corrected themselves. So I think the first thing we should try is to initialize the sliding panel first. I believe that it only flickers because it has to wait for all the other parts to init before it starts.  (note that on initialization, the sliding panel will close itself by default. ). 
+
+&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> A more serious issue found in looking at this, though, is the issue of the sizing of the panel in the first place. In order to get this variably sized iframe dialog to appear without scrollbars or clipping would require dedicated code, basically executing on every significant DOM manipulation within the dialog, to make sure it was sized correctly. I don't see any evidence of such code lying around... in talking to Michelle this evening it seems that it might either be lying around in a branch someone, or else in someone's head. She thought perhaps Justin_o might be the clearest memory of what the status of this impl is.
+</I>&gt;<i> 
+</I>&gt;<i> I find a JIRA for this reported by Heidi at <A HREF="http://issues.fluidproject.org/browse/FLUID-4342">http://issues.fluidproject.org/browse/FLUID-4342</A> - this issue should IMO be a release blocker since the component is in many cases unusable without it. I have raised it and added it to Bug Parade (Peace Be Upon The King)
+</I>
+This one was already on bug parade as FLUID-4371. I had forgotten that Heidi had already filed it. I've now closed FLUID-4371 as a duplicate. That being said, I think  this one will be related to the previous issue in the sense that it will have to calculate sizes when the content is hidden.
+
+&gt;<i> 
+</I>&gt;<i> Antranig
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008090.html">Flickering and sizing in UIOptions
+</A></li>
+	<LI>Next message: <A HREF="008091.html">Suggestions regarding Image Editor Keyboard Accessibility
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8093">[ date ]</a>
+              <a href="thread.html#8093">[ thread ]</a>
+              <a href="subject.html#8093">[ subject ]</a>
+              <a href="author.html#8093">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

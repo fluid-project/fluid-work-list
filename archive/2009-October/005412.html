@@ -1,0 +1,150 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Engage restructing proposal
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Engage%20restructing%20proposal&In-Reply-To=%3C4ACFE238.9020402%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005409.html">
+   <LINK REL="Next"  HREF="005415.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Engage restructing proposal</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Engage%20restructing%20proposal&In-Reply-To=%3C4ACFE238.9020402%40colorado.edu%3E"
+       TITLE="Engage restructing proposal">Antranig.Basman at colorado.edu
+       </A><BR>
+    <I>Sat Oct 10 01:24:08 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005409.html">Engage restructing proposal
+</A></li>
+        <LI>Next message: <A HREF="005415.html">Engage restructing proposal
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5412">[ date ]</a>
+              <a href="thread.html#5412">[ thread ]</a>
+              <a href="subject.html#5412">[ subject ]</a>
+              <a href="author.html#5412">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Do you mean, you will invite comments soon, or that you invite comments 
+that will occur soon? :P
+Running the risk of jumping the gun if the former:
+i) I assume that engage-client is also nested inside src/webapp as well...
+otherwise I guess we would not easily be able to composite it inside
+Maven.
+ii) I object to the somewhat arbitrary distinction between &quot;components&quot;
+and &quot;services&quot; which obscures the generally harmonious bent to the 
+framework :P
+I guess there will in time be more to what I hope we will not call a 
+&quot;service&quot; than a single .js file, since these will have their own 
+configuration/manifest supplied in some JSON structure.
+iii) whilst &quot;mapping&quot; doesn't actually contain any mapping, it does 
+contain a lot of useful JSON to XML benchmarking - I am guessing by 
+&quot;remove from SVN altogether&quot; you just mean &quot;do not promote from 
+incubator along with the rest of Engage&quot;?
+iv) concerned about having engage client-specific framework, I've looked 
+over it a bit, but don't see anything particular about most of it that 
+insists it lives on the client, although it does touch some tags. But 
+this does touch a quite interesting issue that we should ponder, even if 
+we don't do anything about it -
+
+Right now - all of the code we have on the server, has visibility of all 
+of the code we write on the client - even that large part of it relating 
+to DOM manipulation, DOM events, etc. that is useless. Whilst in some 
+sense this is not correct, I guess we justify this by noting that the 
+costs of loading superfluous code on the server (once per server 
+startup) are much lower than loading it on the client (once per page 
+serve). All the same, it is not great, and we should give at least some 
+thought to the concept of a &quot;core framework&quot; which consists just of 
+those definitions which make sense both on the client and the server. In 
+terms of infusion, this is not too hard, since it consists largely of 
+Fluid.js and the Renderer, plus or minus a few bits and pieces. So, I 
+think we should make efforts to ensure that as we &quot;go forward&quot;, engage 
+code is designed with this in mind too - that is, parts of the code 
+which are &quot;model-directed&quot; and interact with markup only through the 
+renderer, and parts of code which get involved with grubby details of 
+DOM manipulation.
+
+
+<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">a.cheetham at utoronto.ca</A> wrote:
+&gt;<i> 
+</I>&gt;<i> I was asked to bring my Engage-newbie eyes to help with the tasks of 
+</I>&gt;<i> restructuring the file hierarchy. Many thanks to Yura and Colin for 
+</I>&gt;<i> helping me to understand how Engage works, and for answering all of my 
+</I>&gt;<i> questions.
+</I>&gt;<i> 
+</I>&gt;<i> With a bit of brainstorming, Colin and I have come up with the following 
+</I>&gt;<i> proposed structure. We invite comments, questions, suggestions. Soon.
+</I>&gt;<i> 
+</I>&gt;<i>   /infusion
+</I>&gt;<i> 
+</I>&gt;<i>   /engage-client
+</I>&gt;<i>     |- /framework
+</I>&gt;<i>     |- /components
+</I>&gt;<i>          |- /ArtifactView
+</I>&gt;<i>               |- / &lt;subfolders as current for all components&gt;
+</I>&gt;<i>          |- /Browse
+</I>&gt;<i>          |- /Cabinet
+</I>&gt;<i>          |- /NavigationList
+</I>&gt;<i>          |- /Description
+</I>&gt;<i>          |- /ScreenNavigator
+</I>&gt;<i>          |- /Tags
+</I>&gt;<i>     |- /infusionTesting
+</I>&gt;<i>     |- /integration_demo
+</I>&gt;<i>     |- /mobileFSS_demo
+</I>&gt;<i> 
+</I>&gt;<i>   /engage-server/src/webapp
+</I>&gt;<i>     |- /kettle
+</I>&gt;<i>          |- /js
+</I>&gt;<i>          |- &lt;config files&gt;
+</I>&gt;<i>     |- /application
+</I>&gt;<i>          |- /js
+</I>&gt;<i>               |- EngageApp.js
+</I>&gt;<i>          |- &lt;config files&gt;
+</I>&gt;<i>     |- /services
+</I>&gt;<i>          |- /artifactView
+</I>&gt;<i>               |- /js
+</I>&gt;<i>                    |- artifactView.js
+</I>&gt;<i>          |- /browse
+</I>&gt;<i>               |- /js
+</I>&gt;<i>                    |- browse.js
+</I>&gt;<i>          |- /kettleDemo
+</I>&gt;<i>               |- &lt;as existing&gt;
+</I>&gt;<i>     |- /WEB-INF
+</I>&gt;<i> 
+</I>&gt;<i>   ** remove /mapping from SVN altogether
+</I>&gt;<i> 
+</I>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005409.html">Engage restructing proposal
+</A></li>
+	<LI>Next message: <A HREF="005415.html">Engage restructing proposal
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5412">[ date ]</a>
+              <a href="thread.html#5412">[ thread ]</a>
+              <a href="subject.html#5412">[ subject ]</a>
+              <a href="author.html#5412">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

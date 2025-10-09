@@ -1,0 +1,144 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Warning against sourcing Infusion from git-based package references
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Warning%20against%20sourcing%20Infusion%20from%20git-based%20package%0A%20references&In-Reply-To=%3CCAE9TW9D7-aD6hvhgCtxrd%3Dj%2Bw-Oz%2BnqCi%3D6QN3pE%2BejwyEGc%2Bw%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010204.html">
+   <LINK REL="Next"  HREF="010207.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Warning against sourcing Infusion from git-based package references</H1>
+    <B>Tony Atkins</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Warning%20against%20sourcing%20Infusion%20from%20git-based%20package%0A%20references&In-Reply-To=%3CCAE9TW9D7-aD6hvhgCtxrd%3Dj%2Bw-Oz%2BnqCi%3D6QN3pE%2BejwyEGc%2Bw%40mail.gmail.com%3E"
+       TITLE="Warning against sourcing Infusion from git-based package references">tony at raisingthefloor.org
+       </A><BR>
+    <I>Fri Jan  6 12:45:59 UTC 2017</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010204.html">Warning against sourcing Infusion from git-based package references
+</A></li>
+        <LI>Next message: <A HREF="010207.html">Community Design Crit. - January 10th, Cancelled
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10206">[ date ]</a>
+              <a href="thread.html#10206">[ thread ]</a>
+              <a href="subject.html#10206">[ subject ]</a>
+              <a href="author.html#10206">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi, All:
+
+I just wanted to point out that this is not at all unique to fluid.  Any
+repo/hash whose version in the package.json file matches a released version
+will suffer from this problem.  I have had the same problem with kettle,
+and with my own gpii-x contrib packages, which also use the last released
+version in the repo's package.json.
+
+This adds volume to the call to start regularly using fluid-publish to
+create dev releases.   In addition to avoiding this problem, It's much
+clearer to interpret than repo/hash references.  I used to keep a detailed
+dependency diagram when pushing multiple repo/hash references through to
+downstream projects, now I can just use &quot;npm outdated&quot; or &quot;yarn outdated&quot;,
+which is a huge time saver.
+
+Cheers,
+
+
+Tony
+
+On Thu, Jan 5, 2017 at 9:00 PM, Antranig Basman &lt;
+<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">antranig.basman at colorado.edu</A>&gt; wrote:
+
+&gt;<i> Just before Christmas, Tony Adtkins and I ran into a very unfortunate
+</I>&gt;<i> cache corruption issue which seems to affect both yarn and npm, in the case
+</I>&gt;<i> where you are working with multiple versions of Infusion (or indeed, one
+</I>&gt;<i> imagines, any project) throughout a tree which at some sites is sourced via
+</I>&gt;<i> npm module references and at other sites is sourced via git URLs. It
+</I>&gt;<i> appears that our habit of storing the version number of a real released
+</I>&gt;<i> package within the package.json held within git (at any time) raises the
+</I>&gt;<i> possibility of the package manager's cache of the package contents becoming
+</I>&gt;<i> corrupt - including in a way not related directly to the version or package
+</I>&gt;<i> which is conflicting. This is written up at <A HREF="https://issues.gpii.net/browse">https://issues.gpii.net/browse</A>
+</I>&gt;<i> /GPII-2179 and some commentary is on a pull request for infusion-docs
+</I>&gt;<i> where the issue was first encountered:
+</I>&gt;<i> <A HREF="https://github.com/fluid-project/infusion-docs/pull/103#">https://github.com/fluid-project/infusion-docs/pull/103#</A>
+</I>&gt;<i> discussion_r92831132
+</I>&gt;<i>
+</I>&gt;<i> What we observed was that npm was capable of installing a version of
+</I>&gt;<i> Infusion *whose contents mismatched its package version* - in fact, were
+</I>&gt;<i> those of an unrelated and old version of Infusion which had been referenced
+</I>&gt;<i> via a git URL, a broken version which suffered from the problem described
+</I>&gt;<i> at <A HREF="https://github.com/fluid-project/infusion/pull/577#issuecomm">https://github.com/fluid-project/infusion/pull/577#issuecomm</A>
+</I>&gt;<i> ent-255065212 - this was referenced by some nested project, and the
+</I>&gt;<i> contents of this Infusion ended up displacing those in npm's cache when it
+</I>&gt;<i> resolved the top-level Infusion reference which was to a more recent, fixed
+</I>&gt;<i> version. In this case therefore Infusion's &quot;self-deduping&quot; algorithm was
+</I>&gt;<i> useless since the contents of the highest resolvable Infusion in the
+</I>&gt;<i> installed module tree were corrupt. Adtkins has confirmed that yarn is
+</I>&gt;<i> capable of generating this problem as well.
+</I>&gt;<i>
+</I>&gt;<i> The take-home, executive summary is - do not reference Infusion via git
+</I>&gt;<i> repository references in package.json. If there is an urgent fix that you
+</I>&gt;<i> need, please ask a core team member to roll you a dev release which can be
+</I>&gt;<i> referenced via the npm registry - this is very quick and easy for them to
+</I>&gt;<i> do via the fluid-publish module.
+</I>&gt;<i>
+</I>&gt;<i> Cheers,
+</I>&gt;<i>
+</I>&gt;<i> Antranig
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170106/ebbcc11c/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170106/ebbcc11c/attachment.html</A>&gt;
+</PRE>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010204.html">Warning against sourcing Infusion from git-based package references
+</A></li>
+	<LI>Next message: <A HREF="010207.html">Community Design Crit. - January 10th, Cancelled
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10206">[ date ]</a>
+              <a href="thread.html#10206">[ thread ]</a>
+              <a href="subject.html#10206">[ subject ]</a>
+              <a href="author.html#10206">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

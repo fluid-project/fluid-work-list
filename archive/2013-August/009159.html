@@ -1,0 +1,110 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Corrected grade merging algorithm FLUID-5085,	adjustment to &quot;fluid.uiOptions.transformDefaultPanelsOptions&quot;
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Corrected%20grade%20merging%20algorithm%20FLUID-5085%2C%0A%09adjustment%20to%20%22fluid.uiOptions.transformDefaultPanelsOptions%22&In-Reply-To=%3C52113D02.4030808%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009158.html">
+   <LINK REL="Next"  HREF="009160.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Corrected grade merging algorithm FLUID-5085,	adjustment to &quot;fluid.uiOptions.transformDefaultPanelsOptions&quot;</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Corrected%20grade%20merging%20algorithm%20FLUID-5085%2C%0A%09adjustment%20to%20%22fluid.uiOptions.transformDefaultPanelsOptions%22&In-Reply-To=%3C52113D02.4030808%40colorado.edu%3E"
+       TITLE="Corrected grade merging algorithm FLUID-5085,	adjustment to &quot;fluid.uiOptions.transformDefaultPanelsOptions&quot;">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Sun Aug 18 17:30:42 EDT 2013</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009158.html">[Architecture] GPII realtime system moved to &quot;Kettle&quot;
+</A></li>
+        <LI>Next message: <A HREF="009160.html">Preferences Framework documentation
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9159">[ date ]</a>
+              <a href="thread.html#9159">[ thread ]</a>
+              <a href="subject.html#9159">[ subject ]</a>
+              <a href="author.html#9159">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>I have rewritten the core grade merging algorithm in the framework as per
+<A HREF="http://issues.fluidproject.org/browse/FLUID-5085">http://issues.fluidproject.org/browse/FLUID-5085</A> and
+<A HREF="http://issues.fluidproject.org/browse/FLUID-5108">http://issues.fluidproject.org/browse/FLUID-5108</A> - this thankfully went off with fewer problems than feared 
+for so fundamental a change, but not unexpectedly did cause a small hiccup in the UIOptions hierarchy - 
+recent versions of this include a mixin grade &quot;fluid.uiOptions.transformDefaultPanelsOptions&quot; which I think 
+in itself probably needs a bit of reworking, but in the meantime to work with the new system it required a 
+change in its grades list from [&quot;fluid.uiOptions.inline&quot;, &quot;autoInit&quot;] to [&quot;fluid.viewComponent&quot;, &quot;autoInit&quot;]
+
+This is because all the test cases where it is used supply it as a direct option grade which per the new 
+rules take priority over any builtin grades - from FatPanelUIOptionsTests.js we have
+
+     fluid.defaults(&quot;fluid.tests.fatPanelIntegration&quot;, {
+...
+         components: {
+             fatPanel: {
+                 type: &quot;fluid.uiOptions.fatPanel&quot;,
+...
+                 options: {
+                     gradeNames: [&quot;fluid.uiOptions.transformDefaultPanelsOptions&quot;],
+
+where the mixin has grade &quot;fluid.uiOptions.inline&quot; this causes a conflict with the material in 
+&quot;fluid.uiOptions.fatPanel&quot; itself which has
+
+     fluid.defaults(&quot;fluid.uiOptions.fatPanel&quot;, {
+         gradeNames: [&quot;fluid.uiOptions.inline&quot;, &quot;autoInit&quot;],
+...
+             uiOptionsLoader: {
+                 type: &quot;fluid.uiOptions.fatPanelLoader&quot;
+             }
+
+The key issue here is the refined type of &quot;uiOptionsLoader&quot; which is required to make all the iframe 
+injection work correctly. If &quot;fluid.uiOptions.transformDefaultPanelsOptions&quot; is given the grade 
+&quot;fluid.uiOptions.inline&quot;, the effect as used in the test case is to re-override the grade material defining 
+&quot;uiOptionsLoader&quot; back to the defaults in &quot;fluid.uiOptions.inline&quot; which has this as a plain 
+&quot;fluid.uiOptions.loader&quot;.
+
+There are a few ways to avoid this issue but revising the mixin grade seemed the most straightforward - but 
+this highlights the care needed to avoid trumping builtin material with high priority dynamic grade 
+information in the new system. At least the new rules are clear and consistent even if they have now 
+diverged even further from those operated by type systems from the &quot;object-oriented&quot; mentality.
+
+I left an implementation comment on the mixin grade itself since at the very least it needs a name change, 
+and really needs some rewriting since right now there is the odd situation that its use only appears in test 
+case drivers - it should really be folded into the rest of the &quot;starter&quot; grade system.
+
+<A HREF="https://github.com/fluid-project/infusion/pull/390/files">https://github.com/fluid-project/infusion/pull/390/files</A>
+
+Cheers,
+A
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009158.html">[Architecture] GPII realtime system moved to &quot;Kettle&quot;
+</A></li>
+	<LI>Next message: <A HREF="009160.html">Preferences Framework documentation
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9159">[ date ]</a>
+              <a href="thread.html#9159">[ thread ]</a>
+              <a href="subject.html#9159">[ subject ]</a>
+              <a href="author.html#9159">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

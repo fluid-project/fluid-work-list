@@ -1,0 +1,203 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> [Re: Response to your last code review and FLUID-3116, FLUID-3117]
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BRe%3A%20Response%20to%20your%20last%20code%20review%20and%20FLUID-3116%2C%20FLUID-3117%5D&In-Reply-To=%3CB27A74C1-82BB-481E-8C8A-DBA44DC5A1C8%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005099.html">
+   <LINK REL="Next"  HREF="005106.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>[Re: Response to your last code review and FLUID-3116, FLUID-3117]</H1>
+    <B>Justin</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BRe%3A%20Response%20to%20your%20last%20code%20review%20and%20FLUID-3116%2C%20FLUID-3117%5D&In-Reply-To=%3CB27A74C1-82BB-481E-8C8A-DBA44DC5A1C8%40utoronto.ca%3E"
+       TITLE="[Re: Response to your last code review and FLUID-3116, FLUID-3117]">justin.obara at utoronto.ca
+       </A><BR>
+    <I>Fri Aug 21 17:18:40 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005099.html">[Re: Response to your last code review and FLUID-3116, FLUID-3117]
+</A></li>
+        <LI>Next message: <A HREF="005106.html">Response to your last code review and FLUID-3116, FLUID-3117
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5104">[ date ]</a>
+              <a href="thread.html#5104">[ thread ]</a>
+              <a href="subject.html#5104">[ subject ]</a>
+              <a href="author.html#5104">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hello,
+
+Here are some further thoughts.
+
+indexes
+======
+
+I also like the idea that you have good names for your indexes.  
+However, I'm only worried about them being hardcoded. The danger is  
+that if even the order of the modules is changed, the tests could  
+fail. What I was thinking was more along the lines of writing a  
+function that will find the index of the module based on its name.  
+This way you won't have to manually keep track of the indexes.
+
+data location
+==========
+
+It's probably better if the unit tests and the demo have no  
+dependencies with each other. Currently the unit tests depend on demo  
+for the data. What you could do is to keep the data in a separate file  
+and include that into both pages. One possible solution would be to  
+have a js file that  just sets that variable with the data.
+
+- Justin
+
+
+On 21-Aug-09, at 11:12 AM, Laurel A. Williams wrote:
+
+&gt;<i> (reposted to the list - accidentally sent this directly to Michelle  
+</I>&gt;<i> and forgot to cc the list)
+</I>&gt;<i>
+</I>&gt;<i> Good to have your thoughts Michelle and I think you have solidified my
+</I>&gt;<i>
+</I>&gt;<i> feelings on this too. There may be a little more I can do to ensure  
+</I>&gt;<i> that the tests don't get broken as easily. For instance, I should  
+</I>&gt;<i> probably add a warning comment to the data, reminding coders that  
+</I>&gt;<i> changing the data may impact the tests. I was also thinking that the  
+</I>&gt;<i> constants for the module indexes might be better placed next to the  
+</I>&gt;<i> data itself, rather than in the tests, so that if someone adds or  
+</I>&gt;<i> removes a module, the index values could be changed more readily.
+</I>&gt;<i>
+</I>&gt;<i> Will await Justin's comments but am thinking that your reasoning may  
+</I>&gt;<i> win him over ;)
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> Also, on another note, you and I chatted way back about other things  
+</I>&gt;<i> I should change in builder.js. I put comment notes in the file to  
+</I>&gt;<i> remind me (line 23) - but now I can't remember for the life of me  
+</I>&gt;<i> what you or I meant, and Justin wasn't sure either from a quick  
+</I>&gt;<i> read. So maybe we could talk about that quickly today?? I suggest if  
+</I>&gt;<i> you have time to check the code out and look at it briefly maybe it  
+</I>&gt;<i> will jog your memory and then we can talk later (maybe 2:30'ish) in  
+</I>&gt;<i> the channel or if you are really busy a quick email would be fine  
+</I>&gt;<i> too. Recall that builder.js is the &quot;demo&quot; code that a developer  
+</I>&gt;<i> would add to their web page to use the customBuild component on  
+</I>&gt;<i> their website. The comments you made were about moving some code  
+</I>&gt;<i> from builder.js into the component.
+</I>&gt;<i>
+</I>&gt;<i> Sorry for the last minute request...I only just realized I might  
+</I>&gt;<i> want to check in with you before you went away!
+</I>&gt;<i>
+</I>&gt;<i> Laurel
+</I>&gt;<i>
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">michelle.dsouza at utoronto.ca</A> wrote:
+</I>&gt;&gt;<i> Hi Laurel,
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Good job on refactoring these tests. Please see my answer below.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Quoting &quot;Laurel A. Williams&quot; &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">laurel.williams at utoronto.ca</A>&gt;:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> As I was working with the tests, I noted that we reproduced the  
+</I>&gt;&gt;&gt;<i> exact
+</I>&gt;&gt;&gt;<i> same data in the tests. I refactored to use only one copy of the  
+</I>&gt;&gt;&gt;<i> data,
+</I>&gt;&gt;&gt;<i> but perhaps it was a case of &quot;premature optimization&quot;.
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Note though, since this is a piece of demo code, the
+</I>&gt;&gt;&gt;<i> fluid.customBuild.demo.completeFluidInfusionData data does not  
+</I>&gt;&gt;&gt;<i> need to
+</I>&gt;&gt;&gt;<i> change - it could stay the same even as infusion expands, since the
+</I>&gt;&gt;&gt;<i> data for the 'live customBuilder' will always come from the
+</I>&gt;&gt;&gt;<i> build.properties file and not from this data structure. However, I'm
+</I>&gt;&gt;&gt;<i> thinking that people will be tempted to change the data as the real
+</I>&gt;&gt;&gt;<i> infusion expands, in which case they will have to change the tests  
+</I>&gt;&gt;&gt;<i> to
+</I>&gt;&gt;&gt;<i> reflect those changes...and some of the hard coding will be a pain  
+</I>&gt;&gt;&gt;<i> to
+</I>&gt;&gt;&gt;<i> change.
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> I did try to address this somewhat by providing some constants for  
+</I>&gt;&gt;&gt;<i> the
+</I>&gt;&gt;&gt;<i> indexes of the specific modules in the data which you wrote tests
+</I>&gt;&gt;&gt;<i> around. In customBuild-tests.js you can find:
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i>       var INLINE_EDIT_INDEX = 7;
+</I>&gt;&gt;&gt;<i>       var PAGER_INDEX = 8;
+</I>&gt;&gt;&gt;<i>       var PROGRESS_INDEX = 9;
+</I>&gt;&gt;&gt;<i>       var REORDERER_INDEX = 10;
+</I>&gt;&gt;&gt;<i>       var UIOPTIONS_INDEX = 12;
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> So, I think that outlines all of the details around this data
+</I>&gt;&gt;&gt;<i> structure...what do you think...should it simply be duplicated in  
+</I>&gt;&gt;&gt;<i> both
+</I>&gt;&gt;&gt;<i> the tests and the demo to prevent people from breaking the tests
+</I>&gt;&gt;&gt;<i> inadvertently? I'm not convinced, but honestly don't think it is
+</I>&gt;&gt;&gt;<i> critical one way or the other.
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> I think it would be best to have a single copy of the demo data and  
+</I>&gt;&gt;<i> have the tests run against that. It's true that if someone updates  
+</I>&gt;&gt;<i> the demo data the tests may break, however, that might be a good  
+</I>&gt;&gt;<i> thing. If we at some point change the structure of the data, not  
+</I>&gt;&gt;<i> just the content, we would want the tests to break. It is more  
+</I>&gt;&gt;<i> likely that someone will update the demo data rather then the test  
+</I>&gt;&gt;<i> data in this case.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Also, as you said, I don't feel there is any need to update the  
+</I>&gt;&gt;<i> demo data when new modules are added. Unless of course the pattern  
+</I>&gt;&gt;<i> of the additional module is different - a special case. In that  
+</I>&gt;&gt;<i> case, we'd want the test data updated anyway because we would need  
+</I>&gt;&gt;<i> to write a new test.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> As someone coming into these tests cold, I actually like the named  
+</I>&gt;&gt;<i> indexes because it makes it clear to me in the test what is being  
+</I>&gt;&gt;<i> tested. It's easier for me to look in the data for 'pager' rather  
+</I>&gt;&gt;<i> then index 8.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Hope this helps,
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Michelle
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> &lt; 
+</I>&gt;<i> laurel_williams 
+</I>&gt;<i> .vcf&gt;_______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005099.html">[Re: Response to your last code review and FLUID-3116, FLUID-3117]
+</A></li>
+	<LI>Next message: <A HREF="005106.html">Response to your last code review and FLUID-3116, FLUID-3117
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5104">[ date ]</a>
+              <a href="thread.html#5104">[ thread ]</a>
+              <a href="subject.html#5104">[ subject ]</a>
+              <a href="author.html#5104">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

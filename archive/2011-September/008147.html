@@ -1,0 +1,101 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Component lifecycle hook 'functions' as event listeners?
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Component%20lifecycle%20hook%20%27functions%27%20as%20event%20listeners%3F&In-Reply-To=%3C4E796F61.7030905%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008146.html">
+   <LINK REL="Next"  HREF="008150.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Component lifecycle hook 'functions' as event listeners?</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Component%20lifecycle%20hook%20%27functions%27%20as%20event%20listeners%3F&In-Reply-To=%3C4E796F61.7030905%40colorado.edu%3E"
+       TITLE="Component lifecycle hook 'functions' as event listeners?">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Wed Sep 21 05:00:17 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008146.html">Component lifecycle hook 'functions' as event listeners?
+</A></li>
+        <LI>Next message: <A HREF="008150.html">Component lifecycle hook 'functions' as event listeners?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8147">[ date ]</a>
+              <a href="thread.html#8147">[ thread ]</a>
+              <a href="subject.html#8147">[ subject ]</a>
+              <a href="author.html#8147">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>On 20/09/2011 14:37, Cheetham, Anastasia wrote:
+&gt;<i>
+</I>&gt;<i> Hey, Bosmon,
+</I>&gt;<i>
+</I>&gt;<i> I have a question about the component creation lifecycle hook points.
+</I>&gt;<i>
+</I>&gt;<i> Technically, the functions that developers can specify are event listeners, which means that technically, they can be specified as event listeners are specified: they can have a namespace and a priority.
+</I>&gt;<i>
+</I>&gt;<i> My question is this: Is this something we want to let integrators know about? Or do we actually want to prevent them from realizing that these functions technically implemented this way?
+</I>&gt;<i>
+</I>&gt;<i> Put another way: Do we want to discourage integrators from providing namespaces or priorities?
+</I>&gt;<i>
+</I>
+Hi AC - I would soft-pedal the lifecycle functions somewhat, since although they are &quot;official and 
+supported&quot; they are not the final scheme we will use for this purpose, due to their considerable verbosity 
+and large demands they make on the memory of users to remember which lifecycle point is which (I typically 
+forget myself and have to look it up). When we have the &quot;globally ginger world&quot; the lifecycle points will go 
+away again (that is, we will deprecate them for one major release, once we are satisfied we can do 
+everything without them, and remove them in the following release). So I would not go overboard in delving 
+into the implementation details in the explanation. You can just refer the reader to the standard 
+documentation on events for these details (which will, in contrast, remain stable).
+On a related note, we probably want to highly encourage users to supply namespaces for standard listeners - 
+that is, ones which are registered as part of a component's defaults and possibly also demands. Without 
+this, it is very hard for users of a component to take control of whether listeners they supply should 
+override builtin ones or not. Several bugs I have fixed recently have just been done through adding a 
+namespace to a component's own listeners.
+There is currently a framework bug that in some circumstances, a user-supplied listener with no namespace 
+will override a default listener rather than adding on to it. Lifecycle listeners do not suffer from this 
+bug and accumulate properly.
+
+Cheers,
+Antranig
+</PRE>
+
+
+
+
+
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008146.html">Component lifecycle hook 'functions' as event listeners?
+</A></li>
+	<LI>Next message: <A HREF="008150.html">Component lifecycle hook 'functions' as event listeners?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8147">[ date ]</a>
+              <a href="thread.html#8147">[ thread ]</a>
+              <a href="subject.html#8147">[ subject ]</a>
+              <a href="author.html#8147">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

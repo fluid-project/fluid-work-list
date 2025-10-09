@@ -1,0 +1,138 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Unit testing with AJAX
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Unit%20testing%20with%20AJAX&In-Reply-To=%3CDCF3F0BA-B60B-4547-BB16-3430FE34DE7B%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="003596.html">
+   <LINK REL="Next"  HREF="003610.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Unit testing with AJAX</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Unit%20testing%20with%20AJAX&In-Reply-To=%3CDCF3F0BA-B60B-4547-BB16-3430FE34DE7B%40utoronto.ca%3E"
+       TITLE="Unit testing with AJAX">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Mon Feb  9 16:21:11 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="003596.html">Unit testing with AJAX
+</A></li>
+        <LI>Next message: <A HREF="003610.html">Unit testing with AJAX
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3606">[ date ]</a>
+              <a href="thread.html#3606">[ thread ]</a>
+              <a href="subject.html#3606">[ subject ]</a>
+              <a href="author.html#3606">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Michelle,
+
+This is a really nifty strategy. Thanks for sharing it with the list.  
+One quick comment below...
+
+On 6-Feb-09, at 2:59 PM, Michelle D'Souza wrote:
+
+&gt;<i> I've spent a couple hours today trying to get the table of contents  
+</I>&gt;<i> tests passing and now that they are working I thought I'd share what  
+</I>&gt;<i> I learned (thanks Antranig). The problem I ran into was that the  
+</I>&gt;<i> code I was testing had an AJAX call in it. I needed to run the test  
+</I>&gt;<i> after the AJAX call returned. Our general test writing pattern will  
+</I>&gt;<i> not work in this case, instead I used our event system to run the  
+</I>&gt;<i> test. This is not a perfect solution since the test knows an  
+</I>&gt;<i> implementation detail of the code (that there is an AJAX call) but I  
+</I>&gt;<i> couldn't think of a better way to write this.
+</I>
+Actually, I don't think this does reveal an implementation detail to  
+the test code, or to anyone else for that matter. You've encapsulated  
+this into a standard Infusion event (&quot;myEvent&quot;), so the contract is  
+clear. The specifics of the AJAX call, however, don't leak out into  
+user code. This is a good thing.
+
+Plus, generally users of this code would generally want to know about  
+the fact that an AJAX call is being made so that they can use the  
+event wisely.
+
+Colin
+
+&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> If you are going to use this strategy for code you are testing, it  
+</I>&gt;<i> is important to remember that the test itself needs to start inside  
+</I>&gt;<i> the event handler. This pattern looks like this:
+</I>&gt;<i>
+</I>&gt;<i> (function ($) {
+</I>&gt;<i>    $(document).ready(function () {
+</I>&gt;<i>            var tests = new jqUnit.TestCase(&quot;My Tests&quot;);
+</I>&gt;<i>
+</I>&gt;<i>            var myEventHandler = function () {
+</I>&gt;<i>                tests.test(&quot;My Test&quot;, function () {
+</I>&gt;<i>                    assertTrue(&quot;this is a test&quot;, true);
+</I>&gt;<i>                });
+</I>&gt;<i>            };
+</I>&gt;<i>
+</I>&gt;<i>            var options = {
+</I>&gt;<i>                listeners: {
+</I>&gt;<i>                    myEvent: myEventHandler
+</I>&gt;<i>                }
+</I>&gt;<i>            };
+</I>&gt;<i>
+</I>&gt;<i>            fluid.myComponent(container, options);
+</I>&gt;<i>    });
+</I>&gt;<i> })(jQuery);
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> ------------------------------------------------------
+</I>&gt;<i> Michelle D'Souza
+</I>&gt;<i> Software Developer, Fluid Project
+</I>&gt;<i> Adaptive Technology Resource Centre
+</I>&gt;<i> University of Toronto
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="003596.html">Unit testing with AJAX
+</A></li>
+	<LI>Next message: <A HREF="003610.html">Unit testing with AJAX
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3606">[ date ]</a>
+              <a href="thread.html#3606">[ thread ]</a>
+              <a href="subject.html#3606">[ subject ]</a>
+              <a href="author.html#3606">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

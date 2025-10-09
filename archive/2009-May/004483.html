@@ -1,0 +1,146 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Miserable Mono and the Paged Bonobo
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Miserable%20Mono%20and%20the%20Paged%20Bonobo&In-Reply-To=%3C4A157AF7.8040607%40mtu.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="004479.html">
+   <LINK REL="Next"  HREF="004485.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Miserable Mono and the Paged Bonobo</H1>
+    <B>Steven Githens</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Miserable%20Mono%20and%20the%20Paged%20Bonobo&In-Reply-To=%3C4A157AF7.8040607%40mtu.edu%3E"
+       TITLE="Miserable Mono and the Paged Bonobo">swgithen at mtu.edu
+       </A><BR>
+    <I>Thu May 21 16:01:59 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="004479.html">roadmap updates
+</A></li>
+        <LI>Next message: <A HREF="004485.html">Miserable Mono and the Paged Bonobo
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4483">[ date ]</a>
+              <a href="thread.html#4483">[ thread ]</a>
+              <a href="subject.html#4483">[ subject ]</a>
+              <a href="author.html#4483">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Fluid,
+
+I've ran into this particular issue I'm about to describe a few times 
+now, and not being a real javascript programmer yet, I'm wondering if 
+someone can fill me in on a way to do this.
+
+The most recent time this has occurred has been just now while I was 
+working on the Pager.
+
+So, take for example the Pager, defined in Pager.js and using what seems 
+to be the standard fluid-crockfordlike way of defining things.
+
+(fluid ($, fluid) {
+
+function expandColumnDefs(filteredRow, opts) { ... };
+
+// other privately closured things
+
+fluid.pager.selfRender = function (overallThat, inOptions) {
+    // code
+    expandColumnDefs(row, opts);
+    // code
+};
+
+// other public fluid attached things
+
+})(jQuery, fluid_1_1);
+
+At this point I'm filling the persona of the application programmer, 
+(which is really what I am at this point),  consuming fluid widgets and 
+regurgitating them into my application for our hungry users.
+
+Now, I've ran into a situation where I want to fiddle around with a 
+different selfRender function for my pager.  Sure I can write a render 
+function no problem, but I want to write a first class selfRender 
+function that actually takes advantage of the pager, model, and all it's 
+functionality.
+
+So... how do I resuse all those private closured functions which are 
+necessary to really extend the pager?  Information hiding is cool and 
+trendy, but as the programmer I'm used to being able to get access to it 
+if I really want to and need to.  If you really need something in Java 
+that is private you can just use reflection[1] or a real programming 
+language like JRuby or Jython.  If you *really* need something that is 
+meant to be hidden in Python you can always get it, even though you'll 
+have to go through the objects internal dictionary and look for the 
+underscore(s)+unique integer that obfuscates the entry.  But in reality, 
+if you're actually extending these things you can get to them no sweat.
+
+I haven't figured out how to do that yet with this object pattern.  I 
+was thinking that maybe there would be part of the javascript language, 
+like a special builtin variable that would allow me to get access to the 
+closure so I could reuse those methods and data.
+
+It's problematic because if you are an end user using InfusionAll.js you 
+have to reconfigure you're whole tool chain to now include individual 
+files, or maybe you can just include Pager.js on top of InfusionAll.js 
+and it nicely just redefine the pager functions ( I haven't tried that 
+yet ).   But either way, it seems the only way to extend the 
+functionality of the Pager ( or any component ), is to actually put your 
+extensions in the same source file from the framework.  My knees are 
+kind of trembling at this idea.
+
+But hopefully I'm wrong and there is someway to access that stuff.  It's 
+not just the pager, I've had this issue when I was using some of the 
+other components and framework parts.  I'm sure an immediate response 
+from a lot of people to this is... &quot;You shouldn't do it that way!!&quot;, but 
+it's still scary that the only way to extend something, or prototype new 
+functionality, or monkey patch anything is to replace and edit the 
+actual entire source file from the framework.
+
+           - - -
+
+Other than that I'm having a lot of fun.  Adding a lot of Fluid stuff to 
+Asnn2, putting in my second Fluid pager on it right now.   
+Fluid.transform(obj,idx) is freaking awesome.
+
+Megacheers,
+Steve
+
+[1] Unless you set that JVM property or whatever that disables private 
+reflection
+
+
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="004479.html">roadmap updates
+</A></li>
+	<LI>Next message: <A HREF="004485.html">Miserable Mono and the Paged Bonobo
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4483">[ date ]</a>
+              <a href="thread.html#4483">[ thread ]</a>
+              <a href="subject.html#4483">[ subject ]</a>
+              <a href="author.html#4483">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

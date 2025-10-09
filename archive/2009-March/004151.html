@@ -1,0 +1,152 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> fluid infusion uploader - postParams and meta info
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20fluid%20infusion%20uploader%20-%20postParams%20and%20meta%20info&In-Reply-To=%3C974EEEF6-FC78-4F49-8E0B-9D2DE9E2B329%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="004130.html">
+   <LINK REL="Next"  HREF="004159.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>fluid infusion uploader - postParams and meta info</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20fluid%20infusion%20uploader%20-%20postParams%20and%20meta%20info&In-Reply-To=%3C974EEEF6-FC78-4F49-8E0B-9D2DE9E2B329%40utoronto.ca%3E"
+       TITLE="fluid infusion uploader - postParams and meta info">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Tue Mar 31 17:27:53 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="004130.html">fluid infusion uploader - postParams and meta info
+</A></li>
+        <LI>Next message: <A HREF="004159.html">fluid infusion uploader - postParams and meta info
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4151">[ date ]</a>
+              <a href="thread.html#4151">[ thread ]</a>
+              <a href="subject.html#4151">[ subject ]</a>
+              <a href="author.html#4151">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Aaron,
+
+Awesome feedback. Comments inline...
+
+On 29-Mar-09, at 11:17 PM, Aaron Brown wrote:
+
+&gt;<i> Solutions:
+</I>&gt;<i> 1) Add a listener function that triggers on the completion of the  
+</I>&gt;<i> batch, causing a separate AJAX request to tell the server about all  
+</I>&gt;<i> the files in the batch.  The web app would hold off sending any  
+</I>&gt;<i> emails until it gets this special &quot;I'm done! Here's what I just  
+</I>&gt;<i> did...&quot; signal.
+</I>&gt;<i>
+</I>&gt;<i> I avoided this option on the grounds that first, limiting the number  
+</I>&gt;<i> of extra AJAX communications is generally good and second, that it  
+</I>&gt;<i> might be difficult to tell which files were just sent in this most  
+</I>&gt;<i> recent batch if, for example, the user uploaded two files, then  
+</I>&gt;<i> added a few more to the existing queue and uploaded them  
+</I>&gt;<i> separately.  What is the &quot;batch&quot;?
+</I>
+Yep, that makes sense. Uploader's current conception of a batch is  
+just a group of files that were added to the queue and uploaded  
+together. After each afterUploadComplete cycle, the batch is reset.
+
+&gt;<i> 2) Set a postParams option on the uploadManager and use that to pass  
+</I>&gt;<i> whatever meta data is required.
+</I>&gt;<i>
+</I>&gt;<i> The problem: postParams, as implemented by the uploadManager, is  
+</I>&gt;<i> copied into the underlying swfupload object at the point of  
+</I>&gt;<i> instantiation.  At that point, it's too early to know what files are  
+</I>&gt;<i> in the queue.  All of my attempts to modify that parameter after the  
+</I>&gt;<i> fact failed, though I admit that may be partly because of my  
+</I>&gt;<i> unfamiliarity with jQuery and fluid.
+</I>
+You're correct here. At the moment, there's no way to update the  post  
+params dynamically. You can set it upon initialization, but can't  
+change it afterwards. This is a consequence of how we pass those  
+parameters to SWFUpload.
+
+In my mind, this is a bug. I've filed it in our issue tracker. Feel  
+free to add to it if I've missed anything.
+
+<A HREF="http://issues.fluidproject.org/browse/FLUID-2428">http://issues.fluidproject.org/browse/FLUID-2428</A>
+
+&gt;<i>
+</I>&gt;<i> 3) Use uploadManager listeners to set post_param options directly on  
+</I>&gt;<i> the swfupload object.
+</I>&gt;<i>
+</I>&gt;<i> This is the solution I ended up with.  It works, but it requires  
+</I>&gt;<i> diving straight through the uploadManager skin and messing with  
+</I>&gt;<i> swfupload directly.  I found that the swfupload.js script includes  
+</I>&gt;<i> some interfaces to adjust the post_params later in the game, so I  
+</I>&gt;<i> made use of those to send my meta data.  I can provide a more  
+</I>&gt;<i> complete code sample if anyone wants it, but here's the important  
+</I>&gt;<i> part:
+</I>
+This is exactly the workaround I would have suggested. Looks good.
+
+&gt;<i> The ability to add/reset/modify postParams during the course of the  
+</I>&gt;<i> upload sequence seems like it could be really useful.  This is where  
+</I>&gt;<i> I think a quick API addition could give a more direct accessor to  
+</I>&gt;<i> the methods in swfupload.js that manage post_params (addPostParam,  
+</I>&gt;<i> setPostParams, etc.).
+</I>
+This should be a pretty easy fix for Infusion 1.1. Do you think an API  
+like this is sufficient, where you can set the contents of the  
+postParams object to whatever you need?
+
+uploader.setPostParams(paramsObject)
+
+Or would you prefer methods for adding, removing, and resetting as well?
+
+uploader.addPostParams(paramsObject || Key / Value)
+uploader.removePostParams(paramsObject || String)
+uploader.resetPostParams()
+
+&gt;<i> Sorry for the long-winded email.  And even more sorry if this issue  
+</I>&gt;<i> has been covered before on the list.
+</I>
+
+No, thanks so much for this bug report. Very helpful, and it was news  
+to me.
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="004130.html">fluid infusion uploader - postParams and meta info
+</A></li>
+	<LI>Next message: <A HREF="004159.html">fluid infusion uploader - postParams and meta info
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4151">[ date ]</a>
+              <a href="thread.html#4151">[ thread ]</a>
+              <a href="subject.html#4151">[ subject ]</a>
+              <a href="author.html#4151">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

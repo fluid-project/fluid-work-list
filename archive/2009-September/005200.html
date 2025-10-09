@@ -1,0 +1,121 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> How to turn off inline editor
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20How%20to%20turn%20off%20inline%20editor&In-Reply-To=%3CC49502D7-EE87-4355-98A0-F222BA572B77%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005198.html">
+   <LINK REL="Next"  HREF="005172.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>How to turn off inline editor</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20How%20to%20turn%20off%20inline%20editor&In-Reply-To=%3CC49502D7-EE87-4355-98A0-F222BA572B77%40gmail.com%3E"
+       TITLE="How to turn off inline editor">colinbdclark at gmail.com
+       </A><BR>
+    <I>Wed Sep 16 20:07:16 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005198.html">How to turn off inline editor
+</A></li>
+        <LI>Next message: <A HREF="005172.html">Journey Frameworks
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5200">[ date ]</a>
+              <a href="thread.html#5200">[ thread ]</a>
+              <a href="subject.html#5200">[ subject ]</a>
+              <a href="author.html#5200">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Cindy,
+
+On 16-Sep-09, at 3:46 PM, Cindy Qi Li wrote:
+&gt;<i> The nodes in the tree structure act as links at most time. Inline  
+</I>&gt;<i> editor is to provide users with a convenient way to edit the link  
+</I>&gt;<i> titles. That's why a switch is being used. I had a look at the  
+</I>&gt;<i> windows explorer, one click on the folder opens up the folder  
+</I>&gt;<i> content, a slow double click turns the text into edit mode. Is that  
+</I>&gt;<i> what you meant how to have view and edit within the same mode. I was  
+</I>&gt;<i> told that double click is not applicable for accessibility reason.  
+</I>&gt;<i> Some ppl with disability may not be able to make 2 quick clicks.
+</I>
+Yep, that's exactly what I mean. Users with mobility impairments have  
+access to features on their desktop like mouse keys to address the  
+timing issue, so I wouldn't rule out the idea completely. It's not a  
+coincidence that desktop platforms don't implement these sorts of  
+features using modes: it's the result of lots of user testing to  
+determine what was the most efficient and successful.
+
+&gt;<i> In terms of 2 suggestions of turning on and off inline editor:
+</I>&gt;<i>
+</I>&gt;<i> 1. I use the onBeginEdit event and try to override the hover  
+</I>&gt;<i> invitation and the tooltip. The links are still not clickable.
+</I>
+Sorry this didn't work for you. I'd guess we've probably got an event  
+handler there that is swallowing the browser's default action on the  
+links. We'll have to add a new feature to allow for disabling inline  
+editors. Don't think we'll get it in time for the 1.2 release, but  
+I've filed a bug about it:
+
+<A HREF="http://issues.fluidproject.org/browse/FLUID-3185">http://issues.fluidproject.org/browse/FLUID-3185</A>
+
+&gt;<i> How can I switch the links from inline editor back to the real  
+</I>&gt;<i> clickable links. Pain!
+</I>
+Here's another idea: do a shallow clone of the markup in your list.  
+When you implement your edit button, swap between the chunk of the DOM  
+that has the inline editor and the clone. A shallow clone won't copy  
+over event handlers, so there won't be a problem with InlineEdit  
+getting in the way.
+
+Something like $(&quot;.tree&quot;).clone(false) should do the trick:
+
+<A HREF="http://docs.jquery.com/Manipulation/clone">http://docs.jquery.com/Manipulation/clone</A>
+
+It's not a very efficient approach, so if you have a large list,  it  
+may be very slow to do this.
+
+&gt;<i> I will be on vacation for 2 weeks from tomorrow. So, I will stay  
+</I>&gt;<i> quiet for a while. Cheers!
+</I>
+Have a great vacation. Talk to you when you get back!
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005198.html">How to turn off inline editor
+</A></li>
+	<LI>Next message: <A HREF="005172.html">Journey Frameworks
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5200">[ date ]</a>
+              <a href="thread.html#5200">[ thread ]</a>
+              <a href="subject.html#5200">[ subject ]</a>
+              <a href="author.html#5200">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

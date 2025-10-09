@@ -1,0 +1,140 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Reorderer in Sakai announcements
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Reorderer%20in%20Sakai%20announcements&In-Reply-To=%3C20080929101005.yf8g08o1tcsocwgo%40webmail.utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002860.html">
+   <LINK REL="Next"  HREF="002862.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Reorderer in Sakai announcements</H1>
+    <B>justin.obara at utoronto.ca</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Reorderer%20in%20Sakai%20announcements&In-Reply-To=%3C20080929101005.yf8g08o1tcsocwgo%40webmail.utoronto.ca%3E"
+       TITLE="Reorderer in Sakai announcements">justin.obara at utoronto.ca
+       </A><BR>
+    <I>Mon Sep 29 14:10:05 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002860.html">Reorderer in Sakai announcements
+</A></li>
+        <LI>Next message: <A HREF="002862.html">Reorderer in Sakai announcements
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2861">[ date ]</a>
+              <a href="thread.html#2861">[ thread ]</a>
+              <a href="subject.html#2861">[ subject ]</a>
+              <a href="author.html#2861">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Gonzalo,
+
+Would you be able to file the bugs you found in jira? If not please  
+let me know and I'll try to do it.
+
+I'm not sure if the reorderer has ever been used on tables before, at  
+least I haven't seen it.
+
+Thanks
+Justin
+
+Quoting Gonzalo Silverio &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">gsilver at umich.edu</A>&gt;:
+
+&gt;<i> Hi,
+</I>&gt;<i>
+</I>&gt;<i> We have been working on integrating the reorderer in the Sakai announcements
+</I>&gt;<i> list as a test. Here are some preliminary observations, some caveats, and a
+</I>&gt;<i> request for assistance.
+</I>&gt;<i>
+</I>&gt;<i> On the skinning side the selector order that worked best to avoid conflicts
+</I>&gt;<i> with external (implementor) styles and internal (reorderer) styles was the
+</I>&gt;<i> following:
+</I>&gt;<i>
+</I>&gt;<i> .orderable-default
+</I>&gt;<i> .orderable-hover
+</I>&gt;<i> .orderable-dragging
+</I>&gt;<i> .orderable-selected
+</I>&gt;<i> .orderable-avatar
+</I>&gt;<i>
+</I>&gt;<i> The only !important override was used in the &quot;.orderable-avatar&quot; selector,
+</I>&gt;<i> to override the &quot;.orderable-hover&quot; in cases where both were addressing the
+</I>&gt;<i> same attribute, since both are applied to the same element/state.
+</I>&gt;<i>
+</I>&gt;<i> Since &quot;.ui-draggable&quot; and &quot;.ui-droppable&quot; seem to be applied to all states,
+</I>&gt;<i> they were less useful for distinguishing between states. Is this true?
+</I>&gt;<i>
+</I>&gt;<i> Oddities
+</I>&gt;<i> --------
+</I>&gt;<i> The Sakai announcements list is a table, with up to seven columns, each row
+</I>&gt;<i> having a set of links and a checkbox input, at least when the site owner is
+</I>&gt;<i> viewing it. I applied the &quot;uniqueprefix.orderableX&quot; to the &lt;tr/&gt;
+</I>&gt;<i>
+</I>&gt;<i> - Win/Internet Explorer 6 -
+</I>&gt;<i>
+</I>&gt;<i> 1) Checkboxes are unchecked after a drag
+</I>&gt;<i> 2) It is virtually impossible to &quot;paint&quot; &quot;.orderable-drop-marker&quot; - the
+</I>&gt;<i> table rows separate to the specified height as the avatar enters the area,
+</I>&gt;<i> but that is it, no background, borders, etc. are rendered.
+</I>&gt;<i>
+</I>&gt;<i> - All OS/Firefox 2/3 -
+</I>&gt;<i>
+</I>&gt;<i> A dropped row will sometimes drop as if the allowable droppable target was
+</I>&gt;<i> the first cell of the standard row. Adding anything to all rows that
+</I>&gt;<i> explicitly gives it a block character (like &quot;display:block, display:table&quot;)
+</I>&gt;<i> fixes this - but it makes a hash of the table layout.
+</I>&gt;<i>
+</I>&gt;<i> You can see the above at:
+</I>&gt;<i>
+</I>&gt;<i> Bare bones, shows Firefox problem:
+</I>&gt;<i>
+</I>&gt;<i>     <A HREF="http://www.umich.edu/~gsilver/reorderer/index2.html">http://www.umich.edu/~gsilver/reorderer/index2.html</A>
+</I>&gt;<i>
+</I>&gt;<i> Some attempt at styling, &quot;display:table&quot; applied to rows (I know, I know):
+</I>&gt;<i>
+</I>&gt;<i>     <A HREF="http://www.umich.edu/~gsilver/reorderer">http://www.umich.edu/~gsilver/reorderer</A>
+</I>&gt;<i>
+</I>&gt;<i> Any thoughts? Has the reorderer been used with a table before? I think some
+</I>&gt;<i> of the issues listed may be due to that perhaps?
+</I>&gt;<i>
+</I>&gt;<i> Many thanks.
+</I>&gt;<i>
+</I>&gt;<i>     -Gonzalo
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________
+</I>&gt;<i> fluid-work mailing list
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>
+
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002860.html">Reorderer in Sakai announcements
+</A></li>
+	<LI>Next message: <A HREF="002862.html">Reorderer in Sakai announcements
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2861">[ date ]</a>
+              <a href="thread.html#2861">[ thread ]</a>
+              <a href="subject.html#2861">[ subject ]</a>
+              <a href="author.html#2861">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

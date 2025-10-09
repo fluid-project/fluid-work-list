@@ -1,0 +1,261 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Portlet Drag and Drop
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Portlet%20Drag%20and%20Drop&In-Reply-To=%3COF94436681.634EE32F-ON86257441.00741C8B-86257441.0077B11B%40us.ibm.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="001782.html">
+   <LINK REL="Next"  HREF="001797.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Portlet Drag and Drop</H1>
+    <B>Richard Schwerdtfeger</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Portlet%20Drag%20and%20Drop&In-Reply-To=%3COF94436681.634EE32F-ON86257441.00741C8B-86257441.0077B11B%40us.ibm.com%3E"
+       TITLE="Portlet Drag and Drop">schwer at us.ibm.com
+       </A><BR>
+    <I>Tue May  6 21:47:21 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="001782.html">Portlet Drag and Drop
+</A></li>
+        <LI>Next message: <A HREF="001797.html">Portlet Drag and Drop
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#1793">[ date ]</a>
+              <a href="thread.html#1793">[ thread ]</a>
+              <a href="subject.html#1793">[ subject ]</a>
+              <a href="author.html#1793">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>
+I would like to request that the code for lightbox be modified. Currently,
+all the drop targets are marked as move when no object has been selected
+for drag. Dropeffect should be set to none until a drag operation has been
+selected. Once an object has been grabbed you should then set the
+dropeffects on the appropriate targets to &quot;move.&quot; After drag has been
+stopped all dropeffects should be set back to none.
+
+Reasoning:
+
+   You don't know if you can drop the source on the target. You will have
+   other widgets in a portal application and if you grab them for dragging
+   you are saying that they can be dropped on the gridcells. So, dropeffect
+   should be set to &quot;none&quot; until a drag has started and you know what
+   operation can be performed on the target.
+   The AT is looking for objects which can receive an object that has been
+   grabbed. Pre-marking targets before an object is selected for drag is
+   confusing.
+
+We are adding drag/drop support in a major screen reader product now and we
+are using lightbox for testing. So, correcting this now will also help
+Fluid members.
+
+Any takers?
+
+Thanks,
+Rich
+
+
+Rich Schwerdtfeger
+Distinguished Engineer, SWG Accessibility Architect/Strategist
+Chair, IBM Accessibility Architecture Review  Board
+blog: <A HREF="http://www.ibm.com/developerworks/blogs/page/schwer">http://www.ibm.com/developerworks/blogs/page/schwer</A>
+
+
+                                                                           
+             &quot;Michelle                                                     
+             D'Souza&quot;                                                      
+             &lt;michelle.dsouza@                                          To 
+             utoronto.ca&gt;              Richard                             
+                                       Schwerdtfeger/Austin/<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">IBM at IBMUS</A>      
+             05/01/2008 12:50                                           cc 
+             PM                        Colin Clark                         
+                                       &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">colin.clark at utoronto.ca</A>&gt;,          
+                                       fluid-work                          
+                                       &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>&gt;       
+                                                                   Subject 
+                                       Re: Portlet Drag and Drop           
+                                                                           
+                                                                           
+                                                                           
+                                                                           
+                                                                           
+                                                                           
+
+
+
+
+Hi Rich,
+
+Yes, we are using aria to communication drag and drop functionality. We are
+using the 'grab' state on items that can be moved and 'dropeffect' state on
+elements that are valid drop targets. We are also using 'selected' and
+'activedescendent' to communicate which item has focus.
+
+Michelle
+
+On 1-May-08, at 10:19 AM, Richard Schwerdtfeger wrote:
+
+
+
+      Colin,
+
+      Scratch the last note. Have you implemented aria drag/drop in the
+      imagegallery tool. I can't see it from the example? It is not clear
+      from looking at the source. It would be nice to know if an image in
+      the gallery is draggable. We are looking for real world test cases
+      for ATs.
+
+
+      Rich Schwerdtfeger
+      Distinguished Engineer, SWG Accessibility Architect/Strategist
+      Chair, IBM Accessibility Architecture Review Board
+      blog: <A HREF="http://www.ibm.com/developerworks/blogs/page/schwer">http://www.ibm.com/developerworks/blogs/page/schwer</A>
+      &lt;graycol.gif&gt;&quot;Michelle D'Souza&quot; &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">michelle.dsouza at utoronto.ca</A>&gt;
+
+                                                                           
+                         &quot;Michelle                                         
+                         D'Souza&quot; &lt;?&gt;                                      
+                         michelle.dsouza                                   
+                         @utoronto.ca&gt;   &lt;ecblank.gif&gt;                     
+                         Sent by:                                       To 
+                         fluid-work-boun                      &lt;ecblank.gif 
+                         <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">ces at fluidprojec</A>                      &gt;            
+                         t.org                                fluid-work &lt; 
+                                                              <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at f</A> 
+                                                              luidproject. 
+                         04/30/2008                           org&gt;         
+                         09:57 AM        &lt;ecblank.gif&gt;                     
+                                                                        cc 
+                                                              &lt;ecblank.gif 
+                                                              &gt;            
+                                         &lt;ecblank.gif&gt;                     
+                                                                   Subject 
+                                                              &lt;ecblank.gif 
+                                                              &gt;            
+                                                              Portlet Drag 
+                                                              and Drop     
+                                                                           
+                                                                           
+                                         &lt;ecblank.gif&gt;                     
+                                                        &lt;ecblank.gif&gt;      
+                                                                           
+                                                                           
+
+
+
+      Hi,
+
+      I know there has been some conversation about the best user
+      experience
+      for reordering portlets. I thought it would be useful if I built an
+      example to show the alternate user experience.
+
+      You can see the new experience here:
+      <A HREF="http://build.fluidproject.org/sakai-imagegallery-tool/sample-code/reorderer/portal/portalWithAvatarClone.html">http://build.fluidproject.org/sakai-imagegallery-tool/sample-code/reorderer/portal/portalWithAvatarClone.html</A>
+
+      and the original experience here:
+      <A HREF="http://build.fluidproject.org/sakai-imagegallery-tool/sample-code/reorderer/portal/portal.html">http://build.fluidproject.org/sakai-imagegallery-tool/sample-code/reorderer/portal/portal.html</A>
+
+
+      One of the problems with the new example is that it also showcases
+      one
+      of our evil bugs. :)  The bug is that the drop target shows up
+      somewhere but the portlet drops elsewhere.
+      <A HREF="http://issues.fluidproject.org/browse/FLUID-407">http://issues.fluidproject.org/browse/FLUID-407</A>  It's quite a tricky
+
+      little bug from a technical standpoint because the underlying problem
+
+      is that we are getting browser events in the wrong order.  We have a
+
+      strategy for working around this issue but it is quite complex and
+      will take a while to implement.
+
+      Michelle
+
+
+      ------------------------------------------------------
+      Michelle D'Souza
+      Software Developer, Fluid Project
+      Adaptive Technology Resource Centre
+      University of Toronto
+
+
+
+      _______________________________________________
+      fluid-work mailing list
+      <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+      <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+
+
+
+
+------------------------------------------------------
+Michelle D'Souza
+Software Developer, Fluid Project
+Adaptive Technology Resource Centre
+University of Toronto
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20080506/5998ba2d/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20080506/5998ba2d/attachment.html</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: graycol.gif
+Type: image/gif
+Size: 105 bytes
+Desc: not available
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20080506/5998ba2d/attachment.gif">http://fluidproject.org/pipermail/fluid-work/attachments/20080506/5998ba2d/attachment.gif</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: pic24488.gif
+Type: image/gif
+Size: 1255 bytes
+Desc: not available
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20080506/5998ba2d/attachment-0001.gif">http://fluidproject.org/pipermail/fluid-work/attachments/20080506/5998ba2d/attachment-0001.gif</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: ecblank.gif
+Type: image/gif
+Size: 45 bytes
+Desc: not available
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20080506/5998ba2d/attachment-0002.gif">http://fluidproject.org/pipermail/fluid-work/attachments/20080506/5998ba2d/attachment-0002.gif</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: 13957084.gif
+Type: image/gif
+Size: 1255 bytes
+Desc: not available
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20080506/5998ba2d/attachment-0003.gif">http://fluidproject.org/pipermail/fluid-work/attachments/20080506/5998ba2d/attachment-0003.gif</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="001782.html">Portlet Drag and Drop
+</A></li>
+	<LI>Next message: <A HREF="001797.html">Portlet Drag and Drop
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#1793">[ date ]</a>
+              <a href="thread.html#1793">[ thread ]</a>
+              <a href="subject.html#1793">[ subject ]</a>
+              <a href="author.html#1793">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

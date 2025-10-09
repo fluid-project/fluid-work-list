@@ -1,0 +1,167 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Git history, branch merges and rebasing
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Git%20history%2C%20branch%20merges%20and%20rebasing&In-Reply-To=%3CB8F0ED73-4144-4F23-9F84-AA1586CA93C4%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007771.html">
+   <LINK REL="Next"  HREF="007785.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Git history, branch merges and rebasing</H1>
+    <B>Michelle D'Souza</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Git%20history%2C%20branch%20merges%20and%20rebasing&In-Reply-To=%3CB8F0ED73-4144-4F23-9F84-AA1586CA93C4%40gmail.com%3E"
+       TITLE="Git history, branch merges and rebasing">michelled33 at gmail.com
+       </A><BR>
+    <I>Tue Mar  8 19:55:16 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007771.html">Git history, branch merges and rebasing
+</A></li>
+        <LI>Next message: <A HREF="007785.html">Git history, branch merges and rebasing
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7774">[ date ]</a>
+              <a href="thread.html#7774">[ thread ]</a>
+              <a href="subject.html#7774">[ subject ]</a>
+              <a href="author.html#7774">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Justin, 
+
+Thanks for the response - my comments are inline below.
+
+Michelle
+
+
+On 2011-03-08, at 1:18 PM, Justin Obara wrote:
+
+&gt;<i> Hi Michelle,
+</I>&gt;<i> 
+</I>&gt;<i> Nice experimentation. It's pretty detailed. Here are some comments and questions. 
+</I>&gt;<i> 
+</I>&gt;<i> In regards to losing code review comments, what would happen if Golam were to delete his branch/fork, would we still see the code review comments? 
+</I>
+The commit and the code review comments will still be there but the commit won't be attached to the upstream repo in any way. I did a little experiment on my fork and created a branch, did a commit, commented on the commit and then deleted the branch. Here's the commit:
+
+<A HREF="https://github.com/michelled/infusion/commit/5dd89c6c4abdc4366f05cf2fa07b672a4b957c2c">https://github.com/michelled/infusion/commit/5dd89c6c4abdc4366f05cf2fa07b672a4b957c2c</A>
+
+One way of retaining this information is by adding a comment to the appropriate JIRA with a link to the commit where code review was done. 
+
+
+&gt;<i> By using rebase, the commits are pulled out of chronological order. You can see this in your examples where Golam's commit on Feb 23 is on top of my commit on Mar 6. This might make it confusing when looking through the history.
+</I>
+I guess that depends on how we interpret the history. I took a look at jquery ui and noticed that their history shows out of chronological order. It seems that on the network graph the commit will show on the day it was merged in not the day it was originally committed which will show in the log. For example commit 74b7c3f684f5d83effcee6d5099c6fffb020fdf9 was committed on February 17th but shows on their network graph on March 7th. 
+
+&gt;<i> Another option would be to just go back to the patch/review process. 
+</I>&gt;<i> Good information about creating and applying patches
+</I>&gt;<i> <A HREF="http://ariejan.net/2009/10/26/how-to-create-and-apply-a-patch-with-git/">http://ariejan.net/2009/10/26/how-to-create-and-apply-a-patch-with-git/</A>
+</I>&gt;<i> githubs help shows how to use git am with pull requests
+</I>&gt;<i> <A HREF="http://help.github.com/pull-requests/">http://help.github.com/pull-requests/</A>
+</I>&gt;<i> 
+</I>
+I feel that we would be losing some of the benefit of moving to git if we go back to the patch review process. When I do patch review, I end up writing the commit log instead of the author. Also, the date that the author originally committed the work might be interesting. For example, if a framework feature is implemented between the time of commit and the time of merge it would be clear why it wasn't used in the original commit. 
+
+&gt;<i> I think my preference would still be to use merge. You can do &quot;git log --no-merges&quot; to view the logs and not see the merge commits. This seems like the best of both worlds since you'll see only the history you want, and it will remain in order, although you do have to add another flag.
+</I>
+Ah, good to know. That will be useful regardless of what we decide here because we will still have the merges of the working branches into the upstream master. 
+
+&gt;<i> 
+</I>&gt;<i> If we go with the patch/review process, I think we should use &quot;git am&quot; as you can do &quot;git am -signoff&quot; to signoff on the patch when you commit it. This will add another line to the comment.
+</I>&gt;<i> 
+</I>
+This ends up with something very similar to the rebase strategy but I don't get the opportunity to squash commits or alter commit messages. Here's what it looks like: 
+
+commit e41abefcdcbf486b48285af9b8efa22902b7b4f7
+Author: Golam &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">golam at golam-desktop.</A>(none)&gt;
+Date:   Mon Mar 7 16:13:25 2011 -0600
+
+    FLUID-4044: refactored some more of the codes for inline-edit unit tests.
+
+commit 13fe817fcf528722e4832d79213da3e048ab8071
+Author: Golam &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">golam at golam-desktop.</A>(none)&gt;
+Date:   Thu Mar 3 12:43:15 2011 -0600
+
+    FLUID-4044: cleaned the inline-edit unit test codes with jslint and refactored some more of the codes.
+
+commit f9a4b9bee8496090bf0eeba5309303303a466bcf
+Author: Golam &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">golam at golam-desktop.</A>(none)&gt;
+Date:   Wed Mar 2 10:48:11 2011 -0600
+
+    FLUID-4044: cleaned the inline-edit unit test code with jslint and refactored some of the code.
+
+commit 939b2e16f62dee97643ce10eb6856650a6663042
+Author: Golam &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">golam at golam-desktop.</A>(none)&gt;
+Date:   Tue Mar 1 13:31:13 2011 -0600
+
+    FLUID-4044: cleaned the inline-edit unit test code as per code reviewer recomendation.
+
+commit 21fce8c144f087fbfdc475b2a2ba2d18dada8a0e
+Author: Golam &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">golam at golam-desktop.</A>(none)&gt;
+Date:   Fri Feb 25 13:47:43 2011 -0600
+
+    FLUID-4044: cleaned the inline-edit unit test code as per Jslint recomendation.
+
+commit e8ffac52f93c7eb0c1114488b29a5403fd6b3e46
+Author: Golam &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">golam at golam-desktop.</A>(none)&gt;
+Date:   Wed Feb 23 10:23:25 2011 -0600
+
+    FLUID-4044: Conversion of the manual test cases to automated test cases.
+
+commit d800c49b532c6535b323e0df9d04540a4b390b76
+Author: Justin Obara &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">obarajustin at gmail.com</A>&gt;
+Date:   Sun Mar 6 17:33:32 2011 -0500
+
+    FLUID-4127: cleaning up the globals comments
+    
+    I've updated the globals comment at the top of all of our js files, making them consistent. They all have a comment above
+
+commit 97841c6c3b03cbbc8bccc3192f799756bd266e5a
+Merge: a580593 4151fcc
+Author: Michelle D'Souza &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">michelled33 at gmail.com</A>&gt;
+Date:   Fri Mar 4 15:33:52 2011 -0500
+
+    Merge remote branch 'colinbdclark/FLUID-4131'
+
+
+Notice that the commit hashes don't match the commit hashes in Golam's branch. 
+
+
+&gt;<i> Thanks
+</I>&gt;<i> Justin
+</I>&gt;<i> 
+</I>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20110308/ada410c5/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20110308/ada410c5/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007771.html">Git history, branch merges and rebasing
+</A></li>
+	<LI>Next message: <A HREF="007785.html">Git history, branch merges and rebasing
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7774">[ date ]</a>
+              <a href="thread.html#7774">[ thread ]</a>
+              <a href="subject.html#7774">[ subject ]</a>
+              <a href="author.html#7774">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

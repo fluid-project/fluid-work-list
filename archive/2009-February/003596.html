@@ -1,0 +1,104 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Unit testing with AJAX
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Unit%20testing%20with%20AJAX&In-Reply-To=%3C3E5267EA-6182-470C-9DA2-1FA77270AE73%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="003593.html">
+   <LINK REL="Next"  HREF="003606.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Unit testing with AJAX</H1>
+    <B>Michelle D'Souza</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Unit%20testing%20with%20AJAX&In-Reply-To=%3C3E5267EA-6182-470C-9DA2-1FA77270AE73%40utoronto.ca%3E"
+       TITLE="Unit testing with AJAX">michelle.dsouza at utoronto.ca
+       </A><BR>
+    <I>Fri Feb  6 19:59:02 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="003593.html">OSDPL - unexpected downtime. FIXED!
+</A></li>
+        <LI>Next message: <A HREF="003606.html">Unit testing with AJAX
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3596">[ date ]</a>
+              <a href="thread.html#3596">[ thread ]</a>
+              <a href="subject.html#3596">[ subject ]</a>
+              <a href="author.html#3596">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>I've spent a couple hours today trying to get the table of contents  
+tests passing and now that they are working I thought I'd share what I  
+learned (thanks Antranig). The problem I ran into was that the code I  
+was testing had an AJAX call in it. I needed to run the test after the  
+AJAX call returned. Our general test writing pattern will not work in  
+this case, instead I used our event system to run the test. This is  
+not a perfect solution since the test knows an implementation detail  
+of the code (that there is an AJAX call) but I couldn't think of a  
+better way to write this.
+
+If you are going to use this strategy for code you are testing, it is  
+important to remember that the test itself needs to start inside the  
+event handler. This pattern looks like this:
+
+(function ($) {
+     $(document).ready(function () {
+             var tests = new jqUnit.TestCase(&quot;My Tests&quot;);
+
+             var myEventHandler = function () {
+                 tests.test(&quot;My Test&quot;, function () {
+                     assertTrue(&quot;this is a test&quot;, true);
+                 });
+             };
+
+             var options = {
+                 listeners: {
+                     myEvent: myEventHandler
+                 }
+             };
+
+             fluid.myComponent(container, options);
+     });
+})(jQuery);
+
+
+
+
+------------------------------------------------------
+Michelle D'Souza
+Software Developer, Fluid Project
+Adaptive Technology Resource Centre
+University of Toronto
+
+
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="003593.html">OSDPL - unexpected downtime. FIXED!
+</A></li>
+	<LI>Next message: <A HREF="003606.html">Unit testing with AJAX
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3596">[ date ]</a>
+              <a href="thread.html#3596">[ thread ]</a>
+              <a href="subject.html#3596">[ subject ]</a>
+              <a href="author.html#3596">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

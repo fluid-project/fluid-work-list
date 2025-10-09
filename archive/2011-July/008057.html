@@ -1,0 +1,129 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> fluid.stringTemplate and multiple replacement
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20fluid.stringTemplate%20and%20multiple%20replacement&In-Reply-To=%3CCAMi2YZR0%2BunNgnoitjT40iDddF8wdk1KB3XikYCqb6KZc8%3DAzw%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008056.html">
+   <LINK REL="Next"  HREF="008059.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>fluid.stringTemplate and multiple replacement</H1>
+    <B>charly molter</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20fluid.stringTemplate%20and%20multiple%20replacement&In-Reply-To=%3CCAMi2YZR0%2BunNgnoitjT40iDddF8wdk1KB3XikYCqb6KZc8%3DAzw%40mail.gmail.com%3E"
+       TITLE="fluid.stringTemplate and multiple replacement">charly.molter at gmail.com
+       </A><BR>
+    <I>Mon Jul 25 11:51:38 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008056.html">fluid.stringTemplate and multiple replacement
+</A></li>
+        <LI>Next message: <A HREF="008059.html">fluid.stringTemplate and multiple replacement
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8057">[ date ]</a>
+              <a href="thread.html#8057">[ thread ]</a>
+              <a href="subject.html#8057">[ subject ]</a>
+              <a href="author.html#8057">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hey,
+I'm sorry I've just realized that I had forgotten the &quot;%&quot; token this
+is now fixed in this commit:
+<A HREF="https://github.com/lahabana/infusion/commit/5d2ee45670601263dea49159ed4341a4599276f4">https://github.com/lahabana/infusion/commit/5d2ee45670601263dea49159ed4341a4599276f4</A>
+
+On Mon, Jul 25, 2011 at 10:53 AM, charly molter &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">charly.molter at gmail.com</A>&gt; wrote:
+&gt;<i> Hello,
+</I>&gt;<i> Here's my correction I've tried with special characters it works:
+</I>&gt;<i> <A HREF="https://github.com/lahabana/infusion/commit/e7e4206f4b0abe727b86ea91ec8682bfccc1475e">https://github.com/lahabana/infusion/commit/e7e4206f4b0abe727b86ea91ec8682bfccc1475e</A>
+</I>&gt;<i>
+</I>&gt;<i> Thank you
+</I>&gt;<i>
+</I>&gt;<i> On Fri, Jun 17, 2011 at 12:27 AM, charly molter &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">charly.molter at gmail.com</A>&gt; wrote:
+</I>&gt;&gt;<i> Hello,
+</I>&gt;&gt;<i> I'm currently using the stringTemplate function on a template like
+</I>&gt;&gt;<i> that &quot;&lt;%tag %classes %attributes &gt;%content &lt;/%tag &gt;&quot; my problem is
+</I>&gt;&gt;<i> that it doesn't do the multiple replacement of %tag after checking the
+</I>&gt;&gt;<i> code:
+</I>&gt;&gt;<i> &#160; &#160;fluid.stringTemplate = function (template, values) {
+</I>&gt;&gt;<i> &#160; &#160; &#160; &#160;var newString = template;
+</I>&gt;&gt;<i> &#160; &#160; &#160; &#160;for (var key in values) {
+</I>&gt;&gt;<i> &#160; &#160; &#160; &#160; &#160; &#160;var searchStr = &quot;%&quot; + key;
+</I>&gt;&gt;<i> &#160; &#160; &#160; &#160; &#160; &#160;newString = newString.replace(searchStr, values[key]);
+</I>&gt;&gt;<i> &#160; &#160; &#160; &#160;}
+</I>&gt;&gt;<i> &#160; &#160; &#160; &#160;return newString;
+</I>&gt;&gt;<i> &#160; &#160;};
+</I>&gt;&gt;<i> It seems quite obvious that it doesn't do it. However I think this is
+</I>&gt;&gt;<i> a lack, you expect from this kind of function to replace every
+</I>&gt;&gt;<i> occurrences of a similar token.
+</I>&gt;&gt;<i> So please tell me if there's something I've missed to use it that way...
+</I>&gt;&gt;<i> Otherwise after looking for a little bit I've found that enhancement
+</I>&gt;&gt;<i> that would enable to do that:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> &#160; &#160;fluid.stringTemplate = function (template, values) {
+</I>&gt;&gt;<i> &#160; &#160; &#160; &#160;var newString;
+</I>&gt;&gt;<i> &#160; &#160; &#160; &#160;var tmpString = template;
+</I>&gt;&gt;<i> &#160; &#160; &#160; &#160;for (var key in values) {
+</I>&gt;&gt;<i> &#160; &#160; &#160; &#160; &#160; &#160;var searchStr = &quot;%&quot; + key;
+</I>&gt;&gt;<i> &#160; &#160; &#160; &#160; &#160; &#160;do {
+</I>&gt;&gt;<i> &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;newString = tmpString;
+</I>&gt;&gt;<i> &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;tmpString = newString.replace(searchStr, values[key]);
+</I>&gt;&gt;<i> &#160; &#160; &#160; &#160; &#160; &#160;} while(tmpString !== newString);
+</I>&gt;&gt;<i> &#160; &#160; &#160; &#160;}
+</I>&gt;&gt;<i> &#160; &#160; &#160; &#160;return newString;
+</I>&gt;&gt;<i> &#160; &#160;};
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> So what do you think about it? Am I the only one thinking that the
+</I>&gt;&gt;<i> replacement in a template should be repetitive?
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> --
+</I>&gt;&gt;<i> Charly Molter
+</I>&gt;&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> --
+</I>&gt;<i> Charly Molter
+</I>&gt;<i>
+</I>
+
+
+-- 
+Charly Molter
+</PRE>
+
+
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008056.html">fluid.stringTemplate and multiple replacement
+</A></li>
+	<LI>Next message: <A HREF="008059.html">fluid.stringTemplate and multiple replacement
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8057">[ date ]</a>
+              <a href="thread.html#8057">[ thread ]</a>
+              <a href="subject.html#8057">[ subject ]</a>
+              <a href="author.html#8057">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

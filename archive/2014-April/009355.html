@@ -1,0 +1,108 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> More RFC on linting - unused parameters
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20More%20RFC%20on%20linting%20-%20unused%20parameters&In-Reply-To=%3CBE10D804-A10A-4543-BBA9-FDD394BBEA4C%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009354.html">
+   <LINK REL="Next"  HREF="009356.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>More RFC on linting - unused parameters</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20More%20RFC%20on%20linting%20-%20unused%20parameters&In-Reply-To=%3CBE10D804-A10A-4543-BBA9-FDD394BBEA4C%40gmail.com%3E"
+       TITLE="More RFC on linting - unused parameters">obara.justin at gmail.com
+       </A><BR>
+    <I>Wed Apr  9 08:35:11 EDT 2014</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009354.html">More RFC on linting - unused parameters
+</A></li>
+        <LI>Next message: <A HREF="009356.html">More RFC on linting - unused parameters
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9355">[ date ]</a>
+              <a href="thread.html#9355">[ thread ]</a>
+              <a href="subject.html#9355">[ subject ]</a>
+              <a href="author.html#9355">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>I generally agree with your sentiments, in that there are cases where you may want to use unused arguments for documentation purposes, and that there are cases where it is mistaken and/or misleading.
+
+Here's an example of the former.
+<A HREF="https://github.com/fluid-project/infusion/blob/master/src/framework/core/js/Fluid.js#L171-L181">https://github.com/fluid-project/infusion/blob/master/src/framework/core/js/Fluid.js#L171-L181</A>
+
+However, I feel that the latter is much more likely to be the case of most of our current instances. I'd rather guard against having misleading arguments and require ourselves to have to think an explicitly mark off cases where we want to leave in unused arguments. Furthermore, turning off this setting will likely not alert any unused variables, which opens us up to a lot of potential refactoring crumbs.
+
+I agree that we should avoid using the jshint ignore blocks, and opt for the single line wherever possible. Not only does the block style have the potential to ignore more errors, but in my experience it seems to also confuse jshint about variables and function declarations (may be fixed in newer versions of jshint).
+
+Thanks
+Justin
+
+On Apr 9, 2014, at 1:40 AM, Antranig Basman &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">Antranig.Basman at colorado.edu</A>&gt; wrote:
+
+&gt;<i> An odd issue that has come up in going through the jshint output on our framework and component files relates to its treatment of unused function parameters. Like the previous issue relating to bitwise operators, it is somewhat systemic in that we have numerous locations in the code flagged by this, but this time the underlying values seem a bit less clear-cut.
+</I>&gt;<i> 
+</I>&gt;<i> It seems to me that in some situations, but by no means all, there is useful documentation value in highlighting the presence of some arguments that are always supplied but not always used - for example, the following situation from InlineEdit.js seems fairly clear -
+</I>&gt;<i> 
+</I>&gt;<i> fluid.inlineEdit.bindHoverHandlers = function (displayModeRenderer, invitationStyle) {
+</I>&gt;<i>        var over = function (evt) {
+</I>&gt;<i> 
+</I>&gt;<i> In this case, the argument &quot;evt&quot; is unused but is a clear hint to the reader that this is a DOM or jQuery event handler. One from Tooltip.js:
+</I>&gt;<i> 
+</I>&gt;<i>   fluid.tooltip.idSearchFunc = function (idToContentFunc) {
+</I>&gt;<i>        return function (callback) {
+</I>&gt;<i> 
+</I>&gt;<i> in this case this represents a somewhat peculiar feature of the tooltip callback API that could easily be overlooked - and might return to use in a future version of this callback, or an alternative implemented by an integrator.
+</I>&gt;<i> 
+</I>&gt;<i> Other cases are similar.
+</I>&gt;<i> 
+</I>&gt;<i> It's clear that not ALL unused function arguments are actually benign - in fact majority really do represent sloppy refactoring, and may even be a positive evolution risk as signatures change whilst misleading unused arguments get left behind. But it seems to me that there is some kind of &quot;hard core of benign unused parameters&quot; case -
+</I>&gt;<i> 
+</I>&gt;<i> I guess a possible summary that covers this case is - &quot;function arguments which form part of a stable signature, but which due to possibly accidental details of a callback implementation are not currently used, but might become used again with only a small change in requirements&quot;. It seems to me better to be able to document such things in code rather than in comments - since code is at least in theory machine readable, and will take exactly the same form should the unused arguments become used.
+</I>&gt;<i> 
+</I>&gt;<i> It seems undesirably noisy to bracket these entire blocks with a jshint:ignore directive. If possible, we might mark these with the one-line jshint ignore form. Alternatively, if there is a dedicated option for this, we might get jshint to not complain about the entire class of &quot;unused function parameter&quot; cases.
+</I>&gt;<i> 
+</I>&gt;<i> Thoughts and comments?
+</I>&gt;<i> 
+</I>&gt;<i> Cheers,
+</I>&gt;<i> A
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>
+</PRE>
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009354.html">More RFC on linting - unused parameters
+</A></li>
+	<LI>Next message: <A HREF="009356.html">More RFC on linting - unused parameters
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9355">[ date ]</a>
+              <a href="thread.html#9355">[ thread ]</a>
+              <a href="subject.html#9355">[ subject ]</a>
+              <a href="author.html#9355">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

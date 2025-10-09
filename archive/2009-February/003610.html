@@ -1,0 +1,146 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Unit testing with AJAX
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Unit%20testing%20with%20AJAX&In-Reply-To=%3C268FD610-59A8-462D-B172-E2D48129E43F%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="003606.html">
+   <LINK REL="Next"  HREF="003601.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Unit testing with AJAX</H1>
+    <B>Justin</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Unit%20testing%20with%20AJAX&In-Reply-To=%3C268FD610-59A8-462D-B172-E2D48129E43F%40utoronto.ca%3E"
+       TITLE="Unit testing with AJAX">justin.obara at utoronto.ca
+       </A><BR>
+    <I>Mon Feb  9 18:21:38 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="003606.html">Unit testing with AJAX
+</A></li>
+        <LI>Next message: <A HREF="003601.html">a timely non-techie intervention?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3610">[ date ]</a>
+              <a href="thread.html#3610">[ thread ]</a>
+              <a href="subject.html#3610">[ subject ]</a>
+              <a href="author.html#3610">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Is this something that we should/could add to our unit test framework?
+
+- Justin
+On 9-Feb-09, at 11:21 AM, Colin Clark wrote:
+
+&gt;<i> Michelle,
+</I>&gt;<i>
+</I>&gt;<i> This is a really nifty strategy. Thanks for sharing it with the  
+</I>&gt;<i> list. One quick comment below...
+</I>&gt;<i>
+</I>&gt;<i> On 6-Feb-09, at 2:59 PM, Michelle D'Souza wrote:
+</I>&gt;<i>
+</I>&gt;&gt;<i> I've spent a couple hours today trying to get the table of contents  
+</I>&gt;&gt;<i> tests passing and now that they are working I thought I'd share  
+</I>&gt;&gt;<i> what I learned (thanks Antranig). The problem I ran into was that  
+</I>&gt;&gt;<i> the code I was testing had an AJAX call in it. I needed to run the  
+</I>&gt;&gt;<i> test after the AJAX call returned. Our general test writing pattern  
+</I>&gt;&gt;<i> will not work in this case, instead I used our event system to run  
+</I>&gt;&gt;<i> the test. This is not a perfect solution since the test knows an  
+</I>&gt;&gt;<i> implementation detail of the code (that there is an AJAX call) but  
+</I>&gt;&gt;<i> I couldn't think of a better way to write this.
+</I>&gt;<i>
+</I>&gt;<i> Actually, I don't think this does reveal an implementation detail to  
+</I>&gt;<i> the test code, or to anyone else for that matter. You've  
+</I>&gt;<i> encapsulated this into a standard Infusion event (&quot;myEvent&quot;), so the  
+</I>&gt;<i> contract is clear. The specifics of the AJAX call, however, don't  
+</I>&gt;<i> leak out into user code. This is a good thing.
+</I>&gt;<i>
+</I>&gt;<i> Plus, generally users of this code would generally want to know  
+</I>&gt;<i> about the fact that an AJAX call is being made so that they can use  
+</I>&gt;<i> the event wisely.
+</I>&gt;<i>
+</I>&gt;<i> Colin
+</I>&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> If you are going to use this strategy for code you are testing, it  
+</I>&gt;&gt;<i> is important to remember that the test itself needs to start inside  
+</I>&gt;&gt;<i> the event handler. This pattern looks like this:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> (function ($) {
+</I>&gt;&gt;<i>   $(document).ready(function () {
+</I>&gt;&gt;<i>           var tests = new jqUnit.TestCase(&quot;My Tests&quot;);
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>           var myEventHandler = function () {
+</I>&gt;&gt;<i>               tests.test(&quot;My Test&quot;, function () {
+</I>&gt;&gt;<i>                   assertTrue(&quot;this is a test&quot;, true);
+</I>&gt;&gt;<i>               });
+</I>&gt;&gt;<i>           };
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>           var options = {
+</I>&gt;&gt;<i>               listeners: {
+</I>&gt;&gt;<i>                   myEvent: myEventHandler
+</I>&gt;&gt;<i>               }
+</I>&gt;&gt;<i>           };
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>           fluid.myComponent(container, options);
+</I>&gt;&gt;<i>   });
+</I>&gt;&gt;<i> })(jQuery);
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> ------------------------------------------------------
+</I>&gt;&gt;<i> Michelle D'Souza
+</I>&gt;&gt;<i> Software Developer, Fluid Project
+</I>&gt;&gt;<i> Adaptive Technology Resource Centre
+</I>&gt;&gt;<i> University of Toronto
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> _______________________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>&gt;<i> ---
+</I>&gt;<i> Colin Clark
+</I>&gt;<i> Technical Lead, Fluid Project
+</I>&gt;<i> Adaptive Technology Resource Centre, University of Toronto
+</I>&gt;<i> <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="003606.html">Unit testing with AJAX
+</A></li>
+	<LI>Next message: <A HREF="003601.html">a timely non-techie intervention?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3610">[ date ]</a>
+              <a href="thread.html#3610">[ thread ]</a>
+              <a href="subject.html#3610">[ subject ]</a>
+              <a href="author.html#3610">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

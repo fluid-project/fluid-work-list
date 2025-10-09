@@ -1,0 +1,131 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Archived repositories and the living infrastructure
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Archived%20repositories%20and%20the%20living%20infrastructure&In-Reply-To=%3C266A3C50-4A07-4E5C-95A9-3E2BD7FA091D%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="011209.html">
+   <LINK REL="Next"  HREF="011213.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Archived repositories and the living infrastructure</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Archived%20repositories%20and%20the%20living%20infrastructure&In-Reply-To=%3C266A3C50-4A07-4E5C-95A9-3E2BD7FA091D%40gmail.com%3E"
+       TITLE="Archived repositories and the living infrastructure">obara.justin at gmail.com
+       </A><BR>
+    <I>Tue Jun 16 13:28:50 UTC 2020</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="011209.html">Archived repositories and the living infrastructure
+</A></li>
+        <LI>Next message: <A HREF="011213.html">Archived repositories and the living infrastructure
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#11212">[ date ]</a>
+              <a href="thread.html#11212">[ thread ]</a>
+              <a href="subject.html#11212">[ subject ]</a>
+              <a href="author.html#11212">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Gio,
+
+Thanks for the info.
+
+I&#8217;ve unarchived <A HREF="https://github.com/fluid-project/videoPlayer">https://github.com/fluid-project/videoPlayer</A> &lt;<A HREF="https://github.com/fluid-project/videoPlayer">https://github.com/fluid-project/videoPlayer</A>&gt;; however, <A HREF="https://github.com/GPII/prefsEditors">https://github.com/GPII/prefsEditors</A> &lt;<A HREF="https://github.com/GPII/prefsEditors">https://github.com/GPII/prefsEditors</A>&gt; is not part of our GitHub organization. Instead I&#8217;ve forked it to <A HREF="https://github.com/fluid-project/prefsEditors">https://github.com/fluid-project/prefsEditors</A> &lt;<A HREF="https://github.com/fluid-project/prefsEditors">https://github.com/fluid-project/prefsEditors</A>&gt; and you can deploy from there instead. In the future we may want to drop our fork and just maintain the deployments from the GPII GitHub org.
+
+Thanks
+Justin
+
+&gt;<i> On Jun 11, 2020, at 9:42 AM, Giovanni Tirloni &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">gtirloni at ocadu.ca</A>&gt; wrote:
+</I>&gt;<i> 
+</I>&gt;<i> Hi Justin,
+</I>&gt;<i> 
+</I>&gt;<i> Today, the build site is built by 8 different CI/CD jobs &lt;<A HREF="https://github.com/fluid-project/ci-service/tree/master/jenkins_jobs">https://github.com/fluid-project/ci-service/tree/master/jenkins_jobs</A>&gt; that pull data from various repositories and builds them (or not) in different ways. That information is not linked in any way to the repositories since the build instructions live in the ci-service repository.
+</I>&gt;<i> 
+</I>&gt;<i> I'm trying to make each repository self-sufficient so it knows how to build and serve itself in a minimal/standardized way. The first step is to add the Dockerfile that codifies the build instructions. The next step is to hook this into GitHub Actions so it's built and deployed automatically.
+</I>&gt;<i> 
+</I>&gt;<i> From there, developers are free to modify and deploy new versions, as necessary. Change the build instructions, if needed. They don't need to learn about a new repository with different conventions, maybe custom scripts, gotchas, etc.
+</I>&gt;<i> 
+</I>&gt;<i> For repositories that are archived and don't need to be built ever again (just served forever), the build site creates some challenges to implement that approach. We can either fully enabled CI/CD for them or not enable it at all (thus my suggestion to copy the built static content into the build.fluidproject.org &lt;<A HREF="http://build.fluidproject.org/">http://build.fluidproject.org/</A>&gt;repository -- maybe in an archived directory of sorts).
+</I>&gt;<i> 
+</I>&gt;<i> Thanks,
+</I>&gt;<i> Gio
+</I>&gt;<i> 
+</I>&gt;<i> From: Justin Obara &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">obara.justin at gmail.com</A>&gt;
+</I>&gt;<i> Sent: Thursday, June 11, 2020 08:58
+</I>&gt;<i> To: Giovanni Tirloni &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">gtirloni at ocadu.ca</A>&gt;
+</I>&gt;<i> Cc: <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A> &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&gt;
+</I>&gt;<i> Subject: Re: Archived repositories and the living infrastructure
+</I>&gt;<i>  
+</I>&gt;<i> Hi Gio,
+</I>&gt;<i> 
+</I>&gt;<i> I don&#8217;t know the full details of what&#8217;s needed, but it sounds like the first option would be the easiest approach. However, we&#8217;d need to update the description to indicate that it is still not in active development and that it&#8217;s just to support the deployment needs.
+</I>&gt;<i> 
+</I>&gt;<i> Regarding your second option, would it be possible to have another repo, which I guess could be the build site, that, as part of it&#8217;s CI/CD process, did a checkout of the archived repos that need to be deployed? In that way we can still track the code for the archived repos in their own locations.
+</I>&gt;<i> 
+</I>&gt;<i> Thanks
+</I>&gt;<i> Justin
+</I>&gt;<i> 
+</I>&gt;&gt;<i> On Jun 10, 2020, at 8:22 PM, Giovanni Tirloni &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">gtirloni at ocadu.ca</A> &lt;mailto:<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">gtirloni at ocadu.ca</A>&gt;&gt; wrote:
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Hello,
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Our infrastructure is evolving and one of the main goals is to run all our applications on containers. For that, the apps/websites need to be &quot;containerized&quot;, that is, they must have a Dockerfile and a published image.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> While working on containerizing some of our apps, I encountered a few repositories that are archived (read-only):
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> <A HREF="https://github.com/fluid-project/videoPlayer">https://github.com/fluid-project/videoPlayer</A> &lt;<A HREF="https://github.com/fluid-project/videoPlayer">https://github.com/fluid-project/videoPlayer</A>&gt;
+</I>&gt;&gt;<i> <A HREF="https://github.com/GPII/prefsEditors">https://github.com/GPII/prefsEditors</A> &lt;<A HREF="https://github.com/GPII/prefsEditors">https://github.com/GPII/prefsEditors</A>&gt;
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Although they are archived, they are still served publicly at <A HREF="https://build.fluidproject.org">https://build.fluidproject.org</A> &lt;<A HREF="https://build.fluidproject.org/">https://build.fluidproject.org/</A>&gt; as separate modules/paths.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> That creates a dilemma for me because I need to properly integrate them into a CI/CD workflow. They will likely require more changes as new Docker images are released and they need to be updated for security fixes, etc. In other words, no more work is planned on these projects but they are still very much alive in the infrastructure.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> I see two paths forward:
+</I>&gt;&gt;<i> They are unarchived so I can submit PRs to have the Dockerfile added (and future changes).
+</I>&gt;&gt;<i> They are copied into the build.fluidproject.org &lt;<A HREF="http://build.fluidproject.org/">http://build.fluidproject.org/</A>&gt; and served as static content from there
+</I>&gt;&gt;<i> Any thoughts?
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Regards,
+</I>&gt;&gt;<i> Giovanni Tirloni
+</I>&gt;&gt;<i> DevOps Engineer
+</I>&gt;&gt;<i> Inclusive Design Research Centre, OCAD University
+</I>&gt;&gt;<i> <A HREF="https://idrc.ocadu.ca">https://idrc.ocadu.ca</A> &lt;<A HREF="https://idrc.ocadu.ca/">https://idrc.ocadu.ca/</A>&gt;_______________________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list - <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A> &lt;mailto:<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&gt;
+</I>&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;<i> see <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A> &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>&gt;
+</I>-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20200616/d5a35fc9/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20200616/d5a35fc9/attachment.html</A>&gt;
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="011209.html">Archived repositories and the living infrastructure
+</A></li>
+	<LI>Next message: <A HREF="011213.html">Archived repositories and the living infrastructure
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#11212">[ date ]</a>
+              <a href="thread.html#11212">[ thread ]</a>
+              <a href="subject.html#11212">[ subject ]</a>
+              <a href="author.html#11212">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

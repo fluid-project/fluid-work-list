@@ -1,0 +1,628 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Feedback requested on Fluid's Date-Time Picker
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Feedback%20requested%20on%20Fluid%27s%20Date-Time%20Picker&In-Reply-To=%3C3B137986-D2C7-47E2-948D-0CF745896FA9%40berkeley.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="003299.html">
+   <LINK REL="Next"  HREF="003300.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Feedback requested on Fluid's Date-Time Picker</H1>
+    <B>Allison Bloodworth</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Feedback%20requested%20on%20Fluid%27s%20Date-Time%20Picker&In-Reply-To=%3C3B137986-D2C7-47E2-948D-0CF745896FA9%40berkeley.edu%3E"
+       TITLE="Feedback requested on Fluid's Date-Time Picker">abloodworth at berkeley.edu
+       </A><BR>
+    <I>Tue Jan  6 19:47:50 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="003299.html">Feedback requested on Fluid's Date-Time Picker
+</A></li>
+        <LI>Next message: <A HREF="003300.html">Announcing Open Virtual Usability Lab (VULab) alpha
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3312">[ date ]</a>
+              <a href="thread.html#3312">[ thread ]</a>
+              <a href="subject.html#3312">[ subject ]</a>
+              <a href="author.html#3312">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Thanks very much Clay, John and Peter for your suggestions!
+
+Before commenting on them, we thought it may be helpful to explain a  
+bit about our design rationale to help folks understand why we've made  
+the decisions we have so far. We started by creating design goals (<A HREF="http://wiki.fluidproject.org/display/fluid/Date+Picker+Design+Goals">http://wiki.fluidproject.org/display/fluid/Date+Picker+Design+Goals</A> 
+) which have helped us in terms of prioritizing different  
+requirements. As we've worked on the time picker, we've also made  
+design decisions based on these additional assumptions:
+
+the date-time picker should be internationalizable, meaning we must  
+handle the 24-hour clock
+the date-time picker must be able to handle a combined date-time field  
+(Sakai requirement, e.g. see Mneme &amp; Test Center)
+some people who would prefer to use ONLY the mouse to select the time,  
+especially if they've just used the mouse to pick the date
+it is inefficient to use both the mouse AND the keyboard to select a  
+time--we'd like to facilitate using just one of those input modes (the  
+user can choose which one). So whenever possible, we'd like to handle  
+mouse-based interactions with the mouse only, and not require  
+switching from the mouse to the keyboard.
+there are a number of scenarios where times will not fall on the hour  
+(e.g. see Peter's email), so we'd like to make a reasonable number of  
+minute options available
+
+Clay, your dodecagon (had to look that one up! :)) is definitely an  
+interesting idea! The shape really helps to pinpoint where on the dial  
+someone would click for each hour. We've considered several versions  
+of a related clock-like format, but we'd like to include the ability  
+to select minutes using the mouse and found a clock difficult to  
+manipulate/use to make a selection of minutes (e.g. see <A HREF="http://www.nogray.com/time_picker.php">http://www.nogray.com/time_picker.php</A>) 
+  or even of hours if it's a 24-hour clock. We do have some ideas on  
+how to make the section the currently active section (e.g. &quot;Hour&quot;)  
+jump out more so stay tuned for some new designs for that.
+
+John, very good point about the mobile devices! At this point to  
+maximize our efforts we've been trying to design one component that  
+would work on multiple platforms. Perhaps allowing our components to  
+be extended so that there is a different presentation based on the  
+device is something we should consider, but we have not done that  
+here. Your idea about allowing users to press harder for minutes to  
+scroll quickly and softer for slower scrolling is certainly  
+interesting, but we fear might be difficult for people with mobility  
+issues to manipulate, or even for the average user. Google Calendar's  
+time picker drop-down was one of our favorites as well, although it  
+requires scrolling rather than a few quick clicks. We had some designs  
+inspired by Google's &amp; Upcoming's time pickers, but ended up not going  
+with them because we didn't think we were providing enough granularity  
+for the minutes.
+
+John &amp; Peter, thanks very much for pointing out that it would be  
+helpful to customize which minutes are displayed. We have added this  
+to the requirements and will put together wireframes for 2 additional  
+increments of minutes -- a 15 minute increment with 4 options, and a  
+10 minute increment with 6 options. With fewer options, this would  
+also emphasize the &quot;Hour&quot; section more, which Clay suggests.
+
+It wouldn't be hard to replace *both* hours and minutes with a single  
+list of frequently-used times (such as the ones Peter points out  
+below). Although that would sacrifice flexibility (would it make sense  
+for organizations using both course and project sites?), used in the  
+right situations it sounds like it *could* help certain users quite a  
+bit. We're considering whether we should add the ability to make that  
+type of customization in the future--let us know if this seems like an  
+important customization for your organization.
+
+Thanks again for all your comments, and please do let us know if you  
+have other ideas!
+Allison &amp; Erin
+
+On Jan 5, 2009, at 11:47 AM, Knoop, Peter wrote:
+
+&gt;<i> I think this is the last message in this thread, so I&#8217;ll re-insert  
+</I>&gt;<i> one other Sakai requirement that&#8217;s come up before and is related to  
+</I>&gt;<i> these sorts of suggestions.  It might help inform the comments  
+</I>&gt;<i> around what choices need to be presented and how many.  In the  
+</I>&gt;<i> teaching and learning related use cases for Sakai the time  
+</I>&gt;<i> boundaries and intervals are often tied to an organization&#8217;s class  
+</I>&gt;<i> schedule.   For instance, assignment, announcement, resource show/ 
+</I>&gt;<i> hide, etc. date and times are often aligned with when a class starts  
+</I>&gt;<i> or ends.  At some institutions, these boundaries match well with the  
+</I>&gt;<i> typical hour (or 30 minute) clock intervals.  At other institutions,  
+</I>&gt;<i> such boundaries appear to be at &#8220;odd&#8221; times, such as classes  
+</I>&gt;<i> starting every 55 minutes, so assignments might be due at 8:00,  
+</I>&gt;<i> 9:55, 10:50, 11:45, 12:40, 1:35, 2:25, etc.; however, these times  
+</I>&gt;<i> are well-known to the students and instructors at that institution.   
+</I>&gt;<i> So for picking &#8211; rather than typing &#8211; of &#8220;common&#8221; times, it would be  
+</I>&gt;<i> nice &#8211; at least in the Sakai implementation of this UX &#8211; to let the  
+</I>&gt;<i> institution have control over what is presented for these choices.   
+</I>&gt;<i> Some institutions might, therefore, be able to present a simple  
+</I>&gt;<i> choice of common times (every 30 minutes for instance).  Others will  
+</I>&gt;<i> have need for more choices (every 5 minutes for instance), Or, maybe  
+</I>&gt;<i> you present time choices that include both the hour and minute to  
+</I>&gt;<i> reduce the number of combinations for these &#8220;odd&#8221; time boundary  
+</I>&gt;<i> institutions, i.e. letting them pick from a list of times such as  
+</I>&gt;<i> the ones in the 55 minute example above, rather than having them  
+</I>&gt;<i> pick the hours and minutes separately.
+</I>&gt;<i>
+</I>&gt;<i> -peter
+</I>&gt;<i>
+</I>&gt;<i> From: John Norman [mailto:<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">john at caret.cam.ac.uk</A>]
+</I>&gt;<i> Sent: Tuesday, December 30, 2008 10:23 AM
+</I>&gt;<i> To: Clay Fenlason
+</I>&gt;<i> Cc: Sakai UX; Fluid Mailing List
+</I>&gt;<i> Subject: Re: Feedback requested on Fluid's Date-Time Picker
+</I>&gt;<i>
+</I>&gt;<i> Well, it's my Christmas break so why can't I play too. When I see
+</I>&gt;<i> Clay's picture, I think immediately of resetting the clock on my
+</I>&gt;<i> microwave or oven after a powercut (it defaults to 12:00 midday) and I
+</I>&gt;<i> wonder how hard it would be to implement the press-and-hold-for-fast-
+</I>&gt;<i> forward model. So Clay's time display block below could have a plus
+</I>&gt;<i> above a minus at each side of the time. To the left of the hour
+</I>&gt;<i> controls the hour, to the right of the minutes controls the minutes. A
+</I>&gt;<i> single click increments one unit. Click an hold for more than say 2s
+</I>&gt;<i> starts the clock ticking up in slow steps, holding longer causes the
+</I>&gt;<i> steps to speed up, releasing gives you the units on the display at
+</I>&gt;<i> release time and resets the timer so the next click (plus or minus) is
+</I>&gt;<i> a unit adjustment, etc. click and type inside the block overwrites the
+</I>&gt;<i> time.
+</I>&gt;<i>
+</I>&gt;<i> The interesting thing is that in almost any scenario where you can
+</I>&gt;<i> type (I can't type on my oven, and it is awkward on my iPhone), a
+</I>&gt;<i> precision entry (e.g. 3:42pm) seems easiest by typing. This makes me
+</I>&gt;<i> think that we may only want to offer &quot;quick-click&quot; time entries for
+</I>&gt;<i> hours and halves, or at most, quarters of the hour. I can even imagine
+</I>&gt;<i> that for most scenarios, picking date and having that mean 12:00
+</I>&gt;<i> midday with overtyping the time to change it may be the most efficient
+</I>&gt;<i> interface. Personally, I would go for the Google Calendar pop up to
+</I>&gt;<i> set a time away from the default time (with the default time
+</I>&gt;<i> configurable somewhere).
+</I>&gt;<i>
+</I>&gt;<i> I think the date picker stuff is all good.
+</I>&gt;<i>
+</I>&gt;<i> Or did I just make a false assumption. Are we designing for mobile
+</I>&gt;<i> phones/devices too? If so, can it be an interface that detects the
+</I>&gt;<i> display platform and behaves accordingly..? Sorry if this is all
+</I>&gt;<i> explained in the detail pages and I have been too lazy in going
+</I>&gt;<i> straight for the wireframes. If we are looking at mobile devices, I
+</I>&gt;<i> would revisit my suggestion at the beginning. Now I think of it, it is
+</I>&gt;<i> how my alarm clock works too.
+</I>&gt;<i>
+</I>&gt;<i> John
+</I>&gt;<i>
+</I>&gt;<i> On 28 Dec 2008, at 17:46, Clay Fenlason wrote:
+</I>&gt;<i>
+</I>&gt;<i> &gt; A line of thinking in which I have the temerity to fiddle in
+</I>&gt;<i> &gt; Photoshop: I'll retrace it if only to fill in some color around the
+</I>&gt;<i> &gt; edges.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; I begin with the general observation that in a majority of Sakai
+</I>&gt;<i> &gt; contexts - setting due dates for assignments, etc. - coarse-grained
+</I>&gt;<i> &gt; settings suffice. Tests and Quizzes would be an exception, but it is
+</I>&gt;<i> &gt; relatively unusual for the user to want to set the minutes very
+</I>&gt;<i> &gt; precisely. So a picker whose presentation telescoped with desired
+</I>&gt;<i> &gt; granularity (whose initial scoping would be configured by a UI
+</I>&gt;<i> &gt; developer in context) would be helpful. So far you have the two
+</I>&gt;<i> &gt; implicit layers of date and time, but I'd suggest that even in a
+</I>&gt;<i> &gt; majority of cases where users do set the time, they most often don't
+</I>&gt;<i> &gt; care to set more than the hour, for simplicity's sake.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; Returning now to the hour/minute tab, I think part of the difficulty
+</I>&gt;<i> &gt; with the time picker is in trying to crowd both hours and minutes  
+</I>&gt;<i> into
+</I>&gt;<i> &gt; the same presentation - a jumble of numbers is the result. If it is
+</I>&gt;<i> &gt; indeed true that minutes are less often of interest, then there  
+</I>&gt;<i> might
+</I>&gt;<i> &gt; be some advantage in separating out hour and minute picking further,
+</I>&gt;<i> &gt; however subtly. Again, it seems to me a central issue for the
+</I>&gt;<i> &gt; time-picking design to somehow focus attention on only the values of
+</I>&gt;<i> &gt; interest, and have the others recede into the background - that's
+</I>&gt;<i> &gt; where the number grid feels especially weak; the bulk of the screen
+</I>&gt;<i> &gt; real estate is &quot;wasted&quot; to the extent that you have to work your way
+</I>&gt;<i> &gt; through a lot that you *don't* want.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; You'll have to forgive me if I drag back into view things you all  
+</I>&gt;<i> have
+</I>&gt;<i> &gt; already given close consideration, which I feel I'm bound to do,  
+</I>&gt;<i> but I
+</I>&gt;<i> &gt; remember an earlier design that Erin had mocked up, using clock-like
+</I>&gt;<i> &gt; dials. At some point I'm sure that was dropped for good reason, but
+</I>&gt;<i> &gt; I'm tempted to revisit the concept in light of what I've suggested
+</I>&gt;<i> &gt; above. If we can make it tabbable, and &quot;focus&quot; on either only  
+</I>&gt;<i> minutes
+</I>&gt;<i> &gt; or hours at once, it might serve.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; I imagine a dial like the amateurish graphic attached, where a  
+</I>&gt;<i> segment
+</I>&gt;<i> &gt; of a 12-sided figure can be highlighted, and the numeric value
+</I>&gt;<i> &gt; dominating the face shows the full time, but when the hour field  
+</I>&gt;<i> is in
+</I>&gt;<i> &gt; focus the selection on the dial (whose segments could also be tabbed
+</I>&gt;<i> &gt; through) correspond, and when focus shifts to the minutes that outer
+</I>&gt;<i> &gt; dial would also.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; So, there, I've overstepped my bounds and talents considerably, and
+</I>&gt;<i> &gt; there are a lot of things I'm leaving out (no attempt to handle a
+</I>&gt;<i> &gt; 24-hour clock, obviously), but while the design may be shoddy, the
+</I>&gt;<i> &gt; thinking behind it may shine a different light on a few of the  
+</I>&gt;<i> issues.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; ~Clay
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; On Wed, Dec 24, 2008 at 5:30 PM, Allison Bloodworth
+</I>&gt;<i> &gt; &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">abloodworth at berkeley.edu</A>&gt; wrote:
+</I>&gt;<i> &gt;&gt; Hi Clay,
+</I>&gt;<i> &gt;&gt; Thanks much for your feedback! I've put my comments inline below.
+</I>&gt;<i> &gt;&gt; Allison
+</I>&gt;<i> &gt;&gt; On Dec 22, 2008, at 4:36 PM, Clay Fenlason wrote:
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; There is much to admire here.
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; The date picker seems to me fairly sound, but the time picker
+</I>&gt;<i> &gt;&gt; wireframes shown here - <A HREF="http://wiki.fluidproject.org/x/_4hI">http://wiki.fluidproject.org/x/_4hI</A> - I  
+</I>&gt;<i> find
+</I>&gt;<i> &gt;&gt; problematic.
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; The grid of numbers for option #1, increasing left-to- right and  
+</I>&gt;<i> then
+</I>&gt;<i> &gt;&gt; top-to-bottom, feels like an odd contrivance that I don't associate
+</I>&gt;<i> &gt;&gt; with time in any other context, in software or otherwise. It's not
+</I>&gt;<i> &gt;&gt; immediately clear what the grid of numbers is supposed to  
+</I>&gt;<i> represent,
+</I>&gt;<i> &gt;&gt; and if I didn't come into these pages already thinking &quot;time  
+</I>&gt;<i> picker&quot;
+</I>&gt;<i> &gt;&gt; it might have taken a few more seconds to realize what I was  
+</I>&gt;<i> looking
+</I>&gt;<i> &gt;&gt; at.
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; I've added headers for &quot;Hour&quot; and &quot;Minutes&quot; in the tabbed Time
+</I>&gt;<i> &gt;&gt; Picker (we'd
+</I>&gt;<i> &gt;&gt; already included them in the 24-hour version), which I hope will
+</I>&gt;<i> &gt;&gt; help make
+</I>&gt;<i> &gt;&gt; this clearer. We were trying to keep the date and time picker the
+</I>&gt;<i> &gt;&gt; same shape
+</I>&gt;<i> &gt;&gt; to preserve the &quot;tab&quot; metaphor, and we thought this was the best
+</I>&gt;<i> &gt;&gt; way to
+</I>&gt;<i> &gt;&gt; arrange the numbers to accomplish that. We've also talked about
+</I>&gt;<i> &gt;&gt; whether the
+</I>&gt;<i> &gt;&gt; numbers should ascend vertically or horizontally (while staying in
+</I>&gt;<i> &gt;&gt; the same
+</I>&gt;<i> &gt;&gt; shape) and the horizontal arrangement seemed to make the most sense
+</I>&gt;<i> &gt;&gt; for a
+</I>&gt;<i> &gt;&gt; number of reasons, such as the fact that is the way the calendar
+</I>&gt;<i> &gt;&gt; arranges
+</I>&gt;<i> &gt;&gt; its numbers. I've attached an old screenshot of what it looked like
+</I>&gt;<i> &gt;&gt; before
+</I>&gt;<i> &gt;&gt; with the numbers going the other way--if this seems to work better
+</I>&gt;<i> &gt;&gt; for some
+</I>&gt;<i> &gt;&gt; reason let us know.
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; Perhaps it matters how I *came* to the picker in the first place?
+</I>&gt;<i> &gt;&gt; How would that introductory wireframe look?
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; Good point! This would be much easier to see in a storyboard. As I
+</I>&gt;<i> &gt;&gt; needed to
+</I>&gt;<i> &gt;&gt; create one for user testing, I got a start on one today:
+</I>&gt;<i> &gt;&gt; <A HREF="http://wiki.fluidproject.org/display/fluid/Date+Picker+Storyboard+-+Selecting+Opening+Date+and+Time+-+Tabbed+Timepicker">http://wiki.fluidproject.org/display/fluid/Date+Picker+Storyboard+-+Selecting+Opening+Date+and+Time+-+Tabbed+Timepicker</A>
+</I>&gt;<i> &gt;&gt; .
+</I>&gt;<i> &gt;&gt; Keep in mind that this storyboard is somewhat experimental at this
+</I>&gt;<i> &gt;&gt; point and
+</I>&gt;<i> &gt;&gt; may be modified as I'm not positive the tabs should appear when
+</I>&gt;<i> &gt;&gt; dealing with
+</I>&gt;<i> &gt;&gt; separate date &amp; time fields. In the two separate fields scenario it
+</I>&gt;<i> &gt;&gt; is also
+</I>&gt;<i> &gt;&gt; possible to use completely separate date and time pickers (e.g.
+</I>&gt;<i> &gt;&gt; either the
+</I>&gt;<i> &gt;&gt; rolling time picker or the tabbed time picker without the tabs--
+</I>&gt;<i> &gt;&gt; realizing we
+</I>&gt;<i> &gt;&gt; need a new name for that!) of your choice as is done
+</I>&gt;<i> &gt;&gt; here: <A HREF="http://wiki.fluidproject.org/display/fluid/Date+Picker+Storyboard+-+Selecting+Opening+Date+and+Time">http://wiki.fluidproject.org/display/fluid/Date+Picker+Storyboard+-+Selecting+Opening+Date+and+Time</A>
+</I>&gt;<i> &gt;&gt; .
+</I>&gt;<i> &gt;&gt; I think tabbed Date-Time picker works best with a combined date-
+</I>&gt;<i> &gt;&gt; time field
+</I>&gt;<i> &gt;&gt; (e.g. in Mneme,
+</I>&gt;<i> &gt;&gt; see <A HREF="http://wiki.fluidproject.org/display/fluid/Date+Picker+Contexts+of+Use">http://wiki.fluidproject.org/display/fluid/Date+Picker+Contexts+of+Use</A>)
+</I>&gt;<i> &gt;&gt; . We
+</I>&gt;<i> &gt;&gt; think the tabbed version would &quot;flow&quot; better than two separate and
+</I>&gt;<i> &gt;&gt; differently shaped pickers would when moving through date and time
+</I>&gt;<i> &gt;&gt; in a
+</I>&gt;<i> &gt;&gt; single field (it wouldn't even move as the user moves through the
+</I>&gt;<i> &gt;&gt; field--just the tabs would change), and will work on the combined
+</I>&gt;<i> &gt;&gt; date-time
+</I>&gt;<i> &gt;&gt; field storyboard to illustrate this next.
+</I>&gt;<i> &gt;&gt; Since Sakai is a context that seems to require a combined date-time
+</I>&gt;<i> &gt;&gt; picker
+</I>&gt;<i> &gt;&gt; and we want to avoid multiple date-time pickers there, we are
+</I>&gt;<i> &gt;&gt; thinking the
+</I>&gt;<i> &gt;&gt; tabbed version may be best there. It can be a date picker only, a
+</I>&gt;<i> &gt;&gt; time
+</I>&gt;<i> &gt;&gt; picker only, or a combined date-time picker and still be  
+</I>&gt;<i> consistent.
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; The rolling time picker I have no such difficulty of recognition.
+</I>&gt;<i> &gt;&gt; It's like a combination lock or analog dials on old alarm clocks,  
+</I>&gt;<i> and
+</I>&gt;<i> &gt;&gt; I recognize immediately that the relevant numbers should line up.
+</I>&gt;<i> &gt;&gt; The
+</I>&gt;<i> &gt;&gt; visible sliding into place provides some satisfaction - I can  
+</I>&gt;<i> almost
+</I>&gt;<i> &gt;&gt; hear an audible &quot;click.&quot;
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; But when you combine the two, option #2 drops away. Is there no  
+</I>&gt;<i> good
+</I>&gt;<i> &gt;&gt; way to combine the rolling time picker with the date picker?
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; We have thought long and hard about this, but have not come up with
+</I>&gt;<i> &gt;&gt; a good
+</I>&gt;<i> &gt;&gt; way to combine them to handle a single date-time field--especially
+</I>&gt;<i> &gt;&gt; the small
+</I>&gt;<i> &gt;&gt; fields in Mneme. (Any ideas are welcome!) On click we could  
+</I>&gt;<i> consider
+</I>&gt;<i> &gt;&gt; expanding the date-time field from a single into multiple fields in
+</I>&gt;<i> &gt;&gt; a Google
+</I>&gt;<i> &gt;&gt; calendar-like manner
+</I>&gt;<i> &gt;&gt; (see <A HREF="http://wiki.fluidproject.org/display/fluid/Date+Picker+Competitive+Analysis">http://wiki.fluidproject.org/display/fluid/Date+Picker+Competitive+Analysis</A>)
+</I>&gt;<i> &gt;&gt; using
+</I>&gt;<i> &gt;&gt; some sort of overlay, but that might obscure important related
+</I>&gt;<i> &gt;&gt; dates around
+</I>&gt;<i> &gt;&gt; it. We've also been told there may be some technical issues with
+</I>&gt;<i> &gt;&gt; making sure
+</I>&gt;<i> &gt;&gt; the rolling time picker is placed right around the text field which
+</I>&gt;<i> &gt;&gt; would
+</I>&gt;<i> &gt;&gt; probably further complicate the process of combining them.
+</I>&gt;<i> &gt;&gt; If the tabbed time picker does well in user testing, I'm guessing
+</I>&gt;<i> &gt;&gt; we will
+</I>&gt;<i> &gt;&gt; move forward with that component (first). Though there were some
+</I>&gt;<i> &gt;&gt; problems in
+</I>&gt;<i> &gt;&gt; our initial user test (on paper) of the rolling time picker, we
+</I>&gt;<i> &gt;&gt; plan to
+</I>&gt;<i> &gt;&gt; pursue further testing of it using an interactive prototype and to
+</I>&gt;<i> &gt;&gt; determine
+</I>&gt;<i> &gt;&gt; whether we want to move forward with that as a (most likely)  
+</I>&gt;<i> separate
+</I>&gt;<i> &gt;&gt; component (e.g. a time picker only).
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; ~Clay
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; On Fri, Dec 19, 2008 at 5:48 PM, Allison Bloodworth
+</I>&gt;<i> &gt;&gt; &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">abloodworth at berkeley.edu</A>&gt; wrote:
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; Hello Sakai community!
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; At the Fluid Project (<A HREF="http://wiki.fluidproject.org">http://wiki.fluidproject.org</A>) one of our main
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; activities is designing and developing usable and accessible user
+</I>&gt;<i> &gt;&gt; interface
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; components for you to integrate into your applications.
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; We hope that the Date-Time Picker we are currently working on could
+</I>&gt;<i> &gt;&gt; be used
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; in many of your applications and would love any feedback you could
+</I>&gt;<i> &gt;&gt; give us
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; on it. See the email below for more info, and free to contact Erin
+</I>&gt;<i> &gt;&gt; or me (or
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; the fluid-work mailing list, in cc:) with any questions. The Date
+</I>&gt;<i> &gt;&gt; Picker
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; Design Overview page
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; (<A HREF="http://wiki.fluidproject.org/display/fluid/Date+Picker+Design+Overview">http://wiki.fluidproject.org/display/fluid/Date+Picker+Design+Overview</A>
+</I>&gt;<i> &gt;&gt; )
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; also has additional background on the component.
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; Thanks very much, and happy holidays!
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; Allison
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; Begin forwarded message:
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; From: Allison Bloodworth &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">abloodworth at berkeley.edu</A>&gt;
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; Date: December 18, 2008 8:39:36 PM PST
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; To: Fluid Mailing List &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>&gt;
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; Subject: Date-Time Picker Update
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; Hi folks,
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; Erin and I have been making progress on the Date-Time Picker, and
+</I>&gt;<i> &gt;&gt; have some
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; new wireframes available for review
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; at: <A HREF="http://wiki.fluidproject.org/display/fluid/Date+Picker">http://wiki.fluidproject.org/display/fluid/Date+Picker</A>
+</I>&gt;<i> &gt;&gt; +Wireframes. We
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; are still trying to determine whether to use a &quot;tabbed&quot; (see
+</I>&gt;<i> &gt;&gt; wireframes) or
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; &quot;rolling&quot; time picker (see wireframes
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; and <A HREF="http://ets-dev.berkeley.edu:8901/trunk/html/timepicker.html">http://ets-dev.berkeley.edu:8901/trunk/html/timepicker.html</A>).
+</I>&gt;<i> &gt;&gt; If both
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; seem like feasible options to the community, we plan to do user
+</I>&gt;<i> &gt;&gt; testing on
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; both of them asap in January. Please let us know if you have
+</I>&gt;<i> &gt;&gt; feedback on how
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; either of these two options would work in your context.
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; One potential advantage of the tabbed time picker is that it can be
+</I>&gt;<i> &gt;&gt; more
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; easily combined with the date picker in cases where date-time is a
+</I>&gt;<i> &gt;&gt; single
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; field (e.g. Mneme &amp; Modules in Sakai,
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; see <A HREF="http://wiki.fluidproject.org/display/fluid/Date+Picker+Contexts+of+Use">http://wiki.fluidproject.org/display/fluid/Date+Picker+Contexts+of+Use</A>)
+</I>&gt;<i> &gt;&gt; .
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; We'd be very interested in hearing from the community about whether
+</I>&gt;<i> &gt;&gt; it would
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; be a problem to split date &amp; time into two fields in these (or  
+</I>&gt;<i> other)
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; situations. If so, we are thinking about other options for
+</I>&gt;<i> &gt;&gt; combining the
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; 'rolling' time picker with the date picker, but are not sure these
+</I>&gt;<i> &gt;&gt; two
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; pieces are well-suited to becoming a combined component.
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; We've also been working on localization &amp; internationalization
+</I>&gt;<i> &gt;&gt; guidelines
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; for the Date-Time Picker
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; (<A HREF="http://wiki.fluidproject.org/display/fluid/Date+Picker+Functional+Specification">http://wiki.fluidproject.org/display/fluid/Date+Picker+Functional+Specification</A>
+</I>&gt;<i> &gt;&gt; ),
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; and would love to have any input from folks on things we may be
+</I>&gt;<i> &gt;&gt; missing.
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; Finally, we are in the process of creating storycards for the Date
+</I>&gt;<i> &gt;&gt; Picker
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; portion of the component only (since the Time Picker is still in
+</I>&gt;<i> &gt;&gt; flux).
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; Check them out
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; at: <A HREF="http://wiki.fluidproject.org/display/fluid/Date+Picker">http://wiki.fluidproject.org/display/fluid/Date+Picker</A>
+</I>&gt;<i> &gt;&gt; +Storycards --
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; though they are still in draft form, we'd love to hear from
+</I>&gt;<i> &gt;&gt; developers as to
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; whether the way we've started to organize them makes sense.
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; Happy almost holidays, everyone!
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; Allison &amp; Erin
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; Allison Bloodworth
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; Senior User Interaction Designer
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; Educational Technology Services
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; University of California, Berkeley
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; (415) 377-8243
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">abloodworth at berkeley.edu</A>
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; _______________________________________________________
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; To unsubscribe, change settings or access archives,
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; Allison Bloodworth
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; Senior User Interaction Designer
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; Educational Technology Services
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; University of California, Berkeley
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; (415) 377-8243
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">abloodworth at berkeley.edu</A>
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; _______________________________________________________
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; To unsubscribe, change settings or access archives,
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; --
+</I>&gt;<i> &gt;&gt; Clay Fenlason
+</I>&gt;<i> &gt;&gt; Director, Educational Technology
+</I>&gt;<i> &gt;&gt; Georgia Institute of Technology
+</I>&gt;<i> &gt;&gt; (404) 385-6644
+</I>&gt;<i> &gt;&gt; _______________________________________________________
+</I>&gt;<i> &gt;&gt; fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> &gt;&gt; To unsubscribe, change settings or access archives,
+</I>&gt;<i> &gt;&gt; see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; Allison Bloodworth
+</I>&gt;<i> &gt;&gt; Senior User Interaction Designer
+</I>&gt;<i> &gt;&gt; Educational Technology Services
+</I>&gt;<i> &gt;&gt; University of California, Berkeley
+</I>&gt;<i> &gt;&gt; (415) 377-8243
+</I>&gt;<i> &gt;&gt; <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">abloodworth at berkeley.edu</A>
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; --
+</I>&gt;<i> &gt; Clay Fenlason
+</I>&gt;<i> &gt; Director, Educational Technology
+</I>&gt;<i> &gt; Georgia Institute of Technology
+</I>&gt;<i> &gt; (404) 385-6644
+</I>&gt;<i> &gt; &lt;dial.gif&gt;_______________________________________________________
+</I>&gt;<i> &gt; fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> &gt; To unsubscribe, change settings or access archives,
+</I>&gt;<i> &gt; see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>&gt;<i> This automatic notification message was sent by Sakai Collab (<A HREF="https://collab.sakaiproject.org//portal">https://collab.sakaiproject.org//portal</A> 
+</I>&gt;<i> ) from the DG: User Experience site.
+</I>&gt;<i> You can modify how you receive notifications at My Workspace &gt;  
+</I>&gt;<i> Preferences.
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+Allison Bloodworth
+Senior User Interaction Designer
+Educational Technology Services
+University of California, Berkeley
+(415) 377-8243
+<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">abloodworth at berkeley.edu</A>
+
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20090106/23bc6ad9/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20090106/23bc6ad9/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="003299.html">Feedback requested on Fluid's Date-Time Picker
+</A></li>
+	<LI>Next message: <A HREF="003300.html">Announcing Open Virtual Usability Lab (VULab) alpha
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3312">[ date ]</a>
+              <a href="thread.html#3312">[ thread ]</a>
+              <a href="subject.html#3312">[ subject ]</a>
+              <a href="author.html#3312">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

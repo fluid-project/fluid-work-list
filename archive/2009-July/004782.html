@@ -1,0 +1,118 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Trouble with removeEventListener (Mobile FSS + Webkit)
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Trouble%20with%20removeEventListener%20%28Mobile%20FSS%20%2B%20Webkit%29&In-Reply-To=%3CAA6DF3FF-09AF-4B4A-BD3B-A3D63BA7B7AA%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="004780.html">
+   <LINK REL="Next"  HREF="004781.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Trouble with removeEventListener (Mobile FSS + Webkit)</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Trouble%20with%20removeEventListener%20%28Mobile%20FSS%20%2B%20Webkit%29&In-Reply-To=%3CAA6DF3FF-09AF-4B4A-BD3B-A3D63BA7B7AA%40utoronto.ca%3E"
+       TITLE="Trouble with removeEventListener (Mobile FSS + Webkit)">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Wed Jul  8 14:38:07 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="004780.html">Trouble with removeEventListener (Mobile FSS + Webkit)
+</A></li>
+        <LI>Next message: <A HREF="004781.html">custom build tool - FLUID 3008
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4782">[ date ]</a>
+              <a href="thread.html#4782">[ thread ]</a>
+              <a href="subject.html#4782">[ subject ]</a>
+              <a href="author.html#4782">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hey Jacob,
+
+On 8-Jul-09, at 9:47 AM, Jacob Farber wrote:
+
+&gt;<i> Hi Everyone,
+</I>&gt;<i> Im having some trouble with a new Webkit event called  
+</I>&gt;<i> &#8220;webkitTransitionEnd&#8221; (triggered by using CSS Transitions)
+</I>&gt;<i>
+</I>&gt;<i> To add the event to an element, this syntax works:
+</I>&gt;<i> fluid.unwrap(element).addEventListener(&quot;webkitTransitionEnd&quot;,  
+</I>&gt;<i> options.callback, false);
+</I>&gt;<i>
+</I>&gt;<i> However, to remove the listener this syntax isn&#8217;t running:
+</I>&gt;<i> fluid.unwrap(element).removeEventListener(&quot;webkitTransitionEnd&quot;,  
+</I>&gt;<i> options.callback, true);
+</I>
+That third argument (the boolean) specifies whether capturing should  
+be used for this event handler. The argument has to be the same for  
+both the call to addEventListener() and removeEventListener(). False  
+is fine for both; I think I had sent you on a wild goose chase on that  
+one.
+
+Here's the documentation for removeEventListener(), just for reference:
+
+<A HREF="https://developer.mozilla.org/En/DOM/Element.removeEventListener">https://developer.mozilla.org/En/DOM/Element.removeEventListener</A>
+
+&gt;<i> The callback is queueing up and firing multiple times, since the  
+</I>&gt;<i> callback is only being added over and over  and never removed.
+</I>&gt;<i> I&#8217;ve tried using a slew of methods to rewrite these events, rebind  
+</I>&gt;<i> them in different ways, etc.  The removeEventListener method hasn&#8217;t  
+</I>&gt;<i> worked so far.
+</I>&gt;<i>
+</I>&gt;<i> Do you see any obvious mistakes &#8211; syntax or otherwise?
+</I>
+Your code in fluid.transition() appears to work just fine, but I'd  
+suggest writing a unit test just to prove it to yourself.
+
+The issue is how you're using fluid.transition() in the rest of your  
+code. So if you take a look at your defaultTransitions() function,  
+you'll notice that you create a new instance of your callback function  
+each time defaultTransitions() is invoked. As a result, your code in  
+fluid.transition() has no reference to the old callback function, and  
+so it can't remove it. That's why you're getting event listeners  
+piling up on top of each other. In order to successfully remove an  
+event listener, you've got to have a reference to the actual instance.
+
+For those of you following along on the list, Jacob and I talked  
+through this a bit on the IRC channel this morning. Here's a transcript:
+
+<A HREF="http://wiki.fluidproject.org/display/fluid/fluid-work+IRC+Logs-2009-07-08">http://wiki.fluidproject.org/display/fluid/fluid-work+IRC+Logs-2009-07-08</A>
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="004780.html">Trouble with removeEventListener (Mobile FSS + Webkit)
+</A></li>
+	<LI>Next message: <A HREF="004781.html">custom build tool - FLUID 3008
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4782">[ date ]</a>
+              <a href="thread.html#4782">[ thread ]</a>
+              <a href="subject.html#4782">[ subject ]</a>
+              <a href="author.html#4782">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

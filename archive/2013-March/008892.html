@@ -1,0 +1,111 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> questions for designers
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20questions%20for%20designers&In-Reply-To=%3C5C4C62F4-1D36-4E48-A13C-71A47C930BAB%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008891.html">
+   <LINK REL="Next"  HREF="008895.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>questions for designers</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20questions%20for%20designers&In-Reply-To=%3C5C4C62F4-1D36-4E48-A13C-71A47C930BAB%40gmail.com%3E"
+       TITLE="questions for designers">colinbdclark at gmail.com
+       </A><BR>
+    <I>Tue Mar  5 18:00:15 EST 2013</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008891.html">questions for designers
+</A></li>
+        <LI>Next message: <A HREF="008895.html">questions for designers
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8892">[ date ]</a>
+              <a href="thread.html#8892">[ thread ]</a>
+              <a href="subject.html#8892">[ subject ]</a>
+              <a href="author.html#8892">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Alex,
+
+Some comments inline...
+
+On 2013-03-05, at 4:15 PM, &quot;Novak, Alexey&quot; &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">anovak at ocadu.ca</A>&gt; wrote:
+
+&gt;<i> 1) Currently Amara component uses a video source options to query for available captions on Amara.org . Most likely the integrator would want to include multiple source for different video file types (Example: integration can specify .webm file to support FireFox, .mp4 to support Chrome/Safari/IE and youtube link for browsers which do not support HTML5) in order to support multiple browsers.
+</I>
+I think it's not typical that the same video will have three separate URLs, though it is possible. Typically, a user will choose to either host their video themselves (encoding it into both WebM and H.264 formats for cross-browser compatibility) or they'll use YouTube. It seems unlikely to me that they'll want to use all three, especially since the VideoPlayer is designed to ease some of these cross-browser issues.
+
+Unless I'm mistaken, MediaElement.js will actually do the work of handling non-native video codecs. I think a user at this point can actually get away with choosing a single codec (likely H.264, since even Firefox has begun adding support for it now) and it will play correctly across all browsers using a Flash-based polyfill. Justin or Michelle, is that correct?
+
+&gt;<i> How would the Amara component work if there are multiple sources? Which source should it use in order to pull the available language list? There are couple of potential solutions for this problem but I am not sure which one works best if any.
+</I>&gt;<i> 	&#8226; Amara component would check every source until it finds the first which has captions on Amara.org and only applies them. This solution introduces importance of the sequence in which sources are listed by the integrator.
+</I>&gt;<i> 	&#8226; Amara component would check every source and construct a list of available languages using every single source. This solution could be very costly since VP would be querying every source to assemble the language list. Furthermore, which language has the priority if two sources have two different captions for the same language type?
+</I>&gt;<i> 	&#8226; Amara component checks every source which is marked by an integrator for checking Amara for available captions. The same problem as above, which language has the priority if two marked sources have two captions for the same language type?
+</I>&gt;<i> 	&#8226; Any other ideas
+</I>
+As I understand it, Amara's API supports assigning multiple URLs to a single video id:
+
+<A HREF="http://amara.readthedocs.org/en/latest/api.html#video-url-resource">http://amara.readthedocs.org/en/latest/api.html#video-url-resource</A>
+
+So, if you know the Amara ID of the video, you should be able to query the /urls resource and get back a list of the URLs associated with it. I assume this resource exists to support exactly the use case that you mention, i.e. the same video encoded as both WebM and H.264.
+
+If you don't have the Amara video ID, it looks like you'll need to make multiple requests to the /videos resource with the source URLs you do have, and use that to retrieve the appropriate video ID.
+
+If, for some reason, you find that the same video has different IDs for each format, there is also an API to update the list of URLs associated with the video. That will likely be an edge case, I believe (if it happens at all).
+
+So, assuming all of this holds up in practice, you'll actually be querying Amara for a list of languages for a video, not for a video URL. You thus shouldn't have to worry about consolidating multiple lists of languages in any but the most extreme cases.
+
+I hope this helps,
+
+Colin
+
+---
+Colin Clark
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008891.html">questions for designers
+</A></li>
+	<LI>Next message: <A HREF="008895.html">questions for designers
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8892">[ date ]</a>
+              <a href="thread.html#8892">[ thread ]</a>
+              <a href="subject.html#8892">[ subject ]</a>
+              <a href="author.html#8892">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

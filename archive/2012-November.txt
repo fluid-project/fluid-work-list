@@ -1,0 +1,1371 @@
+From obara.justin at gmail.com  Thu Nov  1 08:47:30 2012
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 1 Nov 2012 08:47:30 -0400
+Subject: Testing Framework Community Meeting
+In-Reply-To: <07B55DFA38042A45A959326BE00FD25F03A43AD2@ocadmail-maildb.ocad.ca>
+References: <07B55DFA38042A45A959326BE00FD25F03A43AD2@ocadmail-maildb.ocad.ca>
+Message-ID: <26C60A64-BB79-41BF-8ACC-642A974B67BE@gmail.com>
+
+Thanks for sending this out Yura.
+
+I've scheduled a couple more community meetings (Nov 21, Nov 28), where we will look to start implementing the changes as discussed in the meeting and this thread.
+
+http://wiki.fluidproject.org/display/fluid/Community+workshops
+
+Thanks
+Justin
+
+On 2012-10-31, at 4:48 PM, "Zenevich, Yura" <yzenevich at ocadu.ca> wrote:
+
+> Hi all,
+> 
+> As some of you might know we had a really nice community meeting and attempted
+> to centralize the testing framework effort done so far in multiple projects
+> (VideoPlayer, CollectionSpace).
+> 
+> Here are some of the things that came out of the meeting:
+> 
+> We established that we would probably need a "test environment" component
+> that is responsible for running synchronous and asynchronous jqUnit tests.
+> 
+> "Test environment" is also responsible for accumulating (if necessary) the
+> context for the component test (Context is probably represented as a group of
+> other components resolvable via IoC).
+> 
+> Multiplicity of these "test environment"s should be facilitated through grades.
+> For example:
+> 
+>    Basic test environment with no context would probably only need "test" and
+>    "asyncTest" methods. Then we can create a new grade based on the basic one
+>    with something specified in the context.
+> 
+> Invocation of these grades can be done in various ways. Perhaps directly;
+> perhaps through some kind of utility that is part of the testing framework
+> itself; perhaps similarly to how others do it, for example:
+> 
+> fluid.testEnv.require(
+>    ["fluid.testEnv.componentA", "fluid.testEnv.componentB.stub"], // Grades
+>    function (testEnv) {
+>    // This is just an example how you could get the exact testEnv that you
+>    // need for your test.
+>    }
+> );
+> 
+> Please lets start the conversation and please let me know if I misinterpreted
+> some of the things that we've discussed,
+> 
+> Yura
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From jessmitchell at gmail.com  Thu Nov  1 09:19:14 2012
+From: jessmitchell at gmail.com (Jess Mitchell)
+Date: Thu, 1 Nov 2012 09:19:14 -0400
+Subject: integrating accessibility throughout design
+In-Reply-To: <CAHWj0cos2Cewt_bO+ChWPf72nOkBES8EVv1C_nuioi43sSFSQw@mail.gmail.com>
+References: <CAHWj0cos2Cewt_bO+ChWPf72nOkBES8EVv1C_nuioi43sSFSQw@mail.gmail.com>
+Message-ID: <20C6DE6E-5394-43F9-A42A-545F7C8B145C@gmail.com>
+
+This site looks great Dana. I'm going to push this thread to the Fluid-work mailing list since it's a great place to toss our conversation in case anyone else from the team has something to add.
+
+From the looks of it, this site has done a really nice job aggregating all the a11y resources out there into one place. It looks to be a nice one-stop-shop.
+
+Best,
+Jess
+
+
+On Oct 31, 2012, at 6:14 PM, Dana Ayotte <dana.ayotte at gmail.com> wrote:
+
+> I came across this site and found it useful in a more general sense of how to approach accessible design. Not sure how it fits with the IDRC design handbook but at first glance it seems to be in line with the general principles...
+> http://www.uiaccess.com/accessucd/design.html
+> Dana
+> 
+
+
+From hvalles at ocadu.ca  Mon Nov 12 13:48:52 2012
+From: hvalles at ocadu.ca (Valles, Heidi)
+Date: Mon, 12 Nov 2012 18:48:52 +0000
+Subject: Video Player: large controls
+Message-ID: <09F17B12B19405438C98CBF498CB3DD7039D127B@ocadmail-maildb.ocad.ca>
+
+hi Jess and all,
+
+We're looking for a design solution to address when video player controls are made big via UI Options. When the video is small and text-size is set to be biggest, the controls no longer fit across one line, but split into two lines (see attached screen shot #1).
+
+Also, when line-height is increased, the controls, volume slider, and time information are offset within their containers (see screen shot #2).
+
+There are a few things we could do:
+
+-Implement a default video size that would support our one-line control layout, and therefore always look good "out of the box", regardless of the media's actual size. Might affect resolution/expectations, but could be over-ridden by integrators - if they force it to be too small, then they're responsible for styling it properly.
+
+-Tweak the current styles to look better when the video is small and controls are large ("look better" possibly meaning the control background would extend to include the multiple lines of controls, tweak tooltip position, prevent line-spacing from affecting controls?)
+
+-Prevent the control bar from wrapping, meaning it would possibly extend outside the width of the video player.
+
+-Something else?
+
+Thoughts welcome!
+
+best,
+heidi
+
+[cid:C9FCA60A-F784-4B4E-B225-0613406906F5 at gateway.2wire.net][cid:32C76FB9-275D-4927-B649-813C794D53B7 at gateway.2wire.net]
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20121112/ccf12cc0/attachment.html>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: screen shot 1.png
+Type: image/png
+Size: 36675 bytes
+Desc: screen shot 1.png
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20121112/ccf12cc0/attachment.png>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: screen shot 2.png
+Type: image/png
+Size: 59935 bytes
+Desc: screen shot 2.png
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20121112/ccf12cc0/attachment-0001.png>
+
+From acheetham at ocadu.ca  Mon Nov 12 14:07:37 2012
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Mon, 12 Nov 2012 19:07:37 +0000
+Subject: Media Panel in UIO
+Message-ID: <1BA381A9D7E4314EBA96AC84A779874A03B0D24A@ocadmail-maildb.ocad.ca>
+
+
+Hey, everyone,
+
+The Floe team is incorporating the Video Player into the IDI website, and the process has raised some questions we thought we'd run by the community.
+
+The Video Player adds an extra panel to UI Opions: the Media Panel. In addition to the default three (Text and Display, Layout and Navigation, Links and Buttons), the extra panel (called "Audio and Video") offers inputs for controlling captions and transcripts.
+
+To support the ability to "plug in" extra panels in UIO, the Infusion framework was modified (these modifications are now in master). As well, the Video Player code includes a customized version of the UI Fat Panel template and some "framework-y" stuff (in particular, a 'modelRelay' used for conveying the extra preferences to UIO, but generalized as "a junction between an applier bound to one model and another").
+
+We're considering the idea of folding the Media panel into UIO proper i.e. making it a part of the component out-of-the-box. It would be off by default, but integrators would be able to enable it if desired. To accomplish this, the "framework-y" stuff that's currently living in the Video Player code would likely be integrated into the Infusion framework and the Media panel template would be added to the other three templates.
+
+We're wondering what people's thoughts are on this idea. What questions do you have about it? What do you see as the pros and cons? What issues should we be considering?
+
+
+Thanks!
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+
+From jvass at ocadu.ca  Mon Nov 12 14:22:23 2012
+From: jvass at ocadu.ca (Vass, Joanna)
+Date: Mon, 12 Nov 2012 19:22:23 +0000
+Subject: Video Player: large controls
+In-Reply-To: <09F17B12B19405438C98CBF498CB3DD7039D127B@ocadmail-maildb.ocad.ca>
+References: <09F17B12B19405438C98CBF498CB3DD7039D127B@ocadmail-maildb.ocad.ca>
+Message-ID: <1EA1FBB13DDA7548842BED241CE82D6B99C286@ocadmail-maildb.ocad.ca>
+
+Hi Heidi,
+
+One solution we were talking about earlier is removing the caption and transcript buttons with small videos and large controls and changing the tooltip on the fullscreen button to say 'more options available on fullscreen'.
+
+The reason is that the video area may be too small to comfortably display captions and transcripts anyway. They could though be displayed outside of the video, but the placement may vary depending on the context the video is in. 
+
+Another option is moving the left half of the controls to a new bar on top of the video, giving them a bit more room.
+
+I'm not sure which would be ideal though. 
+
+joanna
+
+On 2012-11-12, at 1:48 PM, "Valles, Heidi" <hvalles at ocadu.ca> wrote:
+
+> hi Jess and all,
+> 
+> We're looking for a design solution to address when video player controls are made big via UI Options. When the video is small and text-size is set to be biggest, the controls no longer fit across one line, but split into two lines (see attached screen shot #1).
+> 
+> Also, when line-height is increased, the controls, volume slider, and time information are offset within their containers (see screen shot #2).
+> 
+> There are a few things we could do:
+> 
+> -Implement a default video size that would support our one-line control layout, and therefore always look good "out of the box", regardless of the media's actual size. Might affect resolution/expectations, but could be over-ridden by integrators - if they force it to be too small, then they're responsible for styling it properly.
+> 
+> -Tweak the current styles to look better when the video is small and controls are large ("look better" possibly meaning the control background would extend to include the multiple lines of controls, tweak tooltip position, prevent line-spacing from affecting controls?)
+> 
+> -Prevent the control bar from wrapping, meaning it would possibly extend outside the width of the video player.
+> 
+> -Something else?
+> 
+> Thoughts welcome!
+> 
+> best,
+> heidi
+> 
+> <screen shot 1.png><screen shot 2.png>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From jessmitchell at gmail.com  Mon Nov 12 14:25:26 2012
+From: jessmitchell at gmail.com (Jess Mitchell)
+Date: Mon, 12 Nov 2012 14:25:26 -0500
+Subject: Video Player: large controls
+In-Reply-To: <1EA1FBB13DDA7548842BED241CE82D6B99C286@ocadmail-maildb.ocad.ca>
+References: <09F17B12B19405438C98CBF498CB3DD7039D127B@ocadmail-maildb.ocad.ca>
+	<1EA1FBB13DDA7548842BED241CE82D6B99C286@ocadmail-maildb.ocad.ca>
+Message-ID: <91C2764D-D121-4902-A89D-2662E181A1E4@gmail.com>
+
+Great suggestions Joanna.
+
+I assume we don't have those two options mocked up in designs. Joanna, let's touch base tomorrow about next steps.
+
+Jess
+
+On Nov 12, 2012, at 2:22 PM, "Vass, Joanna" <jvass at ocadu.ca> wrote:
+
+> Hi Heidi,
+> 
+> One solution we were talking about earlier is removing the caption and transcript buttons with small videos and large controls and changing the tooltip on the fullscreen button to say 'more options available on fullscreen'.
+> 
+> The reason is that the video area may be too small to comfortably display captions and transcripts anyway. They could though be displayed outside of the video, but the placement may vary depending on the context the video is in. 
+> 
+> Another option is moving the left half of the controls to a new bar on top of the video, giving them a bit more room.
+> 
+> I'm not sure which would be ideal though. 
+> 
+> joanna
+> 
+> On 2012-11-12, at 1:48 PM, "Valles, Heidi" <hvalles at ocadu.ca> wrote:
+> 
+>> hi Jess and all,
+>> 
+>> We're looking for a design solution to address when video player controls are made big via UI Options. When the video is small and text-size is set to be biggest, the controls no longer fit across one line, but split into two lines (see attached screen shot #1).
+>> 
+>> Also, when line-height is increased, the controls, volume slider, and time information are offset within their containers (see screen shot #2).
+>> 
+>> There are a few things we could do:
+>> 
+>> -Implement a default video size that would support our one-line control layout, and therefore always look good "out of the box", regardless of the media's actual size. Might affect resolution/expectations, but could be over-ridden by integrators - if they force it to be too small, then they're responsible for styling it properly.
+>> 
+>> -Tweak the current styles to look better when the video is small and controls are large ("look better" possibly meaning the control background would extend to include the multiple lines of controls, tweak tooltip position, prevent line-spacing from affecting controls?)
+>> 
+>> -Prevent the control bar from wrapping, meaning it would possibly extend outside the width of the video player.
+>> 
+>> -Something else?
+>> 
+>> Thoughts welcome!
+>> 
+>> best,
+>> heidi
+>> 
+>> <screen shot 1.png><screen shot 2.png>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at fluidproject.org
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From jessmitchell at gmail.com  Mon Nov 12 14:27:35 2012
+From: jessmitchell at gmail.com (Jess Mitchell)
+Date: Mon, 12 Nov 2012 14:27:35 -0500
+Subject: Media Panel in UIO
+In-Reply-To: <1BA381A9D7E4314EBA96AC84A779874A03B0D24A@ocadmail-maildb.ocad.ca>
+References: <1BA381A9D7E4314EBA96AC84A779874A03B0D24A@ocadmail-maildb.ocad.ca>
+Message-ID: <6702D6A4-57D2-40E8-BD69-149367369F3E@gmail.com>
+
+Anastasia,
+
+This comes at a time when we're plotting the next steps for UIO, in particular the new designs. Let's make sure we're spending effort on something that will move us toward the upcoming design and development efforts.
+
+Jess
+
+
+On Nov 12, 2012, at 2:07 PM, "Cheetham, Anastasia" <acheetham at ocadu.ca> wrote:
+
+> 
+> Hey, everyone,
+> 
+> The Floe team is incorporating the Video Player into the IDI website, and the process has raised some questions we thought we'd run by the community.
+> 
+> The Video Player adds an extra panel to UI Opions: the Media Panel. In addition to the default three (Text and Display, Layout and Navigation, Links and Buttons), the extra panel (called "Audio and Video") offers inputs for controlling captions and transcripts.
+> 
+> To support the ability to "plug in" extra panels in UIO, the Infusion framework was modified (these modifications are now in master). As well, the Video Player code includes a customized version of the UI Fat Panel template and some "framework-y" stuff (in particular, a 'modelRelay' used for conveying the extra preferences to UIO, but generalized as "a junction between an applier bound to one model and another").
+> 
+> We're considering the idea of folding the Media panel into UIO proper i.e. making it a part of the component out-of-the-box. It would be off by default, but integrators would be able to enable it if desired. To accomplish this, the "framework-y" stuff that's currently living in the Video Player code would likely be integrated into the Infusion framework and the Media panel template would be added to the other three templates.
+> 
+> We're wondering what people's thoughts are on this idea. What questions do you have about it? What do you see as the pros and cons? What issues should we be considering?
+> 
+> 
+> Thanks!
+> 
+> -- 
+> Anastasia Cheetham     Inclusive Design Research Centre
+> acheetham at ocadu.ca           Inclusive Design Institute
+>                                        OCAD University
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From tonamonjo at gmail.com  Mon Nov 12 16:51:45 2012
+From: tonamonjo at gmail.com (tonamonjo)
+Date: Mon, 12 Nov 2012 22:51:45 +0100
+Subject: Video Player: large controls
+In-Reply-To: <91C2764D-D121-4902-A89D-2662E181A1E4@gmail.com>
+References: <09F17B12B19405438C98CBF498CB3DD7039D127B@ocadmail-maildb.ocad.ca>
+	<1EA1FBB13DDA7548842BED241CE82D6B99C286@ocadmail-maildb.ocad.ca>
+	<91C2764D-D121-4902-A89D-2662E181A1E4@gmail.com>
+Message-ID: <344C0512-EFE1-480E-B182-BBD2850F4522@gmail.com>
+
+Hi Joanna,
+
+I agree with Jess that both suggestions are great!
+
+There's a possible variation of the first, in which at some sizes all options (excepting Play, Volume and ?maybe? Full Screen option) could be gathered under a "+" button. When the user clicks the "+" button, a bar expands showing all the options. Do you think this could also work?
+
+Tona
+
+
+
+El 12/11/2012, a las 20:25, Jess Mitchell <jessmitchell at gmail.com> escribi?:
+
+> Great suggestions Joanna.
+> 
+> I assume we don't have those two options mocked up in designs. Joanna, let's touch base tomorrow about next steps.
+> 
+> Jess
+> 
+> On Nov 12, 2012, at 2:22 PM, "Vass, Joanna" <jvass at ocadu.ca> wrote:
+> 
+>> Hi Heidi,
+>> 
+>> One solution we were talking about earlier is removing the caption and transcript buttons with small videos and large controls and changing the tooltip on the fullscreen button to say 'more options available on fullscreen'.
+>> 
+>> The reason is that the video area may be too small to comfortably display captions and transcripts anyway. They could though be displayed outside of the video, but the placement may vary depending on the context the video is in. 
+>> 
+>> Another option is moving the left half of the controls to a new bar on top of the video, giving them a bit more room.
+>> 
+>> I'm not sure which would be ideal though. 
+>> 
+>> joanna
+>> 
+>> On 2012-11-12, at 1:48 PM, "Valles, Heidi" <hvalles at ocadu.ca> wrote:
+>> 
+>>> hi Jess and all,
+>>> 
+>>> We're looking for a design solution to address when video player controls are made big via UI Options. When the video is small and text-size is set to be biggest, the controls no longer fit across one line, but split into two lines (see attached screen shot #1).
+>>> 
+>>> Also, when line-height is increased, the controls, volume slider, and time information are offset within their containers (see screen shot #2).
+>>> 
+>>> There are a few things we could do:
+>>> 
+>>> -Implement a default video size that would support our one-line control layout, and therefore always look good "out of the box", regardless of the media's actual size. Might affect resolution/expectations, but could be over-ridden by integrators - if they force it to be too small, then they're responsible for styling it properly.
+>>> 
+>>> -Tweak the current styles to look better when the video is small and controls are large ("look better" possibly meaning the control background would extend to include the multiple lines of controls, tweak tooltip position, prevent line-spacing from affecting controls?)
+>>> 
+>>> -Prevent the control bar from wrapping, meaning it would possibly extend outside the width of the video player.
+>>> 
+>>> -Something else?
+>>> 
+>>> Thoughts welcome!
+>>> 
+>>> best,
+>>> heidi
+>>> 
+>>> <screen shot 1.png><screen shot 2.png>
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at fluidproject.org
+>>> To unsubscribe, change settings or access archives,
+>>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>> 
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at fluidproject.org
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+From dana.ayotte at gmail.com  Tue Nov 13 16:32:24 2012
+From: dana.ayotte at gmail.com (Dana Ayotte)
+Date: Tue, 13 Nov 2012 16:32:24 -0500
+Subject: CMHR kiosk concept files uploaded to Wiki
+Message-ID: <CAHWj0cpMKh4WqsSpCnVX=5z4izbrGR21i_2_HYQCFhWomHZkfg@mail.gmail.com>
+
+Hi All,
+
+Sina and I have uploaded two new files to the CMHR Kiosks dashboard -
+Preliminary Keypad Sketches (rough drawings) as well as Keypad Concepts
+(slightly cleaned-up but still rough concepts).  These concepts are based
+on initial kiosk/keypad designs presented by RAA and modified by us based
+on research into accessible keypad design.
+
+We will be selecting 3 or 4 options to develop further and to present to
+CMHR/RAA.  Will keep you posted.
+
+Any feedback is welcome!
+
+http://wiki.fluidproject.org/display/fluid/CMHR+Kiosks
+
+Thanks,
+Dana
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20121113/ac49f35d/attachment.html>
+
+From jessmitchell at gmail.com  Tue Nov 13 16:47:29 2012
+From: jessmitchell at gmail.com (Jess Mitchell)
+Date: Tue, 13 Nov 2012 16:47:29 -0500
+Subject: CMHR kiosk concept files uploaded to Wiki
+In-Reply-To: <CAHWj0cpMKh4WqsSpCnVX=5z4izbrGR21i_2_HYQCFhWomHZkfg@mail.gmail.com>
+References: <CAHWj0cpMKh4WqsSpCnVX=5z4izbrGR21i_2_HYQCFhWomHZkfg@mail.gmail.com>
+Message-ID: <A57D7DC7-9DB4-4E09-B885-74794CA7EC36@gmail.com>
+
+Very interesting stuff! Would it be useful to schedule a time to chat through these ideas?
+
+Jess
+
+
+On Nov 13, 2012, at 4:32 PM, Dana Ayotte <dana.ayotte at gmail.com> wrote:
+
+> Hi All,
+> 
+> Sina and I have uploaded two new files to the CMHR Kiosks dashboard - Preliminary Keypad Sketches (rough drawings) as well as Keypad Concepts (slightly cleaned-up but still rough concepts).  These concepts are based on initial kiosk/keypad designs presented by RAA and modified by us based on research into accessible keypad design.
+> 
+> We will be selecting 3 or 4 options to develop further and to present to CMHR/RAA.  Will keep you posted.
+> 
+> Any feedback is welcome!
+> 
+> http://wiki.fluidproject.org/display/fluid/CMHR+Kiosks
+> 
+> Thanks,
+> Dana
+> 
+> 
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From vmoulder at sfu.ca  Tue Nov 13 16:59:22 2012
+From: vmoulder at sfu.ca (Victoria Moulder)
+Date: Tue, 13 Nov 2012 13:59:22 -0800 (PST)
+Subject: CMHR kiosk concept files uploaded to Wiki
+In-Reply-To: <A57D7DC7-9DB4-4E09-B885-74794CA7EC36@gmail.com>
+Message-ID: <1865863492.57200824.1352843962638.JavaMail.root@jaguar9.sfu.ca>
+
+Hello Dana, 
+
+Very exciting to see the evolution of kiosk designs!! Please keep in touch as our research group was involved in the earlier exploration of the kiosk design [http://wiki.fluidproject.org/display/fluid/Kiosk+3D+models] - and would benefit from this research.
+
+Best, Vicki
+
+Vicki Moulder, New Media Researcher
+Interaction Design Research Centre
+Faculty of Communication, Art and Technology
+Simon Fraser University Surrey 
+250 -13450 102 Avenue
+Surrey, BC V3T 0A3 CANADA
+web: www.interactionart.org
+email: vmoulder at sfu.ca
+skype: vicki moulder
+
+----- Original Message -----
+From: Jess Mitchell <jessmitchell at gmail.com>
+To: Dana Ayotte <dana.ayotte at gmail.com>
+Cc: fluid-work at fluidproject.org
+Sent: Tue, 13 Nov 2012 13:47:29 -0800 (PST)
+Subject: Re: CMHR kiosk concept files uploaded to Wiki
+
+Very interesting stuff! Would it be useful to schedule a time to chat through these ideas?
+
+Jess
+
+
+On Nov 13, 2012, at 4:32 PM, Dana Ayotte <dana.ayotte at gmail.com> wrote:
+
+> Hi All,
+> 
+> Sina and I have uploaded two new files to the CMHR Kiosks dashboard - Preliminary Keypad Sketches (rough drawings) as well as Keypad Concepts (slightly cleaned-up but still rough concepts).  These concepts are based on initial kiosk/keypad designs presented by RAA and modified by us based on research into accessible keypad design.
+> 
+> We will be selecting 3 or 4 options to develop further and to present to CMHR/RAA.  Will keep you posted.
+> 
+> Any feedback is welcome!
+> 
+> http://wiki.fluidproject.org/display/fluid/CMHR+Kiosks
+> 
+> Thanks,
+> Dana
+> 
+> 
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at fluidproject.org
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From dana.ayotte at gmail.com  Tue Nov 13 17:46:50 2012
+From: dana.ayotte at gmail.com (Dana Ayotte)
+Date: Tue, 13 Nov 2012 17:46:50 -0500
+Subject: Fwd: CMHR kiosk concept files uploaded to Wiki
+In-Reply-To: <CAHWj0cofn65MMY-dq=gp5uYxMLfATJtezpqAL82FyZwsYAqa=A@mail.gmail.com>
+References: <CAHWj0cpMKh4WqsSpCnVX=5z4izbrGR21i_2_HYQCFhWomHZkfg@mail.gmail.com>
+	<A57D7DC7-9DB4-4E09-B885-74794CA7EC36@gmail.com>
+	<CAHWj0cofn65MMY-dq=gp5uYxMLfATJtezpqAL82FyZwsYAqa=A@mail.gmail.com>
+Message-ID: <CAHWj0coqFo29WLcCC5m1pypS0bZWYVL2AA54BS5LXPzrRwFxJA@mail.gmail.com>
+
+Sure. Sina and I were planning to meet again tomorrow afternoon to decide
+which concepts we'd like to go forward with.  We already have a pretty good
+idea but we need to flesh out the designs a bit and make some more detailed
+decisions.    Perhaps it would be good for us to meet first to discuss?  I
+think Sina gets in at 2:30 tomorrow.
+
+Dana
+
+
+
+On Tue, Nov 13, 2012 at 4:47 PM, Jess Mitchell <jessmitchell at gmail.com>wrote:
+
+> Very interesting stuff! Would it be useful to schedule a time to chat
+> through these ideas?
+>
+> Jess
+>
+>
+> On Nov 13, 2012, at 4:32 PM, Dana Ayotte <dana.ayotte at gmail.com> wrote:
+>
+> > Hi All,
+> >
+> > Sina and I have uploaded two new files to the CMHR Kiosks dashboard -
+> Preliminary Keypad Sketches (rough drawings) as well as Keypad Concepts
+> (slightly cleaned-up but still rough concepts).  These concepts are based
+> on initial kiosk/keypad designs presented by RAA and modified by us based
+> on research into accessible keypad design.
+> >
+> > We will be selecting 3 or 4 options to develop further and to present to
+> CMHR/RAA.  Will keep you posted.
+> >
+> > Any feedback is welcome!
+> >
+> > http://wiki.fluidproject.org/display/fluid/CMHR+Kiosks
+> >
+> > Thanks,
+> > Dana
+> >
+> >
+> >
+> > _______________________________________________________
+> > fluid-work mailing list - fluid-work at fluidproject.org
+> > To unsubscribe, change settings or access archives,
+> > see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20121113/2f6a5125/attachment.html>
+
+From dana.ayotte at gmail.com  Thu Nov 15 11:29:32 2012
+From: dana.ayotte at gmail.com (Dana Ayotte)
+Date: Thu, 15 Nov 2012 11:29:32 -0500
+Subject: user testing protocol and gap analysis added to CMHR Kiosks page
+Message-ID: <CAHWj0cpU=Z74Jr4FwakJG6W1jNxmBh+g9Uw0z0RGtaKkGpOZCw@mail.gmail.com>
+
+Hi All,
+
+The following pages (in progress) have been added to the CMHR kiosks page:
+
+> User Testing Protocol - Keypad (November 2012)<http://wiki.fluidproject.org/display/fluid/User+Testing+Protocol+-+Keypad+%28November+2012%29>
+> CMHR Kiosk and Keypad Gap Analysis<http://wiki.fluidproject.org/display/fluid/CMHR+Kiosk+and+Keypad+Gap+Analysis>
+
+Dana
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20121115/892a9fed/attachment.html>
+
+From colinbdclark at gmail.com  Thu Nov 15 17:33:40 2012
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Thu, 15 Nov 2012 17:33:40 -0500
+Subject: Media Panel in UIO
+In-Reply-To: <6702D6A4-57D2-40E8-BD69-149367369F3E@gmail.com>
+References: <1BA381A9D7E4314EBA96AC84A779874A03B0D24A@ocadmail-maildb.ocad.ca>
+	<6702D6A4-57D2-40E8-BD69-149367369F3E@gmail.com>
+Message-ID: <9472FD88-03F1-4BF1-8589-FC0303DDC24C@gmail.com>
+
+Hi Anastasia,
+
+I don't quite know the answer to these questions--they're good questions to ask, and I'm glad you brought them to the list.
+
+I'm of two minds about where the responsibility for the media panel belongs--whether in UIO or in the VideoPlayer or somewhere else. For the style-based transformations, UI Options ships with the UI Enhancer, which is responsible for actually doing the work of transforming the page. In the case of the Media Panel, there's nothing that we can ship, out of the box, that performs the work of displaying captions or transcripts, etc. That logic resides in the delivery platform--in this case, the Video Player component.
+
+We have planned for an architecture for UI Options where "a preference" has three key characteristics (components, if you want to think about it this way): 
+ 1. How it's rendered into the the UI Options view
+ 2. How it's data is formatted and persisted
+ 3. The actual work of actualizing the preferences
+
+We want UI Options to take a bundle of configuration, allowing anyone to register a set of components for a particular preference. Presumably, the Video Player will be able to fulfill the work of #3 in the case of the various media preferences. And presumably users will have a palette of preferences views they can choose from, along with the components that do the work.
+
+Jess' point, I think, was that we're on the cusp of a new UIO 2.0 redesign, based on the work Joanna, Nicole, and others are doing here:
+
+http://wiki.fluidproject.org/display/fluid/User+Interface+Options+design+high+fidelity%2C+C.1
+
+It's not fully clear to me yet when we should do the work to make UIO more extensible out of the box. It may need to happen very soon or it may be best to wait until the new year; I'm just not sure.
+
+Are there reasonable and non-hacky but incremental steps we could take to integrate UIO and Video Player in places like the IDI site without having the full architecture in place?
+
+What's involved, in terms of concrete work, to change the factoring of these two components?
+
+Thoughts, everyone?
+
+Colin
+
+On 2012-11-12, at 2:27 PM, Jess Mitchell wrote:
+
+> Anastasia,
+> 
+> This comes at a time when we're plotting the next steps for UIO, in particular the new designs. Let's make sure we're spending effort on something that will move us toward the upcoming design and development efforts.
+> 
+> Jess
+> 
+> 
+> On Nov 12, 2012, at 2:07 PM, "Cheetham, Anastasia" <acheetham at ocadu.ca> wrote:
+> 
+>> 
+>> Hey, everyone,
+>> 
+>> The Floe team is incorporating the Video Player into the IDI website, and the process has raised some questions we thought we'd run by the community.
+>> 
+>> The Video Player adds an extra panel to UI Opions: the Media Panel. In addition to the default three (Text and Display, Layout and Navigation, Links and Buttons), the extra panel (called "Audio and Video") offers inputs for controlling captions and transcripts.
+>> 
+>> To support the ability to "plug in" extra panels in UIO, the Infusion framework was modified (these modifications are now in master). As well, the Video Player code includes a customized version of the UI Fat Panel template and some "framework-y" stuff (in particular, a 'modelRelay' used for conveying the extra preferences to UIO, but generalized as "a junction between an applier bound to one model and another").
+>> 
+>> We're considering the idea of folding the Media panel into UIO proper i.e. making it a part of the component out-of-the-box. It would be off by default, but integrators would be able to enable it if desired. To accomplish this, the "framework-y" stuff that's currently living in the Video Player code would likely be integrated into the Infusion framework and the Media panel template would be added to the other three templates.
+>> 
+>> We're wondering what people's thoughts are on this idea. What questions do you have about it? What do you see as the pros and cons? What issues should we be considering?
+>> 
+>> 
+>> Thanks!
+>> 
+>> -- 
+>> Anastasia Cheetham     Inclusive Design Research Centre
+>> acheetham at ocadu.ca           Inclusive Design Institute
+>>                                       OCAD University
+>> 
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at fluidproject.org
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+http://fluidproject.org
+
+
+From tonamonjo at gmail.com  Fri Nov 16 05:54:25 2012
+From: tonamonjo at gmail.com (tona monjo)
+Date: Fri, 16 Nov 2012 11:54:25 +0100
+Subject: UI Options user testing protocol
+Message-ID: <CALdR=Q1BFDMrOuMV-6-m7eyHp817cCL9OwOMk5LafRN7pjm2pg@mail.gmail.com>
+
+Hi Joanna and Jess,
+* <http://tonamonjo.net/>*
+
+I've changed the order of some tasks in the UI Options user testing
+protocol (
+http://wiki.fluidproject.org/display/fluid/%28Floe%29+UI+Options+user+testing+protocol+%28September+2012%29
+).
+
+Reordered tasks are those corresponding to *Directed tasks for top/side
+panel > Advanced Features*. As you will see, the Reset to Default and back
+to customized design tasks are now first in this group (4a and 4b).
+
+Jess, Joana and I commented this yesterday, so the order of the prototype
+slides will be adapted to this change.
+
+Cheers,
+
+Tona
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20121116/445abc04/attachment.html>
+
+From tonamonjo at gmail.com  Tue Nov 20 05:13:13 2012
+From: tonamonjo at gmail.com (tona monjo)
+Date: Tue, 20 Nov 2012 11:13:13 +0100
+Subject: UIO prototype translation
+Message-ID: <CALdR=Q2DsB+Qf2rrb9WdKBXjG7ykOxc80-13gHhNWTbX9_qizg@mail.gmail.com>
+
+Hi Joanna,
+
+Just uploaded to SVN the spanish version of the UIO high-fidelity
+protototype, for user testing.
+
+Please let me know if I must adjust anything else. Thanks!
+
+Tona
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20121120/db54a8a4/attachment.html>
+
+From james.yoon at utoronto.ca  Tue Nov 20 07:50:02 2012
+From: james.yoon at utoronto.ca (James William Yoon)
+Date: Tue, 20 Nov 2012 07:50:02 -0500
+Subject: Frog's new open design toolkit
+Message-ID: <CAH8dz_0GCF2pw4=BQjjBiEqpk1ZvV+LDHzGKuiLjM05twg9+Fw@mail.gmail.com>
+
+Hi folks,
+
+Frog recently released an open "Collective Action Toolkit":
+http://www.frogdesign.com/collective-action-toolkit -- it's a nice set of
+methods to support design thinking. Complements quite nicely with IDEO's
+HCD toolkit (http://www.ideo.com/work/human-centered-design-toolkit/), and
+Fluid's own Design Handbook.
+
+James
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20121120/6d82b7ca/attachment.html>
+
+From acheetham at ocadu.ca  Tue Nov 20 10:18:27 2012
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Tue, 20 Nov 2012 15:18:27 +0000
+Subject: Video Player in OER Commons
+Message-ID: <1BA381A9D7E4314EBA96AC84A779874A03B12860@ocadmail-maildb.ocad.ca>
+
+
+We're working to incorporate the Infusion Video Player into the OER Commons authoring tool, Open Author. We're considering options for supporting the addition of captions and transcripts to videos through the authoring interface.
+
+The original designs for this interface are available on the wiki, at
+
+http://wiki.fluidproject.org/display/fluid/%28Floe%29+OER+Commons+authoring+tool+high+fidelity+mockups+%28February%29#%28Floe%29OERCommonsauthoringtoolhighfidelitymockups%28February%29-Media
+
+These designs show a link above the uploaded video labelled "add subtitle" (which turns into a menu that includes "add subtitle" when subtitles are already present). This is the starting point for what we need to implement.
+
+Requirements:
+
+- The current interface for the Video Player includes support for captions and transcripts, multiple languages for each. The video player supports references to an uploaded file or a link to an external file, so we need to provide an interface that allows authors to provide either.
+
+- We also want authors to be able to go directly to the Amara website to create new captions.
+
+- We'd like to encourage authors to remember to add captions and transcripts while their adding videos, but we also want to allow authors to come back at a later time and add captions and transcripts.
+
+
+Proposal:
+
+For adding captions/transcripts as part of the video upload process:
+Currently, once a media file is uploaded, the type of media is determined and the author is presented with a subsequent dialog that is different depending on the type of media (e.g. alt text for an image, a caption for a video, the file name for a document, etc.). One option would be to expand the video dialog to include affordances for adding captions and transcripts. This would be similar to the current media upload dialog, which supports drag and drop, file browser, and URL text entry, with the addition of an affordance for specifying the language. Once a caption or transcript is added, it would be displayed in a list in the dialog, and the affordances for adding another would remain.
+
+For adding captions/transcripts after-the-fact:
+The current "add subtitles" button/menu above the video would be the basis for this, but we would need to expand it to be the same form of media upload dialog used elsewhere, supporting drag and drop, file browser, and URL text entry.
+
+
+Questions:
+
+How should we distinguish between captions and transcripts in the two different cases?
+ dialog: Two separate steps or input fields? Or a radio button?
+ menu: Two separate button/menus above the video, one for captions, one for transcripts?
+
+Thoughs, anyone?
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+
+From tonamonjo at gmail.com  Wed Nov 21 06:32:38 2012
+From: tonamonjo at gmail.com (tona monjo)
+Date: Wed, 21 Nov 2012 12:32:38 +0100
+Subject: UIO prototype translation
+In-Reply-To: <CALdR=Q2DsB+Qf2rrb9WdKBXjG7ykOxc80-13gHhNWTbX9_qizg@mail.gmail.com>
+References: <CALdR=Q2DsB+Qf2rrb9WdKBXjG7ykOxc80-13gHhNWTbX9_qizg@mail.gmail.com>
+Message-ID: <CALdR=Q2QpSwS3OqjFnt10+1Z0YLDA+8oSXeirNPvS6ABrJS6jg@mail.gmail.com>
+
+Hi Joanna and Nicole, just left -also in SVN- the mobile mockup
+translation.
+
+Cheers!
+
+Tona
+
+
+On Tue, Nov 20, 2012 at 11:13 AM, tona monjo <tonamonjo at gmail.com> wrote:
+
+> Hi Joanna,
+>
+> Just uploaded to SVN the spanish version of the UIO high-fidelity
+> protototype, for user testing.
+>
+> Please let me know if I must adjust anything else. Thanks!
+>
+> Tona
+>
+
+
+
+-- 
+Tona Monjo
+LATENT, User Experience Design
+http://www.latent-design.com
+T (+34) 654 402 387
+Skype: tona.monjo
+Twitter: tona_monjo
+Blog: *http://tonamonjo.net/*
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20121121/42984b66/attachment.html>
+
+From acheetham at ocadu.ca  Thu Nov 22 11:16:14 2012
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Thu, 22 Nov 2012 16:16:14 +0000
+Subject: Video Player in OER Commons
+In-Reply-To: <1BA381A9D7E4314EBA96AC84A779874A03B12860@ocadmail-maildb.ocad.ca>
+References: <1BA381A9D7E4314EBA96AC84A779874A03B12860@ocadmail-maildb.ocad.ca>
+Message-ID: <1BA381A9D7E4314EBA96AC84A779874A03B148A6@ocadmail-maildb.ocad.ca>
+
+
+I just had a conversation with Joanna and Nicole about integrating the Video Player into OER Commons. I'd like to summarize that discussion here for others to comment on (and to make sure I understood their suggestions).
+
+
+The designers made several suggestions:
+
+1) On initial specification of a video, the 'wizard-like' dialog will add a step at the end for specifying captions for the video. The step should allow users to upload caption files and specify their languages, or redirect to the Amara website to create new captions. (By default, caption files will automatically also be used for transcripts.)
+
+2) Once the video is embedded in the document, the existing caption menu should include two options:
+   a) "create new caption" which would redirect to the Amara website
+   b) "upload captions" which would bring up a dialog allowing authors to upload caption files and specify their languages
+
+3) There should also be an "add captions" widget visible above the video that provides basically the same content as the Video Players captions menu: A list of existing captions and the two options, "create new caption" and "upload captions."
+
+Nicole is going to work on designs for the caption upload dialog.
+
+Joanna and Nicole, did I get this right?
+
+Does anyone else have any thoughts on these suggestions?
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+
+From tonamonjo at gmail.com  Mon Nov 26 11:20:41 2012
+From: tonamonjo at gmail.com (tona monjo)
+Date: Mon, 26 Nov 2012 17:20:41 +0100
+Subject: User States & Contexts
+Message-ID: <CALdR=Q3knL0sH9STj5mUk5DVTmg4r8pZAZOFxPEv5=-pKbAXGw@mail.gmail.com>
+
+Hi Jess,
+
+As we commented last week, I've been working on User States & Contexts,
+specially on its visual representation, trying to transform it into what
+could become a powerful tool in requirement analysis and design.
+
+As you will see, the goal in the last page is to have a representation able
+to communicate all requirements for a given case (or an application), so it
+could work as a map of needs for a design.
+
+Sure it can be greatly improved! Please let me know you thoughts.
+
+Have a nice week!
+
+Tona
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20121126/3bdf5860/attachment-0001.html>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: User States & Context_diagram.pdf
+Type: application/pdf
+Size: 1205580 bytes
+Desc: not available
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20121126/3bdf5860/attachment-0001.pdf>
+
+From dana.ayotte at gmail.com  Tue Nov 27 13:14:50 2012
+From: dana.ayotte at gmail.com (Dana Ayotte)
+Date: Tue, 27 Nov 2012 13:14:50 -0500
+Subject: pages added to CMHR Kiosks wiki
+Message-ID: <CAHWj0crYVs-57bNqB4t-tUzi5VAsGsDLPgecQwCP2wkC-KmUVQ@mail.gmail.com>
+
+Hi All,
+
+The following pages (in progress) have been added to the CMHR kiosks page:
+
+> Keypad Concepts (Final 3)<http://wiki.fluidproject.org/display/fluid/Keypad+Concepts+%28Final+3%29>
+> Wrist support concepts<http://wiki.fluidproject.org/display/fluid/Wrist+support+concepts>
+> Keypad Design Motivation<http://wiki.fluidproject.org/display/fluid/Keypad+Design+Motivation>
+
+The Keypad Concepts (Final 3) show our down-selected concepts which we will
+propose to the CMHR/RAA.  Based on their feedback we may modify these
+designs and then plan to do some user testing on them
+
+The Keypad Design Motivation page will be delivered to them as well in
+order to communicate the reasoning behind our designs.
+
+Sina is working on sketching up two more wrist support concepts that we've
+developed - he will add these to the Wrist Support Concepts page today or
+tomorrow.
+
+Your feedback is welcome!
+
+Dana
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20121127/40247229/attachment.html>
+
+From jessmitchell at gmail.com  Wed Nov 28 10:57:06 2012
+From: jessmitchell at gmail.com (Jess Mitchell)
+Date: Wed, 28 Nov 2012 10:57:06 -0500
+Subject: User States & Contexts
+In-Reply-To: <CALdR=Q3knL0sH9STj5mUk5DVTmg4r8pZAZOFxPEv5=-pKbAXGw@mail.gmail.com>
+References: <CALdR=Q3knL0sH9STj5mUk5DVTmg4r8pZAZOFxPEv5=-pKbAXGw@mail.gmail.com>
+Message-ID: <93DBC8F0-336C-417F-B6AB-2947545CEB91@gmail.com>
+
+Tona this looks great.
+
+I wonder if there is more that we could do to clarify confusing areas like the dexterity section. It feels to me that some of the points might be related as sub-points if that makes sense. I think we probably are also at a place where we need to think about how to get this out to a pretty broad community to get a lot of feedback -- what do you think?
+
+Best,
+Jess
+
+
+On Nov 26, 2012, at 11:20 AM, tona monjo <tonamonjo at gmail.com> wrote:
+
+> Hi Jess, 
+> 
+> As we commented last week, I've been working on User States & Contexts, specially on its visual representation, trying to transform it into what could become a powerful tool in requirement analysis and design. 
+> 
+> As you will see, the goal in the last page is to have a representation able to communicate all requirements for a given case (or an application), so it could work as a map of needs for a design.
+> 
+> Sure it can be greatly improved! Please let me know you thoughts.
+> 
+> Have a nice week!
+> 
+> Tona
+> <User States & Context_diagram.pdf>
+
+
+From jtreviranus at faculty.ocadu.ca  Wed Nov 28 11:11:40 2012
+From: jtreviranus at faculty.ocadu.ca (Treviranus, Jutta (Academic))
+Date: Wed, 28 Nov 2012 16:11:40 +0000
+Subject: User States & Contexts
+In-Reply-To: <93DBC8F0-336C-417F-B6AB-2947545CEB91@gmail.com>
+References: <CALdR=Q3knL0sH9STj5mUk5DVTmg4r8pZAZOFxPEv5=-pKbAXGw@mail.gmail.com>,
+	<93DBC8F0-336C-417F-B6AB-2947545CEB91@gmail.com>
+Message-ID: <CF365009122AF4408918106449B2998703FC0D5B@ocadmail-maildb.ocad.ca>
+
+This is looking much better. 
+
+There are a number of confusing things. 
+For the three rings of the circle, in the dexterity wedge, modifications would come before replacements/alternatives. Modifications are less extreme than completely replacing things. I'm actually wondering why we have these three stages and about the placement of some of these things in all the wedges. 
+
+I'm going to work on this when on the plane on Saturday.
+
+I'm meeting with Vic on December 5th and want to have this in fairly good shape.
+
+thanks
+Jutta
+
+
+
+________________________________________
+From: fluid-work-bounces at fluidproject.org [fluid-work-bounces at fluidproject.org] on behalf of Jess Mitchell [jessmitchell at gmail.com]
+Sent: Wednesday, November 28, 2012 10:57 AM
+To: tona monjo
+Cc: fluid-work List
+Subject: Re: User States & Contexts
+
+Tona this looks great.
+
+I wonder if there is more that we could do to clarify confusing areas like the dexterity section. It feels to me that some of the points might be related as sub-points if that makes sense. I think we probably are also at a place where we need to think about how to get this out to a pretty broad community to get a lot of feedback -- what do you think?
+
+Best,
+Jess
+
+
+On Nov 26, 2012, at 11:20 AM, tona monjo <tonamonjo at gmail.com> wrote:
+
+> Hi Jess,
+>
+> As we commented last week, I've been working on User States & Contexts, specially on its visual representation, trying to transform it into what could become a powerful tool in requirement analysis and design.
+>
+> As you will see, the goal in the last page is to have a representation able to communicate all requirements for a given case (or an application), so it could work as a map of needs for a design.
+>
+> Sure it can be greatly improved! Please let me know you thoughts.
+>
+> Have a nice week!
+>
+> Tona
+> <User States & Context_diagram.pdf>
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at fluidproject.org
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+From tonamonjo at gmail.com  Wed Nov 28 11:59:35 2012
+From: tonamonjo at gmail.com (tona monjo)
+Date: Wed, 28 Nov 2012 17:59:35 +0100
+Subject: User States & Contexts
+In-Reply-To: <CF365009122AF4408918106449B2998703FC0D5B@ocadmail-maildb.ocad.ca>
+References: <CALdR=Q3knL0sH9STj5mUk5DVTmg4r8pZAZOFxPEv5=-pKbAXGw@mail.gmail.com>
+	<93DBC8F0-336C-417F-B6AB-2947545CEB91@gmail.com>
+	<CF365009122AF4408918106449B2998703FC0D5B@ocadmail-maildb.ocad.ca>
+Message-ID: <CALdR=Q1garXV_+UUYzFH=yQCeCs-YGNRKxbKO1YidT8Mfk5U4A@mail.gmail.com>
+
+Thanks for your feedback!  I will change the location of the items in the
+dexterity wedge, and also will think on a solution to display a clear
+hierarchy between different levels of points.
+
+Please let me know any other thoughts around this. Thanks!
+
+Tona
+El 28/11/2012 17:11, "Treviranus, Jutta (Academic)" <
+jtreviranus at faculty.ocadu.ca> escribi?:
+
+> This is looking much better.
+>
+> There are a number of confusing things.
+> For the three rings of the circle, in the dexterity wedge, modifications
+> would come before replacements/alternatives. Modifications are less extreme
+> than completely replacing things. I'm actually wondering why we have these
+> three stages and about the placement of some of these things in all the
+> wedges.
+>
+> I'm going to work on this when on the plane on Saturday.
+>
+> I'm meeting with Vic on December 5th and want to have this in fairly good
+> shape.
+>
+> thanks
+> Jutta
+>
+>
+>
+> ________________________________________
+> From: fluid-work-bounces at fluidproject.org [
+> fluid-work-bounces at fluidproject.org] on behalf of Jess Mitchell [
+> jessmitchell at gmail.com]
+> Sent: Wednesday, November 28, 2012 10:57 AM
+> To: tona monjo
+> Cc: fluid-work List
+> Subject: Re: User States & Contexts
+>
+> Tona this looks great.
+>
+> I wonder if there is more that we could do to clarify confusing areas like
+> the dexterity section. It feels to me that some of the points might be
+> related as sub-points if that makes sense. I think we probably are also at
+> a place where we need to think about how to get this out to a pretty broad
+> community to get a lot of feedback -- what do you think?
+>
+> Best,
+> Jess
+>
+>
+> On Nov 26, 2012, at 11:20 AM, tona monjo <tonamonjo at gmail.com> wrote:
+>
+> > Hi Jess,
+> >
+> > As we commented last week, I've been working on User States & Contexts,
+> specially on its visual representation, trying to transform it into what
+> could become a powerful tool in requirement analysis and design.
+> >
+> > As you will see, the goal in the last page is to have a representation
+> able to communicate all requirements for a given case (or an application),
+> so it could work as a map of needs for a design.
+> >
+> > Sure it can be greatly improved! Please let me know you thoughts.
+> >
+> > Have a nice week!
+> >
+> > Tona
+> > <User States & Context_diagram.pdf>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20121128/abb862d6/attachment.html>
+
+From jvass at ocadu.ca  Wed Nov 28 12:34:12 2012
+From: jvass at ocadu.ca (Vass, Joanna)
+Date: Wed, 28 Nov 2012 17:34:12 +0000
+Subject: Looking for user testing participants
+Message-ID: <1EA1FBB13DDA7548842BED241CE82D6B9AB733@ocadmail-maildb.ocad.ca>
+
+
+Hi everyone, 
+
+The design team is starting usability testing on a prototype indented to help tweak and customize web experiences. We are looking for users that could volunteer an hour of their time to help us improve the prototype. Please let me know if you're interested and I could provide you with more details.
+
+Thank you,
+Joanna
+
+From nb10rm at student.ocadu.ca  Wed Nov 28 13:09:39 2012
+From: nb10rm at student.ocadu.ca (Nicole Joanna Bryczkowski)
+Date: Wed, 28 Nov 2012 13:09:39 -0500
+Subject: Video Player in OER Commons
+Message-ID: <CACJuYVfdYW46+Hhx-1bqrELgbd2DPdF2Ce1vcwsREixbBwTnKA@mail.gmail.com>
+
+Hi Everyone,
+
+As discussed last week concerning the captions for OER Commons, we
+suggested: "On initial specification of a video, the 'wizard-like' dialog
+will add a step at the end for specifying captions for the video. The step
+should allow users to upload caption files and specify their languages, or
+redirect to the Amara website to create new captions. (By default, caption
+files will automatically also be used for transcripts."
+
+The designs can be found on the bottom of the page here:
+http://wiki.fluidproject.org/display/fluid/%28Floe%29+OER+Commons+authoring+tool+high+fidelity+mockups+%28February%29
+
+The user is able to upload multiple files at a time, make corrections if
+they accidentally selected the wrong language, delete uploaded files if
+they wish, and move past the dialog as long as a language has been
+specified for each upload. If they would like to create captions, they may
+select the link beside "Uploaded Captions," which would then direct then to
+Amara.
+
+Best,
+Nicole
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20121128/ff681ec8/attachment.html>
+
+From tonamonjo at gmail.com  Thu Nov 29 07:32:38 2012
+From: tonamonjo at gmail.com (tona monjo)
+Date: Thu, 29 Nov 2012 13:32:38 +0100
+Subject: User States & Contexts
+In-Reply-To: <CALdR=Q1garXV_+UUYzFH=yQCeCs-YGNRKxbKO1YidT8Mfk5U4A@mail.gmail.com>
+References: <CALdR=Q3knL0sH9STj5mUk5DVTmg4r8pZAZOFxPEv5=-pKbAXGw@mail.gmail.com>
+	<93DBC8F0-336C-417F-B6AB-2947545CEB91@gmail.com>
+	<CF365009122AF4408918106449B2998703FC0D5B@ocadmail-maildb.ocad.ca>
+	<CALdR=Q1garXV_+UUYzFH=yQCeCs-YGNRKxbKO1YidT8Mfk5U4A@mail.gmail.com>
+Message-ID: <CALdR=Q1xktp0pgJL4Dba_MT-fQ=nrrUi_kJR7-DTwW1O_SOY=A@mail.gmail.com>
+
+Hi all,
+
+I send you a new version of User States & Contexts diagram, with the
+modifications commented. For the dexterity wedge, I'm not sure if I've
+correctly placed the subpoints. Please let me know if anything must be
+fixed.
+
+Thanks!
+
+Tona
+
+
+
+
+On Wed, Nov 28, 2012 at 5:59 PM, tona monjo <tonamonjo at gmail.com> wrote:
+
+> Thanks for your feedback!  I will change the location of the items in the
+> dexterity wedge, and also will think on a solution to display a clear
+> hierarchy between different levels of points.
+>
+> Please let me know any other thoughts around this. Thanks!
+>
+> Tona
+> El 28/11/2012 17:11, "Treviranus, Jutta (Academic)" <
+> jtreviranus at faculty.ocadu.ca> escribi?:
+>
+> This is looking much better.
+>>
+>> There are a number of confusing things.
+>> For the three rings of the circle, in the dexterity wedge, modifications
+>> would come before replacements/alternatives. Modifications are less extreme
+>> than completely replacing things. I'm actually wondering why we have these
+>> three stages and about the placement of some of these things in all the
+>> wedges.
+>>
+>> I'm going to work on this when on the plane on Saturday.
+>>
+>> I'm meeting with Vic on December 5th and want to have this in fairly good
+>> shape.
+>>
+>> thanks
+>> Jutta
+>>
+>>
+>>
+>> ________________________________________
+>> From: fluid-work-bounces at fluidproject.org [
+>> fluid-work-bounces at fluidproject.org] on behalf of Jess Mitchell [
+>> jessmitchell at gmail.com]
+>> Sent: Wednesday, November 28, 2012 10:57 AM
+>> To: tona monjo
+>> Cc: fluid-work List
+>> Subject: Re: User States & Contexts
+>>
+>> Tona this looks great.
+>>
+>> I wonder if there is more that we could do to clarify confusing areas
+>> like the dexterity section. It feels to me that some of the points might be
+>> related as sub-points if that makes sense. I think we probably are also at
+>> a place where we need to think about how to get this out to a pretty broad
+>> community to get a lot of feedback -- what do you think?
+>>
+>> Best,
+>> Jess
+>>
+>>
+>> On Nov 26, 2012, at 11:20 AM, tona monjo <tonamonjo at gmail.com> wrote:
+>>
+>> > Hi Jess,
+>> >
+>> > As we commented last week, I've been working on User States & Contexts,
+>> specially on its visual representation, trying to transform it into what
+>> could become a powerful tool in requirement analysis and design.
+>> >
+>> > As you will see, the goal in the last page is to have a representation
+>> able to communicate all requirements for a given case (or an application),
+>> so it could work as a map of needs for a design.
+>> >
+>> > Sure it can be greatly improved! Please let me know you thoughts.
+>> >
+>> > Have a nice week!
+>> >
+>> > Tona
+>> > <User States & Context_diagram.pdf>
+>>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at fluidproject.org
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>
+>
+
+
+-- 
+Tona Monjo
+LATENT, User Experience Design
+http://www.latent-design.com
+T (+34) 654 402 387
+Skype: tona.monjo
+Twitter: tona_monjo
+Blog: *http://tonamonjo.net/*
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20121129/0fba28b7/attachment-0001.html>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: User States & Context_diagram.pdf
+Type: application/pdf
+Size: 1244302 bytes
+Desc: not available
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20121129/0fba28b7/attachment-0001.pdf>
+
+From dana.ayotte at gmail.com  Thu Nov 29 18:17:14 2012
+From: dana.ayotte at gmail.com (Dana Ayotte)
+Date: Thu, 29 Nov 2012 18:17:14 -0500
+Subject: CMHR kiosk keypad design proposal
+Message-ID: <CAHWj0cqg7+w9kMhH3Ap1yBx=-59=CBbmjmT2g3UoO1KJ-MMz2Q@mail.gmail.com>
+
+Hi All,
+
+We have put together a "package" of 3 documents which we will send to the
+CMHR and RAA for review.  Before we do that we would love to receive any
+feedback you might have on the designs and/or on our documentation.
+
+http://wiki.fluidproject.org/display/fluid/Keypad+Design+Motivation
+http://wiki.fluidproject.org/display/fluid/Keypad+Concepts+%28Final+3%29
+http://wiki.fluidproject.org/display/fluid/Wrist+support+concepts
+
+Thanks!
+Dana
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20121129/1a5ccd4e/attachment.html>
+
+From jessmitchell at gmail.com  Fri Nov 30 16:45:35 2012
+From: jessmitchell at gmail.com (Jess Mitchell)
+Date: Fri, 30 Nov 2012 16:45:35 -0500
+Subject: CMHR kiosk keypad design proposal
+In-Reply-To: <CAHWj0cqg7+w9kMhH3Ap1yBx=-59=CBbmjmT2g3UoO1KJ-MMz2Q@mail.gmail.com>
+References: <CAHWj0cqg7+w9kMhH3Ap1yBx=-59=CBbmjmT2g3UoO1KJ-MMz2Q@mail.gmail.com>
+Message-ID: <3660807F-4653-4807-82C0-4DDA279335DF@gmail.com>
+
+Hey Dana,
+
+These docs look really good. I imagine we'll want to split out the user testing piece from the narrative. And I'm still poking at the narrative, wondering if there's a way we can organize the feedback a little differently. I'll look at it more since it isn't jumping out at me. We can talk more about it next week.
+
+Best,
+Jess
+
+
+On Nov 29, 2012, at 6:17 PM, Dana Ayotte <dana.ayotte at gmail.com> wrote:
+
+> Hi All,
+> 
+> We have put together a "package" of 3 documents which we will send to the CMHR and RAA for review.  Before we do that we would love to receive any feedback you might have on the designs and/or on our documentation.
+> 
+> http://wiki.fluidproject.org/display/fluid/Keypad+Design+Motivation
+> http://wiki.fluidproject.org/display/fluid/Keypad+Concepts+%28Final+3%29
+> http://wiki.fluidproject.org/display/fluid/Wrist+support+concepts
+> 
+> Thanks!
+> Dana
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From tonamonjo at gmail.com  Mon Nov 19 09:17:42 2012
+From: tonamonjo at gmail.com (tona monjo)
+Date: Mon, 19 Nov 2012 15:17:42 +0100
+Subject: Video player at UIO large sizes
+Message-ID: <CALdR=Q0kNxTaCofh_Mrrz53beoO1FrU+Q9f_RSTZ4JPi6+mgtg@mail.gmail.com>
+
+Hi Joanna and Jess,
+
+I've been thinking about the video player at large sizes, specifically
+about the options location and its availability. I sketched some ideas that
+I wonder if can help (please forgive the graphic aspect, I've worked only
+on the functional side). You will find anotations in red, at the bottom of
+each page.
+
+All thoughts will be welcome! Thanks,
+
+Tona
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20121119/30e49c4e/attachment-0001.html>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: Floe video player_large sizes.pdf
+Type: application/pdf
+Size: 4747286 bytes
+Desc: not available
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20121119/30e49c4e/attachment-0001.pdf>
+

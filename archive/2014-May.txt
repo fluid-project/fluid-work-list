@@ -1,0 +1,2254 @@
+From cclark at ocadu.ca  Thu May  1 09:46:21 2014
+From: cclark at ocadu.ca (Clark, Colin)
+Date: Thu, 1 May 2014 13:46:21 +0000
+Subject: SWFUpload XSS vulnerability
+Message-ID: <CC8ECEBC-7D13-47CF-A2BC-F222E2DE514A@ocadu.ca>
+
+Hi everyone,
+
+I have discovered that SWFUpload, the Flash-based backend that we use for the Uploader on legacy (i.e. old Internet Explorer) browsers, has an unpatched cross-site scripting vulnerability. I?ve filed a JIRA ticket about this issue here:
+
+http://issues.fluidproject.org/browse/FLUID-5354
+
+SWFUpload has, sadly, always represented some of the worst and most brittle code we?ve encountered. Replacing it is costly, and time are changing. Our plan for post-1.5 has been to drop support for legacy (i.e. non latest version) browsers. This would have involved removing Flash support in the Uploader anyway.
+
+Given the severity of this issue, I am proposing that we go ahead and drop Flash support from the Uploader in the Infusion 1.5 release. On legacy browsers such as IE 8 and 9, the simple file uploader will be delivered instead. Modern browsers will get the feature-rich HTML5 version.
+
+Colin
+
+---
+Colin Clark
+Lead Software Architect,
+Inclusive Design Research Centre, OCAD University
+http://inclusivedesign.ca
+
+
+From obara.justin at gmail.com  Thu May  1 09:51:04 2014
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 1 May 2014 09:51:04 -0400
+Subject: SWFUpload XSS vulnerability
+In-Reply-To: <CC8ECEBC-7D13-47CF-A2BC-F222E2DE514A@ocadu.ca>
+References: <CC8ECEBC-7D13-47CF-A2BC-F222E2DE514A@ocadu.ca>
+Message-ID: <CD7B33AB-1F50-459C-A951-D412EA97BAFC@gmail.com>
+
+While I'd like to maintain backwards compatibility in a point release, I feel that the security of our users takes precedence. We should make sure to add a note to the release notes for Infusion 1.5 about why Flash support for the uploader was removed.
+
++1
+
+Justin
+
+On May 1, 2014, at 9:46 AM, Clark, Colin <cclark at ocadu.ca> wrote:
+
+> Hi everyone,
+> 
+> I have discovered that SWFUpload, the Flash-based backend that we use for the Uploader on legacy (i.e. old Internet Explorer) browsers, has an unpatched cross-site scripting vulnerability. I?ve filed a JIRA ticket about this issue here:
+> 
+> http://issues.fluidproject.org/browse/FLUID-5354
+> 
+> SWFUpload has, sadly, always represented some of the worst and most brittle code we?ve encountered. Replacing it is costly, and time are changing. Our plan for post-1.5 has been to drop support for legacy (i.e. non latest version) browsers. This would have involved removing Flash support in the Uploader anyway.
+> 
+> Given the severity of this issue, I am proposing that we go ahead and drop Flash support from the Uploader in the Infusion 1.5 release. On legacy browsers such as IE 8 and 9, the simple file uploader will be delivered instead. Modern browsers will get the feature-rich HTML5 version.
+> 
+> Colin
+> 
+> ---
+> Colin Clark
+> Lead Software Architect,
+> Inclusive Design Research Centre, OCAD University
+> http://inclusivedesign.ca
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From jhung at ocadu.ca  Mon May  5 14:13:11 2014
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Mon, 5 May 2014 14:13:11 -0400
+Subject: CSS Framework - Wrap up
+In-Reply-To: <CAM7qu_FrhFzsd0KdUsV0fpbDZgT4VuG4L1NKwHdn-atq8mx9Ag@mail.gmail.com>
+References: <CAM7qu_FrhFzsd0KdUsV0fpbDZgT4VuG4L1NKwHdn-atq8mx9Ag@mail.gmail.com>
+Message-ID: <CAM7qu_EXnPtEonqUUt1ghZMHCZ1bnaU-k9MWACx8eg2t-OXa3A@mail.gmail.com>
+
+Hi everyone,
+
+I have summarized the recommendation for CSS frameworks here:
+http://wiki.fluidproject.org/display/fluid/Fluid+Project+Recommendation+for+Use+of+CSS+Frameworks
+
+Please take a look and feel free to comment.
+
+- Jon.
+
+
+On Wed, Apr 23, 2014 at 11:26 AM, Jonathan Hung <jhung at ocadu.ca> wrote:
+
+> Hi everyone,
+>
+> I'm just trying to wrap up the discussion about the CSS framework
+> recommendation for Infusion.
+>
+> To summarize the following is the updated recommendation based on earlier
+> discussions:
+>
+> - CSS framework is not recommended for Fluid components at this time
+> primarily due to the lack of custom name spacing. Without proper name
+> spacing, there is a chance that there will be classname collisions which
+> will make it difficult to integrate Fluid components.
+>
+> - CSS framework is fine to be used for websites, demos, and other
+> integration / non-component scenarios.
+>
+> - Zurb Foundation is the suggested framework to be used.
+>
+> - Continue using default styles in Fluid components and leave it to the
+> integrator to customize with their own CSS framework if they choose to.
+>
+> - There may be an opportunity to add new features to Learner Preferences
+> that can transform CSS framework components (like navigation bars and
+> button links). Further discussion is encouraged.
+>
+> - We will not create contrast themes for CSS frameworks. Creating a theme
+> is non-trivial (lots of values to adapt) and s high maintenance (each major
+> or minor release will need to be tested - occurs roughly once a month).
+>
+> - Contrast theme generation using a CSS pre-processor to be investigated.
+> Possible pre-processors include: Less, SASS, and Stylus. This will be a
+> separate discussion.
+>
+> For additional details, please refer to this document on the Fluid wiki:
+>
+> http://wiki.fluidproject.org/display/fluid/Fluid+Project+Support+for+CSS+Frameworks
+>
+>
+> We have already adopted some of these recommendations internally (i.e for
+> the FLOE Metadata Authoring demo<http://metadata.floeproject.org/demos/html/index.html>),
+> and we would like to formalize this going forward.
+>
+> Please chime in.
+>
+> - Jon.
+>
+> --
+>
+> *JONATHAN HUNG*
+>
+> INCLUSIVE DESIGNER, IDRC
+>
+>
+>
+> *T:* 416 977 6000 x3951
+>
+> *F:* 416 977 9844
+>
+> *E:* jhung at ocadu.ca
+>
+>
+>
+> *OCAD UNIVERSITY*
+>
+> Inclusive Design Research Centre
+>
+> 205 Richmond Street W, Toronto, ON, M5V 1V3
+>
+>
+>
+> www.ocadu.ca
+>
+> www.idrc.ocad.ca
+>
+
+
+
+-- 
+
+*JONATHAN HUNG*
+
+INCLUSIVE DESIGNER, IDRC
+
+
+
+*T:* 416 977 6000 x3951
+
+*F:* 416 977 9844
+
+*E:* jhung at ocadu.ca
+
+
+
+*OCAD UNIVERSITY*
+
+Inclusive Design Research Centre
+
+205 Richmond Street W, Toronto, ON, M5V 1V3
+
+
+
+www.ocadu.ca
+
+www.idrc.ocad.ca
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140505/b2416811/attachment.html>
+
+From sbates at ocadu.ca  Mon May  5 15:44:25 2014
+From: sbates at ocadu.ca (Bates, Simon)
+Date: Mon, 5 May 2014 19:44:25 +0000
+Subject: Infusion Documentation Conventions
+Message-ID: <30439F1C517CDB4D9D6993D3504E1B08507E57D9@ocadmail-maildb.ocad.ca>
+
+Hi all,
+
+Antranig, Anastasia, Justin, and myself met this afternoon regarding our work on the Infusion 1.5 documentation [http://wiki.fluidproject.org/display/fluid/Infusion+Documentation+Plan]. During our discussions a couple of topics came up that I wanted to share:
+
+* what dialect of Markdown should we use?
+    * we are thinking that we will start with GitHub Flavored Markdown (GFM) https://help.github.com/articles/github-flavored-markdown
+* what naming convention should we use for files?
+    * we will use UpperCamelCase.md
+
+We are thinking that it is reasonable to start with GitHub Flavored Markdown as GitHub is our initial target hosting environment. In practice, this will be the implementation that we use.
+
+In the longer term, GFM seems reasonably widely supported in other use cases also. For example, there is a JavaScript Markdown processor called "marked" that supports GFM [https://github.com/chjj/marked]. And there's a marked plugin for DocPad.
+
+Simon
+
+From sbates at ocadu.ca  Thu May  8 07:53:20 2014
+From: sbates at ocadu.ca (Bates, Simon)
+Date: Thu, 8 May 2014 11:53:20 +0000
+Subject: Grunt config for infusion-docs
+Message-ID: <30439F1C517CDB4D9D6993D3504E1B08507E69D5@ocadmail-maildb.ocad.ca>
+
+This morning I created a Grunt config for infusion-docs to build the docs locally:
+
+https://github.com/simonbates/infusion-docs/tree/FLUID-5365
+
+It uses grunt-markdown which in turn uses marked.
+
+The config processes all *.md files in the top level and writes HTML files to an html/ directory.
+
+There will be an issue with local links -- we are currently targeting reading on GitHub and as such our link destinations are the *.md files. With this build config, those links won't work. Let's continue with using the *.md links for now while we figure out our deployment strategy.
+
+Simon
+
+From acheetham at ocadu.ca  Thu May  8 10:36:33 2014
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Thu, 8 May 2014 14:36:33 +0000
+Subject: Infusion 1.5 docs: Upgrade tutorials?
+Message-ID: <B9EB2155-D9E3-4219-A496-774E04DE7792@ocadu.ca>
+
+
+Yesterday's docs sprint prompted me to think about whether or not we need any upgrade tutorials for this release: Instructions for people upgrading from 1.4 to 1.5, in cases where the APIs have changed. With respect to the components, most of our changes have maintained backward compatibility, but there are exceptions.
+
+As a quick-and-dirty test, I hacked together the latest master with the 1.4 versions of the demos, to get an idea of what would happen if an integrator using the components simply dumped in version 1.5 without changing their code. The results are summarized here:
+
+    http://wiki.fluidproject.org/display/fluid/API+Changes+Since+1.4
+
+(The bottom of this page ? the Notes section ? was started last fall, and is likely incomplete.)
+
+Three issues appear:
+
+1) Duplicate instances of Inline Edit with TinyMCE don't work.
+2) The Pager demo is not working (haven't yet established exactly why).
+3) UIOptions doesn't work.
+
+My question is: Should we create "Upgrading to 1.5" tutorials before we release 1.5?
+
+Personally, I think we need such documentation for UIO at the very least. I'm not sure about the others.
+
+What do people think?
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+
+From obara.justin at gmail.com  Thu May  8 13:48:35 2014
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 8 May 2014 13:48:35 -0400
+Subject: Infusion 1.5 docs: Upgrade tutorials?
+In-Reply-To: <B9EB2155-D9E3-4219-A496-774E04DE7792@ocadu.ca>
+References: <B9EB2155-D9E3-4219-A496-774E04DE7792@ocadu.ca>
+Message-ID: <B05BA984-BED2-450B-A648-AC63129CFD9F@gmail.com>
+
+I agree that we should try to get those upgrade docs written, at the very least for UIO.
+
+Thanks
+Justin
+On May 8, 2014, at 10:36 AM, Cheetham, Anastasia <acheetham at ocadu.ca> wrote:
+
+> 
+> Yesterday's docs sprint prompted me to think about whether or not we need any upgrade tutorials for this release: Instructions for people upgrading from 1.4 to 1.5, in cases where the APIs have changed. With respect to the components, most of our changes have maintained backward compatibility, but there are exceptions.
+> 
+> As a quick-and-dirty test, I hacked together the latest master with the 1.4 versions of the demos, to get an idea of what would happen if an integrator using the components simply dumped in version 1.5 without changing their code. The results are summarized here:
+> 
+>    http://wiki.fluidproject.org/display/fluid/API+Changes+Since+1.4
+> 
+> (The bottom of this page ? the Notes section ? was started last fall, and is likely incomplete.)
+> 
+> Three issues appear:
+> 
+> 1) Duplicate instances of Inline Edit with TinyMCE don't work.
+> 2) The Pager demo is not working (haven't yet established exactly why).
+> 3) UIOptions doesn't work.
+> 
+> My question is: Should we create "Upgrading to 1.5" tutorials before we release 1.5?
+> 
+> Personally, I think we need such documentation for UIO at the very least. I'm not sure about the others.
+> 
+> What do people think?
+> 
+> -- 
+> Anastasia Cheetham     Inclusive Design Research Centre
+> acheetham at ocadu.ca           Inclusive Design Institute
+>                                        OCAD University
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From tony at raisingthefloor.org  Fri May  9 08:11:05 2014
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Fri, 9 May 2014 14:11:05 +0200
+Subject: Question about jqUnit for non-kettle apps...
+Message-ID: <CAE9TW9CCrGBAOnvnVWaD5QHZRqCKMGy9CErq1zdnyc4_1OQkZg@mail.gmail.com>
+
+Hi, All:
+
+I am working on writing tests for things other than Kettle, such as express
+and couchdb.  I have been using the following URLs as my starting template:
+
+https://github.com/GPII/universal/blob/master/tests/all-tests.js
+https://github.com/GPII/universal/blob/master/tests/DevelopmentTests.js
+
+After a quick tour from Antranig, I managed to get to the point where I
+could run a sanity check (1=1) test, but in doing so I noticed that there
+are a quite a few apparent unstated assumptions.  You must have certain
+structures to use the test harness, and the errors returned if you lack
+these things are not at all intuitive.
+
+Setting that aside, the key point is that I have two basic goals that I
+have not yet been able to achieve:
+
+*1.  I do not want to run kettle.*
+
+I either want to know how not to run kettle at all, or how to create a
+custom server.  If you omit the server from your test configuration, the
+tests won't run at all.  I tried mocking kettle.server and using that
+instead of kettle, but was unable to get that working either (the errors
+were similar to those below, about "apply" methods on undefined).
+
+*2.  I want to call my own setup and teardown code before and after my
+tests.*
+
+I would like to instantiate a pouchdb instance (for example) and then start
+express before running my tests, and then tear down both after all tests
+are run.  I can see that we have passthroughs to some qunit functions, but
+not their setup and teardown functions.
+
+I tried calling my own gpii-registered functions from testDefs.sequence,
+that seems to expect a function that is derived from a particular prototype
+that includes an "apply" function:
+
+TypeError: Object #<Object> has no method 'apply'
+
+    at Object.fluid.invokeGlobalFunction
+> (/Users/duhrer/Source/rtf/rtf-terms-registry/express/node_modules/infusion/src/framework/core/js/Fluid.js:943:25)
+
+
+I have been unable to find a good example or documentation where anything
+like this is done, and could use some help.
+
+If you'd like to see the code, it's here, and I have left it broken for now:
+
+https://github.com/the-t-in-rtf/common-terms-registry
+
+Don't worry about the million other things that I swear I am working to
+clean up.  Just navigate to the "express" directory and run "node
+tests/all-tests.js" to see the error.
+
+Any ideas about what's wrong or (even better) suggestions about a
+reasonable way to achieve the two goals (not running kettle, passing in
+setup/teardown functions) would be greatly appreciated.
+
+Thanks,
+
+
+Tony
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140509/b222a0df/attachment.html>
+
+From tony at raisingthefloor.org  Fri May  9 08:16:41 2014
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Fri, 9 May 2014 14:16:41 +0200
+Subject: Grunt config for infusion-docs
+In-Reply-To: <30439F1C517CDB4D9D6993D3504E1B08507E69D5@ocadmail-maildb.ocad.ca>
+References: <30439F1C517CDB4D9D6993D3504E1B08507E69D5@ocadmail-maildb.ocad.ca>
+Message-ID: <CAE9TW9CUxL1XY4hbP35POHmcYAr3r19bhjzsFoLyNHe8H-931w@mail.gmail.com>
+
+Hi, Simon:
+
+How closely were you able to get marked to follow the conventions of
+github-flavored-markup?  I ask because I am writing API documentation using
+GFM and am super happy with the display on GitHub, but not what I'm able to
+get using marked.
+
+The markup:
+https://github.com/the-t-in-rtf/common-terms-registry/blob/master/express/api/ctr.md
+
+The "marked" output is only running locally at the moment, so I've attached
+it.  The code blocks and lack of horizontal rules are the most obvious
+differences.  Any ideas?
+
+Cheers,
+
+
+Tony
+
+
+
+On Thu, May 8, 2014 at 1:53 PM, Bates, Simon <sbates at ocadu.ca> wrote:
+
+> This morning I created a Grunt config for infusion-docs to build the docs
+> locally:
+>
+> https://github.com/simonbates/infusion-docs/tree/FLUID-5365
+>
+> It uses grunt-markdown which in turn uses marked.
+>
+> The config processes all *.md files in the top level and writes HTML files
+> to an html/ directory.
+>
+> There will be an issue with local links -- we are currently targeting
+> reading on GitHub and as such our link destinations are the *.md files.
+> With this build config, those links won't work. Let's continue with using
+> the *.md links for now while we figure out our deployment strategy.
+>
+> Simon
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140509/edba96cc/attachment.html>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140509/edba96cc/attachment-0001.html>
+
+From sbates at ocadu.ca  Fri May  9 08:29:26 2014
+From: sbates at ocadu.ca (Bates, Simon)
+Date: Fri, 9 May 2014 12:29:26 +0000
+Subject: Grunt config for infusion-docs
+In-Reply-To: <CAE9TW9CUxL1XY4hbP35POHmcYAr3r19bhjzsFoLyNHe8H-931w@mail.gmail.com>
+References: <30439F1C517CDB4D9D6993D3504E1B08507E69D5@ocadmail-maildb.ocad.ca>,
+	<CAE9TW9CUxL1XY4hbP35POHmcYAr3r19bhjzsFoLyNHe8H-931w@mail.gmail.com>
+Message-ID: <30439F1C517CDB4D9D6993D3504E1B08507E6A4E@ocadmail-maildb.ocad.ca>
+
+Hi Tony,
+
+At this point, I've not done a lot of comparison between the HTML from marked and that generated from GitHub.
+
+It terms of visual appearance, there are likely to be a number of differences. Including the styling of the headings and of code blocks, as you mention. The marked output is just the HTML rendering and is without any CSS styles. To match the visual appearance from GitHub, you would need to create, or possible re-use, a CSS stylesheet that provided the GitHub appearance.
+
+Simon
+
+________________________________
+From: Tony Atkins [tony at raisingthefloor.org]
+Sent: Friday, May 09, 2014 8:16 AM
+To: Bates, Simon
+Cc: Fluid Work ?[fluid-work at fluidproject.org]?
+Subject: Re: Grunt config for infusion-docs
+
+Hi, Simon:
+
+How closely were you able to get marked to follow the conventions of github-flavored-markup?  I ask because I am writing API documentation using GFM and am super happy with the display on GitHub, but not what I'm able to get using marked.
+
+The markup:  https://github.com/the-t-in-rtf/common-terms-registry/blob/master/express/api/ctr.md
+
+The "marked" output is only running locally at the moment, so I've attached it.  The code blocks and lack of horizontal rules are the most obvious differences.  Any ideas?
+
+Cheers,
+
+
+Tony
+
+
+
+On Thu, May 8, 2014 at 1:53 PM, Bates, Simon <sbates at ocadu.ca<mailto:sbates at ocadu.ca>> wrote:
+This morning I created a Grunt config for infusion-docs to build the docs locally:
+
+https://github.com/simonbates/infusion-docs/tree/FLUID-5365
+
+It uses grunt-markdown which in turn uses marked.
+
+The config processes all *.md files in the top level and writes HTML files to an html/ directory.
+
+There will be an issue with local links -- we are currently targeting reading on GitHub and as such our link destinations are the *.md files. With this build config, those links won't work. Let's continue with using the *.md links for now while we figure out our deployment strategy.
+
+Simon
+_______________________________________________________
+fluid-work mailing list - fluid-work at fluidproject.org<mailto:fluid-work at fluidproject.org>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140509/d21b3e32/attachment.html>
+
+From tony at raisingthefloor.org  Fri May  9 09:12:17 2014
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Fri, 9 May 2014 15:12:17 +0200
+Subject: Grunt config for infusion-docs
+In-Reply-To: <30439F1C517CDB4D9D6993D3504E1B08507E6A4E@ocadmail-maildb.ocad.ca>
+References: <30439F1C517CDB4D9D6993D3504E1B08507E69D5@ocadmail-maildb.ocad.ca>
+	<CAE9TW9CUxL1XY4hbP35POHmcYAr3r19bhjzsFoLyNHe8H-931w@mail.gmail.com>
+	<30439F1C517CDB4D9D6993D3504E1B08507E6A4E@ocadmail-maildb.ocad.ca>
+Message-ID: <CAE9TW9DWDNwiLK5FhQ6GWTu63qqX=GyV0MSRB154MggrM2XBuQ@mail.gmail.com>
+
+(facepalm)
+
+Thanks, Simon:
+
+Both the differences I was picking up on are indeed simply controlled using
+CSS.
+
+Cheers,
+
+
+Tony
+
+
+On Fri, May 9, 2014 at 2:29 PM, Bates, Simon <sbates at ocadu.ca> wrote:
+
+>  Hi Tony,
+>
+> At this point, I've not done a lot of comparison between the HTML from
+> marked and that generated from GitHub.
+>
+> It terms of visual appearance, there are likely to be a number of
+> differences. Including the styling of the headings and of code blocks, as
+> you mention. The marked output is just the HTML rendering and is without
+> any CSS styles. To match the visual appearance from GitHub, you would need
+> to create, or possible re-use, a CSS stylesheet that provided the GitHub
+> appearance.
+>
+> Simon
+>
+>  ------------------------------
+> *From:* Tony Atkins [tony at raisingthefloor.org]
+> *Sent:* Friday, May 09, 2014 8:16 AM
+> *To:* Bates, Simon
+> *Cc:* Fluid Work ?[fluid-work at fluidproject.org]?
+> *Subject:* Re: Grunt config for infusion-docs
+>
+>   Hi, Simon:
+>
+>  How closely were you able to get marked to follow the conventions of
+> github-flavored-markup?  I ask because I am writing API documentation using
+> GFM and am super happy with the display on GitHub, but not what I'm able to
+> get using marked.
+>
+>  The markup:
+> https://github.com/the-t-in-rtf/common-terms-registry/blob/master/express/api/ctr.md
+>
+>  The "marked" output is only running locally at the moment, so I've
+> attached it.  The code blocks and lack of horizontal rules are the most
+> obvious differences.  Any ideas?
+>
+>  Cheers,
+>
+>
+>  Tony
+>
+>
+>
+> On Thu, May 8, 2014 at 1:53 PM, Bates, Simon <sbates at ocadu.ca> wrote:
+>
+>> This morning I created a Grunt config for infusion-docs to build the docs
+>> locally:
+>>
+>> https://github.com/simonbates/infusion-docs/tree/FLUID-5365
+>>
+>> It uses grunt-markdown which in turn uses marked.
+>>
+>> The config processes all *.md files in the top level and writes HTML
+>> files to an html/ directory.
+>>
+>> There will be an issue with local links -- we are currently targeting
+>> reading on GitHub and as such our link destinations are the *.md files.
+>> With this build config, those links won't work. Let's continue with using
+>> the *.md links for now while we figure out our deployment strategy.
+>>
+>> Simon
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at fluidproject.org
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>
+>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140509/7f606112/attachment.html>
+
+From tony at raisingthefloor.org  Fri May  9 09:16:22 2014
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Fri, 9 May 2014 15:16:22 +0200
+Subject: Question about jqUnit for non-kettle apps...
+In-Reply-To: <CAE9TW9CCrGBAOnvnVWaD5QHZRqCKMGy9CErq1zdnyc4_1OQkZg@mail.gmail.com>
+References: <CAE9TW9CCrGBAOnvnVWaD5QHZRqCKMGy9CErq1zdnyc4_1OQkZg@mail.gmail.com>
+Message-ID: <CAE9TW9AikhcAGJP9e7Fp1K6bKYnRrjzrA+XP4EhUbm4V12SSUQ@mail.gmail.com>
+
+Hi, All:
+
+To partially answer my own question, if I just start with the node-jqUnit
+documentation <https://github.com/fluid-project/node-jqUnit>, I can do what
+I need as illustrated in this example:
+
+var fluid = require("infusion");
+>
+> var jqUnit = fluid.require("jqUnit");
+>
+> var setup = 0;
+>
+>
+>> console.log("setup");
+>
+> var setup = 1;
+>
+>
+>> jqUnit.module("Search API Tests");
+>
+>
+>> jqUnit.onAllTestsDone.addListener(function() {
+>
+>     var setup = -1;
+>
+>     console.log("teardown");
+>
+> });
+>
+>
+>> jqUnit.test("My test case", function() {
+>
+>         jqUnit.assertEquals("Setup has been run, but shutdown has not.",
+>> setup, 1);
+>
+>     }
+>
+> );
+>
+>
+The setup is done synchronously ahead of time and the teardown is executed
+after all tests are run.  I would still like to know what can be safely
+inserted into the testDef sequence used by the fluid test runner, and how
+to avoid running kettle, but for now I can at least write my tests.
+
+Cheers,
+
+
+
+Tony
+
+
+On Fri, May 9, 2014 at 2:11 PM, Tony Atkins <tony at raisingthefloor.org>wrote:
+
+> Hi, All:
+>
+> I am working on writing tests for things other than Kettle, such as
+> express and couchdb.  I have been using the following URLs as my starting
+> template:
+>
+> https://github.com/GPII/universal/blob/master/tests/all-tests.js
+> https://github.com/GPII/universal/blob/master/tests/DevelopmentTests.js
+>
+> After a quick tour from Antranig, I managed to get to the point where I
+> could run a sanity check (1=1) test, but in doing so I noticed that there
+> are a quite a few apparent unstated assumptions.  You must have certain
+> structures to use the test harness, and the errors returned if you lack
+> these things are not at all intuitive.
+>
+> Setting that aside, the key point is that I have two basic goals that I
+> have not yet been able to achieve:
+>
+> *1.  I do not want to run kettle.*
+>
+> I either want to know how not to run kettle at all, or how to create a
+> custom server.  If you omit the server from your test configuration, the
+> tests won't run at all.  I tried mocking kettle.server and using that
+> instead of kettle, but was unable to get that working either (the errors
+> were similar to those below, about "apply" methods on undefined).
+>
+> *2.  I want to call my own setup and teardown code before and after my
+> tests.*
+>
+> I would like to instantiate a pouchdb instance (for example) and then
+> start express before running my tests, and then tear down both after all
+> tests are run.  I can see that we have passthroughs to some qunit
+> functions, but not their setup and teardown functions.
+>
+> I tried calling my own gpii-registered functions from testDefs.sequence,
+> that seems to expect a function that is derived from a particular prototype
+> that includes an "apply" function:
+>
+> TypeError: Object #<Object> has no method 'apply'
+>
+>     at Object.fluid.invokeGlobalFunction
+>> (/Users/duhrer/Source/rtf/rtf-terms-registry/express/node_modules/infusion/src/framework/core/js/Fluid.js:943:25)
+>
+>
+> I have been unable to find a good example or documentation where anything
+> like this is done, and could use some help.
+>
+> If you'd like to see the code, it's here, and I have left it broken for
+> now:
+>
+> https://github.com/the-t-in-rtf/common-terms-registry
+>
+> Don't worry about the million other things that I swear I am working to
+> clean up.  Just navigate to the "express" directory and run "node
+> tests/all-tests.js" to see the error.
+>
+> Any ideas about what's wrong or (even better) suggestions about a
+> reasonable way to achieve the two goals (not running kettle, passing in
+> setup/teardown functions) would be greatly appreciated.
+>
+> Thanks,
+>
+>
+> Tony
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140509/b63ca3ac/attachment.html>
+
+From tony at raisingthefloor.org  Fri May  9 11:39:55 2014
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Fri, 9 May 2014 17:39:55 +0200
+Subject: Question about jqUnit for non-kettle apps...
+In-Reply-To: <CAE9TW9AikhcAGJP9e7Fp1K6bKYnRrjzrA+XP4EhUbm4V12SSUQ@mail.gmail.com>
+References: <CAE9TW9CCrGBAOnvnVWaD5QHZRqCKMGy9CErq1zdnyc4_1OQkZg@mail.gmail.com>
+	<CAE9TW9AikhcAGJP9e7Fp1K6bKYnRrjzrA+XP4EhUbm4V12SSUQ@mail.gmail.com>
+Message-ID: <CAE9TW9DTc702jfnegf2eYBB9Rikzddj2=X+qLvJ4qjoUpp0Wnw@mail.gmail.com>
+
+Hi, All:
+
+Just another quick update, I ended up using jqUnit without the fluid test
+harness and got it to cleanly spin up a stripped down express instance (no
+session handling, only mounting the bit of the API that's being tested).
+
+If anyone is doing something similar and curious, here's the code:
+
+https://github.com/the-t-in-rtf/common-terms-registry/blob/master/express/api/search/tests/search-jqunit.js
+
+Cheers,
+
+
+Tony
+
+
+On Fri, May 9, 2014 at 3:16 PM, Tony Atkins <tony at raisingthefloor.org>wrote:
+
+> Hi, All:
+>
+> To partially answer my own question, if I just start with the node-jqUnit
+> documentation <https://github.com/fluid-project/node-jqUnit>, I can do
+> what I need as illustrated in this example:
+>
+> var fluid = require("infusion");
+>>
+>> var jqUnit = fluid.require("jqUnit");
+>>
+>> var setup = 0;
+>>
+>>
+>>> console.log("setup");
+>>
+>> var setup = 1;
+>>
+>>
+>>> jqUnit.module("Search API Tests");
+>>
+>>
+>>> jqUnit.onAllTestsDone.addListener(function() {
+>>
+>>     var setup = -1;
+>>
+>>     console.log("teardown");
+>>
+>> });
+>>
+>>
+>>> jqUnit.test("My test case", function() {
+>>
+>>         jqUnit.assertEquals("Setup has been run, but shutdown has not.",
+>>> setup, 1);
+>>
+>>     }
+>>
+>> );
+>>
+>>
+> The setup is done synchronously ahead of time and the teardown is executed
+> after all tests are run.  I would still like to know what can be safely
+> inserted into the testDef sequence used by the fluid test runner, and how
+> to avoid running kettle, but for now I can at least write my tests.
+>
+> Cheers,
+>
+>
+>
+> Tony
+>
+>
+> On Fri, May 9, 2014 at 2:11 PM, Tony Atkins <tony at raisingthefloor.org>wrote:
+>
+>> Hi, All:
+>>
+>> I am working on writing tests for things other than Kettle, such as
+>> express and couchdb.  I have been using the following URLs as my starting
+>> template:
+>>
+>> https://github.com/GPII/universal/blob/master/tests/all-tests.js
+>> https://github.com/GPII/universal/blob/master/tests/DevelopmentTests.js
+>>
+>> After a quick tour from Antranig, I managed to get to the point where I
+>> could run a sanity check (1=1) test, but in doing so I noticed that there
+>> are a quite a few apparent unstated assumptions.  You must have certain
+>> structures to use the test harness, and the errors returned if you lack
+>> these things are not at all intuitive.
+>>
+>> Setting that aside, the key point is that I have two basic goals that I
+>> have not yet been able to achieve:
+>>
+>> *1.  I do not want to run kettle.*
+>>
+>> I either want to know how not to run kettle at all, or how to create a
+>> custom server.  If you omit the server from your test configuration, the
+>> tests won't run at all.  I tried mocking kettle.server and using that
+>> instead of kettle, but was unable to get that working either (the errors
+>> were similar to those below, about "apply" methods on undefined).
+>>
+>> *2.  I want to call my own setup and teardown code before and after my
+>> tests.*
+>>
+>> I would like to instantiate a pouchdb instance (for example) and then
+>> start express before running my tests, and then tear down both after all
+>> tests are run.  I can see that we have passthroughs to some qunit
+>> functions, but not their setup and teardown functions.
+>>
+>> I tried calling my own gpii-registered functions from testDefs.sequence,
+>> that seems to expect a function that is derived from a particular prototype
+>> that includes an "apply" function:
+>>
+>> TypeError: Object #<Object> has no method 'apply'
+>>
+>>     at Object.fluid.invokeGlobalFunction
+>>> (/Users/duhrer/Source/rtf/rtf-terms-registry/express/node_modules/infusion/src/framework/core/js/Fluid.js:943:25)
+>>
+>>
+>> I have been unable to find a good example or documentation where anything
+>> like this is done, and could use some help.
+>>
+>> If you'd like to see the code, it's here, and I have left it broken for
+>> now:
+>>
+>> https://github.com/the-t-in-rtf/common-terms-registry
+>>
+>> Don't worry about the million other things that I swear I am working to
+>> clean up.  Just navigate to the "express" directory and run "node
+>> tests/all-tests.js" to see the error.
+>>
+>> Any ideas about what's wrong or (even better) suggestions about a
+>> reasonable way to achieve the two goals (not running kettle, passing in
+>> setup/teardown functions) would be greatly appreciated.
+>>
+>> Thanks,
+>>
+>>
+>> Tony
+>>
+>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140509/63fb6232/attachment.html>
+
+From acheetham at ocadu.ca  Mon May 12 11:59:41 2014
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Mon, 12 May 2014 15:59:41 +0000
+Subject: Reviewing documentation pull requests
+Message-ID: <16EAC802-5938-4F85-9E45-E2B9E21F652E@ocadu.ca>
+
+
+Michelle, Simon and Antranig,
+
+We've been making great progress porting documentation to markdown. We're now faced with the question of who reviews pull requests for documentation. We never really discussed this.
+
+Does anyone have any thoughts on this?
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+
+From acheetham at ocadu.ca  Tue May 13 12:00:25 2014
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Tue, 13 May 2014 16:00:25 +0000
+Subject: UIO/Prefs Framework documentation
+Message-ID: <48256567-2256-46B5-9D69-01C4CE12D521@ocadu.ca>
+
+
+There's a lot of interest these days in the Preferences Framework, and incorporating UIO or a preferences editor into websites.
+
+We're in the process of revamping our documentation, and finding the Preferences Framework documentation can be challenging right now.
+
+Here are direct links to some of the most helpful tutorials and information:
+
+Tutorial:
+http://wiki.fluidproject.org/display/docs/Tutorial+-+Adding+a+Basic+Preferences+Editor+to+a+Site
+
+Styling information:
+http://wiki.fluidproject.org/display/docs/Working+With+A+Preferences+Editor+On+Your+Site
+
+Translating a preferences editor:
+http://wiki.fluidproject.org/display/docs/Localization+in+the+Preferences+Framework
+
+As always, integrators are encouraged to ask questions here on the mailing list or in the #fluid-work IRC channel:
+http://wiki.fluidproject.org/display/fluid/IRC+Channel
+
+We're always happy to help!
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+
+From acheetham at ocadu.ca  Tue May 13 16:48:27 2014
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Tue, 13 May 2014 20:48:27 +0000
+Subject: Infusion Documentation Conventions
+In-Reply-To: <30439F1C517CDB4D9D6993D3504E1B08507E57D9@ocadmail-maildb.ocad.ca>
+References: <30439F1C517CDB4D9D6993D3504E1B08507E57D9@ocadmail-maildb.ocad.ca>
+Message-ID: <A76A959B-B105-4778-B505-A90FAF42FE18@ocadu.ca>
+
+
+Work on converting out documentation to markdown in Github is moving along. We have a number of pages now in the repository:
+
+https://github.com/fluid-project/infusion-docs/
+
+The status of the work can be tracked on the Docs Plan wiki page:
+
+http://wiki.fluidproject.org/display/fluid/Infusion+Documentation+Plan
+
+
+In reviewing the pages, I notice that there are minor inconsistencies across pages, for example, whether or not a word is rendered in 'code' style. In response, I've started drafting a style guide for our documents:
+
+http://wiki.fluidproject.org/display/fluid/Infusion+Documentation+Style+Guide
+
+The points I've put there are just a start at some recommendations ? talking points. We should think this through as a group and agree on the conventions we'll use to ensure that our documentation has a consistent look and voice.
+
+Since we haven't actually agreed on any conventions yet, I went ahead and merged the existing docs despite the inconsistencies. Once we have a style guide, we can take a pass through the docs and ensure that they all conform to whatever style we decide on.
+
+Thoughts?
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+
+From jmitchell at ocadu.ca  Wed May 14 15:59:00 2014
+From: jmitchell at ocadu.ca (Mitchell, Jess)
+Date: Wed, 14 May 2014 19:59:00 +0000
+Subject: Infusion Documentation Conventions
+In-Reply-To: <A76A959B-B105-4778-B505-A90FAF42FE18@ocadu.ca>
+References: <30439F1C517CDB4D9D6993D3504E1B08507E57D9@ocadmail-maildb.ocad.ca>
+	<A76A959B-B105-4778-B505-A90FAF42FE18@ocadu.ca>
+Message-ID: <596C78DA-0574-481D-A025-5DDEADABDB9F@ocadu.ca>
+
+AC,
+I like the idea of you putting some style recommendations together (as you?ve done) and moving forward with standardizing the docs to meet them.
+
+Jess
+
+
+On May 13, 2014, at 4:48 PM, Cheetham, Anastasia <acheetham at ocadu.ca> wrote:
+
+> 
+> Work on converting out documentation to markdown in Github is moving along. We have a number of pages now in the repository:
+> 
+> https://github.com/fluid-project/infusion-docs/
+> 
+> The status of the work can be tracked on the Docs Plan wiki page:
+> 
+> http://wiki.fluidproject.org/display/fluid/Infusion+Documentation+Plan
+> 
+> 
+> In reviewing the pages, I notice that there are minor inconsistencies across pages, for example, whether or not a word is rendered in 'code' style. In response, I've started drafting a style guide for our documents:
+> 
+> http://wiki.fluidproject.org/display/fluid/Infusion+Documentation+Style+Guide
+> 
+> The points I've put there are just a start at some recommendations ? talking points. We should think this through as a group and agree on the conventions we'll use to ensure that our documentation has a consistent look and voice.
+> 
+> Since we haven't actually agreed on any conventions yet, I went ahead and merged the existing docs despite the inconsistencies. Once we have a style guide, we can take a pass through the docs and ensure that they all conform to whatever style we decide on.
+> 
+> Thoughts?
+> 
+> -- 
+> Anastasia Cheetham     Inclusive Design Research Centre
+> acheetham at ocadu.ca           Inclusive Design Institute
+>                                        OCAD University
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+
+~~~~~~~~~~~~~~~~~~~~~~
+Jess Mitchell
+GMT - 4:00
++1.416.977.6000 x.3965
+Senior Manager, R&D + Design
+OCAD University, Toronto
+Inclusive Design Research Centre
+jmitchell at ocadu.ca
+skype: jesshmitchell
+http://idrc.ocad.ca/
+http://inclusivedesign.ca/
+http://fluidproject.org
+~~~~~~~~~~~~~~~~~~~~~~
+
+
+From antranig.basman at colorado.edu  Thu May 15 03:46:25 2014
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Thu, 15 May 2014 01:46:25 -0600
+Subject: New model relay facilities: FLUID-5361, FLUID-5371
+Message-ID: <537470D1.6050200@colorado.edu>
+
+This work is being driven by cindyli's requirements for upgrading our metadata editing component for the 
+FLOE project to use the new model relay system. We're trying to ensure for the Infusion 1.5 release that the 
+system is usable for at least one use case beyond the ones that were already in place when it was first 
+designed.
+
+http://issues.fluidproject.org/browse/FLUID-5361 implements global ordering for notification of 
+modelListeners across the entire component tree. The "priority" element which has been supported as standard 
+for all Infusion listeners and change listeners was ignored in the initial delivered implementation of model 
+relay since it was not immediately clear how it should be honoured. Model listeners were notified in an 
+indeterminate order. With FLUID-5361 listeners are now notified in priority order, sorted across all 
+components/models participating in the update transaction - that is, for example, all listeners with 
+priority 1 will be notified definitely before all listeners with no priority, which will be notified before 
+all listeners annotated as "last".
+
+
+http://issues.fluidproject.org/browse/FLUID-5371 introduces new configuration options accepted in 
+"modelRelay" blocks under the names "forward" and "backward" - please comment on naming and apparent sanity.
+
+The supported values for these options are:
+
+"always" (default value - same effect as undefined or falsy): Always operate this relay in the specified 
+direction.
+"liveOnly": Do not operate the relay in this direction during initialisation of this component's model 
+(during the "initial transaction")
+"initOnly": ONLY operate the relay in this direction during the initial transaction (no plausible use can be 
+thought of for this option, entered only for completeness)
+"never": Never operate this relay in this direction.
+
+Clearly the "backward" options will be ignored if the relay rule is not invertible.
+
+Pull request https://github.com/fluid-project/infusion/pull/520 is ready for checking by cindyli to see if 
+further blockers are encountered in the metadata component work - it's not yet ready for merging since it 
+needs a few more test cases for the new FLUID-5371 functionality.
+
+Several significant bugs have come to light in the model relay implementation but hopefully they will not 
+need to be considered blockers for 1.5.
+
+Cheers,
+A
+
+From obara.justin at gmail.com  Thu May 15 09:42:48 2014
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 15 May 2014 09:42:48 -0400
+Subject: New model relay facilities: FLUID-5361, FLUID-5371
+In-Reply-To: <537470D1.6050200@colorado.edu>
+References: <537470D1.6050200@colorado.edu>
+Message-ID: <EBFD7C88-514E-4CD2-803B-4170CFCF3051@gmail.com>
+
+Hi Antranig, 
+
+Thanks for the summary, I have some comments inline below.
+
+Thanks
+Justin
+
+On May 15, 2014, at 3:46 AM, Antranig Basman <Antranig.Basman at colorado.edu> wrote:
+
+> This work is being driven by cindyli's requirements for upgrading our metadata editing component for the FLOE project to use the new model relay system. We're trying to ensure for the Infusion 1.5 release that the system is usable for at least one use case beyond the ones that were already in place when it was first designed.
+> 
+> http://issues.fluidproject.org/browse/FLUID-5361 implements global ordering for notification of modelListeners across the entire component tree. The "priority" element which has been supported as standard for all Infusion listeners and change listeners was ignored in the initial delivered implementation of model relay since it was not immediately clear how it should be honoured. Model listeners were notified in an indeterminate order. With FLUID-5361 listeners are now notified in priority order, sorted across all components/models participating in the update transaction - that is, for example, all listeners with priority 1 will be notified definitely before all listeners with no priority, which will be notified before all listeners annotated as "last".
+> 
+> 
+> http://issues.fluidproject.org/browse/FLUID-5371 introduces new configuration options accepted in "modelRelay" blocks under the names "forward" and "backward" - please comment on naming and apparent sanity.
+
+How about "in" and "out" since I'm not sure if forward means relays coming into the component or going out of it.
+
+> 
+> The supported values for these options are:
+> 
+> "always" (default value - same effect as undefined or falsy): Always operate this relay in the specified direction.
+> "liveOnly": Do not operate the relay in this direction during initialisation of this component's model (during the "initial transaction")
+> "initOnly": ONLY operate the relay in this direction during the initial transaction (no plausible use can be thought of for this option, entered only for completeness)
+> "never": Never operate this relay in this direction.
+> 
+> Clearly the "backward" options will be ignored if the relay rule is not invertible.
+> 
+> Pull request https://github.com/fluid-project/infusion/pull/520 is ready for checking by cindyli to see if further blockers are encountered in the metadata component work - it's not yet ready for merging since it needs a few more test cases for the new FLUID-5371 functionality.
+> 
+> Several significant bugs have come to light in the model relay implementation but hopefully they will not need to be considered blockers for 1.5.
+> 
+> Cheers,
+> A
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From obara.justin at gmail.com  Thu May 15 09:53:00 2014
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 15 May 2014 09:53:00 -0400
+Subject: What should happen to component api docs
+Message-ID: <496EDC4A-3803-4D70-8D29-CA8D260E3655@gmail.com>
+
+Hi Simon,
+
+I'm looking through the documentation issues and am a bit confused by a couple of jiras.
+
+FLUID-5328 and FLUID-5329
+
+It sounds like these to jiras have different tasks for the same set of documents. Should one of them be closed, or am I mistaking which wiki pages they are referring to?
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140515/9d9beea8/attachment.html>
+
+From antranig.basman at colorado.edu  Thu May 15 13:16:40 2014
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Thu, 15 May 2014 11:16:40 -0600
+Subject: New model relay facilities: FLUID-5361, FLUID-5371
+In-Reply-To: <EBFD7C88-514E-4CD2-803B-4170CFCF3051@gmail.com>
+References: <537470D1.6050200@colorado.edu>
+	<EBFD7C88-514E-4CD2-803B-4170CFCF3051@gmail.com>
+Message-ID: <5374F678.60500@colorado.edu>
+
+On 15/05/2014 07:42, Justin Obara wrote:
+> Hi Antranig,
+>
+> Thanks for the summary, I have some comments inline below.
+>
+> Thanks
+> Justin
+>
+> On May 15, 2014, at 3:46 AM, Antranig Basman <Antranig.Basman at colorado.edu> wrote:
+>
+>> This work is being driven by cindyli's requirements for upgrading our metadata editing component for the FLOE project to use the new model relay system. We're trying to ensure for the Infusion 1.5 release that the system is usable for at least one use case beyond the ones that were already in place when it was first designed.
+>>
+>> http://issues.fluidproject.org/browse/FLUID-5361 implements global ordering for notification of modelListeners across the entire component tree. The "priority" element which has been supported as standard for all Infusion listeners and change listeners was ignored in the initial delivered implementation of model relay since it was not immediately clear how it should be honoured. Model listeners were notified in an indeterminate order. With FLUID-5361 listeners are now notified in priority order, sorted across all components/models participating in the update transaction - that is, for example, all listeners with priority 1 will be notified definitely before all listeners with no priority, which will be notified before all listeners annotated as "last".
+>>
+>>
+>> http://issues.fluidproject.org/browse/FLUID-5371 introduces new configuration options accepted in "modelRelay" blocks under the names "forward" and "backward" - please comment on naming and apparent sanity.
+>
+> How about "in" and "out" since I'm not sure if forward means relays coming into the component or going out of it.
+
+It means neither - either end of the relay may be on any component or on the same component.
+
+"forward" represents the direction which carries the model material referenced at "source" to "target", and 
+"backward" represents the opposite direction which carries the material at "target" back to "source". I 
+don't believe it's possible to represent this intelligibly with "in"/"out". A possibility is replacing 
+"backward" with "reverse" or "inverse". Or "forwards" + "backwards". Any preferences/suggestions?
+
+Cheers,
+A
+
+
+From dana.ayotte at gmail.com  Thu May 15 13:44:01 2014
+From: dana.ayotte at gmail.com (Dana Ayotte)
+Date: Thu, 15 May 2014 13:44:01 -0400
+Subject: A day in the life of a flexible OER
+Message-ID: <7025619C-EE22-41F2-AD69-E5089041DFF5@gmail.com>
+
+Hi All,
+Hewlett requested that we include a "day in the life of a flexible OER" for their communications on FLOE, including a comparison to a proprietary resource and showing all the different ways students might personalise the OER to meet their learning needs.  Attached is a first draft - please provide any feedback.
+Thanks,
+Dana
+
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: OER day in the life final draft.pdf
+Type: application/pdf
+Size: 1062120 bytes
+Desc: not available
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140515/2802e59f/attachment-0001.pdf>
+
+From danson at misericordia.edu  Thu May 15 15:34:56 2014
+From: danson at misericordia.edu (Denis Anson)
+Date: Thu, 15 May 2014 19:34:56 +0000
+Subject: New model relay facilities: FLUID-5361, FLUID-5371
+In-Reply-To: <5374F678.60500@colorado.edu>
+References: <537470D1.6050200@colorado.edu>
+	<EBFD7C88-514E-4CD2-803B-4170CFCF3051@gmail.com>
+	<5374F678.60500@colorado.edu>
+Message-ID: <843D9500-3D70-42AB-9A76-4F2726DB410F@misericordia.edu>
+
+This is exactly the issue that audiophiles have dealt with since the invention of stereo.  The tape "output" of the amplifier connects to the "input" of the tape deck, and vice versa.  It would be so much easier if there were discrete terms that made logical sense for the two channels.
+
+For GPII, it might make sense to use meteorological language.  You could call the information coming from the cloud to the local computer the "downstroke," and the information from the local computer to the cloud the "upstroke."  This is mostly tongue in cheek, but not entirely.
+
+Denis
+
+On May 15, 2014, at 1:16 PM, Antranig Basman <antranig.basman at colorado.edu> wrote:
+
+> On 15/05/2014 07:42, Justin Obara wrote:
+>> Hi Antranig,
+>> 
+>> Thanks for the summary, I have some comments inline below.
+>> 
+>> Thanks
+>> Justin
+>> 
+>> On May 15, 2014, at 3:46 AM, Antranig Basman <Antranig.Basman at colorado.edu> wrote:
+>> 
+>>> This work is being driven by cindyli's requirements for upgrading our metadata editing component for the FLOE project to use the new model relay system. We're trying to ensure for the Infusion 1.5 release that the system is usable for at least one use case beyond the ones that were already in place when it was first designed.
+>>> 
+>>> http://issues.fluidproject.org/browse/FLUID-5361 implements global ordering for notification of modelListeners across the entire component tree. The "priority" element which has been supported as standard for all Infusion listeners and change listeners was ignored in the initial delivered implementation of model relay since it was not immediately clear how it should be honoured. Model listeners were notified in an indeterminate order. With FLUID-5361 listeners are now notified in priority order, sorted across all components/models participating in the update transaction - that is, for example, all listeners with priority 1 will be notified definitely before all listeners with no priority, which will be notified before all listeners annotated as "last".
+>>> 
+>>> 
+>>> http://issues.fluidproject.org/browse/FLUID-5371 introduces new configuration options accepted in "modelRelay" blocks under the names "forward" and "backward" - please comment on naming and apparent sanity.
+>> 
+>> How about "in" and "out" since I'm not sure if forward means relays coming into the component or going out of it.
+> 
+> It means neither - either end of the relay may be on any component or on the same component.
+> 
+> "forward" represents the direction which carries the model material referenced at "source" to "target", and "backward" represents the opposite direction which carries the material at "target" back to "source". I don't believe it's possible to represent this intelligibly with "in"/"out". A possibility is replacing "backward" with "reverse" or "inverse". Or "forwards" + "backwards". Any preferences/suggestions?
+> 
+> Cheers,
+> A
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From agill at ocadu.ca  Fri May 16 09:55:12 2014
+From: agill at ocadu.ca (Gill, Avtar)
+Date: Fri, 16 May 2014 13:55:12 +0000
+Subject: Downtime period for Fluid services May 24 - May 25 
+Message-ID: <FEE08424-8B05-404D-9E85-BF1D9274057C@ocad.ca>
+
+Hi all,
+
+There will be power maintenance work taking place at the data centre where most of the Fluid project?s infrastructure is hosted. As a result Fluid sites and services will be offline from May 24 12:30PM till May 25 11:00PM EDT. Updates leading up to and after the maintenance work will be posted to this thread.
+
+Thanks,
+
+Avtar
+
+From obara.justin at gmail.com  Thu May 22 10:17:26 2014
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 22 May 2014 10:17:26 -0400
+Subject: Infusion 1.5 release work update
+Message-ID: <C8EC0AEE-3AAC-42E8-8720-667A9280C176@gmail.com>
+
+We've been slowly proceeding to a 1.5 release of Infusion, which is expected to be the last point release before 2.0. We're getting very close to releasing with the final remaining work to be done.
+
+Pull Requests: 
+FLUID-5371, FLUID-5361, FLUID-5368: Listener sorting and relay constraints for model relay
+FLUID-5354: Removed flash support
+
+Remaining Issues/Tasks:
+http://issues.fluidproject.org/issues/?jql=project%3DFLUID%20AND%20resolution%20%3D%20Unresolved%20AND%20fixVersion%20%3D%20%221.5%22%20ORDER%20BY%20priority%20DESC
+
+The vast majority of these are Documentation related tasks which can also be followed on Infusion Documentation Plan page.
+
+The current plan is to get all of the code changes completed and merged into the repository (hopefully by end of week). Once this is finished we will perform a round of release testing and tag the Infusion 1.5 release. Concurrently we'll continue working on the Infusion 1.5 docs, although work on this will likely continue after the code has been tagged. Once the documentation changes are sufficient we will announce the Infusion 1.5 release.
+
+Thanks
+Justin
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140522/346745f5/attachment.html>
+
+From obara.justin at gmail.com  Fri May 23 09:06:38 2014
+From: obara.justin at gmail.com (Justin Obara)
+Date: Fri, 23 May 2014 09:06:38 -0400
+Subject: Potential module bundler for infusion
+Message-ID: <C242EDB6-4704-468D-A45D-E54D3038B10A@gmail.com>
+
+Last night I came across webpack. It's a module builder that also provides code splitting functionality.
+
+Here are their stated goals
+Split the dependency tree into chunks loaded on demand
+Keep initial loading time low
+Every static asset should be able to be a module
+Ability to integrate 3rd-party libraries as modules
+Ability to customize nearly every part of the module bundler
+Suited for big projects
+
+I haven't done any in depth exploration of it yet, but wonder if it may be of use to satisfy one of our future looking requirements of using require-style code in production.
+http://wiki.fluidproject.org/display/fluid/Grunt+based+build+scripts+planning#Gruntbasedbuildscriptsplanning-Majordailyusecasesforabuildtool
+
+I'd be interested to hear what others think.
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140523/ab7bc505/attachment.html>
+
+From agill at ocadu.ca  Sat May 24 09:09:59 2014
+From: agill at ocadu.ca (Gill, Avtar)
+Date: Sat, 24 May 2014 13:09:59 +0000
+Subject: Downtime period for Fluid services May 24 - May 25 
+In-Reply-To: <FEE08424-8B05-404D-9E85-BF1D9274057C@ocad.ca>
+References: <FEE08424-8B05-404D-9E85-BF1D9274057C@ocad.ca>
+Message-ID: <AB47DFF7-23B6-4C76-B9DA-C741D173059D@ocad.ca>
+
+Hi all,
+
+Please be advised that maintenance tasks will now commence earlier than previously scheduled. Therefore hardware will need to be powered down starting 10:15AM EDT today. I will provide further updates once the mailing lists service is online again on May 25.
+
+Thanks, 
+
+Avtar 
+
+On May 16, 2014, at 9:55 AM, Gill, Avtar <agill at ocadu.ca> wrote:
+
+> Hi all,
+> 
+> There will be power maintenance work taking place at the data centre where most of the Fluid project?s infrastructure is hosted. As a result Fluid sites and services will be offline from May 24 12:30PM till May 25 11:00PM EDT. Updates leading up to and after the maintenance work will be posted to this thread.
+> 
+> Thanks,
+> 
+> Avtar
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From agill at ocadu.ca  Mon May 26 02:07:43 2014
+From: agill at ocadu.ca (Gill, Avtar)
+Date: Mon, 26 May 2014 06:07:43 +0000
+Subject: Downtime period for Fluid services May 24 - May 25 
+In-Reply-To: <AB47DFF7-23B6-4C76-B9DA-C741D173059D@ocad.ca>
+References: <FEE08424-8B05-404D-9E85-BF1D9274057C@ocad.ca>
+	<AB47DFF7-23B6-4C76-B9DA-C741D173059D@ocad.ca>
+Message-ID: <036BAEBA-4C5A-4A8D-911C-F8C2290195FD@ocad.ca>
+
+Hi all,
+
+OCAD University's maintenance work has concluded and all services are online again.
+
+Avtar
+
+On May 24, 2014, at 9:09 AM, Gill, Avtar <agill at ocadu.ca> wrote:
+
+> Hi all,
+> 
+> Please be advised that maintenance tasks will now commence earlier than previously scheduled. Therefore hardware will need to be powered down starting 10:15AM EDT today. I will provide further updates once the mailing lists service is online again on May 25.
+> 
+> Thanks, 
+> 
+> Avtar 
+> 
+> On May 16, 2014, at 9:55 AM, Gill, Avtar <agill at ocadu.ca> wrote:
+> 
+>> Hi all,
+>> 
+>> There will be power maintenance work taking place at the data centre where most of the Fluid project?s infrastructure is hosted. As a result Fluid sites and services will be offline from May 24 12:30PM till May 25 11:00PM EDT. Updates leading up to and after the maintenance work will be posted to this thread.
+>> 
+>> Thanks,
+>> 
+>> Avtar
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at fluidproject.org
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From sbates at ocadu.ca  Mon May 26 16:10:16 2014
+From: sbates at ocadu.ca (Bates, Simon)
+Date: Mon, 26 May 2014 20:10:16 +0000
+Subject: Infusion-docs with DocPad
+Message-ID: <30439F1C517CDB4D9D6993D3504E1B08507E7719@ocadmail-maildb.ocad.ca>
+
+Hi all,
+
+We have been working on converting the Fluid Infusion documentation to Markdown and moving it to GitHub:
+
+https://github.com/fluid-project/infusion-docs
+
+While our initial target for the documentation has been the GitHub source browser, our long term plan is to move to a static site generator so that we have control over the presentation of the documentation.
+
+Last week I spent a bit of time exploring GitHub pages as an alternative to viewing the rendered Markdown in the GitHub browser. My investigation left me feeling like GitHub pages was not a great option. Using GitHub pages would give us a GitHub manged instance of the Jekyll site generator but no templates or styling -- we would have to implement those ourselves. This got me thinking -- if we would have to put in the work to template and style ourselves to get benefit from GitHub's Jekyll, how much work would it be to go ahead and implement a solution that is closer to our long term plan?
+
+So, I decided to have a go at moving the documentation that we have converted so far to DocPad, a JavaScript static site generator built on Node.js. I am using Foundation for the layout and Highlight.js for syntax highlighting (minimal styling has been done beyond the defaults). The result is in GitHub and I have included instructions in the README.md on how to run DocPad locally so that you can try it out:
+
+https://github.com/simonbates/infusion-docs-docpad
+
+I would like to propose that we go ahead and move to DocPad and I would like to get input on what others think of this option?
+
+Here are some observations and thoughts:
+
+* the documentation is in src/documents (DocPad default but configurable)
+* unprocessed files (CSS, JS, images) are in src/files (DocPad default but configurable)
+* I am imagining that we would set up a nightly build to run DocPad and upload the generated HTML to a web server (either one we manage, or it could be GitHub pages)
+* before we make the pages public, we would need to do some templating and styling work
+* DocPad uses file name extensions to specify what processing should be done on each file and this results in the documents having names such as IoCSS.html.md (meaning convert from Markdown to HTML); this could be a little clunky and it is possible to rely on some defaults handling and name the documents without the ".html", such as IoCSS.md
+* when serving the pages from GitHub, we link to the Markdown file, such as IoCSS.md; switching to DocPad would require us to change our link targets to the generated HTML file names, such as IoCSS.html (I am investigating this now to see if there is any special link handling that might be useful here)
+
+Please have a look at the DocPad version of the docs and let me know what your thoughts are.
+
+Thanks,
+Simon
+
+From obara.justin at gmail.com  Wed May 28 15:48:12 2014
+From: obara.justin at gmail.com (Justin Obara)
+Date: Wed, 28 May 2014 15:48:12 -0400
+Subject: Directory restructuring on hold
+Message-ID: <ED68B78A-4BA4-4485-B957-EA26BCCBD09D@gmail.com>
+
+We had planned to do some directory restructuring for the Infusion 1.5 release. However, in looking into the issue, it seems that the task is a bit more nuanced. 
+
+The plan so far would be to move all the various demo directories, lib, and tests to be siblings of the src directory. The built version of infusion would likely remain unchanged. However, questions arose regarding how best to organize the various demos. Currently we have demos, instructional-demos, integration-demos, stand-alone demos, and manual tests. It's hard to know the difference between these. It's likely that a lot of this is due to the legacy of the code base and changes that have happened over the years.
+
+Rather than make any rush decisions on how to be structure this, I'd propose that we hold off on making these changes now and put some thought into what the best structure is. We should perform this task soon after the 1.5 release though, so as to minimize conflicts with pull requests and etc. 
+
+Let me know what you think and please way in on your thoughts about structure.
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140528/4de11944/attachment.html>
+
+From tony at raisingthefloor.org  Thu May 29 06:56:21 2014
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Thu, 29 May 2014 12:56:21 +0200
+Subject: Infusion-docs with DocPad
+In-Reply-To: <30439F1C517CDB4D9D6993D3504E1B08507E7719@ocadmail-maildb.ocad.ca>
+References: <30439F1C517CDB4D9D6993D3504E1B08507E7719@ocadmail-maildb.ocad.ca>
+Message-ID: <CAE9TW9CR7Vs+8bA6vTD2QT4dQf6xLcMxE4vJ9oUpnPntPu2zaQ@mail.gmail.com>
+
+Hi, Simon:
+
++1 for using a static site generator as long as the docs themselves are
+stored as markdown.  To explain a bit:
+
+By chance I ended up using Github Flavored Markdown for recent API
+documentation work (I had thought to use apiary, which is basically GFM
+plus extra bits).  Based on the experience of putting that in front of
+reviewers, the main value I see of your proposed approach is that we can
+simply send links to the work in progress on Github to anyone.  Reviewers
+don't need to go through the effort of checking out the code or running a
+site generator if they're just going through the proposed changes in a
+meeting.  As long as we use relative URLs and a single hierarchy for docs,
+any links should work in either GitHub or the finished site.
+
+Why is markdown so important?  The main risk in my opinion of using a
+static site generator is that we could shrink our circle of contributors to
+just developers, or worse, just developers familiar with our stack.  As
+long as we keep markdown (or GFM) for the raw document format, we can
+pretty safely assume that most developers are very familiar with the
+format.  There are also a range of tools that non-developers can use to
+edit markdown.  In the "how to work with this" instructions in the README,
+I would include markdown editor details along side the docpad instructions
+for devs and site maintainers.
+
+Cheers,
+
+
+Tony
+
+
+On Mon, May 26, 2014 at 10:10 PM, Bates, Simon <sbates at ocadu.ca> wrote:
+
+> Hi all,
+>
+> We have been working on converting the Fluid Infusion documentation to
+> Markdown and moving it to GitHub:
+>
+> https://github.com/fluid-project/infusion-docs
+>
+> While our initial target for the documentation has been the GitHub source
+> browser, our long term plan is to move to a static site generator so that
+> we have control over the presentation of the documentation.
+>
+> Last week I spent a bit of time exploring GitHub pages as an alternative
+> to viewing the rendered Markdown in the GitHub browser. My investigation
+> left me feeling like GitHub pages was not a great option. Using GitHub
+> pages would give us a GitHub manged instance of the Jekyll site generator
+> but no templates or styling -- we would have to implement those ourselves.
+> This got me thinking -- if we would have to put in the work to template and
+> style ourselves to get benefit from GitHub's Jekyll, how much work would it
+> be to go ahead and implement a solution that is closer to our long term
+> plan?
+>
+> So, I decided to have a go at moving the documentation that we have
+> converted so far to DocPad, a JavaScript static site generator built on
+> Node.js. I am using Foundation for the layout and Highlight.js for syntax
+> highlighting (minimal styling has been done beyond the defaults). The
+> result is in GitHub and I have included instructions in the README.md on
+> how to run DocPad locally so that you can try it out:
+>
+> https://github.com/simonbates/infusion-docs-docpad
+>
+> I would like to propose that we go ahead and move to DocPad and I would
+> like to get input on what others think of this option?
+>
+> Here are some observations and thoughts:
+>
+> * the documentation is in src/documents (DocPad default but configurable)
+> * unprocessed files (CSS, JS, images) are in src/files (DocPad default but
+> configurable)
+> * I am imagining that we would set up a nightly build to run DocPad and
+> upload the generated HTML to a web server (either one we manage, or it
+> could be GitHub pages)
+> * before we make the pages public, we would need to do some templating and
+> styling work
+> * DocPad uses file name extensions to specify what processing should be
+> done on each file and this results in the documents having names such as
+> IoCSS.html.md (meaning convert from Markdown to HTML); this could be a
+> little clunky and it is possible to rely on some defaults handling and name
+> the documents without the ".html", such as IoCSS.md
+> * when serving the pages from GitHub, we link to the Markdown file, such
+> as IoCSS.md; switching to DocPad would require us to change our link
+> targets to the generated HTML file names, such as IoCSS.html (I am
+> investigating this now to see if there is any special link handling that
+> might be useful here)
+>
+> Please have a look at the DocPad version of the docs and let me know what
+> your thoughts are.
+>
+> Thanks,
+> Simon
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140529/ddaac7a5/attachment.html>
+
+From acheetham at ocadu.ca  Thu May 29 08:41:42 2014
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Thu, 29 May 2014 12:41:42 +0000
+Subject: Directory restructuring on hold
+In-Reply-To: <ED68B78A-4BA4-4485-B957-EA26BCCBD09D@gmail.com>
+References: <ED68B78A-4BA4-4485-B957-EA26BCCBD09D@gmail.com>
+Message-ID: <DE5641F6-1798-4EBA-97D0-707CF3EC2112@ocadu.ca>
+
+
+On 2014-05-28, at 3:48 PM, Justin Obara wrote:
+
+ questions arose regarding how best to organize the various demos. Currently we have demos, instructional-demos, integration-demos, stand-alone demos, and manual tests. It's hard to know the difference between these.
+
+Good questions, Justin. I looked back though past emails and discussions and found this email:
+
+http://fluid.2324889.n4.nabble.com/Proposed-folder-hierarchy-for-Infusion-code-td8919.html
+
+Basically, the proposal was:
+
+src
+   framework
+   components
+   lib
+   module
+demos
+   showcase
+   instructional
+   integration <- to be destroyed
+   standalone
+tests
+
+
+For the demos/instructional folder, the hierarchy would mirror, as much as reasonable, the hierarchy of the source folder. In general:
+
+demos/instructional
+   framework
+           core
+           prefs
+           renderer
+   components
+       componentX
+           shared
+               css
+                   shared.css
+               html
+                   shared.html
+               js
+                   shared.js
+           demoX
+               css
+                   file.css
+               html
+                   file.html
+               js
+                   file.js
+           demoY
+               css
+                   file.css
+               html
+                   file.html
+               js
+                   file.js
+       componentY
+       etc
+
+
+
+--
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca<mailto:acheetham at ocadu.ca>           Inclusive Design Institute
+                                        OCAD University
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140529/985e89f3/attachment.html>
+
+From obara.justin at gmail.com  Thu May 29 08:49:01 2014
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 29 May 2014 08:49:01 -0400
+Subject: Directory restructuring on hold
+In-Reply-To: <DE5641F6-1798-4EBA-97D0-707CF3EC2112@ocadu.ca>
+References: <ED68B78A-4BA4-4485-B957-EA26BCCBD09D@gmail.com>
+	<DE5641F6-1798-4EBA-97D0-707CF3EC2112@ocadu.ca>
+Message-ID: <C81109A2-BC2E-4603-85C0-AB95E2757956@gmail.com>
+
+Thanks for the feedback Anastasia. 
+
+In the discussion at the meeting yesterday, it came up that lib didn't seem to fit into the src directory either because it isn't code that was written by us. In regards to the destruction of the integration demos, I had tried to do that for the 1.5 release. However, it seems that this is a unique use case that we need to keep for the pager. Perhaps it could be moved to the manual tests though.
+
+Anastasia, could you describe a bit the differences and the purposes of each type of demo (showcase, instructional, standalone).
+
+Thanks
+Justin
+
+On May 29, 2014, at 8:41 AM, Cheetham, Anastasia <acheetham at ocadu.ca> wrote:
+
+> 
+> On 2014-05-28, at 3:48 PM, Justin Obara wrote:
+> 
+> questions arose regarding how best to organize the various demos. Currently we have demos, instructional-demos, integration-demos, stand-alone demos, and manual tests. It's hard to know the difference between these.
+> 
+> Good questions, Justin. I looked back though past emails and discussions and found this email:
+> 
+> http://fluid.2324889.n4.nabble.com/Proposed-folder-hierarchy-for-Infusion-code-td8919.html
+> 
+> Basically, the proposal was:
+> 
+> src
+>   framework
+>   components
+>   lib
+>   module
+> demos
+>   showcase
+>   instructional
+>   integration <- to be destroyed
+>   standalone
+> tests
+> 
+> 
+> For the demos/instructional folder, the hierarchy would mirror, as much as reasonable, the hierarchy of the source folder. In general:
+> 
+> demos/instructional
+>   framework
+>           core
+>           prefs
+>           renderer
+>   components
+>       componentX
+>           shared
+>               css
+>                   shared.css
+>               html
+>                   shared.html
+>               js
+>                   shared.js
+>           demoX
+>               css
+>                   file.css
+>               html
+>                   file.html
+>               js
+>                   file.js
+>           demoY
+>               css
+>                   file.css
+>               html
+>                   file.html
+>               js
+>                   file.js
+>       componentY
+>       etc
+> 
+> 
+> 
+> --
+> Anastasia Cheetham     Inclusive Design Research Centre
+> acheetham at ocadu.ca<mailto:acheetham at ocadu.ca>           Inclusive Design Institute
+>                                        OCAD University
+> 
+> <winmail.dat>
+
+
+From jhung at ocadu.ca  Thu May 29 09:25:22 2014
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Thu, 29 May 2014 09:25:22 -0400
+Subject: Infusion-docs with DocPad
+In-Reply-To: <30439F1C517CDB4D9D6993D3504E1B08507E7719@ocadmail-maildb.ocad.ca>
+References: <30439F1C517CDB4D9D6993D3504E1B08507E7719@ocadmail-maildb.ocad.ca>
+Message-ID: <CAM7qu_H0LcmhNOmqPauXPM23v8Jra8YLvSo=Qps2mXbziCA-Ag@mail.gmail.com>
+
+Hi Simon,
+
+Have you any thoughts on Stylus (the default CSS pre-processor that comes
+with Docpad)? Justin and I have been having off-and-on discussions about
+moving forward with choosing a pre-processor for Infusion work, so any
+notes you may have would be helpful.
+
+Will markdown be sufficient for our documentation needs, or will we expect
+to mix in HTML as well? i.e. If you want to apply special styles or
+formatting (i.e. you want to have an image floated left and text to the
+right) you will have to revert to doing HTML.
+
+
+
+Here's an interesting tip on using Docpad (not related to the Infusion
+docs) - you can chain extensions on a file to execute processing multiple
+times - i.e. IoCSS.html.eco.eco.md
+
+This is particularly handy in cases where an eco template has a query that
+returns an eco template fragment which then needs to be converted to HTML.
+If a single .eco extension, we will only see the eco fragment in the HTML,
+but with a second eco extension, that eco fragment gets converted into HTML.
+
+There may be a more proper way of doing this, but it was the only way I
+discovered to process eco templates that were 2 levels deep.
+
+
+On Mon, May 26, 2014 at 4:10 PM, Bates, Simon <sbates at ocadu.ca> wrote:
+
+> Hi all,
+>
+> We have been working on converting the Fluid Infusion documentation to
+> Markdown and moving it to GitHub:
+>
+> https://github.com/fluid-project/infusion-docs
+>
+> While our initial target for the documentation has been the GitHub source
+> browser, our long term plan is to move to a static site generator so that
+> we have control over the presentation of the documentation.
+>
+> Last week I spent a bit of time exploring GitHub pages as an alternative
+> to viewing the rendered Markdown in the GitHub browser. My investigation
+> left me feeling like GitHub pages was not a great option. Using GitHub
+> pages would give us a GitHub manged instance of the Jekyll site generator
+> but no templates or styling -- we would have to implement those ourselves.
+> This got me thinking -- if we would have to put in the work to template and
+> style ourselves to get benefit from GitHub's Jekyll, how much work would it
+> be to go ahead and implement a solution that is closer to our long term
+> plan?
+>
+> So, I decided to have a go at moving the documentation that we have
+> converted so far to DocPad, a JavaScript static site generator built on
+> Node.js. I am using Foundation for the layout and Highlight.js for syntax
+> highlighting (minimal styling has been done beyond the defaults). The
+> result is in GitHub and I have included instructions in the README.md on
+> how to run DocPad locally so that you can try it out:
+>
+> https://github.com/simonbates/infusion-docs-docpad
+>
+> I would like to propose that we go ahead and move to DocPad and I would
+> like to get input on what others think of this option?
+>
+> Here are some observations and thoughts:
+>
+> * the documentation is in src/documents (DocPad default but configurable)
+> * unprocessed files (CSS, JS, images) are in src/files (DocPad default but
+> configurable)
+> * I am imagining that we would set up a nightly build to run DocPad and
+> upload the generated HTML to a web server (either one we manage, or it
+> could be GitHub pages)
+> * before we make the pages public, we would need to do some templating and
+> styling work
+> * DocPad uses file name extensions to specify what processing should be
+> done on each file and this results in the documents having names such as
+> IoCSS.html.md (meaning convert from Markdown to HTML); this could be a
+> little clunky and it is possible to rely on some defaults handling and name
+> the documents without the ".html", such as IoCSS.md
+> * when serving the pages from GitHub, we link to the Markdown file, such
+> as IoCSS.md; switching to DocPad would require us to change our link
+> targets to the generated HTML file names, such as IoCSS.html (I am
+> investigating this now to see if there is any special link handling that
+> might be useful here)
+>
+> Please have a look at the DocPad version of the docs and let me know what
+> your thoughts are.
+>
+> Thanks,
+> Simon
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+
+
+
+-- 
+
+*JONATHAN HUNG*
+
+INCLUSIVE DESIGNER, IDRC
+
+
+
+*T:* 416 977 6000 x3951
+
+*F:* 416 977 9844
+
+*E:* jhung at ocadu.ca
+
+
+
+*OCAD UNIVERSITY*
+
+Inclusive Design Research Centre
+
+205 Richmond Street W, Toronto, ON, M5V 1V3
+
+
+
+www.ocadu.ca
+
+www.idrc.ocad.ca
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140529/7ea8383e/attachment.html>
+
+From acheetham at ocadu.ca  Thu May 29 09:32:00 2014
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Thu, 29 May 2014 13:32:00 +0000
+Subject: Directory restructuring on hold
+In-Reply-To: <C81109A2-BC2E-4603-85C0-AB95E2757956@gmail.com>
+References: <ED68B78A-4BA4-4485-B957-EA26BCCBD09D@gmail.com>
+	<DE5641F6-1798-4EBA-97D0-707CF3EC2112@ocadu.ca>
+	<C81109A2-BC2E-4603-85C0-AB95E2757956@gmail.com>
+Message-ID: <2BD1C783-C6BE-4DAA-8A4D-C40BD97EEAE8@ocadu.ca>
+
+
+On 2014-05-29, at 8:49 AM, Justin Obara wrote:
+
+> Anastasia, could you describe a bit the differences and the purposes of each type of demo (showcase, instructional, standalone).
+
+
+If I recall correctly:
+
+"showcase" referred to the "glossy brochure" type demo, a single page that advertised what the component was, in a simulation of a real-world scenario. This would likely cover what we've got in our current demos folder.
+
+"instructional" referred to a set of multiple small, simple demos for each component, illustrating a working example of how to configure a single, reasonably self-contained aspect of the component; something useful to answer a question like "How do I change the Inline Edit tooltip text?" or "How do I set the Pager column data?" or "How do I render a set of radio buttons?"
+
+"standalone" is there, I think, for historical reason, to house demos that didn't seem to fit into any other category. I'm not sure what we should do with it. We should probably consider each demo and recall why it's there, and possibly update it and move it to a proper home?
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+
+From jhung at ocadu.ca  Fri May 30 12:04:32 2014
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Fri, 30 May 2014 12:04:32 -0400
+Subject: (Floe) Inclusive EPUB 3 - community workshop and wiki page
+Message-ID: <CAM7qu_ETrsUq-20wT+t4ZzOZgmMmNbZEPfQQ-FLVrLSqK7biEQ@mail.gmail.com>
+
+Hi everyone,
+
+I have been doing research into EPUB 3 and attempting to define what it
+means for EPUB 3 to be "inclusive". The purpose of this research is to help
+create a resource that will aid EPUB content creators reach a broader
+spectrum of consumers.
+
+My research findings can be found at this wiki page:
+http://wiki.fluidproject.org/display/fluid/%28Floe%29+Inclusive+EPUB
+
+On Wednesday June 4th 2:30pm EDT, I will be doing a Fluid community
+workshop on EPUB 3 to discuss these findings and raise issues that need to
+be addressed. You all are welcome to attend in person or via Skype (please
+provide me with your Skype ID prior to the meeting).
+
+I welcome your thoughts and feedback.
+
+Thanks!
+- Jon.
+
+
+-- 
+
+*JONATHAN HUNG*
+
+INCLUSIVE DESIGNER, IDRC
+
+
+
+*T:* 416 977 6000 x3951
+
+*F:* 416 977 9844
+
+*E:* jhung at ocadu.ca
+
+
+
+*OCAD UNIVERSITY*
+
+Inclusive Design Research Centre
+
+205 Richmond Street W, Toronto, ON, M5V 1V3
+
+
+
+www.ocadu.ca
+
+www.idrc.ocad.ca
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140530/f09fc3fa/attachment.html>
+
+From obara.justin at gmail.com  Fri May 30 14:22:04 2014
+From: obara.justin at gmail.com (Justin Obara)
+Date: Fri, 30 May 2014 14:22:04 -0400
+Subject: Infusion 1.5 Testing - Help Wanted
+Message-ID: <181C8A87-B4AF-42E0-816F-15CEEC227925@gmail.com>
+
+We are now entering the testing phase of the Infusion 1.5 release. I've set up a release testing tasks page on the wiki.
+http://wiki.fluidproject.org/display/fluid/Release+Testing+Tasks
+
+There are almost 170 tasks / browser combinations. We'd greatly appreciate any help you have to offer in our testing effort.
+
+Thanks
+Justin
+
+From colinbdclark at gmail.com  Fri May 30 16:32:05 2014
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Fri, 30 May 2014 16:32:05 -0400
+Subject: Infusion-docs with DocPad
+In-Reply-To: <30439F1C517CDB4D9D6993D3504E1B08507E7719@ocadmail-maildb.ocad.ca>
+References: <30439F1C517CDB4D9D6993D3504E1B08507E7719@ocadmail-maildb.ocad.ca>
+Message-ID: <6A86FC8F-F644-4B01-8275-D7934AEBC931@gmail.com>
+
+Hi Simon,
+
+Thanks for such a clear summary of the approach. As Tony mentioned, I?m glad we started with GFM so that it was easy to get up and running with just the built-in Github source preview while we were still wrangling with options for static site generators. The DocPad version of the documentation looks great, and it looks like it will be pretty straightforward to style the documentation consistently with the designs for a new Fluid Project website.
+
+I think your proposal to use DocPad seems quite reasonable. I can?t say I like the idea of using file extensions to control the flow of template parsing in DocPad, but it sounds like there should be some viable ways to avoid this as much as possible. In the long run, I hope that we will be able to introduce Infusion and the new Renderer into the work flow (not for a year or two, realistically), so wherever we can minimize hard dependencies on a templating strategy, we should.
+
+I agree with your approach and am looking forward to your idea of setting up a nightly build for our documentation.
+
++1
+
+Colin
+
+On May 26, 2014, at 4:10 PM, Bates, Simon <sbates at ocadu.ca> wrote:
+
+> Hi all,
+> 
+> We have been working on converting the Fluid Infusion documentation to Markdown and moving it to GitHub:
+> 
+> https://github.com/fluid-project/infusion-docs
+> 
+> While our initial target for the documentation has been the GitHub source browser, our long term plan is to move to a static site generator so that we have control over the presentation of the documentation.
+> 
+> Last week I spent a bit of time exploring GitHub pages as an alternative to viewing the rendered Markdown in the GitHub browser. My investigation left me feeling like GitHub pages was not a great option. Using GitHub pages would give us a GitHub manged instance of the Jekyll site generator but no templates or styling -- we would have to implement those ourselves. This got me thinking -- if we would have to put in the work to template and style ourselves to get benefit from GitHub's Jekyll, how much work would it be to go ahead and implement a solution that is closer to our long term plan?
+> 
+> So, I decided to have a go at moving the documentation that we have converted so far to DocPad, a JavaScript static site generator built on Node.js. I am using Foundation for the layout and Highlight.js for syntax highlighting (minimal styling has been done beyond the defaults). The result is in GitHub and I have included instructions in the README.md on how to run DocPad locally so that you can try it out:
+> 
+> https://github.com/simonbates/infusion-docs-docpad
+> 
+> I would like to propose that we go ahead and move to DocPad and I would like to get input on what others think of this option?
+> 
+> Here are some observations and thoughts:
+> 
+> * the documentation is in src/documents (DocPad default but configurable)
+> * unprocessed files (CSS, JS, images) are in src/files (DocPad default but configurable)
+> * I am imagining that we would set up a nightly build to run DocPad and upload the generated HTML to a web server (either one we manage, or it could be GitHub pages)
+> * before we make the pages public, we would need to do some templating and styling work
+> * DocPad uses file name extensions to specify what processing should be done on each file and this results in the documents having names such as IoCSS.html.md (meaning convert from Markdown to HTML); this could be a little clunky and it is possible to rely on some defaults handling and name the documents without the ".html", such as IoCSS.md
+> * when serving the pages from GitHub, we link to the Markdown file, such as IoCSS.md; switching to DocPad would require us to change our link targets to the generated HTML file names, such as IoCSS.html (I am investigating this now to see if there is any special link handling that might be useful here)
+> 
+> Please have a look at the DocPad version of the docs and let me know what your thoughts are.
+> 
+> Thanks,
+> Simon
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From colinbdclark at gmail.com  Fri May 30 16:38:53 2014
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Fri, 30 May 2014 16:38:53 -0400
+Subject: Infusion-docs with DocPad
+In-Reply-To: <CAE9TW9CR7Vs+8bA6vTD2QT4dQf6xLcMxE4vJ9oUpnPntPu2zaQ@mail.gmail.com>
+References: <30439F1C517CDB4D9D6993D3504E1B08507E7719@ocadmail-maildb.ocad.ca>
+	<CAE9TW9CR7Vs+8bA6vTD2QT4dQf6xLcMxE4vJ9oUpnPntPu2zaQ@mail.gmail.com>
+Message-ID: <7E1B45DF-25E0-4630-A674-09C2A15CE6FA@gmail.com>
+
+Hi Tony,
+
+On May 29, 2014, at 6:56 AM, Tony Atkins <tony at raisingthefloor.org> wrote:
+
+> Why is markdown so important?  The main risk in my opinion of using a static site generator is that we could shrink our circle of contributors to just developers, or worse, just developers familiar with our stack.  As long as we keep markdown (or GFM) for the raw document format, we can pretty safely assume that most developers are very familiar with the format.  There are also a range of tools that non-developers can use to edit markdown.  In the "how to work with this" instructions in the README, I would include markdown editor details along side the docpad instructions for devs and site maintainers.
+
+I?m glad you highlighted the issue of ensuring that contributing to our documentation is easy and within reach for non-developers. It?s really question of the right tool for the job. The Infusion framework documentation is written by technical people for an audience of developers, so I think it?s quite reasonable to use a Markdown, Git, and static site generator workflow. It certainly gives us a lot more flexibility in terms of styling, embedding code examples and demos, and a lot more simplicity from the system administrator perspective.
+
+But for other types of resources, we should make sure that the barrier to contribution is very, very low. That?s where a wiki is probably most appropriate. I?m thinking about things like, say, the Inclusive Learning Design Handbook or work documents such as proposals, architecture planning, etc. These should remain in the wiki so that anyone can quickly and smoothly contribute.
+
+Colin
+
+From colinbdclark at gmail.com  Fri May 30 16:51:35 2014
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Fri, 30 May 2014 16:51:35 -0400
+Subject: Directory restructuring on hold
+In-Reply-To: <C81109A2-BC2E-4603-85C0-AB95E2757956@gmail.com>
+References: <ED68B78A-4BA4-4485-B957-EA26BCCBD09D@gmail.com>
+	<DE5641F6-1798-4EBA-97D0-707CF3EC2112@ocadu.ca>
+	<C81109A2-BC2E-4603-85C0-AB95E2757956@gmail.com>
+Message-ID: <189AD44F-2A36-4A3B-B7EA-3EC5F9F41AEF@gmail.com>
+
+Hey Justin,
+
+I?m supportive of any approach that helps us get the release out the door in good time. Our directory structure certainly does need to be updated, but I think we can leave it until right after we cut the release.
+
+Anastasia, thanks for summarizing the directory structure we had talked about. This is very helpful. A few more thoughts:
+
+* If a demo isn?t something we?d want to show our friends, family, and funders, it should be moved to the ?manual tests? directory
+* If a demo is old or out of date, it should be flat out deleted
+* The only demos in our demos directory should be ones that we think are cool and informative to users of Infusion
+* We should switch to using Bower for managing third-party dependencies wherever possible
+* In cases where we have to store a third-party dependency in our repository, we should name the folder ?third-party,? instead of ?lib,? which most Node.js developers nowadays expect to contain source code
+
+Thoughts?
+
+Colin
+
+
+On May 29, 2014, at 8:49 AM, Justin Obara <obara.justin at gmail.com> wrote:
+
+> Thanks for the feedback Anastasia. 
+> 
+> In the discussion at the meeting yesterday, it came up that lib didn't seem to fit into the src directory either because it isn't code that was written by us. In regards to the destruction of the integration demos, I had tried to do that for the 1.5 release. However, it seems that this is a unique use case that we need to keep for the pager. Perhaps it could be moved to the manual tests though.
+> 
+> Anastasia, could you describe a bit the differences and the purposes of each type of demo (showcase, instructional, standalone).
+> 
+> Thanks
+> Justin
+> 
+> On May 29, 2014, at 8:41 AM, Cheetham, Anastasia <acheetham at ocadu.ca> wrote:
+> 
+>> 
+>> On 2014-05-28, at 3:48 PM, Justin Obara wrote:
+>> 
+>> questions arose regarding how best to organize the various demos. Currently we have demos, instructional-demos, integration-demos, stand-alone demos, and manual tests. It's hard to know the difference between these.
+>> 
+>> Good questions, Justin. I looked back though past emails and discussions and found this email:
+>> 
+>> http://fluid.2324889.n4.nabble.com/Proposed-folder-hierarchy-for-Infusion-code-td8919.html
+>> 
+>> Basically, the proposal was:
+>> 
+>> src
+>>  framework
+>>  components
+>>  lib
+>>  module
+>> demos
+>>  showcase
+>>  instructional
+>>  integration <- to be destroyed
+>>  standalone
+>> tests
+>> 
+>> 
+>> For the demos/instructional folder, the hierarchy would mirror, as much as reasonable, the hierarchy of the source folder. In general:
+>> 
+>> demos/instructional
+>>  framework
+>>          core
+>>          prefs
+>>          renderer
+>>  components
+>>      componentX
+>>          shared
+>>              css
+>>                  shared.css
+>>              html
+>>                  shared.html
+>>              js
+>>                  shared.js
+>>          demoX
+>>              css
+>>                  file.css
+>>              html
+>>                  file.html
+>>              js
+>>                  file.js
+>>          demoY
+>>              css
+>>                  file.css
+>>              html
+>>                  file.html
+>>              js
+>>                  file.js
+>>      componentY
+>>      etc
+>> 
+>> 
+>> 
+>> --
+>> Anastasia Cheetham     Inclusive Design Research Centre
+>> acheetham at ocadu.ca<mailto:acheetham at ocadu.ca>           Inclusive Design Institute
+>>                                       OCAD University
+>> 
+>> <winmail.dat>
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From colinbdclark at gmail.com  Fri May 30 16:55:09 2014
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Fri, 30 May 2014 16:55:09 -0400
+Subject: Reviewing documentation pull requests
+In-Reply-To: <16EAC802-5938-4F85-9E45-E2B9E21F652E@ocadu.ca>
+References: <16EAC802-5938-4F85-9E45-E2B9E21F652E@ocadu.ca>
+Message-ID: <987F31C5-B9C4-409F-923D-384985D09E38@gmail.com>
+
+Hi Anastasia and all,
+
+I think it?s worthwhile to have a lightweight code review process for documentation pull requests. I?ve enjoyed following the way you?ve all been working so far. I think it would be great to ensure a member of our documentation working group reviews pull requests as they come in, and recruit the developers who worked on a particular feature to also lend a hand with the documentation review process.
+
+In my opinion, and this is open to debate, the people who can edit and review and push documentation changes to our documentation repo need not be committers to the Infusion repository?we should have a more simple and open process for this. I believe we can create a distinct team in Github to enable more open push access to the repo if we desire.
+
+Thoughts?
+
+Colin
+
+On May 12, 2014, at 11:59 AM, Cheetham, Anastasia <acheetham at ocadu.ca> wrote:
+
+> 
+> Michelle, Simon and Antranig,
+> 
+> We've been making great progress porting documentation to markdown. We're now faced with the question of who reviews pull requests for documentation. We never really discussed this.
+> 
+> Does anyone have any thoughts on this?
+> 
+> -- 
+> Anastasia Cheetham     Inclusive Design Research Centre
+> acheetham at ocadu.ca           Inclusive Design Institute
+>                                        OCAD University
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From colinbdclark at gmail.com  Fri May 30 17:43:50 2014
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Fri, 30 May 2014 17:43:50 -0400
+Subject: CSS Framework - Wrap up
+In-Reply-To: <CAM7qu_EXnPtEonqUUt1ghZMHCZ1bnaU-k9MWACx8eg2t-OXa3A@mail.gmail.com>
+References: <CAM7qu_FrhFzsd0KdUsV0fpbDZgT4VuG4L1NKwHdn-atq8mx9Ag@mail.gmail.com>
+	<CAM7qu_EXnPtEonqUUt1ghZMHCZ1bnaU-k9MWACx8eg2t-OXa3A@mail.gmail.com>
+Message-ID: <91F26108-5E46-4F34-A0E8-30E9B2043E09@gmail.com>
+
+Hi Jonathan,
+
+Thanks for your hard work researching CSS frameworks for use in Fluid-related websites and demos. I edited your wiki page a bit, just to clarify the goals and approach that we?ve taken. I?ll summarize it here:
+
+Up to version 1.5, Infusion shipped with a built-in CSS framework called the Fluid Skinning System. In the time since FSS? inception, we've experienced a massive shift in the way websites are designed and implemented. Unfortunately, the Fluid Skinning System hasn't kept pace. As a result, we have deprecated it in Infusion 1.5. We recommend that users of Infusion choose from any of the available third-party frameworks based on their own  needs and requirements. As of Infusion 2.0, we will remove FSS entirely.
+
+Infusion components don't rely on any CSS framework, and we will continue to ensure that they are styled in a way that is unlikely to conflict with popular tools like Bootstrap and Foundation. For the foreseeable future, we don't plan to include a CSS framework within Infusion, nor to require that our users select a specific framework.
+
+For our own demos and websites, you?re recommending Foundation. I think your arguments are compelling, particularly the built-in support for REM sizing. 
+
++1.
+
+Colin
+
+On May 5, 2014, at 2:13 PM, Jonathan Hung <jhung at ocadu.ca> wrote:
+
+> Hi everyone,
+> 
+> I have summarized the recommendation for CSS frameworks here:
+> http://wiki.fluidproject.org/display/fluid/Fluid+Project+Recommendation+for+Use+of+CSS+Frameworks
+> 
+> Please take a look and feel free to comment.
+> 
+> - Jon.
+> 
+> 
+> On Wed, Apr 23, 2014 at 11:26 AM, Jonathan Hung <jhung at ocadu.ca> wrote:
+> Hi everyone,
+> 
+> I'm just trying to wrap up the discussion about the CSS framework recommendation for Infusion.
+> 
+> To summarize the following is the updated recommendation based on earlier discussions:
+> 
+> - CSS framework is not recommended for Fluid components at this time primarily due to the lack of custom name spacing. Without proper name spacing, there is a chance that there will be classname collisions which will make it difficult to integrate Fluid components.
+> 
+> - CSS framework is fine to be used for websites, demos, and other integration / non-component scenarios.
+> 
+> - Zurb Foundation is the suggested framework to be used.
+> 
+> - Continue using default styles in Fluid components and leave it to the integrator to customize with their own CSS framework if they choose to.
+> 
+> - There may be an opportunity to add new features to Learner Preferences that can transform CSS framework components (like navigation bars and button links). Further discussion is encouraged.
+> 
+> - We will not create contrast themes for CSS frameworks. Creating a theme is non-trivial (lots of values to adapt) and s high maintenance (each major or minor release will need to be tested - occurs roughly once a month).
+> 
+> - Contrast theme generation using a CSS pre-processor to be investigated. Possible pre-processors include: Less, SASS, and Stylus. This will be a separate discussion.
+> 
+> For additional details, please refer to this document on the Fluid wiki:
+> http://wiki.fluidproject.org/display/fluid/Fluid+Project+Support+for+CSS+Frameworks
+> 
+> 
+> We have already adopted some of these recommendations internally (i.e for the FLOE Metadata Authoring demo), and we would like to formalize this going forward.
+> 
+> Please chime in.
+
+

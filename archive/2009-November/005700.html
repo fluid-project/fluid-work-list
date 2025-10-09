@@ -1,0 +1,200 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> My Collections state
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20My%20Collections%20state&In-Reply-To=%3C4AF0B216-D6CF-4F54-851B-73FE00DD97D8%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005697.html">
+   <LINK REL="Next"  HREF="005698.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>My Collections state</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20My%20Collections%20state&In-Reply-To=%3C4AF0B216-D6CF-4F54-851B-73FE00DD97D8%40gmail.com%3E"
+       TITLE="My Collections state">obara.justin at gmail.com
+       </A><BR>
+    <I>Thu Nov 12 15:02:03 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005697.html">My Collections state
+</A></li>
+        <LI>Next message: <A HREF="005698.html">Fwd: [MCN-L] iPhone app for MCN schedule
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5700">[ date ]</a>
+              <a href="thread.html#5700">[ thread ]</a>
+              <a href="subject.html#5700">[ subject ]</a>
+              <a href="author.html#5700">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hello Sveto,
+
+Sorry I had meant to do this review yesterday, but got side tracked.
+
+It looks like things are coming along and you seem to have been able to pick up and start fairly quickly. 
+
+Please see below for a list comments that I have made.
+
+- Justin
+
+
+File: engageConfig.json
+---------------------------------
+line: 8
+
+will probably want to switch to the string templating that we are using, when you start pulling in different content.
+
+
+File: myCollection.html
+-------------------------------
+line: 28 - 34
+
+We tend to not use the jQuery(document).ready function in favour of a script block at the end of the body. The jQuery().ready function can cause the screen to flash at times.
+
+
+line: 10 - 43
+
+By convention we tend to put the link tags above the script tags.
+
+
+
+File: myCollection.js
+---------------------------
+
+line: 175 - 179
+
+The options are meant to be configurable by an integrator. However, your code here will overwrite any user configured value for styles.listGroup with either &quot;fl-grid&quot; or &quot;fl-list&quot;. The first thing you should probably do is to have two default styles instead of one. 
+
+styles: {
+    &#8230;
+    listGroup: &quot;fl-list&quot;,
+    gridGroup: &quot;fl-grid&quot;,
+    &#8230;
+}
+
+This will require some changes to other parts of your code. For example the method for toggling the class. Also you seem to have made a decision that the grid will always be the initial choice. You could make this configurable through the defaults. For example you could add a key in fluid.defualts like defaultView: &quot;grid&quot;,  and then have some sort of check in your code before you setup the styles. Another way would be to let this be dependent on the template used. In that case whatever style is given in the markup, will be the default.
+
+line: 99:
+
+Since you aren't returning anything and you are looping over the contents of a jQuery object you could probably have just used the jQuery().each function. It would look something like this:
+
+that.locate(&quot;lists&quot;).each(function (index) {
+    fluid.merge(&quot;merge&quot;, componentOptions, extractArray(that.options.lists, &quot;listOptions&quot;)[index]);
+});
+
+docs: <A HREF="http://docs.jquery.com/Core/each">http://docs.jquery.com/Core/each</A>
+
+line: 86 &amp; 194
+
+The render and that.reRender functions are almost identical. You should combine these functions and just have the differences switched based on a parameter or a conditional. You could probably do this by checking if the template (the return from your render function) exists.
+
+line: 256
+
+The addClickEvent has the signature (that, template) but only the &quot;that&quot; is used.
+
+line: 235 - 254
+
+Any component that you use inside of your component should be, where possible, used as a subcomponent. 
+
+In this case you would define the reordered in the defaults like this:
+
+imageReorderer: {
+    type: &quot;fluid.reorderImages&quot;,
+    options: {
+        selectors: {&#8230;},
+        styles: {&#8230;.}
+    }
+}
+
+Then when you go to initialize it, you would do something like
+
+that.imageReorderer = fluid.initSubComponent(that, &quot;imageReorderer&quot;, [that.locate(&quot;selectorRepresentingTheContainerForTheReorderer&quot;), fluid.COMPONENT_OPTIONS]);
+
+By doing it this way, you allow an integrator to configure the reorderer component as well.
+
+**General Cleanup**
+
+Any and all selectors and styles used should be declared in the defaults and accessed through that.options. or that.locate
+
+There seams to be left over code that I didn't notice being used, this could probably be removed. (e.g. the useCabinet option)
+
+ I also noticed some syntax errors (e.g. missing &quot;;&quot;), you should run your code through jslint.org. Start by selecting &quot;the good parts&quot; and then modify as necessary. I've attached a screen shot of what that might look like.
+
+
+
+On 2009-11-11, at 1:00 PM, Svetoslav Nedkov wrote:
+
+&gt;<i> 
+</I>&gt;<i> Hello Justin,
+</I>&gt;<i> 
+</I>&gt;<i> I've commited the latest for My Collections and expecting your review.
+</I>&gt;<i> 
+</I>&gt;<i> In the moment what should work is the data extraction from couch db, the rendering of the data as list and grid and the transition between the two.
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> Here are the files I've added to the project (relative to my branch):
+</I>&gt;<i> 
+</I>&gt;<i> fluid-engage-core/components/myCollection/css/myCollection.css
+</I>&gt;<i> fluid-engage-core/components/myCollection/html/myCollection.html
+</I>&gt;<i> fluid-engage-core/components/myCollection/js/myCollection.js
+</I>&gt;<i> 
+</I>&gt;<i> /fluid-engage/src/main/webapp/services/myCollection/js/myCollection.js
+</I>&gt;<i> 
+</I>&gt;<i> I've also modified engageConfig.json and KettleIncludes.json.
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> The URL for my branch is:
+</I>&gt;<i> 
+</I>&gt;<i> <A HREF="https://source.fluidproject.org/svn/scratchpad/myCollection-tryout">https://source.fluidproject.org/svn/scratchpad/myCollection-tryout</A>
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> Talk to you soon,
+</I>&gt;<i> 
+</I>&gt;<i> Svetoslav
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20091112/d180e876/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20091112/d180e876/attachment.html</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: Screen shot 2009-11-12 at 8.51.55 AM.png
+Type: image/png
+Size: 73320 bytes
+Desc: not available
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20091112/d180e876/attachment.png">http://fluidproject.org/pipermail/fluid-work/attachments/20091112/d180e876/attachment.png</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005697.html">My Collections state
+</A></li>
+	<LI>Next message: <A HREF="005698.html">Fwd: [MCN-L] iPhone app for MCN schedule
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5700">[ date ]</a>
+              <a href="thread.html#5700">[ thread ]</a>
+              <a href="subject.html#5700">[ subject ]</a>
+              <a href="author.html#5700">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

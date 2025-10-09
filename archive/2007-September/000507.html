@@ -1,0 +1,215 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Is &quot;component&quot; a misnomer? Is a higher level term needed?
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Is%20%22component%22%20a%20misnomer%3F%20Is%20a%20higher%20level%20term%20needed%3F&In-Reply-To=%3C1189810728.46eb12284c5b3%40mail.caret.cam.ac.uk%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="000506.html">
+   <LINK REL="Next"  HREF="000538.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Is &quot;component&quot; a misnomer? Is a higher level term needed?</H1>
+    <B>antranig at caret.cam.ac.uk</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Is%20%22component%22%20a%20misnomer%3F%20Is%20a%20higher%20level%20term%20needed%3F&In-Reply-To=%3C1189810728.46eb12284c5b3%40mail.caret.cam.ac.uk%3E"
+       TITLE="Is &quot;component&quot; a misnomer? Is a higher level term needed?">antranig at caret.cam.ac.uk
+       </A><BR>
+    <I>Fri Sep 14 22:58:48 UTC 2007</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="000506.html">Is &quot;component&quot; a misnomer? Is a higher level term needed?
+</A></li>
+        <LI>Next message: <A HREF="000538.html">Is &quot;component&quot; a misnomer? Is a higher level term needed?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#507">[ date ]</a>
+              <a href="thread.html#507">[ thread ]</a>
+              <a href="subject.html#507">[ subject ]</a>
+              <a href="author.html#507">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi there Paul - glad we're thinking along such similar lines!
+
+This word &quot;component&quot; is one we've also had a lot of difficulty with
+in RSF... we have at least two things that could go by that name,
+neither of which really correspond extremely well with the things
+that typically go by these names in UI designs. I like to think that
+this confusion signifies how close together Fluid and RSF are in
+their aim to reformulate the way we think of &quot;reusable units of UI
+real estate&quot;, but as you say it does leave a bit of a terminology gap.
+
+At the base, we have what have now been termed &quot;primitive components&quot;,
+which simply reflect direct markup realities. Tags, but abstracted.
+
+At the next layer up, we have units of an application which are
+dispatchable &quot;within code&quot;, which used to be called &quot;evolvers&quot; but
+are effectively any kind of &quot;producers&quot; which construct part of a
+component tree. Over time we have come to call these simply
+&quot;components&quot;, since they correspond more nearly to what other people
+call components.
+
+At the top layer, we have application-wide &quot;addressible application
+units&quot; - these are not necessarily indexed &quot;within code&quot;, but the
+design of RSF is intended to make it transparent whether they are or
+not. That is, they could be dispatched to other webapps within the
+application or even within other servers. In other designs, the
+things most nearly corresponding to these have been called &quot;portlets&quot;.
+Portlets however have typically suffered from a unidirectional
+relationship between consumers and producers - one is very clearly
+either a &quot;portal&quot; or a &quot;portlet&quot; in this world, and very rarely do
+these roles overlap.
+
+We had lots of names for these things, most of which are too whimsical
+to repeat :P
+
+Anyway, in all this verbiage, I really *am* trying to get at a thing
+which means something to users. One of the biggest deficiencies in
+Sakai's (and I think in most webapp design) UI is the problem of
+*locality*. Too often one has to navigate in some strange way to
+get from one UI &quot;unit&quot; to another, and the essential fault (as well
+as the underlying error of design) is that the underlying technology
+doesn't make it idiomatic or easy for developers to &quot;reaggregate&quot;
+parts of their application so that they can be folded &quot;on demand&quot;
+into parts of views where they will be most convenient to users.
+
+So, jointly between RSF and the &quot;Entity Broker&quot; we are committing
+to Sakai trunk, we imagine to support these &quot;addressible units&quot;
+which are most conveniently represented in current technology as
+dynamically dispatchable portlets - each one with a path, representing
+its &quot;view state&quot; or ViewParameters. Dynamic, because the mapping
+onto what is dispatchable is not defined in a crummy XML file
+providing a single flat level of addressing, but allowing
+&quot;application units&quot; to come and go, as well as setting up and
+tearing down their navigation paths programmatically.
+
+We don't have any of these things yet, but there are a sample of
+places in Sakai at least where such things would go
+i) The preferences system is currently &quot;hard-baked&quot;, and has a hard
+dependency on each application which exports preferences. As a result
+there are really only about 4 apps which have bothered to do this
+since each further one creates a dependency risk and involves
+committing to core code.
+
+ii) The permissions system similarly has a single &quot;one-size-fits-all&quot;
+view full of a huge heap of tickboxes. These cannot be placed
+&quot;close to the tools&quot;, unless the tool defines within itself a
+completely custom view, which once done, conversely cannot be
+dispatched back to a central location!
+
+iii) &quot;Resources&quot; has to be the central target. The best we have been
+able to do so far in &quot;reaggregating&quot; is the system of &quot;helpers&quot;,
+whereby one tool briefly takes completely control of the render pane,
+until such time it decides it has finished at which point it
+dispatches back. These things are generally so arcane and nonstandard
+that again few people have managed to create any unless impelled by
+really strong &quot;pain points&quot; of design. Each one in general uses its
+own URL mapping and back-dispatching strategy... there are so many
+powerful use cases for &quot;includable&quot; units of resource choosing, resource
+presenting, resource manipulating applications within Sakai that I
+don't think we have even drawn the wide parameters of them yet.
+
+I won't go on any futher... I'm we will sure expand on these areas
+enormously at the summit. The names? We have successively had
+&quot;Oblets&quot; - Widely unpopular as smacking of Heliocentrism
+&quot;The Global Pan-Handler&quot; - Silly... &quot;pan-handled units&quot;.
+Everything else is just vague... &quot;view units&quot;, the standard locution
+&quot;reusable units of UI estate&quot;, &quot;application modules&quot;, &quot;dispatchable
+units&quot;, &quot;entity views&quot;, &quot;entity worlds&quot;, etc. etc.
+
+In any case, I have a strong feeling we agree in our goals even
+if we don't really have names for them yet :)
+
+Look forward to talking about this more next week,
+Cheers,
+Antranig.
+
+
+
+Quoting Paul Zablosky &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">Paul.Zablosky at ubc.ca</A>&gt;:
+
+&gt;<i> The intent of this message is to bring to a wider audience a discussion
+</I>&gt;<i> that started in this morning's UX Breeze meeting.
+</I>&gt;<i>
+</I>&gt;<i> One of the things we will be doing at the Summit later this month is
+</I>&gt;<i> defining, discussing, and prioritizing component proposals.  Daphne is
+</I>&gt;<i> developing exercises and activities
+</I>&gt;<i>
+</I>&lt;<A HREF="http://wiki.fluidproject.org/display/fluid/Component+Identification+and+Prioritization+Exercise">http://wiki.fluidproject.org/display/fluid/Component+Identification+and+Prioritization+Exercise</A>&gt;
+&gt;<i> to this end.  We are also going through cognitive walkthroughs,
+</I>&gt;<i> heuristic inspections, and accessibility assessments with the idea of
+</I>&gt;<i> identifying component solutions to common pain points.  We have a list
+</I>&gt;<i> of proposed components
+</I>&gt;<i> &lt;<A HREF="http://wiki.fluidproject.org/display/fluid/Component+Suggestions">http://wiki.fluidproject.org/display/fluid/Component+Suggestions</A>&gt;, and
+</I>&gt;<i> our reporting template includes a column for &quot;Identified Component&quot;.  We
+</I>&gt;<i> have begun categorizing components and adding descriptions.
+</I>&gt;<i>
+</I>&gt;<i> As we discussed all of this, two things became clear:
+</I>&gt;<i>
+</I>&gt;<i>    1. The pain point, or user-centric problem statement is something
+</I>&gt;<i>       that deserves more discussion.
+</I>&gt;<i>    2. The name &quot;component&quot; may not be appropriately descriptive of all
+</I>&gt;<i>       possible solution options.
+</I>&gt;<i>
+</I>&gt;<i> To clarify our understanding we came up with some alternatives to
+</I>&gt;<i> /component/, the best of which was /&quot;User-centric Reusable Solution&quot;/.
+</I>&gt;<i> This is not a term we would want to promulgate, but it is avoids the
+</I>&gt;<i> &quot;software plug-in&quot; notions that seem to cling to &quot;component&quot;.  At the
+</I>&gt;<i> same time we recognized the need to shift our focus a bit to pain points
+</I>&gt;<i> or &quot;user problematics&quot;.   What we plan to do is start a list of
+</I>&gt;<i> Identified Pain Points
+</I>&gt;<i> &lt;<A HREF="http://wiki.fluidproject.org/display/fluid/Identified+Pain+Points">http://wiki.fluidproject.org/display/fluid/Identified+Pain+Points</A>&gt; to
+</I>&gt;<i> collect those that might have potential for a reusable solution.
+</I>&gt;<i>
+</I>&gt;<i> Just what a &quot;Fluid Project Solution&quot; is will continue to evolve and
+</I>&gt;<i> become increasingly reified as solutions are created over time. Right
+</I>&gt;<i> now the most concrete example we have is the Component Library
+</I>&gt;<i> &lt;<A HREF="http://wiki.fluidproject.org/display/fluid/Components">http://wiki.fluidproject.org/display/fluid/Components</A>&gt;.   But we are
+</I>&gt;<i> inevitably going to identify problems to which there is no obvious
+</I>&gt;<i> component-library-member solution, and we want to capture and analyze
+</I>&gt;<i> them. What we lack is terminology for a problem solution that we can't
+</I>&gt;<i> imagine fitting into the library.
+</I>&gt;<i>
+</I>&gt;<i> So here are the questions:  Do we need another term that embraces both
+</I>&gt;<i> &quot;component as a member of the component library&quot;  and &quot;other solutions
+</I>&gt;<i> to user problematics&quot; and can we propose something that is meaningful
+</I>&gt;<i> and useful?  Should we broaden the meaning of component to address a
+</I>&gt;<i> wider range of solutions than it is now perceived to cover?
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>
+
+
+
+----------------------------------------------------------------
+This message was sent using IMP, the Internet Messaging Program.
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="000506.html">Is &quot;component&quot; a misnomer? Is a higher level term needed?
+</A></li>
+	<LI>Next message: <A HREF="000538.html">Is &quot;component&quot; a misnomer? Is a higher level term needed?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#507">[ date ]</a>
+              <a href="thread.html#507">[ thread ]</a>
+              <a href="subject.html#507">[ subject ]</a>
+              <a href="author.html#507">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

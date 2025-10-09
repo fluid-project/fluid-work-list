@@ -1,0 +1,158 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Non-public public functions: Conventions for identifying?
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Non-public%20public%20functions%3A%20Conventions%20for%20identifying%3F&In-Reply-To=%3C4CDA53D2.90600%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007287.html">
+   <LINK REL="Next"  HREF="007351.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Non-public public functions: Conventions for identifying?</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Non-public%20public%20functions%3A%20Conventions%20for%20identifying%3F&In-Reply-To=%3C4CDA53D2.90600%40colorado.edu%3E"
+       TITLE="Non-public public functions: Conventions for identifying?">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Wed Nov 10 08:12:02 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007287.html">Non-public public functions: Conventions for identifying?
+</A></li>
+        <LI>Next message: <A HREF="007351.html">Non-public public functions: Conventions for identifying?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7293">[ date ]</a>
+              <a href="thread.html#7293">[ thread ]</a>
+              <a href="subject.html#7293">[ subject ]</a>
+              <a href="author.html#7293">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Thanks for this reponse, Colin.
+The two of us had a chat after this thread on Monday which I wanted to 
+summarise to the list. There are a few subtleties with this approach 
+that we couldn't spend enough effort on trying to make clear :)
+
+I started by mentioning that I didn't think the term &quot;sneak peek&quot; 
+covered all of the cases for which we might make functions public that 
+are not part of our stable, committed API. It carries the suggestion 
+that everything we label in that way is something that we *do* have a 
+definite intention to make stable and committed someday - however for 
+example, giving the example of fluid.fetchResources.issueRequest that I 
+mentioned, this is a function for which we have no such intention.
+
+I then suggested that even though there were these two potentially 
+distinct kinds of reason for supporting &quot;public, unstable&quot; 
+functionality, it didn't seem important to distinguish to the users what 
+the reason was - that all they might be interested in was that they were 
+not stable and not to be relied on in a future release.
+
+Colin then made the point that this is not necessarily true. There is an 
+important issue of &quot;dissemination and direction of interest&quot; that goes 
+beyond mere &quot;use&quot;. For example, the API in our upcoming release 
+&quot;fluid.initDependents&quot; whilst it is right now unstable, is something 
+that we imminently intend to make stable, and is likely to become a 
+highly important part of our infrastructure, used daily. A user who is 
+interested in &quot;getting acquainted with upcoming framework functions&quot; 
+would certainly, for example, be interested in investing time 
+understanding this, &quot;sneak peek&quot; function. This is in contrast to, say, 
+the example of &quot;fluid.fetchResources.issueRequest&quot; - this is not a 
+fundamental feature that we have any definite intention about. A 
+developer would only come to discover this function through a specific 
+search in pursuit of delivering a particular kind of customisation to 
+their users - it has been made public only as a &quot;development courtesy&quot;.
+
+So it seems clear that these two categories, broadly named &quot;sneak peek&quot; 
+and &quot;development courtesy&quot; need to be conceived separately. This kind of 
+clear focus seems necessary especially in regards of the dangers that 
+can follow from being imprecise here - the &quot;upside&quot; of this approach is 
+increased flexibility and the possibility of a more meaningful dialogue 
+with our framework users about the kinds of APIs which will be 
+successful. The &quot;dark side&quot; of this coin is that it creates an 
+invitation for us to be sloppy about stabilising APIs and to continue 
+being &quot;exploratory&quot; indefinitely - especially faced with the really high 
+costs of maintaining API stability. Fluid is much more serious about 
+this issue than most comparable frameworks (many of whom think nothing 
+of making completely incompatible rewrites of their entire API from time 
+to time) but we are now significantly feeling the pain of maintaining 
+this stability under quite strong pressure to make API improvements.
+
+One important technique that we plan to deploy for assuring API 
+stability is the &quot;options chewing framework&quot;. A piece of code that Colin 
+wrote during the Fluid Engage period for &quot;model transformation&quot; is 
+something that we plan to use to convert &quot;old options to new&quot; - that is, 
+allowing implementations to evolve whilst exposing, on demand, 
+interfaces conforming to historical versions. This sort of thing is only 
+possible in light of Fluid's commitment to reducing all aspects of 
+development and configuration to transparent and declarative forms.
+
+We finished by observing that in the case of use of &quot;development 
+courtesy&quot; APIs we would need to be very vigilant. I suggested that even 
+a single attested use of one of these APIs by a framework client should 
+strongly motivate us to stabilise that function as part of the public API.
+
+On 08/11/2010 16:35, Colin Clark wrote:
+&gt;<i> Hey Antranig,
+</I>&gt;<i>
+</I>&gt;<i> Wow, quite an essay! I think that you actually summarize your point quite well with this snippet:
+</I>&gt;<i>
+</I>&gt;<i> On 2010-11-08, at 5:28 PM, Antranig Basman wrote:
+</I>&gt;<i>
+</I>&gt;&gt;<i> i) Fluid has a known and acknowledged audience of &quot;expert and/or desperate users&quot; who would prefer to knowingly make the choice of trading functionality for stability in the case they need to deliver new user features in a hurry - that is, their development cycles are significantly faster than Fluid can make a framework release.
+</I>&gt;&gt;<i> ii) Hiding functions in private scopes creates the risk of cut'n'paste code or even wholesale development of new approaches that can't be easily contributed back to the framework in future.
+</I>&gt;&gt;<i> iii) Writing core functions as public &quot;utilities&quot; forces us to think more clearly about their contract and also constrains their range of side-effects which improves the quality of the codebase in any case.
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> So, we're taking a different approach in Infusion, where we ensure that everything useful that we create is also available for our users to adapt and extend. This actually speaks to another issue touched on by Eli earlier in the thread--exposing functionality for testing. In reality, we've found that if a function needs to be made public in order to be unit tested, it's usually a sign that our users may also need that functionality in order to be able to fully customize or adapt the component. Our instinct to make something private is usually a sign of poor factoring, rather than a need to legitimately encapsulate it.
+</I>&gt;<i>
+</I>&gt;<i> This approach puts a burden on us to think deeply about the contract and API of all our public functions, and means we have to do a better job of communicating which functions are in progress or subject to change in future versions.
+</I>&gt;<i>
+</I>&gt;<i> I think we already have a tool for how to handle this sort of thing: our component status levels. In particular, the &quot;Sneak Peek&quot; status gives users an opportunity to work with new features early, yet clearly identifies APIs that are likely to change in the future. Perhaps we want to augment this by labelling certain functions as sneak peek and not providing detailed documentation for them at all. I'd suggest that developers can simply label such functions in the source code like this:
+</I>&gt;<i>
+</I>&gt;<i> /**
+</I>&gt;<i>   * This function has a status of sneak peek and is subject to change. As a result, it is currently undocumented.
+</I>&gt;<i>   */
+</I>&gt;<i>
+</I>&gt;<i> A comment like this should provide both our users and &quot;the poor documentation sod,&quot; as Anastasia hilariously put it, with enough information to use bleeding-edge APIs wisely.
+</I>&gt;<i>
+</I>&gt;<i> This brings us to Michelle's point: we need to compile a list of all the functions in Infusion 1.3 that are &quot;sneak peek,&quot; as well as an accompanying list of all functions that we'd prefer to leave undocumented. Antranig, since you raised this issue originally, can you start us off by compiling a list of the functions you're aware of that are currently in this category?
+</I>&gt;<i>
+</I>&gt;<i> Colin
+</I>&gt;<i>
+</I>&gt;<i> ---
+</I>&gt;<i> Colin Clark
+</I>&gt;<i> Technical Lead, Fluid Project
+</I>&gt;<i> <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+</I>&gt;<i>
+</I>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007287.html">Non-public public functions: Conventions for identifying?
+</A></li>
+	<LI>Next message: <A HREF="007351.html">Non-public public functions: Conventions for identifying?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7293">[ date ]</a>
+              <a href="thread.html#7293">[ thread ]</a>
+              <a href="subject.html#7293">[ subject ]</a>
+              <a href="author.html#7293">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

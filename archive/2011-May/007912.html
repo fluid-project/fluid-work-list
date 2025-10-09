@@ -1,0 +1,118 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Refactoring Engage's Screen Navigator
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Refactoring%20Engage%27s%20Screen%20Navigator&In-Reply-To=%3CDEFE87E6-D1D6-4A48-BF02-566B5495949A%40ocad.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007911.html">
+   <LINK REL="Next"  HREF="007914.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Refactoring Engage's Screen Navigator</H1>
+    <B>Cheetham, Anastasia</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Refactoring%20Engage%27s%20Screen%20Navigator&In-Reply-To=%3CDEFE87E6-D1D6-4A48-BF02-566B5495949A%40ocad.ca%3E"
+       TITLE="Refactoring Engage's Screen Navigator">acheetham at ocad.ca
+       </A><BR>
+    <I>Tue May 10 18:24:52 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007911.html">FLUID-4174-ii - Options chewing for Uploader backwards compatibility
+</A></li>
+        <LI>Next message: <A HREF="007914.html">Refactoring Engage's Screen Navigator
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7912">[ date ]</a>
+              <a href="thread.html#7912">[ thread ]</a>
+              <a href="subject.html#7912">[ subject ]</a>
+              <a href="author.html#7912">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>
+Engage's Screen Navigator contains some functionality that could be factored out and used in our upcoming documentation website, for the Instructional Demos. Colin has offered to look into doing this factoring, so here's a summary of what is required for the demos, starting with a bit of the background.
+
+There will undoubtably still be questions about exactly what is required, even after you read this email, so ask away, and we'll clarify and refine the specification.
+
+
+1. User experience of the Instructional Demos:
+
+We want visitors to the documentation to see, on a single page:
+  a) a working demo of one of a component's options, and
+  b) displays of the HTML, JS and CSS used to create that working demo.
+
+This would look something like this:
+  <A HREF="http://wiki.fluidproject.org/download/attachments/23561101/tech-docs-final-DEMOS-COMPONENT-VARIATION.png?version=1&amp;modificationDate=1302895468273">http://wiki.fluidproject.org/download/attachments/23561101/tech-docs-final-DEMOS-COMPONENT-VARIATION.png?version=1&amp;modificationDate=1302895468273</A>
+
+We will have roughly one of these demo pages per option, per component.
+
+
+2. Instructional Demos in the code base
+
+We'd like developers who check the code out of github to get the source for all of these demos. The plan, so far, is to split the current &quot;demos&quot; folder into two subfolders: &quot;showcase&quot; and &quot;instructional.&quot; The current demos, which are more showcase-style, will move into the &quot;showcase&quot; folder, and these new instructional demos will go into the &quot;instructional&quot; folder.
+
+
+3. Automatic insertion of the markup and code into the documentation pages
+
+We obviously don't want to duplicate the markup and code that's in the &quot;demos/instructional&quot; folder by copying and pasting it into the documentation website. We want a component that can extract the relevant bits from the files in &quot;demos/instructional&quot; subfolders and inject them into the documentation pages.
+
+The component will need to:
+  - load the 'source' file
+  - inject any required script tags into the header of the target page
+  - inject any required CSS links into the header of the target page
+  - inject the relevant HTML into the 'working' area of the target page
+  - inject the relevant HTML, JS and CSS into the 'display' areas of the target page
+
+
+Things to note, in no particular order:
+
+- The display of HTML and JS in the documentation pages is stripped down to only the essentials, so the component will need to be able to detect which portion of the source HTML is the &quot;relevant&quot; part. If the source page contains only the one demo (see point to ponder A, below), this should be pretty straightforward.
+
+- Some demos will have CSS, some will not.
+
+- Some demos (i.e. FSS demos) will not have any JS.
+
+
+Points to ponder:
+
+A) There will be many, many of these little demos. Within the documentation, we should definitely have one demo per page, but within the codebase, I wonder if that might be excessive. It might make more sense to have one HTML file per component, say, with multiple demos within the file. The question arises: How would this affect the design of the script that will extract the demos?
+
+A') Might we want to have multiple demos on a single documentation page? Different variations of customizing the same option? How would this affect the design of the script that will extract the demos?
+
+B) The target pages will all have an extremely similar layout, which seems to cry out for a Renderer template.
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">acheetham at ocad.ca</A>            Inclusive Design Institute
+                                        OCAD University
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007911.html">FLUID-4174-ii - Options chewing for Uploader backwards compatibility
+</A></li>
+	<LI>Next message: <A HREF="007914.html">Refactoring Engage's Screen Navigator
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7912">[ date ]</a>
+              <a href="thread.html#7912">[ thread ]</a>
+              <a href="subject.html#7912">[ subject ]</a>
+              <a href="author.html#7912">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

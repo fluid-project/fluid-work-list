@@ -1,0 +1,676 @@
+From acheetham at ocadu.ca  Thu May  2 11:16:45 2013
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Thu, 2 May 2013 15:16:45 +0000
+Subject: Designing a new UIO API
+Message-ID: <62626D15-7F0A-4BDB-B6B7-2C3EA0BB8474@ocadu.ca>
+
+
+At this week's UIO architecture meeting, Justin and I were tasked with proposing a new API for UIO: What should we ask integrators to do to incorporate UIO into their site?
+
+As we work on this, we're identifying certain goals that are guiding our choices. I've started a wiki page enumerating these ideas:
+
+    http://wiki.fluidproject.org/display/fluid/Designing+a+new+UIO+API
+
+(We do have draft APIs for some of this, but they're not quite ready for sharing yet.)
+
+I ask everyone to please have a look at the points on this page and weigh in now if you have any thoughts:
+ - Do you disagree with anything?
+ - Are we asking too much?
+ - Are there other considerations we should include?
+
+We'd rather get feedback while we're still formulating our ideas than after we think we've nailed things down.
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+
+From acheetham at ocadu.ca  Thu May  2 15:52:32 2013
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Thu, 2 May 2013 19:52:32 +0000
+Subject: Designing a new UIO API
+In-Reply-To: <62626D15-7F0A-4BDB-B6B7-2C3EA0BB8474@ocadu.ca>
+References: <62626D15-7F0A-4BDB-B6B7-2C3EA0BB8474@ocadu.ca>
+Message-ID: <532ECE48-3173-4272-9EEB-5735D6626187@ocadu.ca>
+
+
+Justin and I have updated the UIO API proposal wiki page with code snippets illustrating the proposed API:
+
+    http://wiki.fluidproject.org/display/fluid/Designing+a+new+UIO+API
+
+Please have a look and provide your feedback.
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+
+From jhung at ocadu.ca  Mon May  6 10:17:01 2013
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Mon, 6 May 2013 10:17:01 -0400
+Subject: UI Options carousel research
+Message-ID: <CAM7qu_HC2bSzZnQFY0j2+Fndt5mYwnePj4-m60MyfXioZ34ceA@mail.gmail.com>
+
+Hi everyone,
+
+In our push to implement the updated UI Options design, Heidi and I have
+been doing research into carousel content sliders so it will match these
+wireframes:
+http://wiki.fluidproject.org/display/fluid/%28Floe%29+UI+Options+Design+High+Fidelity%2C+C.1
+
+For the UI Options carousel, the following are requirements:
+
+   - ability to specify a number of items to be displayed
+   - navigation of carousel using keyboard, gestures, and pointing
+   - show a fragment of the next or previous item if more content is
+   outside the view of the carousel
+
+
+In our research, we investigated the following jQuery plugins: Coda
+Slider<http://kevinbatdorf.github.io/codaslider/>
+ / Liquid Slider <http://liquidslider.kevinbatdorf.com/>, jCarousel
+Lite<http://gmarwaha.com/jquery/jcarousellite/>,
+and Hans Hillen's accessible jQuery
+UICarousel<http://hanshillen.github.io/jqtest/#goto_carousel>
+.
+
+Of these plugins, Hans Hillen's accessible jQuery UI Carousel looks the
+most promising because it has a natural keyboard interaction, and
+appropriate ARIA markup (tested this in Voice Over and NVDA).
+
+For gesture based navigation, we will need to investigate adding a
+component that supports this interaction (i.e. jQuery mobile swipe).
+
+For displaying panel fragments of the next / previous item in the
+carousel view,
+we can use CSS styling on the left and right arrows to imitate these
+fragments. This will make implementation simpler and be visually similar to
+our wireframes. The disadvantage with this approach is that the fragment
+will not show any actual content of the next or previous panel, so clipping
+icons and text as seen in the wireframe will not be seen. We talked with
+Joanna Vass about this approach and she said it should be okay.
+
+We have begun testing jCarousel in an actual UI Options implementation to
+see how it performs. The ongoing work can be found in this branch:
+https://github.com/jhung/infusion/commits/FLUID-4972
+
+If you have feedback or suggestions, please let us know!
+
+- Jon
+
+-- 
+
+*JONATHAN HUNG*
+
+INCLUSIVE DESIGNER, IDRC****
+
+** **
+
+*T:* 416 977 6000 x3951****
+
+*F:* 416 977 9844****
+
+*E:* jhung at ocadu.ca****
+
+** **
+
+*OCAD UNIVERSITY*****
+
+Inclusive Design Research Centre****
+
+205 Richmond Street W, Toronto, ON, M5V 1V3****
+
+** **
+
+www.ocadu.ca****
+
+www.idrc.ocad.ca
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20130506/9585bf54/attachment.html>
+
+From antranig.basman at colorado.edu  Mon May 13 15:49:03 2013
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Mon, 13 May 2013 13:49:03 -0600
+Subject: Designing a new UIO API
+In-Reply-To: <532ECE48-3173-4272-9EEB-5735D6626187@ocadu.ca>
+References: <62626D15-7F0A-4BDB-B6B7-2C3EA0BB8474@ocadu.ca>
+	<532ECE48-3173-4272-9EEB-5735D6626187@ocadu.ca>
+Message-ID: <519143AF.9000800@colorado.edu>
+
+Hi, Justin and Anastasia - thanks for preparing this page, this looks like a great start. Here are a few 
+areas where the work can be extended in order to cover more of the cases we will encounter -
+
+i) There is too sharp a distinction between things which are "built-in" and things which are provided by 
+integrators. We anticipate that in real life, almost ALL practical uses of UIO will be in the scenarios 
+labelled under the headings "adding settings" and "removing settings". Therefore we need a smoother bridge 
+than the one provided between "out of the box" and "by an integrator".
+
+Whilst the point "It should not require knowledge of the Framework" is admirable in principle, in practice 
+it is impossible to deliver on since the main value in providing the framework is to aid integrators! But of 
+course we should strongly minimise the knowledge required in order to get simple configurations of UIO off 
+the ground. In practice I think the route proposed, via the "usePrepackagedSettings" flag is not a viable 
+compromise, since it gives too much privileged status to the so-called "out of the box" configuration and 
+sets a bar which cannot easily be achieved by integrators wishing to create their own "out of the box" 
+configurations which they wish to appear "just as good" as anything produced by the framework. I'll refer to 
+this point again later - in the meantime, I think the use of some grade names in the "out of the box" 
+configuration is unavoidable. We need to set a "best practice" both for integrators (3rd parties) as well as 
+users of integrators (4th parties) which is easy to achieve for everyone.
+
+So on point ii) It should not require knowledge of subcomponents in the UIO component tree is clearly 
+desirable, but right now this is only achievable for "out of the box". The route proposed for "integrators" 
+in the "add settings" and "remove settings" sections clearly requires knowledge of the subcomponents not 
+only by the integrators (3rd party) but the users of integrators (4th party) - this is undesirable, and we 
+should advertise the means to integrators how they can remove the need for knowledge of subcomponents to 4th 
+parties.
+
+iii) The proposed API currently makes no mention to one of the most important areas of configuration, which 
+is currently being worked on in Yura's branch - how it is that integrators define and configure the default 
+values for settings, both "out of the box" and other - Yura could do with some guidance as to what this 
+configuration is expected to look like.
+
+I'd like to see this page organised into 3 sections, broadly modelled on the ones that are there already -
+
+a) What to do to make use of the "out of the box" UIO (2nd parties)
+b) What an integrator can do to add and remove settings, or configure a completely fresh UIO (3rd parties)
+c) What the resulting API structure looks like to users of b) (4th parties)
+
+Ideally the page should highlight how very similar the resulting API looks between parts a) and c) - that 
+is, "no privileged status for 1st parties" (that is, us).
+
+In terms of details of the settings that will go in section b) -
+
+1) I and I think most of us prefer the use of new grade names rather than the use of demands blocks. The new 
+framework features (FLUID-4916 etc. ) make it much easier to achieve effects this way with less of the 
+complexity involved with demands blocks, which should be reserved for complex integration problems (like 
+those suffered by 5th parties etc.) - so the section "adding new settings" should be rewritten with this in 
+mind. The current "out of the box" configuration is being packaged as a set of grade names and this should 
+be surfaced in the section a) descriptions as well (so that it can become similar to section c).
+
+2) The answer to the query in the comment about template loading is the restrictions imposed by the lack of 
+the asynchronous ginger world, described in FLUID-4982. Until this work is done, all the prerequisites of a 
+component need to be available AT the moment it begins to instantiate, hence the reason its templates can't 
+be loaded by itself. Even assuming FLUID-4982 is not resolved at the time we next make a delivery of 
+UIOptions, we should be able to ease this work by means of delivering suitably coordinated gradeNames.
+
+As an overall strategy, I see in the various branches that have been either approved or are still in the 
+pipeline, the "ant sides" have individually been packaging the "out of the box" configuration as separate 
+gradeNames such as "fluid.uiEnhancer.defaultActions" etc. - all that we need in order to get as close as 
+necessary to the "one stop shop" for UIO which is aimed at by the "usePrepackagedSettings" flag is to 
+construct a new "overall grade" which ties together all of the 3 default grades (as well as the template 
+URLs they require) into a single package which can be applied by the user (2nd or 4th party) in a single place.
+
+Thanks,
+Antranig
+
+On 02/05/2013 13:52, Cheetham, Anastasia wrote:
+>
+> Justin and I have updated the UIO API proposal wiki page with code snippets illustrating the proposed API:
+>
+>      http://wiki.fluidproject.org/display/fluid/Designing+a+new+UIO+API
+>
+> Please have a look and provide your feedback.
+>
+
+
+From acheetham at ocadu.ca  Tue May 14 10:33:54 2013
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Tue, 14 May 2013 14:33:54 +0000
+Subject: Designing a new UIO API
+In-Reply-To: <519143AF.9000800@colorado.edu>
+References: <62626D15-7F0A-4BDB-B6B7-2C3EA0BB8474@ocadu.ca>
+	<532ECE48-3173-4272-9EEB-5735D6626187@ocadu.ca>
+	<519143AF.9000800@colorado.edu>
+Message-ID: <D4C6E0D7-DC9B-450E-9FF2-DA446209F8D3@ocadu.ca>
+
+
+Antranig, thanks for your feedback. I see your point about not elevating the 'pre-packaged' options to special status, and I agree that grade names would be a good way to allow simple use of the defaults as well as be a best practice for using *any* panels, be they defaults or not.
+
+I'll rework the wiki page a bit, but first: I'm not sure I understand what you mean when you refer to 3rd parties and 4th parties:
+
+> integrators (3rd parties) as well as users of integrators (4th parties)
+
+I envision a 3rd party to be something like the VideoPlayer WordPress plugin, which needs to create the media settings panels and add them to UIO, or someone creating a self-voicing plugin that adds settings panels to UIO (something like we did in the demo). Is this what you're thinking when you say 3rd party? And if so, what are you thinking when you say 4th party?
+
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+
+From yzenevich at ocadu.ca  Tue May 14 10:52:16 2013
+From: yzenevich at ocadu.ca (Zenevich, Yura)
+Date: Tue, 14 May 2013 14:52:16 +0000
+Subject: UIO settings store API
+References: <mailman.4170.1368543032.724.fluid-work@fluidproject.org>
+Message-ID: <9B3FF912-3820-4355-85EE-51A4BDCB56C6@ocad.ca>
+
+Hi everyone,
+
+Antranig suggested I ping the community about a small API change for UIO settings store component. I am changing its |save| and |fetch| methods to |set| and |get| respectively. You can see the changes as part of my pull request here: https://github.com/fluid-project/infusion/pull/323
+
+Let me know if you think these changes can potentially break things for the users. Please note that the UIO component has a "preview" status.
+
+Regards,
+
+Yura
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20130514/da2714e8/attachment.html>
+
+From antranig.basman at colorado.edu  Fri May 17 15:24:32 2013
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Fri, 17 May 2013 13:24:32 -0600
+Subject: Some naming issues for UIOptions
+Message-ID: <519683F0.4060800@colorado.edu>
+
+I think that yzen's branch for FLUID-4686 reforming UIOptions' Store grade at
+https://github.com/fluid-project/infusion/pull/323/files is nearly ready to go, but it has exposed some 
+global naming issues with our reworking of the component.
+
+An overall aim of this refactoring has been to produce a set of base grades which are "empty" so from the 
+point of view of our integrators (3rd parties) they have the ability to start from an empty canvas as 
+regards building new configurations of UIOptions.
+
+It has been our practice to give the name "default" to those particular "filled" grades which represent what 
+we have come to call the "out of the box" configuration of UIOptions, representing its default panels and 
+settings.
+
+For example, for the component still named "fluid.uiEnhancer", this grade itself now contains no 
+settings-specific material, and these definitions have been moved to a grade named 
+"fluid.uiEnhancer.defaultActions".
+
+Similarly, for the component still named "fluid.uiOptions", this grade is empty, and all definitions for the 
+built-in panels have been moved into "fluid.uiOptions.defaultSettingsPanels".
+
+This kind of convention seemed to work reasonably well until we got to the grade already named 
+"fluid.uiOptions.defaultModel" created in the FLUID-4686 branch. For this grade, the meaning of the word 
+"default" refers to "the default state of the UIOptions model for a particular configuration, before the 
+user has modified any settings", rather than the meaning of "default" in the cases I cited earlier, where it 
+means "the particular configuration of UIOptions that comes 'out of the box'".
+
+By analogy with the above grades, we need a default "empty" version of the "defaultModel" grade which would 
+seem to involve a confusing further use of the word "default". As the branch stands, the "empty" grade is 
+named "fluid.uiOptions.defaultModel" and the "filled" grade is named 
+"fluid.uiOptions.defaultModel.outOfTheBox" which is descriptive but breaks the pattern of the previous examples.
+
+I'd like to ask the community for comments and suggestions on this issue, as well as the general issue of 
+the level of API compatibility we are committed to for this release. My understanding is that since 
+UIOptions has so far only reached "preview" release status, we are not overly concerned with breaking API 
+changes where they are well-motivated. One particular issue which comes to mind is the renaming of the 
+UIOptions Store method from "fetch" to "get" and "save" to "set" as more conformant with the DataSource API 
+we have established elsewhere (for example, in the GPII and CSpace).
+
+Cheers,
+Antranig
+
+From johnny at abledaccess.com  Tue May 21 14:36:14 2013
+From: johnny at abledaccess.com (Johnny Taylor)
+Date: Tue, 21 May 2013 14:36:14 -0400
+Subject: Updated...
+Message-ID: <5DA45505-CC74-460D-88AD-EB247CCFDB9B@abledaccess.com>
+
+My profuse apologies to both Michelle and Colin (this was way too long in coming),
+
+I recently wrote an article on accessible font icons, based on the research The Fluid Project conducted <http://wiki.fluidproject.org/display/fluid/Research+the+viability+of+using+icon+fonts+in+UI+Options> on the subject. I was asked to "translate" their efforts into laymen's terms. Anyway, today I updated the heading structure of my article (as in I implemented one) to hopefully better ground the reader in what I found to be an exceptionally technical article to write. 
+
+So without further ado, I give to you;
+
+http://abledaccess.com/blog/accessible-font-icons/
+
+Hope you enjoy...
+
+Johnny
+
+From acheetham at ocadu.ca  Thu May 23 15:17:34 2013
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Thu, 23 May 2013 19:17:34 +0000
+Subject: Some naming issues for UIOptions
+In-Reply-To: <519683F0.4060800@colorado.edu>
+References: <519683F0.4060800@colorado.edu>
+Message-ID: <CF0654CE-9ADA-497E-8AF1-C5D3C05DD036@ocadu.ca>
+
+
+Antranig, this is an interesting topic. Naming can be a tricky thing; thinking about the issues you raise has really got me pondering.
+
+Here are some stream-of-conciousness thoughts: Some opinions, some musings, some questions?
+
+
+First, Antranig, some of the points in your email brought to mind the discussions started in the thread "Designing a new UIO API." In that thread, you pointed out that we don't want to somehow elevate the out-of-the-box set of panels and settings to any privileged status. You also said
+
+> We anticipate that in real life, almost ALL practical uses of UIO will be in the scenarios labelled under the headings "adding settings" and "removing settings".
+
+These points make a lot of sense to me. Combine them with the information in this email, and it seems that the natural, un-altered state of the components is: empty. I'm inclined to refer to the "natural, un-altered state of the components" as the "default" state.
+
+But if we use "default" in our naming of the empty components, how then do we refer to the set of out-of-the-box panels and settings? "outOfTheBox"? "builtIn"? "starter"? "basic"?
+
+Should we even be referring to them as a set at all? Correct me if I'm wrong, but I imagine there will be use-cases where integrators might want to use *some* of the out-of-the-box settings but not others. Perhaps there should be no single grade that adds all of them, but rather separate grades for each? (Personally, I think we *should* have a single grade that adds all the out-of-the-box settings in one go ? and not require six separate grades ? but I could probably be convinced otherwise by good arguments.)
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+
+From acheetham at ocadu.ca  Thu May 23 15:32:39 2013
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Thu, 23 May 2013 19:32:39 +0000
+Subject: UIO settings store API
+In-Reply-To: <9B3FF912-3820-4355-85EE-51A4BDCB56C6@ocad.ca>
+References: <mailman.4170.1368543032.724.fluid-work@fluidproject.org>
+	<9B3FF912-3820-4355-85EE-51A4BDCB56C6@ocad.ca>
+Message-ID: <AD6BDD0A-C4DD-44EA-A84A-58885D0DE5A4@ocadu.ca>
+
+
+On 2013-05-14, at 10:52 AM, Zenevich, Yura wrote:
+
+> Antranig suggested I ping the community about a small API change for UIO settings store component. I am changing its |save| and |fetch| methods to |set| and |get| respectively. You can see the changes as part of my pull request here: https://github.com/fluid-project/infusion/pull/323
+> 
+> Let me know if you think these changes can potentially break things for the users. Please note that the UIO component has a "preview" status.
+
+As you point out, the component is Preview status, which is defined as "Still growing, but with broad browser support. Expect new features in upcoming releases." Only the Sneak Peek status declares "APIs will change."
+
+That said, the redesign has broken the API already: Anyone upgrading UIO to the latest version is going to have to make changes to their code. I don't imagine that including changes to the Store component will add that much of a burden to what they'll already have to do.
+
+We are going to have to document all these changes clearly and thoroughly; we'll just have to remember to include the change in the Store API.
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+
+From colinbdclark at gmail.com  Fri May 24 15:07:32 2013
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Fri, 24 May 2013 13:07:32 -0600
+Subject: Fwd: Getting started with Infusion
+References: <EA32F58024FE6249922A998CBD909E816C1FD883@ocadmail-maildb.ocad.ca>
+Message-ID: <BE04DC84-CE6E-4ACD-9CE4-195820EC2D62@gmail.com>
+
+A note from our friend Geoffrey Shea about his use of UI Options and some difficulty he's had with getting working results from the tutorial. Can anyone lend him a hand?
+
+Colin
+
+---
+Colin Clark
+http://fluidproject.org
+
+Begin forwarded message:
+
+> From: "Shea, Geoffrey (Academic)" <gshea at faculty.ocadu.ca>
+> Subject: Getting started with Infusion
+> Date: 24 May, 2013 12:35:33 PM MDT
+> To: "infusion-users-owner at fluidproject.org" <infusion-users-owner at fluidproject.org>
+> 
+> I?ve followed the Fat Panel UI Options tutorial (guessing at what some of the instructions referred to) and my test page doesn?t work. What should I do now? (I?ve attached the page I created and the page I think I was instructed to modify.)
+>  
+> Thanks,
+>  
+> Geoffrey
+>  
+> Geoffrey Shea, MFA
+> Associate Professor
+> OCAD University
+> gshea at faculty.ocadu.ca
+> 519 369 3025 (studio)
+> 647 330 2989 (cell)
+>  
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20130524/a3b61f09/attachment.html>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20130524/a3b61f09/attachment-0001.html>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20130524/a3b61f09/attachment-0002.html>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20130524/a3b61f09/attachment-0003.html>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20130524/a3b61f09/attachment-0004.html>
+
+From colinbdclark at gmail.com  Sun May 26 21:51:53 2013
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Sun, 26 May 2013 19:51:53 -0600
+Subject: Updated...
+In-Reply-To: <5DA45505-CC74-460D-88AD-EB247CCFDB9B@abledaccess.com>
+References: <5DA45505-CC74-460D-88AD-EB247CCFDB9B@abledaccess.com>
+Message-ID: <10EE2E02-CAE2-46D0-B6B8-459DB1591EDB@gmail.com>
+
+Johnny,
+
+This is a really good summary. Thanks for sharing it!
+
+Colin
+
+---
+Colin Clark
+http://fluidproject.org
+
+On 2013-05-21, at 12:36 PM, Johnny Taylor <johnny at abledaccess.com> wrote:
+
+> My profuse apologies to both Michelle and Colin (this was way too long in coming),
+> 
+> I recently wrote an article on accessible font icons, based on the research The Fluid Project conducted <http://wiki.fluidproject.org/display/fluid/Research+the+viability+of+using+icon+fonts+in+UI+Options> on the subject. I was asked to "translate" their efforts into laymen's terms. Anyway, today I updated the heading structure of my article (as in I implemented one) to hopefully better ground the reader in what I found to be an exceptionally technical article to write. 
+> 
+> So without further ado, I give to you;
+> 
+> http://abledaccess.com/blog/accessible-font-icons/
+> 
+> Hope you enjoy...
+> 
+> Johnny
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From acheetham at ocadu.ca  Tue May 28 11:25:47 2013
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Tue, 28 May 2013 15:25:47 +0000
+Subject: Getting started with Infusion
+In-Reply-To: <BE04DC84-CE6E-4ACD-9CE4-195820EC2D62@gmail.com>
+References: <EA32F58024FE6249922A998CBD909E816C1FD883@ocadmail-maildb.ocad.ca>
+	<BE04DC84-CE6E-4ACD-9CE4-195820EC2D62@gmail.com>
+Message-ID: <7A195B96-59D4-40F9-BBE2-19437A285225@ocadu.ca>
+
+
+>> From: "Shea, Geoffrey (Academic)" <gshea at faculty.ocadu.ca>
+>> Subject: Getting started with Infusion
+>> Date: 24 May, 2013 12:35:33 PM MDT
+>> To: "infusion-users-owner at fluidproject.org" <infusion-users-owner at fluidproject.org>
+>> 
+>> I?ve followed the Fat Panel UI Options tutorial (guessing at what some of the instructions referred to) and my test page doesn?t work. What should I do now? (I?ve attached the page I created and the page I think I was instructed to modify.)
+>>  
+>> Thanks,
+>>  
+>> Geoffrey
+
+Hi, Geoffrey,
+
+I had a look at your files, and I think I've found the problem: It's because of something missing from our documentation.
+
+Your script needs to be run only once the document is ready, since it tries to access elements on the page. You'll need to wrap your code inside a document-ready event handler, like this:
+
+$(document).ready(function () {
+    fluid.pageEnhancer(?);
+    ...
+});
+
+I've modified the tutorial to include this.
+
+Another thing I notice is that you have two calls to fluid.pageEnhancer(), again probably a result of a lack of clarity in the documentation. You only need one call; the documentation starts by describing the basic call, and then explains how to modify it for the fat-panel use. It obviously gave the impression that you need both calls. I've tried to clear that up.
+
+You mentioned in your email that you had to guess at what some of the instructions refer to. I would love to hear where you found things confusing, since we're always trying to improve our documentation. Feedback from users is especially helpful. Please feel free to ask questions here on the mailing list, or in the IRC channel for a possibly more timely response:
+
+http://wiki.fluidproject.org/display/fluid/IRC+Channel
+
+I hope these comments help. Please let us know how it goes, and please ask any questions you might have. We'll do what we can to get you up and running.
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+
+From acheetham at ocadu.ca  Tue May 28 15:08:20 2013
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Tue, 28 May 2013 19:08:20 +0000
+Subject: Getting started with Infusion
+In-Reply-To: <EA32F58024FE6249922A998CBD909E816C1FEB52@ocadmail-maildb.ocad.ca>
+References: <EA32F58024FE6249922A998CBD909E816C1FD883@ocadmail-maildb.ocad.ca>
+	<BE04DC84-CE6E-4ACD-9CE4-195820EC2D62@gmail.com>
+	<7A195B96-59D4-40F9-BBE2-19437A285225@ocadu.ca>
+	<EA32F58024FE6249922A998CBD909E816C1FEB52@ocadmail-maildb.ocad.ca>
+Message-ID: <B4958158-3963-4E9B-82B4-51E0822F3DBA@ocadu.ca>
+
+
+Geoffrey, thanks for your reply. Your comments are very helpful: It's hard for us to anticipate the all various perspectives that people come to our documentation with. I will try to do two things:
+
+1) Answer your specific questions here, and
+2) Improve our documentation so that the next person doesn't have to ask these questions.
+
+
+> I was confused by the instruction to modify: FatPanelUIOptionsFrame.html, because it didn't say where to fund this file.
+
+Given that you've got your page working, I guess you eventually figured this one out. I will definitely update the docs to specify where to find the file.
+
+> What is Fluid compared to Infusion?
+
+- Infusion is the JavaScript framework and component library (User Interface Options is one of the components in the library; there are several others available as well).
+
+- Fluid is the open-source community that created and maintains Infusion, among other things.
+
+I suspect that the documentation might use the two words interchangeably some times. I'll try to clean that up a bit.
+
+> Why doesn't the page: How Infusion Works tell me how Infusion works? (Instead giving me links to dozens of articles about topics that are confusing. ("that-ism"? "Markup Agnosticism"?)
+
+Good point. Infusion is a pretty comprehensive toolkit, and we most likely couldn't describe it in one page, but your question suggests that the "How Infusion Works" page would benefit from some overview text, perhaps with suggested paths through the documentation. Plus, we could certainly think of better names for pages like "that-ism" :-)
+
+> Why don't you use the Infusion tool on your own website?
+
+Ah, that's another good point. Our documentation is currently hosted using Confluence, a wiki. It is a powerful wiki, but our documentation requirements have outgrown it. We are currently searching for an alternative platform which would meet our needs, and those needs would include the ability to apply UI Options to the site.
+
+> I would have liked to see links to actual sites that use the Infusion tool. The Demos seemed overly specific.
+
+I will definitely add links to sites that use User Interface Options, such as
+http://www.inclusivedesign.ca/
+http://handbook.floeproject.org/
+http://studios.fluidproject.org/
+http://www.oercommons.org/
+
+
+> Mostly I am interested in a overall workflow explanation. To wit, I have a site I am building and I am trying to see if I can incorporate Infusion. I have this one page working: http://durhamart.on.ca/access/. It's okay, but there are problems with the initial view (e.g. Black on White). The default line spacing is too small and the menu items are too small. I know the user can increase these, but how would I make it better to begin with (without entirely redesigning my site)?
+
+I see that you've nicely scoped your styles to a theme name, so that they can be swapped out. Part of the problem is that it looks like you've scoped *all* of your styles to the theme name. This is not correct (and that's obviously not clear in the documentation): You should only scope colour-related styles. When you choose a different colour scheme, UI Options essentially removes any styles that you've scoped, so you're removing your layout, etc.
+
+So:
+ - If it's something that should change when you switch to another colour scheme (for example, the red links), then you should scope it using your theme name.
+ - If it's something you want to stay the same across different colour schemes (e.g. layout and positioning, font size, etc) then *don't* scope it using the theme name.
+
+This will mean that some of your style blocks will need to be split out into two block. For example:
+
+.uio-demo-theme .redheader {
+    background-color: #CC3333;
+    height: 4px;
+    width: 100%;
+}
+
+would have to become
+
+.redheader {
+    height: 4px;
+    width: 100%;
+}
+.uio-demo-theme .redheader {
+    background-color: #CC3333;
+}
+
+Does that make sense?
+
+If you change your styles to only scope colour-related styles, it will probably address many of the problems you're seeing.
+
+> And where do I find out about Tables of Content? What are they? Site navigation or page navigation?
+
+The Table of Contents is another component offered as part of the Infusion package, and it is included with UI Options. It adds to the page a nested list of all the headings on the page, so it can help people to get an overview of what's on the page, and help them navigate the page.
+
+In order for this to work, you need to add an empty <div> to your page where you want the Table of Contents to appear. (I see that the tutorial is missing that part, sorry.)
+
+The <div> should have a class of 'flc-toc-tocContainer', like this:
+
+    <div class="flc-toc-tocContainer"> </div>
+
+You can also add your own class if you like, and create your own styling for it so that it blends in with your site however you'd like.
+
+> The whole thing seems like a great idea, but I'm unsure if I am approaching it correctly?
+
+You're definitely on the right path! And I'm delighted to have your questions, please keep them coming. Hopefully we can help you get set up, and in the process we'll also learn some things that will help us to improve our documentation.
+
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+
+From acheetham at ocadu.ca  Thu May 30 15:55:51 2013
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Thu, 30 May 2013 19:55:51 +0000
+Subject: API changes in Infusion
+Message-ID: <49EF0B47-37D8-4E5C-B3A6-290F452CD8FA@ocadu.ca>
+
+
+If you are making changes that will need to be updated or added to the documentation (whether in the Framework or any of the components), please either: update the documentation itself
+
+	http://wiki.fluidproject.org/display/docs/Infusion+Documentation
+
+or at least make brief notes on the changes on this wiki page:
+
+	http://wiki.fluidproject.org/display/fluid/Infusion+1.5+Documentation+Changes
+
+A lot is changing in the Framework and component library that will affect the APIs in many places. All of these changes will need to be documented, both as updates/additions to the docs and in "migration" tutorials, where necessary.
+
+I will monitor the Documentation Changes page and try to get a start on updating the documentation, but this should be a community effort. As the release draws nearer, we can also use this list as a task list for documentation sprints.
+
+I've already started updating the docs with changes that went into the Framework earlier this spring; I'll try to make notes on that on the Changes page.
+
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+
+From acheetham at ocadu.ca  Fri May 31 16:29:16 2013
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Fri, 31 May 2013 20:29:16 +0000
+Subject: Designing a new UIO API
+In-Reply-To: <D4C6E0D7-DC9B-450E-9FF2-DA446209F8D3@ocadu.ca>
+References: <62626D15-7F0A-4BDB-B6B7-2C3EA0BB8474@ocadu.ca>
+	<532ECE48-3173-4272-9EEB-5735D6626187@ocadu.ca>
+	<519143AF.9000800@colorado.edu>
+	<D4C6E0D7-DC9B-450E-9FF2-DA446209F8D3@ocadu.ca>
+Message-ID: <F27BABE3-05E0-483A-8629-CDC64C9C65A8@ocadu.ca>
+
+
+I have tried to rework the UIO API proposal wiki page based on Antranig's helpful feedback:
+
+    http://wiki.fluidproject.org/display/fluid/Designing+a+new+UIO+API
+
+I'm still not quite clear on what "4th parties" are, so I haven't yet filled in that section, but there's enough there that I'd like another round of feedback.
+
+Please have a look and contribute to this email thread with your thoughts.
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+

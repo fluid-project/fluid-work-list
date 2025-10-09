@@ -1,0 +1,147 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> API name change ideas for Infusion 1.0
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20API%20name%20change%20ideas%20for%20Infusion%201.0&In-Reply-To=%3C1B1549E4-A9A0-4A55-A9F7-B5B9F2D8BDC5%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="004145.html">
+   <LINK REL="Next"  HREF="004152.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>API name change ideas for Infusion 1.0</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20API%20name%20change%20ideas%20for%20Infusion%201.0&In-Reply-To=%3C1B1549E4-A9A0-4A55-A9F7-B5B9F2D8BDC5%40utoronto.ca%3E"
+       TITLE="API name change ideas for Infusion 1.0">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Tue Mar 31 16:16:48 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="004145.html">API name change ideas for Infusion 1.0
+</A></li>
+        <LI>Next message: <A HREF="004152.html">API name change ideas for Infusion 1.0
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4147">[ date ]</a>
+              <a href="thread.html#4147">[ thread ]</a>
+              <a href="subject.html#4147">[ subject ]</a>
+              <a href="author.html#4147">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hey,
+
+On 31-Mar-09, at 11:10 AM, Anastasia Cheetham wrote:
+&gt;&gt;<i> To me, it automates the complete lifecycle process of &quot;applying&quot;
+</I>&gt;&gt;<i> a change to the model...
+</I>&gt;<i>
+</I>&gt;<i> ModelManager?
+</I>
+I've always been wary of giving code a vague name like &quot;Manager.&quot; It  
+tends to point to a design where the identity of the object is poorly  
+defined, and inevitably accumulates various bits of cross-cutting  
+logic. The DARApplier is pretty tightly defined, though it is abstract  
+in real-world terms.
+
+The best metaphor we've come up with so far for the DARApplier is as a  
+personal assistant. Imagine the model as a busy executive who needs  
+help in handling requests from people (the views). The DARApplier  
+fields requests for changes to the model, consults others who can help  
+make a decision, and if approved, the request is passed on to the  
+model itself.
+
+This metaphor is a bit of a stretch, and doesn't help me much with  
+naming ideas, but perhaps it will be useful to everyone else.
+
+Having been the author of several poorly named things called  
+&quot;Managers,&quot; I'm hesitant to add another to our framework. That said,  
+these are such abstract things. Riffing off your suggestion, I also  
+seem to come up with equally generic names:
+
+ModelHelper
+ModelChanger
+ModelCenter
+ModelHub
+
+I don't really like any of these much.
+
+&gt;&gt;<i> * Fluid.js: fluid.findKeyInObject()
+</I>&gt;&gt;<i> This is a framework utility that performs reverse lookups in an  
+</I>&gt;&gt;<i> object: pass in a value, and you'll get its associated key. This  
+</I>&gt;&gt;<i> name always confuses me about the order and nature of the arguments.
+</I>&gt;<i>
+</I>&gt;<i> Sounds like it might be better named fluid.findKeyForValue() ? The  
+</I>&gt;<i> required parameters include the value and the object to search in...  
+</I>&gt;<i> findKeyForValueInObject() is getting a bit annoyingly long...
+</I>
+This awful name was entirely my doing... a late night change on the  
+eve of Infusion 0.5. :(
+
+I'm cool with fluid.findKeyForValue(). If people are worried about  
+verbosity, how about fluid.keyForValue()?
+
+&gt;&gt;&gt;<i> * UIEnhancer
+</I>&gt;<i>
+</I>&gt;&gt;&gt;<i> UIEnhancer is the companion to UI Options, and is the component  
+</I>&gt;&gt;&gt;<i> responsible for actually transforming the page based on user  
+</I>&gt;&gt;&gt;<i> preferences. I like the name, but I wonder if it will be confused  
+</I>&gt;&gt;&gt;<i> with the concept of Progressive Enhancement. We'll likely add  
+</I>&gt;&gt;&gt;<i> framework-level support for progressively enhancing components in  
+</I>&gt;&gt;&gt;<i> a future release. Maybe UITransfomer instead?
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;<i> Naming this one has been hard! So far it has been called StyleAble,  
+</I>&gt;&gt;<i> Skin and UIEnhancer. I'm happy to rename again - we hadn't thought  
+</I>&gt;&gt;<i> of the confusion with Progressive Enhancement during the last  
+</I>&gt;&gt;<i> naming discussion. I like UITransformer - it was the runner up  
+</I>&gt;&gt;<i> during the last conversation which you can see in the channel logs  
+</I>&gt;&gt;<i> starting at 16:01:
+</I>&gt;&gt;<i> <A HREF="http://wiki.fluidproject.org/display/fluid/fluid-work+IRC+Logs-2009-02-26">http://wiki.fluidproject.org/display/fluid/fluid-work+IRC+Logs-2009-02-26</A>
+</I>&gt;<i>
+</I>&gt;<i> Well, cars that turn into robots comes to mind, but other than that,  
+</I>&gt;<i> I'd be ok with UITransformer.
+</I>
+
+Well, this is one we don't necessarily have to rename. Do others think  
+that there could be a risk that people will confuse the UIEnhancer  
+with support for progressive enhancement?
+
+Or, alternatives to UITransformer? Yes, it's geeky.
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="004145.html">API name change ideas for Infusion 1.0
+</A></li>
+	<LI>Next message: <A HREF="004152.html">API name change ideas for Infusion 1.0
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4147">[ date ]</a>
+              <a href="thread.html#4147">[ thread ]</a>
+              <a href="subject.html#4147">[ subject ]</a>
+              <a href="author.html#4147">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

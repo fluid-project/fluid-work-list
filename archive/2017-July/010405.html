@@ -1,0 +1,116 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Continuous integration and Wordpress development
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Continuous%20integration%20and%20Wordpress%20development&In-Reply-To=%3CC190DBB5-F5CF-438A-8551-282E6FAC0FA0%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010404.html">
+   <LINK REL="Next"  HREF="010409.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Continuous integration and Wordpress development</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Continuous%20integration%20and%20Wordpress%20development&In-Reply-To=%3CC190DBB5-F5CF-438A-8551-282E6FAC0FA0%40gmail.com%3E"
+       TITLE="Continuous integration and Wordpress development">colinbdclark at gmail.com
+       </A><BR>
+    <I>Mon Jul 10 20:40:30 UTC 2017</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010404.html">Continuous integration and Wordpress development
+</A></li>
+        <LI>Next message: <A HREF="010409.html">Continuous integration and Wordpress development
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10405">[ date ]</a>
+              <a href="thread.html#10405">[ thread ]</a>
+              <a href="subject.html#10405">[ subject ]</a>
+              <a href="author.html#10405">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Jon,
+
+Great explanation of the issues involved! It doesn't sound like the two approaches are mutually exclusive, which is good. 
+
+For sites that we host within our community, I think it's very reasonable to work with Gio and others to create a standard container that includes our supported version of WordPress, the UIO plugin, our parent theme, and a &quot;blank&quot; or &quot;stub&quot; child theme all set up for people to edit. Then it's (hopefully) as simple as spinning up the container for a new site and regenerating it when upgrades to the theme or plugin are required. As you say, a simple tutorial for people who aren't WordPress or Git experts will be crucial so that people understand where to put their changes and enhancements so that they won't get replaced when upgrades occur.
+
+When the theme gets to the point where it's ready for broad use by people who aren't within our community or aren't quite WP-savvy, then we can publish to the official theme repository.
+
+Colin
+
+&gt;<i> On Jul 10, 2017, at 4:12 PM, Hung, Jonathan &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jhung at ocadu.ca</A>&gt; wrote:
+</I>&gt;<i> 
+</I>&gt;<i> Hi everyone,
+</I>&gt;<i> 
+</I>&gt;<i> We've been designing, developing, and deploying more and more Wordpress sites for various IDRC projects. Many of these sites are using two common components:
+</I>&gt;<i> 
+</I>&gt;<i> Floe UI Options Wordpress Plugin &lt;<A HREF="https://github.com/fluid-project/uio-wordpress-plugin">https://github.com/fluid-project/uio-wordpress-plugin</A>&gt;
+</I>&gt;<i> Floe wp-a11y theme&#160; &lt;<A HREF="https://github.com/jhung/wp-a11y-theme/tree/foundation">https://github.com/jhung/wp-a11y-theme/tree/foundation</A>&gt;(in development)
+</I>&gt;<i> 
+</I>&gt;<i> Since many of these production sites are using their own customizations on the wp-a11y theme, there needs to be a good way to propagate changes to the wp-a11y theme to these sites without affecting the customizations.
+</I>&gt;<i> 
+</I>&gt;<i> Approach 1: Core features + Continuous Integration
+</I>&gt;<i> 
+</I>&gt;<i> A possible approach to this would be to create a standard WP configuration with the following features:
+</I>&gt;<i> 
+</I>&gt;<i> UIO Plugin + Continuous Integration configured to get changes from github
+</I>&gt;<i> wp-a11y theme configured to get changes from github
+</I>&gt;<i> a wp-a11y child theme stub for the customizations
+</I>&gt;<i> documentation explaining how child theme development would work
+</I>&gt;<i> 
+</I>&gt;<i> This would give us the ability to push changes to the UIO Plugin and the wp-a11y theme without clobbering any changes (assuming the site authors did not directly edit the theme files).
+</I>&gt;<i> 
+</I>&gt;<i> Approach 2: Register with Wordpress.org &lt;<A HREF="http://wordpress.org/">http://wordpress.org/</A>&gt;
+</I>&gt;<i> 
+</I>&gt;<i> Another approach is to register both the UIO Plugin and the wp-a11y theme with Wordpress.org &lt;<A HREF="http://wordpress.org/">http://wordpress.org/</A>&gt; and have changes pushed out using the WP update process. Ultimately I think this would be ideal for end users outside of the IDRC, but the wp-a11y theme has a way to go before it's ready.
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> Does anyone have any thoughts on how we might do this? Does Approach #1 seem reasonable?
+</I>&gt;<i> 
+</I>&gt;<i> - Jon.
+</I>&gt;<i> 
+</I>&gt;<i> ---
+</I>&gt;<i> Jonathan Hung, Inclusive Designer
+</I>&gt;<i> Email: <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jhung at ocadu.ca</A> &lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jhung at ocadu.ca</A>&gt;
+</I>&gt;<i> OCAD University
+</I>&gt;<i> Inclusive Design Research Centre
+</I>&gt;<i> 
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A> &lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&gt;
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A> &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>&gt;
+</I>-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170710/8e928375/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170710/8e928375/attachment.html</A>&gt;
+</PRE>
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010404.html">Continuous integration and Wordpress development
+</A></li>
+	<LI>Next message: <A HREF="010409.html">Continuous integration and Wordpress development
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10405">[ date ]</a>
+              <a href="thread.html#10405">[ thread ]</a>
+              <a href="subject.html#10405">[ subject ]</a>
+              <a href="author.html#10405">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

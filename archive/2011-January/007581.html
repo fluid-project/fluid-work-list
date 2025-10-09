@@ -1,0 +1,201 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> SVN-Git migration plan
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20SVN-Git%20migration%20plan&In-Reply-To=%3CD5185FEE-DB35-4B96-9640-E01EC72E76E6%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007579.html">
+   <LINK REL="Next"  HREF="007584.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>SVN-Git migration plan</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20SVN-Git%20migration%20plan&In-Reply-To=%3CD5185FEE-DB35-4B96-9640-E01EC72E76E6%40gmail.com%3E"
+       TITLE="SVN-Git migration plan">colinbdclark at gmail.com
+       </A><BR>
+    <I>Tue Jan 25 20:37:39 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007579.html">Reminder: Completed Maintenance: build.fluidproject.org, 24 Jan.	2011, 16:00-16:30 EST
+</A></li>
+        <LI>Next message: <A HREF="007584.html">SVN-Git migration plan
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7581">[ date ]</a>
+              <a href="thread.html#7581">[ thread ]</a>
+              <a href="subject.html#7581">[ subject ]</a>
+              <a href="author.html#7581">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Justin,
+
+Here are my notes from our marathon SVN-Git migration planning meeting this afternoon. I've also copied fluid-work so that  everyone else can see our draft plan for what to do with each of the directories that currently live in SVN.
+
+Colin
+
+Fluid Project Organization Github Layout
+--------------------------------
+
+Master Repositories
+
+1. Infusion
+2. Engage
+3. Kettle
+4. Image Gallery 2
+5. OSDPL
+6. Workshops
+7. Websites
+9. Build scripts
+10. Builder
+
+Prominent Branches and Forks
+
+A. Documentation and demos (in #1)
+B. mFSS Firefox theme (forked from #1)
+C. VideoPlayer (forked from #1 or standalone)
+
+Copy History for Infusion, Kettle, and Engage Core
+---------------------------------------------------
+
+1. Infusion Repository History
+  a. utoronto/fluid/components &gt; utoronto/fluid/trunk 
+  b. utoronto/fluid/components/trunk &gt; fluid/components/trunk 
+  c. fluid/components/trunk &gt; fluid/infusion/trunk
+
+2. Engage Core Repository History
+  a. incubator/engage-client/trunk &gt; fluid/fluid-engage-core/trunk
+  b. fluid/fluid-engage-core &gt; fluid/engage/fluid-engage-core
+
+3. Kettle Repository History
+  a. incubator/engage-sketches &gt; fluid/fluid-engage-kettle/trunk
+  b. fluid/fluid-engage-kettle &gt; fluid/engage/fluid-engage-kettle
+
+
+Directory-by-directory plan for migrating SVN
+---------------------------------------------
+
+VULAB
+  all 				-&gt; Delete
+
+FLUID
+
+decapod/   		-&gt; Delete
+engage/    		-&gt; Migrate to git
+final-report-2009/ 	-&gt; Leave as-is
+fluid-all/ 		-&gt; Delete, unnecessary in the Git world
+gallery-portlet/ 	-&gt; Delete, ancient
+image-gallery/ 		-&gt; Migrate to git
+infrastructure/
+infusion/		-&gt; Migrate to git	
+pattern-cms/		-&gt; Migrate to git
+
+
+INFRASTRUCTURE
+
+build-scripts/		-&gt; Migrate to git or replace
+fluid-release-all/	-&gt; Delete, unnecessary in the Git world
+gallery-build/		-&gt; Delete, ancient
+gallery2-build/		-&gt; ?? (need Git externals or a shell script)
+infusionBuilder/	-&gt; Migrate to git
+infusionBuilder-server-deploy/	-&gt; Consolidate with Builder
+portlet-build/		-&gt; Delete, ancient
+
+
+SCRATCHPAD
+
+FSOSS-2009/		-&gt; Migrate to workshop repo
+FliquorPortlet/		-&gt; Migrate to workshop repo
+Mobile-FSS/		-&gt; Delete
+Preferences/		-&gt; Delete
+acceptance-tests/	-&gt; Migrate to Justin's own repo
+ajaxResources/		-&gt; Delete
+autocomplete-ioc-demo/	-&gt; Migrate to documentation branch
+bug-parade/		-&gt; Delete
+collectionspace-ui-schema/	-&gt; Delete
+couch-views/		-&gt; Consolidate with Engage
+debug/			-&gt; Delete
+domMutationEvent/	-&gt; Offer to Joseph or delete it
+extremal-pager/		-&gt; Offer to Antranig or delete
+fluidproject-website/	-&gt; Delete
+frameworkExamples/	-&gt; Delete
+infusion-workshop/	-&gt; Migrate to workshop repo
+inline-edit/		-&gt; Delete
+jack-test/		-&gt; Delete
+javascript-workshop/	-&gt; Migrate to workshop repo
+jquery-conf-examples/	-&gt; Migrate to workshop repo
+jquery-ui-dialog-and-slider/	-&gt; Delete
+jquery-workshop/	-&gt; Migrate to workshop repo
+js-perftests/		-&gt; Offer to Antranig (or Colin)
+lightbox_ports/		-&gt; Delete
+markupExamples/		-&gt; Delete
+menu/			-&gt; Delete
+mobile-design-testing-platform/	-&gt; Ask James (migrate to design?)
+mobile-workshop/	-&gt; Migrate to workshop repo
+multiple-infusion-tests/	-&gt; Delete
+multiple-renderers/	-&gt; Ask Anastasia or delete
+myCollection-tryout/	-&gt; Include as part of Engage migration
+objectCodeEntry/	-&gt; Include as part of Engage migration
+pager-rendered/		-&gt; Delete
+progress-indicator/	-&gt; Migrate to Website repo
+rendered-lightbox/	-&gt; Delete
+services-sketches/	-&gt; Merge into Engage repo
+springboards/		-&gt; Delete
+tabindex/		-&gt; Offer to Joseph or delete it
+tutorials/		-&gt; Move grid-reorderer and renderer to docs branch
+uploader/		-&gt; Offer to Cindy or Colin
+uploader2/		-&gt; Delete
+
+INCUBATOR
+
+aegis-demo-nov-2010/	-&gt; Delete
+batched-pager/		-&gt; ** BOZ **
+engage/			-&gt; Give paging directory to Justin
+engage-website/		-&gt; Migrate to Websites repo
+infusionBuilder/	-&gt; Delete
+mfss_firefox/		-&gt; Fork Infusion, apply changes there
+phoneGap/		-&gt; ** BOZ **
+primer/			-&gt; Delete
+progress/		-&gt; Delete
+rhino/			-&gt; Offer to Antranig
+uiOptions/		-&gt; Fork Infusion, apply changes there
+uploader/		-&gt; Delete
+videoPlayer/		-&gt; Migrate to VideoPlayer repo
+
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007579.html">Reminder: Completed Maintenance: build.fluidproject.org, 24 Jan.	2011, 16:00-16:30 EST
+</A></li>
+	<LI>Next message: <A HREF="007584.html">SVN-Git migration plan
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7581">[ date ]</a>
+              <a href="thread.html#7581">[ thread ]</a>
+              <a href="subject.html#7581">[ subject ]</a>
+              <a href="author.html#7581">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

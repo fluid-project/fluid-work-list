@@ -1,0 +1,107 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Uploader, Gears, and multipart POSTs
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Uploader%2C%20Gears%2C%20and%20multipart%20POSTs&In-Reply-To=%3CB2E1F95E-385C-479F-B785-ECA9F04D87EB%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="003659.html">
+   <LINK REL="Next"  HREF="003666.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Uploader, Gears, and multipart POSTs</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Uploader%2C%20Gears%2C%20and%20multipart%20POSTs&In-Reply-To=%3CB2E1F95E-385C-479F-B785-ECA9F04D87EB%40utoronto.ca%3E"
+       TITLE="Uploader, Gears, and multipart POSTs">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Thu Feb 12 16:20:13 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="003659.html">Uploader, Gears, and multipart POSTs
+</A></li>
+        <LI>Next message: <A HREF="003666.html">Fwd: How should we test fluid-all.js?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3660">[ date ]</a>
+              <a href="thread.html#3660">[ thread ]</a>
+              <a href="subject.html#3660">[ subject ]</a>
+              <a href="author.html#3660">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hey,
+
+On 12-Feb-09, at 11:05 AM, Antranig Basman wrote:
+
+&gt;<i> The POST data from Gears is limited by the API to consist purely
+</I>&gt;<i> of a file slice. You have arbitrary control over headers, but
+</I>&gt;<i> there is not sufficient leeway in the API to compose a proper
+</I>&gt;<i> formenc multipart request - in particular, a POST body may not
+</I>&gt;<i> consist of any more file slices than one, nor can you add
+</I>&gt;<i> the required slice boundaries.
+</I>
+Yep, Antranig has described it perfectly. To be needlessly precise,  
+the request from Gears looks like this:
+
+POST /sakai-imagegallery2-web/site/multiFileUpload HTTP/1.1
+Host: localhost:8080
+User-Agent: Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10.5; en-US; rv: 
+1.9.0.6) Gecko/2009011912 Firefox/3.0.6 Ubiquity/0.1.5
+Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8
+Accept-Language: en-us,en;q=0.5
+Accept-Encoding: gzip,deflate
+Accept-Charset: ISO-8859-1,utf-8;q=0.7,*;q=0.7
+Keep-Alive: 300
+Content-Type: multipart/form-data
+content-disposition: attachment; filename='Banana.jpg'
+Content-Range: bytes 1708
+Content-Length: 1708
+Pragma: no-cache
+Cache-Control: no-cache
+
+[binary stream of the file itself goes here]
+
+So you can see that we're missing the requisite boundary markers,  
+among other things. In the end, it's not terribly difficult to handle  
+this sort of request, it's just that it's non-standard. As a result,  
+you'd need to write a completely separate request handler just for  
+Gears.
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="003659.html">Uploader, Gears, and multipart POSTs
+</A></li>
+	<LI>Next message: <A HREF="003666.html">Fwd: How should we test fluid-all.js?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3660">[ date ]</a>
+              <a href="thread.html#3660">[ thread ]</a>
+              <a href="subject.html#3660">[ subject ]</a>
+              <a href="author.html#3660">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

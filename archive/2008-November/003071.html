@@ -1,0 +1,157 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Picking Time
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Picking%20Time&In-Reply-To=%3C7FFD756F-10DC-4D65-9A1A-2E7E0869BC39%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="003070.html">
+   <LINK REL="Next"  HREF="003072.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Picking Time</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Picking%20Time&In-Reply-To=%3C7FFD756F-10DC-4D65-9A1A-2E7E0869BC39%40utoronto.ca%3E"
+       TITLE="Picking Time">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Tue Nov 11 22:42:50 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="003070.html">Picking Time
+</A></li>
+        <LI>Next message: <A HREF="003072.html">Picking Time
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3071">[ date ]</a>
+              <a href="thread.html#3071">[ thread ]</a>
+              <a href="subject.html#3071">[ subject ]</a>
+              <a href="author.html#3071">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi all,
+
+On 11-Nov-08, at 1:14 PM, Eli Cochran wrote:
+&gt;<i> To the point about accessibility. While the current implementation  
+</I>&gt;<i> is not accessible, with addition of some arrow key handlers this  
+</I>&gt;<i> would be very accessible.
+</I>
+I guess the real answer to this question depends on how you define  
+&quot;accessible.&quot; Just adding arrow key handlers won't necessarily make  
+the user interface more accessible in itself. It's a pretty dynamic  
+interface, so we'd also need to think about ways to cue users into the  
+changing spatial structure of the widget.
+
+In the current implementation, you can edit the time with the keyboard  
+by simply entering it into the form field. This basic interaction  
+might suffice for some keyboard-only users, but it might be sub- 
+optimal. I guess we'd have to do some testing to know for sure.
+
+That said, I think there's a larger problem with this particular time  
+picker. In my hands, it feels jerky and hard to control. I think it  
+requires far too much fine motor control for any user, regardless of  
+ability. It doesn't take Fitt's Law into account, and the interaction  
+suffers as a result.
+
+Put simply, bigger things are easier to it. Closer things are also  
+easier to hit. In this example, the targets are too small, and there's  
+not enough &quot;squishiness&quot; or forgiveness between cells in the time  
+picker. Worse yet, you can't move the mouse diagonally to acquire  
+targets that are farther away. This makes it much more likely that  
+you'll accidently hit the wrong thing and the whole UI will shift over  
+unintentionally.
+
+Let me try to illustrate with a little picture:
+
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: TimePickerGesture-Fast.png
+Type: image/png
+Size: 14532 bytes
+Desc: not available
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20081111/4ec1960e/attachment.png">http://fluidproject.org/pipermail/fluid-work/attachments/20081111/4ec1960e/attachment.png</A>&gt;
+-------------- next part --------------
+
+
+The fastest route from my currently selected hour, 02, to the 45- 
+minute target is via a diagonal line. If you try this in the real  
+picker, you'll find that it's really easy to accidentally select 03  
+and have the whole thing shift over on you. Instead, you have to  
+carefully move down and then over to the right:
+
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: TimePickerGestures-Slow.png
+Type: image/png
+Size: 14016 bytes
+Desc: not available
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20081111/4ec1960e/attachment-0001.png">http://fluidproject.org/pipermail/fluid-work/attachments/20081111/4ec1960e/attachment-0001.png</A>&gt;
+-------------- next part --------------
+
+
+
+The other issue that comes to mind is that it feels a bit like  
+internationalization was bolted on at the end. The field itself will  
+display your selection in 24-hr format, but still requires you to  
+interact with controls that use am/pm and are 12-hour based. I suspect  
+that this particular control wouldn't scale nicely for picking 24-hour  
+times natively.
+
+&gt;<i> On Nov 11, 2008, at 10:01 AM, Allison Bloodworth wrote:
+</I>&gt;&gt;<i> This time picker could definitely serve as inspiration for any  
+</I>&gt;&gt;<i> redesigns. I found a place to play with it: <A HREF="http://haineault.com/media/examples/jquery-utils/demo/ui-timepickr.html">http://haineault.com/media/examples/jquery-utils/demo/ui-timepickr.html</A> 
+</I>&gt;&gt;<i>  and am wondering if folks on the list see any accessibility issues  
+</I>&gt;&gt;<i> with the design in general before we consider doing something like  
+</I>&gt;&gt;<i> this? For instance, since there there isn't a moment that the two  
+</I>&gt;&gt;<i> is selected before moving on to the 15 and then the &quot;am&quot; (e.g. they  
+</I>&gt;&gt;<i> are all selected after the user rolls over everything) I wasn't  
+</I>&gt;&gt;<i> sure if it would be difficult for a screen reader to process.  
+</I>&gt;&gt;<i> Perhaps it's supposed to work differently with the keyboard, but  
+</I>&gt;&gt;<i> neither Erin nor I could figure out how to use it with the  
+</I>&gt;&gt;<i> keyboard. I
+</I>
+It's hard to tell, but I think your link may be out of date, Allison.  
+Here's the link to a working demo that was included in the blog post  
+Eli sent along initially:
+
+<A HREF="http://haineault.com/media/jquery/ui-timepickr/page/">http://haineault.com/media/jquery/ui-timepickr/page/</A>
+
+I think there's a lot to be said about this interaction, and it's a  
+novel concept. It was fascinating to play around with, but to me, it  
+just feels awkward in the end.
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="003070.html">Picking Time
+</A></li>
+	<LI>Next message: <A HREF="003072.html">Picking Time
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3071">[ date ]</a>
+              <a href="thread.html#3071">[ thread ]</a>
+              <a href="subject.html#3071">[ subject ]</a>
+              <a href="author.html#3071">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

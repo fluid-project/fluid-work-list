@@ -1,0 +1,147 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Truncation Rules for Uploader, etc. 
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Truncation%20Rules%20for%20Uploader%2C%20etc.%20&In-Reply-To=%3CF25BFB73-4C84-4987-97DE-D4320819B799%40media.berkeley.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002022.html">
+   <LINK REL="Next"  HREF="002025.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Truncation Rules for Uploader, etc. </H1>
+    <B>Daphne Ogle</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Truncation%20Rules%20for%20Uploader%2C%20etc.%20&In-Reply-To=%3CF25BFB73-4C84-4987-97DE-D4320819B799%40media.berkeley.edu%3E"
+       TITLE="Truncation Rules for Uploader, etc. ">daphne at media.berkeley.edu
+       </A><BR>
+    <I>Mon Jun  2 18:01:43 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002022.html">Using Affects Version in JIRA
+</A></li>
+        <LI>Next message: <A HREF="002025.html">Fluid Monthly Teleconference -- this Wednesday, June 4th
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2024">[ date ]</a>
+              <a href="thread.html#2024">[ thread ]</a>
+              <a href="subject.html#2024">[ subject ]</a>
+              <a href="author.html#2024">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Great point Erin and I agree that we should include some rules around  
+truncation in component design.
+
+I'm not sure we can create blanket rules though.  As you say, the  
+rules that make sense for the filename during upload probably don't  
+make sense for an announcement.  I think truncation rules will  
+depend.  Perhaps it's time  to create something like a requirements  
+template for components that include the various rules we want to  
+think through (e.g. truncation, error checking, etc.).  Generally I am  
+a big fan of requirements / spec templates.  They of course need to be  
+flexible but having a structure to start with can be valuable in many  
+ways:
+- reminds us of the kinds of information that is important to include  
+and think through
+- don't have to spend up front time creating the structure of the  
+document and can focus on the content
+- can be a living template that captures good work practices we've  
+identified between the various groups (e.g. developers tell designers  
+they would always like to see X kind of information in a certain format)
+- makes is easy for the audience to know where to find particular  
+kinds of information in any requirements document for components
+
+We could think of this as an iterative process and begin creating the  
+template while we work on the upcoming components.  This probably  
+aligns well with the work to think about design process, activities &amp;  
+artifacts.
+
+-Daphne
+
+On May 30, 2008, at 2:50 PM, erin yu wrote:
+
+&gt;<i> Hi,
+</I>&gt;<i>
+</I>&gt;<i> This won't make the release, but I wanted to bring it up so we don't  
+</I>&gt;<i> forget.
+</I>&gt;<i>
+</I>&gt;<i> Currently with the Uploader, when you add a file with a really long  
+</I>&gt;<i> name, this happens:
+</I>&gt;<i>
+</I>&gt;<i> &lt;Picture 103.png&gt;
+</I>&gt;<i>
+</I>&gt;<i> The File Name column widens to fit the name and you can see neither  
+</I>&gt;<i> the sizes nor the remove buttons. This is an edge case, but when it  
+</I>&gt;<i> does happen, it looks buggy and confusing.
+</I>&gt;<i>
+</I>&gt;<i> It would be useful to have a set of truncation rules to be used in  
+</I>&gt;<i> our components, so we can see and distinguish the file names  
+</I>&gt;<i> reasonably well without affecting the column widths. In general,  
+</I>&gt;<i> when truncating file names, it is a good practice to show the last  
+</I>&gt;<i> bit and cut out the middle part, because the last part usually  
+</I>&gt;<i> contains the versioning and file type informations.
+</I>&gt;<i> e.g.	Chopping in the middle (good):				Chopping the end (bad):
+</I>&gt;<i> 	AwesomeOve...ect_EY.doc	 				AwesomeOverviewofFlu...	 	
+</I>&gt;<i>
+</I>&gt;<i> I think the rule commonly used by file systems is:
+</I>&gt;<i> n =  (x - e )/2 rounded down to an integer
+</I>&gt;<i> where
+</I>&gt;<i> n = number of characters to show from the front = number of char to  
+</I>&gt;<i> show from the back
+</I>&gt;<i> * these two can differ by a character
+</I>&gt;<i> x = column size defined by the total number of characters that can  
+</I>&gt;<i> fit in that column
+</I>&gt;<i> e = number of characters used for the ellipsis (...), usually two or  
+</I>&gt;<i> three dots
+</I>&gt;<i>
+</I>&gt;<i> But of course, if you are truncating an announcement title or  
+</I>&gt;<i> comments, there's no need to worry about this.
+</I>&gt;<i>
+</I>&gt;<i> Perhaps we can look into this more for 0.4.
+</I>&gt;<i> Erin
+</I>&gt;<i> _______________________________________________
+</I>&gt;<i> fluid-work mailing list
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+Daphne Ogle
+Senior Interaction Designer
+University of California, Berkeley
+Educational Technology Services
+<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">daphne at media.berkeley.edu</A>
+cell (510)847-0308
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20080602/e9feee16/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20080602/e9feee16/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002022.html">Using Affects Version in JIRA
+</A></li>
+	<LI>Next message: <A HREF="002025.html">Fluid Monthly Teleconference -- this Wednesday, June 4th
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2024">[ date ]</a>
+              <a href="thread.html#2024">[ thread ]</a>
+              <a href="subject.html#2024">[ subject ]</a>
+              <a href="author.html#2024">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

@@ -1,0 +1,127 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Infusion 0.5 - Reorderer problem
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Infusion%200.5%20-%20Reorderer%20problem&In-Reply-To=%3C1223206897.48e8a7f138e1a%40mail.caret.cam.ac.uk%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002909.html">
+   <LINK REL="Next"  HREF="002912.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Infusion 0.5 - Reorderer problem</H1>
+    <B>nicolaas.matthijs at caret.cam.ac.uk</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Infusion%200.5%20-%20Reorderer%20problem&In-Reply-To=%3C1223206897.48e8a7f138e1a%40mail.caret.cam.ac.uk%3E"
+       TITLE="Infusion 0.5 - Reorderer problem">nicolaas.matthijs at caret.cam.ac.uk
+       </A><BR>
+    <I>Sun Oct  5 11:41:37 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002909.html">Fwd: Re: Open VULab
+</A></li>
+        <LI>Next message: <A HREF="002912.html">Infusion 0.5 - Reorderer problem
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2911">[ date ]</a>
+              <a href="thread.html#2911">[ thread ]</a>
+              <a href="subject.html#2911">[ subject ]</a>
+              <a href="author.html#2911">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi,
+
+I just tried to update my codebase from the Fluid Infusion 0.5 Beta to the
+Fluid Infusion 0.5 and am experiencing some problems with the Reorderer.
+
+I get the following error during the load of my page in Firefox 2:
+
+thatReorderer.selectableContext has no properties
+[Break on this error] thatReorderer.selectableContext.selectables =
+thatReorderer.dom.fast...
+Reorderer.js (line 512
+
+
+This is the code I am using:
+
+======================
+
+var grabHandleFinder, createAvatar, options;
+
+grabHandleFinder = function(item){
+  return jQuery(&quot;[id=draghandle_&quot; + item.id + &quot;]&quot;);
+};
+
+createAvatar = function(el){
+  var div = document.createElement(&quot;div&quot;);
+  var element = $(el);
+  div.style.width = element.width() + &quot;px&quot;;
+  div.style.height = element.height() + &quot;px&quot;;
+  div.innerHTML = el.innerHTML;
+  div.style.backgroundColor = &quot;#EEEEEE&quot;;
+  div.className = &quot;widget_dragging&quot;;
+  return div;
+};
+
+options = {
+  styles:  {
+    mouseDrag: &quot;orderable-mouse-drag&quot;,
+    dropMarker: &quot;orderable-drop-marker-box&quot;,
+    avatar: &quot;orderable-avatar-clone&quot;
+  },
+  selectors: {
+    columns: &quot;.groupWrapper&quot;,
+    modules: &quot;.widget1&quot;,
+    grabHandle: grabHandleFinder,
+  },
+  listeners: {
+    afterMove: saveState
+  },
+  avatarCreator: createAvatar
+};
+
+fluid.reorderLayout(&quot;#widgetscontainer&quot;, options);
+
+===================================
+
+I've seen this error coming through on one of the Fluid chat logs
+(<A HREF="http://wiki.fluidproject.org/display/fluid/fluid-work+IRC+Logs-2008-09-25">http://wiki.fluidproject.org/display/fluid/fluid-work+IRC+Logs-2008-09-25</A>),
+but I can't really find the solution there.
+
+Any idea what's going wrong ?
+
+Nicolaas
+
+----------------------------------------------------------------
+This message was sent using IMP, the Internet Messaging Program.
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002909.html">Fwd: Re: Open VULab
+</A></li>
+	<LI>Next message: <A HREF="002912.html">Infusion 0.5 - Reorderer problem
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2911">[ date ]</a>
+              <a href="thread.html#2911">[ thread ]</a>
+              <a href="subject.html#2911">[ subject ]</a>
+              <a href="author.html#2911">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

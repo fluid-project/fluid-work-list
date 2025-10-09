@@ -1,0 +1,154 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> FLUID-3399 request for preliminary review
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-3399%20request%20for%20preliminary%20review&In-Reply-To=%3C4B27C921.9030501%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005966.html">
+   <LINK REL="Next"  HREF="005961.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>FLUID-3399 request for preliminary review</H1>
+    <B>Laurel A. Williams</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-3399%20request%20for%20preliminary%20review&In-Reply-To=%3C4B27C921.9030501%40utoronto.ca%3E"
+       TITLE="FLUID-3399 request for preliminary review">laurel.williams at utoronto.ca
+       </A><BR>
+    <I>Tue Dec 15 17:36:33 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005966.html">FLUID-3399 request for preliminary review
+</A></li>
+        <LI>Next message: <A HREF="005961.html">Builder code review for FLUID-3427
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5967">[ date ]</a>
+              <a href="thread.html#5967">[ thread ]</a>
+              <a href="subject.html#5967">[ subject ]</a>
+              <a href="author.html#5967">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Thanks for the feedback Colin,
+
+We should make sure we remove this directory from the release, since we 
+are not going to be using it. I can do that in the cleanup target, or 
+simply remove the files from the svn entirely. What is your preference?
+
+Other thoughts below.
+
+Colin Clark wrote:
+&gt;<i> Hi Laurel,
+</I>&gt;<i>
+</I>&gt;<i> I took a look at your preliminary primer code. Here are some comments:
+</I>&gt;<i>
+</I>&gt;<i> * I'm not sure you should parameterize all your Ajax request options 
+</I>&gt;<i> like you have. Here's a question to ask yourself when parameterizing 
+</I>&gt;<i> things: If someone were to change any of these options, would the code 
+</I>&gt;<i> still work? For example, changing the type of request from POST to 
+</I>&gt;<i> GET; wouldn't that just be wrong?
+</I>&gt;<i>
+</I>Good point. Just got carried away with the fun of parameterizing!
+
+&gt;<i> * It might be a better idea to chain Ajax requests asynchronously, 
+</I>&gt;<i> rather than doing the requests synchronously in a loop. In some 
+</I>&gt;<i> browsers, synchronous requests will cause things to lock until 
+</I>&gt;<i> everything is done. To be more concrete, chaining Ajax requests will 
+</I>&gt;<i> involve calling the prime() function in the success callback of the 
+</I>&gt;<i> request.
+</I>&gt;<i>
+</I>I like this idea. I do know from my testing that performing two 
+asynchronous calls one right after the other caused my apache to 
+fail/hang. The synchronous solution solved that problem. Will try out 
+your idea next.
+&gt;<i> * You've certainly got the mechanics of making Ajax requests in place, 
+</I>&gt;<i> but I'll be interested to see how you'll do the bigger picture 
+</I>&gt;<i> stuff--deciding on how to represent &quot;profiles&quot; of stuff to build, etc.
+</I>&gt;<i>
+</I>&gt;<i> * Your question about how to obtain the model: it seems to me that you 
+</I>&gt;<i> can make a request to the Builder itself to get a model of all the 
+</I>&gt;<i> available modules. Along with this, you'll probably want a separate 
+</I>&gt;<i> model--perhaps defined in the component's options--to specify the list 
+</I>&gt;<i> of &quot;profiles&quot; that will need to be built in order to prime the cache.
+</I>&gt;<i>
+</I>Michelle and I went through a list of ideas about what we might try to 
+&quot;prime&quot; if we were to do it manually, and had concluded that a first 
+step would be to simply recreate those profiles in the code by manually 
+listing the module combinations. The two examples I used and checked in 
+were not at all typical. I'm not exactly clear on the technique you 
+described above, but we can talk about it later.
+
+
+&gt;<i> Minor, nitpicky details:
+</I>&gt;<i>
+</I>&gt;<i> * The primer() function should probably be named as a verb: prime(), 
+</I>&gt;<i> maybe?
+</I>&gt;<i> * You need to run JSLint on this code: missing semicolons, whitespace 
+</I>&gt;<i> issues, a few details.
+</I>&gt;<i> * Real minor: consider consistent use of quotation marks--use &quot; or ' 
+</I>&gt;<i> appropriately
+</I>&gt;<i> * You might want to name your button in the dom binder a bit more 
+</I>&gt;<i> clearly--maybe &quot;primeButton&quot; instead of &quot;initiatePrime,&quot; for example
+</I>
+Will address these immediately.
+&gt;<i>
+</I>&gt;<i> This is a good start, but I'm thinking that we probably won't have the 
+</I>&gt;<i> primer in place for the Builder 1.1.2 release. I think that's probably 
+</I>&gt;<i> fine for this release, it just means that we'll have to manually prime 
+</I>&gt;<i> the cache. Thoughts?
+</I>&gt;<i>
+</I>&gt;<i> Colin
+</I>&gt;<i>
+</I>&gt;<i> On 14-Dec-09, at 9:48 PM, Laurel Williams wrote:
+</I>&gt;<i>
+</I>&gt;&gt;<i> Would really appreciate your eyes on 
+</I>&gt;&gt;<i> <A HREF="http://issues.fluidproject.org/browse/FLUID-3399.">http://issues.fluidproject.org/browse/FLUID-3399.</A> I checked in 
+</I>&gt;&gt;<i> further code today and it seems to work...just need to figure out how 
+</I>&gt;&gt;<i> to populate the model. But any comments on the code and technique 
+</I>&gt;&gt;<i> would be appreciated.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Laurel
+</I>&gt;<i>
+</I>&gt;<i> ---
+</I>&gt;<i> Colin Clark
+</I>&gt;<i> Technical Lead, Fluid Project
+</I>&gt;<i> Adaptive Technology Resource Centre, University of Toronto
+</I>&gt;<i> <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: laurel_williams.vcf
+Type: text/x-vcard
+Size: 269 bytes
+Desc: not available
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20091215/fa2af136/attachment.vcf">http://fluidproject.org/pipermail/fluid-work/attachments/20091215/fa2af136/attachment.vcf</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005966.html">FLUID-3399 request for preliminary review
+</A></li>
+	<LI>Next message: <A HREF="005961.html">Builder code review for FLUID-3427
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5967">[ date ]</a>
+              <a href="thread.html#5967">[ thread ]</a>
+              <a href="subject.html#5967">[ subject ]</a>
+              <a href="author.html#5967">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

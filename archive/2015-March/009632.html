@@ -1,0 +1,268 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Example of template string parsing in fluid (and a comment on	function docs)...
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Example%20of%20template%20string%20parsing%20in%20fluid%20%28and%20a%20comment%20on%0A%09function%20docs%29...&In-Reply-To=%3CCAE9TW9AFb1tVZEG4RKfHBHBwjGxL7m4tXoujeALH0uCr5nFdhA%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   
+   <LINK REL="Next"  HREF="009633.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Example of template string parsing in fluid (and a comment on	function docs)...</H1>
+    <B>Tony Atkins</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Example%20of%20template%20string%20parsing%20in%20fluid%20%28and%20a%20comment%20on%0A%09function%20docs%29...&In-Reply-To=%3CCAE9TW9AFb1tVZEG4RKfHBHBwjGxL7m4tXoujeALH0uCr5nFdhA%40mail.gmail.com%3E"
+       TITLE="Example of template string parsing in fluid (and a comment on	function docs)...">tony at raisingthefloor.org
+       </A><BR>
+    <I>Wed Mar 11 07:00:36 EDT 2015</I>
+    <P><UL>
+        
+        <LI>Next message: <A HREF="009633.html">Example of template string parsing in fluid (and a comment on	function docs)...
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9632">[ date ]</a>
+              <a href="thread.html#9632">[ thread ]</a>
+              <a href="subject.html#9632">[ subject ]</a>
+              <a href="author.html#9632">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi, All:
+
+Antranig and I have been discussing template handling in various client and
+server-side components.  Although there are many other requirements, there
+are two requirements I'd like to talk about:
+
+   1. Users should be able to change the location of one or more templates.
+   2. Users should not have to make an &quot;all or nothing&quot; choice, i.e. they
+   should be able to use the default location for some templates and override
+   others as needed.
+
+To support this level of flexibility, the location of individual templates
+needs to be specified as a full path.  Ideally, the repeating parts of
+these paths should be expressed as variables.
+
+I see from Cindy's recent work that there is an emerging pattern of
+expanding *%variable* references:
+
+<A HREF="https://github.com/cindyli/infusion/commit/033d9eadea896f43d640e5f386b2d8f59753ad75">https://github.com/cindyli/infusion/commit/033d9eadea896f43d640e5f386b2d8f59753ad75</A>
+
+If you're anything like me, it will take a while to drill down to the base
+bits of infusion that make this possible.  I thought I would share a simple
+demonstration of *fluid.templateString* usage.  Here is demo code that
+wires in the existing *fluid.templateString* and *fluid.transform* functions
+to make a new expander that results in parsed content with variables
+interleaved:
+
+// Sample demonstration of fluid.stringTemplate to parse %variable
+&gt;&gt;<i> references...
+</I>&gt;<i>
+</I>&gt;<i> &quot;use strict&quot;;
+</I>&gt;<i>
+</I>&gt;<i> var fluid = fluid || require(&quot;infusion&quot;);
+</I>&gt;<i>
+</I>&gt;<i> var gpii  = fluid.registerNamespace(&quot;gpii&quot;);
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;&gt;<i> fluid.registerNamespace(&quot;gpii.sandbox.variables.base&quot;);
+</I>&gt;<i>
+</I>&gt;<i> fluid.defaults(&quot;gpii.sandbox.variables.base&quot;, {
+</I>&gt;<i>
+</I>&gt;<i>     gradeNames: [&quot;autoInit&quot;, &quot;fluid.eventedComponent&quot;],
+</I>&gt;<i>
+</I>&gt;<i>     terms:      {
+</I>&gt;<i>
+</I>&gt;<i>         one: &quot;base one&quot;,
+</I>&gt;<i>
+</I>&gt;<i>         two: &quot;base two&quot;
+</I>&gt;<i>
+</I>&gt;<i>     },
+</I>&gt;<i>
+</I>&gt;<i>     templates: {
+</I>&gt;<i>
+</I>&gt;<i>         one: &quot;The term named 'one' is set to '%one'.&quot;,
+</I>&gt;<i>
+</I>&gt;<i>         two: &quot;The term named 'two' is set to '%two'.&quot;
+</I>&gt;<i>
+</I>&gt;<i>     },
+</I>&gt;<i>
+</I>&gt;<i>     listeners: {
+</I>&gt;<i>
+</I>&gt;<i>         onCreate: [
+</I>&gt;<i>
+</I>&gt;<i>             {
+</I>&gt;<i>
+</I>&gt;<i>                 funcName: &quot;gpii.sandbox.variables.base.logState&quot;,
+</I>&gt;<i>
+</I>&gt;<i>                 args:     [&quot;{that}&quot;, {expander: {func:
+</I>&gt;&gt;<i> &quot;{that}.parseTemplates&quot;}}]
+</I>&gt;<i>
+</I>&gt;<i>             }
+</I>&gt;<i>
+</I>&gt;<i>         ]
+</I>&gt;<i>
+</I>&gt;<i>     },
+</I>&gt;<i>
+</I>&gt;<i>     invokers: {
+</I>&gt;<i>
+</I>&gt;<i>         parseTemplates: {
+</I>&gt;<i>
+</I>&gt;<i>             funcName: &quot;fluid.transform&quot;,
+</I>&gt;<i>
+</I>&gt;<i>             args: [&quot;{that}.options.templates&quot;,&quot;{that}.transformTemplate&quot;]
+</I>&gt;<i>
+</I>&gt;<i>         },
+</I>&gt;<i>
+</I>&gt;<i>         transformTemplate: {
+</I>&gt;<i>
+</I>&gt;<i>             funcName: &quot;fluid.stringTemplate&quot;,
+</I>&gt;<i>
+</I>&gt;<i>             args: [&quot;{arguments}.0&quot;, &quot;{that}.options.terms&quot;]
+</I>&gt;<i>
+</I>&gt;<i>         }
+</I>&gt;<i>
+</I>&gt;<i>     }
+</I>&gt;<i>
+</I>&gt;<i> });
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;&gt;<i> gpii.sandbox.variables.base.logState = function (that, parsed) {
+</I>&gt;<i>
+</I>&gt;<i>     console.log(&quot;\nMy friends call me '&quot; + that.nickName + &quot;'...&quot;);
+</I>&gt;<i>
+</I>&gt;<i>     console.log(&quot;terms -&gt; one: &quot; + that.options.terms.one);
+</I>&gt;<i>
+</I>&gt;<i>     console.log(&quot;terms -&gt; two: &quot; + that.options.terms.two);
+</I>&gt;<i>
+</I>&gt;<i>     console.log(&quot;template one: &quot; + that.options.templates.one);
+</I>&gt;<i>
+</I>&gt;<i>     console.log(&quot;template two: &quot; + that.options.templates.two);
+</I>&gt;<i>
+</I>&gt;<i>     console.log(&quot;one, parsed : &quot; + parsed.one);
+</I>&gt;<i>
+</I>&gt;<i>     console.log(&quot;two, parsed : &quot; + parsed.two);
+</I>&gt;<i>
+</I>&gt;<i> };
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;&gt;<i> fluid.registerNamespace(&quot;gpii.sandbox.variables.child&quot;);
+</I>&gt;&gt;<i>
+</I>&gt;<i> fluid.defaults(&quot;gpii.sandbox.variables.child&quot;, {
+</I>&gt;<i>
+</I>&gt;<i>     gradeNames: [&quot;autoInit&quot;, &quot;gpii.sandbox.variables.base&quot;],
+</I>&gt;<i>
+</I>&gt;<i>     templates: {
+</I>&gt;<i>
+</I>&gt;<i>         one: &quot;The term named one is set to '%one', also, I am a custom
+</I>&gt;&gt;<i> template.&quot;
+</I>&gt;<i>
+</I>&gt;<i>     },
+</I>&gt;<i>
+</I>&gt;<i>     terms:      {
+</I>&gt;<i>
+</I>&gt;<i>         two: &quot;child two&quot;
+</I>&gt;<i>
+</I>&gt;<i>     }
+</I>&gt;<i>
+</I>&gt;<i> });
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;&gt;<i> gpii.sandbox.variables.base({});
+</I>&gt;<i>
+</I>&gt;<i> gpii.sandbox.variables.child({});
+</I>&gt;<i>
+</I>&gt;<i>
+</I>When run, this demo produces output like:
+
+My friends call me 'base'...
+&gt;<i>
+</I>&gt;<i> terms -&gt; one: base one
+</I>&gt;<i>
+</I>&gt;<i> terms -&gt; two: base two
+</I>&gt;<i>
+</I>&gt;<i> template one: The term named 'one' is set to '%one'.
+</I>&gt;<i>
+</I>&gt;<i> template two: The term named 'two' is set to '%two'.
+</I>&gt;<i>
+</I>&gt;<i> one, parsed : The term named 'one' is set to 'base one'.
+</I>&gt;<i>
+</I>&gt;<i> two, parsed : The term named 'two' is set to 'base two'.
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;&gt;<i> My friends call me 'child'...
+</I>&gt;<i>
+</I>&gt;<i> terms -&gt; one: base one
+</I>&gt;<i>
+</I>&gt;<i> terms -&gt; two: child two
+</I>&gt;<i>
+</I>&gt;<i> template one: The term named one is set to '%one', also, I am a custom
+</I>&gt;&gt;<i> template.
+</I>&gt;<i>
+</I>&gt;<i> template two: The term named 'two' is set to '%two'.
+</I>&gt;<i>
+</I>&gt;<i> one, parsed : The term named one is set to 'base one', also, I am a custom
+</I>&gt;&gt;<i> template.
+</I>&gt;<i>
+</I>&gt;<i> two, parsed : The term named 'two' is set to 'child two'.
+</I>&gt;<i>
+</I>&gt;<i>
+</I>Anyway, I hope that specific example is of interest to at least one other
+person.
+
+Since I learned about a handful of framework functions in my reading that
+would be of use in my work, I went through the docs to see what I might
+have missed in earlier reading.  It looks like the framework function
+documentation
+&lt;<A HREF="http://wiki.fluidproject.org/display/Infusion14/Framework+API">http://wiki.fluidproject.org/display/Infusion14/Framework+API</A>&gt;has not yet
+been migrated from the wiki.  Since I plan to review these functions in
+more depth over the next few days, I would like to offer to migrate over
+what we have, and add documentation for at least the undocumented functions
+I already am aware of (such as *fluid.templateString*).
+
+ Before I do that, I want to make sure I'm targeting the right place.
+ This is the closest I could find in the GitHub documentation repo:
+<A HREF="https://github.com/fluid-project/infusion-docs/blob/master/src/documents/to-do/FrameworkAPI.md">https://github.com/fluid-project/infusion-docs/blob/master/src/documents/to-do/FrameworkAPI.md</A>
+
+The placeholder content in that page points to a more general version of
+the API docs &lt;<A HREF="http://wiki.fluidproject.org/display/docs/Framework+API">http://wiki.fluidproject.org/display/docs/Framework+API</A>&gt;
+which does not include function documentation, but it still seems like the
+right place.  I would appreciate quick confirmation from the team before I
+start the pull request, as it will save time.
+
+Cheers,
+
+
+Tony
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150311/f117e4f3/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150311/f117e4f3/attachment.html</A>&gt;
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	
+	<LI>Next message: <A HREF="009633.html">Example of template string parsing in fluid (and a comment on	function docs)...
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9632">[ date ]</a>
+              <a href="thread.html#9632">[ thread ]</a>
+              <a href="subject.html#9632">[ subject ]</a>
+              <a href="author.html#9632">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

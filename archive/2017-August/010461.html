@@ -1,0 +1,205 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> CouchDB - managing design documents?
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20CouchDB%20-%20managing%20design%20documents%3F&In-Reply-To=%3CF346A697-FE0D-4B37-BDE7-D204F611397F%40ocadu.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010453.html">
+   <LINK REL="Next"  HREF="010451.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>CouchDB - managing design documents?</H1>
+    <B>Harnum, Alan</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20CouchDB%20-%20managing%20design%20documents%3F&In-Reply-To=%3CF346A697-FE0D-4B37-BDE7-D204F611397F%40ocadu.ca%3E"
+       TITLE="CouchDB - managing design documents?">aharnum at ocadu.ca
+       </A><BR>
+    <I>Thu Aug 31 18:40:22 UTC 2017</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010453.html">CouchDB - managing design documents?
+</A></li>
+        <LI>Next message: <A HREF="010451.html">Fwd: Infusion questions
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10461">[ date ]</a>
+              <a href="thread.html#10461">[ thread ]</a>
+              <a href="subject.html#10461">[ subject ]</a>
+              <a href="author.html#10461">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Thanks Tony &#8211; looking forward to talking about this.
+
+Gregor &amp; I have been continuing work on an Infusion component for managing design documents (and a few other basic Couch config functions), since we have need of it for a current project: <A HREF="https://issues.fluidproject.org/browse/SJRK-6">https://issues.fluidproject.org/browse/SJRK-6</A>
+
+While I wouldn&#8217;t consider this close to final form, the example hopefully gets the intent across: <A HREF="https://github.com/waharnum/couch-config/blob/master/examples/js/couchConfigBasic.js">https://github.com/waharnum/couch-config/blob/master/examples/js/couchConfigBasic.js</A>
+
+I think JSON schema could be additionally powerful if we can find an approach to use them within the context of the validate_doc_update function of a design document. I think this would be possible using the require feature available in Couch: <A HREF="http://docs.couchdb.org/en/2.0.0/query-server/javascript.html#require">http://docs.couchdb.org/en/2.0.0/query-server/javascript.html#require</A>
+
+I could see a version of an Infusion-based CouchDB config component that did something like the following:
+
+
+1)       Managed a set of JSON schema
+
+2)       Loaded those schema to Couch
+
+3)       Generated validate_doc_update functions appropriately based on those schema
+
+A common convention in Couch seems to be the use of a &#8220;type&#8221; field on documents that should be subject to validation, in order to access a particular set of validation rules. The &#8220;type&#8221; field in this scenario could be the JSON schema reference or similar.
+
+From: Tony Atkins &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">tony at raisingthefloor.org</A>&gt;
+Date: Wednesday, August 30, 2017 at 12:45 PM
+To: &quot;Bates, Simon&quot; &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">sbates at ocadu.ca</A>&gt;
+Cc: &quot;Harnum, Alan&quot; &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">aharnum at ocadu.ca</A>&gt;, Fluid Work &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>&gt;
+Subject: Re: CouchDB - managing design documents?
+
+Hi, All.
+
+Monday the 11th looks like the only day that works for everyone.  I am waiting to chat with Colin on his return before picking the time slot.  Please hold 15:00-17:30 CET on that date for now, I will get back with the final time on the 4th.
+
+Cheers,
+
+
+Tony
+
+On Tue, Aug 29, 2017 at 11:14 AM, Tony Atkins &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">tony at raisingthefloor.org</A>&lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">tony at raisingthefloor.org</A>&gt;&gt; wrote:
+Hi, Simon:
+
+That's a fair point, at a minimum we should be aware of the need and see what if any ground work we can take care of in working on managing design documents.
+
+As far as I know we do not currently have a general solution to managing data migrations.  In the rare cases when I've needed to restructure, I've used a bulk read, transform, and bulk update, but obviously that's only a very temporary solution.
+
+At the risk of entangling this conversation with another fairly big topic, one idea that comes to mind is using versioned JSON schemas and some convention of indicating what schema is used for a particular record (for example, a URI pointing to the schema).  That would let us:
+
+  1.  Detect existing corrupt or incomplete records.
+  2.  Limit a migration to a particular type and/or version of a record.
+  3.  Verify that the results of the migration are themselves valid.
+  4.  Determine which records have already been migrated, and which have not.
+Anyway, we should bring up the topic in the architecture meeting and set up an initial meeting in the next week or so.  With that in mind, I have created a Doodle Poll:
+
+<A HREF="https://doodle.com/poll/snpxb4f496g289pk">https://doodle.com/poll/snpxb4f496g289pk</A>
+
+Cheers,
+
+
+Tony
+
+On Mon, Aug 28, 2017 at 5:31 PM, Bates, Simon &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">sbates at ocadu.ca</A>&lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">sbates at ocadu.ca</A>&gt;&gt; wrote:
+To broaden this topic slightly, I'm thinking that some form of data migration automation would also be important to have, in addition to updating design documents. For example, if a document structure is modified, we would want to have an automated way of updating existing data to the new structure.
+
+Do we have anything currently existing to manage data migration and document structure evolution? If not, I'm thinking it would be worth including the topic in discussions on managing design documents.
+
+Simon
+
+________________________________________
+From: fluid-work &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work-bounces at lists.idrc.ocad.ca</A>&lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work-bounces at lists.idrc.ocad.ca</A>&gt;&gt; on behalf of Harnum, Alan &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">aharnum at ocadu.ca</A>&lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">aharnum at ocadu.ca</A>&gt;&gt;
+Sent: August 28, 2017 11:19:59 AM
+To: Tony Atkins
+Cc: Fluid Work
+Subject: Re: CouchDB - managing design documents?
+
+Hi Tony,
+
+Thanks for the replies &#8211; we&#8217;ve also been looking at the various Couchapp implementations, but have been hesitant both for what you cite below (large additional stack of dependencies) and this part of the current CouchDB docs: <A HREF="http://docs.couchdb.org/en/2.1.0/ddocs/,">http://docs.couchdb.org/en/2.1.0/ddocs/,</A> which discourages the previously-promoted &#8220;CouchApps&#8221; paradigm that the various CouchApp tools are designed to use. My sense is that the various Couchapp projects are not under terribly active development in light of this change in CouchDB&#8217;s latest documentation.
+
+I&#8217;d also be an advocate of a Fluid component for capturing views and perhaps other configuration aspects of an Infusion application that intends to make use of CouchDB - I actually did some experimentation in this direction last Friday, which I&#8217;ve now cleaned up a bit and added some documentation: <A HREF="https://github.com/waharnum/couch-config">https://github.com/waharnum/couch-config</A>
+
+In my ideal world I think I&#8217;d be able to write a CouchDB configuration for an application in pure Infusion rather than pushing JSON around with curl or other tools.
+
+From: Tony Atkins &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">tony at raisingthefloor.org</A>&lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">tony at raisingthefloor.org</A>&gt;&gt;
+Date: Monday, August 28, 2017 at 7:32 AM
+To: &quot;Harnum, Alan&quot; &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">aharnum at ocadu.ca</A>&lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">aharnum at ocadu.ca</A>&gt;&gt;
+Cc: Fluid Work &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>&lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>&gt;&gt;
+Subject: Re: CouchDB - managing design documents?
+
+Hi, Alan:
+
+Thanks again for starting yet another interesting and important discussion.  I've had to do a lot of this in my own work, and have alternated between:
+
+  1.  Storing the design documents as raw JSON (mainly for testing).  This is similar to the approach used in the example you shared.
+  2.  Writing design documents using couchapp&lt;<A HREF="https://github.com/couchapp/couchapp">https://github.com/couchapp/couchapp</A>&gt;.
+The first approach seems easy enough, but is a bit tedious on a few fronts:
+
+  1.  It's difficult to write even moderately complex functions as escaped strings.
+  2.  Replacing an existing design document is a bit tedious, as it involves either looking up the current document's _rev or DELETEing and then POSTing the replacement.
+  3.  Although it's possible to require libraries from a design document&lt;<A HREF="http://docs.couchdb.org/en/2.0.0/query-server/javascript.html#require">http://docs.couchdb.org/en/2.0.0/query-server/javascript.html#require</A>&gt;, this is pretty hard to manage using raw JSON files.
+Couchapp makes each of these easier:
+
+  1.  You just save your functions to a file, which you can run through our standard linting and more easily check for syntax errors.  You can even write unit tests against the functions you plan to use in your design documents.  This is especially helpful when developing reduce functions, which can be a bear to troubleshoot with CouchDB or PouchDB.
+  2.  Although it's trivial, couchapp makes it very easy to update design docs repeatedly.
+  3.  Couchapp makes it easier to bundle dependencies as part of your design document (basically by deploying them to a &quot;lib&quot; or similar directory within a design document's directory).
+That being said, couchapp is something I have only relied on reluctantly.  I don't use it in tests, for example, as it seems a bit much to me to introduce a whole stack of dependencies (python, required libraries) just to solve what's a fairly simple use case.  Antranig and I have previously talked about building a Fluid component to assist with creating design documents, and it seems like a good time to broaden and refresh that discussion.
+
+Regardless of whomever else is interested, I would be very happy to work together with you (and I'm assuming Antranig) on a ticket outlining the use cases in more detail.  Depending on the scope of what we agree is needed, I might end up simply building it the next time I need to work on a batch of design documents.  I'd also be very happy to help review something someone else builds and test that in my own work.
+
+Cheers,
+
+
+Tony
+
+On Thu, Aug 24, 2017 at 4:16 PM, Harnum, Alan &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">aharnum at ocadu.ca</A>&lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">aharnum at ocadu.ca</A>&gt;&lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">aharnum at ocadu.ca</A>&lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">aharnum at ocadu.ca</A>&gt;&gt;&gt; wrote:
+Hi all,
+
+We (Greg Moss &amp; myself) are curious to know the opinions of others who've worked with it (especially in the context of Infusion / Kettle) about how to best manage design documents when using CouchDB as part of an application.
+
+Specifically, what approaches have worked for externalizing design document code, ensuring the database has the latest design document code, etc?
+
+I know one example of doing this is in gpii-oauth2-datastore, which is a JSON externalization of the views that is imported to the DB as part of application provisioning, described at: <A HREF="https://github.com/GPII/universal/tree/master/gpii/node_modules/gpii-oauth2/gpii-oauth2-datastore/dbViews">https://github.com/GPII/universal/tree/master/gpii/node_modules/gpii-oauth2/gpii-oauth2-datastore/dbViews</A>
+
+I am wondering if people have seen or considered other approaches.
+
+My own feeling is that it would be useful to be able to model an expected CouchDB database design document as an Infusion component, with the component taking responsibility for ensuring a set of view functions are present in the specified DB, but I don't feel a great certainty about this.
+
+Curious as to the thoughts of others!
+
+Alan
+
+ALAN HARNUM
+SENIOR INCLUSIVE DEVELOPER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+E <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">aharnum at ocadu.ca</A>&lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">aharnum at ocadu.ca</A>&gt;&lt;<A HREF="mailto://aharnum@ocadu.ca&lt;mailto:aharnum@ocadu.ca">mailto://aharnum@ocadu.ca&lt;mailto:aharnum@ocadu.ca</A>&gt;&gt;
+
+OCAD UNIVERSITY
+100 McCaul Street, Toronto, Canada, M5T 1W1
+www.ocadu.ca&lt;<A HREF="http://www.ocadu.ca">http://www.ocadu.ca</A>&gt;&lt;<A HREF="http://ocadu.ca/">http://ocadu.ca/</A>&gt;
+
+_______________________________________________________
+fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&gt;&lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&gt;&gt;
+To unsubscribe, change settings or access archives,
+see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170831/4ae0116c/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170831/4ae0116c/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010453.html">CouchDB - managing design documents?
+</A></li>
+	<LI>Next message: <A HREF="010451.html">Fwd: Infusion questions
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10461">[ date ]</a>
+              <a href="thread.html#10461">[ thread ]</a>
+              <a href="subject.html#10461">[ subject ]</a>
+              <a href="author.html#10461">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

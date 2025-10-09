@@ -1,0 +1,94 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Is it time to revisit font icons
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Is%20it%20time%20to%20revisit%20font%20icons&In-Reply-To=%3CetPan.56cbb8f2.688dcc84.12c%40infielder6%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009884.html">
+   <LINK REL="Next"  HREF="009887.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Is it time to revisit font icons</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Is%20it%20time%20to%20revisit%20font%20icons&In-Reply-To=%3CetPan.56cbb8f2.688dcc84.12c%40infielder6%3E"
+       TITLE="Is it time to revisit font icons">obara.justin at gmail.com
+       </A><BR>
+    <I>Tue Feb 23 01:42:10 UTC 2016</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009884.html">Chart Authoring one-pager draft content (double sided)
+</A></li>
+        <LI>Next message: <A HREF="009887.html">Is it time to revisit font icons
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9886">[ date ]</a>
+              <a href="thread.html#9886">[ thread ]</a>
+              <a href="subject.html#9886">[ subject ]</a>
+              <a href="author.html#9886">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Icon fonts have been on my mind recently. We&#8217;ve needed to add new icons for&#160;FLUID-5837; which rehashed some&#160;issues we&#8217;ve come across with font icons, mainly that they are hard to maintain. I was considering writing up a GSoC project idea to help with this and we&#8217;ve begun to re-explore some build options ( see:&#160;FLUID-5555&#160;). However, Github just released a&#160;blog post&#160;detailing how they&#8217;ve switched all of their&#160;Octicons&#160;from icon fonts to svg icons. The TL;DR for the post:
+
+By switching from icon fonts, we can serve our icons more easily, more quickly, and more accessibly. And they look better. Enjoy.
+
+It&#8217;s been almost 3 years since we first started to explore using icon fonts. Looking at the TL;DR from GitHub above, you might wonder why we ever went with Icon Fonts in the first place, fortunately we did a good job of recording that information on the wiki (&#160;<A HREF="https://wiki.fluidproject.org/display/fluid/Research+of+viability+of+using+icon+fonts+in+UI+Options&#160;">https://wiki.fluidproject.org/display/fluid/Research+of+viability+of+using+icon+fonts+in+UI+Options&#160;</A>) and have links to the&#160;mailing list&#160;and the&#160;FLUID-4934 JIRA ticket. The gist would be that we had a much more restrictive browser support at the time and using icon fonts were viewed as better option to achieve all that we wanted to (e.g. scale, change colours, etc.). That may not be true&#160;today&#160;though.
+
+Our current browser support for Infusion is latest versions of Chrome, Firefox, IE, and Safari. A quick look at the&#160;caniuse&#160;shows that the browser support for SVGs are quite good now, of course with a minor IE workaround. Even with decent support for mobile OS&#8217;s.
+
+Am I suggesting to switch because GitHub did it and they&#8217;re cool so we should follow them? Well no, and really we should actually put some thought into it. Here are a few of the reasons I&#8217;m thinking that it might make sense.
+
+The icon fonts are hard to maintain. When we need to add an icon we have to recreate the whole font or make a new font for the new icons. It&#8217;s hard to know exactly which icons are in which font and what unicode value are assigned to them.
+We need to create svgs to make the icon fonts from anyways, so there theoretically should be less work
+Few people know or easily remember how to create the icon fonts
+Won&#8217;t lose the icons if a user changes their browser font ( e.g. to a font specifically for dyslexia ), see &#8220;Death to Icon Fonts&#8221;
+Icon Font collisions with expected unicode characters ( see:&#160;FLUID-5225&#160;)
+Should be easier to styles as we won&#8217;t have to use the :before and :after pseudo selectors to add them
+Can do other things like animation and multicoloured icons ( if necessary )
+
+Some reasons we shouldn&#8217;t change:
+
+Minor IE bug, height and width need to be set for the SVG to render
+It seems that inline SVG is the way to go, but that requires more markup in the HTML. We&#8217;d need to use inline SVG so that we could do on the fly style adjustments e.g. change the colour for UIO&#8217;s contrast setting.&#160;
+GitHub has tooling for adding the inline SVG from an external SVG file, we&#8217;d probably have to do this by hand, find a tool, or make something.
+In our previous round we found that SVGs were substantially larger. Up to 10x the size of icon in a font. We should be cautious of increasing download size especially for low bandwidth concerns. However we may be able to run some optimization on the SVGs to decrease their size and we do only use a few per page anyways.
+We should be able make the build tooling to create icon fonts which should reduce the maintenance burdens
+Please read the full&#160;github post, the&#160;&#8220;Death to Icon Fonts&#8221; presentation, our&#160;wiki page, and some of the other posts about this topic that you can find on Google. Let us&#160;know what you think is the best solution.
+
+Thanks
+Justin
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160222/6f5a7503/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160222/6f5a7503/attachment.html</A>&gt;
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009884.html">Chart Authoring one-pager draft content (double sided)
+</A></li>
+	<LI>Next message: <A HREF="009887.html">Is it time to revisit font icons
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9886">[ date ]</a>
+              <a href="thread.html#9886">[ thread ]</a>
+              <a href="subject.html#9886">[ subject ]</a>
+              <a href="author.html#9886">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

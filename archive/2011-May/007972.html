@@ -1,0 +1,103 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> FLUID-3953 options
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-3953%20options&In-Reply-To=%3C4DE463A1.9020206%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007968.html">
+   <LINK REL="Next"  HREF="007969.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>FLUID-3953 options</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-3953%20options&In-Reply-To=%3C4DE463A1.9020206%40colorado.edu%3E"
+       TITLE="FLUID-3953 options">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Tue May 31 03:42:25 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007968.html">FLUID-3953 options
+</A></li>
+        <LI>Next message: <A HREF="007969.html">New Uploader server for QA testing
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7972">[ date ]</a>
+              <a href="thread.html#7972">[ thread ]</a>
+              <a href="subject.html#7972">[ subject ]</a>
+              <a href="author.html#7972">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi there Harris - I did want to mention how much the long hours you had put into looking into this issue 
+were appreciated and I'm sorry if my mail came across as dismissive. I hope we can keep a dialogue going 
+either here or in the channel so that we can deal with subtle issues like this in smaller units of work and 
+keep track of the directions we are all taking :)
+
+Thanks to Justin for his helpful review and comments on this issue which I'll deal with this evening.
+
+Antranig.
+
+On 30/05/2011 00:58, Antranig Basman wrote:
+&gt;<i> Hi Harris - thanks for looking into this bug. I suggest the following two options:
+</I>&gt;<i>
+</I>&gt;<i> 4. Find where such bugs in IE9 are reported and make sure that the erroneous behaviour of
+</I>&gt;<i> element.getAttribute() is reported there (even though the historical rate of resolving such bugs is
+</I>&gt;<i> extremely low)
+</I>&gt;<i> 5. Switch to the use of $(el).prop(&quot;id&quot;) rather than the $(el).attr(&quot;id&quot;) that we currently use.
+</I>&gt;<i>
+</I>&gt;<i> It appears that jQuery's clear distinction since 1.6 of element attributes and element properties allows
+</I>&gt;<i> this bug to be resolved, since IE9's corruption only extends to namespaced attribute values.
+</I>&gt;<i>
+</I>&gt;<i> Please make sure when you address bug reports, that you take care to find the root cause of the issue,
+</I>&gt;<i> rather than just taking actions to make sure that the test case passes again. Although Fluid now deprecates
+</I>&gt;<i> the use of rsf:id and expects that users will not follow this strategy, it's not acceptable for the
+</I>&gt;<i> framework to fail in such a serious way when such namespaced attributes are found in the markup (even if
+</I>&gt;<i> they are not present for our own renderer, there are numerous other rendering frameworks, for example,
+</I>&gt;<i> Wicket, which may present just the same kind of namespaced id attribute in the markup).
+</I>&gt;<i>
+</I>&gt;<i> It's important to distinguish this kind of test case failure, example, from the ones we see for the cases of
+</I>&gt;<i> focus and blur on a few browsers. Having investigated these failures, we know that these are benign, since
+</I>&gt;<i> they do not cause failures which will be visible to users in real operation of the framework, but are simply
+</I>&gt;<i> artefacts of the limitations on fidelity of event simulation in test cases.
+</I>&gt;<i> However, the failures in this test case are not benign, and correspond to real fatal errors which will be
+</I>&gt;<i> seen by users when operating the component on the actual platform. It's crucial to make sure that these
+</I>&gt;<i> errors can never occur in any circumstances, which is why I don't think the three resolutions you have
+</I>&gt;<i> proposed are sufficient.
+</I>&gt;<i>
+</I>&gt;<i> I've pushed a branch which resolves our use of attr(&quot;id&quot;) and getAttribute(&quot;id&quot;) framework-wide to the
+</I>&gt;<i> appropriate use of properties to <A HREF="https://github.com/amb26/infusion/commits/FLUID-3953">https://github.com/amb26/infusion/commits/FLUID-3953</A> along with a pull
+</I>&gt;<i> request - justino, could you review - I've tested on FF3, IE9 and Chrome so far,
+</I>&gt;<i> Cheers,
+</I>&gt;<i> Antranig.
+</I>&gt;<i>
+</I>
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007968.html">FLUID-3953 options
+</A></li>
+	<LI>Next message: <A HREF="007969.html">New Uploader server for QA testing
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7972">[ date ]</a>
+              <a href="thread.html#7972">[ thread ]</a>
+              <a href="subject.html#7972">[ subject ]</a>
+              <a href="author.html#7972">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

@@ -1,0 +1,47 @@
+<tt>
+&lt;div&nbsp;dir=&quot;ltr&quot;&gt;Hi,&nbsp;Giovanni:&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Glad&nbsp;to&nbsp;see&nbsp;there&nbsp;is&nbsp;a&nbsp;new&nbsp;option&nbsp;here. &nbsp;Is&nbsp;the&nbsp;fix&nbsp;already&nbsp;reflected&nbsp;in&nbsp;Alfredo&#39;s&nbsp;work? &nbsp;I&nbsp;have&nbsp;started&nbsp;using&nbsp;that,&nbsp;and&nbsp;would&nbsp;rather&nbsp;not&nbsp;move&nbsp;back&nbsp;to&nbsp;maintaining&nbsp;local&nbsp;Vagrantfiles.&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Cheers,&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Tony&lt;/div&gt;&lt;/div&gt;&lt;div&nbsp;class=&quot;gmail_extra&quot;&gt;&lt;br&gt;&lt;div&nbsp;class=&quot;gmail_quote&quot;&gt;On&nbsp;Tue,&nbsp;Nov&nbsp;8,&nbsp;2016&nbsp;at&nbsp;7:45&nbsp;PM,&nbsp;Tirloni,&nbsp;Giovanni&nbsp;&lt;span&nbsp;dir=&quot;ltr&quot;&gt;&lt;&lt;a&nbsp;href=&quot;mailto:gtirloni@ocadu.ca&quot;&nbsp;target=&quot;_blank&quot;&gt;gtirloni@ocadu.ca&lt;/a&gt;&gt;&lt;/span&gt;&nbsp;wrote:&lt;br&gt;&lt;blockquote&nbsp;class=&quot;gmail_quote&quot;&nbsp;style=&quot;margin:0&nbsp;0&nbsp;0&nbsp;.8ex;border-left:1px&nbsp;#ccc&nbsp;solid;padding-left:1ex&quot;&gt;Hello,&lt;br&gt;<br>
+&lt;br&gt;<br>
+ &nbsp; Some&nbsp;people&nbsp;have&nbsp;experienced&nbsp;issues&nbsp;with&nbsp;node_modules&nbsp;and&nbsp;symlinks&lt;br&gt;<br>
+being&nbsp;unsupported&nbsp;inside&nbsp;VirtualBox&nbsp;shared&nbsp;folders&nbsp;(Windows);&nbsp;or&lt;br&gt;<br>
+occasional&nbsp;issues&nbsp;when&nbsp;the&nbsp;VM&nbsp;operating&nbsp;system&nbsp;is&nbsp;a&nbsp;different&lt;br&gt;<br>
+architecture&nbsp;(e.g.&nbsp;Windows/OSX&nbsp;host&nbsp;and&nbsp;Linux&nbsp;VM)&nbsp;and&nbsp;they&nbsp;try&nbsp;to&nbsp;share&lt;br&gt;<br>
+the&nbsp;node_modules&nbsp;(using&nbsp;VirtualBox&nbsp;Shared&nbsp;Folders).&lt;br&gt;<br>
+&lt;br&gt;<br>
+ &nbsp; If&nbsp;you&nbsp;have&nbsp;experienced&nbsp;such&nbsp;issues&nbsp;(Windows&nbsp;and&nbsp;OSX&nbsp;users&nbsp;are&nbsp;most&lt;br&gt;<br>
+likely&nbsp;to),&nbsp;please&nbsp;consider&nbsp;adding&nbsp;the&nbsp;following&nbsp;code&nbsp;snippet&nbsp;to&nbsp;your&lt;br&gt;<br>
+Vagrantfile,&nbsp;right&nbsp;below&nbsp;the&nbsp;config.vm.synced_folder&nbsp;so&nbsp;it&nbsp;gets&nbsp;executed&lt;br&gt;<br>
+first&nbsp;when&nbsp;the&nbsp;VM&nbsp;boots:&lt;br&gt;<br>
+&lt;br&gt;<br>
+&lt;br&gt;<br>
+&lt;a&nbsp;href=&quot;https://github.com/GPII/universal/blob/master/Vagrantfile#L33-L38&quot;&nbsp;rel=&quot;noreferrer&quot;&nbsp;target=&quot;_blank&quot;&gt;https://github.com/GPII/&lt;wbr&gt;universal/blob/master/&lt;wbr&gt;Vagrantfile#L33-L38&lt;/a&gt;&lt;br&gt;<br>
+&lt;br&gt;<br>
+&lt;br&gt;<br>
+ &nbsp; This&nbsp;will&nbsp;ensure&nbsp;the&nbsp;node_modules&nbsp;directory&nbsp;inside&nbsp;the&nbsp;VM&nbsp;is&nbsp;separate&lt;br&gt;<br>
+from&nbsp;the&nbsp;one&nbsp;on&nbsp;the&nbsp;host&nbsp;OS,&nbsp;so&nbsp;`npm&nbsp;install`&nbsp;(or&nbsp;`yarn&nbsp;install`)&nbsp;can&lt;br&gt;<br>
+run&nbsp;independently.&lt;br&gt;<br>
+&lt;br&gt;<br>
+ &nbsp; The&nbsp;rest&nbsp;of&nbsp;the&nbsp;code&nbsp;in&nbsp;the&nbsp;repository&nbsp;continues&nbsp;to&nbsp;be&nbsp;shared&nbsp;as&nbsp;a&lt;br&gt;<br>
+single&nbsp;entity,&nbsp;just&nbsp;like&nbsp;always.&nbsp;With&nbsp;this&nbsp;solution,&nbsp;we&nbsp;&quot;pierce&nbsp;a&nbsp;hole&quot;&lt;br&gt;<br>
+into&nbsp;the&nbsp;VirtualBox&nbsp;shared&nbsp;folder&nbsp;and&nbsp;mount&nbsp;the&nbsp;node_modules&nbsp;directory&lt;br&gt;<br>
+locally&nbsp;within&nbsp;the&nbsp;VM&nbsp;(in&nbsp;this&nbsp;case,&nbsp;in&nbsp;/var/tmp,&nbsp;outside&nbsp;the&nbsp;shared&lt;br&gt;<br>
+folder).&lt;br&gt;<br>
+&lt;br&gt;<br>
+--&lt;br&gt;<br>
+&lt;br&gt;<br>
+ &nbsp;Regarding&nbsp;the&nbsp;ability&nbsp;to&nbsp;avoid&nbsp;having&nbsp;to&nbsp;keep&nbsp;Vagrantfile&nbsp;within&nbsp;the&lt;br&gt;<br>
+repositories,&nbsp;we&nbsp;are&nbsp;working&nbsp;on&nbsp;a&nbsp;Vagrant&nbsp;plugin&nbsp;to&nbsp;automate&nbsp;this&nbsp;work.&lt;br&gt;<br>
+As&nbsp;this&nbsp;touches&nbsp;various&nbsp;areas&nbsp;(local&nbsp;tests,&nbsp;hosted&nbsp;CI,&nbsp;the&nbsp;YAML&nbsp;config&lt;br&gt;<br>
+file),&nbsp;work&nbsp;has&nbsp;been&nbsp;progressing&nbsp;slowly&nbsp;as&nbsp;these&nbsp;pieces&nbsp;mature.&nbsp;At&nbsp;this&lt;br&gt;<br>
+time&nbsp;the&nbsp;code&nbsp;is&nbsp;still&nbsp;alpha&nbsp;quality.&lt;br&gt;<br>
+&lt;br&gt;<br>
+&lt;br&gt;<br>
+Regards,&lt;br&gt;<br>
+Giovanni&lt;br&gt;<br>
+&lt;br&gt;<br>
+______________________________&lt;wbr&gt;_________________&lt;br&gt;<br>
+Architecture&nbsp;mailing&nbsp;list&lt;br&gt;<br>
+&lt;a&nbsp;href=&quot;mailto:Architecture@lists.gpii.net&quot;&gt;Architecture@lists.gpii.net&lt;/a&gt;&lt;br&gt;<br>
+&lt;a&nbsp;href=&quot;http://lists.gpii.net/mailman/listinfo/architecture&quot;&nbsp;rel=&quot;noreferrer&quot;&nbsp;target=&quot;_blank&quot;&gt;http://lists.gpii.net/mailman/&lt;wbr&gt;listinfo/architecture&lt;/a&gt;&lt;br&gt;<br>
+&lt;/blockquote&gt;&lt;/div&gt;&lt;br&gt;&lt;/div&gt;<br>
+
+</tt>

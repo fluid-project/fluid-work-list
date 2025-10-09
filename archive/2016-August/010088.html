@@ -1,0 +1,254 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Reset pouch for GPII development config
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Reset%20pouch%20for%20GPII%20development%20config&In-Reply-To=%3CCAE9TW9AnCBdhKwdv%3D8_58ZKv%2BB2NDP2KxWTYEFwFZC3ATHgk5A%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010087.html">
+   <LINK REL="Next"  HREF="010090.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Reset pouch for GPII development config</H1>
+    <B>Tony Atkins</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Reset%20pouch%20for%20GPII%20development%20config&In-Reply-To=%3CCAE9TW9AnCBdhKwdv%3D8_58ZKv%2BB2NDP2KxWTYEFwFZC3ATHgk5A%40mail.gmail.com%3E"
+       TITLE="Reset pouch for GPII development config">tony at raisingthefloor.org
+       </A><BR>
+    <I>Tue Aug 30 08:37:47 UTC 2016</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010087.html">Reset pouch for GPII development config
+</A></li>
+        <LI>Next message: <A HREF="010090.html">List of IDRC resources by Student Occupational Therapists
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10088">[ date ]</a>
+              <a href="thread.html#10088">[ thread ]</a>
+              <a href="subject.html#10088">[ subject ]</a>
+              <a href="author.html#10088">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi, Cindy:
+
+First, apologies in advance for the code in the body of the message,
+pastie.org is down at the moment... :|
+
+The first problem is the use of &quot;gpii.express.router&quot;.  Although this was
+not always the case, the &quot;gpii.express.router&quot; grade is currently mainly
+intended to contain other pieces of middleware (for example, to organize
+middleware into a hierarchy of paths), or to wrap third-party software that
+wants to act like an express router rather than middleware.
+
+In your case, you need to either use the &quot;gpii.express.middleware&quot; grade,
+or, if you want to use a handler, you need to use one of the middleware
+grades that support handlers:
+
+<A HREF="https://github.com/GPII/gpii-express/blob/master/src/js/requestAwareMiddleware.js">https://github.com/GPII/gpii-express/blob/master/src/js/requestAwareMiddleware.js</A>
+<A HREF="https://github.com/GPII/gpii-express/blob/master/src/js/contentAwareMiddleware.js">https://github.com/GPII/gpii-express/blob/master/src/js/contentAwareMiddleware.js</A>
+
+To use the first of these, your component options would need to be updated
+to look more like the following (in place of &quot;resetRouter&quot; in your example):
+
+resetMiddleware: {
+&gt;<i>
+</I>&gt;<i> type: &quot;gpii.express.middleware.requestAware&quot;,
+</I>&gt;<i>
+</I>&gt;<i> options: {
+</I>&gt;<i>
+</I>&gt;<i> path: &quot;/reset-pouch&quot;,
+</I>&gt;<i>
+</I>&gt;<i> namespace: &quot;resetMiddleware&quot;,
+</I>&gt;<i>
+</I>&gt;<i> method: &quot;get&quot;, // This is actually the default, you can omit it
+</I>&gt;<i>
+</I>&gt;<i> priority: &quot;first&quot;,
+</I>&gt;<i>
+</I>&gt;<i> handlerGrades: [&quot;gpii.pouchManager.reset.handler&quot;]
+</I>&gt;<i>
+</I>&gt;<i> }
+</I>&gt;&gt;<i>
+</I>&gt;<i> }
+</I>&gt;<i>
+</I>&gt;<i>
+</I>That's enough to ensure that a handler is created and that your request
+handling function is called.  You should update your handler function to
+send a response, as in:
+
+// &quot;handler&quot; approach
+&gt;<i>
+</I>&gt;<i> gpii.pouchManager.reset.resetPouch = function (that, request, response,
+</I>&gt;&gt;<i> next) {
+</I>&gt;<i>
+</I>&gt;<i> // Do something here.
+</I>&gt;<i>
+</I>&gt;<i>        console.log(&quot;===== reset-pouch&quot;);
+</I>&gt;<i>
+</I>&gt;<i> // If there's an error, report it.
+</I>&gt;<i>
+</I>&gt;<i> // that.sendError(500, { ok: false, message: &quot;not cool, dude.&quot; });
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;&gt;<i> // Otherwise, return a response.
+</I>&gt;<i>
+</I>&gt;<i>     that.sendResponse(200, {ok: false, message: &quot;I haven't figured out
+</I>&gt;&gt;<i> what to say to you just yet...&quot;});
+</I>&gt;<i>
+</I>&gt;<i> };
+</I>&gt;<i>
+</I>&gt;<i>
+</I>
+However, as you are not managing a high volume of simultaneous transactions
+or keeping track of information per request, you can use a simpler
+approach, which is to write a middleware function.  Here is an example
+which illustrates the approach:
+
+fluid.defaults(&quot;gpii.pouchManager.bindResetHandlers&quot;, {
+&gt;<i>
+</I>&gt;<i>     gradeNames: [&quot;fluid.component&quot;],
+</I>&gt;<i>
+</I>&gt;<i>     components: {
+</I>&gt;<i>
+</I>&gt;<i>         resetMiddleware: {
+</I>&gt;<i>
+</I>&gt;<i>             type: &quot;gpii.express.middleware&quot;,
+</I>&gt;<i>
+</I>&gt;<i>             options: {
+</I>&gt;<i>
+</I>&gt;<i>                 path: &quot;/reset-pouch&quot;,
+</I>&gt;<i>
+</I>&gt;<i>                 namespace: &quot;resetMiddleware&quot;,
+</I>&gt;<i>
+</I>&gt;<i>                 priority: &quot;first&quot;,
+</I>&gt;<i>
+</I>&gt;<i>                 invokers: {
+</I>&gt;<i>
+</I>&gt;<i>                 middleware: {
+</I>&gt;<i>
+</I>&gt;<i>                 funcName: &quot;gpii.pouchManager.reset.resetPouch&quot;,
+</I>&gt;<i>
+</I>&gt;<i>                 args:     [&quot;{that}&quot;, &quot;{arguments}.0&quot;, &quot;{arguments}.1&quot;,
+</I>&gt;&gt;<i> &quot;{arguments}.2&quot;] // request, response, next
+</I>&gt;<i>
+</I>&gt;<i>                 }
+</I>&gt;<i>
+</I>&gt;<i>                 }
+</I>&gt;<i>
+</I>&gt;<i>             }
+</I>&gt;<i>
+</I>&gt;<i>         }
+</I>&gt;<i>
+</I>&gt;<i>     }
+</I>&gt;<i>
+</I>&gt;<i> });
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;&gt;<i> // &quot;middleware&quot; approach
+</I>&gt;<i>
+</I>&gt;<i> gpii.pouchManager.reset.resetPouch = function (that, request, response,
+</I>&gt;&gt;<i> next) {
+</I>&gt;<i>
+</I>&gt;<i> // Do something here.
+</I>&gt;<i>
+</I>&gt;<i>     console.log(&quot;===== reset-pouch&quot;);
+</I>&gt;<i>
+</I>&gt;<i> // If there's an error, call `next` with it.
+</I>&gt;<i>
+</I>&gt;<i> // next({ ok: false, message: &quot;not cool, dude.&quot;});
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;&gt;<i> // Otherwise, return a response via response.send (see the Express and/or
+</I>&gt;&gt;<i> gpii-express docs).
+</I>&gt;<i>
+</I>&gt;<i>     response.status(200).send({ok: false, message: &quot;I haven't figured out
+</I>&gt;&gt;<i> what to say to you just yet...&quot;});
+</I>&gt;<i>
+</I>&gt;<i> };
+</I>&gt;<i>
+</I>&gt;<i>
+</I>If you follow this approach, you can remove your handler grade definition.
+I also added examples of sending a response and error, as it's slightly
+different than with a handler function.
+
+Anyway, I hope that helps clarify at least somewhat.  Happy to pair on it
+from 17:00-17:30 CET or chat online.
+
+Cheers,
+
+
+Tony
+
+On Mon, Aug 29, 2016 at 10:56 PM, Li, Cindy &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">cli at ocadu.ca</A>&gt; wrote:
+
+&gt;<i> Hi Tony,
+</I>&gt;<i>
+</I>&gt;<i> As we discussed in today&#8217;s pouch meeting, I&#8217;m adding a http request
+</I>&gt;<i> handler for resetting pouch to its initial state when GPII runs in the
+</I>&gt;<i> development mode and the pouch DB is used as the data storage for the
+</I>&gt;<i> authorization server.
+</I>&gt;<i>
+</I>&gt;<i> My thought is to add a request handler of /reset-pouch at the component
+</I>&gt;<i> level of &#8220;pouchHarness.express&#8221;. Speaking in code, this component sits at
+</I>&gt;<i> <A HREF="https://github.com/the-t-in-rtf/gpii-pouchdb/blob/GPII-">https://github.com/the-t-in-rtf/gpii-pouchdb/blob/GPII-</A>
+</I>&gt;<i> 1897/src/js/harness.js#L31
+</I>&gt;<i>
+</I>&gt;<i> So, i&#8217;m learning gpii-express to understand how to add a request handler
+</I>&gt;<i> with it. My experiment so far, which is not very successful:
+</I>&gt;<i> <A HREF="https://github.com/cindyli/universal/blob/GPII-1821/gpii/">https://github.com/cindyli/universal/blob/GPII-1821/gpii/</A>
+</I>&gt;<i> node_modules/pouchManager/src/pouchManager.js#L62
+</I>&gt;<i>
+</I>&gt;<i> This resetHandler component is distributed to &#8220;pouchHarness.express&#8221; at
+</I>&gt;<i> line 55.
+</I>&gt;<i>
+</I>&gt;<i> The issue is the actual reset handler at line 85 is not hooked up.
+</I>&gt;<i>
+</I>&gt;<i> Could you shed a light on how to connect &#8220;gpii.express.router&#8221; and
+</I>&gt;<i> &#8220;gpii.express.handler&#8221;? Let me know if I&#8217;m using wrong components at all.
+</I>&gt;<i> Thanks.
+</I>&gt;<i>
+</I>&gt;<i> The other thing I&#8217;d like to discuss is that, in the meeting we were
+</I>&gt;<i> talking about adding a createOnEvent on the pouchHarness and fire that
+</I>&gt;<i> event at the reset to trigger it to recreate. I wonder if we could do it by
+</I>&gt;<i> directly calling initDBs() once the clean up is finished since initDb() and
+</I>&gt;<i> cleanUp() are from the same component (gpii.pouch.express) API, less
+</I>&gt;<i> destructive and hopefully not less cleaner. :)
+</I>&gt;<i>
+</I>&gt;<i> Thanks.
+</I>&gt;<i>
+</I>&gt;<i> Cindy
+</I>&gt;<i>
+</I>&gt;<i>
+</I>-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160830/dec32499/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160830/dec32499/attachment.html</A>&gt;
+</PRE>
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010087.html">Reset pouch for GPII development config
+</A></li>
+	<LI>Next message: <A HREF="010090.html">List of IDRC resources by Student Occupational Therapists
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10088">[ date ]</a>
+              <a href="thread.html#10088">[ thread ]</a>
+              <a href="subject.html#10088">[ subject ]</a>
+              <a href="author.html#10088">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

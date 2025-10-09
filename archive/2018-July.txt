@@ -1,0 +1,1252 @@
+From obara.justin at gmail.com  Tue Jul  3 13:33:29 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 3 Jul 2018 06:33:29 -0700
+Subject: [Architecture] Headless mode coming for Chrome...
+In-Reply-To: <YTOPR01MB00585F8120C9757ED5F64926A64E0@YTOPR01MB0058.CANPRD01.PROD.OUTLOOK.COM>
+References: <CAE9TW9AuP6xuMUv73JAGiRuknjDPhs=EG2rqBqoR7ybSoeGyCg@mail.gmail.com>
+ <YQXPR01MB0296297AD79CF307A7219AD5A6CB0@YQXPR01MB0296.CANPRD01.PROD.OUTLOOK.COM>
+ <YTOPR01MB00588A31E7B45F691C50EFE6A66C0@YTOPR01MB0058.CANPRD01.PROD.OUTLOOK.COM>
+ <YTOPR01MB0058AFBA857689CD4EF0BFC9A6710@YTOPR01MB0058.CANPRD01.PROD.OUTLOOK.COM>
+ <YTOPR01MB00585F8120C9757ED5F64926A64E0@YTOPR01MB0058.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <CAG0oyYJBO2_Ucc2YihH7_FXksyKncM2kwYPMNapzrSkwckyHkQ@mail.gmail.com>
+
+Hi Gio,
+
+Would we still use vagrant and full browsers when running testem locally?
+Or would we switch that to the same setup as CI as well?
+
+Thanks
+Justin
+
+
+On June 29, 2018 at 6:17:50 PM, Tirloni, Giovanni (gtirloni at ocadu.ca) wrote:
+
+Closed that PR as it was getting too polluted with all the different things
+I was trying.
+
+Here's a new and simplified PR:
+https://github.com/fluid-project/infusion/pull/910
+
+Thanks!
+
+On 06/18/2018 02:09 PM, Tirloni, Giovanni wrote:
+> Hello,
+>
+> I'm proposing we switch infusion's CI tests to use containers and
+headless browsers:
+>
+> https://github.com/fluid-project/infusion/pull/909
+>
+> I'd like to thank Tony for his work on enabling headless browsers in
+gpii-testem. It made everything easier while working on this.
+>
+> All feedback is welcome!
+>
+> Cheers,
+> Giovanni
+>
+> On 05/30/2018 10:44 AM, Tirloni, Giovanni wrote:
+>> With Firefox 60 and Chrome 66, all tests pass in headless mode for
+fluid-project/infusion.
+>>
+>>
+>>
+>> gpii-testem$ git diff src/js/testem-component.js
+>>
+>> diff --git a/src/js/testem-component.js b/src/js/testem-component.js
+>> index 60b0968..416836c 100644
+>> --- a/src/js/testem-component.js
+>> +++ b/src/js/testem-component.js
+>> @@ -429,10 +429,9 @@ fluid.defaults("gpii.testem.base", {
+>> ]
+>> },
+>> "headlessBrowserArgs": {
+>> - // TODO: enable once a new enough version of Firefox is available in
+CI.
+>> - // "Firefox": [
+>> - // "--headless"
+>> - // ],
+>> + "Firefox": [
+>> + "--headless"
+>> + ],
+>> // See this ticket for details on the minimum options required to get
+"headless" Chrome working:
+https://github.com/testem/testem/issues/1106#issuecomment-298841383
+>> "Chrome": [
+>> "--disable-gpu",
+>>
+>>
+>>
+>> If this is all there's to it, we can start migrating CI to headless if
+people are confident in the new headless features in Chrome/Firefox.
+>>
+>>
+>> On 06/06/2017 11:01 AM, Tirloni, Giovanni wrote:
+>>> On 07/11/2016 05:56 AM, Tony Atkins wrote:
+>>>> To continue our ongoing discussions around browser testing, I wanted
+to point out the upcoming release of a "headless" mode for Chromium.
+>>>> https://bugs.chromium.org/p/chromium/issues/detail?id=546953
+>>>
+>>> Hello,
+>>>
+>>> I tested Chrome 59 and Firefox 55 Nightly in headless mode [0][1].
+Everything worked fine with Chrome (all tests pass).
+>>>
+>>> Firefox is not quite there yet (multiple failures in Infusion and
+OAuth2 fail in GPII/universal).
+>>>
+>>> This should greatly simplify our CI setup, once it's ready (no need for
+Xorg/Xfvb, the browser could be in a container image).
+>>>
+>>>
+>>> 0 - https://bugzilla.mozilla.org/show_bug.cgi?id=1338004
+>>> 1 - https://www.mozilla.org/en-US/firefox/channel/desktop/
+>>>
+>>> Regards,
+>>> Giovanni
+>>>
+>>>
+>>>
+>>> #GPII/universal/tests/web/testem_qi.json:
+>>>
+>>> {
+>>> "test_page": "tests/web/html/all-tests.html",
+>>> "reporter": "tap",
+>>> "report_file": "report.tap",
+>>> "browser_args": {
+>>> "Chrome": [ "--headless", "--disable-gpu",
+"--remote-debugging-port=9222" ]
+>>> },
+>>> "launchers": {
+>>> "Firefox Nightly": {
+>>> "command": "/home/gtirloni/Downloads/firefox-nightly/firefox/firefox
+--headless <url>",
+>>> "protocol": "browser"
+>>> }
+>>> }
+>>>
+>>> }
+>>>
+>>> # fluid-project/infusion/tests/testem.json
+>>>
+>>> {
+>>> "test_page": "tests/all-tests.html",
+>>> "timeout": 300,
+>>> "reporter": "tap",
+>>> "report_file": "report.tap",
+>>> "browser_args": {
+>>> "Chrome": [ "--headless", "--disable-gpu",
+"--remote-debugging-port=9222" ]
+>>> },
+>>> "launchers": {
+>>> "Node Module Basic Packaging Tests": {
+>>> "command": "node tests/node-tests/basic-node-tests.js --tap",
+>>> "protocol": "tap"
+>>> },
+>>> "Firefox Nightly": {
+>>> "command": "/home/gtirloni/Downloads/firefox-nightly/firefox/firefox
+--headless <url>",
+>>> "protocol": "browser"
+>>> }
+>>> }
+>>> }
+>>>
+>>>
+>>>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>> To unsubscribe, change settings or access archives,
+>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+To unsubscribe, change settings or access archives,
+see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180703/bc09fbfa/attachment.html>
+
+From gtirloni at ocadu.ca  Tue Jul  3 16:03:08 2018
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Tue, 3 Jul 2018 16:03:08 +0000
+Subject: [Architecture] Headless mode coming for Chrome...
+References: <CAE9TW9AuP6xuMUv73JAGiRuknjDPhs=EG2rqBqoR7ybSoeGyCg@mail.gmail.com>
+ <YQXPR01MB0296297AD79CF307A7219AD5A6CB0@YQXPR01MB0296.CANPRD01.PROD.OUTLOOK.COM>
+ <YTOPR01MB00588A31E7B45F691C50EFE6A66C0@YTOPR01MB0058.CANPRD01.PROD.OUTLOOK.COM>
+ <YTOPR01MB0058AFBA857689CD4EF0BFC9A6710@YTOPR01MB0058.CANPRD01.PROD.OUTLOOK.COM>
+ <YTOPR01MB00585F8120C9757ED5F64926A64E0@YTOPR01MB0058.CANPRD01.PROD.OUTLOOK.COM>
+ <CAG0oyYJBO2_Ucc2YihH7_FXksyKncM2kwYPMNapzrSkwckyHkQ@mail.gmail.com>
+Message-ID: <YTOPR01MB005807CA6B417D453C745AF7A6420@YTOPR01MB0058.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi Justin,
+
+   Using vagrant and full browsers locally will be easier to troubleshoot and test small changes in a dev environment.
+
+   Tony also raised a good point that, in order to test Windows browsers, we can't use Docker (because it runs on Linux without a desktop environment). I sometimes forget we're working with frontend components and need to test different environments :|
+
+   Thinking more about this, the workflow I've proposed in the PR is actually mainly for backend components that will be deployed to Linux servers. It does seem like a good replacement for the *current* CI pipeline but it would hinder our ability to expand the test cases to other OSes.
+
+   It's a complicated set of requirements to satisfy in a single way though:
+
+   * Dev environment that's flexible for iterative programming
+   * Tests that run locally and on the cloud, while minimizing run time and resource comsumption
+   * Local environments that are as close as possible to production, to minimize surprises
+   * UX is easy for end users but is powerful for more elaborated tests on the servers (complex scenarios that would be difficult to run on a laptop)
+
+   All of this is easier with satisfy for backend microservices but that's not our reality. I think a hybrid approach might be doable for microservices (i.e. dev environment is Vagrant-based but tests run inside Docker containers... while on the CI servers they only run inside Docker containers without the virtualization layer). The improvement in test run time is probably not worth the complexity, considering the number of builds per week that we have.
+
+   I'm working with Tony on testing out other tools and scenarios and will have more to share in the following weeks but would love to hear more about what people think in the meantime.
+
+Cheers,
+Giovanni
+
+On 07/03/2018 10:33 AM, Justin Obara wrote:
+> Hi Gio,
+> 
+> Would we still use vagrant and full browsers when running testem locally? Or would we switch that to the same setup as CI as well?
+> 
+> Thanks
+> Justin
+> 
+> 
+> On June 29, 2018 at 6:17:50 PM, Tirloni, Giovanni (gtirloni at ocadu.ca <mailto:gtirloni at ocadu.ca>) wrote:
+> 
+>> Closed that PR as it was getting too polluted with all the different things I was trying.
+>>
+>> Here's a new and simplified PR: https://github.com/fluid-project/infusion/pull/910
+>>
+>> Thanks!
+>>
+>> On 06/18/2018 02:09 PM, Tirloni, Giovanni wrote:
+>> > Hello, 
+>> > 
+>> > I'm proposing we switch infusion's CI tests to use containers and headless browsers:
+>> > 
+>> > https://github.com/fluid-project/infusion/pull/909
+>> > 
+>> > I'd like to thank Tony for his work on enabling headless browsers in gpii-testem. It made everything easier while working on this.
+>> > 
+>> > All feedback is welcome! 
+>> > 
+>> > Cheers, 
+>> > Giovanni 
+>> > 
+>> > On 05/30/2018 10:44 AM, Tirloni, Giovanni wrote: 
+>> >> With Firefox 60 and Chrome 66, all tests pass in headless mode for fluid-project/infusion.
+>> >> 
+>> >> 
+>> >> 
+>> >> gpii-testem$ git diff src/js/testem-component.js 
+>> >> 
+>> >> diff --git a/src/js/testem-component.js b/src/js/testem-component.js 
+>> >> index 60b0968..416836c 100644 
+>> >> --- a/src/js/testem-component.js 
+>> >> +++ b/src/js/testem-component.js 
+>> >> @@ -429,10 +429,9 @@ fluid.defaults("gpii.testem.base", { 
+>> >> ] 
+>> >> }, 
+>> >> "headlessBrowserArgs": { 
+>> >> - // TODO: enable once a new enough version of Firefox is available in CI. 
+>> >> - // "Firefox": [ 
+>> >> - // "--headless" 
+>> >> - // ], 
+>> >> + "Firefox": [ 
+>> >> + "--headless" 
+>> >> + ], 
+>> >> // See this ticket for details on the minimum options required to get "headless" Chrome working: https://github.com/testem/testem/issues/1106#issuecomment-298841383
+>> >> "Chrome": [ 
+>> >> "--disable-gpu", 
+>> >> 
+>> >> 
+>> >> 
+>> >> If this is all there's to it, we can start migrating CI to headless if people are confident in the new headless features in Chrome/Firefox.
+>> >> 
+>> >> 
+>> >> On 06/06/2017 11:01 AM, Tirloni, Giovanni wrote: 
+>> >>> On 07/11/2016 05:56 AM, Tony Atkins wrote: 
+>> >>>> To continue our ongoing discussions around browser testing, I wanted to point out the upcoming release of a "headless" mode for Chromium.
+>> >>>> https://bugs.chromium.org/p/chromium/issues/detail?id=546953
+>> >>> 
+>> >>> Hello, 
+>> >>> 
+>> >>> I tested Chrome 59 and Firefox 55 Nightly in headless mode [0][1]. Everything worked fine with Chrome (all tests pass).
+>> >>> 
+>> >>> Firefox is not quite there yet (multiple failures in Infusion and OAuth2 fail in GPII/universal).
+>> >>> 
+>> >>> This should greatly simplify our CI setup, once it's ready (no need for Xorg/Xfvb, the browser could be in a container image).
+>> >>> 
+>> >>> 
+>> >>> 0 - https://bugzilla.mozilla.org/show_bug.cgi?id=1338004
+>> >>> 1 - https://www.mozilla.org/en-US/firefox/channel/desktop/
+>> >>> 
+>> >>> Regards, 
+>> >>> Giovanni 
+>> >>> 
+>> >>> 
+>> >>> 
+>> >>> #GPII/universal/tests/web/testem_qi.json: 
+>> >>> 
+>> >>> { 
+>> >>> "test_page": "tests/web/html/all-tests.html", 
+>> >>> "reporter": "tap", 
+>> >>> "report_file": "report.tap", 
+>> >>> "browser_args": { 
+>> >>> "Chrome": [ "--headless", "--disable-gpu", "--remote-debugging-port=9222" ] 
+>> >>> }, 
+>> >>> "launchers": { 
+>> >>> "Firefox Nightly": { 
+>> >>> "command": "/home/gtirloni/Downloads/firefox-nightly/firefox/firefox --headless <url>",
+>> >>> "protocol": "browser" 
+>> >>> } 
+>> >>> } 
+>> >>> 
+>> >>> } 
+>> >>> 
+>> >>> # fluid-project/infusion/tests/testem.json 
+>> >>> 
+>> >>> { 
+>> >>> "test_page": "tests/all-tests.html", 
+>> >>> "timeout": 300, 
+>> >>> "reporter": "tap", 
+>> >>> "report_file": "report.tap", 
+>> >>> "browser_args": { 
+>> >>> "Chrome": [ "--headless", "--disable-gpu", "--remote-debugging-port=9222" ] 
+>> >>> }, 
+>> >>> "launchers": { 
+>> >>> "Node Module Basic Packaging Tests": { 
+>> >>> "command": "node tests/node-tests/basic-node-tests.js --tap", 
+>> >>> "protocol": "tap" 
+>> >>> }, 
+>> >>> "Firefox Nightly": { 
+>> >>> "command": "/home/gtirloni/Downloads/firefox-nightly/firefox/firefox --headless <url>",
+>> >>> "protocol": "browser" 
+>> >>> } 
+>> >>> } 
+>> >>> } 
+>> >>> 
+>> >>> 
+>> >>> 
+>> >> _______________________________________________________ 
+>> >> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+>> >> To unsubscribe, change settings or access archives, 
+>> >> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>> >> 
+>> > _______________________________________________________ 
+>> > fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+>> > To unsubscribe, change settings or access archives, 
+>> > see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>> > 
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+>> To unsubscribe, change settings or access archives,
+>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+From obara.justin at gmail.com  Wed Jul  4 11:36:03 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Wed, 4 Jul 2018 04:36:03 -0700
+Subject: Community Meeting ( July 4 ): BIG IDeA and Our Doors Are Open
+Message-ID: <CAG0oyYJue-kA8UyJrWi98BreFaPAmDCWg03-Tvnc_g_ZebdNVQ@mail.gmail.com>
+
+At this today's Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( July 4,
+2018 ) David Pereyra will be talking about the BIG IDeA
+<https://bigidea.one> and Our Doors Are Open
+<https://opendoors.idrc.ocadu.ca> projects.
+
+Meeting Notes
+<https://wiki.fluidproject.org/display/fluid/Community+Meeting+%28July+4%2C+2018%29%3A+BIG+IDeA+and+Our+Doors+Are+Open>
+
+Time:
+
+2:30 - 4:00pm ET
+
+
+Location:
+
+Locally: IDRC Office <http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup
+<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo
+video conference
+
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180704/59a8b4c1/attachment.html>
+
+From gtirloni at ocadu.ca  Wed Jul  4 16:54:04 2018
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Wed, 4 Jul 2018 16:54:04 +0000
+Subject: Fedora/CentOS vagrant boxes updated
+Message-ID: <YTOPR01MB0058D42263449B260EC55F21A6410@YTOPR01MB0058.CANPRD01.PROD.OUTLOOK.COM>
+
+Hello,
+
+   * CentOS 7 v20180704
+   * Fedora 27 v20180704
+   * Fedora 28 v20180704
+
+Boxes have been built/tested with:
+
+   * VirtualBox 5.2.14
+   * vagrant 2.1.2
+
+You can update them by running these commands:
+
+   $ vagrant box update --box inclusivedesign/centos7
+   $ vagrant box update --box inclusivedesign/fedora27
+   $ vagrant box update --box inclusivedesign/fedora28
+
+You projects will need to be destroyed and recreated, please make backups if needed (vagrant destroy; vagrant up).
+
+To verify that all your boxes are up to date:
+
+   $ vagrant box outdated --global
+
+To remove old versions automatically:
+
+   $ vagrant box prune
+
+Cheers,
+Giovanni
+
+
+From jhung at ocadu.ca  Mon Jul  9 18:45:21 2018
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 9 Jul 2018 18:45:21 +0000
+Subject: Community design crit - July 10, adding more contrast choices to UI
+ Options
+Message-ID: <YTOPR0101MB194756D3D8CBD622D07FE9ADD4440@YTOPR0101MB1947.CANPRD01.PROD.OUTLOOK.COM>
+
+
+Hi everyone,
+
+
+For the design crit Tuesday July 10th, we will be chatting about adding additional contrast themes to the contrast adjuster in UI Options, and how the adjuster can be changed to accommodate more settings.
+
+A demo of the current UI Options can be accessed here:
+https://build.fluidproject.org/infusion/demos/uiOptions/
+<https://build.fluidproject.org/infusion/demos/uiOptions/>
+The meeting will be from 10:00am to 11:00am ET and will be hosted in the Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto, and online in the Fluid-Standup Vidyo room.
+
+To join us online, visit the fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> Vidyo web conference room. If you have technical issues related to audio or video, please try Google Chrome to access the conference room.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+- Jon.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180709/27ddae0b/attachment.html>
+
+From obara.justin at gmail.com  Tue Jul 10 18:11:48 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 10 Jul 2018 14:11:48 -0400
+Subject: Community Meeting ( July 11 ): Cancelled
+Message-ID: <CAG0oyYKZ9wEVp4VTa9qEE2pXCQGKFooQzvYDaHSCU791S8oreg@mail.gmail.com>
+
+This week?s Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( July
+11, 2018 ) has been cancelled. Sorry about the late notice.
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180710/4d397ca3/attachment.html>
+
+From obara.justin at gmail.com  Wed Jul 11 18:38:24 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Wed, 11 Jul 2018 14:38:24 -0400
+Subject: Proposal to remove contrast themes for jQuery UI
+Message-ID: <CAG0oyYJWyE1d9fBtyKwyxhNmDBnU88R45Kp7uHjFqKNam01bYQ@mail.gmail.com>
+
+I?ve been looking at adding some additional low contrast themes for the
+contrast preference in UI Options (See: FLUID-6297
+<https://issues.fluidproject.org/browse/FLUID-6297> . In the process of
+working on that I noticed that the jQuery UI contrast themes
+<https://github.com/fluid-project/infusion/tree/master/src/lib/jquery/ui/css>
+are
+not actually being used. There were several references to them for use by
+the prefs framework panels/adjusters; however they were not actually
+required there. They most likely fell out of need when we switched off of
+the jQuery UI Sliders in favour of our own native sliders and steppers.
+
+Originally the jQuery UI contrast themes were provided as a way to add
+jQuery UI specific styling created with their themeroller
+<https://jqueryui.com/themeroller/> tool. Our own css scripts should be
+able to handle most if not all of the work for styling these widgets in the
+respective contrasts. Integrators would still be able to create their own
+versions of jQuery UI themes if needed or could provide the necessary
+overrides.
+
+I propose that a part of the work for FLUID-6297
+<https://issues.fluidproject.org/browse/FLUID-6297> we remove the jQuery UI
+contrast themes from the repo. We will need to leave the default theme
+which is used for styling the tooltips used by inline edit and pager.
+
+Please let me know what you think. I?d ideally like to continue working on
+this by the end of this week or the beginning of next.
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180711/10549427/attachment.html>
+
+From aharnum at ocadu.ca  Wed Jul 11 18:39:21 2018
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Wed, 11 Jul 2018 18:39:21 +0000
+Subject: Proposal to remove contrast themes for jQuery UI
+In-Reply-To: <CAG0oyYJWyE1d9fBtyKwyxhNmDBnU88R45Kp7uHjFqKNam01bYQ@mail.gmail.com>
+References: <CAG0oyYJWyE1d9fBtyKwyxhNmDBnU88R45Kp7uHjFqKNam01bYQ@mail.gmail.com>
+Message-ID: <A4A6601F-AC1A-4A6B-AE3E-DA778466E759@ocadu.ca>
+
++1
+
+From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> on behalf of Justin Obara <obara.justin at gmail.com>
+Date: Wednesday, July 11, 2018 at 2:38 PM
+To: Fluid Work <fluid-work at fluidproject.org>
+Subject: Proposal to remove contrast themes for jQuery UI
+
+I?ve been looking at adding some additional low contrast themes for the contrast preference in UI Options (See: FLUID-6297<https://issues.fluidproject.org/browse/FLUID-6297> . In the process of working on that I noticed that the jQuery UI contrast themes<https://github.com/fluid-project/infusion/tree/master/src/lib/jquery/ui/css> are not actually being used. There were several references to them for use by the prefs framework panels/adjusters; however they were not actually required there. They most likely fell out of need when we switched off of the jQuery UI Sliders in favour of our own native sliders and steppers.
+
+Originally the jQuery UI contrast themes were provided as a way to add jQuery UI specific styling created with their themeroller<https://jqueryui.com/themeroller/> tool. Our own css scripts should be able to handle most if not all of the work for styling these widgets in the respective contrasts. Integrators would still be able to create their own versions of jQuery UI themes if needed or could provide the necessary overrides.
+
+I propose that a part of the work for FLUID-6297<https://issues.fluidproject.org/browse/FLUID-6297> we remove the jQuery UI contrast themes from the repo. We will need to leave the default theme which is used for styling the tooltips used by inline edit and pager.
+
+Please let me know what you think. I?d ideally like to continue working on this by the end of this week or the beginning of next.
+
+Thanks
+Justin
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180711/89eebfdd/attachment.html>
+
+From aharnum at ocadu.ca  Fri Jul 13 14:48:02 2018
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Fri, 13 Jul 2018 14:48:02 +0000
+Subject: Some general questions via conversation with Google Summer of Code
+ student
+Message-ID: <7E2CE617-DCA6-49F3-8D51-03262AC27E18@ocadu.ca>
+
+Hi everyone,
+
+I had my weekly check-in this today with Kunal Mohta, who?s working with me on this GSoC project: https://wiki.fluidproject.org/display/fluid/Google+Summer+of+Code+2018+with+the+Fluid+Project#GoogleSummerofCode2018withtheFluidProject-Buildaserviceforadaptivecontentandlearningsupports
+Kunal asked some astute questions based on his work with building an API-based project in Kettle that I didn?t have particularly great answers for, so I thought I?d throw them out to the community to see what others think.
+
+
+  1.  What?s the best way to keep track of internal dependencies (?require? statements focusing on your own project assets) in large multi-directory projects, especially in regards to not having to change things in a lot of places when you restructure. My thought on this was to have something like a per-directory ?require? index.js file that can be referred to where necessary (I believe this is what GPII does).
+  2.  When running many jqUnit tests at once from CLI (like the Kettle testing framework does, especially in an all-tests context), what?s the best way to pinpoint which one is failing and where in order to get more information? (I confess my current ?solution? to this is often to pipe things to a text file, then search that file)
+
+I?d be curious as to the thoughts of others about these questions.
+
+ALAN HARNUM
+SENIOR INCLUSIVE DEVELOPER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+E aharnum at ocadu.ca<mailto:aharnum at ocadu.ca>
+OCAD UNIVERSITY
+100 McCaul Street, Toronto, Canada, M5T 1W1
+www.ocadu.ca<http://ocadu.ca/>
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180713/436058a0/attachment.html>
+
+From obara.justin at gmail.com  Mon Jul 16 13:04:22 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 16 Jul 2018 09:04:22 -0400
+Subject: Community Meeting ( July 18 ): MyData - A human-centered approach to
+ personal data management
+Message-ID: <CAG0oyYKyUy958Mz+iJ7PTG_7ZaJefz5J4bmLdtqK6tKvDa8QCQ@mail.gmail.com>
+
+At this week?s Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( July
+18, 2018 ) Teemu Ropponen will be talking about MyData - A human-centered
+approach to personal data management.
+
+Meeting Notes
+<https://wiki.fluidproject.org/display/fluid/Community+Meeting+%28July+18%2C+2018%29%3A+MyData+-+A+human-centered+approach+to+personal+data+management>
+
+Description:
+
+MyData is both an alternative vision and guiding technical principles for
+how we, as individuals, can have more control over the data trails we leave
+behind us in our everyday actions. The core idea is that we should have an
+easy way to see where data about us goes, specify who can use it, and alter
+these decisions over time. More than GDPR, MyData focuses on actionable
+rights - making sure that data CAN be reused easily, as long the reuse is
+governed ethically.
+
+Thus, the MyData approach aims at strengthening digital human rights while
+opening new opportunities for businesses to develop innovative personal
+data based services built on mutual trust.
+
+
+MyData is now in the Finnish Government agenda. The MyData declaration has
+been translated to nearly 10 languages worldwide and the white paper has
+gained good traction worldwide.
+
+Open Knowledge Finland, Aalto University and many partners currently
+coordinate a large global MyData global network around the ethical use of
+personal data.  The network operates now in 25 locations in 20 countries,
+and organise a 800-person conference and regional meetups on the topic.
+
+I
+n August of this year, this MyData movement is being spun off into
+
+a separate international not-for-profit organisation.
+
+Teemu Ropponen from the MyData Global Network and Open Knowledge Finland,
+will explain what MyData is all about in practice, and explains what it
+might mean for designers and developers of digital services in the future.
+
+Engage:
+
+
+Join the lively Slack:
+
+https://mydata.org/slack/
+
+
+Follow on Twitter:
+
+twitter.com/mydataorg
+
+Essentials:
+
+
+MyData 2018 Conference:
+
+http://mydata2018.org
+
+
+MyData Global Community:
+
+https://mydata.org/
+
+
+MyData Declaration:
+
+https://mydata.org/declaration/
+
+Read more:
+
+
+Our thinking on Medium:
+
+https://medium.com/mydata
+
+Whitepapers and more:
+https://mydata.org/papers/
+
+
+Time:
+
+2:30 - 4:00pm ET
+
+
+Location:
+
+Locally: IDRC Office <http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup
+<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo
+video conference
+
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180716/a65b5033/attachment.html>
+
+From jhung at ocadu.ca  Mon Jul 16 18:00:30 2018
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 16 Jul 2018 18:00:30 +0000
+Subject: Community design crit - July 17, Youth activism resources
+Message-ID: <YTOPR0101MB194746FA397F02F9F622DDD1D45D0@YTOPR0101MB1947.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+
+For the design crit July 17th, we will be reviewing the Social Justice Repair Kit resources<https://sojustrepairit.org/resources.html>and assist with generating a list of resources that are of interest to youth activist groups.
+
+The meeting will be from 10:00am to 11:00am ET and will be hosted in the Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto, and online in the Fluid-Standup Vidyo room.
+
+To join us online, visit the fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> Vidyo web conference room. If you have technical issues related to audio or video, please try Google Chrome to access the conference room.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+- Jon.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180716/07661491/attachment.html>
+
+From gmoss at ocadu.ca  Tue Jul 17 15:40:10 2018
+From: gmoss at ocadu.ca (Moss, Gregor)
+Date: Tue, 17 Jul 2018 15:40:10 +0000
+Subject: Proposal to remove contrast themes for jQuery UI
+In-Reply-To: <A4A6601F-AC1A-4A6B-AE3E-DA778466E759@ocadu.ca>
+References: <CAG0oyYJWyE1d9fBtyKwyxhNmDBnU88R45Kp7uHjFqKNam01bYQ@mail.gmail.com>
+ <A4A6601F-AC1A-4A6B-AE3E-DA778466E759@ocadu.ca>
+Message-ID: <YTOPR0101MB1516F2060127FCC19B6B2C2ECF5C0@YTOPR0101MB1516.CANPRD01.PROD.OUTLOOK.COM>
+
++1 from me as well, though my familiarity with the context is basically zero outside of what you?ve mentioned in your email, Justin. I think if there?s any level of certainty that these are no longer being used and will not be used in the future, then it is cruft and best removed. If they are required again in the future, it can be added. Just my $0.02 ?
+
+Cheers,
+Gregor
+
+From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> On Behalf Of Harnum, Alan
+Sent: July 11, 2018 14:39
+To: Justin Obara <obara.justin at gmail.com>; Fluid Work <fluid-work at fluidproject.org>
+Subject: Re: Proposal to remove contrast themes for jQuery UI
+
++1
+
+From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca<mailto:fluid-work-bounces at lists.idrc.ocad.ca>> on behalf of Justin Obara <obara.justin at gmail.com<mailto:obara.justin at gmail.com>>
+Date: Wednesday, July 11, 2018 at 2:38 PM
+To: Fluid Work <fluid-work at fluidproject.org<mailto:fluid-work at fluidproject.org>>
+Subject: Proposal to remove contrast themes for jQuery UI
+
+I?ve been looking at adding some additional low contrast themes for the contrast preference in UI Options (See: FLUID-6297<https://issues.fluidproject.org/browse/FLUID-6297> . In the process of working on that I noticed that the jQuery UI contrast themes<https://github.com/fluid-project/infusion/tree/master/src/lib/jquery/ui/css> are not actually being used. There were several references to them for use by the prefs framework panels/adjusters; however they were not actually required there. They most likely fell out of need when we switched off of the jQuery UI Sliders in favour of our own native sliders and steppers.
+
+Originally the jQuery UI contrast themes were provided as a way to add jQuery UI specific styling created with their themeroller<https://jqueryui.com/themeroller/> tool. Our own css scripts should be able to handle most if not all of the work for styling these widgets in the respective contrasts. Integrators would still be able to create their own versions of jQuery UI themes if needed or could provide the necessary overrides.
+
+I propose that a part of the work for FLUID-6297<https://issues.fluidproject.org/browse/FLUID-6297> we remove the jQuery UI contrast themes from the repo. We will need to leave the default theme which is used for styling the tooltips used by inline edit and pager.
+
+Please let me know what you think. I?d ideally like to continue working on this by the end of this week or the beginning of next.
+
+Thanks
+Justin
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180717/6ae17184/attachment.html>
+
+From gtirloni at ocadu.ca  Fri Jul 20 02:11:57 2018
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Fri, 20 Jul 2018 02:11:57 +0000
+Subject: Retroactive Notification - Security Updates - 2018-07-19 9pm EDT
+Message-ID: <YQBPR0101MB173203327E4EFC32235C3283A6510@YQBPR0101MB1732.CANPRD01.PROD.OUTLOOK.COM>
+
+I forgot to send a notification for this maintenance and it can't wait, sorry about any inconvenience it may have caused.
+
+The saga of fixes for security vulnerabilities in Intel processors continues and we needed to apply a new set of patches to our virtualization hosts (RHSA-2018:1965-01)
+
+All IDRC servers have been updated and rebooted. Monitoring looks green but it there are any issues, please let us know.
+
+PS.: Although monitoring is showing the correct statuses for our services, the uptime seems wrong. I've contacted the vendor about it. You can see more about it at https://status.inclusivedesign.ca
+
+From gtirloni at ocadu.ca  Sat Jul 21 14:05:52 2018
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Sat, 21 Jul 2018 14:05:52 +0000
+Subject: ndb
+Message-ID: <YQBPR0101MB1732BA62D9CC02561DA16C3BA6500@YQBPR0101MB1732.CANPRD01.PROD.OUTLOOK.COM>
+
+https://github.com/GoogleChromeLabs/ndb<https://github.com/GoogleChromeLabs/ndb/blob/master/README.md>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180721/2e373306/attachment.html>
+
+From tony at raisingthefloor.org  Mon Jul 23 09:28:17 2018
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Mon, 23 Jul 2018 11:28:17 +0200
+Subject: ndb
+In-Reply-To: <YQBPR0101MB1732BA62D9CC02561DA16C3BA6500@YQBPR0101MB1732.CANPRD01.PROD.OUTLOOK.COM>
+References: <YQBPR0101MB1732BA62D9CC02561DA16C3BA6500@YQBPR0101MB1732.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <CAE9TW9AnaEJ0Akk=2CFRHpuOMJg_ciSSwm_Av5t96rHbjMyjpg@mail.gmail.com>
+
+Thanks, Gio!
+
+This looks like a promising alternative to node-inspector, which I have
+used in the past to troubleshoot problems in VMs (where I don't have an IDE
+or other tools).  I'll have to give it a try.
+
+Cheers,
+
+
+Tony
+
+On 21 July 2018 at 16:05, Tirloni, Giovanni <gtirloni at ocadu.ca> wrote:
+
+> https://github.com/GoogleChromeLabs/ndb
+> <https://github.com/GoogleChromeLabs/ndb/blob/master/README.md>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180723/8c25373e/attachment.html>
+
+From obara.justin at gmail.com  Mon Jul 23 11:45:03 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 23 Jul 2018 07:45:03 -0400
+Subject: Community Meeting ( July 25 ): Exoskeleton Devices
+Message-ID: <CAG0oyYJho_pK5fY1zx4rbQg9J=77Mv1jWgiC1kQcmfV6SYfBMA@mail.gmail.com>
+
+At this week?s Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( July
+25, 2018 ) John Byrne will be leading a discussion about exoskeleton
+devices.
+
+Time:
+
+2:30 - 4:00pm ET
+
+
+Location:
+
+Locally: IDRC Office <http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup
+<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo
+video conference
+
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180723/600700a7/attachment.html>
+
+From obara.justin at gmail.com  Mon Jul 23 17:19:33 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 23 Jul 2018 12:19:33 -0500
+Subject: Proposal to remove contrast themes for jQuery UI
+In-Reply-To: <YTOPR0101MB1516F2060127FCC19B6B2C2ECF5C0@YTOPR0101MB1516.CANPRD01.PROD.OUTLOOK.COM>
+References: <CAG0oyYJWyE1d9fBtyKwyxhNmDBnU88R45Kp7uHjFqKNam01bYQ@mail.gmail.com>
+ <A4A6601F-AC1A-4A6B-AE3E-DA778466E759@ocadu.ca>
+ <YTOPR0101MB1516F2060127FCC19B6B2C2ECF5C0@YTOPR0101MB1516.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <CAG0oyYLBvgCMozEL5ne_2Q++YSCKGBMTONE7tiCQAJZoJgmw8A@mail.gmail.com>
+
+Hi Everyone,
+
+Thanks for the feedback. I?ll be removing the jQuery UI contrast themes as
+part of my work for https://issues.fluidproject.org/browse/FLUID-6297
+
+Thanks
+Justin
+
+
+On July 17, 2018 at 11:40:11 AM, Moss, Gregor (gmoss at ocadu.ca) wrote:
+
++1 from me as well, though my familiarity with the context is basically
+zero outside of what you?ve mentioned in your email, Justin. I think if
+there?s any level of certainty that these are no longer being used and will
+not be used in the future, then it is cruft and best removed. If they are
+required again in the future, it can be added. Just my $0.02 ?
+
+
+
+Cheers,
+
+Gregor
+
+
+
+*From:* fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> *On Behalf
+Of *Harnum,
+Alan
+*Sent:* July 11, 2018 14:39
+*To:* Justin Obara <obara.justin at gmail.com>; Fluid Work <
+fluid-work at fluidproject.org>
+*Subject:* Re: Proposal to remove contrast themes for jQuery UI
+
+
+
++1
+
+
+
+*From: *fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> on behalf of
+Justin Obara <obara.justin at gmail.com>
+*Date: *Wednesday, July 11, 2018 at 2:38 PM
+*To: *Fluid Work <fluid-work at fluidproject.org>
+*Subject: *Proposal to remove contrast themes for jQuery UI
+
+
+
+I?ve been looking at adding some additional low contrast themes for the
+contrast preference in UI Options (See: FLUID-6297
+<https://issues.fluidproject.org/browse/FLUID-6297> . In the process of
+working on that I noticed that the jQuery UI contrast themes
+<https://github.com/fluid-project/infusion/tree/master/src/lib/jquery/ui/css>
+are
+not actually being used. There were several references to them for use by
+the prefs framework panels/adjusters; however they were not actually
+required there. They most likely fell out of need when we switched off of
+the jQuery UI Sliders in favour of our own native sliders and steppers.
+
+
+
+Originally the jQuery UI contrast themes were provided as a way to add
+jQuery UI specific styling created with their themeroller
+<https://jqueryui.com/themeroller/> tool. Our own css scripts should be
+able to handle most if not all of the work for styling these widgets in the
+respective contrasts. Integrators would still be able to create their own
+versions of jQuery UI themes if needed or could provide the necessary
+overrides.
+
+
+
+I propose that a part of the work for FLUID-6297
+<https://issues.fluidproject.org/browse/FLUID-6297> we remove the jQuery UI
+contrast themes from the repo. We will need to leave the default theme
+which is used for styling the tooltips used by inline edit and pager.
+
+
+
+Please let me know what you think. I?d ideally like to continue working on
+this by the end of this week or the beginning of next.
+
+
+
+Thanks
+
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180723/beb5325c/attachment.html>
+
+From jhung at ocadu.ca  Mon Jul 23 17:55:17 2018
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 23 Jul 2018 17:55:17 +0000
+Subject: Community design crit - July 24, co-design activities for inclusive
+ cities
+Message-ID: <YTOPR0101MB1947B6A9D641DF0D7389A817D4560@YTOPR0101MB1947.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+
+For the design crit Tuesday July 24th, we will be talking about co-design activities related to designing for inclusive cities. We would like to talk about, and get feedback for, new activities that we want to do in different communities.
+
+The meeting will be from 10:00am to 11:00am ET and will be hosted in the Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto, and online in the Fluid-Standup Vidyo room.
+
+To join us online, visit the fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> Vidyo web conference room. If you have technical issues related to audio or video, please try Google Chrome to access the conference room.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+- Jon.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180723/6fcd1a12/attachment.html>
+
+From gtirloni at ocadu.ca  Mon Jul 23 21:23:43 2018
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Mon, 23 Jul 2018 21:23:43 +0000
+Subject: Fedora 27/28 and CentOS vagrant boxes updated - fix for mouse
+ integration issue
+Message-ID: <YQBPR0101MB1732BAFEDDCB0F3C38EB42C9A6560@YQBPR0101MB1732.CANPRD01.PROD.OUTLOOK.COM>
+
+Hello,
+
+Version '20180723' of these boxes have been released to address an issue in mouse integration and newest versions of VirtualBox and the Linux kernel.
+
+? Huge thanks to Joseph for reporting this issue and working together to find a fix ?
+
+If you're running old versions of VirtualBox, it's recommended to update to version 5.2.16. This is what CI is running too.
+
+Boxes have been built/tested with:
+
+    * VirtualBox 5.2.16
+    * vagrant 2.1.2
+    * Docker 18.06 (new)
+
+You can update them by running these commands:
+
+    $ vagrant box update --box inclusivedesign/centos7
+    $ vagrant box update --box inclusivedesign/fedora27
+    $ vagrant box update --box inclusivedesign/fedora28
+
+You projects will need to be destroyed and recreated, please make backups if needed (vagrant destroy; vagrant up).
+
+To verify that all your boxes are up to date:
+
+    $ vagrant box outdated --global
+
+To remove old versions automatically:
+
+    $ vagrant box prune
+
+Any help in testing Fedora 28 would be appreciated as Fedora 27 will go out of support soon.
+
+Cheers,
+Giovanni
+
+
+From gtirloni at ocadu.ca  Wed Jul 25 22:08:00 2018
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Wed, 25 Jul 2018 22:08:00 +0000
+Subject: FLUID-6309 - Use npm prepublishOnly instead of prepublish
+Message-ID: <YQBPR0101MB17322EB37EC346FEEA3B7D4AA6540@YQBPR0101MB1732.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi,
+
+  This is a change [0] to conform to changes in npm [1] but I wanted to share it more widely in case anyone can see any downsides and/or is relying on this behavior.
+
+  In summary, `prepublish` used to run before `npm publish` and `npm install`. npm has introduced `prepublishOnly` so it only runs, well, before `npm publish` like the name implies.
+
+  Our `prepublish` step is currently set to run `npm run buildDists && npm run buildStylus` which effectively means we're running these Grunt tasks at `npm install` time:
+
+* buildDists
+** clean
+** lint
+** distributions
+** cleanForDist
+** verifyDistJS
+** verifyDistCSS
+
+* buildStylus
+** clean:stylus
+** stylus:compile
+
+  Besides shaving 1-3min from the `npm install` step, as it's currently specified, would mean the linter is not running during `npm install` and CI can run it as a separate step. Today, the "build" stage is CI fails hard if there are linting issues.
+
+  Do you see need to run all these steps during `npm install`? If so, would it be okay to rename `prepublish` to `prepublishOnly` and add a `preinstall` script for the steps you think are necessary during `npm install`? If not, the PR already contemplates the simplest case (just renaming).
+
+0 - https://github.com/fluid-project/infusion/pull/916
+1 - https://docs.npmjs.com/misc/scripts#deprecation-note
+
+Thank you,
+Giovanni
+
+From gtirloni at ocadu.ca  Wed Jul 25 22:59:08 2018
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Wed, 25 Jul 2018 22:59:08 +0000
+Subject: Fedora 27/28 and CentOS vagrant boxes updated - Chrome 68
+References: <YQBPR0101MB1732BAFEDDCB0F3C38EB42C9A6560@YQBPR0101MB1732.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <YQBPR0101MB1732B29947BCC865A0E17633A6540@YQBPR0101MB1732.CANPRD01.PROD.OUTLOOK.COM>
+
+Well, I don't really like to inflict more pain than necessary with Vagrant boxes (or do I? :P) but Chrome 68 just got released and it seems important to test against it. Sorry!
+
+You're not required to update to this latest version (20180725) as infusion's Vagrantfile will update Chrome/Firefox but it means you're opting for a 2.3GB download versus updating Chrome (~50MB) every time you run `vagrant destroy/up`. It might be better depending on your CPU/bandwidth scenario and specific dev workflow.
+
+v20180725 is the same as v20180723 with two extra days of package updates and Chrome 68. Tested with Infusion and Universal [0][1].
+
+0 - https://buildkite.com/fluid-project/infusion/builds/342
+1 - https://ci.gpii.net/job/universal-tests/991
+
+Cheers,
+Giovanni
+
+On 07/23/2018 06:23 PM, Tirloni, Giovanni wrote:
+> Hello,
+> 
+> Version '20180723' of these boxes have been released to address an issue in mouse integration and newest versions of VirtualBox and the Linux kernel.
+> 
+> ? Huge thanks to Joseph for reporting this issue and working together to find a fix ?
+> 
+> If you're running old versions of VirtualBox, it's recommended to update to version 5.2.16. This is what CI is running too.
+> 
+> Boxes have been built/tested with:
+> 
+>      * VirtualBox 5.2.16
+>      * vagrant 2.1.2
+>      * Docker 18.06 (new)
+> 
+> You can update them by running these commands:
+> 
+>      $ vagrant box update --box inclusivedesign/centos7
+>      $ vagrant box update --box inclusivedesign/fedora27
+>      $ vagrant box update --box inclusivedesign/fedora28
+> 
+> You projects will need to be destroyed and recreated, please make backups if needed (vagrant destroy; vagrant up).
+> 
+> To verify that all your boxes are up to date:
+> 
+>      $ vagrant box outdated --global
+> 
+> To remove old versions automatically:
+> 
+>      $ vagrant box prune
+> 
+> Any help in testing Fedora 28 would be appreciated as Fedora 27 will go out of support soon.
+> 
+> Cheers,
+> Giovanni
+> 
+> 
+
+From obara.justin at gmail.com  Thu Jul 26 11:30:06 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 26 Jul 2018 07:30:06 -0400
+Subject: FLUID-6309 - Use npm prepublishOnly instead of prepublish
+In-Reply-To: <YQBPR0101MB17322EB37EC346FEEA3B7D4AA6540@YQBPR0101MB1732.CANPRD01.PROD.OUTLOOK.COM>
+References: <YQBPR0101MB17322EB37EC346FEEA3B7D4AA6540@YQBPR0101MB1732.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <CAG0oyY+Z=xoZxuWW8eRP0_QfcNBowt=aOo8G8=R_UcgBbYL-Sg@mail.gmail.com>
+
+Hi Gio
+
+Thanks for looking into this. I don?t recall any specific need to have all
+of these run on install and before publish. I believe, at least originally,
+it was just because that?s how NPM worked at the time. That is, there was
+only the prepublish step and it ran at both times. With the the build
+artifacts being generated before publishing, anyone installing a release
+from NPM should really be getting everything they need, and if not, we
+should probably fix up the scripts to provide it. However, installing
+directly from GitHub, for instance, wouldn?t. However, I?d recommend that
+someone just use our dev releases or run the necessary build steps manually
+for those cases.
+
++1 for renaming.
+
+Thanks
+Justin
+
+
+On July 25, 2018 at 6:08:34 PM, Tirloni, Giovanni (gtirloni at ocadu.ca) wrote:
+
+Hi,
+
+This is a change [0] to conform to changes in npm [1] but I wanted to share
+it more widely in case anyone can see any downsides and/or is relying on
+this behavior.
+
+In summary, `prepublish` used to run before `npm publish` and `npm
+install`. npm has introduced `prepublishOnly` so it only runs, well, before
+`npm publish` like the name implies.
+
+Our `prepublish` step is currently set to run `npm run buildDists && npm
+run buildStylus` which effectively means we're running these Grunt tasks at
+`npm install` time:
+
+* buildDists
+** clean
+** lint
+** distributions
+** cleanForDist
+** verifyDistJS
+** verifyDistCSS
+
+* buildStylus
+** clean:stylus
+** stylus:compile
+
+Besides shaving 1-3min from the `npm install` step, as it's currently
+specified, would mean the linter is not running during `npm install` and CI
+can run it as a separate step. Today, the "build" stage is CI fails hard if
+there are linting issues.
+
+Do you see need to run all these steps during `npm install`? If so, would
+it be okay to rename `prepublish` to `prepublishOnly` and add a
+`preinstall` script for the steps you think are necessary during `npm
+install`? If not, the PR already contemplates the simplest case (just
+renaming).
+
+0 - https://github.com/fluid-project/infusion/pull/916
+1 - https://docs.npmjs.com/misc/scripts#deprecation-note
+
+Thank you,
+Giovanni
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+To unsubscribe, change settings or access archives,
+see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180726/a17d2b62/attachment.html>
+
+From obara.justin at gmail.com  Mon Jul 30 13:41:05 2018
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 30 Jul 2018 06:41:05 -0700
+Subject: Community Meeting ( Aug 1 ): Inclusive Activities Brainstorming
+Message-ID: <CAG0oyYLVze6REfkYtuoRs5mX+B91RJYARMYNHWv_LbPcb6sFGA@mail.gmail.com>
+
+At this week?s Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( Aug 1,
+2018 ) Jon Hung will be leading a discussion on inclusive activities
+brainstorming.
+
+Time:
+
+2:30 - 4:00pm ET
+
+
+Location:
+
+Locally: IDRC Office <http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup
+<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo
+video conference
+
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180730/38e75ffd/attachment.html>
+
+From sshahi at ocadu.ca  Mon Jul 30 19:34:13 2018
+From: sshahi at ocadu.ca (Shahi, Sepideh)
+Date: Mon, 30 Jul 2018 19:34:13 +0000
+Subject: Community design crit - July 31st cancelled
+Message-ID: <CB44DA09-F952-45A3-B0BE-9920C1AECD45@ocadu.ca>
+
+Hi everyone,
+
+The design crit for July 31st has been cancelled.
+
+If you have a future design or topic you would like to share for a future design crit, please let me know.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks,
+
+SEPIDEH SHAHI
+
+SENIOR INCLUSIVE DESIGNER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+T: 416 977 6000 x3958
+E: sshahi at ocadu.ca<mailto:sshahi at ocadu.ca>
+
+www.ocadu.ca<http://www.ocadu.ca/>
+www.idrc.ocad.ca<http://www.idrc.ocad.ca/>
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180730/fb26b0d6/attachment.html>
+

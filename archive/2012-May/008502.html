@@ -1,0 +1,130 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> transformations in FLUID-4695
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20transformations%20in%20FLUID-4695&In-Reply-To=%3C4FA8CA4C.5020807%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008501.html">
+   <LINK REL="Next"  HREF="008503.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>transformations in FLUID-4695</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20transformations%20in%20FLUID-4695&In-Reply-To=%3C4FA8CA4C.5020807%40colorado.edu%3E"
+       TITLE="transformations in FLUID-4695">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Tue May  8 07:25:00 UTC 2012</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008501.html">transformations
+</A></li>
+        <LI>Next message: <A HREF="008503.html">IE 7 and :focus styles
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8502">[ date ]</a>
+              <a href="thread.html#8502">[ thread ]</a>
+              <a href="subject.html#8502">[ subject ]</a>
+              <a href="author.html#8502">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Thanks for these reports, Anastasia - I've fixed these issues in my branch FLUID-4695, some notes inline.
+
+On 07/05/2012 15:29, Cheetham, Anastasia wrote:
+&gt;<i>
+</I>&gt;<i> On 2012-05-07, at 8:26 AM, Antranig Basman wrote:
+</I>&gt;<i>
+</I>&gt;&gt;<i> do try it out and let me know what further problems you run into.
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> Hi, Antranig,
+</I>&gt;<i>
+</I>&gt;<i> Thanks for your changes. Cindy and I spent some time today updating the AfAStore to use the new model transformation code. She pushed the work to her branch:
+</I>&gt;<i>
+</I>&gt;<i> 	<A HREF="https://github.com/cindyli/infusion/tree/FLUID-1653">https://github.com/cindyli/infusion/tree/FLUID-1653</A>
+</I>&gt;<i>
+</I>&gt;<i> Almost everything is working now, but we did encounter a few problems :
+</I>&gt;<i>
+</I>&gt;<i> 1) The requirement for a default value for the valueMapper: In a situation where the source model doesn't even mention a given setting, the transformation seems to want to use the 'defaultInputValue' to set a default output value. What we want is for &quot;no input&quot; to produce &quot;no output.&quot; For example, if the UIO settings don't mention a text font at all, we don't want to have to choose some default font family to put in the AfA settings; we want to leave it out.
+</I>
+This is now resolved through special support for valueMapper options members named &quot;undefinedInputValue&quot; and 
+&quot;undefinedOutputValue&quot;. These have the effects that it would be possible to have, were it legal to write the 
+elements
+inputValue: undefined     and
+outpuValue: undefined
+
+Note that the &quot;undefined&quot; value is special since it is not a legal member of a JSON structure for 
+interchange, whilst &quot;null&quot; is. So to ensure that our model transformation rules can always be encoded as 
+valid JSON even whilst expressing rules for matching the &quot;undefined&quot; value, we require special support of 
+this form. Note that the effect of &quot;undefinedInputValue&quot; can be had in the short form by using a key of 
+&quot;undefined&quot; - however, much like &quot;falsy&quot; checks in JavaScript, this shouldn't be used in cases where there 
+is any possibility of conflict with the actual string value named &quot;undefined&quot; - for a real world instance of 
+this kind of problem see the following posting about an &quot;employee named Null&quot;
+
+<A HREF="http://stackoverflow.com/questions/4456438/how-can-i-pass-the-string-null-through-wsdl-soap-from-as3-to-coldfusion-web">http://stackoverflow.com/questions/4456438/how-can-i-pass-the-string-null-through-wsdl-soap-from-as3-to-coldfusion-web</A>
+
+Even worse than a &quot;wooden leg named Smith&quot;. In general the &quot;long form&quot; of the options (that is, options as a 
+list, with inputValue as a value rather than as a key, like so
+
+             options: [ {
+                     inputValue: true,
+                     outputPath: &quot;trueCATT&quot;
+                 }, {
+                     inputValue: false,
+                     outputPath: &quot;falseCATT&quot;
+                 }
+              ]
+
+) are recommended where there is any possibility of confusion. These, for example, definitely only match the 
+boolean values true and false and not their string equivalents. There are now a variety of tests written in 
+both styles.
+
+
+&gt;<i> 2) When your branch is merged with master (without any of our changes), we're getting an error when we run the non-fat-panel tests (FullNoPreviewUIOptions-test.html and FullPreviewUIOptions-test.html). The error doesn't happen with the fat panel tests, but we are getting the same problem in our branch with the fat panel (which has both master and your branch).
+</I>
+Thanks for catching this - this is a side-effect of the change which revealed
+<A HREF="http://issues.fluidproject.org/browse/FLUID-4706">http://issues.fluidproject.org/browse/FLUID-4706</A> - I decided to just fix this in the framework now, so that 
+from now on, &quot;noexpand&quot; simply means &quot;noexpand&quot; and not also &quot;nomerge&quot;, which is the expectation that all 
+the flavours of UIOptions had, through different causes. This change of meaning shouldn't affect any other 
+framework code but may impact some uses in CSpace.
+
+&gt;<i> 3) fluid.model.transformWithRules() used to accept an array of rulesets. This doesn't seem to work anymore; we're not sure if that was intentional. We're able to cumulatively apply rule sets ourselves, so it's not that big a deal if the framework doesn't do it directly.
+</I>
+This was deliberate, since with model transformation going into the core framework, the control over the 
+exact workload of transformation needs to be more fine-grained. However, I added back in a dedicated 
+function named fluid.model.transform.sequence which has the effect of the former call.
+
+
+Let me know how you get on with these changes tomorrow,
+A.
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008501.html">transformations
+</A></li>
+	<LI>Next message: <A HREF="008503.html">IE 7 and :focus styles
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8502">[ date ]</a>
+              <a href="thread.html#8502">[ thread ]</a>
+              <a href="subject.html#8502">[ subject ]</a>
+              <a href="author.html#8502">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

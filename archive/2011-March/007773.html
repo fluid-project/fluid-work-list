@@ -1,0 +1,128 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> JSLinting
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20JSLinting&In-Reply-To=%3CA68160C4-256E-4FEA-A2CE-DE54911AB3A0%40umich.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007769.html">
+   <LINK REL="Next"  HREF="007766.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>JSLinting</H1>
+    <B>Noah Botimer</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20JSLinting&In-Reply-To=%3CA68160C4-256E-4FEA-A2CE-DE54911AB3A0%40umich.edu%3E"
+       TITLE="JSLinting">botimer at umich.edu
+       </A><BR>
+    <I>Tue Mar  8 19:28:25 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007769.html">JSLinting
+</A></li>
+        <LI>Next message: <A HREF="007766.html">JSLinting
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7773">[ date ]</a>
+              <a href="thread.html#7773">[ thread ]</a>
+              <a href="subject.html#7773">[ subject ]</a>
+              <a href="author.html#7773">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Great. I will consider you folks, per the norm, to be on top of it. :-)
+
+Thanks,
+-Noah
+
+On Mar 8, 2011, at 12:38 PM, Antranig Basman wrote:
+
+&gt;<i> Hi Noah - thanks for the pointer - we had indeed noted the existence of jshint - it looks like a great direction and ultimate repository for these changes but so far hadn't done anything about it simply because of lack of understanding of proper &quot;git mechanics&quot; - since jshint isn't actually a &quot;fork&quot; but actually a completely separate cloned and renamed development of jslint, branches and commits can't be shared directly between the projects. Right now jslint's fork cloud still has greater activity than jshint and so it seems reasonable to &quot;wait and see&quot; how the various community dynamics sort themselves out over the next few months.
+</I>&gt;<i> Secondly, there are a few &quot;Fluid-specific&quot; parts of the UI in particular that I'm not clear how we could maintain as a &quot;privately tracked&quot; set of changes - that is, something version-managed but not something that all users get as default. This is probably possible with git but I'm not sure how. If jslint were itself based more heavily on Fluidic technologies, rather than Crockford's rather brittle DOM manipulation library, this would be also easier to see how to do in the app itself rather than through VCS - but at the moment, either path looks like a moderately hard one to set up in such a way that it is low-maintenance for all users.
+</I>&gt;<i> Certainly once our ideas about what linting features we want and also our implementation stabilises, harmonising our implementation with a version tracked and used in the wider community is an attractive one. Linting, of course, so often degenerates into a form of &quot;bikeshed painting&quot; :)
+</I>&gt;<i> 
+</I>&gt;<i> On 08/03/2011 10:15, Noah Botimer wrote:
+</I>&gt;&gt;<i> Sounds like quite an accomplishment. It may be irrelevant at this point, but you may like to check out <A HREF="http://jshint.com/.">http://jshint.com/.</A> Perhaps you or they would be interested in each other's work.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Code quality cheers!
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Thanks,
+</I>&gt;&gt;<i> -Noah
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> On Mar 8, 2011, at 12:04 PM, Antranig Basman wrote:
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> I have placed a revised version of the implementation of the JSLint tool that we have inherited from Douglas Crockford up at <A HREF="http://ponder.org.uk/fluid/fulljslint.html">http://ponder.org.uk/fluid/fulljslint.html</A> - the source code is also available for inspection in my github area.
+</I>&gt;&gt;&gt;<i> Since we have established that no economies of development are possible by sharing even the most conservative fixes upstream, I've taken the opportunity to overhaul the implementation thoroughly, and have fixed several bugs relating to outright misparses as well as misinterpretation of wrapping constructs, as will as implementing some new options and configuration to make it easier for our project to use. I am surfacing a list of what some of these are (in cases where there might be different opinions) so that we can decide now we have a free hand what kinds of code we want to tolerate. Please also speak up if you have any suggestions for completely new features of JSLint that are not in this set, since our implementation is now our own and it has been found fairly straightforward to implement new features.
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> Firstly, the reason for the original fork in the first place, an option to tolerate the for (var x in ...) construction which recent versions of JSLint threw out as an unconditional parse error, aborting further processing. (forvar)
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> Secondly, an option to tolerate two variants for block indentation of &quot;run-on&quot; control structures, being if...else and try..catch..finally - original JSLint would ONLY tolerate the following variant
+</I>&gt;&gt;&gt;<i> if (cond) {
+</I>&gt;&gt;&gt;<i>    material 1;
+</I>&gt;&gt;&gt;<i> } else if {
+</I>&gt;&gt;&gt;<i>    material 2;
+</I>&gt;&gt;&gt;<i> }
+</I>&gt;&gt;&gt;<i> whereas we may now tolerate BOTH the above variant and ALSO the following (I believe more commonly seen) form (elsecatch)
+</I>&gt;&gt;&gt;<i> if (cond) {
+</I>&gt;&gt;&gt;<i>    material 1;
+</I>&gt;&gt;&gt;<i> }
+</I>&gt;&gt;&gt;<i> else if {
+</I>&gt;&gt;&gt;<i>    material 2;
+</I>&gt;&gt;&gt;<i> }
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> Thirdly, an option to tolerate zero or one spaces in a few cases around operators - the vast majority remain at the original defaults of requiring exactly 1 space for binary operators (&amp;&amp;, ===, etc.) and zero spaces for unary operators (++, --) but at least in my opinion, our rules for spaces following the &quot;function&quot; keyword have been annoyingly inconsistent, with exactly zero spaces tolerated in one case and exactly one space tolerated in another. With the option (operator), either zero or one space are tolerated - for example, both
+</I>&gt;&gt;&gt;<i> var x = function (x) {....
+</I>&gt;&gt;&gt;<i> and
+</I>&gt;&gt;&gt;<i> var x = function(x) {...
+</I>&gt;&gt;&gt;<i> are acceptable.
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> The indentation rules in general are unchanged in this implementation, apart from a few bug fixes in cases of multiple constructs per line which would sometimes lead to original JSLint to recommend NO indentation on the next, multiply nested line which was clearly a bug (constructions like
+</I>&gt;&gt;&gt;<i> var y = fluid.transform(list, function(value, key) {
+</I>&gt;&gt;&gt;<i>    ... would often require faulty indenting HERE. )
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> Fourthly, there is a new &quot;emergency escape&quot; rule in the form of a specially formatted comment accepted on a line (this is a common option with the implementations of linting tools in the C world from which JSLint takes heritage) - of the form // jslint:ok - this allows a one-off override of the linting rules for a particular line of code that has been determined through specific inspection to be safe. Clearly this rule must be used very sparingly since most linting violations (especially in the new implementation) are genuine. It was used a few times in the renderer code, particularly to allow exceptions for the &quot;var x is already defined&quot; warning caused by JavaScript's anomalous scoping rules, and for the &quot;do not declare functions in a loop&quot; rule which is a blanket recommendation which JSLint makes without any inspection of the flow involved. In particular, functions which do not bind to the loop counter variable for the loop they are nested in should be excepted from thi
+</I>&gt;<i> s rule. Lots of the renderer code is quite intricate and allowing a handful of violations (in my opinion) allowed the code to remain more readable by not having to arbitrarily rename some variables which clearly served the same function, or reduce locality by breaking small anonymous functions out of loops.
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> Please chime in with your opinions on what you think we should do about these various options and constructions :)
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> Antranig.
+</I>&gt;&gt;&gt;<i> _______________________________________________________
+</I>&gt;&gt;&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007769.html">JSLinting
+</A></li>
+	<LI>Next message: <A HREF="007766.html">JSLinting
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7773">[ date ]</a>
+              <a href="thread.html#7773">[ thread ]</a>
+              <a href="subject.html#7773">[ subject ]</a>
+              <a href="author.html#7773">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

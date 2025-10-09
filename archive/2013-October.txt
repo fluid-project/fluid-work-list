@@ -1,0 +1,107 @@
+From acheetham at ocadu.ca  Wed Oct 16 11:00:23 2013
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Wed, 16 Oct 2013 15:00:23 +0000
+Subject: Community meeting today: Docs Sprint (and donuts!)
+Message-ID: <A37690FD-D56D-4FE5-9113-6B3B09B854DC@ocadu.ca>
+
+
+Hello, all,
+
+We'll be having another docs sprint at the community meeting this afternoon (Oct. 16). The documentation is really starting to take shape for the upcoming 1.5 release, and I'm looking forward to moving it further along today.
+
+It would be helpful if you could have a look at the planning page, at
+
+    http://wiki.fluidproject.org/display/fluid/Docs+Sprint+Planning
+
+and update any tasks you might have been working on with the status. This will help me to plan for this afternoon's sprint.
+
+For those of you who will be in the office: I've brought apple cider donuts again :-)
+
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+
+From obara.justin at gmail.com  Mon Oct 28 15:43:16 2013
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 28 Oct 2013 15:43:16 -0400
+Subject: Upgrading the exploration tool to use the Preferences Framework
+Message-ID: <AA916540-08D2-43CB-9E84-A7B6A01B038A@gmail.com>
+
+I've just upgraded the Exploration Tool to use the latest version of Infusion from master. Since the last update of Infusion, what had been uiOptions was transitioned into a Preferences Frameworks. Below is a summary of some of the changes needed to bring the Exploration Tool up-to-date. It is not an exhaustive list, but should be useful in getting someone started in a similar upgrade.
+
+
+Directory Changes:
+component/uiOptions -> framework/preferences (Note: there is a new uiOptions component that makes use of the Preferences Framework)
+
+Filename Changes:
+UIOptions.css -> PrefsEditor.css
+fss-theme-bw-uio.css -> fss-theme-bw-prefsEditor.css
+FatPanelUIOptions.css -> SeparatedPanelPrefsEditor.css
+FatPanelUIOptionsFrame.html -> SeparatedPanelFrame.html
+
+Namespace changes:
+
+css:
+fl-uiOptions -> fl-prefsEditor
+fl-theme-uio -> fl-theme-prefsEditor
+
+js:
+fluid.uiOptions -> fluid.prefs
+
+Other changes:
+
+fatPanel -> separatedPanel
+onUIOptionsMarkupReady -> onPrefsEditorMarkupReady
+fluid.uiOptions.panels -> fluid.prefs.panel (Note: panels -> panel)
+
+What was fluid.uiOptions is now fluid.prefs.prefsEditor. A new UI Options component is now available at fluid.uiOptions.prefsEditor.
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20131028/5266b5b8/attachment.html>
+
+From cclark at ocadu.ca  Mon Oct 28 23:21:43 2013
+From: cclark at ocadu.ca (Clark, Colin)
+Date: Tue, 29 Oct 2013 03:21:43 +0000
+Subject: The Preferences Framework
+Message-ID: <9154C645-AF91-4B16-8AC6-EC9CC14F9CC3@ocadu.ca>
+
+Hi everyone,
+
+Over the past several months, we have been working on a framework to support the creation of preferences editing and discovery tools. Several such tools are already in development: Cloud4all's Preferences Management Tool and Personal Control Panel, and PGA's Exploration Tool. We know that a single user interface won't work for all users in all contexts, so the framework offers a set of building blocks and components to simplify the process of implementing tailored preference editing experiences.
+
+This framework grew out of our initial work on User Interface Options, but has been profoundly generalized and expanded on as part of the PGA and Cloud4all projects. It includes:
+
+* panels, views, and adjusters that allow users to edit their preferences and settings
+* enactors that respond to a user's preferences and provide previews or full-fledged web transformations
+* a component for persisting preferences sets in the GPII Preferences Server
+* application schemas and a builder component for defining and binding the user interface of a preferences editor
+
+Notably, the preferences framework offers a declarative means to define and assemble preferences editors without having to write large amounts of hard-to-change code. Instead, applications are authored as JSON documents that can be shared, merged, and modified amongst a community of developers. In the future, this approach will also support graphical tools that will offer helpers, occupational therapists, and members of the community a way to assemble their own customized preferences editing UIs without writing any code. More information about the architecture of the preferences framework is available in the GPII wiki:
+
+http://wiki.gpii.net/index.php/Preferences_Framework_Overview
+
+I know terminology has been confusing for people during the evolution of this framework. Moving forward, I'd like to suggest that we use the term "Preferences Framework" to identify this infrastructure we've created for building preferences editors. The term "UI Options" should only be used to describe the default Infusion component that can be added to the top of a web page (i.e. this thing: http://build.fluidproject.org/infusion/demos/uiOptions/html/uiOptions.html).
+
+To avoid confusion, we've done a major renaming and simplification of the preferences framework in Infusion's master branch, which will ship in the 1.5 release. We've tried to ensure as much backwards compatibility as possible, and we'll also help the developers of the current tools port their code to the new naming scheme. Justin has described the changes here:
+
+http://lists.idrc.ocad.ca/pipermail/fluid-work/2013-October/009213.html
+
+Since its inception, one of the critical goals of Fluid Infusion has been to support our vision of a personalizable and end-user authorable web. To this end, the preferences framework will ship with and be supported as an important part of Infusion. Anastasia and others have been working hard to expand the documentation for it here:
+
+http://wiki.fluidproject.org/display/docs/Preferences+Framework
+
+Colin
+
+---
+Colin Clark
+Lead Software Architect,
+Inclusive Design Research Centre, OCAD University
+http://inclusivedesign.ca
+
+

@@ -1,0 +1,146 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> A simple test
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20A%20simple%20test&In-Reply-To=%3C489CB4FD.4020508%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002422.html">
+   <LINK REL="Next"  HREF="002431.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>A simple test</H1>
+    <B>Jacob Farber</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20A%20simple%20test&In-Reply-To=%3C489CB4FD.4020508%40utoronto.ca%3E"
+       TITLE="A simple test">jacob.farber at utoronto.ca
+       </A><BR>
+    <I>Fri Aug  8 21:05:01 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002422.html">A simple test
+</A></li>
+        <LI>Next message: <A HREF="002431.html">A simple test
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2423">[ date ]</a>
+              <a href="thread.html#2423">[ thread ]</a>
+              <a href="subject.html#2423">[ subject ]</a>
+              <a href="author.html#2423">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Ok,
+After throwing this example around, Antranig and Anastasia helped point 
+out a critical point:
+when the modules and columns selectors are called they must **scope 
+nicely within the container. **
+So...forgetting for a second the ID requirements of the layout 
+customizer, if I wanted to write minimalist code like :
+
+&lt;div id=&quot;container&quot;&gt;
+    &lt;div&gt;
+       &lt;h1&gt;Column&lt;/h1&gt;
+       &lt;div&gt;portlet&lt;/div&gt;
+       &lt;div&gt;portlet&lt;/div&gt;
+       &lt;div&gt;portlet&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div&gt;
+       &lt;h1&gt;Column&lt;/h1&gt;
+       &lt;div&gt;portlet&lt;/div&gt;
+       &lt;div&gt;portlet&lt;/div&gt;
+       &lt;div&gt;portlet&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+and then naturally gravitate to write this as the initialization code...
+
+fluid.reorderLayout (&quot;#container&quot;, {
+    columns: &quot;#container &gt; div&quot;,
+    modules: &quot;#container &gt; div &gt; div&quot;
+});
+
+.... this wont work because calling (&quot;#container &gt; div&quot;) as is scoped 
+within (&quot;#container&quot;) will give you nothing, even though they should be 
+perfectly legal columns and modules to work with the component.
+I spoke with Anastasia for a while about the purpose of scoping within 
+the internals of the layout customizer code, but I think we need to 
+reconsider how its done: instead of automatically scoping selectors to 
+within the container for all jQuery calls, why not simply allow the 
+implementor to use whatever selector pattern they prefer (allowing them 
+to use whatever markup they prefer) and THEN verify its a legal module 
+or column? Am I misunderstanding how the component works?
+
+Just a thought.
+Jacob
+
+
+
+
+
+
+
+
+
+Jacob Farber wrote:
+&gt;<i> Hi everyone,
+</I>&gt;<i> If you have a moment, could you please test this markup:
+</I>&gt;<i>
+</I>&gt;<i>         &lt;div id=&quot;sample&quot; class=&quot;columnSetup&quot;&gt;
+</I>&gt;<i>             &lt;div id=&quot;id_column_1&quot; class=&quot;myColumn&quot;&gt;
+</I>&gt;<i>                 &lt;h2&gt;Column A&lt;/h2&gt;
+</I>&gt;<i>                 &lt;div id=&quot;id_1&quot; class=&quot;mySortable&quot;&gt;Drag me! Content goes 
+</I>&gt;<i> here...A&lt;/div&gt;
+</I>&gt;<i>                 &lt;div id=&quot;id_2&quot; class=&quot;mySortable&quot;&gt;Drag me! Content goes 
+</I>&gt;<i> here...&lt;/div&gt;
+</I>&gt;<i>                 &lt;div id=&quot;id_3&quot;&gt;Static Content&lt;/div&gt;
+</I>&gt;<i>                 &lt;div id=&quot;id_4&quot;&gt;Static Content&lt;/div&gt;
+</I>&gt;<i>             &lt;/div&gt;
+</I>&gt;<i>         &lt;/div&gt;
+</I>&gt;<i>       &lt;/div&gt;
+</I>&gt;<i>
+</I>&gt;<i> with these jQuery selectors:
+</I>&gt;<i> jQuery(&quot;.myColumn&quot;) and jQuery(&quot;columnSetup &gt; div&quot;)
+</I>&gt;<i>
+</I>&gt;<i> ...and please let me know if they return different things. They should 
+</I>&gt;<i> return the exact same things. I'm running into a scenario when the 
+</I>&gt;<i> latter returns and error, and the former doesnt.
+</I>&gt;<i>
+</I>&gt;<i> Thanks
+</I>&gt;<i> Jacob
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>  
+</I>&gt;<i> _______________________________________________
+</I>&gt;<i> fluid-work mailing list
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>   
+</I>
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002422.html">A simple test
+</A></li>
+	<LI>Next message: <A HREF="002431.html">A simple test
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2423">[ date ]</a>
+              <a href="thread.html#2423">[ thread ]</a>
+              <a href="subject.html#2423">[ subject ]</a>
+              <a href="author.html#2423">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

@@ -1,0 +1,123 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Correct way to push to an array in a model
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Correct%20way%20to%20push%20to%20an%20array%20in%20a%20model&In-Reply-To=%3C7e52af9b-2680-0208-7513-78c2315bd60e%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010677.html">
+   <LINK REL="Next"  HREF="010676.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Correct way to push to an array in a model</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Correct%20way%20to%20push%20to%20an%20array%20in%20a%20model&In-Reply-To=%3C7e52af9b-2680-0208-7513-78c2315bd60e%40colorado.edu%3E"
+       TITLE="Correct way to push to an array in a model">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Wed Apr  4 17:30:39 UTC 2018</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010677.html">Correct way to push to an array in a model
+</A></li>
+        <LI>Next message: <A HREF="010676.html">Second Level Navigation in Doc Files
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10678">[ date ]</a>
+              <a href="thread.html#10678">[ thread ]</a>
+              <a href="subject.html#10678">[ subject ]</a>
+              <a href="author.html#10678">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Yes, what you've written is OK, although a shallow copy will be 
+perfectly fine that is,
+curUnsavedChanges = that.model.unsavedChanges.concat([{description: 
+description}]) or so.
+Yes, there will indeed be new dedicated change types as planned at 
+<A HREF="https://issues.fluidproject.org/browse/FLUID-3504">https://issues.fluidproject.org/browse/FLUID-3504</A> - note that this issue 
+is only 8 years old!
+
+This suggests that another scheme for appending to the array would be
+
+that.applier.change(&quot;unsavedChanges.&quot; + 
+that.model.unsavedChanges.length, {description: description});
+
+but of course this is only a reasonable solution for the append case.
+
+On 04/04/2018 18:15, Moss, Gregor wrote:
+&gt;<i> Hi all,
+</I>&gt;<i> 
+</I>&gt;<i> I'm also interested in seeing what the &quot;right&quot; way to handle such a situation is. I recently encountered a case which was similar. I needed to create a fresh array and then add that to a model path, though I will almost certainly need to make modifications to that path in the future so some shorthand to accomplish that would be great.
+</I>&gt;<i> 
+</I>&gt;<i> Cheers,
+</I>&gt;<i> Gregor
+</I>&gt;<i> 
+</I>&gt;<i> -----Original Message-----
+</I>&gt;<i> From: fluid-work &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work-bounces at lists.idrc.ocad.ca</A>&gt; On Behalf Of Steven Githens
+</I>&gt;<i> Sent: April 3, 2018 17:08
+</I>&gt;<i> To: Fluid Work &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>&gt;
+</I>&gt;<i> Subject: Correct way to push to an array in a model
+</I>&gt;<i> 
+</I>&gt;<i> Hi Fluid,
+</I>&gt;<i> 
+</I>&gt;<i> Just popping in to check on the correct way to push a value to an array using the change applier.
+</I>&gt;<i> In the snippet below, I assume using fluid.copy is the correct way to do this, so I'm not editing the model in place outside of the change applier.
+</I>&gt;<i> 
+</I>&gt;<i>      var curUnsavedChanges = fluid.copy(that.model.unsavedChanges);
+</I>&gt;<i>      curUnsavedChanges.push({
+</I>&gt;<i>          description: description
+</I>&gt;<i>      });
+</I>&gt;<i>      h
+</I>&gt;<i> 
+</I>&gt;<i> Do we think in the future we might have a few change applier types that could deal with something like this so it's not necessary to copy the item ( even in the future where models are immutable data structures ).
+</I>&gt;<i> 
+</I>&gt;<i> So you might go like:
+</I>&gt;<i> 
+</I>&gt;<i> that.applier.change(&quot;unsavedChanges&quot;, { description: description}, &quot;ARRAY_PUSH&quot;);
+</I>&gt;<i> 
+</I>&gt;<i> And if unsavedChanges wasn't an array it would maybe fail, complain, or just assign it if the current val is a primitive.
+</I>&gt;<i> 
+</I>&gt;<i> Cheers,
+</I>&gt;<i> Steve
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A> To unsubscribe, change settings or access archives, see <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;<i> 
+</I>
+</PRE>
+
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010677.html">Correct way to push to an array in a model
+</A></li>
+	<LI>Next message: <A HREF="010676.html">Second Level Navigation in Doc Files
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10678">[ date ]</a>
+              <a href="thread.html#10678">[ thread ]</a>
+              <a href="subject.html#10678">[ subject ]</a>
+              <a href="author.html#10678">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

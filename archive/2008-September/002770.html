@@ -1,0 +1,107 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Versioning Infusion
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Versioning%20Infusion&In-Reply-To=%3C9E5CA423-FFF7-4AFB-9190-2128E706564C%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002769.html">
+   <LINK REL="Next"  HREF="002771.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Versioning Infusion</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Versioning%20Infusion&In-Reply-To=%3C9E5CA423-FFF7-4AFB-9190-2128E706564C%40utoronto.ca%3E"
+       TITLE="Versioning Infusion">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Fri Sep 19 21:20:05 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002769.html">0.5 Release Bug Parade
+</A></li>
+        <LI>Next message: <A HREF="002771.html">Fluid Course Administration &amp; Content Management Personas feedback	request
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2770">[ date ]</a>
+              <a href="thread.html#2770">[ thread ]</a>
+              <a href="subject.html#2770">[ subject ]</a>
+              <a href="author.html#2770">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi everyone,
+
+I'm digging into my last remaining task for 0.5: adding versioning  
+support to Fluid Infusion. This will allow multiple versions of our  
+JavaScript code to be loaded into the browser simultaneously, without  
+causing conflicts.
+
+Most JavaScript libraries suffer in portal or mashup environments. If  
+two portlets require conflicting versions of the same library, things  
+tend to break randomly. Since JavaScript gives us no modules or  
+linker, we had to come up with a simple strategy based on the use of  
+closures.
+
+Here's a document that describes the process:
+
+<A HREF="http://wiki.fluidproject.org/display/fluid/Versioning+the+Fluid+Framework">http://wiki.fluidproject.org/display/fluid/Versioning+the+Fluid+Framework</A>
+
+Component developers will get this versioning support nearly for free  
+if the use the pattern outlined here:
+
+<A HREF="http://wiki.fluidproject.org/display/fluid/How+to+Define+a+Unit">http://wiki.fluidproject.org/display/fluid/How+to+Define+a+Unit</A>
+
+When we tried to implement this feature for Infusion 0.4, we ran into  
+one show stopper: our invokeGlobalFunction() approach--which allows  
+for declarative function calling--leaked out of the closure scope,  
+causing errors. I'll be modifying invokeGlobalFunction() so that it  
+takes the current fluid variable as an argument. Here's an example:
+
+(function (fluid) {
+     invokeGlobalFunction(&quot;fluid.helloWorld&quot;, {
+         fluid: fluid
+     });
+}) (fluid_05);
+
+Generally, only internal Infusion code will ever call  
+invokeGlobalFunction, so this added argument won't affect component  
+authors or users.
+
+As always, feedback is appreciated,
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002769.html">0.5 Release Bug Parade
+</A></li>
+	<LI>Next message: <A HREF="002771.html">Fluid Course Administration &amp; Content Management Personas feedback	request
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2770">[ date ]</a>
+              <a href="thread.html#2770">[ thread ]</a>
+              <a href="subject.html#2770">[ subject ]</a>
+              <a href="author.html#2770">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

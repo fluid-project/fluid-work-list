@@ -1,0 +1,110 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Mixing in defaults
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Mixing%20in%20defaults&In-Reply-To=%3C8848E3EC-CF6A-4D0E-9A69-75603B891B68%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="001856.html">
+   <LINK REL="Next"  HREF="001843.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Mixing in defaults</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Mixing%20in%20defaults&In-Reply-To=%3C8848E3EC-CF6A-4D0E-9A69-75603B891B68%40utoronto.ca%3E"
+       TITLE="Mixing in defaults">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Mon May 12 14:41:19 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="001856.html">[jasig-ue] [Design Patterns] OSPDL/Design Pattern Working group	question of the day
+</A></li>
+        <LI>Next message: <A HREF="001843.html">Mixing in defaults
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#1841">[ date ]</a>
+              <a href="thread.html#1841">[ thread ]</a>
+              <a href="subject.html#1841">[ subject ]</a>
+              <a href="author.html#1841">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hey guys,
+
+We've successfully established a pattern with Fluid components where  
+they provide a set of defaults that can be selectively overridden by  
+the developer using the component. For example, CSS class names can be  
+customized so that you can have multiple versions of a component on  
+the same page, each with their own separate styles. DOM selectors can  
+similarly be customized to allow for highly flexible markup.
+
+I've noticed some inconsistency in the way we implement this. In  
+fluid.utils, we've got a function called initCssClassNames() that,  
+despite the name, is a general way of merging user-specified values  
+with defaults.  Here's how it works:
+
+     fluid.utils.initCssClassNames = function (defaultNames,  
+classNames) {
+         if (!classNames) {
+             return defaultNames;
+         }
+         var cssClassNames = {};
+         for (var className in defaultNames) {
+             if (defaultNames.hasOwnProperty (className)) {
+                 cssClassNames[className] = classNames[className] ||  
+defaultNames[className];
+             }
+         }
+
+         return cssClassNames;
+     };
+
+I've used a different approach that is more succinct:
+
+     jQuery.extend({}, defaultNames, userNames);
+
+Do you have any preference for which approach we use? I tend to prefer  
+any solution that has less lines of code, but there's clearly an  
+effort in initCssClassNames() to ensure a 1:1 mapping of the defaults  
+and the user-specified overrides.
+
+Thoughts?
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="001856.html">[jasig-ue] [Design Patterns] OSPDL/Design Pattern Working group	question of the day
+</A></li>
+	<LI>Next message: <A HREF="001843.html">Mixing in defaults
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#1841">[ date ]</a>
+              <a href="thread.html#1841">[ thread ]</a>
+              <a href="subject.html#1841">[ subject ]</a>
+              <a href="author.html#1841">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

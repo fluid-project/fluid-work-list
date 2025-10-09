@@ -1,0 +1,138 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> UIOptions code review review - FLUID-4171
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20UIOptions%20code%20review%20review%20-%20FLUID-4171&In-Reply-To=%3C4DCCE731.2050800%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007917.html">
+   <LINK REL="Next"  HREF="007927.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>UIOptions code review review - FLUID-4171</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20UIOptions%20code%20review%20review%20-%20FLUID-4171&In-Reply-To=%3C4DCCE731.2050800%40colorado.edu%3E"
+       TITLE="UIOptions code review review - FLUID-4171">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Fri May 13 08:09:21 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007917.html">UIOptions code review review - FLUID-4171
+</A></li>
+        <LI>Next message: <A HREF="007927.html">UIOptions code review review - FLUID-4171
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7920">[ date ]</a>
+              <a href="thread.html#7920">[ thread ]</a>
+              <a href="subject.html#7920">[ subject ]</a>
+              <a href="author.html#7920">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>On 12/05/2011 13:37, Li, Cindy wrote:
+&gt;<i> Hi Antranig,
+</I>&gt;<i>
+</I>&gt;<i> Thanks for the valuable suggestions. I've been working on them and having a question in regards to
+</I>&gt;<i>
+</I>&gt;&gt;<i> iv) So, the treatment of &quot;textSize&quot; and &quot;lineSpacing&quot; at lines 222-228 is a bit odd. This state should
+</I>&gt;&gt;<i> instead form part of the configuration of subcomponents of uiOptions which are nested within &quot;controls&quot;. The
+</I>&gt;&gt;<i> &quot;current state&quot; of textSize as well as its bounds should be factored into a self-contained component with
+</I>&gt;&gt;<i> well-defined model state. Perhaps something like a &quot;boundedRangeOption&quot; component which in addition manages
+</I>&gt;&gt;<i> a) construction of component tree
+</I>&gt;&gt;<i>           b) selector binding to markup in the controls
+</I>&gt;&gt;<i>           c) bounds for the range, and
+</I>&gt;&gt;<i>           d) model state
+</I>&gt;<i>
+</I>&gt;<i> Can you elaborate on &quot;boundedRangeOption&quot; component? Is it meant to be another sub-component of textfieldSlider? I'm also wondering how to implement &quot;a) construction of component tree&quot; in a separate component outside of &quot;controls&quot; that is the actual renderer component producing the component tree.
+</I>&gt;<i>
+</I>&gt;<i> I was talking with Yura today about your suggestion and how to make &quot;textfieldSlider&quot; a better self-contained component. He suggested to make &quot;textfieldSlider&quot; a renderer component itself by taking out the markup (<A HREF="https://github.com/cindyli/infusion/blob/FLUID-4171/src/webapp/components/uiOptions/html/UIOptions.html#L16-17">https://github.com/cindyli/infusion/blob/FLUID-4171/src/webapp/components/uiOptions/html/UIOptions.html#L16-17</A>) from the uiOptions template into its own little template, in which way the textfieldSlider rendering is encapsulated. This seems a good approach. My only worry is that with the current way that textfieldSlider markup is a part of the whole, it's easier for users to attach &quot;id&quot; or &quot;name&quot; attributes with the&lt;input&gt;  field of the textfieldSlider, as what it is doing now in UIOptions template. Once the textfieldSlider template is separated out, users will have to use js to glue them on. Any ideas?
+</I>&gt;<i>
+</I>&gt;<i> Thanks.
+</I>&gt;<i>
+</I>&gt;<i> Cindy
+</I>
+&quot;boundedRangeOption&quot; should be some form of &quot;companion component&quot; to textfieldSlider... textfieldSlider is 
+ONE of the UIs it may be rendered with, but it could take any number of forms. textfieldSlider is nicely 
+self-contained at present and shouldn't be intruded on. bRO will share the model and applier with the slider 
+but nothing else (or it may actually share the model and applier with UIOptions itself, and collaborate with 
+the slider via change events - but in either case it is just the model state which is the point of shared 
+awareness) - these will be delivered by IoC in the case they are collaborating. However, some code which is 
+currently part of the implementation of textfieldSlider - for example, the range validation function, will 
+be migrated out to be &quot;shared&quot; or managed with bRO, whatever form it takes.
+
+In fact the relationship will probably be the other way round - the textfieldSlider will be attached as a 
+&quot;decorator&quot; subcomponent to the bRO which will be a top-level subcomponent of UIOptions. The main aim of bRO 
+is to ensure that the act of configuring UIOptions to add or remove one of the options like textSize, 
+lineSpacing, etc. consists ONLY of adding or removing a new IoC configured subcomponent to UIOptions 
+configuration. It should not be necessary to touch the UIOptions code at all.
+
+Making textfieldSlider a renderer component is a good general idea but isn't too urgent compared with this 
+other work. It's a higher priority to make sure that we have a simple story for people who want to add new 
+option values to UIOptions.
+
+In the refactored design, UIOptions will have a few categories of children, reflecting the different 
+semantics of the different value types... it looks like we only have two types of values right now, boolean 
+values, and &quot;bounded ranges&quot; but it's possible we will eventually have more.
+
+UIOptions will treat these child components generically, but it will need to interact with their lifecycles 
+explicitly at various points - for example
+
+i) to collect whatever selectors they contribute, at startup
+ii) to collect whatever component tree and other rendering material they contribute, during rendering
+iii) to collect together (or scatter) the separate pieces of model state managed by the subcomponent (this 
+is done right now in a kind of &quot;half-generic&quot; way, for example, in the &quot;createSliderNode&quot; function). This 
+function will go into the &quot;produceTree&quot; method of the new bRO (which might indeed in the end defer to a 
+produceTree method of a future renderised textfieldSlider). Since our changeApplier collaboration system is 
+still not well-developed in this release, the produceTree will need to be explicitly parameterised by an 
+option to the bRO suppying its &quot;path offset&quot; in its model, which it will share with overall UIOptions. JURA 
+should be able to help out with this issue since &quot;model collaboration&quot; is an issue we face in CSpace a lot.
+iv) the last leg in the UIEnhancer - to actually ENACT whatever presentation change is represented by a 
+particular bit of model state
+
+Other types of &quot;collection&quot; should just happen naturally - for example, the min/max values of textSize which 
+are currently dumped randomly at top level in uiOptions will simply form part of the configuration of the bRO.
+
+In my review mail I identified 4 scattered bits of configuration, although the line numbers have now 
+changed, relating to these functions (213, 222-225, 352 and 472-475) which all need to be centralised 
+together into the same block of configurable material.
+
+Hopefully this helps in making the purpose of this component clearer... it may well be too much work to 
+completely for 1.4 but we should try to make start on the basics. There is a lot of leeway for different 
+choices in implementation details, but the basic goal is clear - &quot;Turn all of the code binding points 
+between UIOptions, and, say, the 'text size' configuration option, into pure configuration material which 
+describes an IoC configured subcomponent of UIOptions, which has a type associated with the fact that its 
+model value type is a bounded range&quot;. We will of course do the same for all the boolean-valued options too, 
+but that will be a much simpler task - almost trivial once we have a stable design for the range values :)
+
+Cheers,
+Antranig.
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007917.html">UIOptions code review review - FLUID-4171
+</A></li>
+	<LI>Next message: <A HREF="007927.html">UIOptions code review review - FLUID-4171
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7920">[ date ]</a>
+              <a href="thread.html#7920">[ thread ]</a>
+              <a href="subject.html#7920">[ subject ]</a>
+              <a href="author.html#7920">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

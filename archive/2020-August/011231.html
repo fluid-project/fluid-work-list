@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Storytelling tool:  decoupling editing and viewing stories
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Storytelling%20tool%3A%20%20decoupling%20editing%20and%20viewing%20stories&In-Reply-To=%3C875AAF81-AD41-41D4-91A2-2E6A4C50673C%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="011230.html">
+   <LINK REL="Next"  HREF="011232.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Storytelling tool:  decoupling editing and viewing stories</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Storytelling%20tool%3A%20%20decoupling%20editing%20and%20viewing%20stories&In-Reply-To=%3C875AAF81-AD41-41D4-91A2-2E6A4C50673C%40gmail.com%3E"
+       TITLE="Storytelling tool:  decoupling editing and viewing stories">obara.justin at gmail.com
+       </A><BR>
+    <I>Wed Aug  5 19:25:32 UTC 2020</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="011230.html">Storytelling tool:  decoupling editing and viewing stories
+</A></li>
+        <LI>Next message: <A HREF="011232.html">Storytelling tool:  decoupling editing and viewing stories
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#11231">[ date ]</a>
+              <a href="thread.html#11231">[ thread ]</a>
+              <a href="subject.html#11231">[ subject ]</a>
+              <a href="author.html#11231">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Cindy,
+
+Thanks for your feedback on this, and you definitely raise some good points. 
+
+I wasn&#8217;t aware that auto save was happening on the server. I had thought it would be in the user&#8217;s local storage. In that case though, I think it would only be published changes that triggered the redeploy. 
+
+Regarding the redeploy, I wonder if we can update the deployed site with only the changes, so that the entire site doesn&#8217;t have to be rebuilt. However, we should be able to debounce the site redeploy, so that multiple incoming changes will be packaged together. In general, we&#8217;ll probably want some mechanism for telling the storytelling tool that the publishing has actually completed and that the story is available to view. Not sure how difficult all that will be.
+
+We could also look at ways of having editable sites be dynamic and readonly sites be static. However, it might be harder to maintain like that. I&#8217;m not sure.
+
+Cindy, could you explain a bit about the workflow for the WeCount site? That might give us some more ideas about how a potential setup might look and also some issues we may run into.
+
+Thanks
+Justin
+
+&gt;<i> On Aug 5, 2020, at 1:34 PM, Cindy Li &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">cli at ocadu.ca</A>&gt; wrote:
+</I>&gt;<i> 
+</I>&gt;<i> Hi Justin,
+</I>&gt;<i> 
+</I>&gt;<i> I think using static websites for archived storytelling websites is a great idea.
+</I>&gt;<i> 
+</I>&gt;<i> However, for the site that editing can be enabled, since each save to the database will trigger a re-deploy of the static site, we might like to understand and clarify some questions before making a decision:
+</I>&gt;<i> 
+</I>&gt;<i> 1. The usage of the editing tool: how are stories created? Are they usually created in workshops with a number of people editing/creating stories simultaneously, or the usage is spread over time?
+</I>&gt;<i> 2. How fast the static viewing part can be deployed?
+</I>&gt;<i> 3. Would swamped saves to the database mess up the deploy of the static part?
+</I>&gt;<i> 
+</I>&gt;<i> Moreover, with the implementation of server side auto save &lt;<A HREF="https://issues.fluidproject.org/browse/SJRK-289">https://issues.fluidproject.org/browse/SJRK-289</A>&gt; for uploaded medias/files, creating/editing a story could lead to multiple saves to the database rather than at the publish step.
+</I>&gt;<i> 
+</I>&gt;<i> Cindy
+</I>&gt;<i> 
+</I>&gt;&gt;<i> On Aug 5, 2020, at 7:58 AM, Justin Obara &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">obara.justin at gmail.com</A> &lt;mailto:<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">obara.justin at gmail.com</A>&gt;&gt; wrote:
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Hi Gregor and Dana,
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> I was reading over the Branches &lt;<A HREF="https://github.com/fluid-project/sjrk-story-telling/blob/master/docs/BRANCHES.md">https://github.com/fluid-project/sjrk-story-telling/blob/master/docs/BRANCHES.md</A>&gt; doc for Storytelling this morning and also reflecting on the testing work that was needed following the 0.3.0 release last week. If I&#8217;m understanding things correctly, only the AIHEC &lt;<A HREF="https://aihec.inclusivedesign.ca/">https://aihec.inclusivedesign.ca/</A>&gt; (currently in production use) and staging &lt;<A HREF="https://staging-stories.floeproject.org/">https://staging-stories.floeproject.org/</A>&gt; sites allow for authoring stories. During the &#8220;Storytelling Tool long-term technical road map discussion &lt;<A HREF="https://docs.google.com/document/d/1Y7nXxUeCt9qcLQbjYoblzsrKLKpeLA2H6kFyu-EsIl4/edit#heading=h.wn80pjfkqwr2">https://docs.google.com/document/d/1Y7nXxUeCt9qcLQbjYoblzsrKLKpeLA2H6kFyu-EsIl4/edit#heading=h.wn80pjfkqwr2</A>&gt;&#8221; we spoke about the possibility of integrating with a SSG like 11ty &lt;<A HREF="https://www.11ty.dev/">https://www.11ty.dev/</A>&gt;. I don&#8217;t think I fully grasped, and may still not, the distinction between the authoring of stories and viewing stories on the site. At the moment it appears that these are coupled together into a single system which can be set to enable story authoring/editing. In the case where editing is disabled there is still a server and database backing the browsing/viewing of stories.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> If our end goal is to decouple the authoring/editing from the story viewing/browsing, we should revisit this along with the login and authentication. It will probably depend on how things are actually implemented so I&#8217;ll just illustrate one possible scenario below. We should consider how we actually want this to work, what the benefits and tradeoffs are, and etc.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Possibile scenario:
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> The deployed story site is always a static site. When a story is authored/edited, the server triggers the site to redeploy at which point the static site is regenerated with the content stored in the database. When story authoring/editing is enabled, an instance of the storytelling tool is deployed alongside it. The storytelling tool being just an authoring interface which stores stories to the database. When login/authentication is provided, it will also provide a view into the users' stories for editing/deleting. When story authoring/editing is disabled we only deploy the static site; the storytelling tool does not need to be deployed. Additionally the backend database can be archived and disabled if the stories are intended for view only and are effectively archived.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Points of configuration between the systems would include configuration for the SSG to enable/disable the link to the storytelling tool, linking from the storytelling tool to the published story on the static site, and styling for preview in the storytelling tool to match the output in the static site. 
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Please let me know what you think and if I&#8217;m misunderstanding anything.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Thanks
+</I>&gt;&gt;<i> Justin
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> _______________________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list - <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A> &lt;mailto:<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&gt;
+</I>&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;<i> see <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A> &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>&gt;
+</I>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20200805/bb867e45/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20200805/bb867e45/attachment.html</A>&gt;
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="011230.html">Storytelling tool:  decoupling editing and viewing stories
+</A></li>
+	<LI>Next message: <A HREF="011232.html">Storytelling tool:  decoupling editing and viewing stories
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#11231">[ date ]</a>
+              <a href="thread.html#11231">[ thread ]</a>
+              <a href="subject.html#11231">[ subject ]</a>
+              <a href="author.html#11231">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

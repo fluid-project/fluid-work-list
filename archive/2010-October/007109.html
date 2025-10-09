@@ -1,0 +1,131 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> New progress demo issue 
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20New%20progress%20demo%20issue%20&In-Reply-To=%3CF2C77FB59A1A4840A01EF5F59B1826E20A27D76056%40ocadmail.ocad.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007114.html">
+   <LINK REL="Next"  HREF="007110.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>New progress demo issue </H1>
+    <B>Chowdhury, Golam</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20New%20progress%20demo%20issue%20&In-Reply-To=%3CF2C77FB59A1A4840A01EF5F59B1826E20A27D76056%40ocadmail.ocad.ca%3E"
+       TITLE="New progress demo issue ">gchowdhury at ocad.ca
+       </A><BR>
+    <I>Wed Oct  6 15:13:50 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007114.html">Layout reorderer demo design update
+</A></li>
+        <LI>Next message: <A HREF="007110.html">Notes from chats with experts on UI options
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7109">[ date ]</a>
+              <a href="thread.html#7109">[ thread ]</a>
+              <a href="subject.html#7109">[ subject ]</a>
+              <a href="author.html#7109">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hello Everyone,
+
+We have found an issue with our progress demo page when tested with Latest Fire Fox 3.6.3 using NVDA2010.2 and JAWS10&amp;11 on XP. During the test we are hearing progress value read twice and once finishes then it would read out the &quot;Order Submitted. Demo finished, Restart the Demo &quot; multiple times. Please look at the html code below and  for class &quot;status-area&quot; container we are using aria role &quot;status'.  Just a note, we have tested with NVDA2010.2+FireFox 5.3.13 and Ubuntu+ORCA+FireFox+3.6.3 and we didn't hear any repeats. Also note, that we have aria role defined in the inner containers and maybe the screen reader is reading the main container &quot;status-area&quot; then reading the inner containers such as &quot;region&quot; and &quot;flc-progress-bar&quot;.  
+
+Current:
+&lt;div class=&quot;status-area&quot; id=&quot;status-message&quot; role=&quot;status&quot;&gt;
+        
+            &lt;div class=&quot;region&quot; aria-channel=&quot;notify&quot; aria-relevant=&quot;all&quot; aria-atomic=&quot;false&quot; aria-live=&quot;assertive&quot; role=&quot;description&quot;&gt;
+                &lt;!-- status text for progress --&gt;
+                &lt;p class=&quot;status-text&quot; style=&quot;display: block;&quot;&gt;Order Submitted. Demo finished.&lt;/p&gt;            
+               
+               &lt;!-- links to the demo page --&gt;
+                &lt;a href=&quot;progress.html&quot; class=&quot;restart-demo&quot; style=&quot;display: block;&quot;&gt;   
+                    Restart the Demo
+                &lt;/a&gt;  
+            &lt;/div&gt;
+            
+            &lt;!-- progress simulation --&gt;
+            &lt;div id=&quot;progress-container&quot;&gt;
+                &lt;div class=&quot;flc-progress progress-pop-up&quot; style=&quot;display: none;&quot;&gt;
+                    &lt;h3&gt;Checking inventory, please wait.&lt;/h3&gt;
+                    &lt;div class=&quot;flc-progress-bar progress-bar&quot; role=&quot;progressbar&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-valuenow=&quot;100&quot; aria-valuetext=&quot;Progress is complete.&quot; aria-busy=&quot;false&quot;&gt;
+                        &lt;div class=&quot;flc-progress-indicator progress-indicator&quot; style=&quot;width: 256px; display: block; overflow: hidden;&quot;&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;p class=&quot;flc-progress-label progress-label&quot;&gt;100% Complete&lt;/p&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+      &lt;/div&gt;
+
+Once we remove the aria role from the main container &quot;status-area&quot; then we don't hear any more repeats using the latest FireFox 3.6.3 with XP+NVDA2010.2 and XP+JAWS10&amp;11. 
+
+New:
+&lt;div class=&quot;status-area&quot; id=&quot;status-message&quot;&gt;
+        
+            &lt;div class=&quot;region&quot; aria-channel=&quot;notify&quot; aria-relevant=&quot;all&quot; aria-atomic=&quot;false&quot; aria-live=&quot;assertive&quot; role=&quot;description&quot;&gt;
+                &lt;!-- status text for progress --&gt;
+                &lt;p class=&quot;status-text&quot; style=&quot;display: block;&quot;&gt;Order Submitted. Demo finished.&lt;/p&gt;            
+               
+               &lt;!-- links to the demo page --&gt;
+                &lt;a href=&quot;progress.html&quot; class=&quot;restart-demo&quot; style=&quot;display: block;&quot;&gt;   
+                    Restart the Demo
+                &lt;/a&gt;  
+            &lt;/div&gt;
+            
+            &lt;!-- progress simulation --&gt;
+            &lt;div id=&quot;progress-container&quot; style=&quot;display: none;&quot;&gt;
+                &lt;div class=&quot;flc-progress progress-pop-up&quot; style=&quot;display: block;&quot;&gt;
+                    &lt;h3&gt;Checking inventory, please wait.&lt;/h3&gt;
+                    &lt;div class=&quot;flc-progress-bar progress-bar&quot; role=&quot;progressbar&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-valuenow=&quot;100&quot; aria-valuetext=&quot;Progress is complete.&quot; aria-busy=&quot;false&quot;&gt;
+                        &lt;div class=&quot;flc-progress-indicator progress-indicator&quot; style=&quot;width: 256px; display: block; overflow: hidden;&quot;&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;p class=&quot;flc-progress-label progress-label&quot;&gt;100% Complete&lt;/p&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+ &lt;/div&gt;
+
+
+Please let me know if I am missing something or by removing the aria role from the main container &quot;status-area&quot; should be good enough for now? 
+
+Thanks,
+
+
+Golam Chowdhury
+<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">gchowdhury at ocad.ca</A> | 416-977-6000 ext. 3962
+Software Developer
+Inclusive Design Research Centre (IDRC)
+OCAD University
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007114.html">Layout reorderer demo design update
+</A></li>
+	<LI>Next message: <A HREF="007110.html">Notes from chats with experts on UI options
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7109">[ date ]</a>
+              <a href="thread.html#7109">[ thread ]</a>
+              <a href="subject.html#7109">[ subject ]</a>
+              <a href="author.html#7109">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

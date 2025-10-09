@@ -1,0 +1,164 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Infusion Pager API Conversation
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Infusion%20Pager%20API%20Conversation&In-Reply-To=%3C4A087624.1030302%40mtu.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="004413.html">
+   <LINK REL="Next"  HREF="004414.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Infusion Pager API Conversation</H1>
+    <B>Steven Githens</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Infusion%20Pager%20API%20Conversation&In-Reply-To=%3C4A087624.1030302%40mtu.edu%3E"
+       TITLE="Infusion Pager API Conversation">swgithen at mtu.edu
+       </A><BR>
+    <I>Mon May 11 19:01:56 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="004413.html">Infusion Pager API Conversation
+</A></li>
+        <LI>Next message: <A HREF="004414.html">Inline Edit &quot;remove&quot; button &amp; JAWS
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4419">[ date ]</a>
+              <a href="thread.html#4419">[ thread ]</a>
+              <a href="subject.html#4419">[ subject ]</a>
+              <a href="author.html#4419">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Michelle D'Souza wrote:
+&gt;<i> Hi,
+</I>&gt;<i>
+</I>&gt;<i> Last week it was mentioned in the channel that it would be useful to 
+</I>&gt;<i> get together as a group to discuss the Pager API prior to the 1.1 
+</I>&gt;<i> feature freeze. I've scheduled a meeting tomorrow at 11:00 am  Eastern 
+</I>&gt;<i> for us to talk about this. Let's meet in Breeze.
+</I>I think I have a meeting at this time.  If I don't I might drop in and 
+lurk, but if I can't my biggest suggestion is to add a constructor 
+option for 1.1 that allows to specify the amount of data.  I know a lot 
+of the focus is on building cool integrated things backed by models, but 
+the pager is incredibly useful javascript to just plop on a random page 
+and let it do the math for you, so it'd be great for it to just work by 
+specifying the total number of things you want to page.  And making it 
+easy to change that number at any time if your volume of stuff changes.  
+Right now I'm hacking this by going:
+
+/*
+   * Set up the pagers
+   */
+  // I'm getting a too much recursion error when using my component 
+tree, using a simple array for now.
+  var fakedata = [];
+  for (var i = 0; i &lt; asnn2.pageState.dataArray.length; i++) {
+    fakedata.push(i);
+  }
+
+  var pager = fluid.pager(&quot;#asnn-list-area&quot;, {
+    listeners: {
+      onModelChange: function (newModel, oldModel) {
+        // We need to store the pageModel so that the Sorting links can 
+use it when they need
+        // to refresh the list
+        asnn2.pageState.pageModel = newModel;
+        asnn2.renderAsnnListPage();
+      }
+    },
+    dataModel: fakedata,
+    pagerBar: {type: &quot;fluid.pager.pagerBar&quot;, options: {
+      pageList: {type: &quot;fluid.pager.renderedPageList&quot;,
+        options: {
+          linkBody: &quot;a&quot;
+        }
+      }
+    }}
+  });
+
+
+Also, a convenience method to figure out what to render. If you just 
+want to 'use' the pager, this is some error prone math that would be 
+nice to have easily accessible.  I'm guessing there is actually 
+something like this already (since it has to calculate it for rendering 
+the databound version) and I just haven't found it in the API yet.
+
+But just in case there isn't.
+
+/**
+ * Determine the slice to render based off a pageModel.
+ * @param {pageModel} Page model from the Fluid Pager. This is the 
+object model you get whenever it
+ * changes.
+ * @return {Array} An array consisting of the start and end to use. ex. 
+[10,14]
+ */
+asnn2.findPageSlice = function(pageModel) {
+  var start = pageModel.pageIndex * pageModel.pageSize;
+  var end = start + Number(pageModel.pageSize) - 1; // This was getting 
+coerced to String addition
+  if (end &gt; (pageModel.totalRange-1)) {
+    end = pageModel.totalRange-1;
+  }
+  return [start,end];
+};
+
+Sorry, my javascript still sucks, I'm sure there's a better way to cast 
+that stuff.
+
+Also, apologies if this has been discussed already.  (I have 1333 unread 
+messages in my Fluid email folder at the moment :p  ).
+
+Just wanted to mention this stuff since we are using it, testing on 
+preprod now, and Asnn2 will be using it on prod in June.  Great stuff, 
+just needs some convenience methods for various things in future 
+versions of the API's.
+
+Megacheers,
+Steve
+&gt;<i>
+</I>&gt;<i> Michelle
+</I>&gt;<i>
+</I>&gt;<i> ------------------------------------------------------
+</I>&gt;<i> Michelle D'Souza
+</I>&gt;<i> Software Developer, Fluid Project
+</I>&gt;<i> Adaptive Technology Resource Centre
+</I>&gt;<i> University of Toronto
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="004413.html">Infusion Pager API Conversation
+</A></li>
+	<LI>Next message: <A HREF="004414.html">Inline Edit &quot;remove&quot; button &amp; JAWS
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4419">[ date ]</a>
+              <a href="thread.html#4419">[ thread ]</a>
+              <a href="subject.html#4419">[ subject ]</a>
+              <a href="author.html#4419">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

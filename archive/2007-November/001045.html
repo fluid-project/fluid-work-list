@@ -1,0 +1,185 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Membership Tool design meeting
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Membership%20Tool%20design%20meeting&In-Reply-To=%3C707FE9BF-72BC-43D4-9D65-A695D7DDD703%40stanford.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="001043.html">
+   <LINK REL="Next"  HREF="001024.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Membership Tool design meeting</H1>
+    <B>Marc Brierley</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Membership%20Tool%20design%20meeting&In-Reply-To=%3C707FE9BF-72BC-43D4-9D65-A695D7DDD703%40stanford.edu%3E"
+       TITLE="Membership Tool design meeting">brierley at stanford.edu
+       </A><BR>
+    <I>Fri Nov 30 21:45:18 UTC 2007</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="001043.html">Membership Tool design meeting
+</A></li>
+        <LI>Next message: <A HREF="001024.html">Sakai Design Meeting Notes - November 28/29
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#1045">[ date ]</a>
+              <a href="thread.html#1045">[ thread ]</a>
+              <a href="subject.html#1045">[ subject ]</a>
+              <a href="author.html#1045">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Maybe. The markup/js in question is:
+&lt;div id=&quot;layer1&quot;&gt;&lt;span id=&quot;close&quot;&gt;&lt;a  
+href=&quot;javascript:setVisible('layer1')&quot; style=&quot;text-decoration:  
+none&quot;&gt;&lt;strong&gt;Close&lt;/strong&gt;&lt;/a&gt;&lt;/span&gt;
+             &lt;p&gt;This course offers a wide-ranging overview of the  
+literatures of the Americas
+               in comparative perspective, emphasizing continuities  
+and crises
+               that are common to North American, Central American,  
+and South...
+              &lt;/p&gt;
+&lt;/div&gt;
+&lt;a href=&quot;#&quot; onclick=&quot;setVisible('layer1');return false&quot;  
+target=&quot;_self&quot;&gt;Show/Hide&lt;/a&gt;
+
+with css:
+#layer1 {
+	position: absolute;
+	visibility: hidden;
+	width: 400px;
+	height: 300px;
+	left: 300px;
+	top: 100px;
+	background-color: #fff;
+	border: .5px solid #000;
+	padding: 10px;
+}
+
+-mARC
+
+On Nov 30, 2007, at 12:09 PM, Michael S Elledge wrote:
+
+&gt;<i> Hi Marc--
+</I>&gt;<i>
+</I>&gt;<i> Are you asking if JAWS reads the specifications &quot;popup&quot;?  If so, it  
+</I>&gt;<i> doesn't. :-)  Although it did read across the page which was  
+</I>&gt;<i> strange, as it was on a single line.
+</I>&gt;<i>
+</I>&gt;<i> Mike
+</I>&gt;<i>
+</I>&gt;<i> Marc Brierley wrote:
+</I>&gt;&gt;<i> Though I put in no labels for navigation purposes, I did put the  
+</I>&gt;&gt;<i> content for the layer next to the Hide/Show controller remembering  
+</I>&gt;&gt;<i> some accessibility advice about that awhile ago. Then the screen  
+</I>&gt;&gt;<i> reader (I know, just one modality) would get the content inline,  
+</I>&gt;&gt;<i> right?
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> [adding accessibility list, for reference:
+</I>&gt;&gt;&gt;<i> The mockups are here:
+</I>&gt;&gt;&gt;<i> <A HREF="http://brierley.stanford.edu/membership/mysites.html">http://brierley.stanford.edu/membership/mysites.html</A>
+</I>&gt;&gt;&gt;<i> <A HREF="http://brierley.stanford.edu/membership/allsites.html">http://brierley.stanford.edu/membership/allsites.html</A>
+</I>&gt;&gt;<i> ]
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> -mARC
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> On Nov 30, 2007, at 9:15 AM, Colin Clark wrote:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Adam,
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Adam Marshall wrote:
+</I>&gt;&gt;&gt;&gt;<i> .... and ensure everything works when JavaScript has been disabled?
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Good point. While I think graceful degradation is a very useful  
+</I>&gt;&gt;&gt;<i> technique for backwards compatibility, the argument about turning  
+</I>&gt;&gt;&gt;<i> off JavaScript for accessibility reasons is dated and inaccurate  
+</I>&gt;&gt;&gt;<i> at this point.
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> WCAG 1.0 was written back in the late '90s, when certain screen  
+</I>&gt;&gt;&gt;<i> readers had trouble with certain types of scripts. For years now,  
+</I>&gt;&gt;&gt;<i> this incompatibility has been resolved.
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> If done right, and carefully marked up with additional semantics  
+</I>&gt;&gt;&gt;<i> such as those in the Accessible Rich Internet Applications spec, I  
+</I>&gt;&gt;&gt;<i> think DHTML will make Web applications more accessible than ever.  
+</I>&gt;&gt;&gt;<i> We have to be very careful to think of keyboard accessibility,  
+</I>&gt;&gt;&gt;<i> flexible layouts, high contrast styles, and live regions. But it's  
+</I>&gt;&gt;&gt;<i> very possible to make fully accessible JavaScript user interfaces.  
+</I>&gt;&gt;&gt;<i> In fact Fluid is specifically pursuing this approach, building  
+</I>&gt;&gt;&gt;<i> components and a framework that make it easier to build accessible  
+</I>&gt;&gt;&gt;<i> DHTML.
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> We shouldn't let WCAG 1.0's dated requirements stop us from using  
+</I>&gt;&gt;&gt;<i> JavaScript. We just have to do it right. I've written a checklist  
+</I>&gt;&gt;&gt;<i> for developers, providing an overview of DHTML techniques:
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> <A HREF="http://wiki.fluidproject.org/display/fluid/DHTML+Developer+Checklist">http://wiki.fluidproject.org/display/fluid/DHTML+Developer+Checklist</A>
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Colin
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> --Colin Clark
+</I>&gt;&gt;&gt;<i> Technical Lead, Fluid Project
+</I>&gt;&gt;&gt;<i> Adaptive Technology Resource Centre, University of Toronto
+</I>&gt;&gt;&gt;<i> <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> ----------------------
+</I>&gt;&gt;&gt;<i> This automatic notification message was sent by Sakai Collab (<A HREF="https://collab.sakaiproject.org/portal">https://collab.sakaiproject.org/portal</A> 
+</I>&gt;&gt;&gt;<i> ) from the DG: User Interaction site.
+</I>&gt;&gt;&gt;<i> You can modify how you receive notifications at My Workspace &gt;  
+</I>&gt;&gt;&gt;<i> Preferences.
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> ----------------------
+</I>&gt;&gt;<i> This automatic notification message was sent by Sakai Collab (<A HREF="https://collab.sakaiproject.org/portal">https://collab.sakaiproject.org/portal</A> 
+</I>&gt;&gt;<i> ) from the WG: Accessibility site.
+</I>&gt;&gt;<i> You can modify how you receive notifications at My Workspace &gt;  
+</I>&gt;&gt;<i> Preferences.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;<i> [see attachment: &quot;elledge.vcf&quot;, size: 326 bytes]
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> Attachments:
+</I>&gt;<i>
+</I>&gt;<i> elledge.vcf
+</I>&gt;<i> <A HREF="https://collab.sakaiproject.org/access/content/attachment/5f4465cb-d630-4e95-801c-75316e51b4bf/elledge.vcf">https://collab.sakaiproject.org/access/content/attachment/5f4465cb-d630-4e95-801c-75316e51b4bf/elledge.vcf</A>
+</I>&gt;<i>
+</I>&gt;<i> ----------------------
+</I>&gt;<i> This automatic notification message was sent by Sakai Collab (<A HREF="https://collab.sakaiproject.org/portal">https://collab.sakaiproject.org/portal</A> 
+</I>&gt;<i> ) from the DG: User Interaction site.
+</I>&gt;<i> You can modify how you receive notifications at My Workspace &gt;  
+</I>&gt;<i> Preferences.
+</I>&gt;<i>
+</I>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="001043.html">Membership Tool design meeting
+</A></li>
+	<LI>Next message: <A HREF="001024.html">Sakai Design Meeting Notes - November 28/29
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#1045">[ date ]</a>
+              <a href="thread.html#1045">[ thread ]</a>
+              <a href="subject.html#1045">[ subject ]</a>
+              <a href="author.html#1045">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

@@ -1,0 +1,124 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Demands block observation
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Demands%20block%20observation&In-Reply-To=%3C51442ABF.8050302%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008928.html">
+   <LINK REL="Next"  HREF="008938.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Demands block observation</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Demands%20block%20observation&In-Reply-To=%3C51442ABF.8050302%40colorado.edu%3E"
+       TITLE="Demands block observation">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Sat Mar 16 04:18:07 EDT 2013</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008928.html">Demands block observation
+</A></li>
+        <LI>Next message: <A HREF="008938.html">Demands block observation
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8929">[ date ]</a>
+              <a href="thread.html#8929">[ thread ]</a>
+              <a href="subject.html#8929">[ subject ]</a>
+              <a href="author.html#8929">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Yura - yes, these observations are completely correct. The framework can only offer merge support for 
+material which is designated as &quot;options&quot;, since this is the only material for which merge semantics are 
+defined - for example, options material supports the use of a &quot;mergePolicy&quot; whereas general argument lists 
+do not. Therefore you must supply material in demands blocks under the pseudoargument name &quot;options&quot; if you 
+want it to participate in FLUID-4392 style demands block merging. In theory we could add support for 
+recognising which position in an argument list demands block constitutes &quot;options&quot; and just merging at that 
+one position, but I think this would create confusion since all the other arguments supplied at the same 
+time in the list would overwrite and not merge.
+
+I thought I would go on a little historical ramble, and found that although the &quot;pseudoargument style&quot; (a 
+demands block which uses named arguments such as &quot;options&quot;, &quot;container&quot;, etc. rather than an argument list) 
+was developed a little after the arguments style, it has still been in place for more than 2 years (well 
+before the release of Infusion 1.4) -
+
+<A HREF="https://github.com/fluid-project/infusion/commit/4fc0f3dd5d841d28f930e3eb62da27300e81e4ed#src/webapp/framework/core/js/FluidIoC.js">https://github.com/fluid-project/infusion/commit/4fc0f3dd5d841d28f930e3eb62da27300e81e4ed#src/webapp/framework/core/js/FluidIoC.js</A>
+
+This commit crucially introduced support for it - some test cases demonstrating it appeared in e9f1b58. This 
+also seems to be the beginning date of speculations on the GLOBALLY GINGER WORLD, which eventually became 
+FLUID-4330. Interestingly FLUID-4130, the initial report of the requirement for merging amongst demands 
+blocks, was filed on the same day - March 2, 2011
+
+On 15/03/2013 10:26, Zenevich, Yura wrote:
+&gt;<i> Hi all,
+</I>&gt;<i>
+</I>&gt;<i> Today Alex, Michelle and I were looking into an issue of component options not propagating from a parent to a child component when trying to configure them. It seemed like child component options would get ignored at some point during initialization and when the component was being created, they would be nowhere to be found.
+</I>&gt;<i>
+</I>&gt;<i> Turns out the issue was in the format that the demands block for the child component was written in. It looked like this:
+</I>&gt;<i>
+</I>&gt;<i> fluid.demands(&quot;childComponent&quot;, &quot;parent&quot;, {
+</I>&gt;<i> 	funcName: &quot;childComponentImpl&quot;,
+</I>&gt;<i> 	args: [&quot;someContainer&quot;, {/*Demands options*/}]
+</I>&gt;<i> });
+</I>&gt;<i>
+</I>&gt;<i> It looks like whenever we use args inside the demands block, they and only they get merged in with the component defaults, and options from the parent to the child would be ignored.
+</I>&gt;<i>
+</I>&gt;<i> I believe (Antranig, correct me if I'm wrong) in the older version of the framework &quot;args&quot; was the only other directive other than funcName that the framework would respond to when we wanted to specify the funcName in demands.
+</I>&gt;<i>
+</I>&gt;<i> However, it looks like the new framework now also supports directives like container, options etc in the demands block alongside the funcName. So our demands block can now look like this:
+</I>&gt;<i>
+</I>&gt;<i> fluid.demands(&quot;childComponent&quot;, &quot;parent&quot;, {
+</I>&gt;<i> 	funcName: &quot;childComponentImpl&quot;,
+</I>&gt;<i> 	container: &quot;someContainer&quot;,
+</I>&gt;<i> 	options: {/*Demands options*/}
+</I>&gt;<i> });
+</I>&gt;<i>
+</I>&gt;<i> Antranig, if my assumption is correct, does it mean that in order for us to preserve options from all possible sources we should avoid using &quot;args&quot; wherever possible and use the more appropriate options instead?
+</I>&gt;<i>
+</I>&gt;<i> Thanks,
+</I>&gt;<i>
+</I>&gt;<i> Yura
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>
+</PRE>
+
+
+
+
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008928.html">Demands block observation
+</A></li>
+	<LI>Next message: <A HREF="008938.html">Demands block observation
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8929">[ date ]</a>
+              <a href="thread.html#8929">[ thread ]</a>
+              <a href="subject.html#8929">[ subject ]</a>
+              <a href="author.html#8929">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

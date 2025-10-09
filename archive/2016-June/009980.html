@@ -1,0 +1,169 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Answers to questions from Mike Skirpan
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Answers%20to%20questions%20from%20Mike%20Skirpan&In-Reply-To=%3C0cf257b3-d18a-e143-db84-de7ddc541ea1%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009979.html">
+   <LINK REL="Next"  HREF="009981.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Answers to questions from Mike Skirpan</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Answers%20to%20questions%20from%20Mike%20Skirpan&In-Reply-To=%3C0cf257b3-d18a-e143-db84-de7ddc541ea1%40colorado.edu%3E"
+       TITLE="Answers to questions from Mike Skirpan">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Thu Jun 16 20:23:55 UTC 2016</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009979.html">Blog for the GSoC project - Discovery Cats
+</A></li>
+        <LI>Next message: <A HREF="009981.html">Community Meeting ( June 22 ): Discussion of use cases for built-in a11y features on Windows and Mac
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9980">[ date ]</a>
+              <a href="thread.html#9980">[ thread ]</a>
+              <a href="subject.html#9980">[ subject ]</a>
+              <a href="author.html#9980">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>At his blog at <A HREF="https://github.com/wannabeCitizen/data-dashboard/blob/master/docs/journal/06-15-2016.md">https://github.com/wannabeCitizen/data-dashboard/blob/master/docs/journal/06-15-2016.md</A> our 
+GSoC student Mike Skirpan has asked some chartAuthoring and Infusion-related questions which I will answer 
+inline here:
+
+&gt;<i> Registering the component's namespace. When to use it? [eg, <A HREF="https://github.com/fluid-project/chartAuthoring/blob/master/src/js/transformations.js">https://github.com/fluid-project/chartAuthoring/blob/master/src/js/transformations.js</A> ].
+</I>&gt;<i> It seems like it is mostly useful for creating simple helper-type components that aren't part of your main component tree.
+</I>
+Yes, that's correct. A call to &quot;fluid.defaults&quot; automatically registers the namespace of the component - 
+that is, it creates a function object with that global name, and creates all the parent objects necessary to 
+house it. You only need an explicit call to registerNamespace when
+i) You have a helper function whose immediate parent name has not already been registered in the global 
+namespace tree
+OR
+ii) You want to get access to an existing registration in an infusion system that is not visible in your own 
+JavaScript global object (this is primarily useful in node.js applications which insulate the global objects 
+visible in different files from one another)
+
+&gt;<i> Use of &quot;container&quot; a lot without css ref, but some kind of IoC ref.
+</I> &gt; EG, <A HREF="https://github.com/fluid-project/chartAuthoring/blob/master/src/js/transformations.js">https://github.com/fluid-project/chartAuthoring/blob/master/src/js/transformations.js</A>] How should
+&gt;<i> one usethis keyword in infusion?
+</I> &gt; Does it automatically refer to the container div of the given component; if so, where are you meant to 
+specify it?
+
+I guess you meant a site like: 
+<A HREF="https://github.com/fluid-project/chartAuthoring/blob/master/src/js/chartAuthoring.js#L76">https://github.com/fluid-project/chartAuthoring/blob/master/src/js/chartAuthoring.js#L76</A> - this shows 
+setting up the selector/element from which the container of a viewComponent will be constructed. On 
+construction, the actually resolved container is assigned to that.container as a jQuery element - it can 
+then be referred to by configuration or code like any other member, e.g. 
+<A HREF="https://github.com/fluid-project/chartAuthoring/blob/master/src/js/pie.js#L211">https://github.com/fluid-project/chartAuthoring/blob/master/src/js/pie.js#L211</A>
+
+See references to the role of the container at <A HREF="http://docs.fluidproject.org/infusion/development/DOMBinder.html">http://docs.fluidproject.org/infusion/development/DOMBinder.html</A>
+
+&gt;<i> Would highly recommend a full example at bottom, here: <A HREF="http://docs.fluidproject.org/infusion/development/UnderstandingInfusionComponents.html">http://docs.fluidproject.org/infusion/development/UnderstandingInfusionComponents.html</A>
+</I>
+Yes, absolutely
+
+&gt;<i> So styles for a ViewComponent is only used as a sort of documentation tool?
+</I>
+Essentially, yes - there is no code in the framework which depends on or operates this - it is a convention 
+between users and implementors of the component. A similar convention is the use of a block named &quot;markup&quot; 
+to hold short-ish HTML template strings which might be passed in to fluid.stringTemplate before being slung 
+into the DOM via $()
+
+&gt;<i> ? Example of crucial documentation that's confusing? --&gt; &quot;Note that as a result of growing power in the
+</I>&gt;<i> IoC framework toperform most actions &quot;in place&quot; with respect to an existing component in its original
+</I> &gt; location without having to inject it elsewhere.&quot;
+
+Agreed - highly confusing as well as being ungrammatical. It could better read something like &quot;In many 
+cases, you will not need to inject components elsewhere in the tree since they can be effectively used in 
+their original position by means of IoC references (for reading) or options distributions (for modifying)&quot;.
+
+Often you will inject components *down* the tree in order to have handy (and substitutable) references to 
+them via shorter paths, or inject them *up* the tree in order to promote a component to higher visibility 
+that is part of the implementation of some other assembly (the latter is rare)
+
+&gt;<i> Renderer vs. View components -- which should I be using? I feel like I remember hearing that you're phasing
+</I> &gt; out renderer components?
+
+Yes, that's right. The renderer is still available for the intrepid, but in general we recommend the use of 
+simple schemes like string templating (as via fluid.stringTemplate mentioned above), or slightly more 
+complex libraries like handlebars, together with something like <A HREF="https://github.com/GPII/gpii-binder/pull/1">https://github.com/GPII/gpii-binder/pull/1</A> 
+for data binding - I note that chartAuthoring has its own &quot;micro-binding&quot; framework at 
+<A HREF="https://github.com/fluid-project/chartAuthoring/blob/master/src/js/valueBinding.js">https://github.com/fluid-project/chartAuthoring/blob/master/src/js/valueBinding.js</A>
+
+&gt;<i> This is a bad set of examples: <A HREF="http://docs.fluidproject.org/infusion/development/SubcomponentDeclaration.html#injected-subcomponent-declaration">http://docs.fluidproject.org/infusion/development/SubcomponentDeclaration.html#injected-subcomponent-declaration</A>
+</I>
+Yes, they are terrible - much of the material isn't even relevant, as well as being inadequately explained.
+
+&gt;<i> Do you recommend using dynamic components for the Fields Component in the Data Dashboard spec?
+</I>
+Yes, they are a stable and indispensable facility, even they are still a little clunky to use. The &quot;far 
+future&quot; framework will allow us to image components into existence and nonexistence by a model-relay-like 
+facility.
+
+&gt;<i> Can't find good info on templates... templateLoader
+</I>
+We had a Skype chat with Cindy and confirmed that this was an implementation detail of the prefs framework 
+that had &quot;accidentally&quot; leaked into public use. This should be split out into a self-contained file and 
+documented properly. In our call we traced through the implementation workflow involving the deprecated 
+fluid.fetchResources in 
+<A HREF="https://github.com/fluid-project/infusion/blob/master/src/framework/core/js/FluidRequests.js#L53">https://github.com/fluid-project/infusion/blob/master/src/framework/core/js/FluidRequests.js#L53</A> and the 
+chartAuthoring <A HREF="https://github.com/fluid-project/chartAuthoring/blob/master/src/js/templateInjection.js">https://github.com/fluid-project/chartAuthoring/blob/master/src/js/templateInjection.js</A> 
+implementation
+
+&gt;<i> In the chartAuthoring demo component, how does initialData get taken from the demo component and
+</I> &gt; rendered? Can't follow this trail and its crucial to understanding everything...
+
+In our Skype chat and the following discussion on IRC 
+<A HREF="https://botbot.me/freenode/fluid-tech/2016-06-16/?msg=68049015&amp;page=1">https://botbot.me/freenode/fluid-tech/2016-06-16/?msg=68049015&amp;page=1</A> we established that the chartAuthoring 
+component's workflow this is currently rather wacky, in that it reuses in the demo what should be an 
+implementation detail of the dataEntry component in order to round-trip the model data through the DOM in 
+order to get it into the model. That is,
+<A HREF="https://github.com/fluid-project/chartAuthoring/blob/master/src/js/chartAuthoring.js#L279">https://github.com/fluid-project/chartAuthoring/blob/master/src/js/chartAuthoring.js#L279</A> loads the data 
+into the entry UI from where the data binding facilities in 
+<A HREF="https://github.com/fluid-project/chartAuthoring/blob/master/src/js/valueBinding.js">https://github.com/fluid-project/chartAuthoring/blob/master/src/js/valueBinding.js</A> fish it back out into the 
+dataEntry component's model. We agreed that this should be refactored in chartAuthoring but this will take a 
+little while (need to get Alan's big pull in first). You're free to try using the component's changeApplier 
+directly to update its model - if you run into any problems, we will straighten them out.
+
+Thanks for this excellent set of questions and observations - this is code that we're keen to make highly 
+usable and greatly appreciate anything which might flatten out the learning curve for others. Looking 
+forward to developments -
+
+Cheers,
+
+Antranig
+
+
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009979.html">Blog for the GSoC project - Discovery Cats
+</A></li>
+	<LI>Next message: <A HREF="009981.html">Community Meeting ( June 22 ): Discussion of use cases for built-in a11y features on Windows and Mac
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9980">[ date ]</a>
+              <a href="thread.html#9980">[ thread ]</a>
+              <a href="subject.html#9980">[ subject ]</a>
+              <a href="author.html#9980">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

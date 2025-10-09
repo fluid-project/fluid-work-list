@@ -1,0 +1,174 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Kettle and the Last Thread-Local
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Kettle%20and%20the%20Last%20Thread-Local&In-Reply-To=%3C521D91C2.5020905%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009164.html">
+   <LINK REL="Next"  HREF="009166.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Kettle and the Last Thread-Local</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Kettle%20and%20the%20Last%20Thread-Local&In-Reply-To=%3C521D91C2.5020905%40colorado.edu%3E"
+       TITLE="Kettle and the Last Thread-Local">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Wed Aug 28 01:59:30 EDT 2013</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009164.html">[Architecture] Preferences Framework documentation
+</A></li>
+        <LI>Next message: <A HREF="009166.html">Combining complex panels in the preferences framework
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9165">[ date ]</a>
+              <a href="thread.html#9165">[ thread ]</a>
+              <a href="subject.html#9165">[ subject ]</a>
+              <a href="author.html#9165">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Those not interested in these technical issues can breeze on by, but I wanted to summarise our thinking of 
+today whilst it was still fresh in my mind.
+
+Summary is at the top this time, having learned from my 2011 ramble:
+
+1. In theory in a &quot;pure architecture&quot;, we would be able to remove all ThreadLocals from client code (Kettle) 
+as well as from the core framework (Infusion)
+2. In practice, because of error handling and debuggability concerns, we can't.
+
+
+
+
+
+Last week I assigned Yura to <A HREF="http://issues.fluidproject.org/browse/KETTLE-16">http://issues.fluidproject.org/browse/KETTLE-16</A> , a simplification of Kettle's 
+infrastructure that seemed possible following improvements in Infusion. In the improvements described in 
+FLUID-4330 and others, I was successively able to remove uses of &quot;ThreadLocals&quot; wherever they occurred in 
+our base framework, as a result of the better record-keeping that allowed us to associate components with 
+the original instantiators. This simple lookup is now performed by the utility fluid.getInstantiator -
+
+<A HREF="https://github.com/fluid-project/infusion/blob/master/src/framework/core/js/FluidIoC.js#L749">https://github.com/fluid-project/infusion/blob/master/src/framework/core/js/FluidIoC.js#L749</A>
+
+This is a framework internal and it is a top goal that all users of the framework should be able to get 
+their work done without reference to it.
+
+Before going any further I should give some notes about the use of the term &quot;ThreadLocal&quot;, which in an 
+environment without any threads, such as the browser and node.js, seems confusing and paradoxical. Certainly 
+in some hypothetical environments with threads, for example our experimental early version of Kettle from 
+2008 based on Java Servlets, and the Rhino JavaScript engine, this term was perfectly standard and accurate. 
+In an environment with just one thread, a thing with a remnant of a mission of the original ThreadLocal 
+still makes sense - it serves the function of associating a value with a particular stack frame. This is 
+still useful in an environment with one thread since, for example as in the new Kettle, multiple separated 
+stack frames, linked as successive callbacks to sequences of asynchronous I/O, can be morally packaged 
+together as part of the same &quot;unit of work&quot; - in this case, ultimately aimed at serving the same HTTP request.
+
+In node.js, a native feature aimed at this same function is &quot;Domains&quot;, described here - 
+<A HREF="http://nodejs.org/api/domain.html">http://nodejs.org/api/domain.html</A> . It may be useful in future to harmonise our system with this 
+implementation, should it become the focus of useful infrastructure developed by others.
+
+In the meantime, the framework's main use of ThreadLocal state can be seen in maintaining what from the 
+point of view of the IoC framework is termed the &quot;dynamic environment&quot;. The dynamic environment can be seen 
+pictured in the following diagram from our docs: <A HREF="http://wiki.fluidproject.org/display/docs/Demand+Resolution">http://wiki.fluidproject.org/display/docs/Demand+Resolution</A> 
+- it holds a number of IoC components which are expected to be &quot;in scope for resolution&quot;, but only from the 
+point of view of the current stack frame.
+
+
+This is awkward and from the point of view of architectural clarity it would be useful to do away with the 
+dynamic environment entirely, which I have been indeed trying to do for a number of years now. It seemed 
+that allowing the framework to take care of its own bookkeeping without using it would in theory pave the 
+way for all client frameworks such as Kettle to act similarly. Now that all [*] uses in the core framework 
+are gone, unfortunately it seems that there are some special reasons that suggest that Kettle needs to stay 
+the way it is, and that we can't in general withdraw the framework facility of the &quot;dynamic environment&quot;.
+
+
+&quot;In theory&quot;, we could adopt the viewpoint that &quot;anyone who needs to perform a request-related activity will 
+have access to the request component&quot;. This would mean that no special activity would be required when 
+propagating I/O callbacks - since at the end of the ultimate callback would be a direct object reference to 
+the original request component which could then do its work (service and close the request). This was the 
+kind of thinking that was vaguely behind the issuing of KETTLE-16 - the improvements in Infusion that it 
+described would then be sufficient to let the IoC system recontextualise itself upon reentering code 
+(invokers and listeners) attached to the request component.
+
+For a few reasons unfortunately, this doesn't seem to be practical - the most urgent of which being our 
+approach to error handling. Some similarly rambling postings from 2011
+
+<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/2011-June/007987.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/2011-June/007987.html</A> and
+<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/2011-May/007916.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/2011-May/007916.html</A>
+
+explain why exceptions - or in particular, try-catch blocks should be considered unusable in the JavaScript 
+language. A vital part of the infrastructure for stability of a Kettle application, then, is the following 
+&quot;uncaughtException&quot; handler issued directly at node:
+
+<A HREF="https://github.com/fluid-project/kettle/blob/master/lib/utils.js#L29-L42">https://github.com/fluid-project/kettle/blob/master/lib/utils.js#L29-L42</A>
+
+The short version of this discussion is - this handler is vital, there is no way to support it without 
+ThreadLocals or similar infrastructure - therefore, we can't get rid of them. The Fluid framework failure 
+handler below it is covered by just the same reasoning.
+
+
+
+The slightly longer version of this discussion, for anyone who dreamed of wanting such a thing, involves 
+speculating about reasons why the server-side environment is so fundamentally different to the client-side 
+in this way - since it still seems perfectly possible to abolish ThreadLocals from all client-side code. The 
+reason I think relates to &quot;user ergonomics&quot; - the equivalent of the &quot;HTTP request&quot; on the server is simply a 
+GUI event on the client - and in fact, &quot;the same user&quot; is behind every client-side event. However, on the 
+server, the original request object is our only lifeline to the original user - should we lose our thread to 
+it, we lose any ability to signal errors or other status to them. By contrast, losing a DOM &quot;event&quot; object 
+on the client merely means losing some mostly irrelevant bookkeeping about the coordinates of the mouse 
+pointer at a particular time, and what else the user was doing then. Should we need to catch up with the 
+user later, he is behind 100% of our markup interface and will most likely be generating a further event in 
+a few more ms.
+
+This vital nature of the request object also carries through to thinking about debugging - this kind of 
+issue led the node.js team, typically rather hard-nosed and not prone to take debuggability concerns very 
+seriously, to invent the idea of their &quot;Domains&quot; in the first place. Time and again we will most likely find 
+ourselves in some unfathomable callback nest in node.js, and without the ability to lay our hands on the 
+original (node/express/kettle) &quot;request component&quot; ultimately responsible for the current stack frame, we 
+will be quite in the dark about what the problem is about. Someday, no doubt, we will integrate this 
+facility into whatever debugging tools we start applying for use with the Kettle architecture. On which 
+issue, I'm happy to report that the previously apparently moribund &quot;node-inspector&quot; project appears to be 
+springing to life again, under some active new management from the Czech Republic:
+
+<A HREF="https://github.com/node-inspector/node-inspector">https://github.com/node-inspector/node-inspector</A>
+
+
+
+Summary is at top, having learned from Colin's response from my 2011 mail :)
+
+
+
+[*] This is not quite true - one last use remains as part of the &quot;source tracking&quot; system in the 
+ChangeApplier, described in JIRAs <A HREF="http://issues.fluidproject.org/browse/FLUID-4679">http://issues.fluidproject.org/browse/FLUID-4679</A> and 
+<A HREF="http://issues.fluidproject.org/browse/FLUID-4633">http://issues.fluidproject.org/browse/FLUID-4633</A> - this should be removed, which would actually resolve 
+FLUID-4679 which describes a case in which the current ThreadLocal system gives the wrong answer.
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009164.html">[Architecture] Preferences Framework documentation
+</A></li>
+	<LI>Next message: <A HREF="009166.html">Combining complex panels in the preferences framework
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9165">[ date ]</a>
+              <a href="thread.html#9165">[ thread ]</a>
+              <a href="subject.html#9165">[ subject ]</a>
+              <a href="author.html#9165">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

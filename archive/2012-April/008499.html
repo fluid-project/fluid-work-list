@@ -1,0 +1,85 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Fluid CDN updated with latest stable TinyMCE 3.4.9, updated integration
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Fluid%20CDN%20updated%20with%20latest%20stable%20TinyMCE%203.4.9%2C%0A%20updated%20integration&In-Reply-To=%3C4F95111F.2050905%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008498.html">
+   
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Fluid CDN updated with latest stable TinyMCE 3.4.9, updated integration</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Fluid%20CDN%20updated%20with%20latest%20stable%20TinyMCE%203.4.9%2C%0A%20updated%20integration&In-Reply-To=%3C4F95111F.2050905%40colorado.edu%3E"
+       TITLE="Fluid CDN updated with latest stable TinyMCE 3.4.9, updated integration">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Mon Apr 23 08:21:51 UTC 2012</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008498.html">Update of framework to jQuery 1.7.2 and jQuery UI 1.8.18
+</A></li>
+        
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8499">[ date ]</a>
+              <a href="thread.html#8499">[ thread ]</a>
+              <a href="subject.html#8499">[ subject ]</a>
+              <a href="author.html#8499">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>I've fixed up my branch for TinyMCE integration to use an updated version from our Google Apps-based &quot;CDN&quot; 
+and issued a pull request for the integration
+
+<A HREF="https://github.com/fluid-project/infusion/pull/215">https://github.com/fluid-project/infusion/pull/215</A>
+
+As an oddity with deploying to the CDN, I found that the app.yaml file is not downloaded together with the 
+rest of the app when issuing  appcfg.py download_app  which makes it hard for a 3rd party to reliably update 
+the app without having a copy of it from somewhere else - for reference here are the contents that I used:
+
+
+application: tinymce-fluid
+version: 2
+runtime: python
+api_version: 1
+
+handlers:
+- url: /(.*)
+   static_files: \1
+   upload: .*
+
+
+I ran into a fault where a static-dir directive targetted at the whole app's root (base) directory with ./ 
+worked in the local deployment but served no files on Google's real app engine. The use of static_file is a 
+workaround that works in both environments.
+
+Cheers,
+A
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008498.html">Update of framework to jQuery 1.7.2 and jQuery UI 1.8.18
+</A></li>
+	
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8499">[ date ]</a>
+              <a href="thread.html#8499">[ thread ]</a>
+              <a href="subject.html#8499">[ subject ]</a>
+              <a href="author.html#8499">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

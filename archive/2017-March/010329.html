@@ -1,0 +1,135 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> URLs in HTML fragments
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20URLs%20in%20HTML%20fragments&In-Reply-To=%3CCAG0oyYLRu-zxR-ccTcCSR1VtDH-6UPnVZ%2BhdoM3SGMiWY-LKGA%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010328.html">
+   <LINK REL="Next"  HREF="010337.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>URLs in HTML fragments</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20URLs%20in%20HTML%20fragments&In-Reply-To=%3CCAG0oyYLRu-zxR-ccTcCSR1VtDH-6UPnVZ%2BhdoM3SGMiWY-LKGA%40mail.gmail.com%3E"
+       TITLE="URLs in HTML fragments">obara.justin at gmail.com
+       </A><BR>
+    <I>Thu Mar  9 17:22:45 UTC 2017</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010328.html">Infusion release tags
+</A></li>
+        <LI>Next message: <A HREF="010337.html">URLs in HTML fragments
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10329">[ date ]</a>
+              <a href="thread.html#10329">[ thread ]</a>
+              <a href="subject.html#10329">[ subject ]</a>
+              <a href="author.html#10329">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>It&#8217;s not uncommon to load in an HTML template for use with an Infusion
+component. The preferences framework in particular will load in templates
+for the editor and each of the individual adjuster panels. Typically these
+fragments are simple markup, but while working on FLUID&#8211;6142
+&lt;<A HREF="https://issues.fluidproject.org/browse/FLUID-6142">https://issues.fluidproject.org/browse/FLUID-6142</A>&gt;, which is about
+switching to SVG icons, I&#8217;ve run into a case where we will require URLs in
+the template.
+
+For the SVG icons we&#8217;ve settled on an approach which includes a minimal
+&lt;svg&gt; element which just contains a &lt;use&gt; element to pull in an SVG
+fragment from a sprite sheet.
+
+&lt;div&gt;
+    &lt;svg&gt;
+        &lt;use xlink:href=&quot;../icons.svg#fl-icon-contrast&quot; /&gt;
+    &lt;/svg&gt;
+&lt;/div&gt;
+
+This works well because we get the benefit of browser caching the SVGs, not
+having to include all of the SVG markup inline, and still having some
+ability to style the SVG icon for the contrast themes.
+
+However, the issue is that the URL used to reference the external SVG
+fragment is relative to the HTML document that the HTML fragment is
+inserted into. In UI Options, it will be the iframe containing the
+preference editor. In a full page version of the preferences framework, it
+will be the page itself. All that is to say that we don&#8217;t know for sure,
+ahead of time, what that relative path actually is.
+
+Below are a couple of solutions to the issue that I&#8217;ve thought of. Please
+let me know what you think and if there are other options as well. Also,
+note that this isn&#8217;t only an issue for SVG icons, but for any case where we
+might want to have a URL in the template.
+
+Thanks Justin
+Possible solutions Modify Resource Fetching
+
+The templates used by the Prefs Framework are pulled in using the
+fluid.resourceLoader
+&lt;<A HREF="https://github.com/fluid-project/infusion/blob/master/src/framework/core/js/ResourceLoader.js">https://github.com/fluid-project/infusion/blob/master/src/framework/core/js/ResourceLoader.js</A>&gt;
+which internally makes use of fluid.fetchResources
+&lt;<A HREF="https://github.com/fluid-project/infusion/blob/master/src/framework/core/js/FluidRequests.js#L48-L83">https://github.com/fluid-project/infusion/blob/master/src/framework/core/js/FluidRequests.js#L48-L83</A>&gt;.
+We could modify one or both of these to be able to perform some form of
+manipulation on the fetched content before it is injected into DOM. We&#8217;d
+likely need to be able to have tokens in the HTML fragment to identify the
+parts to be replaced.
+Rebase URLs using DOM manipulation
+
+Another option would be to have a component or grade responsible for
+rebasing the URLs after the content has been inserted into the DOM. This
+will potentially introduce some lag between the time the page loads and the
+icons are rendered. It will also be a performance hit.
+Require the integrator to update URLs in the HTML Fragments
+
+We could require that the integrator ensure all of the paths in the HTML
+fragments are correct for their particular use case. This seems
+unsatisfactory and may require ourselves to have multiple templates just
+for our manual tests and demos to all work.
+Require that URLs are not in HTLM fragments
+
+We could require that an HTML fragment not contain any URLs.
+
+Options for SVG icons in this case would be:
+
+   - don&#8217;t use SVG icons, continue with font icons
+   - use inline SVG for each icon
+   - continue to make use of the referenced SVG but embed the sprite sheet
+   into the page ( something / someone would still be responsible for doing
+   this and browser caching will be lost/diminished ).
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170309/069594b6/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170309/069594b6/attachment.html</A>&gt;
+</PRE>
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010328.html">Infusion release tags
+</A></li>
+	<LI>Next message: <A HREF="010337.html">URLs in HTML fragments
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10329">[ date ]</a>
+              <a href="thread.html#10329">[ thread ]</a>
+              <a href="subject.html#10329">[ subject ]</a>
+              <a href="author.html#10329">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

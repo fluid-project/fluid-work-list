@@ -1,0 +1,95 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Adding support for CKEditor 3.x to Inline Edit (was Re: CKEditor)
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Adding%20support%20for%20CKEditor%203.x%20to%20Inline%20Edit%20%28was%20Re%3A%20CKEditor%29&In-Reply-To=%3C879753FB-A230-4384-8E0E-3F72F4E488D3%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="006837.html">
+   <LINK REL="Next"  HREF="006839.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Adding support for CKEditor 3.x to Inline Edit (was Re: CKEditor)</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Adding%20support%20for%20CKEditor%203.x%20to%20Inline%20Edit%20%28was%20Re%3A%20CKEditor%29&In-Reply-To=%3C879753FB-A230-4384-8E0E-3F72F4E488D3%40gmail.com%3E"
+       TITLE="Adding support for CKEditor 3.x to Inline Edit (was Re: CKEditor)">colinbdclark at gmail.com
+       </A><BR>
+    <I>Mon Apr  5 23:19:34 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="006837.html">CKEditor
+</A></li>
+        <LI>Next message: <A HREF="006839.html">Adding support for CKEditor 3.x to Inline Edit (was Re: CKEditor)
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6838">[ date ]</a>
+              <a href="thread.html#6838">[ thread ]</a>
+              <a href="subject.html#6838">[ subject ]</a>
+              <a href="author.html#6838">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi all,
+
+I've added support for CKEditor 3.x to the Rich Text Inline Editor. The patch is attached to this ticket:
+
+<A HREF="http://issues.fluidproject.org/browse/FLUID-3604">http://issues.fluidproject.org/browse/FLUID-3604</A>
+
+One bug I'm encountering: even when a user doesn't make any changes to the text, our HTML normalization code doesn't seem to work quite right for CKEditor. As a result, the undo widget will always appear after saving, regardless of whether the text actually changed. This strikes me as a fairly minor, though annoying, issue. Thoughts?
+
+This patch also includes some refactoring of InlineEditIntegrations.js, hopefully for the better. There's still more we could do. In particular, we might want to separate out each Inline Edit flavour into a separate file to keep download times low. Opinions? Should we do this for Infusion 1.2, or wait for the next release? This is a user-facing change, so we may want to do it sooner rather than later.
+
+I also think there's an opportunity to define a more formal interface for rich text editors. There's now clearly a pattern for how we use each of them: create an editor, get the editor associated with an edit field, and get/set values on the editor. I have only peripherally addressed this with the new shared makeViewAccessor() function, but it's not particularly well-implemented yet. So, another question: refactor now, or wait for the next release? This is not user-facing, so it could wait.
+
+Assuming we like this new CKEditor support, I think we can deprecate support for the old FCKEditor. We can also switch to Yura's CDN version of CKEditor and boot the rather bulky FCKEditor source code from our repository.
+
+Colin
+
+
+On 2010-04-05, at 2:49 PM, Yura Zenevich wrote:
+
+&gt;<i> Last week I uploaded the latest version (3.2) of CKEditor to fluid project team CDN that already hosts tiny-mce editor used in Inline Edit component. 
+</I>&gt;<i> 
+</I>&gt;<i> The editor files can be accessed at <A HREF="http://ckeditor-fluid.appspot.com/.">http://ckeditor-fluid.appspot.com/.</A> The hierarchy there is the same as the structure of the ckeditor source so you can access the files similarly to this:
+</I>&gt;<i> 
+</I>&gt;<i> <A HREF="http://ckeditor-fluid.appspot.com/ckeditor.js">http://ckeditor-fluid.appspot.com/ckeditor.js</A>
+</I>&gt;<i> <A HREF="http://ckeditor-fluid.appspot.com/adapters/jquery.js">http://ckeditor-fluid.appspot.com/adapters/jquery.js</A> and so on.
+</I>&gt;<i> 
+</I>&gt;<i> Regards,
+</I>&gt;<i> 
+</I>&gt;<i> Yura
+</I>---
+Colin Clark
+Technical Lead, Fluid Project
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="006837.html">CKEditor
+</A></li>
+	<LI>Next message: <A HREF="006839.html">Adding support for CKEditor 3.x to Inline Edit (was Re: CKEditor)
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6838">[ date ]</a>
+              <a href="thread.html#6838">[ thread ]</a>
+              <a href="subject.html#6838">[ subject ]</a>
+              <a href="author.html#6838">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

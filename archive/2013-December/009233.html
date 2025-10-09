@@ -1,0 +1,99 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> jQuery upgrades for Infusion (FLUID-5185)
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20jQuery%20upgrades%20for%20Infusion%20%28FLUID-5185%29&In-Reply-To=%3CE97A0C19-8D1D-4A07-9A3E-3B5841D47E4A%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009232.html">
+   <LINK REL="Next"  HREF="009234.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>jQuery upgrades for Infusion (FLUID-5185)</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20jQuery%20upgrades%20for%20Infusion%20%28FLUID-5185%29&In-Reply-To=%3CE97A0C19-8D1D-4A07-9A3E-3B5841D47E4A%40gmail.com%3E"
+       TITLE="jQuery upgrades for Infusion (FLUID-5185)">colinbdclark at gmail.com
+       </A><BR>
+    <I>Wed Dec 18 11:41:10 EST 2013</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009232.html">jQuery upgrades for Infusion (FLUID-5185)
+</A></li>
+        <LI>Next message: <A HREF="009234.html">Breaking changes in recent versions of jQuery - focus handling
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9233">[ date ]</a>
+              <a href="thread.html#9233">[ thread ]</a>
+              <a href="subject.html#9233">[ subject ]</a>
+              <a href="author.html#9233">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Antranig,
+
+Yes, I agree that the removal of jQuery.browser is a case where principle has been completely divorced from pragmatics. While I understand that, in principle, user agent detection is brittle, unresponsive to changes in browser implementations, and should generally be avoided, in practice it is a tool that we sometimes need to resort to when we&#8217;ve got browser or version-specific bugs to work around. It&#8217;s often very difficult to feature-detect a bizarre bug in a particular version of IE, for example.
+
+I&#8217;ve been using jQuery 2.0 and the current head of the Infusion framework with Flocking since May. The only major issue I encountered when upgrading to jQuery 2.0 was the removal of jQuery.browser. Even in a codebase that doesn&#8217;t support IE at all, I found that I sometimes need to resort to user agent detection to work around browser-specific latency and performance issues. There&#8217;s just no way to avoid it. You can&#8217;t feature detect the poor performance of the audio subsystem in Firefox on Linux, for example.
+
+In the end, I resorted to reintroducing jQuery.browser from jQuery 1.8 into Flocking&#8217;s core file. I did some hack-and-slash to make it work reasonably for my particular purpose:
+
+<A HREF="https://github.com/colinbdclark/Flocking/blob/master/flocking/flocking-core.js#L48-L85">https://github.com/colinbdclark/Flocking/blob/master/flocking/flocking-core.js#L48-L85</A>
+
+If we do the same for Infusion, I will happily be able to remove this from Flocking.
+
+So, to summarize, I think it makes sense to:
+
+1. Review each instance of jQuery.browser usage and see if we can remove it as part of dropping legacy browser support in 1.5
+2. Fork the implementation of jQuery.browser from jQuery 1.8 and include it as part of FluidView.js as &#8220;fluid.browser&#8221;
+
+Colin
+
+On Dec 18, 2013, at 3:03 AM, Antranig Basman &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">Antranig.Basman at colorado.edu</A>&gt; wrote:
+
+&gt;<i> As expected, a major issue upgrading our core jQuery dependency from its more than year-old status at 1.7.2 has been the elimination of the jQuery browser detection utility, $.browser. This is used throughout the framework and several components, and despite the &quot;popular religion&quot; to the effect that such detections should not be used, I think we have enough browser-specific bugs that we require to compensate for that this is not feasible in the &quot;real world&quot;. Certainly we should commit to a review process to vet each of our couple of dozen usages of $.browser(), since many of the bugs that they work around may have been long fixed, or appear in browsers outside our support profile - however, this process would unnecessarily slow down the release process of Infusion 1.5 and so I believe we must work to restore the $.browser implementation.
+</I>&gt;<i> 
+</I>&gt;<i> Unfortunately the recommended workaround by the jQuery team, the use of the &quot;jQuery Migrate&quot; plugin seems to me quite undesirable. For a start, it means taking into the delivered framework image a large amount of code (c. 500 lines) most of which we have no use for - since the framework's use of jQuery is generally conservative and the whole purpose of this upgrade is to bring it up to date with the latest API - the use of a module whose overall purpose is to adapt to obsolete versions of the jQuery API seems perverse. Into the bargain, the grip of the &quot;popular religion&quot; on the minds of the jQuery developers lead them to implement this library in a noisy way which produces console warnings on any use, and in particular use of the $.browser detect which is our only reason for using it.
+</I>&gt;<i> 
+</I>&gt;<i> This warning takes the form of the message &quot;JQMIGRATE: jQuery.browser is deprecated&quot; preceded by a exclamation icon and followed by a complete stack trace. This is unreasonably intrusive. In addition, adopting this plugin would require an edit to every single HTML demo and test file in the framework image to add in the new dependency.
+</I>&gt;<i> 
+</I>&gt;<i> My suggestion for resolving this is to &quot;rip off&quot; an implementation of the small portion of the code that we actually require (about 10 lines) into a polyfill in our existing framework file FluidView.js. Another possibility is FluidDocument.js, but this latter file contains rarities that are less often included in framework tests and demos. Naturally neither choice makes a difference to users of built copies of Infusion since both are always included by default.
+</I>&gt;<i> 
+</I>&gt;<i> Please reply with opinions, feedback and alternatives to this proposal -
+</I>&gt;<i> 
+</I>&gt;<i> Cheers,
+</I>&gt;<i> A
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009232.html">jQuery upgrades for Infusion (FLUID-5185)
+</A></li>
+	<LI>Next message: <A HREF="009234.html">Breaking changes in recent versions of jQuery - focus handling
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9233">[ date ]</a>
+              <a href="thread.html#9233">[ thread ]</a>
+              <a href="subject.html#9233">[ subject ]</a>
+              <a href="author.html#9233">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

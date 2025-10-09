@@ -1,0 +1,190 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Infusion-docs with DocPad
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Infusion-docs%20with%20DocPad&In-Reply-To=%3CCAM7qu_H0LcmhNOmqPauXPM23v8Jra8YLvSo%3DQps2mXbziCA-Ag%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009422.html">
+   <LINK REL="Next"  HREF="009421.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Infusion-docs with DocPad</H1>
+    <B>Jonathan Hung</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Infusion-docs%20with%20DocPad&In-Reply-To=%3CCAM7qu_H0LcmhNOmqPauXPM23v8Jra8YLvSo%3DQps2mXbziCA-Ag%40mail.gmail.com%3E"
+       TITLE="Infusion-docs with DocPad">jhung at ocadu.ca
+       </A><BR>
+    <I>Thu May 29 09:25:22 EDT 2014</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009422.html">Infusion-docs with DocPad
+</A></li>
+        <LI>Next message: <A HREF="009421.html">Infusion-docs with DocPad
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9417">[ date ]</a>
+              <a href="thread.html#9417">[ thread ]</a>
+              <a href="subject.html#9417">[ subject ]</a>
+              <a href="author.html#9417">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Simon,
+
+Have you any thoughts on Stylus (the default CSS pre-processor that comes
+with Docpad)? Justin and I have been having off-and-on discussions about
+moving forward with choosing a pre-processor for Infusion work, so any
+notes you may have would be helpful.
+
+Will markdown be sufficient for our documentation needs, or will we expect
+to mix in HTML as well? i.e. If you want to apply special styles or
+formatting (i.e. you want to have an image floated left and text to the
+right) you will have to revert to doing HTML.
+
+
+
+Here's an interesting tip on using Docpad (not related to the Infusion
+docs) - you can chain extensions on a file to execute processing multiple
+times - i.e. IoCSS.html.eco.eco.md
+
+This is particularly handy in cases where an eco template has a query that
+returns an eco template fragment which then needs to be converted to HTML.
+If a single .eco extension, we will only see the eco fragment in the HTML,
+but with a second eco extension, that eco fragment gets converted into HTML.
+
+There may be a more proper way of doing this, but it was the only way I
+discovered to process eco templates that were 2 levels deep.
+
+
+On Mon, May 26, 2014 at 4:10 PM, Bates, Simon &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">sbates at ocadu.ca</A>&gt; wrote:
+
+&gt;<i> Hi all,
+</I>&gt;<i>
+</I>&gt;<i> We have been working on converting the Fluid Infusion documentation to
+</I>&gt;<i> Markdown and moving it to GitHub:
+</I>&gt;<i>
+</I>&gt;<i> <A HREF="https://github.com/fluid-project/infusion-docs">https://github.com/fluid-project/infusion-docs</A>
+</I>&gt;<i>
+</I>&gt;<i> While our initial target for the documentation has been the GitHub source
+</I>&gt;<i> browser, our long term plan is to move to a static site generator so that
+</I>&gt;<i> we have control over the presentation of the documentation.
+</I>&gt;<i>
+</I>&gt;<i> Last week I spent a bit of time exploring GitHub pages as an alternative
+</I>&gt;<i> to viewing the rendered Markdown in the GitHub browser. My investigation
+</I>&gt;<i> left me feeling like GitHub pages was not a great option. Using GitHub
+</I>&gt;<i> pages would give us a GitHub manged instance of the Jekyll site generator
+</I>&gt;<i> but no templates or styling -- we would have to implement those ourselves.
+</I>&gt;<i> This got me thinking -- if we would have to put in the work to template and
+</I>&gt;<i> style ourselves to get benefit from GitHub's Jekyll, how much work would it
+</I>&gt;<i> be to go ahead and implement a solution that is closer to our long term
+</I>&gt;<i> plan?
+</I>&gt;<i>
+</I>&gt;<i> So, I decided to have a go at moving the documentation that we have
+</I>&gt;<i> converted so far to DocPad, a JavaScript static site generator built on
+</I>&gt;<i> Node.js. I am using Foundation for the layout and Highlight.js for syntax
+</I>&gt;<i> highlighting (minimal styling has been done beyond the defaults). The
+</I>&gt;<i> result is in GitHub and I have included instructions in the README.md on
+</I>&gt;<i> how to run DocPad locally so that you can try it out:
+</I>&gt;<i>
+</I>&gt;<i> <A HREF="https://github.com/simonbates/infusion-docs-docpad">https://github.com/simonbates/infusion-docs-docpad</A>
+</I>&gt;<i>
+</I>&gt;<i> I would like to propose that we go ahead and move to DocPad and I would
+</I>&gt;<i> like to get input on what others think of this option?
+</I>&gt;<i>
+</I>&gt;<i> Here are some observations and thoughts:
+</I>&gt;<i>
+</I>&gt;<i> * the documentation is in src/documents (DocPad default but configurable)
+</I>&gt;<i> * unprocessed files (CSS, JS, images) are in src/files (DocPad default but
+</I>&gt;<i> configurable)
+</I>&gt;<i> * I am imagining that we would set up a nightly build to run DocPad and
+</I>&gt;<i> upload the generated HTML to a web server (either one we manage, or it
+</I>&gt;<i> could be GitHub pages)
+</I>&gt;<i> * before we make the pages public, we would need to do some templating and
+</I>&gt;<i> styling work
+</I>&gt;<i> * DocPad uses file name extensions to specify what processing should be
+</I>&gt;<i> done on each file and this results in the documents having names such as
+</I>&gt;<i> IoCSS.html.md (meaning convert from Markdown to HTML); this could be a
+</I>&gt;<i> little clunky and it is possible to rely on some defaults handling and name
+</I>&gt;<i> the documents without the &quot;.html&quot;, such as IoCSS.md
+</I>&gt;<i> * when serving the pages from GitHub, we link to the Markdown file, such
+</I>&gt;<i> as IoCSS.md; switching to DocPad would require us to change our link
+</I>&gt;<i> targets to the generated HTML file names, such as IoCSS.html (I am
+</I>&gt;<i> investigating this now to see if there is any special link handling that
+</I>&gt;<i> might be useful here)
+</I>&gt;<i>
+</I>&gt;<i> Please have a look at the DocPad version of the docs and let me know what
+</I>&gt;<i> your thoughts are.
+</I>&gt;<i>
+</I>&gt;<i> Thanks,
+</I>&gt;<i> Simon
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>
+
+
+-- 
+
+*JONATHAN HUNG*
+
+INCLUSIVE DESIGNER, IDRC
+
+
+
+*T:* 416 977 6000 x3951
+
+*F:* 416 977 9844
+
+*E:* <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jhung at ocadu.ca</A>
+
+
+
+*OCAD UNIVERSITY*
+
+Inclusive Design Research Centre
+
+205 Richmond Street W, Toronto, ON, M5V 1V3
+
+
+
+www.ocadu.ca
+
+www.idrc.ocad.ca
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140529/7ea8383e/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140529/7ea8383e/attachment.html</A>&gt;
+</PRE>
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009422.html">Infusion-docs with DocPad
+</A></li>
+	<LI>Next message: <A HREF="009421.html">Infusion-docs with DocPad
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9417">[ date ]</a>
+              <a href="thread.html#9417">[ thread ]</a>
+              <a href="subject.html#9417">[ subject ]</a>
+              <a href="author.html#9417">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

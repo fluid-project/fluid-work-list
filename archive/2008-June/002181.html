@@ -1,0 +1,111 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Patch for FLUID-839: multiple inline edits
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Patch%20for%20FLUID-839%3A%20multiple%20inline%20edits&In-Reply-To=%3C6D4A9111-C6AC-4F10-8627-E46B37A8AEF6%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002179.html">
+   <LINK REL="Next"  HREF="002183.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Patch for FLUID-839: multiple inline edits</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Patch%20for%20FLUID-839%3A%20multiple%20inline%20edits&In-Reply-To=%3C6D4A9111-C6AC-4F10-8627-E46B37A8AEF6%40utoronto.ca%3E"
+       TITLE="Patch for FLUID-839: multiple inline edits">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Fri Jun 27 17:16:07 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002179.html">Fluid Infusion 0.4beta1 Released!
+</A></li>
+        <LI>Next message: <A HREF="002183.html">Patch for FLUID-839: multiple inline edits
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2181">[ date ]</a>
+              <a href="thread.html#2181">[ thread ]</a>
+              <a href="subject.html#2181">[ subject ]</a>
+              <a href="author.html#2181">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hey,
+
+On the train to Paris I made some improvements to the Inline Edit  
+component. Currently, you have to instantiate all the inline edit  
+fields on a page one at a time.
+
+To make this simpler, I created a new method, fluid.inlineEdits() that  
+will fire off a whole set of inline edit fields in one shot. I'd like  
+to take advantage of this new API for several examples at the  
+conference.
+
+Here's the JIRA ticket with a patch:
+<A HREF="http://issues.fluidproject.org/browse/FLUID-839">http://issues.fluidproject.org/browse/FLUID-839</A>
+
+This is a bigger patch than I'd normally create, but I did some  
+cleanup and refactoring along the way. Aside from inlineEdits(),  
+here's a summary of the other changes in this patch:
+
+1. I added a new top-level convenience function, fluid.container().  
+Tests are included. fluid.container() is designed to enforce the  
+contract a fundamental contract for components: we expect a single,  
+unique container for each component. It accepts several different  
+types of objects (a selector, a jQuery instance, or an Element), and  
+will return a jQuery instance. It throws an exception if exactly one  
+container element is not found. fluid.container() will be part of the  
+new DOM Binder API which I will finish soon.
+
+2. I refactored the InlineEdit() constructor function to be a bit  
+smaller and more modular. This will also help when we port it to our  
+new simpler structure for components. I'll send another email soon  
+about hte new component structure, but in the meantime you can see a  
+sketch of the plan in the &quot;that-ism: section of my Architecture  
+Sketches wiki page:
+
+<A HREF="http://wiki.fluidproject.org/display/fluid/Architecture+Sketches">http://wiki.fluidproject.org/display/fluid/Architecture+Sketches</A>
+
+3. I ported the Announcements example markup to use inlineEdits()  
+instead of instantiating each inline editor individually.
+
+Can you take a look at it and let me know if you think this a  
+reasonable approach?
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002179.html">Fluid Infusion 0.4beta1 Released!
+</A></li>
+	<LI>Next message: <A HREF="002183.html">Patch for FLUID-839: multiple inline edits
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2181">[ date ]</a>
+              <a href="thread.html#2181">[ thread ]</a>
+              <a href="subject.html#2181">[ subject ]</a>
+              <a href="author.html#2181">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

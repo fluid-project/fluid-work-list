@@ -1,0 +1,3105 @@
+From antranig.basman at colorado.edu  Thu Mar  1 10:52:46 2012
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Thu, 01 Mar 2012 03:52:46 -0700
+Subject: Media panel integration ready for assessment
+Message-ID: <4F4F54FE.9090401@colorado.edu>
+
+I've pushed to my branch (amb26/demo-integration-sketch) a seemingly working version of our media panel 
+integration... it correctly broadcasts events relating to volume, language and transcript settings.
+
+https://github.com/amb26/videoPlayer/tree/demo-integration-sketch
+
+There has been significant rewriting of the logic of the related parts of the video player, mostly 
+simplifying them. In particular, all updates to the video volume are handled directly through the model, 
+which seems to have been set up to be shared across all subcomponents in any case. "Backwash protection" 
+avoiding infinite loops between reads and writes of the volume state by UI components is helped by some 
+utility functions, which right now are in VideoPlayer_controllers.js, but will be shortly pushed out into 
+the core framework -
+
+fluid.hasChangeSource - assesses whether a change event came from a particular source
+fluid.addSourceGuardedListener - adds a change listener that only fires for changes not from a source
+fluid.fireSourcedChange - fires a change event with a particular source noted.
+
+This kind of scheme should be our preferred one for various other kinds of updates, removing the need for 
+dedicated named events relating to each kind of update (which, after all, was the purpose of the 
+ChangeApplier in the first place). In future, we will be also able to separate the models sent to different 
+components in a set, by means of something like the "relay" system which is currently used to connect 
+UIOptions with VideoPlayer. These will all find their way into the framework relatively soon with some 
+suitable declarative syntax - in the meantime the utilities are free to use.
+
+
+I took the opportunity to knock off a number of other very annoying bugs - for example toolbar 4. "selecting 
+the already select option does not hide the menu for transcripts and captions", various superfluous code was 
+removed from the MenuBar to enable this
+
+"volume slider needs a background - too easy to have it disappear when trying to change the volume" and
+"volume slider should be above scrubbing handle" set by CSS rules on ".fl-videoPlayer-volumeControl"
+
+"multiple quick hovers cause ghosting of appearance/disappearance of controls" fixed by appropriate use of 
+jQuery.stop()
+
+I've only given this branch light testing so far - in particular, I haven't tested captions or keyboard-a11y 
+very much and so may have missed a few facilities during simplification work. Please take a look and supply 
+fixes/comments - more tomorrow, assuming no bigger problems, I'll next turn to "mute should move the volume 
+slider to the bottom and sliding the volume to the bottom change the icon to mute" as well as ensuring that 
+the MyInfusion.js can be produced by means of some reasonable kind of framework build. It depends on two 
+fixes for which there are currently pull requests as well as various other changes to UIOptions and 
+ChangeApplier utility functions.
+
+Antranig
+
+
+From michelled33 at gmail.com  Thu Mar  1 16:12:00 2012
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Thu, 1 Mar 2012 11:12:00 -0500
+Subject: Media panel integration ready for assessment
+In-Reply-To: <4F4F54FE.9090401@colorado.edu>
+References: <4F4F54FE.9090401@colorado.edu>
+Message-ID: <66204FF3-88A9-423A-9B17-6664B39D787D@gmail.com>
+
+Thanks Antranig! This is looking a lot better. As you expected, there are some bugs and I'm going to do some more testing and add them to the planning page. We talked about it in the channel and we decided that despite the bugs it would be better to merge these improvements into the demo branch since it adds some of the basic functionality that we'd like to show. After the daily meeting today, we'll take a closer look at where we are at and update the 'red list' again. 
+
+Michelle
+
+
+
+
+On 2012-03-01, at 5:52 AM, Antranig Basman wrote:
+
+> I've pushed to my branch (amb26/demo-integration-sketch) a seemingly working version of our media panel integration... it correctly broadcasts events relating to volume, language and transcript settings.
+> 
+> https://github.com/amb26/videoPlayer/tree/demo-integration-sketch
+> 
+> There has been significant rewriting of the logic of the related parts of the video player, mostly simplifying them. In particular, all updates to the video volume are handled directly through the model, which seems to have been set up to be shared across all subcomponents in any case. "Backwash protection" avoiding infinite loops between reads and writes of the volume state by UI components is helped by some utility functions, which right now are in VideoPlayer_controllers.js, but will be shortly pushed out into the core framework -
+> 
+> fluid.hasChangeSource - assesses whether a change event came from a particular source
+> fluid.addSourceGuardedListener - adds a change listener that only fires for changes not from a source
+> fluid.fireSourcedChange - fires a change event with a particular source noted.
+> 
+> This kind of scheme should be our preferred one for various other kinds of updates, removing the need for dedicated named events relating to each kind of update (which, after all, was the purpose of the ChangeApplier in the first place). In future, we will be also able to separate the models sent to different components in a set, by means of something like the "relay" system which is currently used to connect UIOptions with VideoPlayer. These will all find their way into the framework relatively soon with some suitable declarative syntax - in the meantime the utilities are free to use.
+> 
+> 
+> I took the opportunity to knock off a number of other very annoying bugs - for example toolbar 4. "selecting the already select option does not hide the menu for transcripts and captions", various superfluous code was removed from the MenuBar to enable this
+> 
+> "volume slider needs a background - too easy to have it disappear when trying to change the volume" and
+> "volume slider should be above scrubbing handle" set by CSS rules on ".fl-videoPlayer-volumeControl"
+> 
+> "multiple quick hovers cause ghosting of appearance/disappearance of controls" fixed by appropriate use of jQuery.stop()
+> 
+> I've only given this branch light testing so far - in particular, I haven't tested captions or keyboard-a11y very much and so may have missed a few facilities during simplification work. Please take a look and supply fixes/comments - more tomorrow, assuming no bigger problems, I'll next turn to "mute should move the volume slider to the bottom and sliding the volume to the bottom change the icon to mute" as well as ensuring that the MyInfusion.js can be produced by means of some reasonable kind of framework build. It depends on two fixes for which there are currently pull requests as well as various other changes to UIOptions and ChangeApplier utility functions.
+> 
+> Antranig
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120301/9a5bea12/attachment.html>
+
+From cli at ocadu.ca  Thu Mar  1 17:21:54 2012
+From: cli at ocadu.ca (Li, Cindy)
+Date: Thu, 1 Mar 2012 17:21:54 +0000
+Subject: Video player - Control video width/height
+Message-ID: <2C24FFA4-1719-492E-8799-9FAD82E84B85@ocad.ca>
+
+Hi,
+
+We currently have 2 different opinions on how the implementors control the video width/height:
+
+1. Via CSS. The video player scripts don't do anything. Instead, leave it to implementors to set the width or height via CSS. The advantage of using css power is quite obvious: 1. less code leads to less bugs; 2. more flexibility.
+
+2. The video player component provides an API:
+
+fluid.videoPlayer(".videoPlayer", {
+    video: {
+        width: 900,
+        height: 800,
+        ?.
+    }
+});
+
+With 2, The implementors provides only a width or a height, the browser takes care of video ratio. The width and height could be all provided but not preferable since the video ratio is not maintained in that case. With API, the implementors can easily specify what they want at writing the initialization of the video player without the worry to look after CSS.
+
+Your thoughts please.
+
+Thanks.
+
+Cindy
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120301/ba99f4af/attachment.html>
+
+From johnny at abledaccess.com  Thu Mar  1 17:36:00 2012
+From: johnny at abledaccess.com (Johnny Taylor)
+Date: Thu, 1 Mar 2012 12:36:00 -0500
+Subject: Video player - Control video width/height
+In-Reply-To: <2C24FFA4-1719-492E-8799-9FAD82E84B85@ocad.ca>
+References: <2C24FFA4-1719-492E-8799-9FAD82E84B85@ocad.ca>
+Message-ID: <F60D6187-F52E-4318-A761-3128DBEF9DD3@abledaccess.com>
+
+Cindy,
+
+My first instinct follows the logic of your first point; less is better. So I'd say number two. However, in the past, I've had issues with browsers implementing a consistent height's on video's (which could very well have been related to any number of things, the browser, Vimeo, or even WordPress, I suppose, I didn't have time to find out) when one isn't provided. How reliable are browsers at keeping correct aspect ratios with video?
+
+Johnny
+
+On 2012-03-01, at 12:21 PM, Li, Cindy wrote:
+
+> Hi,
+> 
+> We currently have 2 different opinions on how the implementors control the video width/height:
+> 
+> 1. Via CSS. The video player scripts don't do anything. Instead, leave it to implementors to set the width or height via CSS. The advantage of using css power is quite obvious: 1. less code leads to less bugs; 2. more flexibility.
+> 
+> 2. The video player component provides an API:
+> 
+> fluid.videoPlayer(".videoPlayer", {
+>     video: {
+>         width: 900,
+>         height: 800,
+>         ?.
+>     }
+> });
+> 
+> With 2, The implementors provides only a width or a height, the browser takes care of video ratio. The width and height could be all provided but not preferable since the video ratio is not maintained in that case. With API, the implementors can easily specify what they want at writing the initialization of the video player without the worry to look after CSS.
+> 
+> Your thoughts please.
+> 
+> Thanks.
+> 
+> Cindy
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120301/90a22a97/attachment.html>
+
+From cli at ocadu.ca  Thu Mar  1 21:10:33 2012
+From: cli at ocadu.ca (Li, Cindy)
+Date: Thu, 1 Mar 2012 21:10:33 +0000
+Subject: Video player - Control video width/height
+In-Reply-To: <F60D6187-F52E-4318-A761-3128DBEF9DD3@abledaccess.com>
+References: <2C24FFA4-1719-492E-8799-9FAD82E84B85@ocad.ca>
+ <F60D6187-F52E-4318-A761-3128DBEF9DD3@abledaccess.com>
+Message-ID: <B74E1349-5A03-428D-97B4-31AF08C2FE6E@ocad.ca>
+
+Hi Johnny,
+
+You brought up a very good point.
+
+While I was working on enlarging the videos using CSS. I noticed that with html5 <video> tag and non-html5 <object> tag for video playing, the "width" and "height" are tag attributes, rather than the styling property that can be directly controlled via CSS. The work-around is to place the <video> into a wrapper div, adjust the wrapper div's width/height meanwhile on the video itself, use "width: 100%, height: 100%" to stretch the video to fit the dimensions of the wrapper. By doing so purely in CSS (method 1), the video's auto-ratio-adjusting feature is no longer in use, the implementors have to take the video aspect ratios into account and provide proper width and height on wrapper div.
+
+Method 2 is simpler in this extend since the ratio would be programmatically calculated.
+
+If we decided on method 1, a good how-to documentation is certainly needed.
+
+Another reason for method 2?! :)
+
+Cindy
+
+On 2012-03-01, at 12:36 PM, Johnny Taylor wrote:
+
+Cindy,
+
+My first instinct follows the logic of your first point; less is better. So I'd say number two. However, in the past, I've had issues with browsers implementing a consistent height's on video's (which could very well have been related to any number of things, the browser, Vimeo, or even WordPress, I suppose, I didn't have time to find out) when one isn't provided. How reliable are browsers at keeping correct aspect ratios with video?
+
+Johnny
+
+On 2012-03-01, at 12:21 PM, Li, Cindy wrote:
+
+Hi,
+
+We currently have 2 different opinions on how the implementors control the video width/height:
+
+1. Via CSS. The video player scripts don't do anything. Instead, leave it to implementors to set the width or height via CSS. The advantage of using css power is quite obvious: 1. less code leads to less bugs; 2. more flexibility.
+
+2. The video player component provides an API:
+
+fluid.videoPlayer(".videoPlayer", {
+    video: {
+        width: 900,
+        height: 800,
+        ?.
+    }
+});
+
+With 2, The implementors provides only a width or a height, the browser takes care of video ratio. The width and height could be all provided but not preferable since the video ratio is not maintained in that case. With API, the implementors can easily specify what they want at writing the initialization of the video player without the worry to look after CSS.
+
+Your thoughts please.
+
+Thanks.
+
+Cindy
+_______________________________________________________
+fluid-work mailing list - fluid-work at fluidproject.org<mailto:fluid-work at fluidproject.org>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120301/5cf8f4e6/attachment.html>
+
+From antranig.basman at colorado.edu  Fri Mar  2 07:14:23 2012
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Fri, 02 Mar 2012 00:14:23 -0700
+Subject: Video player - Control video width/height
+In-Reply-To: <F60D6187-F52E-4318-A761-3128DBEF9DD3@abledaccess.com>
+References: <2C24FFA4-1719-492E-8799-9FAD82E84B85@ocad.ca>
+ <F60D6187-F52E-4318-A761-3128DBEF9DD3@abledaccess.com>
+Message-ID: <4F50734F.3040705@colorado.edu>
+
+In many cases the error in video aspect actually occurs the encoding stage... as you can see from this 
+table, various source types have a pretty big variation in pixel aspect, which if the video is converted 
+naively can result in unpleasant results on computer devices which typically display square pixels.
+
+http://en.wikipedia.org/wiki/Pixel_aspect_ratio#Pixel_aspect_ratios_of_common_video_formats
+
+For example, the 90% shape of NTSC 4:3 material is easily enough to give people distractingly squashed 
+heads. It's a careful encoder or piece of software that gets this kind of thing first time, especially when 
+lots of materials are put on the web opportunistically.
+
+What's annoying is that none of the popular players that I found provide any means of controlling aspect - 
+and this is something you could probably not rely on the implementor to get right either. Additionally 
+problematic is the case where the same video control (on a page) is tasked with displaying many different 
+video streams, perhaps as part of a playlist.
+
+So, I'm certainly in favour of 2, to allow an API - since by the previous argument, CSS doesn't give the 
+level of adaptibility we require. But even further, I would be in favour of allowing an explicit aspect 
+control setting at some future date (perhaps as part of some "advanced settings" or customisation) that 
+would allow the end user some control over this. Bear in mind that the user's end device may also differ in 
+pixel aspect from 1:1, perhaps if they are using a large TV or some other device as the output - so this 
+could well be a worthwhile kind of user adaptation appearing in media options.
+
+I can even imagine some kinds of visual impairment (perhaps kinds of astigmatism?) that might benefit from 
+dynamic aspect control.
+
+Cheers,
+Antranig
+
+On 01/03/2012 10:36, Johnny Taylor wrote:
+> Cindy,
+>
+> My first instinct follows the logic of your first point; less is better. So I'd say number two. However, in
+> the past, I've had issues with browsers implementing a consistent height's on video's (which could very well
+> have been related to any number of things, the browser, Vimeo, or even WordPress, I suppose, I didn't have
+> time to find out) when one isn't provided. How reliable are browsers at keeping correct aspect ratios with
+> video?
+>
+> Johnny
+>
+> On 2012-03-01, at 12:21 PM, Li, Cindy wrote:
+>
+>> Hi,
+>>
+>> We currently have 2 different opinions on how the implementors control the video width/height:
+>>
+>> 1. Via CSS. The video player scripts don't do anything. Instead, leave it to implementors to set the width
+>> or height via CSS. The advantage of using css power is quite obvious: 1. less code leads to less bugs; 2.
+>> more flexibility.
+>>
+>> 2. The video player component provides an API:
+>>
+>> fluid.videoPlayer(".videoPlayer", {
+>> video: {
+>> width: 900,
+>> height: 800,
+>> ?.
+>> }
+>> });
+>>
+>> With 2, The implementors provides only a width or a height, the browser takes care of video ratio. The
+>> width and height could be all provided but not preferable since the video ratio is not maintained in that
+>> case. With API, the implementors can easily specify what they want at writing the initialization of the
+>> video player without the worry to look after CSS.
+>>
+>> Your thoughts please.
+>>
+>> Thanks.
+>>
+>> Cindy
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at fluidproject.org <mailto:fluid-work at fluidproject.org>
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From antranig.basman at colorado.edu  Fri Mar  2 12:43:35 2012
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Fri, 02 Mar 2012 05:43:35 -0700
+Subject: Media panel integration ready for assessment
+In-Reply-To: <66204FF3-88A9-423A-9B17-6664B39D787D@gmail.com>
+References: <4F4F54FE.9090401@colorado.edu>
+ <66204FF3-88A9-423A-9B17-6664B39D787D@gmail.com>
+Message-ID: <4F50C077.1080502@colorado.edu>
+
+New branch is pushed again, this should resolve a lot of the issues reported yesterday with sync of model 
+and UI state and also seemingly the double menu display also. Particularly, it resolves the fatal failure of 
+the popup menu I introduced at the last moment yesterday by a partial refactoring of the language menu.
+
+I've tried to work through the tests again to restore them but some of the controller tests still seem to be 
+failing for me. There's been a great deal of refactoring of the "ToggleButton" and "LanguageMenu" components 
+so they should now work in a more logical way - this is assisted by a new base grade 
+"fluid.videoPlayer.indirectReader" which aids working with the "modelPath" idiom that is currently prevalent.
+Don't worry about the slow startup issues for now, I'll look at these later, as well as the remaining issues 
+on my plate relating to the volume/mute state + highlighting transfer
+I may have disturbed some of the styling with the changes so please check if it seems to be synchronized as 
+expected.
+
+On 01/03/2012 09:12, Michelle D'Souza wrote:
+> Thanks Antranig! This is looking a lot better. As you expected, there are some bugs and I'm going to do some
+> more testing and add them to the planning page. We talked about it in the channel and we decided that
+> despite the bugs it would be better to merge these improvements into the demo branch since it adds some of
+> the basic functionality that we'd like to show. After the daily meeting today, we'll take a closer look at
+> where we are at and update the 'red list' again.
+>
+> Michelle
+>
+>
+>
+>
+> On 2012-03-01, at 5:52 AM, Antranig Basman wrote:
+>
+>> I've pushed to my branch (amb26/demo-integration-sketch) a seemingly working version of our media panel
+>> integration... it correctly broadcasts events relating to volume, language and transcript settings.
+>>
+>> https://github.com/amb26/videoPlayer/tree/demo-integration-sketch
+>>
+
+From erangamapa at gmail.com  Sun Mar  4 18:53:15 2012
+From: erangamapa at gmail.com (Eranga Mapa)
+Date: Sun, 4 Mar 2012 10:53:15 -0800
+Subject: Adding synchronize media support to Fluid VideoPlayer - GSoC idea
+Message-ID: <CA+A7uvpfTF9E-2yN65iztya2b4xPbBPOm-7-7zA89E5Wsro5_w@mail.gmail.com>
+
+Hi,
+My name is Eranga. I'm a 3rd year Computer Science and Engineering
+undergraduate at University of Moratuwa Sri Lanka. I am interested in
+participating in GSoC 2012 program with Fluid. I have involved in
+developing many web applications and web sites. Apart from that I have done
+some work to synchronize content with videos using HTML5 video and canvas.
+Therefore I am interested in adding synchronize media support to Fluid
+VideoPlayer as my GSoC 2012 project.
+
+ I want to know weather someone is already working on this idea.If it is
+still available, I'm keen to start working on this with your support.
+
+Thanks & regards
+
+Undergraduate Computer Science and Engineering
+University of Moratuwa
+Student Member IEEE
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120304/376f429e/attachment.html>
+
+From colinbdclark at gmail.com  Sun Mar  4 23:24:16 2012
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Sun, 4 Mar 2012 16:24:16 -0700
+Subject: Adding synchronize media support to Fluid VideoPlayer - GSoC idea
+In-Reply-To: <CA+A7uvpfTF9E-2yN65iztya2b4xPbBPOm-7-7zA89E5Wsro5_w@mail.gmail.com>
+References: <CA+A7uvpfTF9E-2yN65iztya2b4xPbBPOm-7-7zA89E5Wsro5_w@mail.gmail.com>
+Message-ID: <50D87861-69A9-490A-8E96-1BA84A9B5D08@gmail.com>
+
+Hi Eranga,
+
+That sounds like a really cool proposal idea. Let's see if we can find a mentor who is interesting in support you in the project!
+
+Colin
+
+On 2012-03-04, at 11:53 AM, Eranga Mapa wrote:
+
+> Hi,
+> My name is Eranga. I'm a 3rd year Computer Science and Engineering undergraduate at University of Moratuwa Sri Lanka. I am interested in participating in GSoC 2012 program with Fluid. I have involved in developing many web applications and web sites. Apart from that I have done some work to synchronize content with videos using HTML5 video and canvas. Therefore I am interested in adding synchronize media support to Fluid VideoPlayer as my GSoC 2012 project.
+> 
+>  I want to know weather someone is already working on this idea.If it is still available, I'm keen to start working on this with your support. 
+> 
+> Thanks & regards
+> 
+> Undergraduate Computer Science and Engineering
+> University of Moratuwa
+> Student Member IEEE
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+http://fluidproject.org
+
+
+From erangamapa at gmail.com  Mon Mar  5 01:48:11 2012
+From: erangamapa at gmail.com (Eranga Mapa)
+Date: Sun, 4 Mar 2012 17:48:11 -0800
+Subject: Adding synchronize media support to Fluid VideoPlayer - GSoC idea
+In-Reply-To: <50D87861-69A9-490A-8E96-1BA84A9B5D08@gmail.com>
+References: <CA+A7uvpfTF9E-2yN65iztya2b4xPbBPOm-7-7zA89E5Wsro5_w@mail.gmail.com>
+ <50D87861-69A9-490A-8E96-1BA84A9B5D08@gmail.com>
+Message-ID: <CA+A7uvrOSGF+SJTXX8YjmsM_wJ7_3FW502cEPU_7JwNPGqNM+g@mail.gmail.com>
+
+well, this idea is mentioned in the fluid gsoc 2012 idea list. Mentor
+assigned is Heidi Valles. How can I contact this mentor?
+On Mar 5, 2012 4:54 AM, "Colin Clark" <colinbdclark at gmail.com> wrote:
+
+> Hi Eranga,
+>
+> That sounds like a really cool proposal idea. Let's see if we can find a
+> mentor who is interesting in support you in the project!
+>
+> Colin
+>
+> On 2012-03-04, at 11:53 AM, Eranga Mapa wrote:
+>
+> > Hi,
+> > My name is Eranga. I'm a 3rd year Computer Science and Engineering
+> undergraduate at University of Moratuwa Sri Lanka. I am interested in
+> participating in GSoC 2012 program with Fluid. I have involved in
+> developing many web applications and web sites. Apart from that I have done
+> some work to synchronize content with videos using HTML5 video and canvas.
+> Therefore I am interested in adding synchronize media support to Fluid
+> VideoPlayer as my GSoC 2012 project.
+> >
+> >  I want to know weather someone is already working on this idea.If it is
+> still available, I'm keen to start working on this with your support.
+> >
+> > Thanks & regards
+> >
+> > Undergraduate Computer Science and Engineering
+> > University of Moratuwa
+> > Student Member IEEE
+>
+> ---
+> Colin Clark
+> Technical Lead, Fluid Project
+> http://fluidproject.org
+>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120304/810fad63/attachment.html>
+
+From cli at ocadu.ca  Mon Mar  5 21:44:51 2012
+From: cli at ocadu.ca (Li, Cindy)
+Date: Mon, 5 Mar 2012 21:44:51 +0000
+Subject: FLUID-4632: Buffered progress bar on the scrubber
+Message-ID: <8F98D669-39B0-4471-A302-104FA83FC5AC@ocad.ca>
+
+Hi Michelle,
+
+Here's the implementation: https://github.com/cindyli/videoPlayer/tree/FLUID-4632
+
+Thanks for pointing out the jQuery slider css class which did help to resolve the opacity issue. ".ui-widget-content" was the one.
+
+The implementation works very well with firefox and chrome. However, with IE9, I noticed one issue, when the mouse cursor is moved out of the video area and back, where the controller bar is hidden and shown again, the buffer progress bar somehow becomes sitting above the scrubber bar rather than overlay. The initial appearance of the 2 bars' position is fine in IE9 but apparently is disturbed once the show/hide is performed. Firefox and chrome don't have this issue.
+
+I will continue looking into this issue tomorrow.
+
+The comparison between the demo branch and FLUID-4632:
+
+https://github.com/cindyli/videoPlayer/compare/michelled:demo...FLUID-4632
+
+I may want to have a look and decide whether this branch should be merged into the demo.
+
+Thanks.
+
+Cindy
+
+From ed at jasig.org  Tue Mar  6 19:54:43 2012
+From: ed at jasig.org (Patty Gertz)
+Date: Tue, 06 Mar 2012 14:54:43 -0500
+Subject: Now open! Call for proposals for 2012 Jasig-Sakai Conference
+Message-ID: <018101ccfbd2$fb51d590$f1f580b0$@jasig.org>
+
+2012 Call for Proposals Now Open -- Deadline March 18
+https://www.concentra-cms.com/cfp/p/2012-jasig-sakai
+Share your successes at the inaugural Jasig-Sakai conference!
+
+Something special is happening in Atlanta, June 10-15. Jasig and Sakai, two
+of the pioneers of open source software in higher education, are pooling
+resources to provide a better home for innovation. The Jasig-Sakai
+Conference will showcase the adoption and growth of software to support
+advances in learning, teaching and research, together with the
+infrastructure that enables it.
+
+Come to learn about - and share your experience with - the Sakai
+Collaboration and Learning Environment <http://sakaiproject.org/sakai-cle>
+to support a variety of approaches to teaching and learning; uPortal
+<http://www.jasig.org/uportal>  to present a unified view of campus
+services; CAS <http://www.jasig.org/cas>  to offer single sign-on to
+multiple online resources; or Bedework <http://www.jasig.org/bedework>  to
+deliver a robust calendaring solution. Engage with the dreamers and
+designers of uMobile <http://www.jasig.org/umobile> , a framework for
+innovative mobile solutions.  See the latest release and contribute to the
+vision of the Sakai Open Academic Environment
+<http://sakaiproject.org/welcome-sakai-oae> , a next-generation approach to
+promote effective learning, teaching and research online. Share your
+successes on, and ask your peers about, raising campus awareness and
+ultimately adoption of open initiatives through "The 2-3-98 Project
+<http://www.jasig.org/2-3-98> ."
+
+We invite you to submit a proposal
+<https://www.concentra-cms.com/cfp/p/2012-jasig-sakai>  to this year's
+conference. Share your great work with the community and spark new
+developments through a track presentation, technology demonstration, or
+birds of a feather event. The deadline for proposals is Sunday, March 18,
+2012.
+
+Want to see or hear about a specific subject at the conference?
+<https://www.concentra-cms.com/rms/survey/entry.jsp?id=1330483770514> Submit
+topic ideas to the program committee.
+
+Above all, the Atlanta conference is a global networking point for
+practitioners. There will be opportunities in and around the conference
+program, for meeting, sharing and learning from others in our global
+community. Join us in growing community and growing possibilities!
+
+Submission Deadline is March 18, 2012
+https://www.concentra-cms.com/cfp/p/2012-jasig-sakai
+We look forward to your proposal!
+
+Sincerely,
+
+Ian Dolphin, Executive Director, Sakai Foundation        Patty Gertz,
+Interim Executive Director, Jasig
+                                      Description:
+cid:part12.06020800.00030602 at doit.wisc.edu
+Description: cid:part13.01030108.07080809 at doit.wisc.edu
+
+ 
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120306/6205fd80/attachment.html>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: image001.jpg
+Type: image/jpeg
+Size: 3724 bytes
+Desc: not available
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120306/6205fd80/attachment.jpg>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: image002.jpg
+Type: image/jpeg
+Size: 3075 bytes
+Desc: not available
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120306/6205fd80/attachment-0001.jpg>
+
+From michelled33 at gmail.com  Wed Mar  7 16:30:38 2012
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Wed, 7 Mar 2012 11:30:38 -0500
+Subject: Adding synchronize media support to Fluid VideoPlayer - GSoC idea
+In-Reply-To: <CA+A7uvrOSGF+SJTXX8YjmsM_wJ7_3FW502cEPU_7JwNPGqNM+g@mail.gmail.com>
+References: <CA+A7uvpfTF9E-2yN65iztya2b4xPbBPOm-7-7zA89E5Wsro5_w@mail.gmail.com>
+ <50D87861-69A9-490A-8E96-1BA84A9B5D08@gmail.com>
+ <CA+A7uvrOSGF+SJTXX8YjmsM_wJ7_3FW502cEPU_7JwNPGqNM+g@mail.gmail.com>
+Message-ID: <1360ADEC-0CD3-4E53-8838-329F6E8ECF1D@gmail.com>
+
+Hi Eranga,
+
+I'm guessing that you were looking at an old list of fluid project ideas. We are still working on the ideas for this year. That being said, you don't have to propose an idea from our list. If you are still interested in synchronizing content with videos, feel free to write up a proposal for that idea. Heidi is not working on the project at the moment but we'll be able to find a mentor if your proposal is accepted. 
+
+If you're interested in video, you should take a look at the accessible video player that we've been building. https://github.com/michelled/videoPlayer/tree/demo
+
+Michelle
+
+
+
+
+
+------------------------------------------------------------------------
+Michelle D'Souza
+Senior Inclusive Developer
+Inclusive Design Research Centre, OCAD University
+
+
+
+
+On 2012-03-04, at 8:48 PM, Eranga Mapa wrote:
+
+> well, this idea is mentioned in the fluid gsoc 2012 idea list. Mentor assigned is Heidi Valles. How can I contact this mentor?
+> 
+> On Mar 5, 2012 4:54 AM, "Colin Clark" <colinbdclark at gmail.com> wrote:
+> Hi Eranga,
+> 
+> That sounds like a really cool proposal idea. Let's see if we can find a mentor who is interesting in support you in the project!
+> 
+> Colin
+> 
+> On 2012-03-04, at 11:53 AM, Eranga Mapa wrote:
+> 
+> > Hi,
+> > My name is Eranga. I'm a 3rd year Computer Science and Engineering undergraduate at University of Moratuwa Sri Lanka. I am interested in participating in GSoC 2012 program with Fluid. I have involved in developing many web applications and web sites. Apart from that I have done some work to synchronize content with videos using HTML5 video and canvas. Therefore I am interested in adding synchronize media support to Fluid VideoPlayer as my GSoC 2012 project.
+> >
+> >  I want to know weather someone is already working on this idea.If it is still available, I'm keen to start working on this with your support.
+> >
+> > Thanks & regards
+> >
+> > Undergraduate Computer Science and Engineering
+> > University of Moratuwa
+> > Student Member IEEE
+> 
+> ---
+> Colin Clark
+> Technical Lead, Fluid Project
+> http://fluidproject.org
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120307/8c1e9390/attachment.html>
+
+From cli at ocadu.ca  Wed Mar  7 17:28:51 2012
+From: cli at ocadu.ca (Li, Cindy)
+Date: Wed, 7 Mar 2012 17:28:51 +0000
+Subject: When UIO meets <iframe>
+Message-ID: <227A0893-A8C2-4DB3-8EEC-BAA67239FDFE@ocad.ca>
+
+Hi,
+
+I'm at the stage of evaluating the problems we may encounter at implementing UI Options onto http://www.oercommons.org. Dealing with <iframe> is one major issue. 
+
+http://www.oercommons.org uses <iframe> to display the contents of OER items that are from other websites. In this example page - http://www.oercommons.org/courses/acoustics-for-music-theory/view, <iframe> points to an external link http://cnx.org/content/m13246/latest/. As predictable, the UIO settings' adjustments aren't able to be applied onto the iframe content.
+
+I'm listing 2 ideas that were in my mind but all turned out mission-impossible in case they could be fleshed out:
+
+1. Replace iframe with div by ajax fetching the external link and displaying <body> part in a div. However, maintaining the css styling, js and other inclusions would be a good problem at the drop of <head>.
+
+2. Improve UIO to deal with this type of <iframe>, which involves the cross site scripting that is against the "law".
+
+Your thoughts are appreciated.
+
+Thanks
+
+Cindy
+
+From michelled33 at gmail.com  Wed Mar  7 18:30:55 2012
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Wed, 7 Mar 2012 13:30:55 -0500
+Subject: Getting the video player demo branch into master
+Message-ID: <BC41C3B8-9567-4389-A486-16AEE91C3C57@gmail.com>
+
+Hi,
+
+We made a big push for the recent demo of the video player. In order to get more functionality in quickly we cut some corners. I'd like the demo branch that we've been working on to become the master branch but I feel that we need to go back to do some clean up before this can happen. 
+
+Before merging the demo branch into master I think we should address these issues:
+
+	* We did some hacking of the framework and added an additional framework file for the video player. I think we should have a branch in the Infusion repo from where we can build a new MyInfusion for the video player and this should be documented in the Readme file in the lib/infusion directory. Eventually, the framework supports that we require should move into Infusion. 
+	* We have duplicate Reorganize Future captions files - we should remove the extra ones. 
+	* We should look into the reference to FLUID-4606 in MenuButton - it looks like we are doing a hack for a bug that no longer exists. 
+	* We should take a closer look at controllers line 224 - we have two bindings of starttime with different functions and it looks like it could be a source of bugs.
+	* We did some hacking on the captionator file. We should fork captionator and make our changes in our fork.
+	* We should create tests for transcripts.
+	* We should create tests for menu button.
+	* We should create tests for toggle button.
+	* We should create video player integration tests.
+
+
+After merging into master there are still several refactoring and cleanup tasks that will need to be done. These include: 
+
+	* Update the video player API docs and consider moving them to the wiki.
+	* Add the ability to use existing captions files for transcripts and remove the JSON ones we are currently using. 
+	* Change the scrubber and volume to use the infusion slider instead of the jquery slider directly. 
+	* Get rid of pixels in the video player css file.
+	* Make the video player responsive to small and large screens. Johnny Taylor has a patch for this.
+	* Get rid of our dependence on jquery ui lightness.
+	* Consider restructuring the demos directory.
+	* Complete the tasks on this wiki page that have not been done: http://wiki.fluidproject.org/display/fluid/Floe+Demo+Plan
+
+
+Is there anything that I've missed? Do you think some of the tasks can wait until after the merge?
+
+Thanks!
+
+Michelle
+
+
+
+
+
+
+From colinbdclark at gmail.com  Wed Mar  7 19:45:28 2012
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Wed, 7 Mar 2012 12:45:28 -0700
+Subject: Getting the video player demo branch into master
+In-Reply-To: <BC41C3B8-9567-4389-A486-16AEE91C3C57@gmail.com>
+References: <BC41C3B8-9567-4389-A486-16AEE91C3C57@gmail.com>
+Message-ID: <BE978280-5999-49DF-BA3A-D6CC3D9F67C4@gmail.com>
+
+Hi Michelle,
+
+Thanks for the thorough list. Comments inline...
+
+On 2012-03-07, at 11:30 AM, Michelle D'Souza wrote:
+> 	* We did some hacking of the framework and added an additional framework file for the video player. I think we should have a branch in the Infusion repo from where we can build a new MyInfusion for the video player and this should be documented in the Readme file in the lib/infusion directory. Eventually, the framework supports that we require should move into Infusion. 
+
+I imagine this Infusion work (the ability to dynamically modify the settings of a component based on actions in another component) will take a bit of time to bake. A branch in the Infusion repository in the interim makes a lot of sense to me.
+
+> 	* We should look into the reference to FLUID-4606 in MenuButton - it looks like we are doing a hack for a bug that no longer exists. 
+
+What's the nature of the hack? FLUID-4606 seems like a legitimate issue even if it doesn't have any impact on the Video Player itself.
+
+> 	* We should create tests for transcripts.
+> 	* We should create tests for menu button.
+> 	* We should create tests for toggle button.
+> 	* We should create video player integration tests.
+
+Yes!
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+http://fluidproject.org
+
+
+From michelled33 at gmail.com  Wed Mar  7 20:37:24 2012
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Wed, 7 Mar 2012 15:37:24 -0500
+Subject: Getting the video player demo branch into master
+In-Reply-To: <BE978280-5999-49DF-BA3A-D6CC3D9F67C4@gmail.com>
+References: <BC41C3B8-9567-4389-A486-16AEE91C3C57@gmail.com>
+ <BE978280-5999-49DF-BA3A-D6CC3D9F67C4@gmail.com>
+Message-ID: <0CECCE8E-7C65-44B5-B32A-BE7894546E9A@gmail.com>
+
+Hi Colin,
+
+Thanks for your response. 
+
+FLUID-4606 is still an issue that we should fix in Infusion. We should be paying attention to the ARIA role of 'button' not just to button elements. The reason I think the Menu Button might be doing something odd is because it refers to this issue even though we no longer use anchors in the markup for the menu button. The actual code is pulling the button out of tab order by setting its tab index to -1. The buttons are still accessible through tabbing which seems a bit odd given this code. I haven't spent any time looking into the issue but my guess is that we can remove that bit of code without changing the behaviour of the component. I'll be more confident when we have more tests. :)
+
+Michelle
+
+
+
+
+On 2012-03-07, at 2:45 PM, Colin Clark wrote:
+
+> Hi Michelle,
+> 
+> Thanks for the thorough list. Comments inline...
+> 
+> On 2012-03-07, at 11:30 AM, Michelle D'Souza wrote:
+>> 	* We did some hacking of the framework and added an additional framework file for the video player. I think we should have a branch in the Infusion repo from where we can build a new MyInfusion for the video player and this should be documented in the Readme file in the lib/infusion directory. Eventually, the framework supports that we require should move into Infusion. 
+> 
+> I imagine this Infusion work (the ability to dynamically modify the settings of a component based on actions in another component) will take a bit of time to bake. A branch in the Infusion repository in the interim makes a lot of sense to me.
+> 
+>> 	* We should look into the reference to FLUID-4606 in MenuButton - it looks like we are doing a hack for a bug that no longer exists. 
+> 
+> What's the nature of the hack? FLUID-4606 seems like a legitimate issue even if it doesn't have any impact on the Video Player itself.
+> 
+>> 	* We should create tests for transcripts.
+>> 	* We should create tests for menu button.
+>> 	* We should create tests for toggle button.
+>> 	* We should create video player integration tests.
+> 
+> Yes!
+> 
+> Colin
+> 
+> ---
+> Colin Clark
+> Technical Lead, Fluid Project
+> http://fluidproject.org
+> 
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120307/9be5b33b/attachment.html>
+
+From antranig.basman at colorado.edu  Wed Mar  7 22:13:00 2012
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Wed, 07 Mar 2012 15:13:00 -0700
+Subject: When UIO meets <iframe>
+In-Reply-To: <227A0893-A8C2-4DB3-8EEC-BAA67239FDFE@ocad.ca>
+References: <227A0893-A8C2-4DB3-8EEC-BAA67239FDFE@ocad.ca>
+Message-ID: <4F57DD6C.4040700@colorado.edu>
+
+To me, this problem of styling content hosted from external sites lies 
+squarely in the "wider mission" of UIO, that is, to be not only an 
+application local to a page, but one which enables a user's preferences 
+to be stored in a central "cloud" location, shared across multiple sites.
+My feeling is that we shouldn't try to address this issue with OER 
+without starting to create the extra designs and infrastructure that we 
+were planning for the "wider mission" of UIO.
+
+Cheers,
+Antranig
+
+On 07/03/2012 10:28, Li, Cindy wrote:
+> Hi,
+>
+> I'm at the stage of evaluating the problems we may encounter at implementing UI Options onto http://www.oercommons.org. Dealing with<iframe>  is one major issue.
+>
+> http://www.oercommons.org uses<iframe>  to display the contents of OER items that are from other websites. In this example page - http://www.oercommons.org/courses/acoustics-for-music-theory/view,<iframe>  points to an external link http://cnx.org/content/m13246/latest/. As predictable, the UIO settings' adjustments aren't able to be applied onto the iframe content.
+>
+> I'm listing 2 ideas that were in my mind but all turned out mission-impossible in case they could be fleshed out:
+>
+> 1. Replace iframe with div by ajax fetching the external link and displaying<body>  part in a div. However, maintaining the css styling, js and other inclusions would be a good problem at the drop of<head>.
+>
+> 2. Improve UIO to deal with this type of<iframe>, which involves the cross site scripting that is against the "law".
+>
+> Your thoughts are appreciated.
+>
+> Thanks
+>
+> Cindy
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From colinbdclark at gmail.com  Wed Mar  7 22:35:30 2012
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Wed, 7 Mar 2012 15:35:30 -0700
+Subject: When UIO meets <iframe>
+In-Reply-To: <4F57DD6C.4040700@colorado.edu>
+References: <227A0893-A8C2-4DB3-8EEC-BAA67239FDFE@ocad.ca>
+ <4F57DD6C.4040700@colorado.edu>
+Message-ID: <183A2558-CA3E-49E2-B7D9-FE9BBEB527AB@gmail.com>
+
+That's a sensible long-term approach. Can we think of what strategies we have at our disposal in cases where older content can't be retrofitted with support for UI Options? I imagine that this is the case with OER Commons--there may be really useful content that isn't actively maintained anymore but that would still benefit from UI Options' features.
+
+Colin
+
+
+On 2012-03-07, at 3:13 PM, Antranig Basman wrote:
+
+> To me, this problem of styling content hosted from external sites lies squarely in the "wider mission" of UIO, that is, to be not only an application local to a page, but one which enables a user's preferences to be stored in a central "cloud" location, shared across multiple sites.
+> My feeling is that we shouldn't try to address this issue with OER without starting to create the extra designs and infrastructure that we were planning for the "wider mission" of UIO.
+> 
+> Cheers,
+> Antranig
+> 
+> On 07/03/2012 10:28, Li, Cindy wrote:
+>> Hi,
+>> 
+>> I'm at the stage of evaluating the problems we may encounter at implementing UI Options onto http://www.oercommons.org. Dealing with<iframe>  is one major issue.
+>> 
+>> http://www.oercommons.org uses<iframe>  to display the contents of OER items that are from other websites. In this example page - http://www.oercommons.org/courses/acoustics-for-music-theory/view,<iframe>  points to an external link http://cnx.org/content/m13246/latest/. As predictable, the UIO settings' adjustments aren't able to be applied onto the iframe content.
+>> 
+>> I'm listing 2 ideas that were in my mind but all turned out mission-impossible in case they could be fleshed out:
+>> 
+>> 1. Replace iframe with div by ajax fetching the external link and displaying<body>  part in a div. However, maintaining the css styling, js and other inclusions would be a good problem at the drop of<head>.
+>> 
+>> 2. Improve UIO to deal with this type of<iframe>, which involves the cross site scripting that is against the "law".
+>> 
+>> Your thoughts are appreciated.
+>> 
+>> Thanks
+>> 
+>> Cindy
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+http://fluidproject.org
+
+
+From antranig.basman at colorado.edu  Thu Mar  8 06:17:33 2012
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Wed, 07 Mar 2012 23:17:33 -0700
+Subject: When UIO meets <iframe>
+In-Reply-To: <183A2558-CA3E-49E2-B7D9-FE9BBEB527AB@gmail.com>
+References: <227A0893-A8C2-4DB3-8EEC-BAA67239FDFE@ocad.ca>
+ <4F57DD6C.4040700@colorado.edu>
+ <183A2558-CA3E-49E2-B7D9-FE9BBEB527AB@gmail.com>
+Message-ID: <4F584EFD.6060804@colorado.edu>
+
+I can't think of much we can do, without moving towards the wider 
+architectural goals we mentioned. In particular, some options, in 
+decreasing order of undesirability are
+
+i) Create a proxy infrastructure which will rehost all of this content 
+under a controlled URL, and inject the required extra libraries into 
+<head> (similar to the webAnywhere model)
+
+ii) Distribute GreaseMonkey scripts (or similar) which will inject these 
+scripts, and manage the necessary communication with the cloud servers 
+holding profiles
+
+iii) Build a browser extension or "Jetpack" module which does the work 
+of option ii) above in a more controlled way.
+
+Colin tells me that this work is essential anyway as part of our shared 
+GPII and Floe roadmap.
+
+Cheers,
+Antranig
+
+On 07/03/2012 15:35, Colin Clark wrote:
+> That's a sensible long-term approach. Can we think of what strategies we have at our disposal in cases where older content can't be retrofitted with support for UI Options? I imagine that this is the case with OER Commons--there may be really useful content that isn't actively maintained anymore but that would still benefit from UI Options' features.
+>
+> Colin
+
+
+
+From obara.justin at gmail.com  Thu Mar  8 20:59:41 2012
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 8 Mar 2012 15:59:41 -0500
+Subject: Possible issue with IoC and event injection
+Message-ID: <FEE2637F-2A3F-401F-A0EB-38DE6FA3A1E1@gmail.com>
+
+Hi Antranig, 
+
+I came across an issue with IoC and event injection today. I'm not sure if what I'm trying to do is valid or not, but I filed a jira and wrote a unit test to show the issue.
+http://issues.fluidproject.org/browse/FLUID-4637
+
+The issue seems to be around event injection, and using multiple instances of the same subcomponent. In my case I actually have 3 instances of the same component as subcompoents, they are used to manage the controls for the various types of export in Decapod. This component has a button to kick off the export, and does so by firing an event. What I wanted to do was to tie these three events to a single event all the way up the stack in the parent. I did this with a single demands block, and it worked. However, what I found was that for the subcomponent's own internal listener for the event, it will only ever trigger for the last instance of the subcomponent. 
+
+It'll probably be easier to look at the unit tests to see the structure. 
+
+ls there a more appropriate or alternative way to achieve the same goal?
+
+Thanks
+Justin
+
+From jyoon at ocadu.ca  Thu Mar  8 21:23:34 2012
+From: jyoon at ocadu.ca (James W. Yoon)
+Date: Thu, 8 Mar 2012 16:23:34 -0500
+Subject: JIRA project division: Fluid Infusion vs Floe
+Message-ID: <A297C92F-EECC-4A97-9C69-D751DA5C54BF@ocadu.ca>
+
+Hello,
+
+In preparation for updating the design svn with a backlog of work the design team's been doing, I've come across an issue of what JIRA project to associate the commits with. Until now, we've been associating it with Fluid Infusion, but much of the work we've been doing (e.g., UI for ISKME's OER Commons authoring tool, Universal Subtitles UX review work, etc.) is only indirectly related to Infusion.
+
+As I see it, our options are to either:
+1) Continue to use Fluid Infusion as the space for Floe design work (which may be diluting Fluid Infusion with less related JIRAs), or
+2) Carve out a Floe space in JIRA (which would bring up questions of where to put cross-relevant JIRAs; e.g., the video player work)
+
+Thoughts?
+
+James
+
+From erangamapa at gmail.com  Sun Mar 11 01:53:39 2012
+From: erangamapa at gmail.com (Eranga Mapa)
+Date: Sat, 10 Mar 2012 17:53:39 -0800
+Subject: Interested in HTML5 Image editor GSoC Idea
+Message-ID: <CA+A7uvqZotTmEC9Ci9gGNw79iUmgfCB8vnxT8D6nP4QMTqZbXg@mail.gmail.com>
+
+Hi
+I am Eranga. I'm a 3rd year Computer Science and Engineering undergraduate
+at University of Moratuwa Sri Lanka. Earlier I mailed regrading a GSoC idea
+in 2011 idea list by mistake. I went through your new GSoC 2012 idea list
+and I am interested in HTML5 image editor idea. I think it will fix for me
+as I have done some work in video chopping with HTML 5 video and canvas. I
+want to know two things. Do I need to integrate this to a framework or can
+I develop this as a separate component?. How I can contact a mentor for
+this?.
+
+Thanks
+
+Undergraduate Computer Science and Engineering
+University of Moratuwa
+Student Member IEEE
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120310/734c10f3/attachment.html>
+
+From jessmitchell at gmail.com  Mon Mar 12 14:36:16 2012
+From: jessmitchell at gmail.com (Jess Mitchell)
+Date: Mon, 12 Mar 2012 10:36:16 -0400
+Subject: JIRA project division: Fluid Infusion vs Floe
+In-Reply-To: <A297C92F-EECC-4A97-9C69-D751DA5C54BF@ocadu.ca>
+References: <A297C92F-EECC-4A97-9C69-D751DA5C54BF@ocadu.ca>
+Message-ID: <01C715FD-6C10-4040-A9E7-8D7F3545DC13@gmail.com>
+
+From your description it sounds like dilution or cross-posting difficulties. If memory serves, the cross-posting has been pretty challenging. I wonder if Justin can weigh in on this?
+
+Jess
+
+
+
+On Mar 8, 2012, at 4:23 PM, James W. Yoon wrote:
+
+> Hello,
+> 
+> In preparation for updating the design svn with a backlog of work the design team's been doing, I've come across an issue of what JIRA project to associate the commits with. Until now, we've been associating it with Fluid Infusion, but much of the work we've been doing (e.g., UI for ISKME's OER Commons authoring tool, Universal Subtitles UX review work, etc.) is only indirectly related to Infusion.
+> 
+> As I see it, our options are to either:
+> 1) Continue to use Fluid Infusion as the space for Floe design work (which may be diluting Fluid Infusion with less related JIRAs), or
+> 2) Carve out a Floe space in JIRA (which would bring up questions of where to put cross-relevant JIRAs; e.g., the video player work)
+> 
+> Thoughts?
+> 
+> James
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From colinbdclark at gmail.com  Mon Mar 12 15:10:37 2012
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Mon, 12 Mar 2012 11:10:37 -0400
+Subject: JIRA project division: Fluid Infusion vs Floe
+In-Reply-To: <A297C92F-EECC-4A97-9C69-D751DA5C54BF@ocadu.ca>
+References: <A297C92F-EECC-4A97-9C69-D751DA5C54BF@ocadu.ca>
+Message-ID: <FAC01366-43F5-4EEA-8271-F146DA82839D@gmail.com>
+
+Hi James,
+
+I don't know if anyone else had thoughts on this; I always defer to Justin on these sorts of issues. But I don't see any reason not to create a new space in JIRA for Floe. The Video Player needn't cause us too much trouble--we imagine it will be part of Infusion some day, so it's already in the right place in JIRA.
+
+My two cents,
+
+Colin
+
+On 2012-03-08, at 4:23 PM, James W. Yoon wrote:
+> In preparation for updating the design svn with a backlog of work the design team's been doing, I've come across an issue of what JIRA project to associate the commits with. Until now, we've been associating it with Fluid Infusion, but much of the work we've been doing (e.g., UI for ISKME's OER Commons authoring tool, Universal Subtitles UX review work, etc.) is only indirectly related to Infusion.
+> 
+> As I see it, our options are to either:
+> 1) Continue to use Fluid Infusion as the space for Floe design work (which may be diluting Fluid Infusion with less related JIRAs), or
+> 2) Carve out a Floe space in JIRA (which would bring up questions of where to put cross-relevant JIRAs; e.g., the video player work)
+> 
+> Thoughts?
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+http://fluidproject.org
+
+
+From obara.justin at gmail.com  Mon Mar 12 17:22:52 2012
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 12 Mar 2012 13:22:52 -0400
+Subject: JIRA project division: Fluid Infusion vs Floe
+In-Reply-To: <FAC01366-43F5-4EEA-8271-F146DA82839D@gmail.com>
+References: <A297C92F-EECC-4A97-9C69-D751DA5C54BF@ocadu.ca>
+ <FAC01366-43F5-4EEA-8271-F146DA82839D@gmail.com>
+Message-ID: <67DC7674-AD2F-4B59-875C-3EFEA22B6E4C@gmail.com>
+
+I think it makes sense to keep things separate. I'm not fully versed in what will be going into FLOE at this point, but I understand there some areas that are a bit ambiguous. I guess we just have to keep in mind if it will be shipping with Infusion or not. In the worst case, we can always move jiras between projects.
+
+Thanks
+Justin
+
+On 2012-03-12, at 11:10 AM, Colin Clark wrote:
+
+> Hi James,
+> 
+> I don't know if anyone else had thoughts on this; I always defer to Justin on these sorts of issues. But I don't see any reason not to create a new space in JIRA for Floe. The Video Player needn't cause us too much trouble--we imagine it will be part of Infusion some day, so it's already in the right place in JIRA.
+> 
+> My two cents,
+> 
+> Colin
+> 
+> On 2012-03-08, at 4:23 PM, James W. Yoon wrote:
+>> In preparation for updating the design svn with a backlog of work the design team's been doing, I've come across an issue of what JIRA project to associate the commits with. Until now, we've been associating it with Fluid Infusion, but much of the work we've been doing (e.g., UI for ISKME's OER Commons authoring tool, Universal Subtitles UX review work, etc.) is only indirectly related to Infusion.
+>> 
+>> As I see it, our options are to either:
+>> 1) Continue to use Fluid Infusion as the space for Floe design work (which may be diluting Fluid Infusion with less related JIRAs), or
+>> 2) Carve out a Floe space in JIRA (which would bring up questions of where to put cross-relevant JIRAs; e.g., the video player work)
+>> 
+>> Thoughts?
+> 
+> ---
+> Colin Clark
+> Technical Lead, Fluid Project
+> http://fluidproject.org
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From acheetham at ocadu.ca  Mon Mar 12 21:20:50 2012
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Mon, 12 Mar 2012 21:20:50 +0000
+Subject: Wordpress UIO theme plans / IDI site theme plans
+Message-ID: <76CE7B0B-9185-4BDA-815B-0B8EB88E475B@ocadu.ca>
+
+
+As part of the work to implement the new designs for the IDI website (which will be a Wordpress instance), we're going to put together a simple 'base' Wordpress theme that incorporates UIO and little else. This theme will be useful as a "parent" theme for any Wordpress sites that wants to incorporate UIO, without requiring cutting and pasting of the code and markup for it.
+
+The base Wordpress theme will include a minimum set of files:
+  - style.css
+  - index.php
+  - FSS files
+plus whatever else we determine to be required to support UIO (for example, a functions.php file, if it turns out to be necessary).
+
+I've created JIRAs for this work:
+    http://issues.fluidproject.org/browse/IDI-2: Create the base Wordpress theme
+        (not sure if this should be in the IDI project - if not, where?)
+    http://issues.fluidproject.org/browse/IDI-3: Create the IDI site child theme
+    http://issues.fluidproject.org/browse/STUDIO-48: Convert Studios theme to child of new base theme
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: signature.asc
+Type: application/pgp-signature
+Size: 495 bytes
+Desc: Message signed with OpenPGP using GPGMail
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120312/11174e95/attachment.pgp>
+
+From ed at jasig.org  Tue Mar 13 12:39:34 2012
+From: ed at jasig.org (Patty Gertz)
+Date: Tue, 13 Mar 2012 08:39:34 -0400
+Subject: Jasig-Sakai - Only One Week Left!
+Message-ID: <016001cd0116$58d6e8c0$0a84ba40$@jasig.org>
+
+Fluid Community,
+
+Good news! The Call for Proposals for the upcoming Jasig-Sakai conference is
+now open!  Please see the notice below and submit your proposal to highlight
+new tools, new features, and the latest bug fixes, or to request birds of a
+feather sessions to discuss challenges and solutions.  Thank you!  
+
+HURRY! Only one week left to submit your proposal by March 18!
+ <https://www.concentra-cms.com/cfp/p/2012-jasig-sakai>
+https://www.concentra-cms.com/cfp/p/2012-jasig-sakai
+Share your successes at the inaugural Jasig-Sakai conference!
+
+Time is running out!  <https://www.concentra-cms.com/cfp/p/2012-jasig-sakai>
+Please submit your proposal so we can learn from you at the
+<http://www.jasig.org/jasig-sakai-conference-2012> 2012 Jasig-Sakai annual
+conference in Atlanta, GA this June 10-15. The conference is an exciting
+opportunity to collaborate with your peers in higher education. What makes
+the conference so compelling is YOU - your success stories and your amazing
+work. You may submit a track presentation, tech demo, or birds of a feather
+discussion.  We'd love to hear about:
+
+.         Advances in teaching, learning, and research with technology
+
+.         Identity and access management
+
+.         New developments and features for products like uPortal, Sakai
+CLE/OAE, CAS, OSP, Bedework, and others
+
+.         Exciting and innovative implementations of and integrations with
+Jasig or Sakai software
+
+.         Information security
+
+.         Learning analytics
+
+.         Advocacy and awareness of open-source solutions (The 2-3-98
+Project)
+
+.         and more!
+
+Do you want to learn about something specific this year?
+<http://bit.ly/jasigsakai-survey> Submit topic ideas! Your suggestions will
+help presenters identify topics and help the program committee evaluate
+proposals. See the  <http://bit.ly/jasigsakai-results> survey results so
+far.
+
+The annual conference is a global networking point for developers, faculty,
+administrators, advocates, support specialists, and others in the
+open-source community. Join us in growing community and growing
+possibilities!
+
+Your voice matters! Deadline is March 18, 2012
+ <https://www.concentra-cms.com/cfp/p/2012-jasig-sakai>
+https://www.concentra-cms.com/cfp/p/2012-jasig-sakai
+We look forward to your proposal!
+
+Sincerely,
+
+Ian Dolphin, Executive Director, Sakai Foundation           Patty Gertz,
+Interim Executive Director, Jasig
+    Description:
+https://wiki.jasig.org/download/attachments/52953402/sakai-logo-100pxwide.jp
+g?version=2&modificationDate=1331039103962
+Description:
+https://wiki.jasig.org/download/attachments/52953402/Jasig-logo-100pxwide.jp
+g?version=1&modificationDate=1330996157635
+
+Links:
+
+.         Conference details:
+<http://www.jasig.org/jasig-sakai-conference-2012>
+http://www.jasig.org/jasig-sakai-conference-2012
+
+.         Submit proposals:
+<https://www.concentra-cms.com/cfp/p/2012-jasig-sakai>
+https://www.concentra-cms.com/cfp/p/2012-jasig-sakai
+
+.         Submit topic ideas:  <http://bit.ly/jasigsakai-survey>
+http://bit.ly/jasigsakai-survey
+
+.         View topic survey results:  <http://bit.ly/jasigsakai-results>
+http://bit.ly/jasigsakai-results
+
+.         Jasig Home:  <http://www.jasig.org/> http://www.jasig.org/
+
+.         Sakai Home:  <http://sakaiproject.org/> http://sakaiproject.org/
+
+.         2-3-98:  <http://www.jasig.org/2-3-98> http://www.jasig.org/2-3-98
+
+.         Bedework:  <http://www.jasig.org/bedework>
+http://www.jasig.org/bedework
+
+.         Central Authentication Service (CAS):  <http://www.jasig.org/cas>
+http://www.jasig.org/cas
+
+.         Sakai Collaboration and Learning Environment (CLE):
+<http://sakaiproject.org/sakai-cle> http://sakaiproject.org/sakai-cle
+
+.         Sakai Open Academic Environment (OAE):
+<http://sakaiproject.org/welcome-sakai-oae>
+http://sakaiproject.org/welcome-sakai-oae
+
+.         Sakai Open-Source Portfolio (OSP):
+<http://sakaiproject.org/eportfolios> http://sakaiproject.org/eportfolios
+
+.         uMobile:  <http://www.jasig.org/umobile>
+http://www.jasig.org/umobile
+
+.         uPortal:  <http://www.jasig.org/uportal>
+http://www.jasig.org/uportal
+
+ 
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120313/3bec6e13/attachment.html>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: image001.gif
+Type: image/gif
+Size: 65 bytes
+Desc: not available
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120313/3bec6e13/attachment.gif>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: image002.png
+Type: image/png
+Size: 174 bytes
+Desc: not available
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120313/3bec6e13/attachment.png>
+
+From obara.justin at gmail.com  Tue Mar 13 14:40:33 2012
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 13 Mar 2012 10:40:33 -0400
+Subject: wiki page for local ajax settings
+Message-ID: <26FCD21D-DDE7-4395-8E39-03BD7A3AABB8@gmail.com>
+
+I had been looking for information on setting up Chrome to run local ajax calls (file to file calls directly on the filesystem), but didn't find anything in the wiki. 
+
+I've created a page for this now.
+http://wiki.fluidproject.org/display/fluid/Browser+settings+to+support+local+Ajax+calls
+
+If there was one already in existence please let me know and we can merge them. Feel free to update the page with any other relevant info.
+
+Thanks
+Justin
+
+From erangamapa at gmail.com  Tue Mar 13 14:49:08 2012
+From: erangamapa at gmail.com (Eranga Mapa)
+Date: Tue, 13 Mar 2012 07:49:08 -0700
+Subject: HTML 5 image editor
+Message-ID: <CA+A7uvonQiFMsf+mMk++rUkShPtbQrBArc_Xq1A7P15PU7D1tg@mail.gmail.com>
+
+Hi Colin,
+I dropped a mail regarding HTML5 image edtior GSoC idea. But still I did
+not get a reply. I have two questions regarding this. Do I need to
+integrate this to a framework or can I develop this as a separate
+component?. How I can contact a mentor for this?.
+
+
+Thank You.
+
+Undergraduate Computer Science and Engineering
+University of Moratuwa
+Student Member IEEE
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120313/abac83cc/attachment.html>
+
+From colinbdclark at gmail.com  Tue Mar 13 17:39:27 2012
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Tue, 13 Mar 2012 13:39:27 -0400
+Subject: wiki page for local ajax settings
+In-Reply-To: <26FCD21D-DDE7-4395-8E39-03BD7A3AABB8@gmail.com>
+References: <26FCD21D-DDE7-4395-8E39-03BD7A3AABB8@gmail.com>
+Message-ID: <6092DA16-882A-455C-828D-031EA028D8A7@gmail.com>
+
+Thanks! 
+
+If anyone finds it helpful, my typical approach these days is to use a local web server to serve up my entire code directory when I need to test anything that uses Ajax. It means I never have to modify my browser's settings in a way that users typically don't. 
+
+MAMP is fine for this, or you can use any of the mini web servers implemented in Python or Node.js.
+
+Colin
+
+On 2012-03-13, at 10:40 AM, Justin Obara wrote:
+
+> I had been looking for information on setting up Chrome to run local ajax calls (file to file calls directly on the filesystem), but didn't find anything in the wiki. 
+> 
+> I've created a page for this now.
+> http://wiki.fluidproject.org/display/fluid/Browser+settings+to+support+local+Ajax+calls
+> 
+> If there was one already in existence please let me know and we can merge them. Feel free to update the page with any other relevant info.
+> 
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+http://fluidproject.org
+
+
+From obara.justin at gmail.com  Tue Mar 13 18:12:56 2012
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 13 Mar 2012 14:12:56 -0400
+Subject: HTML 5 image editor
+In-Reply-To: <CA+A7uvonQiFMsf+mMk++rUkShPtbQrBArc_Xq1A7P15PU7D1tg@mail.gmail.com>
+References: <CA+A7uvonQiFMsf+mMk++rUkShPtbQrBArc_Xq1A7P15PU7D1tg@mail.gmail.com>
+Message-ID: <13B7B02A-D2E4-495D-8B8F-313519681C89@gmail.com>
+
+Hello Eranga,
+
+Sorry I missed your previous e-mail. I'll be mentoring that specific project.
+While this won't necessarily become part of Fluid Infusion, we do expect that you would use Fluid Infusion to build it.
+
+I hope that helps. Let me know if you have any more questions or need more clarification, and please feel free to apply if you are interested.
+
+Thanks
+Justin
+
+On 2012-03-13, at 10:49 AM, Eranga Mapa wrote:
+
+> Hi Colin,
+> I dropped a mail regarding HTML5 image edtior GSoC idea. But still I did not get a reply. I have two questions regarding this. Do I need to integrate this to a framework or can I develop this as a separate component?. How I can contact a mentor for this?.
+> 
+> 
+> Thank You.
+> 
+> Undergraduate Computer Science and Engineering
+> University of Moratuwa
+> Student Member IEEE
+> 
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120313/68a17212/attachment.html>
+
+From cli at ocadu.ca  Tue Mar 13 19:44:31 2012
+From: cli at ocadu.ca (Li, Cindy)
+Date: Tue, 13 Mar 2012 19:44:31 +0000
+Subject: The problems at using UIO fat panel
+Message-ID: <B79D795E-FDEC-4CE7-A8E4-7635CF1DB7BA@ocad.ca>
+
+Hi,
+
+After observing a few pages from OER Commons Green site (http://www.oercommons.org/green) that have the UIO fat panel integrated in, I came up with a list of the cases that UIO has problem dealing with and would mess up the page as a result. Some cases could be resolved with the help of the page css styling change. These cases have a solution stated along. Of course, there are also cases that I don't have a solution yet.
+
+Feel free to comment with your thoughts or suggestions.
+
+--- display fat panel ---
+1. a div with a small css "top" value and absolute position that occupies the area that the fat panel shows up, in which case the fat panel is rendered but not accessible.
+
+Example: The styling of the toolbar section at the top of this page,
+http://www.oercommons.org/courses/addressing-social-inequality-in-chiapas-through-local-healthy-and-clean-foods-an-agroecological-view/view
+blocks the fat panel from showing up.
+
+--- increase "font size" & "line height" ---
+1. <body> tag cannot have pre-defined "font-size" value, otherwise, the initial loading of the page looks having a different-size of the fonts.
+Reason: "1em" is always applied to the <body> at initial loading. The "font-size" at <body> is detected by UIEnhancer as the browser default font size that is used as a base factor at the px-to-em conversion. The ideal solution is to improve UIEnhancer to detect the real browser default font size.
+2. The text is restricted in a fixed-height-bordered box. The text stretches out of the box with larger font size of line height.
+3. The text is defined in a fixed-width-in-px div. Increasing the font size causes the sub-divs not big enough any more to hold their contents. Use em instead.
+
+--- switch "Colors and Contrast" ---
+1. The use of the background images that stay at the same color. Possible solutions:
+* Removed the background images at the display of the high-contrast themes
+* Switch the background images to the properly color tuned 
+
+--- turn on "Table of Contents" ---
+1. Only use <h1>...<h6> on the headers that are meant to be shown in the "table of contents".
+
+--- cases that "Emphasize Links" doesn't work ---
+1. The link is restricted in a fixed-width box and intend to show in one line but the enlarged text causes the link wraps into multiple lines.
+2. A row of links are restricted in a fixed-width box, the width of the enlarged links exceeds the  pre-defined width which results in the row of the links shifts down below the box.
+
+--- cases that "Make inputs larger" doesn't work ---
+1. The button is an image
+2. The button or drop-down menu etc. are button-or-dropdown-looked link or div
+
+
+From komalsnehal1991 at gmail.com  Wed Mar 14 20:07:50 2012
+From: komalsnehal1991 at gmail.com (Komal Sanjeev)
+Date: Thu, 15 Mar 2012 01:37:50 +0530
+Subject: Interested in working with Fluid Infusion for GSoC 2012
+Message-ID: <CADBfqe8wpFw3UXWYWZFk-6uOvFsx7e93ev5ZS8w3K99ZYkngaA@mail.gmail.com>
+
+Hi Everyone,
+
+I am Komal, an undergraduate student from IT-BHU, India. I'm interested in
+working with Fluid Infusion for GSoC 2012. I am particularly interested in
+working on the 'HTML 5 Editor' project. I have seen that a similar
+project(Image Editor) was competed in GSoC 2011. Is this an extension of
+the same?
+Kindly help me about how I should proceed.
+
+Thanks,
+Komal
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120315/0a58f18c/attachment.html>
+
+From obara.justin at gmail.com  Thu Mar 15 13:11:06 2012
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 15 Mar 2012 09:11:06 -0400
+Subject: Interested in working with Fluid Infusion for GSoC 2012
+In-Reply-To: <CADBfqe8wpFw3UXWYWZFk-6uOvFsx7e93ev5ZS8w3K99ZYkngaA@mail.gmail.com>
+References: <CADBfqe8wpFw3UXWYWZFk-6uOvFsx7e93ev5ZS8w3K99ZYkngaA@mail.gmail.com>
+Message-ID: <19B6B3D7-8699-431F-908A-08AE09A93805@gmail.com>
+
+Hi Komal, 
+
+It's very similar to the project last year, but focuses on rotation, skew correction, brightness/contrast, and threshold rather than cropping, resizing, and tagging. Since these are all open source, you are welcome to use last years as a starting point, but feel free to start from fresh as well. At any rate, the code should be factored in such a way that it will be easy to integrate and extend.
+
+Thanks
+Justin
+On 2012-03-14, at 4:07 PM, Komal Sanjeev wrote:
+
+> Hi Everyone, 
+> 
+> I am Komal, an undergraduate student from IT-BHU, India. I'm interested in working with Fluid Infusion for GSoC 2012. I am particularly interested in working on the 'HTML 5 Editor' project. I have seen that a similar project(Image Editor) was competed in GSoC 2011. Is this an extension of the same?  
+> Kindly help me about how I should proceed.
+> 
+> Thanks,
+> Komal
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From michelled33 at gmail.com  Thu Mar 15 18:55:32 2012
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Thu, 15 Mar 2012 14:55:32 -0400
+Subject: UIO in Spanish
+Message-ID: <78EDB2FE-78C6-414A-8A74-C77FDB4D3F5E@gmail.com>
+
+Hi Tona,
+
+Avtar has kindly made a build with my branch that has UIO in Spanish. Please let me know if I missed anything. 
+
+http://build.fluidproject.org/infusion-fluid-4676/src/webapp/demos/uiOptions/html/uiOptions.html
+
+Thanks,
+
+Michelle
+
+
+
+
+
+From tonamonjo at gmail.com  Fri Mar 16 08:53:00 2012
+From: tonamonjo at gmail.com (tona monjo)
+Date: Fri, 16 Mar 2012 09:53:00 +0100
+Subject: UIO in Spanish
+In-Reply-To: <78EDB2FE-78C6-414A-8A74-C77FDB4D3F5E@gmail.com>
+References: <78EDB2FE-78C6-414A-8A74-C77FDB4D3F5E@gmail.com>
+Message-ID: <CALdR=Q0WBVcVhMJVaN481pO5kOWF1oxPkXb0e52_sfnCD4rzxA@mail.gmail.com>
+
+Hi Michelle and Avtar,
+
+This version is great! Just a few things:
+
+   - When we enter to Display Preferences using options at the right, Text
+   Style and Colour&Contrast show "Default" instead of "Predeterminado".
+   - Also, when we enter Display Preferences at the right, the page title
+   is "Opciones de visualizacion" (my fault). Much better if you can replace
+   it by ""Preferencias de visualizaci?n", to make it more consistent with the
+   option label.
+   - In the Comments form, the first field label is "Su correo electr?nico
+   (opcional)(optional)". The "optional" in English should be removed.
+   - In the summary, the first point displays "1." twice.
+
+And that's it! The rest is perfect.
+
+Thanks!
+
+Tona
+
+
+
+
+
+
+
+On Thu, Mar 15, 2012 at 7:55 PM, Michelle D'Souza <michelled33 at gmail.com>wrote:
+
+> Hi Tona,
+>
+> Avtar has kindly made a build with my branch that has UIO in Spanish.
+> Please let me know if I missed anything.
+>
+>
+> http://build.fluidproject.org/infusion-fluid-4676/src/webapp/demos/uiOptions/html/uiOptions.html
+>
+> Thanks,
+>
+> Michelle
+>
+>
+>
+>
+>
+
+
+-- 
+Tona Monjo
+LATENT, User Experience Design
+http://www.latent-design.com
+T (+34) 654 402 387
+Skype: tona.monjo
+Twitter: tona_monjo
+Blog: http://blogs.elpunt.cat/tonamonjo/
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120316/ebd5ffed/attachment.html>
+
+From michelled33 at gmail.com  Fri Mar 16 19:56:41 2012
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Fri, 16 Mar 2012 15:56:41 -0400
+Subject: UIO in Spanish
+In-Reply-To: <CALdR=Q0WBVcVhMJVaN481pO5kOWF1oxPkXb0e52_sfnCD4rzxA@mail.gmail.com>
+References: <78EDB2FE-78C6-414A-8A74-C77FDB4D3F5E@gmail.com>
+ <CALdR=Q0WBVcVhMJVaN481pO5kOWF1oxPkXb0e52_sfnCD4rzxA@mail.gmail.com>
+Message-ID: <01E1F317-5892-4140-8158-F3758763CCFB@gmail.com>
+
+Hi Tona,
+
+Anastasia has made the changes - can you take another look?
+
+Thanks,
+
+Michelle
+
+
+
+
+On 2012-03-16, at 4:53 AM, tona monjo wrote:
+
+> Hi Michelle and Avtar, 
+> 
+> This version is great! Just a few things: 
+> When we enter to Display Preferences using options at the right, Text Style and Colour&Contrast show "Default" instead of "Predeterminado". 
+> Also, when we enter Display Preferences at the right, the page title is "Opciones de visualizacion" (my fault). Much better if you can replace it by ""Preferencias de visualizaci?n", to make it more consistent with the option label.
+> In the Comments form, the first field label is "Su correo electr?nico (opcional)(optional)". The "optional" in English should be removed. 
+> In the summary, the first point displays "1." twice. 
+> And that's it! The rest is perfect. 
+> 
+> Thanks!
+> 
+> Tona
+> 
+> 
+> 
+> 
+> 
+> 
+> 
+> On Thu, Mar 15, 2012 at 7:55 PM, Michelle D'Souza <michelled33 at gmail.com> wrote:
+> Hi Tona,
+> 
+> Avtar has kindly made a build with my branch that has UIO in Spanish. Please let me know if I missed anything.
+> 
+> http://build.fluidproject.org/infusion-fluid-4676/src/webapp/demos/uiOptions/html/uiOptions.html
+> 
+> Thanks,
+> 
+> Michelle
+> 
+> 
+> 
+> 
+> 
+> 
+> 
+> -- 
+> Tona Monjo
+> LATENT, User Experience Design
+> http://www.latent-design.com
+> T (+34) 654 402 387
+> Skype: tona.monjo
+> Twitter: tona_monjo
+> Blog: http://blogs.elpunt.cat/tonamonjo/
+> 
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120316/cf7df940/attachment.html>
+
+From erangamapa at gmail.com  Sat Mar 17 14:00:10 2012
+From: erangamapa at gmail.com (Eranga Mapa)
+Date: Sat, 17 Mar 2012 07:00:10 -0700
+Subject: How do I get InfusionAll.js?
+Message-ID: <CA+A7uvoxwpjc30cNa9K7w0togqXGdh8RES1uD129HQqunfJ7bg@mail.gmail.com>
+
+Hi,
+I am trying to follow Fluid Infusion tutorial to create Infusion
+components. I downloaded Fluid Infusion 1.4 from Github. But I couldn't
+find InfusionAll.js there. Where can I find it???.
+
+-- 
+
+Undergraduate Computer Science and Engineering
+University of Moratuwa
+Student Member IEEE
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120317/e2dd2ff3/attachment.html>
+
+From colinbdclark at gmail.com  Sat Mar 17 18:10:30 2012
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Sat, 17 Mar 2012 14:10:30 -0400
+Subject: How do I get InfusionAll.js?
+In-Reply-To: <CA+A7uvoxwpjc30cNa9K7w0togqXGdh8RES1uD129HQqunfJ7bg@mail.gmail.com>
+References: <CA+A7uvoxwpjc30cNa9K7w0togqXGdh8RES1uD129HQqunfJ7bg@mail.gmail.com>
+Message-ID: <A5D6E8E8-9D7A-4E90-AEBA-1FE148CA67AF@gmail.com>
+
+Hi Eranga,
+
+You can use the Infusion Builder website to create a custom build of Infusion:
+
+http://builder.fluidproject.org/
+
+Or you can build it yourself using Ant:
+
+http://wiki.fluidproject.org/display/fluid/Custom+Infusion+Builds+With+Ant
+
+Hope this helps,
+
+Colin
+
+On 2012-03-17, at 10:00 AM, Eranga Mapa wrote:
+
+> Hi,
+> I am trying to follow Fluid Infusion tutorial to create Infusion components. I downloaded Fluid Infusion 1.4 from Github. But I couldn't find InfusionAll.js there. Where can I find it???.  
+> 
+> -- 
+> 
+> Undergraduate Computer Science and Engineering
+> University of Moratuwa
+> Student Member IEEE
+> 
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+http://fluidproject.org
+
+
+From tonamonjo at gmail.com  Sat Mar 17 21:54:37 2012
+From: tonamonjo at gmail.com (tonamonjo)
+Date: Sat, 17 Mar 2012 22:54:37 +0100
+Subject: UIO in Spanish
+In-Reply-To: <01E1F317-5892-4140-8158-F3758763CCFB@gmail.com>
+References: <78EDB2FE-78C6-414A-8A74-C77FDB4D3F5E@gmail.com>
+ <CALdR=Q0WBVcVhMJVaN481pO5kOWF1oxPkXb0e52_sfnCD4rzxA@mail.gmail.com>
+ <01E1F317-5892-4140-8158-F3758763CCFB@gmail.com>
+Message-ID: <07BAE03F-E896-4A51-A334-527E594533AF@gmail.com>
+
+Nothing to change. It's all perfect!
+
+Thanks,
+
+Tona
+
+El 16/03/2012, a las 20:56, Michelle D'Souza <michelled33 at gmail.com> escribi?:
+
+> Hi Tona,
+> 
+> Anastasia has made the changes - can you take another look?
+> 
+> Thanks,
+> 
+> Michelle
+> 
+> 
+> 
+> 
+> On 2012-03-16, at 4:53 AM, tona monjo wrote:
+> 
+>> Hi Michelle and Avtar, 
+>> 
+>> This version is great! Just a few things: 
+>> When we enter to Display Preferences using options at the right, Text Style and Colour&Contrast show "Default" instead of "Predeterminado". 
+>> Also, when we enter Display Preferences at the right, the page title is "Opciones de visualizacion" (my fault). Much better if you can replace it by ""Preferencias de visualizaci?n", to make it more consistent with the option label.
+>> In the Comments form, the first field label is "Su correo electr?nico (opcional)(optional)". The "optional" in English should be removed. 
+>> In the summary, the first point displays "1." twice. 
+>> And that's it! The rest is perfect. 
+>> 
+>> Thanks!
+>> 
+>> Tona
+>> 
+>> 
+>> 
+>> 
+>> 
+>> 
+>> 
+>> On Thu, Mar 15, 2012 at 7:55 PM, Michelle D'Souza <michelled33 at gmail.com> wrote:
+>> Hi Tona,
+>> 
+>> Avtar has kindly made a build with my branch that has UIO in Spanish. Please let me know if I missed anything.
+>> 
+>> http://build.fluidproject.org/infusion-fluid-4676/src/webapp/demos/uiOptions/html/uiOptions.html
+>> 
+>> Thanks,
+>> 
+>> Michelle
+>> 
+>> 
+>> 
+>> 
+>> 
+>> 
+>> 
+>> -- 
+>> Tona Monjo
+>> LATENT, User Experience Design
+>> http://www.latent-design.com
+>> T (+34) 654 402 387
+>> Skype: tona.monjo
+>> Twitter: tona_monjo
+>> Blog: http://blogs.elpunt.cat/tonamonjo/
+>> 
+> 
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120317/9b981b53/attachment.html>
+
+From anovak at ocadu.ca  Mon Mar 19 18:27:13 2012
+From: anovak at ocadu.ca (Novak, Alexey)
+Date: Mon, 19 Mar 2012 18:27:13 +0000
+Subject: the board for authoring tool
+Message-ID: <7CFBCAFB-042E-4C12-80E8-15BB0CBFA993@ocadu.ca>
+
+A non-text attachment was scrubbed...
+Name: IMG_20120319_140515.jpg
+Type: image/jpg
+Size: 1198399 bytes
+Desc: IMG_20120319_140515.jpg
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120319/92d7df1d/attachment-0001.jpg>
+
+From colinbdclark at gmail.com  Mon Mar 19 18:45:28 2012
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Mon, 19 Mar 2012 14:45:28 -0400
+Subject: the board for authoring tool
+In-Reply-To: <7CFBCAFB-042E-4C12-80E8-15BB0CBFA993@ocadu.ca>
+References: <7CFBCAFB-042E-4C12-80E8-15BB0CBFA993@ocadu.ca>
+Message-ID: <C09F7B8F-73B7-4567-83D1-D1445EFAC8E9@gmail.com>
+
+Hey all,
+
+For context, this is a photograph of a whiteboard session Alex and Michelle had today to plan out three weeks worth of work to integrate the Learner Options and Video Player components into the nascent OER Commons authoring tool project.
+
+The wireframes are here:
+
+http://wiki.fluidproject.org/display/fluid/OER+Commons+authoring+tool+high+fidelity+mockups+%28February%29
+
+The photograph shows the main tasks we're planning to do:
+
+ * A Simple Accessibility UX Walkthrough
+ * Integrate Learner Options into the authoring tool and make it slick
+ * Integrate the Video Player and make some Infusion framework tweaks
+ * Make other UX improvements to the authoring tool as needed
+
+Their plan is to break this up into three iterations, each one week in duration.
+
+Colin
+
+On 2012-03-19, at 2:27 PM, Novak, Alexey wrote:
+
+> <IMG_20120319_140515.jpg>_______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+http://fluidproject.org
+
+
+From acheetham at ocadu.ca  Mon Mar 19 21:17:30 2012
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Mon, 19 Mar 2012 21:17:30 +0000
+Subject: Accessibility review of authoring tool
+Message-ID: <FDCF7A49-B209-49F2-8498-8AFC46976911@ocadu.ca>
+
+
+The OER Commons staging site is having some problems with the 'view' mode for the authored content right now, so I'm not yet able to evaluate the accessibility of the output of the authoring tool. In the meantime, I've started a wiki page with my findings so far for the accessibility of the authoring interface itself:
+
+	http://wiki.fluidproject.org/display/fluid/Accessibility+Review+of+Authoring+Tool
+
+Please let me know if any of it doesn't make sense, or if there's anything in particular you'd like me to investigate.
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: signature.asc
+Type: application/pgp-signature
+Size: 495 bytes
+Desc: Message signed with OpenPGP using GPGMail
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120319/79f5fe42/attachment.pgp>
+
+From aashrayarora at gmail.com  Tue Mar 20 09:21:36 2012
+From: aashrayarora at gmail.com (Aashray Arora)
+Date: Tue, 20 Mar 2012 14:51:36 +0530
+Subject: GSoC Project Idea - Fluid
+In-Reply-To: <CAB31+BHbQ5ShkJvj5jbrj4DKdbScvdavGdK1=t85Y=tWFNhfUA@mail.gmail.com>
+References: <CAB31+BHbQ5ShkJvj5jbrj4DKdbScvdavGdK1=t85Y=tWFNhfUA@mail.gmail.com>
+Message-ID: <CAB31+BEycWshX7rdCBbF2a2J3Jcn=4RHqe=ao_7fRh9BwnsnSA@mail.gmail.com>
+
+Greetings,
+
+I am Aashray Arora, a final year Computer Science & Engineering student at
+PES Institute of Technology Bangalore, India.
+I found one of the Fluid Project Ideas very interesting and would love to
+work on it as a part of the Google Summer of Code program.
+
+The idea is the HTML 5 Image editor.
+I am huge enthusiast when it comes to Web Technologies, I have been working
+as a freelancer and implementing my own ideas in Web technologies for over
+4 years now.
+
+I have been working JavaScript, Jquery(and other JS libraries), CSS 3.0 ,
+etc when it comes to front end. I have also worked on PHP,JSP (Java),
+Python,etc for the back end.
+
+After reading the project description provided at
+http://wiki.atutor.ca/display/atutorwiki/Google+Summer+of+Code+2012, I
+found a idea very appealing as it is in the domain i work the most in,
+HTML5 is the emerging future of the web. Also, the project has immense
+scope for creatively and would sure help me learn more as well.
+
+I had a doubt regarding one of the specifications provided, i.e "The
+component should be able to export the settings in an easily consumable
+format (e.g. JSON <http://www.json.org/>)" . Although i have worked on
+data-interchange through JSON, i did not quite catch which "settings" are
+being spoken about here. If you could clarify this for me i would be able
+to have a better understanding of what is to be done.
+
+I sincerely hope that you still have open-positions for this project. Could
+you please guide me on any steps that i could take to familiarize myself
+with Fluid Infusion and also if i could do any demo-tasks first which could
+help you judge my potential.
+
+Any guidance and help before i actually submit my proposal would be
+appreciated.
+Thanks in advance.
+
+-- 
+Best Regards
+*Aashray Arora* <http://about.me/aashray>
+E-mail : aashrayarora at gmail.com <aashrayarora at gmail.com>
+Website : http://about.me/aashray <http://about.me/aashray>
+
+<http://in.linkedin.com/pub/aashray-arora/36/596/8a8>
+<http://www.facebook.com/aashray>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120320/cfd37b05/attachment.html>
+
+From acheetham at ocadu.ca  Tue Mar 20 15:25:20 2012
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Tue, 20 Mar 2012 15:25:20 +0000
+Subject: Accessibility review of output of authoring tool
+In-Reply-To: <FDCF7A49-B209-49F2-8498-8AFC46976911@ocadu.ca>
+References: <FDCF7A49-B209-49F2-8498-8AFC46976911@ocadu.ca>
+Message-ID: <A19D3833-C2B1-4967-973D-CAB7B6FD31E9@ocadu.ca>
+
+
+The Preview mode of the Authoring Tool is working now, so I've added review comments about the Preview to the wiki page:
+
+    http://wiki.fluidproject.org/display/fluid/Accessibility+Review+of+Authoring+Tool
+
+Many of the points are just things I noted, not necessarily accessibility issues. We should probably review the points to clarify whether or not they are problems to be addressed.
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: signature.asc
+Type: application/pgp-signature
+Size: 495 bytes
+Desc: Message signed with OpenPGP using GPGMail
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120320/0754c6d7/attachment.pgp>
+
+From ed at jasig.org  Tue Mar 20 17:26:24 2012
+From: ed at jasig.org (Patty Gertz)
+Date: Tue, 20 Mar 2012 13:26:24 -0400
+Subject: DEADLINE EXTENDED! Submit your proposal for the 2012 Jasig-Sakai
+ Conference by Fri, March 23
+Message-ID: <038d01cd06be$93af1410$bb0d3c30$@jasig.org>
+
+Deadline Extended!
+2012 JASIG-Sakai Conference Call for Proposals
+ <https://www.concentra-cms.com/cfp/p/2012-jasig-sakai>
+https://www.concentra-cms.com/cfp/p/2012-jasig-sakai
+
+Thank you to everyone who submitted a proposal for the Jasig-Sakai
+Conference in Atlanta June 10-15.  We received many great proposals.  We
+also received many requests for more time.  So, by popular demand and to
+ensure a good balance of presentations, we are extending the deadline until
+Friday, March 23. While open to all tracks, the program committee encourages
+you to consider the following areas:
+
+.         Awareness and Advocacy
+
+.         Getting Started
+
+.         Leadership and Future Directions
+
+We want to hear your new ideas, see your great work, and learn from your
+successes.  What are you waiting for?  Get your proposal in!
+
+Submit by Friday, March 23
+ <https://www.concentra-cms.com/cfp/p/2012-jasig-sakai>
+https://www.concentra-cms.com/cfp/p/2012-jasig-sakai
+
+ 
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120320/f5e1c52d/attachment.html>
+
+From mnotess at iu.edu  Tue Mar 20 21:02:47 2012
+From: mnotess at iu.edu (Notess, Mark H)
+Date: Tue, 20 Mar 2012 21:02:47 +0000
+Subject: Video players
+Message-ID: <9E5C80D292944046AD5B3BBB30269BA73D50B8A8@IU-MSSG-MBX105.ads.iu.edu>
+
+Greetings, Fluid folks.
+
+At Indiana University we have a new project we are working on with Northwestern University and some other institutions, called Variations on Video (http://www.variationsonvideo.org). The project focuses on the management and delivery of library and archival video holdings for pedagogical & research purposes. One of the early decisions we need to make is which player to base our work on. We would like to learn more about the Fluid video player, its relation to the Opencast Matterhorn Engage player (if any), and whether your video player might serve as a basis for what we need to build. I'm thinking of arranging a call between our project, Opencast Matterhorn (who are partners on our project), and people from Fluid, if anyone is interested.
+
+Thoughts?
+
+Thanks,
+
+Mark
+--
+Mark Notess
+Manager, Teaching & Learning Systems Development
+Library Technologies and Digital Libraries
+IU Bloomington Libraries / University Information Technology Services
+Indiana University
+Bloomington, Indiana 47405
+812.856.0494 (w)
+mn<applewebdata://5707FB51-301B-4060-9C68-E3B0B5E8B08A/mnotess at indiana.edu>otess at iu.edu
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120320/2b62b6cf/attachment.html>
+
+From jessmitchell at gmail.com  Wed Mar 21 14:35:21 2012
+From: jessmitchell at gmail.com (Jess Mitchell)
+Date: Wed, 21 Mar 2012 10:35:21 -0400
+Subject: Video players
+In-Reply-To: <9E5C80D292944046AD5B3BBB30269BA73D50B8A8@IU-MSSG-MBX105.ads.iu.edu>
+References: <9E5C80D292944046AD5B3BBB30269BA73D50B8A8@IU-MSSG-MBX105.ads.iu.edu>
+Message-ID: <A7A347A0-CA4E-4FA2-9DFF-BA85DE486541@gmail.com>
+
+Mark,
+
+This sounds like a great idea -- at the very least we all need to chat to get on the same page. We'd love to sync up and support your work.
+
+Let us know when a meeting would work for you and we'll get ourselves assembled as well.
+
+Best,
+Jess
+
+~~~~~~~~~~~~~~~~~~~~~~
+Jess Mitchell
+Ann Arbor, MI USA (GMT - 5:00)
+Senior Manager, Research & Development
+jess at jessmitchell.com
+/ c / 919.599.5378
+jabber: jessmitchell at gmail.com
+skype: jesshmitchell
+http://idrc.ocad.ca/
+http://inclusivedesign.ca/
+http://fluidproject.org
+~~~~~~~~~~~~~~~~~~~~~~
+
+On Mar 20, 2012, at 5:02 PM, Notess, Mark H wrote:
+
+> Greetings, Fluid folks.
+> 
+> At Indiana University we have a new project we are working on with Northwestern University and some other institutions, called Variations on Video (http://www.variationsonvideo.org). The project focuses on the management and delivery of library and archival video holdings for pedagogical & research purposes. One of the early decisions we need to make is which player to base our work on. We would like to learn more about the Fluid video player, its relation to the Opencast Matterhorn Engage player (if any), and whether your video player might serve as a basis for what we need to build. I'm thinking of arranging a call between our project, Opencast Matterhorn (who are partners on our project), and people from Fluid, if anyone is interested.
+> 
+> Thoughts?
+> 
+> Thanks,
+> 
+> Mark
+> -- 
+> Mark Notess
+> Manager, Teaching & Learning Systems Development
+> Library Technologies and Digital Libraries
+> IU Bloomington Libraries / University Information Technology Services
+> Indiana University
+> Bloomington, Indiana 47405
+> 812.856.0494 (w)
+> mnotess at iu.edu
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+
+
+From arunscaria91 at gmail.com  Thu Mar 22 14:44:22 2012
+From: arunscaria91 at gmail.com (arun scaria)
+Date: Thu, 22 Mar 2012 20:14:22 +0530
+Subject: GSOC-Idea Discussion - Google Apps Module for ATutor
+Message-ID: <CAJe7QscgE9GHOivm39CJdS4qW9vFvf6p6gAmYyJC7a3EdKL3fw@mail.gmail.com>
+
+Hi there,
+
+I'm Arun Scaria from India, final year Computer science and engineering
+student at Model engineering college. Last yea,r I successfully completed
+my GSOC project under Fedora( SUDO support for SSSD). This year I would
+like to do aomething challenging and productive.
+ While searching for ideas and organisations of my taste, I found Inclusive
+Design Institute's ideas page. I liked the project ' Google Apps Module for
+ATutor'. I think this idea can make the ATutor software, a most wanted
+learning software as the Google based services are extensively used among
+students and teachers. I hope this module is a striving need for the
+ATutor, because the Google products like Google docs, calender, YouTube etc
+can be used effectively in the process of learning. The students and
+teachers can make their course management process easy, if they can
+directly import their Google based documents to ATutor.  Also, I think this
+is a golden opportunity for me to work on challenging web based projects.
+
+I have fair background of PHP and good understanding of google services and
+various APIs. Last few days, I was reading the ATutor module developer. And
+I'm ready to submit a sample module if that is acceptable as a proof of my
+skills. Last year my senior, Mr. Anrup Ravindran did his GSOC project
+'ATutor Calendar Module' under your guidance. I hope he can help me in the
+process of learning Atutor module development. I read the module
+development guide at http://help.atutor.ca/developer/modules.html. And I
+started work on my module to show some sample demos before the actual
+project. Before submitting the patch. I would like to introduce myself.
+That is why I made this email.
+
+I have developed and administered a few websites for my college activities.
+Feel free to check those sites.
+  (i). http://www.excelmec.org/excel2011
+ (ii). http://www.technoprenuer.in
+(iii). http://excel2k11bash.appspot.com
+
+I would like to attach the list of projects and skills I have worked on.
+
+ I. Technical Skills: C/C++, Java, Shell Scripting, XHTML/ CSS, SQL, PHP,
+JavaScript, Python, Assembly Programming- Intel 8085/ 8086.
+
+II. Projects:
+
+           (i). SUDO support in SSSD: GSOC 2011 project for Fedora.
+                *)Implementation of a sudo plugin that can connect to
+System Security Services Daemon( SSSD) to provide cached access to sudo
+information stored in the sudo LDAP schema.
+                *)Platform: Fedora 15( Love lock).
+                *)Tools:  Sudo v1.8. 2, OpenLDAP, DBus C Low level API,
+Samba project Libraries( libtalloc, libtdb, libldb and libtevent), Ding-
+lib, FreeIPA project libraries, Build Tools.
+                *)Languages: C( Linux).
+                *)Link: https://github.com/arunscaria91/sssd
+
+            (ii). Slash Bin Slash Bash Web application : W eb app for Excel
+2011
+                *)Development of web application to conduct national level
+online Linux Shell Scripting contest with automatic event timing and
+scheduling with two online rounds.
+                *)Tools: Google App Engine (GAE).
+                *)Languages: Python, HTML/CSS, Java Script.
+                *)Link: http://excel2k11bash.appspot.com
+
+
+            (iii). PMTool: Project Monitor tool: Internship project at
+ Arbitron Technologies. Duration: 2 Months.
+                *)Implementation of a web application that monitors/ tracks
+the project related tasks and milestones of software development cycle at
+Arbitron Technologies.
+                *)Tools: Eclipse IDE, Struts 2, JBoss v7.0.
+                *)Languages: Java EE, HTML/CSS, Java Script, jQuery.
+
+
+            (iv). DRONA: Army Firing Training Manager. 6th Semester Mini
+Project for Indian Armed Forces.
+                *)Co- ordinates all activities in the Firing training
+program from ammunition allotment, candidate selection to database
+management and analyses the result to produce graphical analysis report.
+                *)Platform: Google Android 1.6( Donut).
+                *)Tools: SQLite v3, Eclipse IDE, Android SDK r08, Open GL
+ES 1.0.
+                *)Languages: JAVA, XML.
+
+
+
+         I am looking forward to your reply. I'm really happy discuss more
+about the project.
+
+  Warm regards,
+
+ARUN SCARIA
+
+-- 
+
+*Arun Scaria** | *arunscaria91 at gmail.com |
+arunscaria at acm.org<arunscaria91 at gmail.com>
+ | +91-808952852
+Chairman    |  MEC Association of Computer Students (MACS),
+Junior Under Graduate | Computer Science and Engineering (2008-2012),
+Govt. Model Engineering College,
+Cochin-21,
+India.
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120322/938ee80d/attachment.html>
+
+From greggay at rogers.com  Thu Mar 22 15:12:55 2012
+From: greggay at rogers.com (Greg Gay)
+Date: Thu, 22 Mar 2012 11:12:55 -0400
+Subject: GSOC-Idea Discussion - Google Apps Module for ATutor
+In-Reply-To: <CAJe7QscgE9GHOivm39CJdS4qW9vFvf6p6gAmYyJC7a3EdKL3fw@mail.gmail.com>
+References: <CAJe7QscgE9GHOivm39CJdS4qW9vFvf6p6gAmYyJC7a3EdKL3fw@mail.gmail.com>
+Message-ID: <4F6B4177.1080403@rogers.com>
+
+Hi Arun
+You can gather the experience you've listed and add it to your resume' 
+and submit that along with your project proposal. The best place to 
+discuss ATutor related ideas is in the #atutor chat channel at 
+irc://irc.oftc.net. We will be accepting proposals starting next week 
+(March 26), during the student application period. We will provide 
+feedback on a single draft of your proposal, so you will want to have it 
+as well developed as possible before sending it to us for comments.
+
+greg
+
+On 12-03-22 10:44 AM, arun scaria wrote:
+> Hi there,
+>
+> I'm Arun Scaria from India, final year Computer science and 
+> engineering student at Model engineering college. Last yea,r I 
+> successfully completed my GSOC project under Fedora( SUDO support for 
+> SSSD). This year I would like to do aomething challenging and productive.
+> While searching for ideas and organisations of my taste, I found 
+> Inclusive Design Institute's ideas page. I liked the project ' Google 
+> Apps Module for ATutor'. I think this idea can make the ATutor 
+> software, a most wanted learning software as the Google based services 
+> are extensively used among students and teachers. I hope this module 
+> is a striving need for the ATutor, because the Google products like 
+> Google docs, calender, YouTube etc can be used effectively in the 
+> process of learning. The students and teachers can make their course 
+> management process easy, if they can directly import their Google 
+> based documents to ATutor.  Also, I think this is a golden opportunity 
+> for me to work on challenging web based projects.
+>
+> I have fair background of PHP and good understanding of google 
+> services and various APIs. Last few days, I was reading the ATutor 
+> module developer. And I'm ready to submit a sample module if that is 
+> acceptable as a proof of my skills. Last year my senior, Mr. Anrup 
+> Ravindran did his GSOC project 'ATutor Calendar Module' under your 
+> guidance. I hope he can help me in the process of learning Atutor 
+> module development. I read the module development guide at 
+> http://help.atutor.ca/developer/modules.html. And I started work on my 
+> module to show some sample demos before the actual project. Before 
+> submitting the patch. I would like to introduce myself. That is why I 
+> made this email.
+>
+> I have developed and administered a few websites for my college 
+> activities. Feel free to check those sites.
+>  (i). http://www.excelmec.org/excel2011
+> (ii). http://www.technoprenuer.in
+> (iii). http://excel2k11bash.appspot.com
+>
+> I would like to attach the list of projects and skills I have worked on.
+>
+> I. Technical Skills: C/C++, Java, Shell Scripting, XHTML/ CSS, SQL, 
+> PHP, JavaScript, Python, Assembly Programming- Intel 8085/ 8086.
+>
+> II. Projects:
+>
+>            (i). SUDO support in SSSD: GSOC 2011 project for Fedora.
+>                 *)Implementation of a sudo plugin that can connect to 
+> System Security Services Daemon( SSSD) to provide cached access to 
+> sudo information stored in the sudo LDAP schema.
+>                 *)Platform: Fedora 15( Love lock).
+>                 *)Tools:  Sudo v1.8. 2, OpenLDAP, DBus C Low level 
+> API, Samba project Libraries( libtalloc, libtdb, libldb and 
+> libtevent), Ding- lib, FreeIPA project libraries, Build Tools.
+>                 *)Languages: C( Linux).
+>                 *)Link: https://github.com/arunscaria91/sssd
+>             (ii). Slash Bin Slash Bash Web application : W eb app for 
+> Excel 2011
+>                 *)Development of web application to conduct national 
+> level online Linux Shell Scripting contest with automatic event timing 
+> and scheduling with two online rounds.
+>                 *)Tools: Google App Engine (GAE).
+>                 *)Languages: Python, HTML/CSS, Java Script.
+>                 *)Link: http://excel2k11bash.appspot.com
+>
+>
+>             (iii). PMTool: Project Monitor tool: Internship project at 
+>  Arbitron Technologies. Duration: 2 Months.
+>                 *)Implementation of a web application that monitors/ 
+> tracks the project related tasks and milestones of software 
+> development cycle at Arbitron Technologies.
+>                 *)Tools: Eclipse IDE, Struts 2, JBoss v7.0.
+>                 *)Languages: Java EE, HTML/CSS, Java Script, jQuery.
+>
+>
+>             (iv). DRONA: Army Firing Training Manager. 6th Semester 
+> Mini Project for Indian Armed Forces.
+>                 *)Co- ordinates all activities in the Firing training 
+> program from ammunition allotment, candidate selection to database 
+> management and analyses the result to produce graphical analysis report.
+>                 *)Platform: Google Android 1.6( Donut).
+>                 *)Tools: SQLite v3, Eclipse IDE, Android SDK r08, Open 
+> GL ES 1.0.
+>                 *)Languages: JAVA, XML.
+>
+>
+>
+>          I am looking forward to your reply. I'm really happy discuss 
+> more about the project.
+>
+>   Warm regards,
+>
+> ARUN SCARIA
+>
+> -- 
+>
+> *Arun Scaria**| *arunscaria91 at gmail.com 
+> <mailto:arunscaria91 at gmail.com> | arunscaria at acm.org 
+> <mailto:arunscaria91 at gmail.com> | +91-808952852
+> Chairman    |  MEC Association of Computer Students (MACS),
+> Junior Under Graduate | Computer Science and Engineering (2008-2012),
+> Govt. Model Engineering College,
+> Cochin-21,
+> India.
+>
+
+-- 
+Greg Gay
+Project Manager
+Inclusive Design Research Centre
+OCAD University
+416 977-6000 #3956
+
+
+From mnotess at iu.edu  Mon Mar 26 20:33:46 2012
+From: mnotess at iu.edu (Notess, Mark H)
+Date: Mon, 26 Mar 2012 20:33:46 +0000
+Subject: Variations on Video call: video players - Friday 30 March
+Message-ID: <9E5C80D292944046AD5B3BBB30269BA73D50FEC5@IU-MSSG-MBX105.ads.iu.edu>
+
+Based on the Doodle poll, I've scheduled the call to discuss video player options and requirements for Friday, March 30th, at 11am EDT (15:00 UTC).
+
+For the meeting, we will use Adobe Connect at:
+
+http://connect.iu.edu/vov<http://connect.iu.edu>
+
+Login as a guest, supplying your name and affiliation. Try it out ahead of time and make sure you have the current Flash plugin for your browser. If you plan to demo something via Adobe Connect, you should also install the Adobe Connect Add-In. You can test your setup and get further information here:
+
+http://connect.iu.edu/common/help/en/support/meeting_test.htm
+
+I've also set up a conference bridge line if you'd prefer to use that for audio.
+
+Phone Number:               (812) 856-3600
+PIN:                       001824#
+
+If you use audio via Adobe Connect, test out your audio setup ahead of time, and plan to use headphones & keep the microphone muted when not in use.
+
+If you would like to demo anything in the meeting, please let me know so I can put it on the agenda. Meanwhile, here is the page with our project's requirements and our brief comparative analysis of various players.
+
+https://wiki.dlib.indiana.edu/display/VarVideo/Video+players
+
+Best,
+
+Mark
+--
+Mark Notess
+Manager, Teaching & Learning Systems Development
+Library Technologies and Digital Libraries
+IU Bloomington Libraries / University Information Technology Services
+Indiana University
+Bloomington, Indiana 47405
+812.856.0494 (w)
+mnotess at iu.edu<mailto:mnotess at iu.edu>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120326/ad23f334/attachment.html>
+
+From antranig.basman at colorado.edu  Tue Mar 27 08:52:11 2012
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Tue, 27 Mar 2012 02:52:11 -0600
+Subject: Trial implementation of fix for FLUID-4681
+Message-ID: <4F717FBB.70401@colorado.edu>
+
+A user report in #fluid-work today revealed a problem with our rich text integration with more recent 
+versions of TinyMCE than the one in our framework demo and implementation. The current version is 3.4.8 
+(actually now 3.4.9), as opposed to the 3.2.3.1 which we last tested with. Since then, a serious problem has 
+arisen which makes the integration unusable on the current FireFox (12) - the first time editing is 
+triggered by any means, the component will immediately finish the edit operation and fold up. The issue 
+doesn't seem to appear on other browsers.
+
+Detailed description at http://issues.fluidproject.org/browse/FLUID-4681
+
+I've issued an interim pull request which shows the issue resolved but it is not yet a serious request for a 
+pull - see https://github.com/fluid-project/infusion/pull/215
+
+In particular, before this can be pulled back in, we need to
+i) Strip back out the version of TinyMCE I have committed for testing, and put it up into our CDN with the 
+others,
+ii) Get design input on whether the inconsistency of the behaviour of this component with the simple 
+InlineEdit (that it cancels an edit on blur, rather than committing it) is really correct, and also what the 
+correct behaviour should be on receiving a focus outside the component other than on click
+iii) Determine whether the new "facade API" for deadMansBlur is really reasonable given its "stateful model" 
+for its lifetime using the "reArm", "proceed" etc. methods which were not used by the previous stateless 
+system which did not defer to globalDismissal.
+
+In the meantime, Nick should be able to make a build from it and use it for interim work. Testing showed 
+that the issue is purely caused by the difference in TinyMCE version, the version of jQuery is unimportant.
+
+Cheers,
+A
+
+NB - since our last testing, there has been a further regression in the component in that our "HTML 
+canonicaliser" no longer functions correctly for the current rich text components and browser combinations. 
+Both the integrations fail to correctly round-trip markup, which means that on triggering an edit and making 
+no changes, the "Undo" state incorrectly becomes set.
+
+From saket.theprince at gmail.com  Tue Mar 27 16:47:26 2012
+From: saket.theprince at gmail.com (saket kumar)
+Date: Tue, 27 Mar 2012 09:47:26 -0700
+Subject: HTML 5 image editor
+In-Reply-To: <CADnFNdfG5e=i65+1xRTeUdfpcQhn2SEasNMqz0DMxpwbnVdkPA@mail.gmail.com>
+References: <CADnFNdfG5e=i65+1xRTeUdfpcQhn2SEasNMqz0DMxpwbnVdkPA@mail.gmail.com>
+Message-ID: <CADnFNdeb8nWt-LZ+76jzRhAi1ELaa6qQ1nv3t013raVcLVsbbA@mail.gmail.com>
+
+sir
+
+I gone through your project ideas, and found html 5 image editor as a
+relevant content for me.
+through this mail i wanted to know more about this fluid project.
+How to suggest idea and demonstrate it.
+
+thank you
+
+your's sincerely
+saket kumar
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120327/5f623c3a/attachment.html>
+
+From obara.justin at gmail.com  Tue Mar 27 16:58:00 2012
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 27 Mar 2012 12:58:00 -0400
+Subject: HTML 5 image editor
+In-Reply-To: <CADnFNdeb8nWt-LZ+76jzRhAi1ELaa6qQ1nv3t013raVcLVsbbA@mail.gmail.com>
+References: <CADnFNdfG5e=i65+1xRTeUdfpcQhn2SEasNMqz0DMxpwbnVdkPA@mail.gmail.com>
+ <CADnFNdeb8nWt-LZ+76jzRhAi1ELaa6qQ1nv3t013raVcLVsbbA@mail.gmail.com>
+Message-ID: <1722D048-4E20-4EB5-B4F2-20856A4149B7@gmail.com>
+
+Hello Saket,
+
+I'll be the mentor for this project, and Jon (who is cc'd) will also be advising. You can talk to us here or in our irc channel.
+http://wiki.fluidproject.org/display/fluid/IRC+Channel
+
+It would be great to see some of your past work and/or a demo built around a feature(s) of the project.
+
+Let me know if you have any more questions.
+
+Thanks
+Justin
+
+On 2012-03-27, at 12:47 PM, saket kumar wrote:
+
+> 
+> sir 
+> 
+> I gone through your project ideas, and found html 5 image editor as a relevant content for me.
+> through this mail i wanted to know more about this fluid project.
+> How to suggest idea and demonstrate it.
+> 
+> thank you
+> 
+> your's sincerely 
+> saket kumar
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120327/edd74779/attachment.html>
+
+From antranig.basman at colorado.edu  Wed Mar 28 10:17:48 2012
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Wed, 28 Mar 2012 04:17:48 -0600
+Subject: [infusion] FLUID-4681: Trial version of improved "dead man's
+ blur"  (#215)
+In-Reply-To: <fluid-project/infusion/pull/215/c4722677@github.com>
+References: <fluid-project/infusion/pull/215@github.com>
+ <fluid-project/infusion/pull/215/c4722677@github.com>
+Message-ID: <4F72E54C.7010900@colorado.edu>
+
+Thanks for the report of failure of the implementation in the case where multiple TinyMCEs are created on 
+the same page in the channel today. I've updated the fix to resolve a couple of issues that this brought up.
+It would be great to have some automated test cases for this integration as we do for the rest of the 
+framework, but unfortunately simulating events across iframe boundaries is even more fraught than the 
+already precarious world of in-browser event simulation. We'll see what we can do before the next release 
+though.
+Cheers,
+Antranig
+
+On 27/03/2012 12:13, Nicholas Mayne wrote:
+> Just gave it a go an works like a dream. I have marked the nessessary files so that once a long term fix is found, I can upgrade easily.
+>
+> Once again thanks :)
+>
+> ---
+> Reply to this email directly or view it on GitHub:
+> https://github.com/fluid-project/infusion/pull/215#issuecomment-4722677
+
+
+From antranig.basman at colorado.edu  Thu Mar 29 07:03:48 2012
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Thu, 29 Mar 2012 01:03:48 -0600
+Subject: Deforked versions of framework and video player ready for review
+ (FLUID-4607, FLUID-4531)
+Message-ID: <4F740954.3040801@colorado.edu>
+
+I have just issued
+
+https://github.com/fluid-project/videoPlayer/pull/28
+and
+https://github.com/fluid-project/infusion/pull/216
+
+which are a matched set of pull requests for the core framework and the video player - this finally restores 
+the Infusion build used by the player to a plausible core framework with all of the media panel-specific 
+materials which were inserted into UIOptions pulled back out into the videoPlayer component. This puts us 
+halfway on the path towards "ants" - we at least now have the ability to customise panels in UIO without 
+touching the core framework, although right now in a slightly clunky way that requires some duplicated 
+material left behind in Store.js as well as some "pointy configuration". Still, it is better than a poke in 
+the eye. No jokes about a poke in the eye from some pointy configuration.
+
+I noticed an oddity in UIOptions itself, in that there is some material in uiOptions/css/fss that seems to 
+keep appearing and disappearing depending on what branch I am on... I haven't been able to track down 
+exactly how it appeared or disappeared, but it is not present in the current core framework, although since 
+a reference remains to it in the core framework's FatPanelUIOptionsFrame.html file I have reinserted it for 
+now. Could someone who knows about these things let me know if it shouldn't be there, and I'll remove it as 
+well as the references to it.
+
+Cheers,
+Antranig
+
+From obara.justin at gmail.com  Thu Mar 29 11:30:56 2012
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 29 Mar 2012 07:30:56 -0400
+Subject: Deforked versions of framework and video player ready for review
+ (FLUID-4607, FLUID-4531)
+In-Reply-To: <4F740954.3040801@colorado.edu>
+References: <4F740954.3040801@colorado.edu>
+Message-ID: <DD6C75F2-772C-4036-9F39-D24A1FB8BC34@gmail.com>
+
+Hi Antranig, 
+
+I believe what you are talking about are the UIO specific variants of the fss-themes. These are generated during a build and add !importants to certain tags, to help UIO win out. You can see this in more detail in the StylesheetImportant.js file.
+https://github.com/fluid-project/infusion/blob/master/build-scripts/uiOptions/js/StylesheetImportant.js
+
+As for why it would be appearing and disappearing, I guess you had run a build and accidentally committed them in one of your branches.
+
+Hope that helps
+Justin
+
+On 2012-03-29, at 3:03 AM, Antranig Basman wrote:
+
+> I have just issued
+> 
+> https://github.com/fluid-project/videoPlayer/pull/28
+> and
+> https://github.com/fluid-project/infusion/pull/216
+> 
+> which are a matched set of pull requests for the core framework and the video player - this finally restores the Infusion build used by the player to a plausible core framework with all of the media panel-specific materials which were inserted into UIOptions pulled back out into the videoPlayer component. This puts us halfway on the path towards "ants" - we at least now have the ability to customise panels in UIO without touching the core framework, although right now in a slightly clunky way that requires some duplicated material left behind in Store.js as well as some "pointy configuration". Still, it is better than a poke in the eye. No jokes about a poke in the eye from some pointy configuration.
+> 
+> I noticed an oddity in UIOptions itself, in that there is some material in uiOptions/css/fss that seems to keep appearing and disappearing depending on what branch I am on... I haven't been able to track down exactly how it appeared or disappeared, but it is not present in the current core framework, although since a reference remains to it in the core framework's FatPanelUIOptionsFrame.html file I have reinserted it for now. Could someone who knows about these things let me know if it shouldn't be there, and I'll remove it as well as the references to it.
+> 
+> Cheers,
+> Antranig
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From vigasdeep at gmail.com  Fri Mar 30 04:55:41 2012
+From: vigasdeep at gmail.com (Vigas Deep)
+Date: Fri, 30 Mar 2012 10:25:41 +0530
+Subject: ePub Reader & HTML5 Image Editor
+Message-ID: <CAD2JkMr1eMfgY1t5_dLCfAB_M_9YJoR+dxtr59to6V=9OHubkQ@mail.gmail.com>
+
+Hello, I am Vigas Deep, IT Engineering Student.
+I want to contact to the respective mentors of the following projects :
+
+Web based ePub Reader :
+
+Mr. Yura Zenevich,
+
+Sir, I've read the requirements of the project. As per your
+requirement is to use fluid library, as I saw it is based on jQuery, I
+am in touch with it. Further I also researched on epub reading and
+writing. If we are interested in using any open source javascript
+library then we can use.
+
+https://github.com/augustl/js-epub
+https://github.com/andris9/epub
+
+Otherwise can be created from scratch, as you say. I am highly
+proficient in HTML + CSS + JS, and totally familiar with .epub files.
+Also I am a good learner and adaptive to any of your requirements.
+
+ In case of HTML5 Image Editor :
+Mr. Jon Hung &  Mr. Justin Obara,
+
+Sir, I am also having interest in this project. because I had already
+done something like this previously in, HTML5 + SVG, using JS, 2 years
+back. Though it is incomplete, I was just experimenting.
+Have a look :
+
+http://www.vigasdeep.com/project/html5/       this will also fork
+withh mouse like, implements variious  shapes on HTML5 canvas.
+http://www.vigasdeep.com/project/html5new/
+
+Sorry for the non alignment. I was just exploring.
+
+Waiting for your recommendation, before applying to GSoC. Please reply ASAP.
+
+I want to apply to GSoC for these both projects, its not about the
+money involved in GSoC. If I get rejected, its okay, I will implement
+a project one from your idea list in upcoming 3 months, after my exams
+( after april ) , I also wanted to confirm, that if I get rejected for
+GSoC, still if I want to contribute, can I have you as my mentors ?
+
+with due regards,
+
+Thank you.
+
+-- 
+Vigas Deep
+I Rely on Open Source.
+[W]|http://vigasdeep.com
+[M]|+91-981-5400-807
+
+From tonamonjo at gmail.com  Fri Mar 30 10:39:54 2012
+From: tonamonjo at gmail.com (tona monjo)
+Date: Fri, 30 Mar 2012 12:39:54 +0200
+Subject: UIO in Spanish
+In-Reply-To: <07BAE03F-E896-4A51-A334-527E594533AF@gmail.com>
+References: <78EDB2FE-78C6-414A-8A74-C77FDB4D3F5E@gmail.com>
+ <CALdR=Q0WBVcVhMJVaN481pO5kOWF1oxPkXb0e52_sfnCD4rzxA@mail.gmail.com>
+ <01E1F317-5892-4140-8158-F3758763CCFB@gmail.com>
+ <07BAE03F-E896-4A51-A334-527E594533AF@gmail.com>
+Message-ID: <CALdR=Q1c6-BLfajfXAafVZB-Ec2ZNRdtk8aC_arhzEgdWMkuDQ@mail.gmail.com>
+
+Hi Michelle,
+
+I've scheduled another UI Options user testing for next Monday, but the
+link to the Spanish version seems to fail today (
+http://build.fluidproject.org/infusion-fluid-4676/src/webapp/demos/uiOptions/html/uiOptions.html
+).
+
+Do you know if the page has been moved? Thanks!
+
+Tona
+
+On Sat, Mar 17, 2012 at 10:54 PM, tonamonjo <tonamonjo at gmail.com> wrote:
+
+> Nothing to change. It's all perfect!
+>
+> Thanks,
+>
+> Tona
+>
+> El 16/03/2012, a las 20:56, Michelle D'Souza <michelled33 at gmail.com>
+> escribi?:
+>
+> Hi Tona,
+>
+> Anastasia has made the changes - can you take another look?
+>
+> Thanks,
+>
+> Michelle
+>
+>
+>
+>
+> On 2012-03-16, at 4:53 AM, tona monjo wrote:
+>
+> Hi Michelle and Avtar,
+>
+> This version is great! Just a few things:
+>
+>    - When we enter to Display Preferences using options at the right,
+>    Text Style and Colour&Contrast show "Default" instead of "Predeterminado".
+>    - Also, when we enter Display Preferences at the right, the page title
+>    is "Opciones de visualizacion" (my fault). Much better if you can replace
+>    it by ""Preferencias de visualizaci?n", to make it more consistent with the
+>    option label.
+>    - In the Comments form, the first field label is "Su correo
+>    electr?nico (opcional)(optional)". The "optional" in English should be
+>    removed.
+>    - In the summary, the first point displays "1." twice.
+>
+> And that's it! The rest is perfect.
+>
+> Thanks!
+>
+> Tona
+>
+>
+>
+>
+>
+>
+>
+> On Thu, Mar 15, 2012 at 7:55 PM, Michelle D'Souza <<michelled33 at gmail.com>
+> michelled33 at gmail.com> wrote:
+>
+>> Hi Tona,
+>>
+>> Avtar has kindly made a build with my branch that has UIO in Spanish.
+>> Please let me know if I missed anything.
+>>
+>> <http://build.fluidproject.org/infusion-fluid-4676/src/webapp/demos/uiOptions/html/uiOptions.html>
+>> http://build.fluidproject.org/infusion-fluid-4676/src/webapp/demos/uiOptions/html/uiOptions.html
+>>
+>> Thanks,
+>>
+>> Michelle
+>>
+>>
+>>
+>>
+>>
+>
+>
+> --
+> Tona Monjo
+> LATENT, User Experience Design
+> <http://www.latent-design.com/>http://www.latent-design.com
+> T (+34) 654 402 387
+> Skype: tona.monjo
+> Twitter: tona_monjo
+> Blog:  <http://blogs.elpunt.cat/tonamonjo/>
+> http://blogs.elpunt.cat/tonamonjo/
+>
+>
+>
+
+
+-- 
+Tona Monjo
+LATENT, User Experience Design
+http://www.latent-design.com
+T (+34) 654 402 387
+Skype: tona.monjo
+Twitter: tona_monjo
+Blog: *http://tonamonjo.net/*
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120330/8da217cc/attachment.html>
+
+From agill at ocadu.ca  Fri Mar 30 15:03:32 2012
+From: agill at ocadu.ca (Gill, Avtar)
+Date: Fri, 30 Mar 2012 15:03:32 +0000
+Subject: UIO in Spanish
+In-Reply-To: <CALdR=Q1c6-BLfajfXAafVZB-Ec2ZNRdtk8aC_arhzEgdWMkuDQ@mail.gmail.com>
+References: <78EDB2FE-78C6-414A-8A74-C77FDB4D3F5E@gmail.com>
+ <CALdR=Q0WBVcVhMJVaN481pO5kOWF1oxPkXb0e52_sfnCD4rzxA@mail.gmail.com>
+ <01E1F317-5892-4140-8158-F3758763CCFB@gmail.com>
+ <07BAE03F-E896-4A51-A334-527E594533AF@gmail.com>
+ <CALdR=Q1c6-BLfajfXAafVZB-Ec2ZNRdtk8aC_arhzEgdWMkuDQ@mail.gmail.com>
+Message-ID: <359D7A0F-F340-4389-8ACE-7792D28558E6@ocad.ca>
+
+Hi Tona,
+
+This should be working again.  Please try the URL when you have a chance.
+
+Thanks,
+
+Avtar
+
+On 2012-03-30, at 6:39 AM, tona monjo wrote:
+
+> Hi Michelle, 
+> 
+> I've scheduled another UI Options user testing for next Monday, but the link to the Spanish version seems to fail today (http://build.fluidproject.org/infusion-fluid-4676/src/webapp/demos/uiOptions/html/uiOptions.html). 
+> 
+> Do you know if the page has been moved? Thanks!
+> 
+> Tona
+> 
+> On Sat, Mar 17, 2012 at 10:54 PM, tonamonjo <tonamonjo at gmail.com> wrote:
+> Nothing to change. It's all perfect!
+> 
+> Thanks,
+> 
+> Tona
+> 
+> El 16/03/2012, a las 20:56, Michelle D'Souza <michelled33 at gmail.com> escribi?:
+> 
+>> Hi Tona,
+>> 
+>> Anastasia has made the changes - can you take another look?
+>> 
+>> Thanks,
+>> 
+>> Michelle
+>> 
+>> 
+>> 
+>> 
+>> On 2012-03-16, at 4:53 AM, tona monjo wrote:
+>> 
+>>> Hi Michelle and Avtar, 
+>>> 
+>>> This version is great! Just a few things: 
+>>> 	? When we enter to Display Preferences using options at the right, Text Style and Colour&Contrast show "Default" instead of "Predeterminado". 
+>>> 	? Also, when we enter Display Preferences at the right, the page title is "Opciones de visualizacion" (my fault). Much better if you can replace it by ""Preferencias de visualizaci?n", to make it more consistent with the option label.
+>>> 	? In the Comments form, the first field label is "Su correo electr?nico (opcional)(optional)". The "optional" in English should be removed. 
+>>> 	? In the summary, the first point displays "1." twice. 
+>>> And that's it! The rest is perfect. 
+>>> 
+>>> Thanks!
+>>> 
+>>> Tona
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> On Thu, Mar 15, 2012 at 7:55 PM, Michelle D'Souza <michelled33 at gmail.com> wrote:
+>>> Hi Tona,
+>>> 
+>>> Avtar has kindly made a build with my branch that has UIO in Spanish. Please let me know if I missed anything.
+>>> 
+>>> http://build.fluidproject.org/infusion-fluid-4676/src/webapp/demos/uiOptions/html/uiOptions.html
+>>> 
+>>> Thanks,
+>>> 
+>>> Michelle
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> -- 
+>>> Tona Monjo
+>>> LATENT, User Experience Design
+>>> http://www.latent-design.com
+>>> T (+34) 654 402 387
+>>> Skype: tona.monjo
+>>> Twitter: tona_monjo
+>>> Blog: http://blogs.elpunt.cat/tonamonjo/
+>>> 
+>> 
+> 
+> 
+> 
+> -- 
+> Tona Monjo
+> LATENT, User Experience Design
+> http://www.latent-design.com
+> T (+34) 654 402 387
+> Skype: tona.monjo
+> Twitter: tona_monjo
+> Blog: http://tonamonjo.net/
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From tonamonjo at gmail.com  Fri Mar 30 15:10:25 2012
+From: tonamonjo at gmail.com (tona monjo)
+Date: Fri, 30 Mar 2012 17:10:25 +0200
+Subject: UIO in Spanish
+In-Reply-To: <359D7A0F-F340-4389-8ACE-7792D28558E6@ocad.ca>
+References: <78EDB2FE-78C6-414A-8A74-C77FDB4D3F5E@gmail.com>
+ <CALdR=Q0WBVcVhMJVaN481pO5kOWF1oxPkXb0e52_sfnCD4rzxA@mail.gmail.com>
+ <01E1F317-5892-4140-8158-F3758763CCFB@gmail.com>
+ <07BAE03F-E896-4A51-A334-527E594533AF@gmail.com>
+ <CALdR=Q1c6-BLfajfXAafVZB-Ec2ZNRdtk8aC_arhzEgdWMkuDQ@mail.gmail.com>
+ <359D7A0F-F340-4389-8ACE-7792D28558E6@ocad.ca>
+Message-ID: <CALdR=Q10DmGO79=bTwwtCwYjpfjVwM88HZzhLAapi7b7WxBEbA@mail.gmail.com>
+
+Works! Thanks a lot and happy weekend!
+
+Tona
+
+
+On Fri, Mar 30, 2012 at 5:03 PM, Gill, Avtar <agill at ocadu.ca> wrote:
+
+> Hi Tona,
+>
+> This should be working again.  Please try the URL when you have a chance.
+>
+> Thanks,
+>
+> Avtar
+>
+> On 2012-03-30, at 6:39 AM, tona monjo wrote:
+>
+> > Hi Michelle,
+> >
+> > I've scheduled another UI Options user testing for next Monday, but the
+> link to the Spanish version seems to fail today (
+> http://build.fluidproject.org/infusion-fluid-4676/src/webapp/demos/uiOptions/html/uiOptions.html
+> ).
+> >
+> > Do you know if the page has been moved? Thanks!
+> >
+> > Tona
+> >
+> > On Sat, Mar 17, 2012 at 10:54 PM, tonamonjo <tonamonjo at gmail.com> wrote:
+> > Nothing to change. It's all perfect!
+> >
+> > Thanks,
+> >
+> > Tona
+> >
+> > El 16/03/2012, a las 20:56, Michelle D'Souza <michelled33 at gmail.com>
+> escribi?:
+> >
+> >> Hi Tona,
+> >>
+> >> Anastasia has made the changes - can you take another look?
+> >>
+> >> Thanks,
+> >>
+> >> Michelle
+> >>
+> >>
+> >>
+> >>
+> >> On 2012-03-16, at 4:53 AM, tona monjo wrote:
+> >>
+> >>> Hi Michelle and Avtar,
+> >>>
+> >>> This version is great! Just a few things:
+> >>>     ? When we enter to Display Preferences using options at the right,
+> Text Style and Colour&Contrast show "Default" instead of "Predeterminado".
+> >>>     ? Also, when we enter Display Preferences at the right, the page
+> title is "Opciones de visualizacion" (my fault). Much better if you can
+> replace it by ""Preferencias de visualizaci?n", to make it more consistent
+> with the option label.
+> >>>     ? In the Comments form, the first field label is "Su correo
+> electr?nico (opcional)(optional)". The "optional" in English should be
+> removed.
+> >>>     ? In the summary, the first point displays "1." twice.
+> >>> And that's it! The rest is perfect.
+> >>>
+> >>> Thanks!
+> >>>
+> >>> Tona
+> >>>
+> >>>
+> >>>
+> >>>
+> >>>
+> >>>
+> >>>
+> >>> On Thu, Mar 15, 2012 at 7:55 PM, Michelle D'Souza <
+> michelled33 at gmail.com> wrote:
+> >>> Hi Tona,
+> >>>
+> >>> Avtar has kindly made a build with my branch that has UIO in Spanish.
+> Please let me know if I missed anything.
+> >>>
+> >>>
+> http://build.fluidproject.org/infusion-fluid-4676/src/webapp/demos/uiOptions/html/uiOptions.html
+> >>>
+> >>> Thanks,
+> >>>
+> >>> Michelle
+> >>>
+> >>>
+> >>>
+> >>>
+> >>>
+> >>>
+> >>>
+> >>> --
+> >>> Tona Monjo
+> >>> LATENT, User Experience Design
+> >>> http://www.latent-design.com
+> >>> T (+34) 654 402 387
+> >>> Skype: tona.monjo
+> >>> Twitter: tona_monjo
+> >>> Blog: http://blogs.elpunt.cat/tonamonjo/
+> >>>
+> >>
+> >
+> >
+> >
+> > --
+> > Tona Monjo
+> > LATENT, User Experience Design
+> > http://www.latent-design.com
+> > T (+34) 654 402 387
+> > Skype: tona.monjo
+> > Twitter: tona_monjo
+> > Blog: http://tonamonjo.net/
+> >
+> > _______________________________________________________
+> > fluid-work mailing list - fluid-work at fluidproject.org
+> > To unsubscribe, change settings or access archives,
+> > see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+>
+
+
+-- 
+Tona Monjo
+LATENT, User Experience Design
+http://www.latent-design.com
+T (+34) 654 402 387
+Skype: tona.monjo
+Twitter: tona_monjo
+Blog: *http://tonamonjo.net/*
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120330/458bbccc/attachment.html>
+
+From lasinducharith at gmail.com  Sat Mar 31 04:13:48 2012
+From: lasinducharith at gmail.com (Lasindu Charith)
+Date: Sat, 31 Mar 2012 09:43:48 +0530
+Subject: Fluid Project Ideas for GSoC 2012
+Message-ID: <CAB7iSnZ=LsK48+uFfE9C2X_7F00tJFqNU9v_zY_uePhXX929hg@mail.gmail.com>
+
+Hi devs,
+
+I'm a 3rd year undergraduate of Department of Computer Science &
+Engineering, University of Moratuwa, Sri Lanka. After going through
+the ideas list of this year Google Summer of Code by IDI I was
+impressed by the two project ideas HTML5 Image Editor &  web based
+ePub reader.
+
+I went through some of the documentation on Fluid projects and found
+it really interesting. I have previously done several projects with
+web related technologies(HTML, CSS, Javascript, Wordpress ect.) and
+thought I could come up with a good design.  I'm looking forward to
+work on this project and need some guides to start off with..
+
+Thanks,
+Lasindu
+
+From sam007.goyal at gmail.com  Sat Mar 31 23:24:11 2012
+From: sam007.goyal at gmail.com (Sameer Goyal)
+Date: Sun, 1 Apr 2012 04:54:11 +0530
+Subject: Interest in HTML5 Image Editor project
+In-Reply-To: <CAHJbrafYg-0quy1mZEpXcO5YBm7fjgyvPFeGUNzEApAHoUGUKA@mail.gmail.com>
+References: <CAHJbrafYg-0quy1mZEpXcO5YBm7fjgyvPFeGUNzEApAHoUGUKA@mail.gmail.com>
+Message-ID: <CAHJbrafNyuJxEUGPS0U0sBtHMb7bUF7eik2UiN8YbNKL_+deqw@mail.gmail.com>
+
+Hi,
+I am Sameer Goyal, a third year student of BITS, Pilani, India. I have a
+keen interest in pursuing one of your projects - *HTML5 Image Editor* as
+part of the GSoC 2012 program.
+
+I have been a front end developer for 3 years, & an avid follower of the
+new developments in the current HTML5 standard. I have strong skills in
+Javascript, HTML5 canvas, HTML5 video, CSS3. I am quite familiar with
+canvas & various APIs that go along with it. I have also covered an
+elective course Image Processing & am well equipped with various image
+manipulation techniques & how to work with pixel data to create various
+popular effects. Some of my previous works include -
+www.bits-apogee.org/2012, www.bits-apogee.org/2011.
+
+I have gone through the project details, and I have some additional ideas
+that can be implemented to make the project better & well rounded.
+
+   - Since brightness/contrast & thresholding operations are being
+   implemented, we might consider using image manipulation libraries that work
+   with the ImageData API provided along with canvas. Eg - Pixastic (
+   http://www.pixastic.com/) & a variety of other alternatives exist.
+   - Even if we choose to avoid using external libraries, we can implement
+   a variety of other adjustments by simply working with the ImageData.
+   - *Layers* - We can implement layers, that is inherent in all modern
+   image editors. Also, blend modes can be implemented between layers.
+   (Although, there maybe a performance issue for cases where the images are
+   large in size)
+   - *Masks* - We can also provide support for masking using canvas'
+   compositing operations.
+   - We can provide a toolbox containing tools for various transformations
+   (rotate, skew, scale) so that the interface is highly intuitive.
+
+Looking forward to hear from you about the project.
+
+Regards,
+
+*Sameer Goyal
+*
+
+*B.E.(Hons.) Computer Science*
+
+*BITS Pilani, India*
+
+*+91-8058426750*
+*sam007.goyal at gmail.com*
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120401/b31a4c13/attachment.html>
+

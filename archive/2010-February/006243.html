@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Chromelessness in Engage 0.3
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Chromelessness%20in%20Engage%200.3&In-Reply-To=%3C7779E572-AD58-407F-B6A8-8A3E7B26D28C%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   
+   <LINK REL="Next"  HREF="006255.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Chromelessness in Engage 0.3</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Chromelessness%20in%20Engage%200.3&In-Reply-To=%3C7779E572-AD58-407F-B6A8-8A3E7B26D28C%40gmail.com%3E"
+       TITLE="Chromelessness in Engage 0.3">obara.justin at gmail.com
+       </A><BR>
+    <I>Mon Feb  1 00:58:11 UTC 2010</I>
+    <P><UL>
+        
+        <LI>Next message: <A HREF="006255.html">Chromelessness in Engage 0.3
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6243">[ date ]</a>
+              <a href="thread.html#6243">[ thread ]</a>
+              <a href="subject.html#6243">[ subject ]</a>
+              <a href="author.html#6243">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>I did a little bit of digging around on this issue.
+
+So it looks like anchors that point to content on the same page, can cause the the webapp to be loaded into Safari. Meaning that if we use anchors as buttons on a page, we could also experience this problem. However, it seems that form elements don't have this issue, so using a proper button should work.
+
+<A HREF="http://www.coldfusionjedi.com/index.cfm/2008/10/9/Two-iPhone-development-tips-and-jQuery-to-the-rescue">http://www.coldfusionjedi.com/index.cfm/2008/10/9/Two-iPhone-development-tips-and-jQuery-to-the-rescue</A>
+
+The site mentioned above, talks a bit about these issues, but if you read on down into the comments, there may be some hacks to work around the problem for navigating between pages. Seems like some people have had success keeping the full screen webapp alive outside of safari if you use the link to have javascript change the window.location.href to the desired url.
+
+I haven't had a chance to try this out yet, so I can't confirm or deny the effectiveness. I'm not sure it is even something we would really want to do, even if only temporarily.
+
+Here is another page that talks about ways of overriding native behaviour. This doesn't really address this issue but may be a good reference for other things later.
+
+<A HREF="http://rakaz.nl/2009/09/iphone-webapps-101-getting-safari-out-of-the-way.html">http://rakaz.nl/2009/09/iphone-webapps-101-getting-safari-out-of-the-way.html</A>
+
+- Justin
+
+
+On 2010-01-30, at 5:31 PM, Colin Clark wrote:
+
+&gt;<i> Hi everyone,
+</I>&gt;<i> 
+</I>&gt;<i> There's a key assumption in our mobile designs that we may need to temporarily adapt for the Engage 0.3 release. The designs do an amazing job of providing a rich and immersive experience on such a tiny screen. This is accomplished in large part through the removal of the surrounding browser &quot;chrome&quot;--the Back button, the URL bar, and the lower action bar. 
+</I>&gt;<i> 
+</I>&gt;<i> Technically, this is feasible in a Web environment but requires some major considerations. Typically, this chromeless experience is accomplished in one of three ways:
+</I>&gt;<i> 
+</I>&gt;<i> 1. Creating a native application distributed through the iTunes store, which contains a UIWebView and no chrome
+</I>&gt;<i> 2. Having users define a home screen icon, which automatically removes Safari's chrome
+</I>&gt;<i> 3. Using scrolling hacks to programmatically scroll past the browser chrome upon page load
+</I>&gt;<i> 
+</I>&gt;<i> There are pros and cons to each approach, but I'll summarize a few of the issue here:
+</I>&gt;<i> 
+</I>&gt;<i> 1. Native apps require contracts with Apple for distribution with the iTunes store. As a community, we still haven't determined what the best way to do this is; should Fluid distribute the app? Each implementing museum? There is also a substantial waiting period while Apple reviews the application.
+</I>&gt;<i> 
+</I>&gt;<i> 2. Home screen icons are restricted to consisting of only a single page. Any page transition--any link that takes the user to a new URL--will cause an abrupt change in context. Safari opens up suddenly, and all the browser chrome is visible again. In order to get around this, we need to do some serious Ajax trickery (like jqTouch does) to shoehorn ourselves into a single page.
+</I>&gt;<i> 
+</I>&gt;<i> 3. Scrolling hacks are ugly and error-prone. It seems that Apple has disabled most of them in recent versions of Safari. They also don't actually remove the chrome, they just make it less conspicuous.
+</I>&gt;<i> 
+</I>&gt;<i> Jacob took a stab at #2 a few months back with the Screen Navigator component. It was very promising, but had a number of key problems in its first incarnation: 1) it breaks the back button and the browser's native history, and 2) all content had to be hard-baked to work within the Screen Navigator. That made it very hard to unit test and to develop content in a loosely-coupled way.
+</I>&gt;<i> 
+</I>&gt;<i> Over the past couple days I've delved a bit deeper into this problem. I was able to substantially refine Jacob's strategy by writing a some regular expressions that parse the raw incoming HTML page, organizes the CSS and JS dependencies properly, and injects them into a single page view. The main problem I encountered, in addition to back button/history problem, is that the context of relative URLs changes. In other words, links that are valid outside the Screen Navigator break when content is displayed within it.
+</I>&gt;<i> 
+</I>&gt;<i> This Screen Navigator strategy is decent one to pursue over the next few months, especially if we can find techniques to ensure that existing content doesn't have to be modified to work inside Screen Navigator. I think Kettle's newly-refreshed URL rewriting features should help a lot here.
+</I>&gt;<i> 
+</I>&gt;<i> The bottom line, from a technical perspective, is that I've found no expedient way of getting a chromeless experience working within the time frame of our Engage 0.3 release. It's a huge priority, but one we may have to live without until after this release. 
+</I>&gt;<i> 
+</I>&gt;<i> I'm quite interested to hear design ideas about how we can respond to this issue. I'm also keen to hear if there are any technical strategies I haven't yet considered.
+</I>&gt;<i> 
+</I>&gt;<i> Colin
+</I>&gt;<i> 
+</I>&gt;<i> ---
+</I>&gt;<i> Colin Clark
+</I>&gt;<i> Technical Lead, Fluid Project
+</I>&gt;<i> Adaptive Technology Resource Centre, University of Toronto
+</I>&gt;<i> <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+</I>&gt;<i> 
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	
+	<LI>Next message: <A HREF="006255.html">Chromelessness in Engage 0.3
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6243">[ date ]</a>
+              <a href="thread.html#6243">[ thread ]</a>
+              <a href="subject.html#6243">[ subject ]</a>
+              <a href="author.html#6243">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

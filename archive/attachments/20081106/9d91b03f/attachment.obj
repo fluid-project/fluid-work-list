@@ -1,0 +1,34 @@
+Index: src/webapp/fluid-components/js/fluid/InlineEdit.js
+===================================================================
+--- src/webapp/fluid-components/js/fluid/InlineEdit.js	(revision 5963)
++++ src/webapp/fluid-components/js/fluid/InlineEdit.js	(working copy)
+@@ -125,13 +125,17 @@
+         }
+     };
+     
++    var initModel = function (that, value) {
++        that.model.value = newValue;
++        that.refreshView();
++    };
++    
+     var updateModel = function (that, newValue, source) {
+-        var change = that.model.value !== newValue;
+-        if (change) {
++        if (that.model.value !== newValue) {
+             that.model.value = newValue;
+             that.events.modelChanged.fire(newValue);
++            that.refreshView(source);
+         }
+-        that.refreshView(source); // Always render, because of possibility of initial event
+     };
+     
+     var bindHoverHandlers = function (viewEl, invitationStyle) {
+@@ -256,7 +260,7 @@
+         setupEditContainer(that);
+         var padding = that.viewEl.css("padding-right");
+         that.existingPadding = padding? parseFloat(padding) : 0;
+-        that.updateModel(that.viewEl.text());
++        initModel(that, that.viewEl.text());
+         
+         // Add event handlers.
+         bindMouseHandlers(that);

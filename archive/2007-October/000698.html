@@ -1,0 +1,139 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Drag and drop in the Reorderer
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Drag%20and%20drop%20in%20the%20Reorderer&In-Reply-To=%3C47140E40.8060701%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="000688.html">
+   <LINK REL="Next"  HREF="000709.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Drag and drop in the Reorderer</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Drag%20and%20drop%20in%20the%20Reorderer&In-Reply-To=%3C47140E40.8060701%40utoronto.ca%3E"
+       TITLE="Drag and drop in the Reorderer">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Tue Oct 16 01:05:04 UTC 2007</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="000688.html">Drag and drop in the Reorderer
+</A></li>
+        <LI>Next message: <A HREF="000709.html">Drag and drop in the Reorderer
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#698">[ date ]</a>
+              <a href="thread.html#698">[ thread ]</a>
+              <a href="subject.html#698">[ subject ]</a>
+              <a href="author.html#698">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Daphne,
+
+These are good questions. I think everyone should feel free to ask for 
+clarification on these kinds of technical issues that are also 
+fundamental to how our components are used.
+
+Let me see if I can take a shot at being an educator here, as you say. 
+Explanations below.
+
+Michelle said:
+&gt;&gt;<i> Anastasia, Joseph and I spent yesterday and today evaluating other 
+</I>&gt;&gt;<i> drag and drop solutions that we can use in place of dojo's. Here are 
+</I>&gt;&gt;<i> the criteria that we used for selecting a drag and drop solution:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> 1. No assumptions about DOM structure beyond 
+</I>&gt;&gt;<i> - a known container describing the boundary of the Reorderer
+</I>&gt;&gt;<i> - identified orderables
+</I>
+The Reorderer should be able to work with all kinds of markup. For 
+example, it should be possible to move items around that are positioned 
+inside a table. Or items that are nested within lists. And so on.
+
+The one thing the Reorderer should expect is to be told explicitly which 
+elements are orderable, and in which portion of the document they live. 
+It shouldn't assume that everything within the Reorderer's container is 
+actually orderable, only those things that have been specifically 
+denoted as such.
+
+&gt;&gt;<i> 2. Allows nested Reorderers 
+</I>
+The Reorderer should work with other Reorderers inside it. This can get 
+very complicated from a technical perspective, but has a very clear and 
+simple use case:
+
+We're in the process of using the Reorderer in uPortal, allowing users 
+to rearrange their portlets on the page in an accessible way. Now, what 
+if one of those portlets contained the Gallery, which also uses the 
+Reorderer to power the Lightbox?
+
+ From the user perspective, these are completely different cases of drag 
+and drop. So our drag and drop library has to understand the difference 
+between these two instances of the Reorderer. For example, it shouldn't 
+allow users to move a portlet into the list of images in a Gallery 
+collection!
+
+&gt;&gt;<i> 3. Allows arbitrary non-orderable elements and hierarchy
+</I>
+You should be able to intermingle orderable and non-orderable elements 
+in the markup. For example, our default approach to communicating image 
+order in the Lightbox relies on a set of hidden form fields embedded in 
+the markup, one per image. Some drag and drop toolkits assume everything 
+within a container is orderable.
+
+&gt;&gt;<i> 4. Not dependent on scanning for css classes
+</I>
+A lot of DHTML solutions use a technique of searching the document for 
+any elements with a particular CSS class. At the moment, the Reorderer 
+actually searches for elements with a CSS class of &quot;orderable.&quot; This 
+will break in a portal where we may have nested Reorderers, and is 
+something we're going to fix for the 0.1 release. So we definitely don't 
+want our drag and drop library to impose this restriction on us.
+
+&gt;&gt;<i> 5. Name-spaced
+</I>
+Once again, namepacing in JavaScript is a prerequisite for 
+portal-friendliness. It just means that the code should be 
+self-contained and not conflict with any other arbitrary JavaScript code 
+that may be running within the same page.
+
+Does this help?
+
+Colin
+
+-- 
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="000688.html">Drag and drop in the Reorderer
+</A></li>
+	<LI>Next message: <A HREF="000709.html">Drag and drop in the Reorderer
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#698">[ date ]</a>
+              <a href="thread.html#698">[ thread ]</a>
+              <a href="subject.html#698">[ subject ]</a>
+              <a href="author.html#698">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

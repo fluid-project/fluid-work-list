@@ -1,0 +1,148 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Fedora/CentOS vagrant boxes updated
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Fedora/CentOS%20vagrant%20boxes%20updated&In-Reply-To=%3CYQXPR0101MB078943FAE49B6B74E6A82D6FA6A60%40YQXPR0101MB0789.CANPRD01.PROD.OUTLOOK.COM%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010668.html">
+   <LINK REL="Next"  HREF="010670.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Fedora/CentOS vagrant boxes updated</H1>
+    <B>Tirloni, Giovanni</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Fedora/CentOS%20vagrant%20boxes%20updated&In-Reply-To=%3CYQXPR0101MB078943FAE49B6B74E6A82D6FA6A60%40YQXPR0101MB0789.CANPRD01.PROD.OUTLOOK.COM%3E"
+       TITLE="Fedora/CentOS vagrant boxes updated">gtirloni at ocadu.ca
+       </A><BR>
+    <I>Mon Apr  2 13:42:22 UTC 2018</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010668.html">Fedora/CentOS vagrant boxes updated
+</A></li>
+        <LI>Next message: <A HREF="010670.html">Fedora/CentOS vagrant boxes updated
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10669">[ date ]</a>
+              <a href="thread.html#10669">[ thread ]</a>
+              <a href="subject.html#10669">[ subject ]</a>
+              <a href="author.html#10669">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Joseph,
+
+  I'm preparing a PR to the GPII provisioning code (<A HREF="https://github.com/gpii-ops/ansible-gpii-framework">https://github.com/gpii-ops/ansible-gpii-framework</A>).
+
+  Thanks for the heads up!
+
+Regards,
+Giovanni
+
+On 04/02/2018 10:12 AM, Joseph Scheuhammer wrote:
+&gt;<i> PackageKit is used by the Linux implementation of the GPII
+</I>&gt;<i> DeviceReporter.&#160; So, there are two configurations:&#160; PackageKit is not
+</I>&gt;<i> required for infusion VMs (AFAIK), but it is for GPII/Linux VMs.
+</I>&gt;<i> Perhaps that can be handled by different provisioning scripts.
+</I>&gt;<i> 
+</I>&gt;<i> On 2018-03-30 8:02 PM, Tirloni, Giovanni wrote:
+</I>&gt;&gt;<i> Fedora 27 v20180330 released (tested with infusion and universal)
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> This version disables PackageKit [0] which is the service that, among other things, keeps checking for software updates and is not necessary in the context of vagrant boxes (since we release periodic updates).
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> PackageKit was consuming &gt;250MB of memory (in a VM limited to 2GB, leaving only ~700MB free) and triggering out of memory errors in CI. Packages can still be installed normally through the package manager (dnf).
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> If anyone wants to enable PackageKit, this is the command: vagrant ssh -c 'sudo systemctl unmask packagekit'
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Same instructions for updating boxes listed in previous emails still apply (see below).
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> 0 - <A HREF="https://www.freedesktop.org/software/PackageKit/">https://www.freedesktop.org/software/PackageKit/</A>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> On 03/22/2018 04:25 PM, Tirloni, Giovanni wrote:
+</I>&gt;&gt;&gt;<i> Hi,
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i>     These boxes have been updated:
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i>     *inclusivedesign/centos7
+</I>&gt;&gt;&gt;<i>     * inclusivedesign/fedora27
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i>     Both now include Docker CE 18.03 (previous version was 1.13).
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i>     Additionally, F27 was updated to include Chrome 65 and Firefox 59.
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i>     F27 was tested with GPII/universal and fluid-project/infusion. CentOS7 was tested with GPII/nexus.
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i>     See below for instructions on how to update.
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Regards,
+</I>&gt;&gt;&gt;<i> Giovanni
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> On 02/28/2018 01:50 PM, Tirloni, Giovanni wrote:
+</I>&gt;&gt;&gt;&gt;<i> Hello,
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> The following Vagrant boxes have been updated (v20180228):
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i>      * inclusivedesign/centos7
+</I>&gt;&gt;&gt;&gt;<i>      * inclusivedesign/fedora26
+</I>&gt;&gt;&gt;&gt;<i>      * inclusivedesign/fedora27
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> They have been built/tested with:
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i>      * VirtualBox 5.2.8 (needed for Linux 4.15)
+</I>&gt;&gt;&gt;&gt;<i>      * vagrant 2.0.2
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> You can update them by running these commands:
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i>      $ vagrant box update --box inclusivedesign/centos7
+</I>&gt;&gt;&gt;&gt;<i>      $ vagrant box update --box inclusivedesign/fedora26
+</I>&gt;&gt;&gt;&gt;<i>      $ vagrant box update --box inclusivedesign/fedora27
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> You projects will need to be destroyed and recreated, please make backups if needed (vagrant destroy; vagrant up).
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> To verify that all your boxes are up to date:
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i>      $ vagrant box outdated --global
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> To remove old versions automatically:
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i>      $ vagrant box prune
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> Best Regards,
+</I>&gt;&gt;&gt;&gt;<i> Giovanni
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;<i> _______________________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list - <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>
+</I>&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;<i> see <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;&gt;<i>
+</I>&gt;<i> 
+</I></PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010668.html">Fedora/CentOS vagrant boxes updated
+</A></li>
+	<LI>Next message: <A HREF="010670.html">Fedora/CentOS vagrant boxes updated
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10669">[ date ]</a>
+              <a href="thread.html#10669">[ thread ]</a>
+              <a href="subject.html#10669">[ subject ]</a>
+              <a href="author.html#10669">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

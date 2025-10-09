@@ -1,0 +1,151 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Accessibility Considerations for Design Patterns
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Accessibility%20Considerations%20for%20Design%20Patterns&In-Reply-To=%3C46C30A5F.4080406%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="000413.html">
+   <LINK REL="Next"  HREF="000417.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Accessibility Considerations for Design Patterns</H1>
+    <B>Greg Gay</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Accessibility%20Considerations%20for%20Design%20Patterns&In-Reply-To=%3C46C30A5F.4080406%40utoronto.ca%3E"
+       TITLE="Accessibility Considerations for Design Patterns">g.gay at utoronto.ca
+       </A><BR>
+    <I>Wed Aug 15 14:14:55 UTC 2007</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="000413.html">Accessibility Considerations for Design Patterns
+</A></li>
+        <LI>Next message: <A HREF="000417.html">Accessibility Considerations for Design Patterns
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#416">[ date ]</a>
+              <a href="thread.html#416">[ thread ]</a>
+              <a href="subject.html#416">[ subject ]</a>
+              <a href="author.html#416">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Mike
+
+Some coments regarding form accessibility, in addition to those listed
+on the Sakai wiki: <A HREF="http://confluence.sakaiproject.org/confluence/x/xn0">http://confluence.sakaiproject.org/confluence/x/xn0</A>
+
+Optional form focus is a great usability feature for AT users, provided
+it is used carefully, and is optional should a user decide not to want
+it. When the primary content of a page is a form, and the user is
+expecting a form, position the focus in the first field.
+
+Mike, do you mean left to right, top to bottom,  for the tab order?
+
+Careful with accesskeys, this is an ongoing issue, to which some
+accessibility advocates think they should be eliminated alltogether. 
+Really, only numbers are safe to use as accesskeys to ensure they won't
+conflict with AT or browser keys. The problem is really in the design or
+implementation of the HTML accesskey element, which should allow user
+agents (browsers or AT) to be distinguished from Web applications.  I'm
+currently doing a review of Plone. They have created accesskeys that use
+both the ctrl and alt keys, in addition to the assigned key, which seems
+to get around the problem of conflicting keys
+
+Rather than listing the accesskeys early in the page, which requires
+memory, include the accesskey in the title text associated with a
+control.  Some people with cognitive or learning disabilities may not
+otherwise be able to remember the keys after a few moments.
+
+Re Daphne's note: I might add to Daphne's comment about using coloured
+form fields,  to change the colour when a field recieves focus, so for
+low vision users its easier to find ones place in the page by finding
+the field whose colour differs from the others. This strategy can also
+be used for links, to make it easier to follow the cursor as one tabs
+through the page.
+
+Re Kathy's note about feedback, this is an important part of making
+forms usuable for screen reader users. Both error and success feedback
+needs to be provided. Error feedback is obvious. If a required field is
+left empty for example,  a screen reader needs to know this early when
+the page reloads after submitting the form (or before using js alerts
+etc). There are a variety of ways to deal with error feedback, but most
+universal is dynamic tabindex, the first leads to the feedback message,
+the second to the first incorrect field, the second to the second
+incorrect field, etc. Or, focus could be sent directly to the problem
+field which would include the appropriate error message as title text
+for the form element. There are lots of other means of making error
+feedback usable by AT, but the gist is make the feedback and the problem
+field easy to navigate to.
+
+It's also important to include success feedback after a form has been
+submitted without errors. Without it AT users can be left wondering if
+the form was successfully submitted. Without success feedback it can be
+a labourious job for an AT user to confirm the form submission was
+successful.
+
+greg
+
+PS. I've added these suggestions to the Sakai wiki as well.
+
+Michael S Elledge wrote:
+
+&gt;<i> Hi Everyone--
+</I>&gt;<i>
+</I>&gt;<i> I've started reviewing and supplementing accessibility information for
+</I>&gt;<i> the design patterns. I'm pursuing it at two levels, for categories
+</I>&gt;<i> like Forms and Navigation (
+</I>&gt;<i> <A HREF="http://confluence.sakaiproject.org/confluence/x/xn0">http://confluence.sakaiproject.org/confluence/x/xn0</A>) and for
+</I>&gt;<i> individual patterns like Drag and Drop
+</I>&gt;<i> (<A HREF="http://confluence.sakaiproject.org/confluence/x/Xrc">http://confluence.sakaiproject.org/confluence/x/Xrc</A>). I've also added
+</I>&gt;<i> a Design Pattern  Accessibility page
+</I>&gt;<i> (<A HREF="http://confluence.sakaiproject.org/confluence/x/BgAX">http://confluence.sakaiproject.org/confluence/x/BgAX</A>) that will
+</I>&gt;<i> contain a full list of accessibility recommendations, with links from
+</I>&gt;<i> the Design Pattern Format and design pattern pages.
+</I>&gt;<i>
+</I>&gt;<i> I'll keep plugging away off and on, but it would be great to have your
+</I>&gt;<i> feedback in the meantime, when you have a chance. My apologies if I've
+</I>&gt;<i> misinterpreted an earlier addition.
+</I>&gt;<i>
+</I>&gt;<i> Thanks!
+</I>&gt;<i>
+</I>&gt;<i> Mike
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>------------------------------------------------------------------------
+</I>&gt;<i>
+</I>&gt;<i>_______________________________________________
+</I>&gt;<i>fluid-work mailing list
+</I>&gt;<i><A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i><A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>  
+</I>&gt;<i>
+</I>
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="000413.html">Accessibility Considerations for Design Patterns
+</A></li>
+	<LI>Next message: <A HREF="000417.html">Accessibility Considerations for Design Patterns
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#416">[ date ]</a>
+              <a href="thread.html#416">[ thread ]</a>
+              <a href="subject.html#416">[ subject ]</a>
+              <a href="author.html#416">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

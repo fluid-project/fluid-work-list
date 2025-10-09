@@ -1,0 +1,176 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> More answers to questions from Mike Skirpan
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20More%20answers%20to%20questions%20from%20Mike%20Skirpan&In-Reply-To=%3Ca27d739e-cc3c-d96e-ed30-df13ed94ecc3%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009985.html">
+   
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>More answers to questions from Mike Skirpan</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20More%20answers%20to%20questions%20from%20Mike%20Skirpan&In-Reply-To=%3Ca27d739e-cc3c-d96e-ed30-df13ed94ecc3%40colorado.edu%3E"
+       TITLE="More answers to questions from Mike Skirpan">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Wed Jun 29 16:01:35 UTC 2016</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009985.html">Planned outage: Security Updates - 2016-06-28 17:00 EDT / 21:00 UTC
+</A></li>
+        
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9988">[ date ]</a>
+              <a href="thread.html#9988">[ thread ]</a>
+              <a href="subject.html#9988">[ subject ]</a>
+              <a href="author.html#9988">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>This week's Infusion-related questions from Mike Skirpan at
+<A HREF="https://github.com/wannabeCitizen/data-dashboard/blob/master/docs/journal/06-28-2016.md">https://github.com/wannabeCitizen/data-dashboard/blob/master/docs/journal/06-28-2016.md</A>
+
+ &gt; When you register a listener, does the function it calls by
+ &gt; default pass the component that is listening for the event? I'm
+ &gt; noticing that often in examples functions take in things like:
+ &gt; myListenerTrigger = function (that) {} without the listener
+ &gt; explicitly passing an argument. However, you can also write
+ &gt; listeners that have explicit functions with declared arguments.
+ &gt; I'm guessing you only do that when you're writing a
+ &gt; &quot;library-like&quot; component where you don't know which component will
+ &gt; use listeners from that grade. Is that right?
+
+What's going on here is that the built-in lifecycle events onCreate, 
+onDestroy and afterDestroy all have a standard signature which just 
+consists of ({that}).
+<A HREF="http://docs.fluidproject.org/infusion/development/ComponentLifecycle.html">http://docs.fluidproject.org/infusion/development/ComponentLifecycle.html</A>
+Any listener which makes no entry in &quot;args&quot; simply receives the original 
+firing signature - this is true in all situations. Many events fired 
+from a component will indeed fire the component reference in the first 
+argument position (in addition to others) but this is a general 
+convention rather than a hard and fast rule. Any listener which 
+explicitly wants a different signature can request it in &quot;args&quot; 
+(including requesting original arguments via {arguments}) but this 
+always completely replaces the original signature.
+
+ &gt; How does fluid.each() work normally? I thought it was similar to
+ &gt; jQuery.each() however, how does this work given that I don't see
+ &gt; other components in chart authoring with a bindings block that has
+ &gt; explicit modelPath and selector options. I think I don't understand
+ &gt; bindings blocks because .each() should be fairly standard.
+
+We looked over this issue in our chat and verified that there's nothing 
+special about the operation of fluid.each -
+<A HREF="http://docs.fluidproject.org/infusion/development/CoreAPI.html#fluid-each-source-func-">http://docs.fluidproject.org/infusion/development/CoreAPI.html#fluid-each-source-func-</A>
+and verified that the convention in the &quot;bindings&quot; block in the various 
+binders is indeed for the key to represent a selector name and the value 
+to represent a model path - e.g.
+<A HREF="https://github.com/fluid-project/chartAuthoring/blob/master/src/js/pie.js#L42">https://github.com/fluid-project/chartAuthoring/blob/master/src/js/pie.js#L42</A> 
+- see 
+<A HREF="https://github.com/the-t-in-rtf/gpii-binder/tree/GPII-1579#short-notation">https://github.com/the-t-in-rtf/gpii-binder/tree/GPII-1579#short-notation</A>
+
+ &gt; Is it recommended to have selectors and declared components use the
+ &gt; same key names? Often you're selectors correspond to containers of
+ &gt; components, but I'm not sure if this is bad for namespacing?
+
+Yes, it is perfectly reasonable and indeed desirable for components to 
+have a member name which corresponds to a selector name.
+
+ &gt; In which scopes should sub-components be declared? I take it there is 
+ &gt; a difference between writing a parent declaration meant to wrap up a 
+ &gt; few components vs. defining a fresh grade for a component. In my
+ &gt; case, I'm wondering if my graph canvas (ie, Representation Component) 
+ &gt; which needs several sub-components should have those sub-components
+ &gt; declared in the file that creates the grade or only in the parent
+ &gt; declaration. For an example look at src/js/dataDashboard.js vs.
+ &gt; 'src/js/graphCanvas'. The graphCanvas component will have sub
+ &gt; components, but I'm unsure whether I should be declaring that
+ &gt; relationship in dataDashboard or not?
+
+This is a pretty interesting issue. A few years past, our standard 
+recommendation was for grade definitions to be self-contained - that is, 
+to not include any IoC references which could not resolve within the 
+scope of the &quot;patch of component tree&quot; being defined. However, more 
+recently we realised that this recommendation inhibits many valuable use 
+cases for reuse - which could be called cases of &quot;interactional reuse&quot;. 
+This new understanding is reflected in some wording at the head of our 
+&quot;Understanding Components&quot; page: 
+<A HREF="http://docs.fluidproject.org/infusion/development/UnderstandingInfusionComponents.html">http://docs.fluidproject.org/infusion/development/UnderstandingInfusionComponents.html</A> 
+- where it reads &quot;or relationships between other components&quot;.
+
+So our new recommendation is to support grade definitions which include 
+unbound references, where this leads to definitions which are more 
+compact and readable, and where there is some conceivable use case where 
+instances of the grade could bind within a variety of contexts.
+
+ &gt; Given that I'm ready to go ahead and kick off milestone 1 since I'm
+ &gt; actually starting to do far more than that milestone, I'm wondering
+ &gt; if I can expect components to actually render even if I haven't used 
+ &gt; all the selectors I've defined yet?
+
+Yes, superfluous configuration in components is always harmless. Well, 
+perhaps we could say &quot;mostly harmless&quot; : P
+
+ &gt; For my Representation Component, if I need both a graph type
+ &gt; selection and some parsed data in order to generate it, what is the
+ &gt; best event system to verify this? Should I have two events that each 
+ &gt; check if the other has fired yet? Or is there a better way to handle 
+ &gt; this logical flow?
+
+In our call, we discussed that issues of this kind are always improved 
+by being pushed into the model layer of the application. This allows one 
+to express logical constraints between instants of time, instead, as 
+mappings between values. Then you can rely on Infusion's model relay 
+system to &quot;lift&quot; the constraint into the equivalent relationship between 
+&quot;signals&quot; (in the FRP sense) by observing the output model state using a 
+modelListener. In this case you would write a modelRelay definition that 
+checks whether both of two input values are defined (perhaps using the 
+&quot;&amp;&amp;&quot; binop rule) and then outputs &quot;true&quot; if they are.
+
+<A HREF="https://github.com/kaspermarkus/infusion-docs/blob/FLUID-4030/src/documents/ModelTransformationAPI.md#binary-operation-fluidtransformsbinaryop">https://github.com/kaspermarkus/infusion-docs/blob/FLUID-4030/src/documents/ModelTransformationAPI.md#binary-operation-fluidtransformsbinaryop</A>
+
+ &gt; We discussed an issue the other week about field selections for
+ &gt; graphing. The problem was how to decide whether a user wants to graph 
+ &gt; all the rows for a particular column or whether they want to pluck
+ &gt; certain values from within a column.
+[]
+
+In our call we talked over some UX design workflows, wireframing, etc. 
+and how these might work on a project that had dedicated design staff. 
+We decided to explore this issue in more detail with some wireframes and 
+interaction diagrams over the next week or two.
+
+Cheers,
+
+Antranig
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009985.html">Planned outage: Security Updates - 2016-06-28 17:00 EDT / 21:00 UTC
+</A></li>
+	
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9988">[ date ]</a>
+              <a href="thread.html#9988">[ thread ]</a>
+              <a href="subject.html#9988">[ subject ]</a>
+              <a href="author.html#9988">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

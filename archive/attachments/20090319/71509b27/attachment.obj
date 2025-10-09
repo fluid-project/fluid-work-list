@@ -1,0 +1,30 @@
+### Eclipse Workspace Patch 1.0
+#P fluid-components
+Index: src/webapp/fluid-components/js/fluid/uploader/FileQueue.js
+===================================================================
+--- src/webapp/fluid-components/js/fluid/uploader/FileQueue.js	(revision 6795)
++++ src/webapp/fluid-components/js/fluid/uploader/FileQueue.js	(working copy)
+@@ -41,6 +41,12 @@
+             return (file.filestatus === fluid.uploader.fileStatusConstants.QUEUED || file.filestatus === fluid.uploader.fileStatusConstants.CANCELLED);
+         });
+     };
++    
++    var getErrorFiles = function (that) {
++        return filterFiles(that.files, function (file) {
++            return (file.filestatus === fluid.uploader.fileStatusConstants.ERROR);
++        });
++    };
+ 
+     var removeFile = function (that, file) {
+         // Remove the file from the collection and tell the world about it.
+@@ -93,6 +99,10 @@
+             return getReadyFiles(that);
+         };
+         
++        that.getErrorFiles = function () {
++            return getErrorFiles(that);
++        };
++        
+         that.sizeOfReadyFiles = function () {
+             return fluid.fileQueue.sizeOfFiles(that.getReadyFiles());
+         };

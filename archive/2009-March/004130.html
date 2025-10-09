@@ -1,0 +1,169 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> fluid infusion uploader - postParams and meta info
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20fluid%20infusion%20uploader%20-%20postParams%20and%20meta%20info&In-Reply-To=%3C49D039C4.9060905%40thebrownproject.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="004123.html">
+   <LINK REL="Next"  HREF="004151.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>fluid infusion uploader - postParams and meta info</H1>
+    <B>Aaron Brown</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20fluid%20infusion%20uploader%20-%20postParams%20and%20meta%20info&In-Reply-To=%3C49D039C4.9060905%40thebrownproject.com%3E"
+       TITLE="fluid infusion uploader - postParams and meta info">aaron at thebrownproject.com
+       </A><BR>
+    <I>Mon Mar 30 03:17:24 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="004123.html">SVN restructuring update
+</A></li>
+        <LI>Next message: <A HREF="004151.html">fluid infusion uploader - postParams and meta info
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4130">[ date ]</a>
+              <a href="thread.html#4130">[ thread ]</a>
+              <a href="subject.html#4130">[ subject ]</a>
+              <a href="author.html#4130">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>I've been testing with the uploader from fluid infusion version 0.8 for 
+a few days and, having gotten all the important parts to work, I ran 
+into an obstacle for my real-life use case.  I have a working solution, 
+but against the chance that my use case might be generally applicable, I 
+thought I'd write it up here.  If there's enough interest, it may 
+warrant a minor addition or two to the uploader API.
+
+Scenario: Server web app has been designed to accept a collection of 
+file uploads all batched together into a single POST.  When the upload 
+is complete, the web app sends an email notification to the &quot;superusers&quot; 
+of the system.  This email lists the files that were uploaded as well as 
+other items like user, timestamp, etc.  This is all part of the project 
+specification.
+
+With fluid uploader: The Uploader code is designed to send each file in 
+a separate POST to the receiving web app, and no broader information 
+about the file queue is communicated.  Thus, a simple drop-in 
+implementation of the fluid uploader in the existing web app would 
+produce an annoyingly high number of email notifications, each 
+referencing a single file, for every time a user uploaded several files 
+at once.
+
+Solutions:
+1) Add a listener function that triggers on the completion of the batch, 
+causing a separate AJAX request to tell the server about all the files 
+in the batch.  The web app would hold off sending any emails until it 
+gets this special &quot;I'm done! Here's what I just did...&quot; signal.
+
+I avoided this option on the grounds that first, limiting the number of 
+extra AJAX communications is generally good and second, that it might be 
+difficult to tell which files were just sent in this most recent batch 
+if, for example, the user uploaded two files, then added a few more to 
+the existing queue and uploaded them separately.  What is the &quot;batch&quot;?
+
+2) Set a postParams option on the uploadManager and use that to pass 
+whatever meta data is required.
+
+The problem: postParams, as implemented by the uploadManager, is copied 
+into the underlying swfupload object at the point of instantiation.  At 
+that point, it's too early to know what files are in the queue.  All of 
+my attempts to modify that parameter after the fact failed, though I 
+admit that may be partly because of my unfamiliarity with jQuery and fluid.
+
+3) Use uploadManager listeners to set post_param options directly on the 
+swfupload object.
+
+This is the solution I ended up with.  It works, but it requires diving 
+straight through the uploadManager skin and messing with swfupload 
+directly.  I found that the swfupload.js script includes some interfaces 
+to adjust the post_params later in the game, so I made use of those to 
+send my meta data.  I can provide a more complete code sample if anyone 
+wants it, but here's the important part:
+
+=======================================================================
+jQuery(document).ready(function () {
+   var myUpload = new fluid.progressiveEnhanceableUploader(
+       &quot;.fl-uploader&quot;, &quot;.fl-progressive-enhanceable&quot;, {
+     uploadManager: {
+	// snip
+     },
+
+     listeners: {
+       onUploadStart: function (fileList) {
+         // flist = serialized string of all file names in queue
+         myUpload.uploadManager.swfUploader.addPostParam(
+           &quot;allFiles&quot;, flist);
+         myUpload.uploadManager.swfUploader.addPostParam(
+           &quot;upCount&quot;, fileList.length);
+       },
+			
+       onFileStart: function (file) {
+         var toDo = myUpload.uploadManager.queue.getReadyFiles();
+         myUpload.uploadManager.swfUploader.addPostParam(
+           &quot;remaining&quot;, toDo.length - 1);
+       }
+     },
+
+     decorators: {
+       // snip
+     }
+}
+=======================================================================
+
+Here, when the web app receives a file and the &quot;remaining&quot; parameter is 
+zero, that's the last file in the batch so do whatever actions are 
+required for that batch.  This solution isn't bullet proof, so it needs 
+some more work - what if the user cancels in the middle?  What if 
+something breaks in the middle?  There are lots of less-than-ideal 
+events that could cause that notification to not be sent, but I think 
+with some extra code for other listeners that trap upload errors, it 
+could be made much more solid.  Better, in fact, than the current 
+(non-fluid) version which is more of an all-or-nothing kind of setup.
+
+The ability to add/reset/modify postParams during the course of the 
+upload sequence seems like it could be really useful.  This is where I 
+think a quick API addition could give a more direct accessor to the 
+methods in swfupload.js that manage post_params (addPostParam, 
+setPostParams, etc.).
+
+
+
+Sorry for the long-winded email.  And even more sorry if this issue has 
+been covered before on the list.
+
+  - Aaron
+
+-- 
+Aaron Brown :: <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">aaron at thebrownproject.com</A> :: www.thebrownproject.com
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="004123.html">SVN restructuring update
+</A></li>
+	<LI>Next message: <A HREF="004151.html">fluid infusion uploader - postParams and meta info
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4130">[ date ]</a>
+              <a href="thread.html#4130">[ thread ]</a>
+              <a href="subject.html#4130">[ subject ]</a>
+              <a href="author.html#4130">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

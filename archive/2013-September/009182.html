@@ -1,0 +1,188 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> [Architecture] Combining complex panels in the preferences	framework
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BArchitecture%5D%20Combining%20complex%20panels%20in%20the%20preferences%0A%09framework&In-Reply-To=%3CDAB2F4B3-9307-4DFB-95B9-B63CEF6E82C4%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009179.html">
+   <LINK REL="Next"  HREF="009186.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>[Architecture] Combining complex panels in the preferences	framework</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BArchitecture%5D%20Combining%20complex%20panels%20in%20the%20preferences%0A%09framework&In-Reply-To=%3CDAB2F4B3-9307-4DFB-95B9-B63CEF6E82C4%40gmail.com%3E"
+       TITLE="[Architecture] Combining complex panels in the preferences	framework">obara.justin at gmail.com
+       </A><BR>
+    <I>Tue Sep  3 09:20:54 EDT 2013</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009179.html">[Architecture] Combining complex panels in the preferences	framework
+</A></li>
+        <LI>Next message: <A HREF="009186.html">[Architecture] Combining complex panels in the preferences	framework
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9182">[ date ]</a>
+              <a href="thread.html#9182">[ thread ]</a>
+              <a href="subject.html#9182">[ subject ]</a>
+              <a href="author.html#9182">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Alexander,
+
+You may have come upon another limitation, but perhaps there is a way around. The templates block in the options can take in multiple resources e.g.
+
+resources: {
+	keyEchoTemplate: {},
+	wordEchoTemplate: {}
+}
+
+Although I'm not sure how this is handled by the renderer. So you'll have to try it out and see how things go. 
+
+It seems that my example worked because the templates were already combined. If the above suggestion doesn't work, you could manually insert the fetched templates into the DOM, which should allow the renderer to see it. In the above example you would find the template markup at &quot;that.options.resources.keyEchoTemplate.resourceText&quot; and &quot;that.options.resources.wordEchoTemplate.resourcetext&quot;. You can insert it into the DOM with something like jQuery's append.
+
+You can see something similar from UIO.
+<A HREF="https://github.com/fluid-project/infusion/blob/master/src/components/uiOptions/js/UIOptions.js#L416">https://github.com/fluid-project/infusion/blob/master/src/components/uiOptions/js/UIOptions.js#L416</A>
+
+However, that being said you might run into issues with the auxiliary schema, as it's probably not setup to accept multiple templates for a single component.
+
+Let me know if you have any more thoughts and/or expectations for how you'd like this to all work.
+
+Thanks
+Justin
+
+On 2013-09-02, at 8:45 AM, Alexander Milchev &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">amilchev at asteasolutions.com</A>&gt; wrote:
+
+&gt;<i> Hi Anastasia,
+</I>&gt;<i> 
+</I>&gt;<i> Thank you for the reply, but I'm afraid you got me wrong. Perhaps I should explain myself better.
+</I>&gt;<i> 
+</I>&gt;<i> My ambition is to break a bigger panel so that each piece has its own template.
+</I>&gt;<i> The question is relevant to the grade merging, discussed previously in this thread. I've been working on the Speak Text adjuster group and I tried to merge these two panels into this big one, as Justin suggested. The important part of the auxSchema is that both adjusters' panels' type is the big panel (keyEcho, wordEcho) and all this information is overwritten by the last defined, so these selectors are looked for in this template, instead of the appropriate one.
+</I>&gt;<i> 
+</I>&gt;<i> Is there an elegant way to work around this?
+</I>&gt;<i> 
+</I>&gt;<i> Thanks,
+</I>&gt;<i> Alexander
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> On Mon, Sep 2, 2013 at 3:32 PM, Chris Petsos &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">cpetsos at certh.gr</A>&gt; wrote:
+</I>&gt;<i> Hi Alexander,
+</I>&gt;<i> 
+</I>&gt;<i> I don't know if this is what you need, but in my version of PMT the &quot;big panel&quot; is here and all the &quot;sub-panels&quot; are here (e.g. magnifier-follows, magnifier-position etc.) separate from each other. This is something that is supported out-of-the-box in UIO. You'll get a feeling of how it's being done if you browse the code a bit. Feel free to ask if you have any questions. I don't know if some specialized grade merging is needed for that; or are you trying to perform something more sophisticated?
+</I>&gt;<i> 
+</I>&gt;<i> Cheers,
+</I>&gt;<i> 
+</I>&gt;<i> Chris.
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> On 09/02/2013 03:26 PM, Alexander Milchev wrote:
+</I>&gt;&gt;<i> Hi Anastasia,
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Thank you for the reply, but I'm afraid you got me wrong. Perhaps I should have explained myself better.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> My ambition is to break a bigger panel so that each piece has its own template. 
+</I>&gt;&gt;<i> The question is relevant to the grade merging, discussed previously in this thread. I've been working on the Speak Text adjuster group and I tried to merge these two panels into this big one, as Justin suggested. The important part of the auxSchema is that both adjusters' panels' type is the big panel (keyEcho, wordEcho) and all this information is overwritten by the last defined, so these selectors are looked for in this template, instead of the appropriate one.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Is there an elegant way to work around this?
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Thanks,
+</I>&gt;&gt;<i> Alexander
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> On Fri, Aug 30, 2013 at 10:27 PM, Cheetham, Anastasia &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">acheetham at ocadu.ca</A>&gt; wrote:
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> On 2013-08-30, at 9:43 AM, Alexander Milchev wrote:
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> &gt; Hi everyone,
+</I>&gt;&gt;<i> &gt;
+</I>&gt;&gt;<i> &gt; I tried out the grade merging today and a question popped up.
+</I>&gt;&gt;<i> &gt;
+</I>&gt;&gt;<i> &gt; It seemed to me that no more than one html template could be shared between multiple users of the same panel. This would be the template of the adjuster, defined last in the auxSchema. For instance (in Justin's example), if the auxSchema relates the big panel &quot;fluid.uiOptions.panels.linksControls&quot; to both emphasizeLinks and imputsLarger adjusters and imputsLarger is defined second, then info for template, container and message for emphasizeLinks is neglected and overwritten by those of imputsLarger.
+</I>&gt;&gt;<i> &gt;
+</I>&gt;&gt;<i> &gt; Does this mean that all templates must be stuffed in one big html file (hope it doesn't) and how can the templates be apportioned properly?
+</I>&gt;&gt;<i> &gt;
+</I>&gt;&gt;<i> &gt; Thanks,
+</I>&gt;&gt;<i> &gt; Alexander
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Hi, Alexander,
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> It's possible I'm not quite understanding your question, and if so, please forgive me. But it is certainly possible for each panel to have its own template.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> The auxiliary schema for the starter panels shows how this is done:
+</I>&gt;&gt;<i> <A HREF="https://github.com/fluid-project/infusion/blob/master/src/components/uiOptions/js/StarterSchemas.js">https://github.com/fluid-project/infusion/blob/master/src/components/uiOptions/js/StarterSchemas.js</A>
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> The root part of the schema defines the template that will contain all of the panels:
+</I>&gt;&gt;<i> <A HREF="https://github.com/fluid-project/infusion/blob/master/src/components/uiOptions/js/StarterSchemas.js#L34">https://github.com/fluid-project/infusion/blob/master/src/components/uiOptions/js/StarterSchemas.js#L34</A>
+</I>&gt;&gt;<i> This template contains an empty div for each panel.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> The root part of the schema also defines a root directory for the individual panels:
+</I>&gt;&gt;<i> <A HREF="https://github.com/fluid-project/infusion/blob/master/src/components/uiOptions/js/StarterSchemas.js#L33">https://github.com/fluid-project/infusion/blob/master/src/components/uiOptions/js/StarterSchemas.js#L33</A>
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Each of the panel blocks specifies its own template relative to the root directory:
+</I>&gt;&gt;<i> <A HREF="https://github.com/fluid-project/infusion/blob/master/src/components/uiOptions/js/StarterSchemas.js#L45">https://github.com/fluid-project/infusion/blob/master/src/components/uiOptions/js/StarterSchemas.js#L45</A>
+</I>&gt;&gt;<i> <A HREF="https://github.com/fluid-project/infusion/blob/master/src/components/uiOptions/js/StarterSchemas.js#L66">https://github.com/fluid-project/infusion/blob/master/src/components/uiOptions/js/StarterSchemas.js#L66</A>
+</I>&gt;&gt;<i> <A HREF="https://github.com/fluid-project/infusion/blob/master/src/components/uiOptions/js/StarterSchemas.js#L87">https://github.com/fluid-project/infusion/blob/master/src/components/uiOptions/js/StarterSchemas.js#L87</A>
+</I>&gt;&gt;<i> etc.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> (It isn't necessary to use the root directory prefix, that's just something you can use if it's helpful.)
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Alexander, does this answer your question, or am I confused?
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> --
+</I>&gt;&gt;<i> Anastasia Cheetham     Inclusive Design Research Centre
+</I>&gt;&gt;<i> <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">acheetham at ocadu.ca</A>           Inclusive Design Institute
+</I>&gt;&gt;<i>                                         OCAD University
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> The information in this e-mail and any accompanying files is intended only for the recipients named above. This message may contain CONFIDENTIAL INFORMATION THAT IS LEGALLY PRIVILEGED. If you are not an intended recipient, you may not download, copy, disseminate, distribute or use in any way the information in this e-mail. Any of these actions can be a criminal offense. If you have received this e-mail in error, please notify Astea Solutions AD immediately by reply e-mail, and delete this e-mail and any copies of it.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> _______________________________________________
+</I>&gt;&gt;<i> Architecture mailing list
+</I>&gt;&gt;<i> <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">Architecture at lists.gpii.net</A>
+</I>&gt;&gt;<i> <A HREF="http://lists.gpii.net/cgi-bin/mailman/listinfo/architecture">http://lists.gpii.net/cgi-bin/mailman/listinfo/architecture</A>
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> The information in this e-mail and any accompanying files is intended only for the recipients named above. This message may contain CONFIDENTIAL INFORMATION THAT IS LEGALLY PRIVILEGED. If you are not an intended recipient, you may not download, copy, disseminate, distribute or use in any way the information in this e-mail. Any of these actions can be a criminal offense. If you have received this e-mail in error, please notify Astea Solutions AD immediately by reply e-mail, and delete this e-mail and any copies of it.
+</I>&gt;<i> _______________________________________________
+</I>&gt;<i> Architecture mailing list
+</I>&gt;<i> <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">Architecture at lists.gpii.net</A>
+</I>&gt;<i> <A HREF="http://lists.gpii.net/cgi-bin/mailman/listinfo/architecture">http://lists.gpii.net/cgi-bin/mailman/listinfo/architecture</A>
+</I>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20130903/fd676ca1/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20130903/fd676ca1/attachment.html</A>&gt;
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009179.html">[Architecture] Combining complex panels in the preferences	framework
+</A></li>
+	<LI>Next message: <A HREF="009186.html">[Architecture] Combining complex panels in the preferences	framework
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9182">[ date ]</a>
+              <a href="thread.html#9182">[ thread ]</a>
+              <a href="subject.html#9182">[ subject ]</a>
+              <a href="author.html#9182">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

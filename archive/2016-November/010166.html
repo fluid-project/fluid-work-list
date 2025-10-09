@@ -1,0 +1,131 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> [Architecture] Vagrant QI - Split node_modules
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20%5BArchitecture%5D%20Vagrant%20QI%20-%20Split%20node_modules&In-Reply-To=%3CCAE9TW9AnXwuSUqai3ySJfNR6VJRpwri_1AeUJj7s2DYKpCr0ug%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010164.html">
+   <LINK REL="Next"  HREF="010165.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>[Architecture] Vagrant QI - Split node_modules</H1>
+    <B>Tony Atkins</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20%5BArchitecture%5D%20Vagrant%20QI%20-%20Split%20node_modules&In-Reply-To=%3CCAE9TW9AnXwuSUqai3ySJfNR6VJRpwri_1AeUJj7s2DYKpCr0ug%40mail.gmail.com%3E"
+       TITLE="[Architecture] Vagrant QI - Split node_modules">tony at raisingthefloor.org
+       </A><BR>
+    <I>Wed Nov  9 08:19:12 UTC 2016</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010164.html">Vagrant QI - Split node_modules
+</A></li>
+        <LI>Next message: <A HREF="010165.html">Update on modularisation of Infusion and other projects conversation
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10166">[ date ]</a>
+              <a href="thread.html#10166">[ thread ]</a>
+              <a href="subject.html#10166">[ subject ]</a>
+              <a href="author.html#10166">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi, Giovanni:
+
+Glad to see there is a new option here.  Is the fix already reflected in
+Alfredo's work?  I have started using that, and would rather not move back
+to maintaining local Vagrantfiles.
+
+Cheers,
+
+
+Tony
+
+On Tue, Nov 8, 2016 at 7:45 PM, Tirloni, Giovanni &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">gtirloni at ocadu.ca</A>&gt; wrote:
+
+&gt;<i> Hello,
+</I>&gt;<i>
+</I>&gt;<i>    Some people have experienced issues with node_modules and symlinks
+</I>&gt;<i> being unsupported inside VirtualBox shared folders (Windows); or
+</I>&gt;<i> occasional issues when the VM operating system is a different
+</I>&gt;<i> architecture (e.g. Windows/OSX host and Linux VM) and they try to share
+</I>&gt;<i> the node_modules (using VirtualBox Shared Folders).
+</I>&gt;<i>
+</I>&gt;<i>    If you have experienced such issues (Windows and OSX users are most
+</I>&gt;<i> likely to), please consider adding the following code snippet to your
+</I>&gt;<i> Vagrantfile, right below the config.vm.synced_folder so it gets executed
+</I>&gt;<i> first when the VM boots:
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> <A HREF="https://github.com/GPII/universal/blob/master/Vagrantfile#L33-L38">https://github.com/GPII/universal/blob/master/Vagrantfile#L33-L38</A>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>    This will ensure the node_modules directory inside the VM is separate
+</I>&gt;<i> from the one on the host OS, so `npm install` (or `yarn install`) can
+</I>&gt;<i> run independently.
+</I>&gt;<i>
+</I>&gt;<i>    The rest of the code in the repository continues to be shared as a
+</I>&gt;<i> single entity, just like always. With this solution, we &quot;pierce a hole&quot;
+</I>&gt;<i> into the VirtualBox shared folder and mount the node_modules directory
+</I>&gt;<i> locally within the VM (in this case, in /var/tmp, outside the shared
+</I>&gt;<i> folder).
+</I>&gt;<i>
+</I>&gt;<i> --
+</I>&gt;<i>
+</I>&gt;<i>   Regarding the ability to avoid having to keep Vagrantfile within the
+</I>&gt;<i> repositories, we are working on a Vagrant plugin to automate this work.
+</I>&gt;<i> As this touches various areas (local tests, hosted CI, the YAML config
+</I>&gt;<i> file), work has been progressing slowly as these pieces mature. At this
+</I>&gt;<i> time the code is still alpha quality.
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> Regards,
+</I>&gt;<i> Giovanni
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________
+</I>&gt;<i> Architecture mailing list
+</I>&gt;<i> <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">Architecture at lists.gpii.net</A>
+</I>&gt;<i> <A HREF="http://lists.gpii.net/mailman/listinfo/architecture">http://lists.gpii.net/mailman/listinfo/architecture</A>
+</I>&gt;<i>
+</I>-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20161109/a55f09a6/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20161109/a55f09a6/attachment.html</A>&gt;
+</PRE>
+
+
+
+
+
+
+
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010164.html">Vagrant QI - Split node_modules
+</A></li>
+	<LI>Next message: <A HREF="010165.html">Update on modularisation of Infusion and other projects conversation
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10166">[ date ]</a>
+              <a href="thread.html#10166">[ thread ]</a>
+              <a href="subject.html#10166">[ subject ]</a>
+              <a href="author.html#10166">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

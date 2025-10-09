@@ -1,0 +1,114 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> pager sorting removing jquery event handlers
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20pager%20sorting%20removing%20jquery%20event%20handlers&In-Reply-To=%3C4D418C0E.8000305%40doit.wisc.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007588.html">
+   <LINK REL="Next"  HREF="007590.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>pager sorting removing jquery event handlers</H1>
+    <B>Eric Dalquist</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20pager%20sorting%20removing%20jquery%20event%20handlers&In-Reply-To=%3C4D418C0E.8000305%40doit.wisc.edu%3E"
+       TITLE="pager sorting removing jquery event handlers">eric.dalquist at doit.wisc.edu
+       </A><BR>
+    <I>Thu Jan 27 15:15:26 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007588.html">pager sorting removing jquery event handlers
+</A></li>
+        <LI>Next message: <A HREF="007590.html">Nomination for Heidi Valles for Fluid SVN commit access
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7589">[ date ]</a>
+              <a href="thread.html#7589">[ thread ]</a>
+              <a href="subject.html#7589">[ subject ]</a>
+              <a href="author.html#7589">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>That fixed it, thanks.
+
+On 1/27/11 8:50 AM, Justin Obara wrote:
+&gt;<i> Hi Eric,
+</I>&gt;<i>
+</I>&gt;<i> If I'm not mistaken, you should be able to just move the rsf:id from the anchor to the th.
+</I>&gt;<i> (i.e.&lt;th rsf:id=&quot;date&quot; class=&quot;...&quot;&gt;&lt;a&gt;Date&lt;/a&gt;&lt;/th&gt;)
+</I>&gt;<i>
+</I>&gt;<i> Thanks
+</I>&gt;<i> Justin
+</I>&gt;<i>
+</I>&gt;<i> On 2011-01-26, at 7:49 PM, Eric Dalquist wrote:
+</I>&gt;<i>
+</I>&gt;&gt;<i> I have a pager setup with sortable columns, the table head looks like:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> &lt;thead&gt;
+</I>&gt;&gt;<i> &lt;tr rsf:id=&quot;header:&quot;&gt;
+</I>&gt;&gt;<i> &lt;th class=&quot;flc-pager-sort-header hrs-pager-head-date hrs-clickable&quot;&gt;&lt;a href=&quot;javascript:;&quot; rsf:id=&quot;date&quot;&gt;Date&lt;/a&gt;&lt;/th&gt;
+</I>&gt;&gt;<i> &lt;th class=&quot;flc-pager-sort-header hrs-pager-head-status hrs-clickable&quot;&gt;&lt;a href=&quot;javascript:;&quot; rsf:id=&quot;status&quot;&gt;Status&lt;/a&gt;&lt;/th&gt;
+</I>&gt;&gt;<i> &lt;th class=&quot;flc-pager-sort-header hrs-pager-head-total hrs-clickable&quot;&gt;&lt;a href=&quot;javascript:;&quot; rsf:id=&quot;total&quot;&gt;Total&lt;/a&gt;&lt;/th&gt;
+</I>&gt;&gt;<i> &lt;th class=&quot;flc-pager-sort-header hrs-pager-head-type hrs-clickable&quot;&gt;&lt;a href=&quot;javascript:;&quot; rsf:id=&quot;type&quot;&gt;Type&lt;/a&gt;&lt;/th&gt;
+</I>&gt;&gt;<i> &lt;/tr&gt;
+</I>&gt;&gt;<i> &lt;/thead&gt;
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> To make it so the user can click anywhere in the&lt;th&gt;  I have a little bit of jquery that does:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>         (&quot;.hrs-clickable&quot;).click(function() {
+</I>&gt;&gt;<i>             //Simulate a click on the first anchor and click on it
+</I>&gt;&gt;<i>             $(this).find(&quot;a&quot;).first().click();
+</I>&gt;&gt;<i>         });
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> The problem is this only works once. It appears that when a sort event occurs all of my click handlers disappear. Doing the following in my click code fixes it:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>         (&quot;.hrs-clickable&quot;).live(&quot;click&quot;, function() {
+</I>&gt;&gt;<i>             //Simulate a click on the first anchor and click on it
+</I>&gt;&gt;<i>             $(this).find(&quot;a&quot;).first().click();
+</I>&gt;&gt;<i>         });
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> I'd rather that my event handlers that I add to the th elements stayed in place after a sort happens though. I'm using Fluid 1.2.1.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> -Eric
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> _______________________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: smime.p7s
+Type: application/pkcs7-signature
+Size: 3397 bytes
+Desc: S/MIME Cryptographic Signature
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20110127/286a7c7e/attachment.bin">http://fluidproject.org/pipermail/fluid-work/attachments/20110127/286a7c7e/attachment.bin</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007588.html">pager sorting removing jquery event handlers
+</A></li>
+	<LI>Next message: <A HREF="007590.html">Nomination for Heidi Valles for Fluid SVN commit access
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7589">[ date ]</a>
+              <a href="thread.html#7589">[ thread ]</a>
+              <a href="subject.html#7589">[ subject ]</a>
+              <a href="author.html#7589">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

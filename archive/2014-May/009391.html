@@ -1,0 +1,132 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Question about jqUnit for non-kettle apps...
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Question%20about%20jqUnit%20for%20non-kettle%20apps...&In-Reply-To=%3CCAE9TW9CCrGBAOnvnVWaD5QHZRqCKMGy9CErq1zdnyc4_1OQkZg%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009390.html">
+   <LINK REL="Next"  HREF="009395.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Question about jqUnit for non-kettle apps...</H1>
+    <B>Tony Atkins</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Question%20about%20jqUnit%20for%20non-kettle%20apps...&In-Reply-To=%3CCAE9TW9CCrGBAOnvnVWaD5QHZRqCKMGy9CErq1zdnyc4_1OQkZg%40mail.gmail.com%3E"
+       TITLE="Question about jqUnit for non-kettle apps...">tony at raisingthefloor.org
+       </A><BR>
+    <I>Fri May  9 08:11:05 EDT 2014</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009390.html">Infusion 1.5 docs: Upgrade tutorials?
+</A></li>
+        <LI>Next message: <A HREF="009395.html">Question about jqUnit for non-kettle apps...
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9391">[ date ]</a>
+              <a href="thread.html#9391">[ thread ]</a>
+              <a href="subject.html#9391">[ subject ]</a>
+              <a href="author.html#9391">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi, All:
+
+I am working on writing tests for things other than Kettle, such as express
+and couchdb.  I have been using the following URLs as my starting template:
+
+<A HREF="https://github.com/GPII/universal/blob/master/tests/all-tests.js">https://github.com/GPII/universal/blob/master/tests/all-tests.js</A>
+<A HREF="https://github.com/GPII/universal/blob/master/tests/DevelopmentTests.js">https://github.com/GPII/universal/blob/master/tests/DevelopmentTests.js</A>
+
+After a quick tour from Antranig, I managed to get to the point where I
+could run a sanity check (1=1) test, but in doing so I noticed that there
+are a quite a few apparent unstated assumptions.  You must have certain
+structures to use the test harness, and the errors returned if you lack
+these things are not at all intuitive.
+
+Setting that aside, the key point is that I have two basic goals that I
+have not yet been able to achieve:
+
+*1.  I do not want to run kettle.*
+
+I either want to know how not to run kettle at all, or how to create a
+custom server.  If you omit the server from your test configuration, the
+tests won't run at all.  I tried mocking kettle.server and using that
+instead of kettle, but was unable to get that working either (the errors
+were similar to those below, about &quot;apply&quot; methods on undefined).
+
+*2.  I want to call my own setup and teardown code before and after my
+tests.*
+
+I would like to instantiate a pouchdb instance (for example) and then start
+express before running my tests, and then tear down both after all tests
+are run.  I can see that we have passthroughs to some qunit functions, but
+not their setup and teardown functions.
+
+I tried calling my own gpii-registered functions from testDefs.sequence,
+that seems to expect a function that is derived from a particular prototype
+that includes an &quot;apply&quot; function:
+
+TypeError: Object #&lt;Object&gt; has no method 'apply'
+
+    at Object.fluid.invokeGlobalFunction
+&gt;<i> (/Users/duhrer/Source/rtf/rtf-terms-registry/express/node_modules/infusion/src/framework/core/js/Fluid.js:943:25)
+</I>
+
+I have been unable to find a good example or documentation where anything
+like this is done, and could use some help.
+
+If you'd like to see the code, it's here, and I have left it broken for now:
+
+<A HREF="https://github.com/the-t-in-rtf/common-terms-registry">https://github.com/the-t-in-rtf/common-terms-registry</A>
+
+Don't worry about the million other things that I swear I am working to
+clean up.  Just navigate to the &quot;express&quot; directory and run &quot;node
+tests/all-tests.js&quot; to see the error.
+
+Any ideas about what's wrong or (even better) suggestions about a
+reasonable way to achieve the two goals (not running kettle, passing in
+setup/teardown functions) would be greatly appreciated.
+
+Thanks,
+
+
+Tony
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140509/b222a0df/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140509/b222a0df/attachment.html</A>&gt;
+</PRE>
+
+
+
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009390.html">Infusion 1.5 docs: Upgrade tutorials?
+</A></li>
+	<LI>Next message: <A HREF="009395.html">Question about jqUnit for non-kettle apps...
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9391">[ date ]</a>
+              <a href="thread.html#9391">[ thread ]</a>
+              <a href="subject.html#9391">[ subject ]</a>
+              <a href="author.html#9391">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

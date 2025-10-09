@@ -1,0 +1,128 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> My Collection ENGAGE-418 patch
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20My%20Collection%20ENGAGE-418%20patch&In-Reply-To=%3C4B826BC2.7020308%40asteasolutions.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="006589.html">
+   <LINK REL="Next"  HREF="006601.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>My Collection ENGAGE-418 patch</H1>
+    <B>Svetoslav Nedkov</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20My%20Collection%20ENGAGE-418%20patch&In-Reply-To=%3C4B826BC2.7020308%40asteasolutions.com%3E"
+       TITLE="My Collection ENGAGE-418 patch">snedkov at asteasolutions.com
+       </A><BR>
+    <I>Mon Feb 22 11:34:26 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="006589.html">Send MyCollection
+</A></li>
+        <LI>Next message: <A HREF="006601.html">My Collection ENGAGE-418 patch
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6580">[ date ]</a>
+              <a href="thread.html#6580">[ thread ]</a>
+              <a href="subject.html#6580">[ subject ]</a>
+              <a href="author.html#6580">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Colin, Justin,
+
+I have reworked My Collection to support language switching. This 
+involved changing the Lucene CouchDB view to support language queries as 
+well as the native Couch view to return the McCord artifact ID.
+Another change is the new parametrized  view in Engage config file that 
+limits the returned documents to 256, otherwise CouchDB Lucene returns 
+25 documents as a maximum.
+When querying for artifacts by McCord ID the documents are returned in 
+the order they were processed, i.e. by their UUID, so I had to reorder 
+the artifacts in My Collection service.
+
+Here is the Lucene view with language index:
+
+   &quot;by_id&quot;: {
+       &quot;defaults&quot;: {
+           &quot;store&quot;: &quot;no&quot;
+       },
+       &quot;index&quot;: &quot;function(doc) {var ret=new Document(); 
+ret.add(doc.artifact.id); ret.add(doc.artifact.lang); return ret;}&quot;
+   }
+
+
+The native view that returns the McCord ID:
+
+function (doc) {
+    var artifact = doc.artifact;
+    emit({
+        'accessNumber': artifact.label.accessnumber,
+        'lang': artifact.lang
+    }, {
+        'title': artifact.label.title || artifact.label.object,
+        'artist': artifact.label.artist,
+        'dated': artifact.label.dated,
+        'medium': artifact.label.medium,
+        'dimensions': artifact.label.dimensions,
+        'mention': artifact.label.mention,
+        'accessnumber': artifact.label.accessnumber,
+        'description': artifact.description || &quot;&quot;,
+        'mediaCount': artifact.mediafiles ? 
+artifact.mediafiles.mediafile.length.toString() || &quot;0&quot; : &quot;0&quot;,
+        'media': artifact.mediafiles ? artifact.mediafiles.mediafile || 
+[] : [],
+        'commentsCount': artifact.comments ? artifact.comments.cnt || 
+&quot;0&quot; : &quot;0&quot;,
+        'comments': artifact.comments ? artifact.comments.comment || [] 
+:<i> [],
+</I>        'relatedArtifactsCount': artifact.related_artifacts ? 
+artifact.related_artifacts.cnt || &quot;0&quot; : &quot;0&quot;,
+        'relatedArtifacts': artifact.related_artifacts ? 
+artifact.related_artifacts.artifact || [] : [],
+        'image': artifact.images ? artifact.images.image : [],
+        'artifactId': artifact.id
+    });
+}
+
+
+
+The patch is attached to:
+
+<A HREF="http://issues.fluidproject.org/browse/ENGAGE-418">http://issues.fluidproject.org/browse/ENGAGE-418</A>
+
+
+
+Regards,
+
+Svetoslav
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="006589.html">Send MyCollection
+</A></li>
+	<LI>Next message: <A HREF="006601.html">My Collection ENGAGE-418 patch
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6580">[ date ]</a>
+              <a href="thread.html#6580">[ thread ]</a>
+              <a href="subject.html#6580">[ subject ]</a>
+              <a href="author.html#6580">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

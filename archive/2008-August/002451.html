@@ -1,0 +1,136 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> state management plug-in idea
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20state%20management%20plug-in%20idea&In-Reply-To=%3C8752A3A5-628E-40B8-B319-3A081C09A71C%40media.berkeley.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002449.html">
+   <LINK REL="Next"  HREF="002452.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>state management plug-in idea</H1>
+    <B>Eli Cochran</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20state%20management%20plug-in%20idea&In-Reply-To=%3C8752A3A5-628E-40B8-B319-3A081C09A71C%40media.berkeley.edu%3E"
+       TITLE="state management plug-in idea">eli at media.berkeley.edu
+       </A><BR>
+    <I>Thu Aug 14 18:20:19 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002449.html">Berkeley MIA at stand-up tomorrow
+</A></li>
+        <LI>Next message: <A HREF="002452.html">state management plug-in idea
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2451">[ date ]</a>
+              <a href="thread.html#2451">[ thread ]</a>
+              <a href="subject.html#2451">[ subject ]</a>
+              <a href="author.html#2451">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Walking into the office today, I had an idea. It's not well thought  
+out but I want to toss it out for consideration.
+
+There are a number of ways that &quot;state&quot; is managed for both  
+functionality, accessibility and presentation in DOM/HTML/CSS/ARIA.  
+For the most part these ways are not very consistent, coordinated or  
+interoperable.  Some of the problems are just the same old browser  
+foo: browsers not being up-to-date, not supporting the latest and  
+greatest, or supporting things in inconsistent ways. And some of the  
+problems are that the different areas (functionality, presentation,  
+and accessibility) have different needs.
+
+Let's take something basic like the concept of &quot;disabled&quot;.
+
+HTML Attributes
+Many elements, specifically form elements support a &quot;disabled&quot;  
+attribute: &lt;input type=&quot;text&quot; disabled=&quot;disabled&quot; value=&quot;some value&quot; /&gt;
+
+And, pretty consistently, the browsers support the &quot;functionality&quot; of  
+the disabled attribute. If a form element is set to disabled you will  
+no longer be able to interact with the element.
+
+Styling and CSS
+Some browsers (I'm not looking up which ones at the moment), do some  
+automatic styling of elements that have the disabled attribute. But it  
+is inconsistent from browser to browser (just as the default styling  
+for form elements is different from browser to browser).
+
+And all the browsers except IE6 allow you to apply your own styles to  
+elements using the CSS attribute syntax: input[disabled=&quot;disabled&quot;] {}.
+
+But IE6 is lacking, and so to do styling on a disabled element we also  
+need to assign a CSS class to the element:
+&lt;input type=&quot;text&quot; disabled=&quot;disabled&quot; value=&quot;some value&quot;  
+class=&quot;disabled&quot; /&gt;
+and build up a corresponding style
+input[disabled=&quot;disabled&quot;], input.disabled {}
+
+ARIA
+Additionally you want to add an ARIA state to the element to fully  
+support screen readers.
+&lt;input type=&quot;text&quot; disabled=&quot;disabled&quot; value=&quot;some value&quot;  
+class=&quot;disabled&quot; aria-disabled=&quot;true&quot; /&gt;
+
+In an ideal world, all browsers, all css, all functionality, all  
+accessibility would key off of one attribute that could be set in one  
+place. But we don't have that. (although if IE6 fell off the map, we'd  
+be 98% of the way there.)
+
+So we're stuck with setting three things if we want to programatically  
+make something disabled: html attribute, css class, and ARIA  
+attribute. And this is just for disabled for one kind of element, some  
+elements would have different and, more or less, complex rules.
+
+What if we had a state plugin (jQuery of course) that allowed us to  
+say $(elm).state('disabled'); that would set all three for us in one  
+shot?
+
+Obviously this would have to be driven by some large data object that  
+contained information about which elements get which attributes, and  
+which matching class, and allow for custom states and classes, and  
+some logic for when states are applied, removed, changed, etc.
+
+Does this make sense? I'm sure that I'm missing a bunch of things here.
+
+Thanks for your consideration,
+Eli
+
+. . . . . . . . . . .  .  .   .    .      .         .              .                     .
+
+Eli Cochran
+user interaction developer
+ETS, UC Berkeley
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20080814/1baebff2/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20080814/1baebff2/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002449.html">Berkeley MIA at stand-up tomorrow
+</A></li>
+	<LI>Next message: <A HREF="002452.html">state management plug-in idea
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2451">[ date ]</a>
+              <a href="thread.html#2451">[ thread ]</a>
+              <a href="subject.html#2451">[ subject ]</a>
+              <a href="author.html#2451">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

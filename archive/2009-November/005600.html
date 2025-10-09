@@ -1,0 +1,139 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> looking for leads as to why Infusion Builder tests are failing.
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20looking%20for%20leads%20as%20to%20why%20Infusion%20Builder%20tests%20are%20failing.&In-Reply-To=%3C4AF083AD.2030801%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005590.html">
+   <LINK REL="Next"  HREF="005586.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>looking for leads as to why Infusion Builder tests are failing.</H1>
+    <B>Laurel A. Williams</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20looking%20for%20leads%20as%20to%20why%20Infusion%20Builder%20tests%20are%20failing.&In-Reply-To=%3C4AF083AD.2030801%40utoronto.ca%3E"
+       TITLE="looking for leads as to why Infusion Builder tests are failing.">laurel.williams at utoronto.ca
+       </A><BR>
+    <I>Tue Nov  3 19:25:33 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005590.html">looking for leads as to why Infusion Builder tests are failing.
+</A></li>
+        <LI>Next message: <A HREF="005586.html">generation of fluid zip file name
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5600">[ date ]</a>
+              <a href="thread.html#5600">[ thread ]</a>
+              <a href="subject.html#5600">[ subject ]</a>
+              <a href="author.html#5600">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi all,
+
+Because I had a little Justin time available to me today, he showed me 
+some investigations that he had done on this problem. I've posted the 
+results here:
+<A HREF="http://issues.fluidproject.org/browse/FLUID-3231">http://issues.fluidproject.org/browse/FLUID-3231</A>
+
+That is all I'm going to do on this task for now.
+
+Laurel
+
+Colin Clark wrote:
+&gt;<i> Hi Laurel,
+</I>&gt;<i>
+</I>&gt;<i> On 27-Oct-09, at 11:44 AM, Laurel A. Williams wrote:
+</I>&gt;<i>
+</I>&gt;&gt;<i> I'm trying to determine why I have some JS tests failing in the 
+</I>&gt;&gt;<i> Infusion Builder and wondering if anyone has any leads to point me to 
+</I>&gt;&gt;<i> the solution. In FireFox 3.5.3 on XP when the tests are run, a bunch 
+</I>&gt;&gt;<i> of them (specifically 4, 5, 6, 12, 13, 14)  fail, but only on every 
+</I>&gt;&gt;<i> second reload of the test page. In IE 8 on XP the tests fail (4, 5, 
+</I>&gt;&gt;<i> 6, 12, 13, 14 and also 8, 16) all the time. This is peculiar enough 
+</I>&gt;&gt;<i> to make me wonder in anyone else has seen anything similar.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> If you want to try the tests yourself, check out 
+</I>&gt;&gt;<i> <A HREF="https://source.fluidproject.org/svn/incubator/custom-build/trunk/">https://source.fluidproject.org/svn/incubator/custom-build/trunk/</A> and 
+</I>&gt;&gt;<i> run infusion-builder/tests/html/customBuild-tests.html
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Thanks in advance for your thoughts.
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> This didn't ring any bells for me, but I did take some time to trace 
+</I>&gt;<i> through your tests to learn more about what is going on. It looks 
+</I>&gt;<i> pretty clear to me that a call to jQuery UI's simulate() is failing 
+</I>&gt;<i> periodically.  The element you are trying to click on is definitely 
+</I>&gt;<i> there, it's just not correctly receiving the event. I'm seeing this, 
+</I>&gt;<i> for example, at line 404 of customBuild-tests.js.
+</I>&gt;<i>
+</I>&gt;<i> I'd like to hear more from others who know simulate() better than I 
+</I>&gt;<i> do. If necessary, an alternative approach is to programmatically 
+</I>&gt;<i> adjust the &quot;checked&quot; attribute on your checkboxes instead of 
+</I>&gt;<i> simulating click events.
+</I>&gt;<i>
+</I>&gt;<i> An aside, I found your tests really difficult to debug, due to the 
+</I>&gt;<i> strange way you've structured them. It looks like you committed a big 
+</I>&gt;<i> refactoring to these tests back at r7673, and I'm not sure it was 
+</I>&gt;<i> entirely for the best. By moving your test functions out into these 
+</I>&gt;<i> &quot;generateXyz&quot; functions on a &quot;pseudo-that&quot; called &quot;testingFunctions,&quot; 
+</I>&gt;<i> you make it harder to set breakpoints in a specific test, rather than 
+</I>&gt;<i> for the general case of all similar tests. It also makes readability 
+</I>&gt;<i> more difficult. This feels to me like an attempt to remove repetitive 
+</I>&gt;<i> code, but at the wrong level of abstraction. I really like how 
+</I>&gt;<i> thorough all of these tests are, but I find it hard to quickly see the 
+</I>&gt;<i> difference between utility code, setup code, and the test bodies.
+</I>&gt;<i>
+</I>&gt;<i> At some point in the future, let's consider what it would take to 
+</I>&gt;<i> split up these tests into smaller units based. That said, I don't 
+</I>&gt;<i> think we want to invest the time in reworking these tests yet again 
+</I>&gt;<i> before we get the Builder released. It's something you'll probably 
+</I>&gt;<i> encounter yourself as you use Firebug to track down this issue, but 
+</I>&gt;<i> something that can wait for a bit.
+</I>&gt;<i>
+</I>&gt;<i> Hope this helps,
+</I>&gt;<i>
+</I>&gt;<i> Colin
+</I>&gt;<i>
+</I>&gt;<i> ---
+</I>&gt;<i> Colin Clark
+</I>&gt;<i> Technical Lead, Fluid Project
+</I>&gt;<i> <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: laurel_williams.vcf
+Type: text/x-vcard
+Size: 269 bytes
+Desc: not available
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20091103/b64452b6/attachment.vcf">http://fluidproject.org/pipermail/fluid-work/attachments/20091103/b64452b6/attachment.vcf</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005590.html">looking for leads as to why Infusion Builder tests are failing.
+</A></li>
+	<LI>Next message: <A HREF="005586.html">generation of fluid zip file name
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5600">[ date ]</a>
+              <a href="thread.html#5600">[ thread ]</a>
+              <a href="subject.html#5600">[ subject ]</a>
+              <a href="author.html#5600">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

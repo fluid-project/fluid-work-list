@@ -1,0 +1,228 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Modal dialogs
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Modal%20dialogs&In-Reply-To=%3C20080724152644.81106tvp3sfseeck%40web.mail.umich.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002328.html">
+   <LINK REL="Next"  HREF="002332.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Modal dialogs</H1>
+    <B>Jim Eng</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Modal%20dialogs&In-Reply-To=%3C20080724152644.81106tvp3sfseeck%40web.mail.umich.edu%3E"
+       TITLE="Modal dialogs">jimeng at umich.edu
+       </A><BR>
+    <I>Thu Jul 24 19:26:44 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002328.html">Modal dialogs
+</A></li>
+        <LI>Next message: <A HREF="002332.html">Modal dialogs
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2329">[ date ]</a>
+              <a href="thread.html#2329">[ thread ]</a>
+              <a href="subject.html#2329">[ subject ]</a>
+              <a href="author.html#2329">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Thanks, Noah.  We had a number of issues with simplemodal.  I think  
+the jquery dialog may be better as a general purpose solution in sakai.
+
+If tools will still be in iframes for a while and if more than one or  
+two tools need to use modal dialogs, it seems like we might want the  
+portal to have the scripts and css that are needed to let tools  
+overlay the entire window and have a modal dialog appear above the  
+overlay.  But to do that, we'd need to agree on what we will be using  
+throughout sakai and what specific files would need to be in the  
+top-level document.  If the fluid widgets are included in the portal,  
+we may get everything to support the jquery modal dialog there for free.
+
+A couple questions: is there overhead to having jquery (or support for  
+some other modal dialog) in the top-level document, and (if so) is it  
+worthwhile to do this?
+
+Jim
+
+
+
+Quoting Noah Botimer &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">botimer at umich.edu</A>&gt;:
+
+&gt;<i> Jim,
+</I>&gt;<i>
+</I>&gt;<i> I haven't done it for the jQuery plugin, but I did this &quot;breakout&quot;  
+</I>&gt;<i> work with SimpleModal in Sakai.  I'm pretty sure I detailed the  
+</I>&gt;<i> specifics earlier in this thread, so I won't go over them all again.  
+</I>&gt;<i>  But there is definitely some maneuvering required.
+</I>&gt;<i>
+</I>&gt;<i> Probably the most painful thing is that the CSS for the dialog is  
+</I>&gt;<i> generally not available in the portal frame where it has to launch.   
+</I>&gt;<i> I worked around it by doing inline styles via jQuery's .css() stuff.
+</I>&gt;<i>
+</I>&gt;<i> There may be a mechanism for a tool to inform the portal of a  
+</I>&gt;<i> required CSS resource, but I think that's edging some brittle work.   
+</I>&gt;<i> The portal frame may persist while the needs for tool resources  
+</I>&gt;<i> change -- not a pretty or workable situation since you can't load or  
+</I>&gt;<i> unload CSS dynamically with any level of reliability.
+</I>&gt;<i>
+</I>&gt;<i> Thanks,
+</I>&gt;<i> -Noah
+</I>&gt;<i>
+</I>&gt;<i> On Jul 24, 2008, at 2:43 PM, Jim Eng wrote:
+</I>&gt;<i>
+</I>&gt;&gt;<i> Thanks, Colin.  That helps a lot.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> The jquery dialog looks good.  It doesn't entirely solve the  
+</I>&gt;&gt;<i> problem, but it looks like it might be better than the simplemodal  
+</I>&gt;&gt;<i> we are using now.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> I put the URL for the sample page you sent  
+</I>&gt;&gt;<i> (<A HREF="http://ui.jquery.com/functional_demos/#ui.dialog">http://ui.jquery.com/functional_demos/#ui.dialog</A>) into the  
+</I>&gt;&gt;<i> web-content tool in sakai and set the frame height to 2400 pixels.   
+</I>&gt;&gt;<i> That simulates the case we have for the SRG authoring context.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> The modal actually shows up off the screen in that case, centered  
+</I>&gt;&gt;<i> in the 2400-pixel tall space, but the tool frame scrolls so the top  
+</I>&gt;&gt;<i> bar of the dialog is visible at the bottom of the frame.    I had  
+</I>&gt;&gt;<i> to scroll the frame manually to see the content of the dialog, but  
+</I>&gt;&gt;<i> at least I could see the top bar of the dialog box.  Also, it  
+</I>&gt;&gt;<i> seemed to be modal for everything inside the iframe but I could use  
+</I>&gt;&gt;<i> buttons in the top-level of sakai (the iframe's parent).  And when  
+</I>&gt;&gt;<i> I used the modal dialog with overlay, the overlay covered the  
+</I>&gt;&gt;<i> iframe only -- not the entire browser window.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> These results are not surprising.  To get it tow work otherwise,  
+</I>&gt;&gt;<i> we'd need the contents of the page in the iframe to invoke  
+</I>&gt;&gt;<i> javascript and manipulate the DOM in the top-level browser window.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> It seems to me that we will need this capability unless we dump the  
+</I>&gt;&gt;<i> iframes entirely (a good goal even without this additional  
+</I>&gt;&gt;<i> motivation).  Maybe we'll want to figure out a way to make the  
+</I>&gt;&gt;<i> modal dialog appear in the top-level sakai window even though it's  
+</I>&gt;&gt;<i> launched by a script inside an iframe.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Jim
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Quoting Colin Clark &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">colin.clark at utoronto.ca</A>&gt;:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Jim,
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Apologies for responding to this thread so late. It got lost in  
+</I>&gt;&gt;&gt;<i> the whirlwind of conference travel and preparation.
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Fluid is using the Dialog widget from jQuery UI 1.5 for our  
+</I>&gt;&gt;&gt;<i> Uploader component.  It seems to work pretty well for us, and it  
+</I>&gt;&gt;&gt;<i> has some nice features. You can try out a working demo here:
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> <A HREF="http://ui.jquery.com/functional_demos/#ui.dialog">http://ui.jquery.com/functional_demos/#ui.dialog</A>
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> At the moment, we're working on adding keyboard navigation and  
+</I>&gt;&gt;&gt;<i> ARIA support to Uploader for the Infusion 0.4 release. As part of  
+</I>&gt;&gt;&gt;<i> this work, we're going to make the jQuery UI Dialog accessible,  
+</I>&gt;&gt;&gt;<i> too. If all goes well, I hope these improvements will be included  
+</I>&gt;&gt;&gt;<i> in an upcoming release of jQuery.
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> As for your specific issues, I don't know how it would work within  
+</I>&gt;&gt;&gt;<i> an iFrame, but I suspect this is a common problem.
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Noah had mentioned problems with some dialog where they weren't  
+</I>&gt;&gt;&gt;<i> truly modal, allowing users to navigate via keyboard outside the  
+</I>&gt;&gt;&gt;<i> document. The jQuery UI Dialog does seem to correctly swallow both  
+</I>&gt;&gt;&gt;<i> mouse and keyboard events outside of the dialog, so it functions  
+</I>&gt;&gt;&gt;<i> in a truly modal way.
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Hope this helps,
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Colin
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> On 22-Jun-08, at 4:18 PM, Jim Eng wrote:
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> In the authoring environment for Sakaibrary's Subject Research  
+</I>&gt;&gt;&gt;&gt;<i> Guide tool, there are a few places where we need a modal dialog.  
+</I>&gt;&gt;&gt;&gt;<i> We have been using the jquery.simplemodal.js plug-in for that  
+</I>&gt;&gt;&gt;&gt;<i> (<A HREF="http://www.ericmmartin.com/projects/simplemodal/">http://www.ericmmartin.com/projects/simplemodal/</A>).  It works  
+</I>&gt;&gt;&gt;&gt;<i> pretty well but there are some open issues.  In another project,  
+</I>&gt;&gt;&gt;&gt;<i> Noah Botimer is using the SimpleModal plug-in and has outlined  
+</I>&gt;&gt;&gt;&gt;<i> some changes he made to fix some of the issues we're having.  I  
+</I>&gt;&gt;&gt;&gt;<i> haven't had a chance to look at Noah's work yet.
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> I am writing to inquire whether anyone else is working on similar  
+</I>&gt;&gt;&gt;&gt;<i> issues in sakai or implementing modal dialogs in other ways.  My  
+</I>&gt;&gt;&gt;&gt;<i> hope is that we can agree on a standard approach to modal dialogs  
+</I>&gt;&gt;&gt;&gt;<i> across sakai that will not have the problems we've encountered.
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> Here's a brief description of the issues we are having:  When  
+</I>&gt;&gt;&gt;&gt;<i> launched, SimpleModal covers our current document with a grey  
+</I>&gt;&gt;&gt;&gt;<i> overlay (in a div) and shows the modal dialog in the center of  
+</I>&gt;&gt;&gt;&gt;<i> that overlay.  There are two problems with the way we have  
+</I>&gt;&gt;&gt;&gt;<i> implemented that using the SimpleModal plug-in.  First, our  
+</I>&gt;&gt;&gt;&gt;<i> document is in an iframe, so only that part of the UI is  
+</I>&gt;&gt;&gt;&gt;<i> greyed-out.  Ideally the entire sakai UI would be covered to make  
+</I>&gt;&gt;&gt;&gt;<i> the dialog more fully modal (i.e. the user would need to dismiss  
+</I>&gt;&gt;&gt;&gt;<i> the modal dialog before initiating some action within sakai but  
+</I>&gt;&gt;&gt;&gt;<i> outside the modal dialog).  Also, the modal dialog is centered in  
+</I>&gt;&gt;&gt;&gt;<i> the overlay, which may extend well beyond the visible portion of  
+</I>&gt;&gt;&gt;&gt;<i> the document in the browser window.  The user may need to scroll  
+</I>&gt;&gt;&gt;&gt;<i> up or down to see the modal dialog. I think it's likely that this  
+</I>&gt;&gt;&gt;&gt;<i> is a problem in our configuration of the plug-in, but I haven't  
+</I>&gt;&gt;&gt;&gt;<i> yet seen a way to fix that (still need to look at Noah's work to  
+</I>&gt;&gt;&gt;&gt;<i> see whether this is addressed there).  Our most immediate need is  
+</I>&gt;&gt;&gt;&gt;<i> to fix the positioning of the modal dialog so the user doesn't  
+</I>&gt;&gt;&gt;&gt;<i> need to scroll to find it.
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> My major question is whether anybody else is working with  
+</I>&gt;&gt;&gt;&gt;<i> SimpleModal or other methods of implementing modal dialogs in  
+</I>&gt;&gt;&gt;&gt;<i> sakai.  Is there already a preferred way to do this in sakai?  If  
+</I>&gt;&gt;&gt;&gt;<i> not, does anybody have suggestions about how we should decide on  
+</I>&gt;&gt;&gt;&gt;<i> a preferred way to do this?
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> Thanks.
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> Jim
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>
+
+
+Jim Eng
+<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">jimeng at umich.edu</A>
+734-647-6976
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002328.html">Modal dialogs
+</A></li>
+	<LI>Next message: <A HREF="002332.html">Modal dialogs
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2329">[ date ]</a>
+              <a href="thread.html#2329">[ thread ]</a>
+              <a href="subject.html#2329">[ subject ]</a>
+              <a href="author.html#2329">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

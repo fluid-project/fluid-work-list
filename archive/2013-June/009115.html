@@ -1,0 +1,117 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> More about the schema for UI Options and Enhancer
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20More%20about%20the%20schema%20for%20UI%20Options%20and%20Enhancer&In-Reply-To=%3C8925723D-B821-4475-AB09-82ADA7166DD0%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009114.html">
+   <LINK REL="Next"  HREF="009116.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>More about the schema for UI Options and Enhancer</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20More%20about%20the%20schema%20for%20UI%20Options%20and%20Enhancer&In-Reply-To=%3C8925723D-B821-4475-AB09-82ADA7166DD0%40gmail.com%3E"
+       TITLE="More about the schema for UI Options and Enhancer">obara.justin at gmail.com
+       </A><BR>
+    <I>Thu Jun 20 10:11:30 EDT 2013</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009114.html">UIO/GPII schema talk today during the community meeting time
+</A></li>
+        <LI>Next message: <A HREF="009116.html">July is Discovery Tool Sprint Time!
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9115">[ date ]</a>
+              <a href="thread.html#9115">[ thread ]</a>
+              <a href="subject.html#9115">[ subject ]</a>
+              <a href="author.html#9115">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Yesterday afternoon we had another discussion about the schema and how it will relate to UIO, UIE, and GPII. I feel that we've come to a  clearer understanding of how the pieces will fit and work together, and will attempt to describe those interactions here.
+
+Goals for the schema:
+enable entire work of constructing a UIO component with completely declarative information
+harmonize with work in GPII - Common Terms Registry - create a stable and global identity for every pref in a UIO panel
+
+The GPII will have a Common Terms Registry defining the common settings that will be used by systems like UIO/UIE and etc. The schema in the common terms registry, will likely not be used directly by UIO/UIE. First we can't guarantee that the format will be the same (e.g. values 0 - 1, vs 0% - 100%). Secondly, we require more information to construct our UIO/UIE components than should be part of the common terms registry (e.g. template locations, string bundles for localization and etc.). 
+
+General workflow:
+
+(GPII Common Terms Registry + Ontology Transformation Document) -&gt; Ontology Manager = Primary Schema
+
+The schema from the GPII Common Terms registry along with an Ontology Transformation Document are used by the Ontology Manager to generate a Primary Schema. 
+
+(Primary Schema + Auxiliary Schema) -&gt; UIO Builder = Constructed UIO/UIE
+
+The Primary Schema and an Auxiliary Schema are used by the UIO Builder to construct a functioning UIO and/or UIE.
+
+
+The parts in more detail:
+
+GPII Common Terms Registry
+
+The common global schema defining the common user settings/preferences in a single common language. This will be especially useful for storing preferences in the cloud or other location to be used across vendors. Will be in json schema format.
+
+Ontology Transformation Document
+
+A document describing the transformation from the GPII Common Terms Registry schema to an applications own Primary Schema
+
+Ontology Manager
+
+The mechanism that will transform/translate from the GPII Common Terms Registry schema to an applications primary schema, and back.
+
+Primary Schema
+
+The schema describing the preference settings in the language of a particular application. Will be in json schema format.
+<A HREF="http://wiki.fluidproject.org/display/fluid/Schema+for+UIO+preferences">http://wiki.fluidproject.org/display/fluid/Schema+for+UIO+preferences</A> (in progress)
+<A HREF="http://issues.fluidproject.org/browse/FLUID-4903">http://issues.fluidproject.org/browse/FLUID-4903</A>
+<A HREF="http://issues.fluidproject.org/browse/FLUID-4904">http://issues.fluidproject.org/browse/FLUID-4904</A>
+
+Auxiliary Schema
+
+The additional details needed to construct a UIO/UIE component. (e.g. template location, string bundles, and etc. ). Will likely neither take the form of json schema nor IoC. The structure should be flat, easy to transform, and easy to write. We will try to remove as much IoC syntax and features like expanders as possible, to minimize the burden on an integrator and/or authoring system.
+<A HREF="http://issues.fluidproject.org/browse/FLUID-5061">http://issues.fluidproject.org/browse/FLUID-5061</A>
+
+UIO Builder
+
+The UIO Builder will take in the Primary Schema and Auxiliary Schema and output the appropriate grades to construct a fully functional UIO and/or UIE.
+<A HREF="http://issues.fluidproject.org/browse/FLUID-4907">http://issues.fluidproject.org/browse/FLUID-4907</A>
+
+Thanks
+Justin
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20130620/563b5a34/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20130620/563b5a34/attachment.html</A>&gt;
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009114.html">UIO/GPII schema talk today during the community meeting time
+</A></li>
+	<LI>Next message: <A HREF="009116.html">July is Discovery Tool Sprint Time!
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9115">[ date ]</a>
+              <a href="thread.html#9115">[ thread ]</a>
+              <a href="subject.html#9115">[ subject ]</a>
+              <a href="author.html#9115">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

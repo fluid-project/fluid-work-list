@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Reordering
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Reordering&In-Reply-To=%3C465755F9.E114DBBF%40caret.cam.ac.uk%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="000135.html">
+   <LINK REL="Next"  HREF="000136.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Reordering</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Reordering&In-Reply-To=%3C465755F9.E114DBBF%40caret.cam.ac.uk%3E"
+       TITLE="Reordering">antranig at caret.cam.ac.uk
+       </A><BR>
+    <I>Fri May 25 21:32:41 UTC 2007</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="000135.html">Lightbox behavioural spec
+</A></li>
+        <LI>Next message: <A HREF="000136.html">This morning's meeting and the new wiki content...
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#138">[ date ]</a>
+              <a href="thread.html#138">[ thread ]</a>
+              <a href="subject.html#138">[ subject ]</a>
+              <a href="author.html#138">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Thinking a bit further after our meeting, I realise there will 
+actually never be any need for client-side DOM duplication
+assuming it receives a proper initial kit from the server - 
+all that's needed would be keeping the hidden (or otherwise)
+numeric submission controls in step with the manipulated order.
+
+You can see our version of this control in the Evaluation tool
+(it uses JQuery for DnD and visible HTML &lt;select&gt; controls for
+the numeric submission) in the &quot;Modify Template Items&quot; view.
+
+Here is the view URL
+
+<A HREF="https://source.sakaiproject.org/contrib/evaluation/trunk/tool/src/webapp/content/templates/modify_template_items.html">https://source.sakaiproject.org/contrib/evaluation/trunk/tool/src/webapp/content/templates/modify_template_items.html</A>
+
+Javascript is here:
+
+<A HREF="https://source.sakaiproject.org/contrib/evaluation/trunk/tool/src/webapp/content/js/reorderUtils.js">https://source.sakaiproject.org/contrib/evaluation/trunk/tool/src/webapp/content/js/reorderUtils.js</A>
+
+(the draggable items are the ones with rsf:id=&quot;item-row:&quot;, the
+template's namebase prefix is simply &quot;&quot; - unclear whether this
+control will actually *work* when unhoused from this view/namebase
+since that hasn't been part of the spec or tested - but the
+basic logic outline is there)
+
+In particular lines like this 
+            var itemSelect = document.getElementById(itemId + &quot;item-select-selection&quot;);
+
+are very typical computations of the sort you tend to see on
+RSF-rendered IDs.
+
+Here is another very idiomatic block from &quot;evalUtils.js&quot; - this is the
+function called by the traditional one-line-init call that follows
+RSF component instances:
+
+  decorateReorderSelects: function(namebase, count) {
+      var buttonid = namebase + &quot;hiddenBtn&quot;;
+      var button = $it(buttonid);
+      for (var i = 0; i &lt; count; ++ i) {
+        var selectid = namebase + &quot;item-row::&quot;+i+&quot;:item-select-selection&quot;;
+        var selection = $it(selectid);
+        selection.onchange = function() {
+        	button.click();
+        };
+      }
+    }
+
+with
+
+  function $it(elementID) {
+    return document.getElementById(elementID);
+  }
+
+Hope this makes some sense in terms of our discussion before - 
+the point is that on the clientside this can be really simple :P
+
+
+And on the server-side also...
+
+Cheers,
+A.
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="000135.html">Lightbox behavioural spec
+</A></li>
+	<LI>Next message: <A HREF="000136.html">This morning's meeting and the new wiki content...
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#138">[ date ]</a>
+              <a href="thread.html#138">[ thread ]</a>
+              <a href="subject.html#138">[ subject ]</a>
+              <a href="author.html#138">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

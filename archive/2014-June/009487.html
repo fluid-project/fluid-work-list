@@ -1,0 +1,166 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Infusion 1.5 Question
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Infusion%201.5%20Question&In-Reply-To=%3C1BAEF8BE-0EFF-4A18-9254-ABAD24829B41%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009486.html">
+   <LINK REL="Next"  HREF="009491.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Infusion 1.5 Question</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Infusion%201.5%20Question&In-Reply-To=%3C1BAEF8BE-0EFF-4A18-9254-ABAD24829B41%40gmail.com%3E"
+       TITLE="Infusion 1.5 Question">obara.justin at gmail.com
+       </A><BR>
+    <I>Wed Jun 25 12:34:48 EDT 2014</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009486.html">Infusion 1.5 Question
+</A></li>
+        <LI>Next message: <A HREF="009491.html">Post Infusion 1.5 proposal
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9487">[ date ]</a>
+              <a href="thread.html#9487">[ thread ]</a>
+              <a href="subject.html#9487">[ subject ]</a>
+              <a href="author.html#9487">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Matt,
+
+I was chatting with Cindy, about this. It could be that the operations occurring as a result of the event are happening in a different order that what was. For instance, the page list rendering also seems to occur based on this event. 
+
+<A HREF="https://github.com/fluid-project/infusion/blob/infusion-1.5/src/components/pager/js/Pager.js#L247">https://github.com/fluid-project/infusion/blob/infusion-1.5/src/components/pager/js/Pager.js#L247</A>
+
+You can try to force the call to initDragAndDrop to happen later than other events by settings a priority. If you look at the signature of the addListener method <A HREF="https://github.com/fluid-project/infusion/blob/infusion-1.5/src/framework/core/js/Fluid.js#L1105">https://github.com/fluid-project/infusion/blob/infusion-1.5/src/framework/core/js/Fluid.js#L1105</A> you can see that there is an argument for priority. This can take a number, but also strings of &quot;first&quot; or &quot;last&quot;. The namespace and predicate you can probably just pass in as null or undefined.
+
+I hope the helps, please let us know how it goes.
+
+Thanks
+Justin
+
+
+On Jun 25, 2014, at 10:53 AM, Matt Polizzotti &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">mpolizzotti at unicon.net</A>&gt; wrote:
+
+&gt;<i> Hey Justin,
+</I>&gt;<i> 
+</I>&gt;<i> Thanks for taking the time to answer my question. In the future I will be sure to post to the users group. Below is a snippet of our code and how the pager is being used. Let me know if I should provide additional details.
+</I>&gt;<i> 
+</I>&gt;<i> Thanks,
+</I>&gt;<i> Matt
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 1] First we have a pager implementation that is setup as described below. Please let me know if you need to see more detail as it pertains to the pager options. I am trying to simplify the example.
+</I>&gt;<i> 
+</I>&gt;<i> // Set pager options.
+</I>&gt;<i> var pagerOptions = {
+</I>&gt;<i>    ...
+</I>&gt;<i> };
+</I>&gt;<i> 
+</I>&gt;<i> // Initialize the pager.
+</I>&gt;<i> that.state.pager = fluid.pagedTable(container, pagerOptions);
+</I>&gt;<i> that.state.pager.events.onModelChange.addListener(that.dragManager.initDragAndDrop); // onModelChange Event.
+</I>&gt;<i> that.state.pager.events.initiatePageSizeChange.fire(that.options.pageSize);
+</I>&gt;<i> 
+</I>&gt;<i> 2] The onModelChange event above calls a method on a LayoutDraggableManager component. The component, listed below, attempts to capture the underlying list items housed within the pager.container. As it stands now, the list items captured appear stale.
+</I>&gt;<i> 
+</I>&gt;<i> up.LayoutDraggableManager = function (container, options) {
+</I>&gt;<i>    var that;
+</I>&gt;<i>    that = fluid.initView(&quot;up.LayoutDraggableManager&quot;, container, options);
+</I>&gt;<i> 
+</I>&gt;<i>    that.initDragAndDrop = function (newModel, oldModel, pager) {
+</I>&gt;<i>       var galleryList, listItem;
+</I>&gt;<i>       galleryList = pager.container.find(that.options.selectors.galleryList);
+</I>&gt;<i>       listItem = galleryList.find(&quot;li&quot;);
+</I>&gt;<i>       // Other work is done to make the list items draggable.
+</I>&gt;<i>    }
+</I>&gt;<i> }
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> ----- Original Message -----
+</I>&gt;<i> From: &quot;Justin Obara&quot; &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">obara.justin at gmail.com</A>&gt;
+</I>&gt;<i> To: &quot;Matt Polizzotti&quot; &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">mpolizzotti at unicon.net</A>&gt;
+</I>&gt;<i> Cc: <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> Sent: Wednesday, June 25, 2014 5:48:23 AM
+</I>&gt;<i> Subject: Re: Infusion 1.5 Question
+</I>&gt;<i> 
+</I>&gt;<i> Hi Matt, 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> Do you have any code that you could show us? My first instinct would be that it may have something to do with an invoker you are using to handle the event. By default, invokers now cache their values, unless you provide the &quot;dynamic: true&quot; flag to their configuration. 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> As for venue, it's fine to ask questions here, but you can also ask on the Infusion-Users list. 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> Thanks 
+</I>&gt;<i> Justin 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> On Jun 24, 2014, at 6:22 PM, Matt Polizzotti &lt; <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">mpolizzotti at unicon.net</A> &gt; wrote: 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> Hello Everyone, 
+</I>&gt;<i> 
+</I>&gt;<i> Please let me know if this is not the correct venue to ask a question about the fluid pager. 
+</I>&gt;<i> 
+</I>&gt;<i> The uPortal community has recently upgraded from fluid 1.4 to 1.5 and we have an implementation of the fluid pager that leverages the onModelChange event. When the onModelChange event fires some work is performed on the pager's underlying list items. After upgrading we noticed that the DOM references to the list items became stale within the context of the onModelChange handler. I cannot be absolutely certain that upgrading caused this issue but I wanted to ask the group if what I have described should be working? Should we be able to access an updated DOM within the context of an onModelChange handler? Or are we using the wrong pager event? Please let me know if additional details are needed. 
+</I>&gt;<i> 
+</I>&gt;<i> Any help would be appreciated. 
+</I>&gt;<i> 
+</I>&gt;<i> Thank you, 
+</I>&gt;<i> Matt Polizzotti 
+</I>&gt;<i> _______________________________________________________ 
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A> 
+</I>&gt;<i> To unsubscribe, change settings or access archives, 
+</I>&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A> 
+</I>
+</PRE>
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009486.html">Infusion 1.5 Question
+</A></li>
+	<LI>Next message: <A HREF="009491.html">Post Infusion 1.5 proposal
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9487">[ date ]</a>
+              <a href="thread.html#9487">[ thread ]</a>
+              <a href="subject.html#9487">[ subject ]</a>
+              <a href="author.html#9487">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

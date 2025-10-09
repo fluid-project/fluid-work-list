@@ -1,0 +1,198 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> FLUID-3671 Screen reader a11y and usability issues with Progress	(esp. lack of feedback for screen reader users)
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-3671%20Screen%20reader%20a11y%20and%20usability%20issues%20with%20Progress%0A%09%28esp.%20lack%20of%20feedback%20for%20screen%20reader%20users%29&In-Reply-To=%3C8B8DDE5F-4EC6-4BDE-9D74-37B8380BE9DF%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007035.html">
+   <LINK REL="Next"  HREF="007041.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>FLUID-3671 Screen reader a11y and usability issues with Progress	(esp. lack of feedback for screen reader users)</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-3671%20Screen%20reader%20a11y%20and%20usability%20issues%20with%20Progress%0A%09%28esp.%20lack%20of%20feedback%20for%20screen%20reader%20users%29&In-Reply-To=%3C8B8DDE5F-4EC6-4BDE-9D74-37B8380BE9DF%40gmail.com%3E"
+       TITLE="FLUID-3671 Screen reader a11y and usability issues with Progress	(esp. lack of feedback for screen reader users)">obara.justin at gmail.com
+       </A><BR>
+    <I>Thu Sep 23 13:15:00 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007035.html">FLUID-3671 Screen reader a11y and usability issues with Progress	(esp. lack of feedback for screen reader users)
+</A></li>
+        <LI>Next message: <A HREF="007041.html">FLUID-3671 Screen reader a11y and usability issues with	Progress	(esp. lack of feedback for screen reader users)
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7037">[ date ]</a>
+              <a href="thread.html#7037">[ thread ]</a>
+              <a href="subject.html#7037">[ subject ]</a>
+              <a href="author.html#7037">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Everett, 
+
+Thanks for the feedback.
+
+- Justin
+On 2010-09-22, at 6:07 PM, E.J. Zufelt wrote:
+
+&gt;<i> I think the best choice is going to be use-case dependent.
+</I>&gt;<i> 
+</I>&gt;<i> In Drupal 7 we use aria-live for the installation progress indicator, basically because it was easy and quick to implement.  But, we have something like the following being read:
+</I>&gt;<i> 
+</I>&gt;<i> 28%, installing Field module, 13 of 28 completed.
+</I>&gt;<i> 
+</I>&gt;<i> Which is overly verbose, but you can see that in this case knowing about the numeric progress alone is likely not enough.
+</I>&gt;<i> 
+</I>&gt;<i> Probably a good generalization is to use valuenow, and to use aria-live on any dynamically changing text that is visible.
+</I>&gt;<i> 
+</I>&gt;<i> HTH,
+</I>&gt;<i> Everett Zufelt
+</I>&gt;<i> <A HREF="http://zufelt.ca">http://zufelt.ca</A>
+</I>&gt;<i> 
+</I>&gt;<i> Follow me on Twitter
+</I>&gt;<i> <A HREF="http://twitter.com/ezufelt">http://twitter.com/ezufelt</A>
+</I>&gt;<i> 
+</I>&gt;<i> View my LinkedIn Profile
+</I>&gt;<i> <A HREF="http://www.linkedin.com/in/ezufelt">http://www.linkedin.com/in/ezufelt</A>
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> On 2010-09-22, at 5:55 PM, Justin Obara wrote:
+</I>&gt;<i> 
+</I>&gt;&gt;<i> Just to reiterate and summarize the results of Golam's findings, there are a few options we have to indicate progress: 1) aria-valueNow 2)aria-valueText and 3) aria-live.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> 1) aria-valueNow
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> By using aria-valueNow, screen reader users will be presented with an experience that is likely consistent with most progress indicators they will encounter. In NVDA progress will be announced via tones of increasing pitch. In JAWS it will just announce the number assigned to aria-valueNow like &quot;25&quot;. ORCA is able to read the progressbar's label.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> 2) aria-valueText
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Using aria-valueText can provide the user with more information about the progress. However, it provides a somewhat different experience than what users may be familiar with. Currently NVDA doesn't work when aria-valueText is present, but it would be conceivable that when it does support aria-valueText, it will not announce with tones but read the text instead. 
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> 3) aria-live could also be used, but the fact that the announcements can run on long after progress has actually completed, makes this solution seem less appealing.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Hope that helps
+</I>&gt;&gt;<i> Justin
+</I>&gt;&gt;<i> On 2010-09-21, at 5:58 PM, Chowdhury, Golam wrote:
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> Hi Colin,
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> I have completed testing progress  with ORCA, JAWS_v11, and JAWS_v12(beta). If we use aria-valuenow then JAWS_11 and JAWS_12(beta) indicates that the progress has completed. If we use aria-live then both JAWS_v11 and JAWS_v12(beta) mentioned completion of progress in IE and in FireFox was very descriptive, also buffers information about progress.  If we use aria-valuetext then both JAWS_v11 and JAWS_v12(beta) mentioned completion of progress in IE (pc-cursor and virtual-mode)and in FireFox was mentioning percent completed.  ORCA always reading the label in all cases.  For more information I have attached the test data, feel free to take a look at the test data and provide any kind of suggestions.
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> Thanks,
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> Golam Chowdhury
+</I>&gt;&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">gchowdhury at ocad.ca</A> | 416-977-6000 ext. 3962
+</I>&gt;&gt;&gt;<i> Software Developer
+</I>&gt;&gt;&gt;<i> Inclusive Design Research Centre (IDRC)
+</I>&gt;&gt;&gt;<i> OCAD University
+</I>&gt;&gt;&gt;<i> ________________________________________
+</I>&gt;&gt;&gt;<i> From: Colin Clark [<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">colinbdclark at gmail.com</A>]
+</I>&gt;&gt;&gt;<i> Sent: Tuesday, September 21, 2010 11:47 AM
+</I>&gt;&gt;&gt;<i> To: Chowdhury, Golam
+</I>&gt;&gt;&gt;<i> Cc: <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;&gt;<i> Subject: Re: FLUID-3671  Screen reader a11y and usability issues with Progress (esp. lack of feedback for screen reader users)
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> Hi,
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> Justin, Golam, and I chatted further about these issues in the IRC channel today. Here's the log of our conversation:
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> <A HREF="http://wiki.fluidproject.org/display/fluid/fluid-work+IRC+Logs-2010-09-21">http://wiki.fluidproject.org/display/fluid/fluid-work+IRC+Logs-2010-09-21</A>
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> We're hoping to identify an implementation that can provide a decent user experience, so we're going to compare a few other screen readers to see how they perform. Golam is playing around with Orca now, and we'll also take a look at the latest version of JAWS.
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> The takeaway from this investigation so far, I think, seems to be that the implementation of ARIA's progress bar role is pretty buggy in most current screen readers. We may also want to consider some additional labelling or graceful degradation support to make this work even with older, buggier ATs.
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> Any advice or suggestions?
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> Colin
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> On 2010-09-20, at 4:49 PM, Chowdhury, Golam wrote:
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;&gt;<i> Hey Guys,
+</I>&gt;&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;&gt;<i> Issues with Screen Reader:
+</I>&gt;&gt;&gt;&gt;<i> Current progress bar does not announce the progress bar status when using NVDA2010 screen reader using Fire Fox 3.5.9 and 3.6.9.
+</I>&gt;&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;&gt;<i> <A HREF="http://issues.fluidproject.org/browse/FLUID-3671">http://issues.fluidproject.org/browse/FLUID-3671</A>
+</I>&gt;&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;&gt;<i> During our testing we have found two options. Option one using aria-valuenow and option two using aria-live. Following I have outlined the pros and cons for both of the options.
+</I>&gt;&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;&gt;<i> Option one using aria-valuenow:
+</I>&gt;&gt;&gt;&gt;<i> Pros:
+</I>&gt;&gt;&gt;&gt;<i> -Just need to comment out the aria-valuetext
+</I>&gt;&gt;&gt;&gt;<i> -Works in all cases
+</I>&gt;&gt;&gt;&gt;<i> -Behaves similar to other progress indicators
+</I>&gt;&gt;&gt;&gt;<i> -Doesn't buffer
+</I>&gt;&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;&gt;<i> Cons:
+</I>&gt;&gt;&gt;&gt;<i> -Not descriptive in JAWS
+</I>&gt;&gt;&gt;&gt;<i> -Jaws doesn't announce completion
+</I>&gt;&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;&gt;<i> Option two using aria-live:
+</I>&gt;&gt;&gt;&gt;<i> Pros:
+</I>&gt;&gt;&gt;&gt;<i> -Descriptive
+</I>&gt;&gt;&gt;&gt;<i> -Announce all progress states
+</I>&gt;&gt;&gt;&gt;<i> -Works in all cases
+</I>&gt;&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;&gt;<i> Cons:
+</I>&gt;&gt;&gt;&gt;<i> -More code to add
+</I>&gt;&gt;&gt;&gt;<i> -Buffer announcements (will keep announcing progress after complete)
+</I>&gt;&gt;&gt;&gt;<i> -Behavior different then standard progress indicators
+</I>&gt;&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;&gt;<i> I prefer option one because of adding less code for our workaround and it works in most cases. Later on when NVDA fixes their issues with aria-valuetext then this will be a small code fix.  I am attaching all the test cases I have tried. Any suggestion is welcome.
+</I>&gt;&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;&gt;<i> Thanks,
+</I>&gt;&gt;&gt;&gt;<i> Golam
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> ---
+</I>&gt;&gt;&gt;<i> Colin Clark
+</I>&gt;&gt;&gt;<i> Technical Lead, Fluid Project
+</I>&gt;&gt;&gt;<i> <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> &lt;FLUID-3671-cases_v.2.xls&gt;_______________________________________________________
+</I>&gt;&gt;&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> _______________________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i> 
+</I>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20100923/3d102a4f/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20100923/3d102a4f/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007035.html">FLUID-3671 Screen reader a11y and usability issues with Progress	(esp. lack of feedback for screen reader users)
+</A></li>
+	<LI>Next message: <A HREF="007041.html">FLUID-3671 Screen reader a11y and usability issues with	Progress	(esp. lack of feedback for screen reader users)
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7037">[ date ]</a>
+              <a href="thread.html#7037">[ thread ]</a>
+              <a href="subject.html#7037">[ subject ]</a>
+              <a href="author.html#7037">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

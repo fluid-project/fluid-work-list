@@ -1,0 +1,157 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Reorderer behaviour
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Reorderer%20behaviour&In-Reply-To=%3C48C01EFA.8090709%40unicon.net%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002607.html">
+   <LINK REL="Next"  HREF="002642.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Reorderer behaviour</H1>
+    <B>Gary Thompson</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Reorderer%20behaviour&In-Reply-To=%3C48C01EFA.8090709%40unicon.net%3E"
+       TITLE="Reorderer behaviour">gary at unicon.net
+       </A><BR>
+    <I>Thu Sep  4 17:46:34 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002607.html">VULab team meeting Sept 5
+</A></li>
+        <LI>Next message: <A HREF="002642.html">Reorderer behaviour  -- more discussion
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2609">[ date ]</a>
+              <a href="thread.html#2609">[ thread ]</a>
+              <a href="subject.html#2609">[ subject ]</a>
+              <a href="author.html#2609">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Paul,
+
+I'm cc'ing fluid-work so everyone can appreciate the questions and 
+digest the responses.
+
+Great questions.  The goal is to create an intuitive, elegant design, so 
+questioning the behavior is warranted if it seems to not match your 
+expectations.
+
+As Colin mentioned, the Reorder - and thus the Layout Customizer - are 
+currently moving targets.  The target movement was initiated from the 
+user testing done on the first integration environment, which reported 
+unusable response and behavior.  Refer to the user testing results:
+<A HREF="http://wiki.fluidproject.org/x/2Ys7">http://wiki.fluidproject.org/x/2Ys7</A>
+
+Three comments:
+
+1. Context is king.
+How drag and drop behaves will be specific to context.  The examples on 
+the Layout Customizer springboard: 
+<A HREF="http://build.fluidproject.org/fluid/fluid-components/html/LayoutCustomizer.html">http://build.fluidproject.org/fluid/fluid-components/html/LayoutCustomizer.html</A>
+
+...actually represent something closer to list reordering, which by 
+context will have a different behavior.  What most currently represents 
+the Layout Customizer, is the uPortal integration here:
+<A HREF="http://build.fluidproject.org/uPortal/render.userLayoutRootNode.uP">http://build.fluidproject.org/uPortal/render.userLayoutRootNode.uP</A>
+
+2. The grab handle can be defined.
+And is defined to be just the portlet title bar in the Layout Customizer 
+integration in uPortal (rather than the whole portlet).  This should 
+help alleviate the confusion of location of the drag avatar to cursor, 
+though we may find in further testing that that is still an issue.
+
+3. The drag avatar may need to be minimized in uPortal.
+The size of a portlet in uPortal is highly variable, and user testing 
+has already uncovered the unwieldiness of large portlets being dragged 
+in a preview mode.  It may turn out that for uPortal, we revert to an 
+earlier design that more closely resembled the Yahoo behavior at the 
+time - a small grey box as the drag avatar, and a non-preview, colored 
+line as the drop indicator.
+
+Gary
+
+Paul Zablosky wrote:
+&gt;<i> I have been playing with the reorderer examples on the daily build 
+</I>&gt;<i> page &lt;<A HREF="http://build.fluidproject.org/">http://build.fluidproject.org/</A>&gt; and getting a feel for the 
+</I>&gt;<i> behaviour of the avatars and the targets.  The behaviour is not quite 
+</I>&gt;<i> what I expect as I move things around, and I'm wondering whether I'm 
+</I>&gt;<i> taking an idiosyncratic view of things.  The problem is that the drop 
+</I>&gt;<i> target doesn't seem to appear where I expect it to.  I position the 
+</I>&gt;<i> avatar squarely over where I want to move the element, and yet the 
+</I>&gt;<i> target is one position off to the left  or right (or above or 
+</I>&gt;<i> below).   I have to move the avatar farther than (I feel) should be 
+</I>&gt;<i> necessary to get the target to appear where I want it. It makes the 
+</I>&gt;<i> whole interaction sort of weirdly sticky for me.  What it comes down 
+</I>&gt;<i> to is that I feel I should be able to predict where the target 
+</I>&gt;<i> appears, and I can't. At first I thought that this was just a 
+</I>&gt;<i> performance issue, but now I know what causes it.
+</I>&gt;<i>
+</I>&gt;<i> Here's the explanation.  What I'm trying to do is position the avatar 
+</I>&gt;<i> where I want to drop the element, but the target isn't following the 
+</I>&gt;<i> avatar.  The target follows the /pointer/.  So with a fairly large 
+</I>&gt;<i> avatar -- such as a portlet window, or  a multi-line list element, it 
+</I>&gt;<i> makes a huge difference where I grab the element.  If I grab the top 
+</I>&gt;<i> edge of the list element, the target will appear in relation to the 
+</I>&gt;<i> top edge of the avatar.  If I grab the bottom edge, the target follows 
+</I>&gt;<i> the position of the bottom. 
+</I>&gt;<i>
+</I>&gt;<i> But I never pay attention to where I grab the thing.  My eyes are 
+</I>&gt;<i> tracking the outline of the avatar, and I sort of expect the target to 
+</I>&gt;<i> appear where I have the avatar centred -- and that's not happening.
+</I>&gt;<i>
+</I>&gt;<i> So it raises the question in my mind.  Is it just me, or do others 
+</I>&gt;<i> have the same experience of the movements of the screen objects not 
+</I>&gt;<i> quite following their expectations?
+</I>&gt;<i>
+</I>&gt;<i> Of course my experience means nothing.  I know that we can only settle 
+</I>&gt;<i> an issue like this with user testing.  So here's the real question: Do 
+</I>&gt;<i> users have the idea that they are influencing the position of the drop 
+</I>&gt;<i> target by the location of the avatar, or do they have the feeling they 
+</I>&gt;<i> are shoving it around with the pointer, while ignoring the outlines of 
+</I>&gt;<i> the avatar?  And do we have any user testing results or research data 
+</I>&gt;<i> (possibly from some outside source) that can tell us this?
+</I>&gt;<i>
+</I>&gt;<i> I spent a little time this afternoon trying to train myself to be a 
+</I>&gt;<i> better drag-and-dropper, using the four reorderer examples 
+</I>&gt;<i> &lt;<A HREF="http://build.fluidproject.org/">http://build.fluidproject.org/</A>&gt; -- either centring the pointer 
+</I>&gt;<i> carefully on the element I'm grabbing, or following the pointer image 
+</I>&gt;<i> rather than the avatar outline.  I'm learning, but it doesn't feel 
+</I>&gt;<i> quite natural.
+</I>&gt;<i>
+</I>&gt;<i> Comments?  Am I marching to a completely off-the-beat drummer here?
+</I>&gt;<i>
+</I>&gt;<i> Regards to all,
+</I>&gt;<i> Paul
+</I>&gt;<i>
+</I>
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002607.html">VULab team meeting Sept 5
+</A></li>
+	<LI>Next message: <A HREF="002642.html">Reorderer behaviour  -- more discussion
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2609">[ date ]</a>
+              <a href="thread.html#2609">[ thread ]</a>
+              <a href="subject.html#2609">[ subject ]</a>
+              <a href="author.html#2609">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

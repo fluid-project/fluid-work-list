@@ -1,0 +1,135 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Designing a new UIO API
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Designing%20a%20new%20UIO%20API&In-Reply-To=%3C519143AF.9000800%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009057.html">
+   <LINK REL="Next"  HREF="009060.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Designing a new UIO API</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Designing%20a%20new%20UIO%20API&In-Reply-To=%3C519143AF.9000800%40colorado.edu%3E"
+       TITLE="Designing a new UIO API">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Mon May 13 15:49:03 EDT 2013</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009057.html">Designing a new UIO API
+</A></li>
+        <LI>Next message: <A HREF="009060.html">Designing a new UIO API
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9059">[ date ]</a>
+              <a href="thread.html#9059">[ thread ]</a>
+              <a href="subject.html#9059">[ subject ]</a>
+              <a href="author.html#9059">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi, Justin and Anastasia - thanks for preparing this page, this looks like a great start. Here are a few 
+areas where the work can be extended in order to cover more of the cases we will encounter -
+
+i) There is too sharp a distinction between things which are &quot;built-in&quot; and things which are provided by 
+integrators. We anticipate that in real life, almost ALL practical uses of UIO will be in the scenarios 
+labelled under the headings &quot;adding settings&quot; and &quot;removing settings&quot;. Therefore we need a smoother bridge 
+than the one provided between &quot;out of the box&quot; and &quot;by an integrator&quot;.
+
+Whilst the point &quot;It should not require knowledge of the Framework&quot; is admirable in principle, in practice 
+it is impossible to deliver on since the main value in providing the framework is to aid integrators! But of 
+course we should strongly minimise the knowledge required in order to get simple configurations of UIO off 
+the ground. In practice I think the route proposed, via the &quot;usePrepackagedSettings&quot; flag is not a viable 
+compromise, since it gives too much privileged status to the so-called &quot;out of the box&quot; configuration and 
+sets a bar which cannot easily be achieved by integrators wishing to create their own &quot;out of the box&quot; 
+configurations which they wish to appear &quot;just as good&quot; as anything produced by the framework. I'll refer to 
+this point again later - in the meantime, I think the use of some grade names in the &quot;out of the box&quot; 
+configuration is unavoidable. We need to set a &quot;best practice&quot; both for integrators (3rd parties) as well as 
+users of integrators (4th parties) which is easy to achieve for everyone.
+
+So on point ii) It should not require knowledge of subcomponents in the UIO component tree is clearly 
+desirable, but right now this is only achievable for &quot;out of the box&quot;. The route proposed for &quot;integrators&quot; 
+in the &quot;add settings&quot; and &quot;remove settings&quot; sections clearly requires knowledge of the subcomponents not 
+only by the integrators (3rd party) but the users of integrators (4th party) - this is undesirable, and we 
+should advertise the means to integrators how they can remove the need for knowledge of subcomponents to 4th 
+parties.
+
+iii) The proposed API currently makes no mention to one of the most important areas of configuration, which 
+is currently being worked on in Yura's branch - how it is that integrators define and configure the default 
+values for settings, both &quot;out of the box&quot; and other - Yura could do with some guidance as to what this 
+configuration is expected to look like.
+
+I'd like to see this page organised into 3 sections, broadly modelled on the ones that are there already -
+
+a) What to do to make use of the &quot;out of the box&quot; UIO (2nd parties)
+b) What an integrator can do to add and remove settings, or configure a completely fresh UIO (3rd parties)
+c) What the resulting API structure looks like to users of b) (4th parties)
+
+Ideally the page should highlight how very similar the resulting API looks between parts a) and c) - that 
+is, &quot;no privileged status for 1st parties&quot; (that is, us).
+
+In terms of details of the settings that will go in section b) -
+
+1) I and I think most of us prefer the use of new grade names rather than the use of demands blocks. The new 
+framework features (FLUID-4916 etc. ) make it much easier to achieve effects this way with less of the 
+complexity involved with demands blocks, which should be reserved for complex integration problems (like 
+those suffered by 5th parties etc.) - so the section &quot;adding new settings&quot; should be rewritten with this in 
+mind. The current &quot;out of the box&quot; configuration is being packaged as a set of grade names and this should 
+be surfaced in the section a) descriptions as well (so that it can become similar to section c).
+
+2) The answer to the query in the comment about template loading is the restrictions imposed by the lack of 
+the asynchronous ginger world, described in FLUID-4982. Until this work is done, all the prerequisites of a 
+component need to be available AT the moment it begins to instantiate, hence the reason its templates can't 
+be loaded by itself. Even assuming FLUID-4982 is not resolved at the time we next make a delivery of 
+UIOptions, we should be able to ease this work by means of delivering suitably coordinated gradeNames.
+
+As an overall strategy, I see in the various branches that have been either approved or are still in the 
+pipeline, the &quot;ant sides&quot; have individually been packaging the &quot;out of the box&quot; configuration as separate 
+gradeNames such as &quot;fluid.uiEnhancer.defaultActions&quot; etc. - all that we need in order to get as close as 
+necessary to the &quot;one stop shop&quot; for UIO which is aimed at by the &quot;usePrepackagedSettings&quot; flag is to 
+construct a new &quot;overall grade&quot; which ties together all of the 3 default grades (as well as the template 
+URLs they require) into a single package which can be applied by the user (2nd or 4th party) in a single place.
+
+Thanks,
+Antranig
+
+On 02/05/2013 13:52, Cheetham, Anastasia wrote:
+&gt;<i>
+</I>&gt;<i> Justin and I have updated the UIO API proposal wiki page with code snippets illustrating the proposed API:
+</I>&gt;<i>
+</I>&gt;<i>      <A HREF="http://wiki.fluidproject.org/display/fluid/Designing+a+new+UIO+API">http://wiki.fluidproject.org/display/fluid/Designing+a+new+UIO+API</A>
+</I>&gt;<i>
+</I>&gt;<i> Please have a look and provide your feedback.
+</I>&gt;<i>
+</I>
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009057.html">Designing a new UIO API
+</A></li>
+	<LI>Next message: <A HREF="009060.html">Designing a new UIO API
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9059">[ date ]</a>
+              <a href="thread.html#9059">[ thread ]</a>
+              <a href="subject.html#9059">[ subject ]</a>
+              <a href="author.html#9059">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

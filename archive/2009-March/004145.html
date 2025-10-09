@@ -1,0 +1,132 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> API name change ideas for Infusion 1.0
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20API%20name%20change%20ideas%20for%20Infusion%201.0&In-Reply-To=%3C1FB7A0DA-14CD-44A7-BDD4-F9C9F346F30E%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="004146.html">
+   <LINK REL="Next"  HREF="004147.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>API name change ideas for Infusion 1.0</H1>
+    <B>Anastasia Cheetham</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20API%20name%20change%20ideas%20for%20Infusion%201.0&In-Reply-To=%3C1FB7A0DA-14CD-44A7-BDD4-F9C9F346F30E%40utoronto.ca%3E"
+       TITLE="API name change ideas for Infusion 1.0">a.cheetham at utoronto.ca
+       </A><BR>
+    <I>Tue Mar 31 15:10:11 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="004146.html">Naming the DARApplier (was Re: API name change ideas for Infusion 1.0)
+</A></li>
+        <LI>Next message: <A HREF="004147.html">API name change ideas for Infusion 1.0
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4145">[ date ]</a>
+              <a href="thread.html#4145">[ thread ]</a>
+              <a href="subject.html#4145">[ subject ]</a>
+              <a href="author.html#4145">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>
+&gt;&gt;&gt;<i> * The DARApplier and associated names
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;<i> How about ChangeGuard and that.changeGuard or ModelGuard and  
+</I>&gt;&gt;<i> that.modelGuard?
+</I>&gt;<i>
+</I>&gt;<i> Well.... guarding is just one of its several functions. So far the
+</I>&gt;<i> full civilization of listeners it supports are
+</I>&gt;<i> i) guards which can react &quot;early&quot; to incoming changes to the model,
+</I>&gt;<i> validate or reject them
+</I>&gt;<i> ii) (not yet implemented) &quot;transactional&quot; reactors which can look at
+</I>&gt;<i> a fully assembled &quot;new state&quot; to the model, and still have the ability
+</I>&gt;<i> to back out the transaction as a whole (only at greater cost than
+</I>&gt;<i> rejecting it at stage i)
+</I>&gt;<i> iii) model changed listeners, which notify interested parties about
+</I>&gt;<i> which pieces of data are now &quot;dirty&quot; due to change etc. so they may
+</I>&gt;<i> update their own state (whether in other models, or in a UI, etc.)
+</I>&gt;<i>
+</I>&gt;<i> To me, it automates the complete lifecycle process of &quot;applying&quot;
+</I>&gt;<i> a change to the model...
+</I>
+ModelManager?
+
+
+&gt;&gt;<i> * DataBinding.js: fluid.assembleSuperModel()
+</I>
+&gt;<i> This automates the work both of assembling many smaller models into
+</I>&gt;<i> a combined model, but at the same time assembling their sub-appliers
+</I>&gt;<i> into a super-applier, which will route incoming change requests to
+</I>&gt;<i> the &quot;leaf appliers&quot;.
+</I>
+Maybe fluid.assembleCombinedModel() ?  
+fluid.assembleCombinedManagedModel() ? :-)
+
+
+&gt;<i> * Fluid.js: fluid.findKeyInObject()
+</I>&gt;<i> This is a framework utility that performs reverse lookups in an  
+</I>&gt;<i> object: pass in a value, and you'll get its associated key. This  
+</I>&gt;<i> name always confuses me about the order and nature of the arguments.
+</I>
+
+Sounds like it might be better named fluid.findKeyForValue() ? The  
+required parameters include the value and the object to search in...  
+findKeyForValueInObject() is getting a bit annoyingly long...
+
+
+&gt;&gt;<i> * UIEnhancer
+</I>
+&gt;&gt;<i> UIEnhancer is the companion to UI Options, and is the component  
+</I>&gt;&gt;<i> responsible for actually transforming the page based on user  
+</I>&gt;&gt;<i> preferences. I like the name, but I wonder if it will be confused  
+</I>&gt;&gt;<i> with the concept of Progressive Enhancement. We'll likely add  
+</I>&gt;&gt;<i> framework-level support for progressively enhancing components in a  
+</I>&gt;&gt;<i> future release. Maybe UITransfomer instead?
+</I>&gt;&gt;<i>
+</I>&gt;<i> Naming this one has been hard! So far it has been called StyleAble,  
+</I>&gt;<i> Skin and UIEnhancer. I'm happy to rename again - we hadn't thought  
+</I>&gt;<i> of the confusion with Progressive Enhancement during the last naming  
+</I>&gt;<i> discussion. I like UITransformer - it was the runner up during the  
+</I>&gt;<i> last conversation which you can see in the channel logs starting at  
+</I>&gt;<i> 16:01:
+</I>&gt;<i> <A HREF="http://wiki.fluidproject.org/display/fluid/fluid-work+IRC+Logs-2009-02-26">http://wiki.fluidproject.org/display/fluid/fluid-work+IRC+Logs-2009-02-26</A>
+</I>
+Well, cars that turn into robots comes to mind, but other than that,  
+I'd be ok with UITransformer.
+
+-- 
+Anastasia Cheetham                   <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">a.cheetham at utoronto.ca</A>
+Software Designer, Fluid Project    <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+Adaptive Technology Resource Centre / University of Toronto
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="004146.html">Naming the DARApplier (was Re: API name change ideas for Infusion 1.0)
+</A></li>
+	<LI>Next message: <A HREF="004147.html">API name change ideas for Infusion 1.0
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4145">[ date ]</a>
+              <a href="thread.html#4145">[ thread ]</a>
+              <a href="subject.html#4145">[ subject ]</a>
+              <a href="author.html#4145">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

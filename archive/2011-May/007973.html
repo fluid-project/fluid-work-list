@@ -1,0 +1,88 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> [infusion] FLUID-3953: Revert throughout the framework to the	use of $(el).prop(&quot;id&quot; (#57)
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5Binfusion%5D%20FLUID-3953%3A%20Revert%20throughout%20the%20framework%20to%20the%0A%09use%20of%20%24%28el%29.prop%28%22id%22%20%28%2357%29&In-Reply-To=%3C4DE48468.4030103%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007970.html">
+   
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>[infusion] FLUID-3953: Revert throughout the framework to the	use of $(el).prop(&quot;id&quot; (#57)</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5Binfusion%5D%20FLUID-3953%3A%20Revert%20throughout%20the%20framework%20to%20the%0A%09use%20of%20%24%28el%29.prop%28%22id%22%20%28%2357%29&In-Reply-To=%3C4DE48468.4030103%40colorado.edu%3E"
+       TITLE="[infusion] FLUID-3953: Revert throughout the framework to the	use of $(el).prop(&quot;id&quot; (#57)">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Tue May 31 06:02:16 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007970.html">UIO: asynchronous multi-templates loading issue
+</A></li>
+        
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7973">[ date ]</a>
+              <a href="thread.html#7973">[ thread ]</a>
+              <a href="subject.html#7973">[ subject ]</a>
+              <a href="author.html#7973">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>On 30/05/2011 12:34, jobara wrote:
+&gt;<i> In the jquery 1.6.1 change log ( <A HREF="http://blog.jquery.com/2011/05/12/jquery-1-6-1-released/">http://blog.jquery.com/2011/05/12/jquery-1-6-1-released/</A> ) they have a chart that shows the recommened uses of attr and prop. It seems like they suggest that you use attr for &quot;id&quot;. Things seem to be working so it might be fine, but I suppose we should be careful about this.
+</I>&gt;<i>
+</I>&gt;<i> Also it seems like not all of the uses of .attr(&quot;id&quot;) were switched to .prop.. not sure if this was intentional or if the were just missed. Here's the list of files where I found uses of attr ( Reorderer.js, InlineEditTests.js, Scheduler.js, SchedulerTests.js, TableOfContentsTests.js, FileQueueViewTests.js, SWFUploadManagerTests.js ). Also the same for getAttribute, ( portal.js, GeometricManagerTest.js )
+</I>&gt;<i>
+</I>&gt;<i> I think we should have a proper unit test for  this in the framework unit tests..
+</I>&gt;<i>
+</I>&gt;<i> I've tested this in IE6, IE7, IE8, safari and FF4 and it seems to have worked.
+</I>&gt;<i>
+</I>
+Thanks for this review, O KINGGG, and for catching these remaining uses in your characteristically thorough 
+manner. The remaining use in Reorderer.js cannot safely be removed since this is a place where, for 
+performance reasons, we are doing raw DOM iteration and trying to REMOVE the &quot;attribute&quot; for which there is 
+not any particularly safe portable idiom (jQuery themselves say that in this case they try to &quot;set the 
+attribute value to undefined and catch any errors&quot; which doesn't sound like something we want to experiment 
+with right now). I have added the core unit test you suggested.
+
+We should make sure that both the jQuery and IE9 communities are made aware of this issue - I would imagine 
+that jQuery would change their recommendation for attr(&quot;id&quot;) based on this report - although see comment 
+below - they may simply consider this issue as their bug.
+
+Further experimentation showed that the call
+
+element.getAttributeNS(&quot;&quot;, &quot;id&quot;)
+
+is also an acceptable replacement in this case for element.id on IE9 - if jQuery considered the IE9 
+behaviour a bug and also insists that we should continue with the use of element.attr(&quot;id&quot;), perhaps this 
+would be an acceptable replacement implementation for them in their framework code for jQuery.attr(). There 
+may be portability issues on older browsers however.
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007970.html">UIO: asynchronous multi-templates loading issue
+</A></li>
+	
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7973">[ date ]</a>
+              <a href="thread.html#7973">[ thread ]</a>
+              <a href="subject.html#7973">[ subject ]</a>
+              <a href="author.html#7973">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

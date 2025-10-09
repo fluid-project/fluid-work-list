@@ -1,0 +1,346 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Lightbox Component and IE 6 &amp; 7 Compatibility
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Lightbox%20Component%20and%20IE%206%20%26%207%20Compatibility&In-Reply-To=%3COFB2DA6E30.BBC1989C-ON8625730C.00618D07-8625730C.0062169A%40us.ibm.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="000287.html">
+   <LINK REL="Next"  HREF="000289.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Lightbox Component and IE 6 &amp; 7 Compatibility</H1>
+    <B>Richard Schwerdtfeger</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Lightbox%20Component%20and%20IE%206%20%26%207%20Compatibility&In-Reply-To=%3COFB2DA6E30.BBC1989C-ON8625730C.00618D07-8625730C.0062169A%40us.ibm.com%3E"
+       TITLE="Lightbox Component and IE 6 &amp; 7 Compatibility">schwer at us.ibm.com
+       </A><BR>
+    <I>Mon Jul  2 17:51:33 UTC 2007</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="000287.html">Lightbox Component and IE 6 &amp; 7 Compatibility
+</A></li>
+        <LI>Next message: <A HREF="000289.html">Maintaining/announcing user focus [was Lightbox Component and	IE 6 &amp; 7 Compatibility]
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#288">[ date ]</a>
+              <a href="thread.html#288">[ thread ]</a>
+              <a href="subject.html#288">[ subject ]</a>
+              <a href="author.html#288">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>
+Hi Michael,
+
+If I didn't understand your question please let me know. ... I think this
+addresses you are asking:
+
+If you make incremental changes to the page (small DOM udpates) the focus
+does not move any more than a typical tabindex.
+
+Focus only moves if the user moves focus. If the focus moves such as you
+pop up a menu, move focus to it, and wish it to move back you will need to
+keep track of where the focus was before the menu  was popped up. I Dojo, I
+believe there is page focus management built in to handle this situation.
+
+If you reload a page you have a &quot;new document&quot; and focus starts at wherever
+the page designates.
+
+If you want a page reload to maintain a point of regard you might consider
+using AJAX to stash this information on the server for later retrieval at
+onload time.
+
+Rich
+
+
+Rich Schwerdtfeger
+Distinguished Engineer, SWG Accessibility Architect/Strategist
+Chair, IBM Accessibility Architecture Review  Board
+blog: <A HREF="http://www.ibm.com/developerworks/blogs/page/schwer">http://www.ibm.com/developerworks/blogs/page/schwer</A>
+
+
+                                                                           
+             Michael S Elledge                                             
+             &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">elledge at msu.edu</A>&gt;                                             
+                                                                        To 
+             07/02/2007 12:14          Richard                             
+             PM                        Schwerdtfeger/Austin/<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">IBM at IBMUS</A>      
+                                                                        cc 
+                                       <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work-bounces at fluidproject.org</A> 
+                                       , <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>       
+                                                                   Subject 
+                                       Re: Lightbox Component and IE 6 &amp; 7 
+                                       Compatibility                       
+                                                                           
+                                                                           
+                                                                           
+                                                                           
+                                                                           
+                                                                           
+
+
+
+
+Hi Rich--
+
+Does tabindex= -1 return the focus to its starting point? For example,
+if focus is on a text field, is it possible for the focus to return
+there after a return trip to the server or DOM has added new content? Or
+is that better accomplished some other way?
+
+Mike
+
+Richard Schwerdtfeger wrote:
+&gt;<i>
+</I>&gt;<i> Hi Johnathan,
+</I>&gt;<i>
+</I>&gt;<i> 1. That is not true. You need to set the tabindex=-1 or 0 depending on
+</I>&gt;<i> your application. You don't want to use anchors as this places things
+</I>&gt;<i> on the taborder.
+</I>&gt;<i>
+</I>&gt;<i> See <A HREF="http://www.w3.org/wai/pf/roadmap">http://www.w3.org/wai/pf/roadmap</A> for the tabindex definitons.
+</I>&gt;<i>
+</I>&gt;<i> The Dojo toolkit is using tabindex extensively as described above.
+</I>&gt;<i>
+</I>&gt;<i> So when you set tabindex=&quot;-1&quot; you can use JavaScript to set the focus
+</I>&gt;<i> on the element and it will not appear in the tab order. If you set it
+</I>&gt;<i> to &quot;0&quot; it will appear in the taborder in the document order it resides.
+</I>&gt;<i>
+</I>&gt;<i> This works in IE 6, 7, FF &gt;= 1.5, and Opera 9.
+</I>&gt;<i>
+</I>&gt;<i> Rich
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> Rich Schwerdtfeger
+</I>&gt;<i> Distinguished Engineer, SWG Accessibility Architect/Strategist
+</I>&gt;<i> Chair, IBM Accessibility Architecture Review Board
+</I>&gt;<i> blog: <A HREF="http://www.ibm.com/developerworks/blogs/page/schwer">http://www.ibm.com/developerworks/blogs/page/schwer</A>
+</I>&gt;<i> Inactive hide details for &quot;Jonathan Hung&quot;
+</I>&gt;<i> &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">jonathan.hung at utoronto.ca</A>&gt;&quot;Jonathan Hung&quot; &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">jonathan.hung at utoronto.ca</A>&gt;
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>                         *&quot;Jonathan Hung&quot; &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">jonathan.hung at utoronto.ca</A>&gt;*
+</I>&gt;<i>                         Sent by: <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work-bounces at fluidproject.org</A>
+</I>&gt;<i>
+</I>&gt;<i>                         06/20/2007 12:57 PM
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> To
+</I>&gt;<i>
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i>
+</I>&gt;<i> cc
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> Subject
+</I>&gt;<i>
+</I>&gt;<i> Re: Lightbox Component and IE 6 &amp; 7 Compatibility
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> Hello everyone,
+</I>&gt;<i>
+</I>&gt;<i> We've continued our investigation into IE compatibility with the
+</I>&gt;<i> Lightbox component focusing on some of the problem areas we
+</I>&gt;<i> experienced earlier:
+</I>&gt;<i>
+</I>&gt;<i> 1. DIV focus doesn't work on IE
+</I>&gt;<i> 2. JSUnit 2.2a may not be compatible with Dojo
+</I>&gt;<i>
+</I>&gt;<i> *
+</I>&gt;<i> #1 Div Focus:*
+</I>&gt;<i>
+</I>&gt;<i> IE 6 &amp; 7 follows the DOM 1.0 and 2.0 spec in that it will not focus
+</I>&gt;<i> any element that is not a form element (checkbox, radio button etc.)
+</I>&gt;<i> or an anchor. With this in mind, we changed the Lightbox Javascript to
+</I>&gt;<i> put focus on the anchor inside the first thumbnail by using tabindex.
+</I>&gt;<i> This required dynamically changing the tabindex each time the user
+</I>&gt;<i> moved around the Lightbox so that onblur returning to the Lightbox
+</I>&gt;<i> would maintain what was last selected.
+</I>&gt;<i>
+</I>&gt;<i> However dynamically changing the tabindex via Javascript would create
+</I>&gt;<i> unexpected tabbing orders if the user first focuses on another
+</I>&gt;<i> component on the UI. Also Firefox created some strange behaviour by
+</I>&gt;<i> not styling components properly after we modified tab index.
+</I>&gt;<i>
+</I>&gt;<i> All of this experimentation stems from the fact that IE does not allow
+</I>&gt;<i> focusing of DIVs (as per DOM spec). In a quick experiment, we tried
+</I>&gt;<i> the MochiKit Javascript Toolkit and it appears that MochiKit's event
+</I>&gt;<i> handling captures DIV focus event, even if the Browser does not. So
+</I>&gt;<i> it's a possibility that we can use MochiKit instead.
+</I>&gt;<i>
+</I>&gt;<i> We will continue investigating Dojo's event handling to see if it is
+</I>&gt;<i> capable of capturing DIV focus events in a browser independent manner.
+</I>&gt;<i> */
+</I>&gt;<i> !! None of this code has been committed to SVN since it was all
+</I>&gt;<i> experimental and the tests did not pass.
+</I>&gt;<i>
+</I>&gt;<i> /*
+</I>&gt;<i> *
+</I>&gt;<i> #2 JSUnit 2.2a may not be compatible with Dojo*
+</I>&gt;<i>
+</I>&gt;<i> JSUnit 2.2a now works with Dojo in IE. This is no longer an issue.
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> Feel free to post questions/comments to this thread!
+</I>&gt;<i>
+</I>&gt;<i> - Jonathan.
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> On 13/06/07, *Jonathan Hung* &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">_jonathan.hung at utoronto.ca_</A>
+</I>&gt;<i> &lt;mailto:<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">jonathan.hung at utoronto.ca</A>&gt;&gt; wrote:
+</I>&gt;<i>
+</I>&gt;<i>       During some recent testing, we have discovered that the Lightbox
+</I>&gt;<i>       component is not completely functional in Internet Explorer.
+</I>&gt;<i>       From a User Experience perspective the component is buggy in IE,
+</I>&gt;<i>       though in certain circumstances it /can /work the way we expect,
+</I>&gt;<i>
+</I>&gt;<i>       The following are the issues we've encountered in the past week:
+</I>&gt;<i>       *
+</I>&gt;<i>       1. DIV focus*
+</I>&gt;<i>       Currently in Firefox 2+, when you tab to the Lightbox component
+</I>&gt;<i>       the first thumbnail would become selected to indicate that the
+</I>&gt;<i>       user can perform actions on the thumbnails. However in IE 6 &amp; 7
+</I>&gt;<i>       focusing on that DIV is inconsistent and therefore causing the
+</I>&gt;<i>       resulting arrow and CTRL key actions to not work.
+</I>&gt;<i>
+</I>&gt;<i>       If you're interested in more detail and how to get the component
+</I>&gt;<i>       to work in IE before we get a fix in place, please let me know.
+</I>&gt;<i>       This is a UX problem in IE and we are currently investigating
+</I>&gt;<i>       solutions.
+</I>&gt;<i>       *
+</I>&gt;<i>       2. JSUnit tests do not run in IE 6 &amp; 7 if Javascript test code
+</I>&gt;<i>       is located in a seperate file.*
+</I>&gt;<i>       Currently the Lightbox unit test is separated into two files:
+</I>&gt;<i>       LightboxTests.html and LightboxTests.js. With all the test
+</I>&gt;<i>       Javascript code in the LightboxTests.js file, JSUnit will not
+</I>&gt;<i>       execute the tests in Internet Explorer 6 &amp; 7.
+</I>&gt;<i>
+</I>&gt;<i>       One way to overcome this is to copy the contents of
+</I>&gt;<i>       LightboxTests.js into LightboxTests.html. There may be another
+</I>&gt;<i>       solution, but more research is required. Ideally we would like
+</I>&gt;<i>       to have our test Javascripts residing in a separate file for
+</I>&gt;<i>       maintainability and separation of function.
+</I>&gt;<i>       *
+</I>&gt;<i>       3. JSUnit 2.2a may be incompatible with Dojo*
+</I>&gt;<i>       During our testing, we discovered that JSUnit 2.2 Alpha (latest
+</I>&gt;<i>       downloadable release) is not compatible with IE 7. Attempting to
+</I>&gt;<i>       run the tests will yield &quot;dijit is undefined&quot; or &quot;fluid is
+</I>&gt;<i>       undefined&quot; errors. JSUnit 2.1 (the last stable release) appears
+</I>&gt;<i>       to work as expected with IE7. A solution would be to use version
+</I>&gt;<i>       JSUnit 2.1 instead of JSUnit 2.2 for our testing.
+</I>&gt;<i>       *
+</I>&gt;<i>       4. Lightbox component will only work for IE 7 if served from
+</I>&gt;<i>       Tomcat *
+</I>&gt;<i>       IE 7's security features prevent our component from being loaded
+</I>&gt;<i>       directly from the hard drive. Therefore the component needs to
+</I>&gt;<i>       be deployed into Tomcat and served up. The obvious disadvantage
+</I>&gt;<i>       to this is that IE 7 testing will require users to have Tomcat
+</I>&gt;<i>       installed. Luckily if you are testing just the component, you
+</I>&gt;<i>       don't need to have any Sakai running which can speed things up
+</I>&gt;<i>       considerably.
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>       With this in mind, if you are planning on demoing the component,
+</I>&gt;<i>       try to use Firefox 2.0+ if possible. If using IE 6 or 7 is
+</I>&gt;<i>       absolutely critical, please let me know and I'll walk you
+</I>&gt;<i>       through the process to get it working.
+</I>&gt;<i>
+</I>&gt;<i>       We are currently doing research and testing various solutions.
+</I>&gt;<i>       Getting Lightbox working in IE is very important (goes without
+</I>&gt;<i>       saying) so we hope to get the most critical issues resolved soon.
+</I>&gt;<i>
+</I>&gt;<i>       Questions? Comments? Need more detail? Let us know!
+</I>&gt;<i>
+</I>&gt;<i>       Take care,
+</I>&gt;<i>
+</I>&gt;<i>       - Jonathan.
+</I>&gt;<i>
+</I>&gt;<i>       --
+</I>&gt;<i>       Jonathan Hung / <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">_jonathan.hung at utoronto.ca_</A>
+</I>&gt;<i>       &lt;mailto:<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">jonathan.hung at utoronto.ca</A>&gt;
+</I>&gt;<i>       University of Toronto - ATRC
+</I>&gt;<i>       Tel: (416) 946-8312
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> --
+</I>&gt;<i> Jonathan Hung / <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">_jonathan.hung at utoronto.ca_</A>
+</I>&gt;<i> &lt;mailto:<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">jonathan.hung at utoronto.ca</A>&gt;
+</I>&gt;<i> University of Toronto - ATRC
+</I>&gt;<i> Tel: (416) 946-8312 _______________________________________________
+</I>&gt;<i> fluid-work mailing list
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>&gt;<i> ------------------------------------------------------------------------
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________
+</I>&gt;<i> fluid-work mailing list
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>(See attached file: elledge.vcf)
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20070702/dcd6c394/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20070702/dcd6c394/attachment.html</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: graycol.gif
+Type: image/gif
+Size: 105 bytes
+Desc: not available
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20070702/dcd6c394/attachment.gif">http://fluidproject.org/pipermail/fluid-work/attachments/20070702/dcd6c394/attachment.gif</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: pic15058.gif
+Type: image/gif
+Size: 1255 bytes
+Desc: not available
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20070702/dcd6c394/attachment-0001.gif">http://fluidproject.org/pipermail/fluid-work/attachments/20070702/dcd6c394/attachment-0001.gif</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: ecblank.gif
+Type: image/gif
+Size: 45 bytes
+Desc: not available
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20070702/dcd6c394/attachment-0002.gif">http://fluidproject.org/pipermail/fluid-work/attachments/20070702/dcd6c394/attachment-0002.gif</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: elledge.vcf
+Type: application/octet-stream
+Size: 2 bytes
+Desc: not available
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20070702/dcd6c394/attachment.obj">http://fluidproject.org/pipermail/fluid-work/attachments/20070702/dcd6c394/attachment.obj</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="000287.html">Lightbox Component and IE 6 &amp; 7 Compatibility
+</A></li>
+	<LI>Next message: <A HREF="000289.html">Maintaining/announcing user focus [was Lightbox Component and	IE 6 &amp; 7 Compatibility]
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#288">[ date ]</a>
+              <a href="thread.html#288">[ thread ]</a>
+              <a href="subject.html#288">[ subject ]</a>
+              <a href="author.html#288">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

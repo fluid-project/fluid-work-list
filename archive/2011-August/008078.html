@@ -1,0 +1,148 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> [opinion suggested] keyboard control for the videoPlayer
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5Bopinion%20suggested%5D%20keyboard%20control%20for%20the%20videoPlayer&In-Reply-To=%3C7FAE8095-0A41-4864-A494-A12D60322C1F%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008075.html">
+   <LINK REL="Next"  HREF="008080.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>[opinion suggested] keyboard control for the videoPlayer</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5Bopinion%20suggested%5D%20keyboard%20control%20for%20the%20videoPlayer&In-Reply-To=%3C7FAE8095-0A41-4864-A494-A12D60322C1F%40gmail.com%3E"
+       TITLE="[opinion suggested] keyboard control for the videoPlayer">colinbdclark at gmail.com
+       </A><BR>
+    <I>Wed Aug  3 20:03:13 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008075.html">[opinion suggested] keyboard control for the videoPlayer
+</A></li>
+        <LI>Next message: <A HREF="008080.html">[opinion suggested] keyboard control for the videoPlayer
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8078">[ date ]</a>
+              <a href="thread.html#8078">[ thread ]</a>
+              <a href="subject.html#8078">[ subject ]</a>
+              <a href="author.html#8078">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hey Charly,
+
+Glad to hear you're making such good progress with the Video Player. It's exciting to see it shape up so well!
+
+There are, at very least, a handful of fairly well established keyboard conventions for video. I'd recommend trying to stick with them where you can, and then do a quick competitive evaluation of the keyboard shortcuts in other popular players.
+
+* Spacebar should toggle the Play/Pause button
+* Left and right arrow keys typically skip forward and back by a frame, 
+* Up and down arrow keys typically control the volume.
+
+I don't think, in general, you need to be worried about shortcuts with modifier keys. People who have trouble pressing more than one key at a time will typically use a sticky keys feature built into their operating system to help with that. I think it's largely just a question of usability: the most commonly used controls should be really quick and easy for users to access with the keyboard. 
+
+AT users will often have conflicts with most keyboard shortcuts, so you also want to have some kind of redundancy. As a result, you'll still want to make sure that each of the widgets in the Video Player are independently focusable with the Tab key and can be controlled with their usual keys. So the scrubber should still accept focus and be movable with the left and right arrow keys. Same with the volume control.
+
+As a result, you'll have &quot;global&quot; and &quot;local&quot; keyboard shortcuts. Globally, the sorts of shortcuts listed above will be in effect. When the user has focus on a particular control, the arrow keys will be overridden to do their usual thing. You'll probably want to optionally bind these &quot;global&quot; keyboard shortcuts to the page as a whole so they are always available, regardless of which element is focused.
+
+Have you thought about ways you can make your keyboard shortcuts configurable, so that if there are any conflicts, an implementer of the component can re-bind them? We did this with the Reorderer, though in a way that seems inconsistent with the general framework conventions today (the Reorderer was written largely prior to the framework):
+
+<A HREF="https://github.com/fluid-project/infusion/blob/master/src/webapp/components/reorderer/js/Reorderer.js#L538-557">https://github.com/fluid-project/infusion/blob/master/src/webapp/components/reorderer/js/Reorderer.js#L538-557</A>
+
+Here are some examples of other player's shortcuts:
+
+You Tube:
+<A HREF="http://www.makeuseof.com/tag/comprehensive-guide-youtube-player-keyboard-shortcuts/">http://www.makeuseof.com/tag/comprehensive-guide-youtube-player-keyboard-shortcuts/</A>
+
+FlowPlayer:
+ *Key UP, ctrl+K: volume up
+ * Key DOWN, ctrl+J: volume down
+ * Key RIGHT: jumpseek forward
+ * Key LEFT: jumpseek backward
+ * space: toggle play/pause
+
+QuickTime Player:
+ * Space bar: Play or pause
+ * Left Arrow: Stop playback and go back one frame
+ * Right Arrow: Stop playback and go forward one frame
+ * Option-Left Arrow: Go to the beginning of a movie
+ * Option-Right Arrow: Go to the end of a movie
+ * Command (&#8984;)-Left Arrow: Cycle through rewind speeds
+ * Command (&#8984;)-Right Arrow: Cycle through fast forward speeds
+ * Up Arrow: Turn volume up
+ * Down Arrow: Turn volume down
+ * Option-Up Arrow: Turn the volume up to the maximum level
+ * Option-Down Arrow: Turn the volume down to the minimum level
+ * Option-Command (&#8984;)-T: Show closed captioning
+ * Command (&#8984;)-R: Show chapters
+ * Command (&#8984;)-L: Loop the movie
+
+Hope this helps,
+
+Colin
+
+On 2011-08-01, at 1:41 PM, charly molter wrote:
+
+&gt;<i> Hi everybody,
+</I>&gt;<i> I've did quite a lot of progress recently on the videoPlayer and I'm
+</I>&gt;<i> currently trying to add some keyboard control to it.
+</I>&gt;<i> I need your help to try to find the best and more obvious ones with
+</I>&gt;<i> bearing in mind a notion of accessibility.
+</I>&gt;<i> So these are the few rules I've imposed:
+</I>&gt;<i> - Only one key at a time (no Shift+something) that is mainly because
+</I>&gt;<i> combination of keys can be hard
+</I>&gt;<i> - No usage of the numeric pad (many laptop haven't got one)
+</I>&gt;<i> - The keys should be obvious.
+</I>&gt;<i> 
+</I>&gt;<i> Here is what I've fought for the moment :
+</I>&gt;<i> play/pause : &quot;p&quot;
+</I>&gt;<i> volume + : &quot;+&quot;
+</I>&gt;<i> volume - : &quot;-&quot; (these really need to change indeed on a azerty apple
+</I>&gt;<i> Keyboard they both need shift and I'm sure azerty is not the only
+</I>&gt;<i> keyboard that need it)
+</I>&gt;<i> fullscreen on/off: &quot;f&quot;
+</I>&gt;<i> captions on/off: &quot;c&quot;
+</I>&gt;<i> video forward: &quot;t&quot; (this has been chosen as it is often next to the &quot;r&quot; key)
+</I>&gt;<i> video rewind: &quot;r&quot;
+</I>&gt;<i> 
+</I>&gt;<i> for the volume change and video change I thought about using right,
+</I>&gt;<i> left, up and down + shift for eg but the combination of keys doesn't
+</I>&gt;<i> seem really accessible to me.
+</I>&gt;<i> What's your opinion?
+</I>&gt;<i> I'm open to any kind of suggestion so please don't hesitate
+</I>
+---
+Colin Clark
+Technical Lead, Fluid Project
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008075.html">[opinion suggested] keyboard control for the videoPlayer
+</A></li>
+	<LI>Next message: <A HREF="008080.html">[opinion suggested] keyboard control for the videoPlayer
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8078">[ date ]</a>
+              <a href="thread.html#8078">[ thread ]</a>
+              <a href="subject.html#8078">[ subject ]</a>
+              <a href="author.html#8078">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

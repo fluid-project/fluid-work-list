@@ -1,0 +1,132 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Uglify modifies code in minified builds
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Uglify%20modifies%20code%20in%20minified%20builds&In-Reply-To=%3C786F5A34-0C98-4E68-AEB9-37AD981A3219%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009819.html">
+   <LINK REL="Next"  HREF="009822.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Uglify modifies code in minified builds</H1>
+    <B>Michelle D'Souza</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Uglify%20modifies%20code%20in%20minified%20builds&In-Reply-To=%3C786F5A34-0C98-4E68-AEB9-37AD981A3219%40gmail.com%3E"
+       TITLE="Uglify modifies code in minified builds">michelled33 at gmail.com
+       </A><BR>
+    <I>Wed Nov 25 16:30:15 UTC 2015</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009819.html">Uglify modifies code in minified builds
+</A></li>
+        <LI>Next message: <A HREF="009822.html">Uglify modifies code in minified builds
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9821">[ date ]</a>
+              <a href="thread.html#9821">[ thread ]</a>
+              <a href="subject.html#9821">[ subject ]</a>
+              <a href="author.html#9821">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Thanks for looking into this Justin. 
+
+I think we should disable the compression options. Leaving the compression options on means that the minified code base is considerably different from the unminified code base. I don&#8217;t think the small change in file size is worth the increased complexity in code maintenance going forward.
+
+Michelle
+
+
+&gt;<i> On Nov 25, 2015, at 11:16 AM, Justin Obara &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">obara.justin at gmail.com</A>&gt; wrote:
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> I was code reviewing FLUID-5759 &lt;<A HREF="https://github.com/fluid-project/infusion/pull/655">https://github.com/fluid-project/infusion/pull/655</A>&gt; this morning and was looking into the change that was made. I was trying to step through the debugger to compare the change against what had previously been in the codebase. I went to the build site &lt;<A HREF="http://build.fluidproject.org/">http://build.fluidproject.org/</A>&gt; to step through the tests. First off the code for Infusion is all minified; however, Safari does a decent job of separating the code to make it readable. Unfortunately I still could not find the part of the code I was looking for. 
+</I>&gt;<i> 
+</I>&gt;<i> After more digging I found the line I wanted but noticed that the code was actually different. I checked through the repository and confirmed that it was not an issue with the code being out of sync. After running some local builds it seems that the reason is the compression being done by Uglify &lt;<A HREF="https://github.com/gruntjs/grunt-contrib-uglify">https://github.com/gruntjs/grunt-contrib-uglify</A>&gt;. It seems that be default most of the compression options &lt;<A HREF="https://github.com/mishoo/UglifyJS2#compressor-options">https://github.com/mishoo/UglifyJS2#compressor-options</A>&gt; are enabled.
+</I>&gt;<i> 
+</I>&gt;<i> Example of the change:
+</I>&gt;<i> 
+</I>&gt;<i> In source:
+</I>&gt;<i>             if (!fluid.isPrimitive(thisCompositeOptions.panels)) {
+</I>&gt;<i>                 fluid.each(thisCompositeOptions.panels, function (subpanelArray, pref) {
+</I>&gt;<i>                     subPanelList = subPanelList.concat(subpanelArray);
+</I>&gt;<i>                     if (pref !== &quot;always&quot;) {
+</I>&gt;<i>                         fluid.each(subpanelArray, function (onePanel) {
+</I>&gt;<i>                             fluid.set(subPanelRenderOn, onePanel, pref);
+</I>&gt;<i>                         });
+</I>&gt;<i>                     }
+</I>&gt;<i>                 });
+</I>&gt;<i>             } else {
+</I>&gt;<i>                 subPanelList = thisCompositeOptions.panels;
+</I>&gt;<i>             }
+</I>&gt;<i> 
+</I>&gt;<i> In minified:
+</I>&gt;<i> fluid.isPrimitive(thisCompositeOptions.panels)?subPanelList=thisCompositeOptions.panels:fluid.each(thisCompositeOptions.panels,function(subpanelArray,pref){subPanelList=subPanelList.concat(subpanelArray),&quot;always&quot;!==pref&amp;&amp;fluid.each(subpanelArray,function(onePanel){fluid.set(subPanelRenderOn,onePanel,pref)})})
+</I>&gt;<i> 
+</I>&gt;<i> So far it doesn&#8217;t seem to have caused any issues, and they do disable &#8220;unsafe&#8221; compression options by default. In theory it should be safe to leave these on. However, it will mean we have a difference in code between the minified and source versions. Which, in the least, will make tracking down code between the two more difficult. 
+</I>&gt;<i> 
+</I>&gt;<i> What are you thoughts, should we keep the full compression or use smaller subset?
+</I>&gt;<i> 
+</I>&gt;<i> infusion-all.js with full default compression options is 831KB
+</I>&gt;<i> 
+</I>&gt;<i> infusion-all.js with the following options disabled, is 844KB
+</I>&gt;<i> 
+</I>&gt;<i>                 compress: {
+</I>&gt;<i>                     sequences: false,
+</I>&gt;<i>                     dead_code: false,
+</I>&gt;<i>                     conditionals: false,
+</I>&gt;<i>                     booleans: false,
+</I>&gt;<i>                     unused: false,
+</I>&gt;<i>                     if_return: false,
+</I>&gt;<i>                     join_vars: false,
+</I>&gt;<i>                     drop_console: false
+</I>&gt;<i>                 }
+</I>&gt;<i> 
+</I>&gt;<i> Thanks
+</I>&gt;<i> Justin
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A> &lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&gt;
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A> &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>&gt;
+</I>-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20151125/44290554/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20151125/44290554/attachment.html</A>&gt;
+</PRE>
+
+
+
+
+
+
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009819.html">Uglify modifies code in minified builds
+</A></li>
+	<LI>Next message: <A HREF="009822.html">Uglify modifies code in minified builds
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9821">[ date ]</a>
+              <a href="thread.html#9821">[ thread ]</a>
+              <a href="subject.html#9821">[ subject ]</a>
+              <a href="author.html#9821">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

@@ -1,0 +1,2680 @@
+From colin.clark at utoronto.ca  Mon Apr  2 19:04:26 2007
+From: colin.clark at utoronto.ca (Colin Clark)
+Date: Mon, 02 Apr 2007 14:04:26 -0500
+Subject: Some relevant FLUID links
+Message-ID: <461153BA.1080909@utoronto.ca>
+
+Hi everyone,
+
+I thought you might be interested in a couple of interesting links that 
+came up during a discussion we had this morning here at the ATRC.
+
+* Roy Fielding's dissertation on architectural styles for network-based 
+software. Chapter 5 is the main section on the principles of REST:
+http://www.ics.uci.edu/~fielding/pubs/dissertation/top.htm
+
+* Gary Thompson's recent work on heuristic analyses of uPortal:
+http://www.ja-sig.org/wiki/display/UPC/User+Experience+Analysis
+
+Colin
+
+
+From colin.clark at utoronto.ca  Mon Apr  2 20:42:39 2007
+From: colin.clark at utoronto.ca (Colin Clark)
+Date: Mon, 02 Apr 2007 15:42:39 -0500
+Subject: Article on AJAX Security
+Message-ID: <46116ABF.9010106@utoronto.ca>
+
+Hi,
+
+Here's an interesting set of presentation slides about AJAX security issues:
+
+http://www.isecpartners.com/files/iSEC-Attacking_AJAX_Applications.BH2006.pdf 
+
+
+Colin
+
+
+From colin.clark at utoronto.ca  Mon Apr  2 21:31:12 2007
+From: colin.clark at utoronto.ca (Colin Clark)
+Date: Mon, 2 Apr 2007 17:31:12 -0400
+Subject: AJAX toolkit comparison
+Message-ID: <D4963E56-4377-43DF-B2CB-CA0DD33F6DB4@utoronto.ca>
+
+Hi again,
+
+I found this AJAX toolkit comparison very helpful. It provides a high- 
+level overview of the strengths and weaknesses of the four most  
+prominent toolkits currently available. Our team is planning to  
+research and evaluate several of these toolkits over the next couple  
+of weeks, and we'll of course share our findings on this list.
+
+http://www.sitepoint.com/article/javascript-library
+
+Colin
+
+---
+Colin Clark
+Technical Lead, FLUID Project
+Adaptive Technology Resource Centre, University of Toronto
+http://fluidproject.org
+
+
+
+From antranig at caret.cam.ac.uk  Mon Apr  2 21:38:17 2007
+From: antranig at caret.cam.ac.uk (Antranig Basman)
+Date: Mon, 02 Apr 2007 22:38:17 +0100
+Subject: AJAX toolkit comparison
+References: <D4963E56-4377-43DF-B2CB-CA0DD33F6DB4@utoronto.ca>
+Message-ID: <461177C9.DDBB6C2F@caret.cam.ac.uk>
+
+Highly interesting. To my mind, Mochikit disqualifies itself out of the
+box with its "exports a select number of functions to the global namespace". I have the
+most experience of YUI and whilst it is 
+functional and safe, I am highly upset by the large number of includes
+it is split into which make page loads extremely slow. JQuery we also
+have some experience of.
+
+More tomorrow :)
+
+Cheers,
+A.
+
+Colin Clark wrote:
+> 
+> Hi again,
+> 
+> I found this AJAX toolkit comparison very helpful. It provides a high-
+> level overview of the strengths and weaknesses of the four most
+> prominent toolkits currently available. Our team is planning to
+> research and evaluate several of these toolkits over the next couple
+> of weeks, and we'll of course share our findings on this list.
+> 
+> http://www.sitepoint.com/article/javascript-library
+> 
+> Colin
+> 
+> ---
+> Colin Clark
+> Technical Lead, FLUID Project
+> Adaptive Technology Resource Centre, University of Toronto
+> http://fluidproject.org
+> 
+> _______________________________________________
+> fluid-work mailing list
+> fluid-work at fluidproject.org
+> http://fluidproject.org/mailman/listinfo/fluid-work
+
+
+From ray at media.berkeley.edu  Mon Apr  2 22:10:52 2007
+From: ray at media.berkeley.edu (Ray Davis)
+Date: Mon, 02 Apr 2007 15:10:52 -0700
+Subject: Springy developers choose DWR
+Message-ID: <7.0.1.0.2.20070402150025.036fb5a0@media.berkeley.edu>
+
+DWR = Direct Web Remoting - https://dwr.dev.java.net/
+
+This looks like magic, and it's being used in production in some 
+products (including JIRA and Confluence), but I hadn't heard of it 
+until I read this transcription of a talk Bram Smeets gave on "Ajax 
+with the Spring Framework":
+
+http://www.theserverside.com/news/thread.tss?thread_id=44657
+
+Going over ideas similar to Josh's, he recommends JSON-RPC if you 
+want an RPC approach, but recommends DWR even more strongly for 
+server-client glue.
+
+And then I bumped into this, from the lead of Spring Web Flow:
+
+http://www.infoq.com/news/2006/12/wicket-vs-springmvc-and-jsf#view_4214
+
+"In summary a development team evaluating Spring's web app 
+development stack should consider Spring MVC + Web Flow + DWR 
+together, and not simply the Spring MVC base in isolation."
+
+(I look forward to seeing how much of Spring MVC we could eliminate 
+from that combination.)
+
+The DWR 2 preview examples are getting to a spot in which we could 
+create fully interactive browser-only (no server) prototypes 
+populated with test data by JavaScript. And then after some initial 
+user testing's been done, we could replace the JavaScript-loaded test 
+data bit by bit with dynamic server-based data without touching the 
+"prototype's" XHTML or CSS.... Specifications which double as 
+production code. It's a nice dream.
+
+Ray
+
+
+
+From antranig at caret.cam.ac.uk  Mon Apr  2 22:26:49 2007
+From: antranig at caret.cam.ac.uk (Antranig Basman)
+Date: Mon, 02 Apr 2007 23:26:49 +0100
+Subject: Springy developers choose DWR
+References: <7.0.1.0.2.20070402150025.036fb5a0@media.berkeley.edu>
+Message-ID: <46118329.F9F993FC@caret.cam.ac.uk>
+
+Hi there Ray - we meet again, at 50,000 feet :P
+
+DWR is fun, although I have to mention (to blow own trumpet, when did anything else)
+that we have our homegrown distillation of the technique in the form of RSF's
+"Universal View Bus" which I feel is much less intrusive since it functions
+with no config files other than Spring ones (no dwr.xml), and similarly no 
+extra Java-side artefacts since it just uses the existing application structure. 
+
+Spring Web Flow seems like a winner on paper, but every developer I've exposed
+it to in practice becomes highly annoyed. I feel their conception of "flows" is
+too restrictive and "top-heavy" (OGNL-driven, and with a meaty RequestContext
+object at the other side) to be truly idiomatically portable. I made an 
+experimental integration with RSF in the very early days but has languished 
+for lack of interest.
+
+Filesystem-previewable templates with behaviour are indeed a reality already :P
+
+
+
+Ray Davis wrote:
+> 
+> DWR = Direct Web Remoting - https://dwr.dev.java.net/
+> 
+> This looks like magic, and it's being used in production in some
+> products (including JIRA and Confluence), but I hadn't heard of it
+> until I read this transcription of a talk Bram Smeets gave on "Ajax
+> with the Spring Framework":
+> 
+> http://www.theserverside.com/news/thread.tss?thread_id=44657
+> 
+> Going over ideas similar to Josh's, he recommends JSON-RPC if you
+> want an RPC approach, but recommends DWR even more strongly for
+> server-client glue.
+> 
+> And then I bumped into this, from the lead of Spring Web Flow:
+> 
+> http://www.infoq.com/news/2006/12/wicket-vs-springmvc-and-jsf#view_4214
+> 
+> "In summary a development team evaluating Spring's web app
+> development stack should consider Spring MVC + Web Flow + DWR
+> together, and not simply the Spring MVC base in isolation."
+> 
+> (I look forward to seeing how much of Spring MVC we could eliminate
+> from that combination.)
+> 
+> The DWR 2 preview examples are getting to a spot in which we could
+> create fully interactive browser-only (no server) prototypes
+> populated with test data by JavaScript. And then after some initial
+> user testing's been done, we could replace the JavaScript-loaded test
+> data bit by bit with dynamic server-based data without touching the
+> "prototype's" XHTML or CSS.... Specifications which double as
+> production code. It's a nice dream.
+
+
+From colin.clark at utoronto.ca  Mon Apr  2 22:54:37 2007
+From: colin.clark at utoronto.ca (Colin Clark)
+Date: Mon, 2 Apr 2007 18:54:37 -0400
+Subject: Springy developers choose DWR
+In-Reply-To: <46118329.F9F993FC@caret.cam.ac.uk>
+References: <7.0.1.0.2.20070402150025.036fb5a0@media.berkeley.edu>
+	<46118329.F9F993FC@caret.cam.ac.uk>
+Message-ID: <BF9E4CD5-0B9E-47C7-9298-132F3F36CCFF@utoronto.ca>
+
+Hi Ray and Antranig,
+
+We're planning to dig into DWR a bit more in the next little while,  
+and I'm also interested to hear how your own research goes. I've  
+heard very good reviews of it, although my one concern was the fact  
+that it's rather closely bound to Java running on the server side.  
+Integration with non-Java applications is not a deliverable in the  
+initial 2 years of the project, but as much as possible I'd like to  
+emphasize loose-coupling between the client side and the whatever  
+language is running on the server.
+
+Antranig, do you want to provide us with a bit of an overview of the  
+Universal View Bus?
+
+Colin
+
+On 2-Apr-07, at 6:26 PM, Antranig Basman wrote:
+
+> Hi there Ray - we meet again, at 50,000 feet :P
+>
+> DWR is fun, although I have to mention (to blow own trumpet, when  
+> did anything else)
+> that we have our homegrown distillation of the technique in the  
+> form of RSF's
+> "Universal View Bus" which I feel is much less intrusive since it  
+> functions
+> with no config files other than Spring ones (no dwr.xml), and  
+> similarly no
+> extra Java-side artefacts since it just uses the existing  
+> application structure.
+>
+> Spring Web Flow seems like a winner on paper, but every developer  
+> I've exposed
+> it to in practice becomes highly annoyed. I feel their conception  
+> of "flows" is
+> too restrictive and "top-heavy" (OGNL-driven, and with a meaty  
+> RequestContext
+> object at the other side) to be truly idiomatically portable. I  
+> made an
+> experimental integration with RSF in the very early days but has  
+> languished
+> for lack of interest.
+>
+> Filesystem-previewable templates with behaviour are indeed a  
+> reality already :P
+>
+>
+>
+> Ray Davis wrote:
+>>
+>> DWR = Direct Web Remoting - https://dwr.dev.java.net/
+>>
+>> This looks like magic, and it's being used in production in some
+>> products (including JIRA and Confluence), but I hadn't heard of it
+>> until I read this transcription of a talk Bram Smeets gave on "Ajax
+>> with the Spring Framework":
+>>
+>> http://www.theserverside.com/news/thread.tss?thread_id=44657
+>>
+>> Going over ideas similar to Josh's, he recommends JSON-RPC if you
+>> want an RPC approach, but recommends DWR even more strongly for
+>> server-client glue.
+>>
+>> And then I bumped into this, from the lead of Spring Web Flow:
+>>
+>> http://www.infoq.com/news/2006/12/wicket-vs-springmvc-and- 
+>> jsf#view_4214
+>>
+>> "In summary a development team evaluating Spring's web app
+>> development stack should consider Spring MVC + Web Flow + DWR
+>> together, and not simply the Spring MVC base in isolation."
+>>
+>> (I look forward to seeing how much of Spring MVC we could eliminate
+>> from that combination.)
+>>
+>> The DWR 2 preview examples are getting to a spot in which we could
+>> create fully interactive browser-only (no server) prototypes
+>> populated with test data by JavaScript. And then after some initial
+>> user testing's been done, we could replace the JavaScript-loaded test
+>> data bit by bit with dynamic server-based data without touching the
+>> "prototype's" XHTML or CSS.... Specifications which double as
+>> production code. It's a nice dream.
+> _______________________________________________
+> fluid-work mailing list
+> fluid-work at fluidproject.org
+> http://fluidproject.org/mailman/listinfo/fluid-work
+
+---
+Colin Clark
+Technical Lead, FLUID Project
+Adaptive Technology Resource Centre, University of Toronto
+http://fluidproject.org
+
+
+
+From ray at media.berkeley.edu  Mon Apr  2 22:56:38 2007
+From: ray at media.berkeley.edu (Ray Davis)
+Date: Mon, 02 Apr 2007 15:56:38 -0700
+Subject: Springy developers choose DWR
+In-Reply-To: <46118329.F9F993FC@caret.cam.ac.uk>
+References: <7.0.1.0.2.20070402150025.036fb5a0@media.berkeley.edu>
+	<46118329.F9F993FC@caret.cam.ac.uk>
+Message-ID: <7.0.1.0.2.20070402154156.036cf840@media.berkeley.edu>
+
+Had a feeling I'd be hearing from you on this one, Antranig!  :)  I 
+hope I can get a chance for a Real Life compare-and-contrast of the 
+two approaches sometime soon. As a naive consumer of propaganda from 
+both sides, I should keep my mouth shut till I get my hands dirty....
+
+I'd gotten the impression that Spring Web Flow developers were 
+generally a happy lot, so I had been wondering what was up with the 
+RSF integration. On paper, they do seem complementary. I admit, 
+though, it's been a while since anyone's done programming on paper.
+
+BTW, DWR + Spring configuration is another thing that seems to have 
+improved in DWR recently (not too surprising, given the Spring 
+opinions I cited). You might want to give it another look.
+
+Ray
+
+At 03:26 PM 4/2/2007, Antranig Basman wrote:
+>Hi there Ray - we meet again, at 50,000 feet :P
+>
+>DWR is fun, although I have to mention (to blow own trumpet, when 
+>did anything else)
+>that we have our homegrown distillation of the technique in the form of RSF's
+>"Universal View Bus" which I feel is much less intrusive since it functions
+>with no config files other than Spring ones (no dwr.xml), and similarly no
+>extra Java-side artefacts since it just uses the existing 
+>application structure.
+>
+>Spring Web Flow seems like a winner on paper, but every developer I've exposed
+>it to in practice becomes highly annoyed. I feel their conception of 
+>"flows" is
+>too restrictive and "top-heavy" (OGNL-driven, and with a meaty RequestContext
+>object at the other side) to be truly idiomatically portable. I made an
+>experimental integration with RSF in the very early days but has languished
+>for lack of interest.
+>
+>Filesystem-previewable templates with behaviour are indeed a reality 
+>already :P
+>
+>
+>
+>Ray Davis wrote:
+> >
+> > DWR = Direct Web Remoting - https://dwr.dev.java.net/
+> >
+> > This looks like magic, and it's being used in production in some
+> > products (including JIRA and Confluence), but I hadn't heard of it
+> > until I read this transcription of a talk Bram Smeets gave on "Ajax
+> > with the Spring Framework":
+> >
+> > http://www.theserverside.com/news/thread.tss?thread_id=44657
+> >
+> > Going over ideas similar to Josh's, he recommends JSON-RPC if you
+> > want an RPC approach, but recommends DWR even more strongly for
+> > server-client glue.
+> >
+> > And then I bumped into this, from the lead of Spring Web Flow:
+> >
+> > http://www.infoq.com/news/2006/12/wicket-vs-springmvc-and-jsf#view_4214
+> >
+> > "In summary a development team evaluating Spring's web app
+> > development stack should consider Spring MVC + Web Flow + DWR
+> > together, and not simply the Spring MVC base in isolation."
+> >
+> > (I look forward to seeing how much of Spring MVC we could eliminate
+> > from that combination.)
+> >
+> > The DWR 2 preview examples are getting to a spot in which we could
+> > create fully interactive browser-only (no server) prototypes
+> > populated with test data by JavaScript. And then after some initial
+> > user testing's been done, we could replace the JavaScript-loaded test
+> > data bit by bit with dynamic server-based data without touching the
+> > "prototype's" XHTML or CSS.... Specifications which double as
+> > production code. It's a nice dream.
+
+
+
+From antranig at caret.cam.ac.uk  Mon Apr  2 23:47:29 2007
+From: antranig at caret.cam.ac.uk (antranig at caret.cam.ac.uk)
+Date: Tue,  3 Apr 2007 00:47:29 +0100
+Subject: Springy developers choose DWR
+In-Reply-To: <BF9E4CD5-0B9E-47C7-9298-132F3F36CCFF@utoronto.ca>
+References: <7.0.1.0.2.20070402150025.036fb5a0@media.berkeley.edu>
+	<46118329.F9F993FC@caret.cam.ac.uk>
+	<BF9E4CD5-0B9E-47C7-9298-132F3F36CCFF@utoronto.ca>
+Message-ID: <1175557649.4611961111bb5@mail.caret.cam.ac.uk>
+
+Replying to Colin and Ray:
+
+Quoting Colin Clark <colin.clark at utoronto.ca>:
+
+> Hi Ray and Antranig,
+>
+> We're planning to dig into DWR a bit more in the next little while,
+> and I'm also interested to hear how your own research goes. I've
+> heard very good reviews of it, although my one concern was the fact
+> that it's rather closely bound to Java running on the server side.
+> Integration with non-Java applications is not a deliverable in the
+> initial 2 years of the project, but as much as possible I'd like to
+> emphasize loose-coupling between the client side and the whatever
+> language is running on the server.
+
+Yes well, a port of RSF to PHP is something that I have been slightly
+more than semi-seriously promoting to people :P Certainly I think we
+would have more luck than with DWR which is *clearly* Java-bound - it
+is Java-side code that fabricates the JS lumps after all. I believe
+"in theory" one could wrote code processing RSF binding fairly easily
+in any language on the server-side. I have some half-cracked idea for
+"compiling" Spring contexts into native PHP contexts also... as you say,
+not a near-term deliverable.
+
+> Antranig, do you want to provide us with a bit of an overview of the
+> Universal View Bus?
+>
+> Colin
+
+> Had a feeling I'd be hearing from you on this one, Antranig!  :)  I
+> hope I can get a chance for a Real Life compare-and-contrast of the
+> two approaches sometime soon. As a naive consumer of propaganda from
+> both sides, I should keep my mouth shut till I get my hands dirty....
+
+> I'd gotten the impression that Spring Web Flow developers were
+> generally a happy lot, so I had been wondering what was up with the
+> RSF integration. On paper, they do seem complementary. I admit,
+> though, it's been a while since anyone's done programming on paper.
+
+> BTW, DWR + Spring configuration is another thing that seems to have
+> improved in DWR recently (not too surprising, given the Spring
+> opinions I cited). You might want to give it another look.
+Ray
+
+OK, read up on the new Spring 2-schema driven stuff.
+
+I don't doubt that DWR(2) + Spring is really quite slick, but it
+could never really be as slick as doing nothing at all. The "secret"
+fact is that RSF form submissions have always proceeded by a DWR-like
+scheme since day 1, and so support for this kind of "direct remoting"
+idiom is just a matter of defining what kind of form you want the
+AJAX response to take. The "UVBView.xml" (around 4 lines of XML and 30
+of Java) is just one, admittedly tolerably universal possibility.
+Where there is room for more work with UVB is in the serialization
+of complex objects, which currently would be done into XML.
+
+In terms of Colin's request for a general overview, the point to
+bear in mind is that an RSF form consists of a "minimally annotated"
+absolutely standard HTML form. The minimal annotations take the form
+of a set of hidden fields of various simple forms (I have already
+written client-side code to parse these as part of rsf.js) which
+explain the mapping of the form controls to named parts of the
+server-side request model. This naming is done via RSF EL, which is
+just a set of named bean paths.
+
+So when I see client-side artefacts like this:
+
+<script type='text/javascript'
+xsrc='/dwrPath/interface/productManager.js?></script>
+<script type=?text/javascript? xsrc=?/dwrPath/engine.js?></script>
+
+I worry somewhat since this represents coupling to a particular
+framework and application structure. Note that this isn't just a
+single static framework js file, but a particular synthesized one
+derived dynamically from the application structure. Who knows what's
+in it!
+
+Similarly at the top end, we have dwr-dependence in the app schema:
+ <dwr:remote javascript="SampleBean"/>
+
+>From *my* view, all of these approaches to the problem, all separately
+admirable suffer from the problem that they are all rather fragmentary.
+DWR defines no particular rendering model, SpringMVC defines no
+particular application representation, and has even less to say about
+URL structure. It's very easy to "cobble together" the bits of them
+so they work moderately well, but the resulting structure always has
+undesirably unnavigable dependencies sticking out of the sides, and
+could never work as well as a system that was designed to operate
+harmoniously from the start. Oh well, no point carrying on thumping
+the tub :P
+
+My view when making RSF was for every part of it to represent the
+minimum intrusion on its environment, and yet represent a complete
+end-to-end "idiom" that makes everyone's responsibilities clear.
+It's perhaps "semi-"incidental that this ended up pushing lots of
+"standard" desirable conceptions to the forefront (RESTful
+URL structures, plain HTML, strong use of IoC), but somewhat hard
+to say!
+
+
+Will you be able to drop in on the video-conference tomorrow, Ray?
+
+Cheers,
+A.
+
+----------------------------------------------------------------
+This message was sent using IMP, the Internet Messaging Program.
+
+
+
+From colin.clark at utoronto.ca  Tue Apr  3 13:35:45 2007
+From: colin.clark at utoronto.ca (Colin Clark)
+Date: Tue, 3 Apr 2007 09:35:45 -0400
+Subject: Springy developers choose DWR
+In-Reply-To: <1175557649.4611961111bb5@mail.caret.cam.ac.uk>
+References: <7.0.1.0.2.20070402150025.036fb5a0@media.berkeley.edu>
+	<46118329.F9F993FC@caret.cam.ac.uk>
+	<BF9E4CD5-0B9E-47C7-9298-132F3F36CCFF@utoronto.ca>
+	<1175557649.4611961111bb5@mail.caret.cam.ac.uk>
+Message-ID: <81EF4BFD-475A-4878-B767-A165D72611A6@utoronto.ca>
+
+Hi all,
+
+> Will you be able to drop in on the video-conference tomorrow, Ray?
+
+I should have advertised this more broadly. Since I don't foresee  
+making a trip to Cambridge in the next week or two, I have scheduled  
+a conference call with Antranig to discuss the FLUID Project's goals,  
+plans and priorities at Cambridge, and an overview of upcoming plans  
+for RSF. Of course anyone is welcome, just let me know and I'll send  
+out the details.
+
+Given the scheduling, 7 am is probably a bit early to expect Ray to  
+get up and join us. I would like to schedule a follow-up conference  
+with the Cambridge and Berkeley teams to talk tech in the next few  
+weeks.
+
+Colin
+
+---
+Colin Clark
+Technical Lead, FLUID Project
+Adaptive Technology Resource Centre, University of Toronto
+http://fluidproject.org
+
+
+
+From a.cheetham at utoronto.ca  Wed Apr  4 17:52:47 2007
+From: a.cheetham at utoronto.ca (Anastasia Cheetham)
+Date: Wed, 4 Apr 2007 13:52:47 -0400
+Subject: AJAX toolkit selection criteria
+Message-ID: <F63BAF7C-0EF1-490A-8398-9D09ACC53562@utoronto.ca>
+
+
+We're currently considering four AJAX toolkits (Dojo, Prototype, YUI  
+and Mochikit), and this morning, we discussed possible criteria for  
+selecting which one the Fluid project will work with. What follows  
+are the criteria we discussed. We'd appreciate any comments,  
+thoughts, additions, etc.
+
+
+Over-arching criteria:
+
+- accessibility
+- extensibility
+
+More detailed criteria:
+
+- ease of debugging
+- cross-browser support (IE 6 & 7, Firefox 1.5 and 2, Safari on 10.4,  
+Opera)
+- accessibility support: existing and/or planned
+    - ARIA
+    - keyboard control
+    - high contrast support
+- library for DOM manipulation
+- library for Javascript support
+- plays nice with other javascript toolkits (e.g. no global namespacing)
+- gentle use of coarse-grained even handlers (e.g. doesn't use onload())
+- even abstraction
+- security
+- supports extension
+- skinability - ease of changing default appearance
+- community support
+
+
+--
+Anastasia Cheetham                   a.cheetham at utoronto.ca
+Adaptive Technology Resource Centre / University of Toronto
+(416)946-3582
+
+  "The idea that technology takes away mystery or awe or
+   wonder in nature is wrong. It's quite the opposite.
+   It's much more wonderful to know what something's
+   really like than to sit there and just simply, in
+   ignorance, say 'Oooh, isn't it wonderful?'"
+                                 -- Richard Feynman
+
+
+
+
+From david.bolter at utoronto.ca  Wed Apr  4 18:00:09 2007
+From: david.bolter at utoronto.ca (David Bolter)
+Date: Wed, 04 Apr 2007 14:00:09 -0400
+Subject: AJAX toolkit selection criteria
+In-Reply-To: <F63BAF7C-0EF1-490A-8398-9D09ACC53562@utoronto.ca>
+References: <F63BAF7C-0EF1-490A-8398-9D09ACC53562@utoronto.ca>
+Message-ID: <4613E7A9.50701@utoronto.ca>
+
+Good idea.
+
+Maybe add open source license compatibility?
+
+What does "even abstraction" mean?
+
+cheers,
+David
+
+Anastasia Cheetham wrote:
+> We're currently considering four AJAX toolkits (Dojo, Prototype, YUI  
+> and Mochikit), and this morning, we discussed possible criteria for  
+> selecting which one the Fluid project will work with. What follows  
+> are the criteria we discussed. We'd appreciate any comments,  
+> thoughts, additions, etc.
+>
+>
+> Over-arching criteria:
+>
+> - accessibility
+> - extensibility
+>
+> More detailed criteria:
+>
+> - ease of debugging
+> - cross-browser support (IE 6 & 7, Firefox 1.5 and 2, Safari on 10.4,  
+> Opera)
+> - accessibility support: existing and/or planned
+>     - ARIA
+>     - keyboard control
+>     - high contrast support
+> - library for DOM manipulation
+> - library for Javascript support
+> - plays nice with other javascript toolkits (e.g. no global namespacing)
+> - gentle use of coarse-grained even handlers (e.g. doesn't use onload())
+> - even abstraction
+> - security
+> - supports extension
+> - skinability - ease of changing default appearance
+> - community support
+>
+>
+> --
+> Anastasia Cheetham                   a.cheetham at utoronto.ca
+> Adaptive Technology Resource Centre / University of Toronto
+> (416)946-3582
+>
+>   "The idea that technology takes away mystery or awe or
+>    wonder in nature is wrong. It's quite the opposite.
+>    It's much more wonderful to know what something's
+>    really like than to sit there and just simply, in
+>    ignorance, say 'Oooh, isn't it wonderful?'"
+>                                  -- Richard Feynman
+>
+>
+> _______________________________________________
+> fluid-work mailing list
+> fluid-work at fluidproject.org
+> http://fluidproject.org/mailman/listinfo/fluid-work
+>   
+
+
+
+From antranig at caret.cam.ac.uk  Wed Apr  4 18:09:06 2007
+From: antranig at caret.cam.ac.uk (Antranig Basman)
+Date: Wed, 04 Apr 2007 19:09:06 +0100
+Subject: AJAX toolkit selection criteria
+References: <F63BAF7C-0EF1-490A-8398-9D09ACC53562@utoronto.ca>
+Message-ID: <4613E9C2.7BF2B209@caret.cam.ac.uk>
+
+Anastasia Cheetham wrote:
+> 
+> We're currently considering four AJAX toolkits (Dojo, Prototype, YUI
+> and Mochikit), and this morning, we discussed possible criteria for
+> selecting which one the Fluid project will work with. What follows
+> are the criteria we discussed. We'd appreciate any comments,
+> thoughts, additions, etc.
+
+Are we disqualifying JQuery out of the gate then? If there was one
+of the 5 I would have bashed it would have probably been Mochikit, 
+closely followed by Prototype, on the grounds of their poor outlook
+for interoperability (Mochikit dumps stuff in the global namespace,
+Prototype modifies Array.prototype)
+
+http://mg.to/2006/05/20/prototype-vs-web-2-0
+
+A mitigating factor for Array.prototype is that I believe the 
+programming technique it breaks (for x in Array) is actually broken
+anyway, since I have frequently seen it fail on unmodified IE
+Javascripts.
+
+Cheers,
+A.
+
+
+From colin.clark at utoronto.ca  Wed Apr  4 18:09:36 2007
+From: colin.clark at utoronto.ca (Colin Clark)
+Date: Wed, 4 Apr 2007 14:09:36 -0400
+Subject: AJAX toolkit selection criteria
+In-Reply-To: <4613E7A9.50701@utoronto.ca>
+References: <F63BAF7C-0EF1-490A-8398-9D09ACC53562@utoronto.ca>
+	<4613E7A9.50701@utoronto.ca>
+Message-ID: <CEEB2F73-DE02-4A06-82CE-E4E192384449@utoronto.ca>
+
+I think that was "event abstraction." We're expecting most good AJAX  
+toolkits should provide some model/APIs for handling events.
+
+Colin
+
+On 4-Apr-07, at 2:00 PM, David Bolter wrote:
+
+> Good idea.
+>
+> Maybe add open source license compatibility?
+>
+> What does "even abstraction" mean?
+>
+> cheers,
+> David
+>
+> Anastasia Cheetham wrote:
+>> We're currently considering four AJAX toolkits (Dojo, Prototype, YUI
+>> and Mochikit), and this morning, we discussed possible criteria for
+>> selecting which one the Fluid project will work with. What follows
+>> are the criteria we discussed. We'd appreciate any comments,
+>> thoughts, additions, etc.
+>>
+>>
+>> Over-arching criteria:
+>>
+>> - accessibility
+>> - extensibility
+>>
+>> More detailed criteria:
+>>
+>> - ease of debugging
+>> - cross-browser support (IE 6 & 7, Firefox 1.5 and 2, Safari on 10.4,
+>> Opera)
+>> - accessibility support: existing and/or planned
+>>     - ARIA
+>>     - keyboard control
+>>     - high contrast support
+>> - library for DOM manipulation
+>> - library for Javascript support
+>> - plays nice with other javascript toolkits (e.g. no global  
+>> namespacing)
+>> - gentle use of coarse-grained even handlers (e.g. doesn't use  
+>> onload())
+>> - even abstraction
+>> - security
+>> - supports extension
+>> - skinability - ease of changing default appearance
+>> - community support
+>>
+>>
+>> --
+>> Anastasia Cheetham                   a.cheetham at utoronto.ca
+>> Adaptive Technology Resource Centre / University of Toronto
+>> (416)946-3582
+>>
+>>   "The idea that technology takes away mystery or awe or
+>>    wonder in nature is wrong. It's quite the opposite.
+>>    It's much more wonderful to know what something's
+>>    really like than to sit there and just simply, in
+>>    ignorance, say 'Oooh, isn't it wonderful?'"
+>>                                  -- Richard Feynman
+>>
+>>
+>> _______________________________________________
+>> fluid-work mailing list
+>> fluid-work at fluidproject.org
+>> http://fluidproject.org/mailman/listinfo/fluid-work
+>>
+>
+> _______________________________________________
+> fluid-work mailing list
+> fluid-work at fluidproject.org
+> http://fluidproject.org/mailman/listinfo/fluid-work
+
+---
+Colin Clark
+Technical Lead, FLUID Project
+Adaptive Technology Resource Centre, University of Toronto
+http://fluidproject.org
+
+
+
+From clown at utoronto.ca  Wed Apr  4 18:12:11 2007
+From: clown at utoronto.ca (Joseph Scheuhammer)
+Date: Wed, 04 Apr 2007 14:12:11 -0400
+Subject: AJAX toolkit selection criteria
+In-Reply-To: <4613E7A9.50701@utoronto.ca>
+References: <F63BAF7C-0EF1-490A-8398-9D09ACC53562@utoronto.ca>
+	<4613E7A9.50701@utoronto.ca>
+Message-ID: <4613EA7B.2020507@utoronto.ca>
+
+>
+> What does "even abstraction" mean?
+
+That should be "event" abstraction.
+
+-- 
+;;;;joseph
+
+"Go hang a salami, I'm a lasagna hog"
+     - "Bob", W. A. Yankovic -
+
+
+
+From antranig at caret.cam.ac.uk  Wed Apr  4 18:21:03 2007
+From: antranig at caret.cam.ac.uk (Antranig Basman)
+Date: Wed, 04 Apr 2007 19:21:03 +0100
+Subject: AJAX toolkit selection criteria
+References: <F63BAF7C-0EF1-490A-8398-9D09ACC53562@utoronto.ca>
+	<4613E7A9.50701@utoronto.ca>
+	<CEEB2F73-DE02-4A06-82CE-E4E192384449@utoronto.ca>
+Message-ID: <4613EC8F.EFA352A1@caret.cam.ac.uk>
+
+Colin Clark wrote:
+> 
+> I think that was "event abstraction." We're expecting most good AJAX
+> toolkits should provide some model/APIs for handling events.
+> 
+> Colin
+
+Now I know what this item was, I can talk about it :)
+
+Personally I've become increasingly questioning of the value of the
+various event systems in the toolkits - since they offer a 
+considerable amount of dependency scattered at quite a low level,
+and I wonder if they offer equivalent value.
+In particular, many of the event frameworks (such as YUI) seem to
+have most of their mighty struggle to make the "this" member 
+coincide with something useful at the point of delivery. Personally
+I have given up "this" in JS as a lost cause since even if sometimes
+it does have a useful value, one is probably not expecting it :P
+
+The need for a lot of the event frameworks would seem to be 
+considerably mitigated by use of a more closure-based programming
+style - that is, having ones handlers be simple null-arg functions
+which instead of relying on "this" have all of their relevant
+context closed over already.
+
+The only thing I have seen in favour of "this" adjustment is that
+it can be a way to avoid the various DOM cycle leakages on IE, but
+this is a problem I am yet to really understand or see decisive 
+guidelines on avoiding :P Anyone with experience and techniques for
+this would be gratefully heard!
+
+Are there any other aspects of event handling that we think could
+usefully be abstracted? So far I do not seem to have run into any
+of these requirements yet in the RSF widgets I have built so far,
+which just use the standard DOM events - they are many of them 
+admittedly quite simple things.
+
+Cheers,
+A.
+
+
+From michelle.dsouza at utoronto.ca  Wed Apr  4 18:29:18 2007
+From: michelle.dsouza at utoronto.ca (Michelle D'Souza)
+Date: Wed, 4 Apr 2007 14:29:18 -0400
+Subject: AJAX toolkit selection criteria
+In-Reply-To: <4613E9C2.7BF2B209@caret.cam.ac.uk>
+References: <F63BAF7C-0EF1-490A-8398-9D09ACC53562@utoronto.ca>
+	<4613E9C2.7BF2B209@caret.cam.ac.uk>
+Message-ID: <AB4170B3-F54C-43EB-AF8F-CDDA00BAA24A@utoronto.ca>
+
+
+On 4-Apr-07, at 2:09 PM, Antranig Basman wrote:
+
+>
+>
+> Are we disqualifying JQuery out of the gate then?
+
+No, we haven't disqualified anything yet. We've picked four of the  
+prominent toolkits to investigate first but we intend to look at  
+other toolkits as well. Any thoughts on JQuery?  Any other toolkits  
+people think we should put on our list?
+
+Michelle
+
+
+------------------------------------------------------
+Michelle D'Souza
+Software Developer, FLUID Project
+Adaptive Technology Resource Centre
+
+
+
+
+From colin.clark at utoronto.ca  Wed Apr  4 21:35:18 2007
+From: colin.clark at utoronto.ca (Colin Clark)
+Date: Wed, 4 Apr 2007 17:35:18 -0400
+Subject: AJAX toolkit selection criteria
+In-Reply-To: <4613EC8F.EFA352A1@caret.cam.ac.uk>
+References: <F63BAF7C-0EF1-490A-8398-9D09ACC53562@utoronto.ca>
+	<4613E7A9.50701@utoronto.ca>
+	<CEEB2F73-DE02-4A06-82CE-E4E192384449@utoronto.ca>
+	<4613EC8F.EFA352A1@caret.cam.ac.uk>
+Message-ID: <A20EE293-6F05-4142-B1D9-C5C531969D6E@utoronto.ca>
+
+Hi Antranig,
+
+On 4-Apr-07, at 2:21 PM, Antranig Basman wrote:
+
+> The need for a lot of the event frameworks would seem to be
+> considerably mitigated by use of a more closure-based programming
+> style - that is, having ones handlers be simple null-arg functions
+> which instead of relying on "this" have all of their relevant
+> context closed over already.
+> ...
+> Are there any other aspects of event handling that we think could
+> usefully be abstracted? So far I do not seem to have run into any
+> of these requirements yet in the RSF widgets I have built so far,
+> which just use the standard DOM events - they are many of them
+> admittedly quite simple things.
+
+This is an interesting point, and I will admit that I don't have the  
+experience to know if the various event systems in current toolkits  
+are actually valuable. Most of them seem to provide some event  
+support beyond the standard DOM events. Perhaps we shouldn't consider  
+this a particularly important criteria, then? Does anyone have any  
+opinions about the event model in Dojo or other toolkits?
+
+Colin
+
+---
+Colin Clark
+Technical Lead, FLUID Project
+Adaptive Technology Resource Centre, University of Toronto
+http://fluidproject.org
+
+
+
+From david.bolter at utoronto.ca  Thu Apr  5 14:04:24 2007
+From: david.bolter at utoronto.ca (David Bolter)
+Date: Thu, 05 Apr 2007 10:04:24 -0400
+Subject: AJAX toolkit selection criteria
+In-Reply-To: <A20EE293-6F05-4142-B1D9-C5C531969D6E@utoronto.ca>
+References: <F63BAF7C-0EF1-490A-8398-9D09ACC53562@utoronto.ca>	<4613E7A9.50701@utoronto.ca>	<CEEB2F73-DE02-4A06-82CE-E4E192384449@utoronto.ca>	<4613EC8F.EFA352A1@caret.cam.ac.uk>
+	<A20EE293-6F05-4142-B1D9-C5C531969D6E@utoronto.ca>
+Message-ID: <461501E8.2010908@utoronto.ca>
+
+Colin Clark wrote:
+> Hi Antranig,
+>
+> On 4-Apr-07, at 2:21 PM, Antranig Basman wrote:
+>
+>   
+>> The need for a lot of the event frameworks would seem to be
+>> considerably mitigated by use of a more closure-based programming
+>> style - that is, having ones handlers be simple null-arg functions
+>> which instead of relying on "this" have all of their relevant
+>> context closed over already.
+>> ...
+>> Are there any other aspects of event handling that we think could
+>> usefully be abstracted? So far I do not seem to have run into any
+>> of these requirements yet in the RSF widgets I have built so far,
+>> which just use the standard DOM events - they are many of them
+>> admittedly quite simple things.
+>>     
+>
+> This is an interesting point, and I will admit that I don't have the  
+> experience to know if the various event systems in current toolkits  
+> are actually valuable. Most of them seem to provide some event  
+> support beyond the standard DOM events. Perhaps we shouldn't consider  
+> this a particularly important criteria, then? Does anyone have any  
+> opinions about the event model in Dojo or other toolkits?
+>
+>   
+First, thanks to all who clarified
+ > diff -u
+- even abstraction
++ event abstraction
+
+Banter follows:
+
+Well, I was going to reply as Antranig did with something vaguely 
+similar but not nearly as coherent or deep. A quick introduction about 
+myself here... I'm working specifically on dojo accessibility (ARIA, and 
+keyboard access). With the bugs I have worked on so far, I haven't 
+developed a strong opinion or deep understanding of the dojo event 
+system as it is actually implemented. As Antranig discusses elsewhere in 
+his response regarding YUI and"this", I can say Dojo provides similar 
+support through "hitch" (of whether that's good or bad I don't have an 
+opinion).
+
+I haven't made use of dojo's publish and subscribe system yet and 
+haven't formed an opinion. The site is down at the moment so I can't 
+brush up on my knowledge for a more informed response.
+
+With browser events generally, I think any toolkit is probably going to 
+want to provide a developer with wrapper API for browser normalization. 
+Dojo wraps. 
+
+e.g. dojo.event.browser.addListener(node, "contextmenu", this.hitchedOpen);
+
+This function does some event normalization including some handy key 
+event normalization etc.
+
+I hate IE.
+
+cheers,
+David
+
+
+From clown at utoronto.ca  Thu Apr  5 14:43:40 2007
+From: clown at utoronto.ca (Joseph Scheuhammer)
+Date: Thu, 05 Apr 2007 10:43:40 -0400
+Subject: AJAX toolkit selection criteria
+In-Reply-To: <4613EC8F.EFA352A1@caret.cam.ac.uk>
+References: <F63BAF7C-0EF1-490A-8398-9D09ACC53562@utoronto.ca>	<4613E7A9.50701@utoronto.ca>	<CEEB2F73-DE02-4A06-82CE-E4E192384449@utoronto.ca>
+	<4613EC8F.EFA352A1@caret.cam.ac.uk>
+Message-ID: <46150B1C.3000506@utoronto.ca>
+
+I'll take some responsibility for bringing up the issue of a requiring a 
+decent event handling package/module in the JS toolkit.
+
+I am quite green with respect to JS,  JS tookits, and even DOM events.  
+Part of my background is desktop applications, and based on that, I 
+was/am worried that events in core and DOM JS might be too low level.  
+An example of what I'm getting at comes from the desktop world where an 
+action event emitted from a push button.  The event and its handling 
+abstract over the means by which the button was activated.  The user 
+might have clicked on it with a mouse, pressed a key, or used a 
+on-screen keyboard to "push" the button; these details are irrelevant.  
+What's important is that the button was activated.  Also, having that 
+higher-level event type allows for activating the button 
+programmatically, without having to worry about simulating low level 
+hardware-like events.
+
+Another influence comes from SCORM and its use of JS, where SCORM 
+defines certain learning management events such as "SCO-start" and 
+"SCO-end".  Briefly, a SCO-start event occurs when a student views a 
+learning object for the first time, and a SCO-end happens when the 
+student dismisses the learning object (perhaps by navigating to another 
+learning object).  These start and end events are typically realized via 
+JS "onload" and "onunload" events.  That strikes me as pretty 
+heavy-handed.  For example, there are cases where one wants to split a 
+learning object into a number of pages for sequential delivery, and each 
+page will emit its own "onload/onunload" as the user goes through the 
+sequence.  The loading/unloading of intermediate pages do *not* mean 
+that one learning object has ended, and another started.  The learning 
+object is started but once, and ended when either the last page in the 
+sequence is dismissed, or the user abandons the sequence.  SCORM, 
+however, can't handle this, given the way that SCO-start and SCO-end are 
+implemented.  The start and end events strike me as useful higher level 
+events that ought be independent of the exact way they are realized.
+
+But, as I said, I'm pretty new to all of this, and I'm not sure that 
+such event abstraction in possible in JS.  Time will tell.
+
+David Bolter wrote:
+> With browser events generally, I think any toolkit is probably going to 
+> want to provide a developer with wrapper API for browser normalization. 
+That's a very good reason for a common event package.  Were that all 
+browsers simply implemented the W3C spec.
+
+> I hate IE.
+Shhhhh.  You might hurt its feelings.
+
+-- 
+;;;;joseph
+
+"Go hang a salami, I'm a lasagna hog"
+     - "Bob", W. A. Yankovic -
+
+
+
+From daphne at media.berkeley.edu  Tue Apr 10 23:26:25 2007
+From: daphne at media.berkeley.edu (Daphne Ogle)
+Date: Tue, 10 Apr 2007 16:26:25 -0700
+Subject: Design deliverable & process working documents
+Message-ID: <879CCF65-4693-45C8-A29D-B3C7913FDED6@media.berkeley.edu>
+
+Hi all,
+
+The UC Berkeley design team met with the ARTC FLUID development team  
+last week to continue thinking about design process and deliverables  
+for FLUID.  We thought it would be good to share our discussion with  
+this larger group.  I put the attached word doc together as a  
+starting point for last week's discussion.  Based on our discussion I  
+added a few more details to the doc and drafted (very roughly) some  
+diagrams to visualize a possible component design process (very high  
+level -- probably better labeled as a requirements definition  
+process) and what user profile matrices might look like (both of  
+which are outlined in the doc).  I've also attached a matrix Charles  
+Kerns (longtime instructional designer at Stanford University) sent  
+out on the Sakai list last week.  In much more detail than my  
+drawings, he gets at the kind of things that affect how users have  
+different goals and needs from the systems that FLUID is focusing  
+on.  It would be great to start discussing and fleshing out the ideas  
+in this larger group.  What do people think?  What's missing,  
+confusing?  Where do we go from here?  Of course we can discuss and  
+review these at our face to face next week but perhaps we can start  
+some preliminary discussions on this list?
+
+???
+
+
+Daphne Ogle
+Interaction Designer
+University of California, Berkeley
+Educational Technologies Services
+daphne at media.berkeley.edu
+cell (510)847-0308
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20070410/629212bf/attachment.html>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: FLUID activities.doc
+Type: application/octet-stream
+Size: 39424 bytes
+Desc: not available
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20070410/629212bf/attachment.obj>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20070410/629212bf/attachment-0001.html>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: Process & matrix diagrams.pdf
+Type: application/pdf
+Size: 159665 bytes
+Desc: not available
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20070410/629212bf/attachment.pdf>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20070410/629212bf/attachment-0002.html>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: teaching methods.xls
+Type: application/octet-stream
+Size: 30208 bytes
+Desc: not available
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20070410/629212bf/attachment-0001.obj>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20070410/629212bf/attachment-0003.html>
+
+From antranig at caret.cam.ac.uk  Wed Apr 11 14:03:11 2007
+From: antranig at caret.cam.ac.uk (Antranig Basman)
+Date: Wed, 11 Apr 2007 15:03:11 +0100
+Subject: AJAX toolkit selection criteria
+References: <F63BAF7C-0EF1-490A-8398-9D09ACC53562@utoronto.ca>	<4613E7A9.50701@utoronto.ca>	<CEEB2F73-DE02-4A06-82CE-E4E192384449@utoronto.ca>
+	<4613EC8F.EFA352A1@caret.cam.ac.uk> <46150B1C.3000506@utoronto.ca>
+Message-ID: <461CEA9F.8B5C6304@caret.cam.ac.uk>
+
+These are two interesting, and different directions :P
+
+David Bolter wrote:
+> This function does some event normalization including some handy key 
+> event normalization etc.
+
+Yes, I have heard that when it comes to detecting different kinds of key events
+the browsers are extremely irregular - this sounds like a very profitable 
+area to palm off onto one of the libraries - or at least onto PART of one of the
+libraries! (i.e. at least use its mapping scheme if not all of its event model).
+
+Joseph Scheuhammer wrote:
+> 
+> I'll take some responsibility for bringing up the issue of a requiring a
+> decent event handling package/module in the JS toolkit.
+> 
+> I am quite green with respect to JS,  JS tookits, and even DOM events.
+> Part of my background is desktop applications, and based on that, I
+> was/am worried that events in core and DOM JS might be too low level.
+> An example of what I'm getting at comes from the desktop world where an
+> action event emitted from a push button.  The event and its handling
+> abstract over the means by which the button was activated.  The user
+> might have clicked on it with a mouse, pressed a key, or used a
+> on-screen keyboard to "push" the button; these details are irrelevant.
+> What's important is that the button was activated.  Also, having that
+> higher-level event type allows for activating the button
+> programmatically, without having to worry about simulating low level
+> hardware-like events.
+> 
+> Another influence comes from SCORM and its use of JS, where SCORM
+> defines certain learning management events such as "SCO-start" and
+> "SCO-end".  Briefly, a SCO-start event occurs when a student views a
+> learning object for the first time, and a SCO-end happens when the
+> student dismisses the learning object (perhaps by navigating to another
+> learning object).  These start and end events are typically realized via
+> JS "onload" and "onunload" events.  That strikes me as pretty
+> heavy-handed.  For example, there are cases where one wants to split a
+> learning object into a number of pages for sequential delivery, and each
+> page will emit its own "onload/onunload" as the user goes through the
+> sequence.  The loading/unloading of intermediate pages do *not* mean
+> that one learning object has ended, and another started.  The learning
+> object is started but once, and ended when either the last page in the
+> sequence is dismissed, or the user abandons the sequence.  SCORM,
+> however, can't handle this, given the way that SCO-start and SCO-end are
+> implemented.  The start and end events strike me as useful higher level
+> events that ought be independent of the exact way they are realized.
+> 
+> But, as I said, I'm pretty new to all of this, and I'm not sure that
+> such event abstraction in possible in JS.  Time will tell.
+
+Well, such things are actually massively easier in JS than is generally
+suspected - the layer of Java-ness shoved on top of it at the late 
+stage tended to obscure its riches. For example, I seem to be able to
+get away with the following dozen or so lines of JS (from RSF.js) for 
+the eventish needs I have met so far (the "exclusion" system is 
+suppressed for clarity)
+
+  function getEventFirer() {
+    var listeners = {};
+    return {
+      addListener: function (listener) {
+        if (!listener.$$guid) listener.$$guid = addEvent_guid++;
+        listeners[listener.$$guid] = {listener: listener};
+        },
+      fireEvent: function() {
+        for (var i in listeners) {
+          var lisrec = listeners[i];
+          lisrec.listener.apply(null, arguments);
+          }
+        }
+      };
+    }
+
+This will deliver any number of arguments to listeners of any signature, and
+seems to work in any even slightly reasonable browser. The point is that
+rather than having any particular listener/event system imposed on the 
+listeners, you can simply use whatever signature they already have - a very 
+RSF-like approach to the client-side :P
+
+
+From simon.bates at utoronto.ca  Thu Apr 12 21:12:37 2007
+From: simon.bates at utoronto.ca (Simon Bates)
+Date: Thu, 12 Apr 2007 17:12:37 -0400
+Subject: Drag and drop in dojo
+Message-ID: <461EA0C5.20804@utoronto.ca>
+
+Hi everyone,
+
+I've written up some brief notes on drag and drop in Dojo:
+
+Dojo has some generic drag and drop support code which lives in:
+
+http://svn.dojotoolkit.org/dojo/trunk/src/dnd/
+
+This support code can be used by widget creators to add drag and drop to
+a widget. For example, the tree widget has drag and drop:
+
+http://sjb.atrc.utoronto.ca/dojo/tests/widget/treeV3/dnd1.html
+
+It uses:
+
+http://svn.dojotoolkit.org/dojo/trunk/src/widget/TreeDndControllerV3.js
+
+and
+
+http://svn.dojotoolkit.org/dojo/trunk/src/dnd/TreeDragAndDropV3.js
+
+There also appears to be a new drag and drop system being developed:
+
+http://sjb.atrc.utoronto.ca/dojo/tests/dnd2/test_dnd.html
+
+and it lives in:
+
+http://svn.dojotoolkit.org/dojo/trunk/src/dnd2/
+
+Please see:
+
+http://dojotoolkit.org/pipermail/dojo-contributors/2007-March/006686.html
+
+In terms of accessibility, I believe the plan is to implement keyboard
+equivalents for drag and drop for the tree widget for Dojo 1.0.
+
+All the best,
+Simon
+
+
+
+From a.cheetham at utoronto.ca  Thu Apr 12 22:11:58 2007
+From: a.cheetham at utoronto.ca (Anastasia Cheetham)
+Date: Thu, 12 Apr 2007 18:11:58 -0400
+Subject: Design deliverable & process working documents
+In-Reply-To: <879CCF65-4693-45C8-A29D-B3C7913FDED6@media.berkeley.edu>
+References: <879CCF65-4693-45C8-A29D-B3C7913FDED6@media.berkeley.edu>
+Message-ID: <DD92B0C7-31B1-4600-92FA-A176E409985B@utoronto.ca>
+
+
+On Apr 10, 2007, at 7:26 PM, Daphne Ogle wrote:
+
+> The UC Berkeley design team met with the ARTC FLUID development  
+> team last week to continue thinking about design process and  
+> deliverables for FLUID.  We thought it would be good to share our  
+> discussion with this larger group.  I put the attached word doc  
+> together as a starting point for last week's discussion.  Based on  
+> our discussion I added a few more details to the doc and drafted  
+> (very roughly) some diagrams to visualize a possible component  
+> design process (very high level -- probably better labeled as a  
+> requirements definition process) and what user profile matrices  
+> might look like (both of which are outlined in the doc).  I've also  
+> attached a matrix Charles Kerns (longtime instructional designer at  
+> Stanford University) sent out on the Sakai list last week.  In much  
+> more detail than my drawings, he gets at the kind of things that  
+> affect how users have different goals and needs from the systems  
+> that FLUID is focusing on.  It would be great to start discussing  
+> and fleshing out the ideas in this larger group.  What do people  
+> think?  What's missing, confusing?  Where do we go from here?  Of  
+> course we can discuss and review these at our face to face next  
+> week but perhaps we can start some preliminary discussions on this  
+> list?
+
+Daphne, these documents look great. I've written up some psuedo- 
+random thoughts that came to me as I read the documents.
+
+I'm not a designer, so forgive any naivete in my comments...
+
+
+Regarding the definition of a component: "implementation of a design  
+pattern for a particular persona (archetypical user) in a particular  
+context (scenario)"
+
+Is 'design pattern' too high-level in this case? I'm thinking about  
+the design patterns that have been written up on the UI DG site in  
+Sakai, and it seems to me that an 'implementation' of these patterns  
+might involve more than one component. Maybe it's my engineer's  
+brain, but I've been thinking of a component as something much more  
+fine-grained.
+
+
+Regarding users/personas: These always seem to be Sakai and UPortal  
+people - should we include Kuali and Moodle?
+
+
+Regarding swappability: At what point in the design process would  
+consideration of swapping come into play? What is the relationship  
+(if any) between the personas and the factors that would control  
+swapping?
+
+
+
+--
+Anastasia Cheetham                   a.cheetham at utoronto.ca
+Adaptive Technology Resource Centre / University of Toronto
+(416)946-3582
+
+        "I would rather have a mind opened by wonder
+                 than one closed by belief."
+                                 --Gerry Spence
+
+
+
+
+
+From colin.clark at utoronto.ca  Sat Apr 14 16:05:09 2007
+From: colin.clark at utoronto.ca (Colin Clark)
+Date: Sat, 14 Apr 2007 12:05:09 -0400
+Subject: Design deliverable & process working documents
+In-Reply-To: <DD92B0C7-31B1-4600-92FA-A176E409985B@utoronto.ca>
+References: <879CCF65-4693-45C8-A29D-B3C7913FDED6@media.berkeley.edu>
+	<DD92B0C7-31B1-4600-92FA-A176E409985B@utoronto.ca>
+Message-ID: <93FA799F-8DB1-45BF-957E-3E1ED4738DA2@utoronto.ca>
+
+Hi all,
+
+Anastasia is away on vacation in Paris (lucky!) for the next few  
+weeks, but I thought I'd respond to some of these questions because  
+they're quite interesting. I'm sure Daphne will have other thoughts  
+about this topic, too.
+
+On 12-Apr-07, at 6:11 PM, Anastasia Cheetham wrote:
+> Is 'design pattern' too high-level in this case? I'm thinking about
+> the design patterns that have been written up on the UI DG site in
+> Sakai, and it seems to me that an 'implementation' of these patterns
+> might involve more than one component. Maybe it's my engineer's
+> brain, but I've been thinking of a component as something much more
+> fine-grained.
+
+I see a clear analogy between a UI design pattern and a flexible UI  
+component. You're right that many of the patterns we've been working  
+on in Sakai recently have been fairly large-scale, but patterns by  
+nature range from large and general to very detailed and fine-grained.
+
+For example, UI patterns in Jenifer Tidwell's _Designing Interfaces_  
+book range from something as small as "Dropdown Chooser" to larger,  
+more diffuse patterns such as "Visual Framework" or "Global  
+Navigation." Christopher Alexander's original architectural patterns  
+were like this too, encompassing patterns that describe good urban  
+planning down to more detailed patterns about wall placement in a  
+building.
+
+Clearly not all design patterns could be suitably implemented as  
+FLUID components, but I think there are many cases where the  
+combination of user models, UI design patterns, and flexible  
+component implementations will provide a strong foundation for  
+building new user interfaces with the FLUID framework.
+
+> Regarding users/personas: These always seem to be Sakai and UPortal
+> people - should we include Kuali and Moodle?
+
+We definitely need to keep Kuali Student and Moodle in mind.
+
+I expect that York University, since they have recently chosen to  
+adopt Sakai as their primary LMS, will provide us with some  
+additional design and testing support in regards to Moodle.
+
+It's still early for Kuali Student. They are still in the governance  
+planning and high-level architecture phase at the moment. As they  
+start to build user interface prototypes over the next year or so, I  
+expect we'll get more involved in helping build user profiles and  
+personas in context of Kuali Student.
+
+> Regarding swappability: At what point in the design process would
+> consideration of swapping come into play? What is the relationship
+> (if any) between the personas and the factors that would control
+> swapping?
+
+This is a really good question. So our plan is to allow for user  
+interface components to be swapped based on personal accessibility  
+preferences. For example, substituting a highly mouse-based component  
+for one that has been designed specifically for screen reader users.  
+What sorts of design models would help us in determining the best  
+types of user interface transformations, etc?
+
+Colin
+
+---
+Colin Clark
+Inclusive Software Architect/Programmer
+Adaptive Technology Resource Centre, University of Toronto
+416-978-7728 / colin.clark at utoronto.ca
+
+
+
+
+From colin.clark at utoronto.ca  Mon Apr 16 14:01:24 2007
+From: colin.clark at utoronto.ca (Colin Clark)
+Date: Mon, 16 Apr 2007 10:01:24 -0400
+Subject: Design deliverable & process working documents
+In-Reply-To: <93FA799F-8DB1-45BF-957E-3E1ED4738DA2@utoronto.ca>
+References: <879CCF65-4693-45C8-A29D-B3C7913FDED6@media.berkeley.edu>
+	<DD92B0C7-31B1-4600-92FA-A176E409985B@utoronto.ca>
+	<93FA799F-8DB1-45BF-957E-3E1ED4738DA2@utoronto.ca>
+Message-ID: <D5917F45-5826-403B-85B1-5DF8C7BF2B7F@utoronto.ca>
+
+Hi all,
+
+On 14-Apr-07, at 12:05 PM, Colin Clark wrote:
+
+> I expect that York University, since they have recently chosen to
+> adopt Sakai as their primary LMS, will provide us with some
+> additional design and testing support in regards to Moodle.
+
+Sorry, that was a mistake. What I meant to say was that York has  
+recently chosen to adopt *Moodle* as their primary LMS and will  
+provide us will additional design and testing support for Moodle.
+
+Colin
+
+---
+Colin Clark
+Technical Lead, FLUID Project
+Adaptive Technology Resource Centre, University of Toronto
+http://fluidproject.org
+
+
+
+From daphne at media.berkeley.edu  Tue Apr 17 13:33:17 2007
+From: daphne at media.berkeley.edu (Daphne Ogle)
+Date: Tue, 17 Apr 2007 06:33:17 -0700
+Subject: Design deliverable & process working documents
+In-Reply-To: <93FA799F-8DB1-45BF-957E-3E1ED4738DA2@utoronto.ca>
+References: <879CCF65-4693-45C8-A29D-B3C7913FDED6@media.berkeley.edu>
+	<DD92B0C7-31B1-4600-92FA-A176E409985B@utoronto.ca>
+	<93FA799F-8DB1-45BF-957E-3E1ED4738DA2@utoronto.ca>
+Message-ID: <528B9CB5-4FD3-4149-AA51-E784BEA8B5B9@media.berkeley.edu>
+
+
+On Apr 14, 2007, at 9:05 AM, Colin Clark wrote:
+
+> Hi all,
+>
+> Anastasia is away on vacation in Paris (lucky!) for the next few
+> weeks, but I thought I'd respond to some of these questions because
+> they're quite interesting. I'm sure Daphne will have other thoughts
+> about this topic, too.
+>
+> On 12-Apr-07, at 6:11 PM, Anastasia Cheetham wrote:
+>> Is 'design pattern' too high-level in this case? I'm thinking about
+>> the design patterns that have been written up on the UI DG site in
+>> Sakai, and it seems to me that an 'implementation' of these patterns
+>> might involve more than one component. Maybe it's my engineer's
+>> brain, but I've been thinking of a component as something much more
+>> fine-grained.
+>
+> I see a clear analogy between a UI design pattern and a flexible UI
+> component. You're right that many of the patterns we've been working
+> on in Sakai recently have been fairly large-scale, but patterns by
+> nature range from large and general to very detailed and fine-grained.
+>
+> For example, UI patterns in Jenifer Tidwell's _Designing Interfaces_
+> book range from something as small as "Dropdown Chooser" to larger,
+> more diffuse patterns such as "Visual Framework" or "Global
+> Navigation." Christopher Alexander's original architectural patterns
+> were like this too, encompassing patterns that describe good urban
+> planning down to more detailed patterns about wall placement in a
+> building.
+>
+> Clearly not all design patterns could be suitably implemented as
+> FLUID components, but I think there are many cases where the
+> combination of user models, UI design patterns, and flexible
+> component implementations will provide a strong foundation for
+> building new user interfaces with the FLUID framework.
+
+Exactly.  The level of granularity for components is still a bit  
+fuzzy I think.  Some things like a paging type component or perhaps a  
+back/forward navigation component seem pretty clear.  Higher level  
+components such as file navigation need some thinking about how we  
+capture the various users needs and contexts in an implementation.   
+One question I've been thinking about regarding these more inclusive  
+components is: does implementing for a particular context take away  
+the reusable value?  If we build a image browser or "image light  
+table" component for instance, how many times is that likely to be  
+used in a particular application?  Perhaps it's value is in reuse  
+across the applications FLUID wants to support?  We are definitely  
+breaking new ground.  What do others think?
+>
+>> Regarding users/personas: These always seem to be Sakai and UPortal
+>> people - should we include Kuali and Moodle?
+>
+> We definitely need to keep Kuali Student and Moodle in mind.
+>
+> I expect that York University, since they have recently chosen to
+> adopt Sakai as their primary LMS, will provide us with some
+> additional design and testing support in regards to Moodle.
+>
+> It's still early for Kuali Student. They are still in the governance
+> planning and high-level architecture phase at the moment. As they
+> start to build user interface prototypes over the next year or so, I
+> expect we'll get more involved in helping build user profiles and
+> personas in context of Kuali Student.
+
+I see the user profiles as higher ed profiles rather than being  
+specific to the application.  The profiles define the different types  
+of user groups we have in higher ed.  Personas should be defined more  
+specific to a type of activity and I think there are likely user  
+activities that are similar across the applications (especially Sakai  
+and Moodle).  In a sense, the profiles will help specific development  
+projects think about who they need to talk to to define their problem  
+space, user goals and solutions ("we should talk to people from each  
+of these groups to make sure we understand use across higher ed").   
+Again, this is very much a work in progress and some initial  
+thoughts.  Looking forward to further conversations about how this  
+will play out.
+>
+>> Regarding swappability: At what point in the design process would
+>> consideration of swapping come into play? What is the relationship
+>> (if any) between the personas and the factors that would control
+>> swapping?
+>
+> This is a really good question. So our plan is to allow for user
+> interface components to be swapped based on personal accessibility
+> preferences. For example, substituting a highly mouse-based component
+> for one that has been designed specifically for screen reader users.
+> What sorts of design models would help us in determining the best
+> types of user interface transformations, etc?
+
+This is where I see user models like personas being very valuable.   
+To keep it simple for now, let's say we define a paging component  
+based on a design pattern around allowing users to view chunks of  
+information rather than overwhelm them with everything at once (for  
+now this is made a pattern on the fly :) ).   Different personas  
+would need a different implementation of the pattern to meet their  
+specific needs.  Perhaps we have a paging component that is keyboard- 
+based for a screen reader persona and one that is mouse-based for  
+another persona and even another one that works for our persona that  
+is a savvy PDA user.
+
+-Daphne
+>
+> Colin
+>
+> ---
+> Colin Clark
+> Inclusive Software Architect/Programmer
+> Adaptive Technology Resource Centre, University of Toronto
+> 416-978-7728 / colin.clark at utoronto.ca
+>
+>
+> _______________________________________________
+> fluid-work mailing list
+> fluid-work at fluidproject.org
+> http://fluidproject.org/mailman/listinfo/fluid-work
+
+Daphne Ogle
+Interaction Designer
+University of California, Berkeley
+Educational Technologies Services
+daphne at media.berkeley.edu
+cell (510)847-0308
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20070417/8df7225a/attachment.html>
+
+From daphne at media.berkeley.edu  Thu Apr 19 19:28:26 2007
+From: daphne at media.berkeley.edu (Daphne Ogle)
+Date: Thu, 19 Apr 2007 12:28:26 -0700
+Subject: What Alan Cooper has to say about personas...
+Message-ID: <E9553F92-B1A9-4D88-BC83-A3C807C68F37@media.berkeley.edu>
+
+Alan Cooper wrote "The Inmates are running the Asylum" and "About  
+Face 2.0".  He introduced the idea of personas and scenarios in the  
+former book.  Here's a blurb from "About Face 2.0"...
+
+"The value of personas...
+
+     * as a product definition tool.  Personas help us determine what  
+to include in the product, and what to leave out.
+     * as a design tool.  By creating realistic scenarios starring  
+the personas, they help the design team determine how the tool should  
+look and behave.
+     * as a measurement tool.  Personas can help quality assurance  
+testers write realstic test scripts and prioritize bug fixes.
+     * as a communication tool.  Personas help articulate a focus for  
+the design to which others in your organization can respond.
+
+What are personas?
+
+To develop and test the best design ideas, we first create concise  
+set of user personas.  Each persona is an archetype representing the  
+needs, behaviors, and goals of a particular group of users.   
+Throughout design and development, the personas consistently embody  
+key user motives and actions that inform product creation.
+
+Personas give designers and developers a clear design target.   
+Ambiguous user definitions lead to confusion and misunderstanding  
+because everyone has a different idea about who the user actually is  
+and what this person might need or want.  Personas with definite  
+backgrounds, names, and personalities keep everyone focused on the  
+significant characteristicsof a known user.
+
+Well-defined personas help us pose questions such as "Will Spencer  
+ever do this?" or  "Why would Debbie want that feature?"  Emperical  
+answers stop repeated speculation about what users want or need  and  
+curb the proliferation unnecessary and undesited features.  At the  
+same time, a proper set of personas will remain complex enough to  
+exhibit a wide variety of human behaviors and concerns.
+Personas are not elastic
+
+Why does each persona have a name, a face, and a little bit of social  
+biography?  These details make it easy to imagine a definite person.   
+Statementst like "A Debbie ina different city might use the system  
+this way" are invalid because there is only one specific persona for  
+Debbie.  Targeting appropriate personas ensures that the most likely  
+users have suitably powerful and pleasing experiences.
+Goals vs Tasks
+
+Our design is Goal-Directed, not task-directed.  Different users  
+represented by a single persona might have different tasks.  As long  
+as the goals of these users are the same, though, one persona can  
+accurately represent them.  Our design doesn't ignore tasks--it lets  
+goals prioritize them.
+
+For example, a salesman starts his day by checking his office voice  
+mail, his email, and his cell phone voice mail.  Improving the method  
+he uses to perform these tasks might help him somewhat, but his goal  
+is not to check messages.  His goal is to repond to clients and close  
+deals.  If design help him do this, it might be able to eliminate  
+some or all of the tasks.
+
+Edge cases, or events that happen rearely for a small number of  
+users, must be accounted for in teh final implementation, but the  
+tasks necessary for handling them should be available only through  
+commensurate effort.  This keeps them out of the way for other users.
+Categories of personas
+
+Separating personas into primary and secondary categories allows us  
+to focus our design on the people whose needs matter most.  As we  
+design for a primary persona we check the design against secondary  
+personas to make sure that they are not neglected.
+
+Primary Personas are critical archetypal users.  Their goals must be  
+satisfied, or they and others will be frustrated.  Each primary  
+persona requires a unique interface in order to meet his or her goals.
+
+Secondary personas are people who influence the design of the  
+interface, but are not a focus of the design.  Secondary personas  
+include beginner-level users, infrequent users, and experts.  An  
+interface that satisfies only the needs of secondary personas will  
+frustrate and confuse primary personas.  The unique needs of the  
+secondary persona, however, must be met in order to make viable  
+products for a large number of users in the real world."
+
+
+
+Daphne Ogle
+Interaction Designer
+University of California, Berkeley
+Educational Technologies Services
+daphne at media.berkeley.edu
+cell (510)847-0308
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20070419/43cf1c38/attachment.html>
+
+From Clayton.Lewis at Colorado.EDU  Thu Apr 19 20:05:51 2007
+From: Clayton.Lewis at Colorado.EDU (Clayton H Lewis)
+Date: Thu, 19 Apr 2007 14:05:51 -0600
+Subject: pruitt and grudin on personas
+Message-ID: <91623FD0-C774-477D-A0E4-763332DCD43A@colorado.edu>
+
+research.microsoft.com/research/coet/Grudin/Personas/Pruitt-Grudin.pdf
+
+besides a discussion of persona practice this paper sketches a  
+psychological theory of what makes personas work... it seems to  
+suggest that doing too much abstraction around personas could make  
+them less effective (though there could perhaps be a combined  
+practice that used personas as individuals while separately embedding  
+them in a combinatorial system of abstractions)
+
+in the short term, I think the suggestion from pruitt and grudin  
+would be as daphne suggested: that we NOT generate "variations on  
+eileen" to represent people with disabilities, but instead generate  
+new personas
+
+
+Clayton Lewis
+Professor of Computer Science
+Scientist in Residence, Coleman Institute for Cognitive Disabilities
+University of Colorado
+http://www.cs.colorado.edu/~clayton
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20070419/b853323e/attachment.html>
+
+From Clayton.Lewis at Colorado.EDU  Thu Apr 19 20:10:27 2007
+From: Clayton.Lewis at Colorado.EDU (Clayton H Lewis)
+Date: Thu, 19 Apr 2007 14:10:27 -0600
+Subject: managing collections of components
+Message-ID: <17C463DC-3D38-4321-B53E-2CADA63E418C@colorado.edu>
+
+work that may be helpful on the "iframe" problem, or the problem of  
+managing collections of ui components:
+http://www.cs.washington.edu/homes/kgajos/
+
+gajos uses a cost function to configure a collection of UI elements  
+dynamically on the screen
+the cost function can reflect individual user needs/preferences, such  
+as that mouse targets have to be at least a certain size, as well as  
+cost of scrolling
+the approach copes well with mapping a ui onto different screen sizes
+
+I don't know specifically if his approach is smart enough to avoid  
+generating nested scroll bars, but I think it could be
+
+
+Clayton Lewis
+Professor of Computer Science
+Scientist in Residence, Coleman Institute for Cognitive Disabilities
+University of Colorado
+http://www.cs.colorado.edu/~clayton
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20070419/2362e2f6/attachment.html>
+
+From daphne at media.berkeley.edu  Fri Apr 20 13:59:39 2007
+From: daphne at media.berkeley.edu (Daphne Ogle)
+Date: Fri, 20 Apr 2007 06:59:39 -0700
+Subject: Fwd: HFI Webcast: Design user-centered portals - SAP case study
+References: <200704191345182.SM04224@hfimail@humanfactors.com>
+Message-ID: <4BBF1030-5D85-47CF-830C-0F00B65A923A@media.berkeley.edu>
+
+Haven't read this yet but looks like it could be related to our  
+uPortal work....
+
+Enjoy!  Daphne
+
+Begin forwarded message:
+
+> From: "Bryan Floyd - HFI" <hfimail at mail1.humanfactors.com>
+> Date: April 19, 2007 11:45:20 AM PDT
+> To: <daphne at media.berkeley.edu>
+> Subject: HFI Webcast: Design user-centered portals - SAP case study
+> Reply-To: "Bryan Floyd - HFI" <hfimail at mail1.humanfactors.com>
+>
+>
+> Human Factors International (HFI) invites you to our free, live  
+> Webcasts:
+>
+>   "Designing effective 'self-serve' portals for user convenience and
+>    business efficiency: SAP - a case study"
+>
+> Two live broadcasts: Thursday, April 26th, 2007
+>    Europe - 2:00 pm London time (9:00 am Eastern time US)
+>    North America - 3:30 p.m. Eastern time (US)
+>
+> Download free SAP case study and connect to the Webcast at:
+> http://www.humanfactors.com/downloads/webcasts.asp
+>
+> Co-hosts:
+> Jerome Nadel - Executive Managing Director, HFI
+> Ed Sander - Group Director, Marketing & Customer Operations, SAP
+>
+> Jerome and Ed will share a roadmap to plan and implement  
+> successful, user-centered portals. Topics include:
+>
+>  - The shift to "self-serve" portals: usability is not a luxury
+>  - What customers want: attributes of effective portals
+>  - SAP runs SAP: a case study
+>  - Trends in the marketplace: what's next for enterprise portals?
+>  - User-centricity: a strategic imperative
+>
+> Examples will draw on SAP's global experience as an ERP vendor,  
+> along with the story behind their own implementation of a user- 
+> centered corporate portal.
+>
+> See you at the Webcast!
+>
+> Bryan Floyd
+> Chief Marketing Officer
+> Human Factors International
+> http://www.humanfactors.com
+>
+> Over 25 years of global services
+> in user-centered design
+>
+> ________________
+>
+> Do not want these occasional announcements?
+> http://www.humanfactors.com/remove.asp?Email=daphne at media.berkeley.edu
+> or copy the above URL into the address line of your browser and hit  
+> return.
+>
+>
+
+Daphne Ogle
+Interaction Designer
+University of California, Berkeley
+Educational Technologies Services
+daphne at media.berkeley.edu
+cell (510)847-0308
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20070420/397ef9af/attachment.html>
+
+From daphne at media.berkeley.edu  Mon Apr 23 19:25:14 2007
+From: daphne at media.berkeley.edu (Daphne Ogle)
+Date: Mon, 23 Apr 2007 12:25:14 -0700
+Subject: Links to Sakai's evaluations being synthesized...
+Message-ID: <29BADF96-994A-4E0B-96C1-141378D165A6@media.berkeley.edu>
+
+Hi all,
+
+On Friday, Clayton asked for links to the evaluations we are using  
+for the Sakai synthesis so I thought I'd share with the group.   The  
+confluence space is a little disorganized right now but here are the  
+2 places we are pulling evaluations from:  http:// 
+bugs.sakaiproject.org/confluence/display/UI/User+Testing+Results    
+and    http://bugs.sakaiproject.org/confluence/display/UI/UI 
++Accessibility.  The main User Interaction Discussion Group site is  
+at http://bugs.sakaiproject.org/confluence/display/UI/Home if your  
+interested in perusing other materials stored there.
+
+Enjoy!
+
+Daphne Ogle
+Interaction Designer
+University of California, Berkeley
+Educational Technologies Services
+daphne at media.berkeley.edu
+cell (510)847-0308
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20070423/0f881489/attachment.html>
+
+From colin.clark at utoronto.ca  Tue Apr 24 21:10:05 2007
+From: colin.clark at utoronto.ca (Colin Clark)
+Date: Tue, 24 Apr 2007 16:10:05 -0500
+Subject: [Fwd: Webcast: Human Centered Computing and the Future of Computing
+	Science]
+Message-ID: <462E722D.8070206@utoronto.ca>
+
+Hi everyone,
+
+Here's a link to an archived video of Clayton Lewis' talk about Human 
+Centered Computing. Some of us at the FLUID launch meeting were treated 
+to a preview of this talk and it was exceptionally interesting. I'd 
+encourage you all to watch.
+
+Colin
+
+-------- Original Message --------
+Subject: Webcast: Human Centered Computing and the Future of Computing 
+Science
+Date: Tue, 24 Apr 2007 14:46:39 -0400
+From: A. Gehani <a.gehani at utoronto.ca>
+To: ATRC Staff <atrc-staff at fis.fis.utoronto.ca>
+
+Yesterday's talk by Clayton Lewis is available online at
+http://epresence.fis.utoronto.ca/archives/2007_apr24_633130211190328928/
+
+
+-- 
+Ab Gehani
+Network Administrator
+Faculty of Information Studies
+University of Toronto
+Tel: 416 978 7185
+
+
+
+-- 
+Colin Clark
+Technical Lead, FLUID Project
+Adaptive Technology Resource Centre, University of Toronto
+http://fluidproject.org
+
+
+From daphne at media.berkeley.edu  Tue Apr 24 23:36:05 2007
+From: daphne at media.berkeley.edu (Daphne Ogle)
+Date: Tue, 24 Apr 2007 16:36:05 -0700
+Subject: Fwd: [IxDA Discuss] Declarative UI process and UX teams?
+References: <7CE2DFE0-D05F-493D-8505-246D491A7CB4@wondertwinpowers.net>
+Message-ID: <1F7419BB-0D04-486C-8547-41FB0D8DC1D2@media.berkeley.edu>
+
+An interesting Q & A on components...or at least the concept of them  
+(this is an interaction design list I belong to).
+
+I feel good reading this.  I think the thoughts/questions that come  
+up below are the same ones that we are thinking about.  Although we  
+don't have all the answers yet, being aware of the potential  
+challenges (or how I usually like to think about this kind of  
+thing...we know what we don't know -- or are starting to anyway), is  
+probably more than half the battle.
+
+-Daphne
+
+Begin forwarded message:
+
+> From: Chris Hunter <chunter at wondertwinpowers.net>
+> Date: April 24, 2007 3:24:31 PM PDT
+> To: discuss at lists.interactiondesigners.com
+> Cc: Billie Mandel <Billie.Mandel at openwave.com>
+> Subject: Re: [IxDA Discuss] Declarative UI process and UX teams?
+>
+>
+> On Apr 24, 2007, at 4:32 PM, Billie Mandel wrote:
+>
+>> Question of the day: if the development process of your product is
+>> using
+>> a declarative UI strategy, what does that mean for the UX design
+>> team -
+>> assuming the designers are not, in fact, the same people as the
+>> developers?
+>>
+>> How do designers work within that strategic framework?  What's our
+>> value, if everything is so modularized that it can be (and probably
+>> will
+>> be) changed on the fly by the product's customers?
+>
+> I've had to work in a number of these kinds of situations. Here's
+> some of my (brief) thoughts:
+>
+> * There's usually a lot of work done on the modules that are being
+> assebled on the fly by customers/professional services/etc. Has
+> everything been done to make sure that these modules behave
+> consistently, that they're individually attractive, accessible and
+> usable.
+> * How are the designers contributing to the design of the framework?
+> What options are available for laying out the modules? Are there
+> consistent elements beyond the modules (navigation, search, etc...)?
+> * Look at how the designers can contribute to the process of
+> customization. How are modules found (browse, search)? What meta-data
+> is presented? What are the decision making criteria customers use in
+> assembling applications? What can be done to make the process of
+> assembling components easier/quicker?
+>
+> And the question that I usually have to ask in these situations:
+>
+> Is it really necessary to have an open ended process for
+> configuration? Would it be possible to identify some small number of
+> applications that are a good fit for specific roles or tasks and just
+> build those (perhaps with some _small_ degree of customization
+> available via preferences)?
+>
+> Too often open-ended frameworks (or applications with boatloads of
+> preferences) are a sign that nobody was willing to make hard
+> decisions about what they're building/selling.
+>
+> Chris Hunter
+> chunter at wondertwinpowers.net
+>
+>
+>
+> ________________________________________________________________
+> Welcome to the Interaction Design Association (IxDA)!
+> To post to this list ....... discuss at ixda.org
+> List Guidelines ............ http://listguide.ixda.org/
+> List Help .................. http://listhelp.ixda.org/
+> (Un)Subscription Options ... http://subscription-options.ixda.org/
+> Announcements List ......... http://subscribe-announce.ixda.org/
+> Questions .................. lists at ixda.org
+> Home ....................... http://ixda.org/
+> Resource Library ........... http://resources.ixda.org
+
+Daphne Ogle
+Interaction Designer
+University of California, Berkeley
+Educational Technologies Services
+daphne at media.berkeley.edu
+cell (510)847-0308
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20070424/cf1b5dd3/attachment.html>
+
+From ieb at tfd.co.uk  Wed Apr 25 09:06:49 2007
+From: ieb at tfd.co.uk (Ian Boston)
+Date: Wed, 25 Apr 2007 10:06:49 +0100
+Subject: [Fwd: Webcast: Human Centered Computing and the Future of
+	Computing Science]
+In-Reply-To: <462E722D.8070206@utoronto.ca>
+References: <462E722D.8070206@utoronto.ca>
+Message-ID: <462F1A29.6090602@tfd.co.uk>
+
+Colin,
+You dont know if there is a version of the presentation that works on 
+OSX. Neither the real version or the WM version work since they appear 
+to be targeted at windows only with <OBJECT CLASS-ID's etc
+
+:(
+
+Or at least, I couldn't get either to work and I dont have problems with 
+other Real or WM streams.
+
+Ian
+
+
+Colin Clark wrote:
+> Hi everyone,
+> 
+> Here's a link to an archived video of Clayton Lewis' talk about Human 
+> Centered Computing. Some of us at the FLUID launch meeting were treated 
+> to a preview of this talk and it was exceptionally interesting. I'd 
+> encourage you all to watch.
+> 
+> Colin
+> 
+> -------- Original Message --------
+> Subject: Webcast: Human Centered Computing and the Future of Computing 
+> Science
+> Date: Tue, 24 Apr 2007 14:46:39 -0400
+> From: A. Gehani <a.gehani at utoronto.ca>
+> To: ATRC Staff <atrc-staff at fis.fis.utoronto.ca>
+> 
+> Yesterday's talk by Clayton Lewis is available online at
+> http://epresence.fis.utoronto.ca/archives/2007_apr24_633130211190328928/
+> 
+> 
+
+
+
+From clown at utoronto.ca  Wed Apr 25 14:07:11 2007
+From: clown at utoronto.ca (Joseph Scheuhammer)
+Date: Wed, 25 Apr 2007 10:07:11 -0400
+Subject: Links to Sakai's evaluations being synthesized...
+In-Reply-To: <29BADF96-994A-4E0B-96C1-141378D165A6@media.berkeley.edu>
+References: <29BADF96-994A-4E0B-96C1-141378D165A6@media.berkeley.edu>
+Message-ID: <462F608F.2010700@utoronto.ca>
+
+Hi,
+
+Just in case it's relevant, we used the first of these protocols for an 
+accessibility review of our PreferAble tool:
+http://issues.sakaiproject.org/confluence/display/2ACC/Sakai+2.3+Accessibility+Test+Protocols
+
+By the way, I got a "page not found" for the last link that Daphne sent, 
+that is:
+http://bugs.sakaiproject.org/confluence/display/UI/Home
+
+-- 
+;;;;joseph
+
+"Go hang a salami, I'm a lasagna hog"
+     - "Bob", W. A. Yankovic -
+
+
+
+From clown at utoronto.ca  Wed Apr 25 14:22:25 2007
+From: clown at utoronto.ca (Joseph Scheuhammer)
+Date: Wed, 25 Apr 2007 10:22:25 -0400
+Subject: [Fwd: Webcast: Human Centered Computing and the Future
+	of	Computing Science]
+In-Reply-To: <462F1A29.6090602@tfd.co.uk>
+References: <462E722D.8070206@utoronto.ca> <462F1A29.6090602@tfd.co.uk>
+Message-ID: <462F6421.5080807@utoronto.ca>
+
+All,
+
+Ian wrote:
+> You dont know if there is a version of the presentation that works on 
+> OSX. Neither the real version or the WM version work since they appear 
+> to be targeted at windows only with <OBJECT CLASS-ID's etc
+It's odd because there are other presentations that FIS provides that 
+use the QuickTime plug-in (example:
+http://epresence.fis.utoronto.ca/archives/2006_may4_632823443235312500/?media=qt&archiveID=20).  
+I wonder if there is a way to request that be done consistently...
+
+On the other hand, the Real Version of Clayton's talk worked for me (OS 
+X 10.4.9, Real 9.0, plugin version 6.0.7.1232), but the video was very 
+jerky.
+
+Another possibility is to use the Flip4Mac Windows Media components for 
+QuickTime, although I haven't figured out how to make that work with 
+ePresence yet.  Those components are available here:
+http://www.flip4mac.com/wmv_download.htm
+
+-- 
+;;;;joseph
+
+"Go hang a salami, I'm a lasagna hog"
+     - "Bob", W. A. Yankovic -
+
+
+
+From colin.clark at utoronto.ca  Wed Apr 25 15:50:16 2007
+From: colin.clark at utoronto.ca (Colin Clark)
+Date: Wed, 25 Apr 2007 11:50:16 -0400
+Subject: [Fwd: Webcast: Human Centered Computing and the Future of
+	Computing Science]
+In-Reply-To: <462F1A29.6090602@tfd.co.uk>
+References: <462E722D.8070206@utoronto.ca> <462F1A29.6090602@tfd.co.uk>
+Message-ID: <462F78B8.4040806@utoronto.ca>
+
+Hi Ian,
+
+We're looking into it and will have a Mac-compatible version available 
+soon. Apparently there was a bug in ePresence that was causing the 
+MPEG-4 compression to fail.
+
+Sorry for the inconvenience!
+
+Colin
+
+Ian Boston wrote:
+> Colin,
+> You dont know if there is a version of the presentation that works on 
+> OSX. Neither the real version or the WM version work since they appear 
+> to be targeted at windows only with <OBJECT CLASS-ID's etc
+> 
+> :(
+> 
+> Or at least, I couldn't get either to work and I dont have problems with 
+> other Real or WM streams.
+> 
+> Ian
+> 
+> 
+> Colin Clark wrote:
+>> Hi everyone,
+>>
+>> Here's a link to an archived video of Clayton Lewis' talk about Human 
+>> Centered Computing. Some of us at the FLUID launch meeting were 
+>> treated to a preview of this talk and it was exceptionally 
+>> interesting. I'd encourage you all to watch.
+>>
+>> Colin
+>>
+>> -------- Original Message --------
+>> Subject: Webcast: Human Centered Computing and the Future of Computing 
+>> Science
+>> Date: Tue, 24 Apr 2007 14:46:39 -0400
+>> From: A. Gehani <a.gehani at utoronto.ca>
+>> To: ATRC Staff <atrc-staff at fis.fis.utoronto.ca>
+>>
+>> Yesterday's talk by Clayton Lewis is available online at
+>> http://epresence.fis.utoronto.ca/archives/2007_apr24_633130211190328928/
+>>
+>>
+> 
+
+-- 
+Colin Clark
+Technical Lead, FLUID Project
+Adaptive Technology Resource Centre, University of Toronto
+http://fluidproject.org
+
+
+From ieb at tfd.co.uk  Wed Apr 25 16:42:27 2007
+From: ieb at tfd.co.uk (Ian Boston)
+Date: Wed, 25 Apr 2007 17:42:27 +0100
+Subject: [Fwd: Webcast: Human Centered Computing and the Future
+	of	Computing Science]
+In-Reply-To: <462F6421.5080807@utoronto.ca>
+References: <462E722D.8070206@utoronto.ca> <462F1A29.6090602@tfd.co.uk>
+	<462F6421.5080807@utoronto.ca>
+Message-ID: <462F84F3.3010905@tfd.co.uk>
+
+Thanks
+
+Working now that I have re-installed the Real player.
+
+Coincidently I think the real player tag is referencing an rpm at 
+Real.com on the embed.... presumably thats for Linux boxes ? Which is 
+why FF could not find anything.
+
+Thanks
+Ian
+
+
+
+
+Joseph Scheuhammer wrote:
+> All,
+> 
+> Ian wrote:
+>> You dont know if there is a version of the presentation that works on 
+>> OSX. Neither the real version or the WM version work since they appear 
+>> to be targeted at windows only with <OBJECT CLASS-ID's etc
+> It's odd because there are other presentations that FIS provides that 
+> use the QuickTime plug-in (example:
+> http://epresence.fis.utoronto.ca/archives/2006_may4_632823443235312500/?media=qt&archiveID=20).  
+> I wonder if there is a way to request that be done consistently...
+> 
+> On the other hand, the Real Version of Clayton's talk worked for me (OS 
+> X 10.4.9, Real 9.0, plugin version 6.0.7.1232), but the video was very 
+> jerky.
+> 
+> Another possibility is to use the Flip4Mac Windows Media components for 
+> QuickTime, although I haven't figured out how to make that work with 
+> ePresence yet.  Those components are available here:
+> http://www.flip4mac.com/wmv_download.htm
+> 
+
+
+
+From daphne at media.berkeley.edu  Wed Apr 25 18:45:43 2007
+From: daphne at media.berkeley.edu (Daphne Ogle)
+Date: Wed, 25 Apr 2007 11:45:43 -0700
+Subject: Fwd: UIE Virtual Seminar: Making Personas Work for Your Website
+References: <SPARKLIST-11776824-6808986-2007.04.25-10.11.34--dogle#umich.edu@titan.sparklist.com>
+Message-ID: <C3021EB0-F27C-45F2-A53B-77A3D9B58CB7@media.berkeley.edu>
+
+For those of you who were interested in further exploring personas  
+here's a virtual seminar you might be interested in...
+
+-Daphne
+
+Begin forwarded message:
+
+> From: Jared M. Spool <jared.m.spool at uie.com>
+> Date: April 25, 2007 10:09:09 AM PDT
+> To: "Daphne Ogle" <dogle at umich.edu>
+> Subject: UIE Virtual Seminar: Making Personas Work for Your Website
+> Reply-To: jared.m.spool at uie.com
+>
+> Greetings,
+>
+> I'm pleased to announce our next UIE Virtual Seminar, The User is
+> Always Right: Making Personas Work for Your Website.
+> ( http://www.uie.com/events/virtual_seminars/personas_basics/ )
+>
+> In this 90-minute presentation, Steve Mulder, author of the
+> groundbreaking book, The User Is Always Right: A Practical Guide to
+> Creating and Using Personas for the Web, has put together a
+> comprehensive presentation covering the basics of personas.
+>
+> Instead of traveling to a training course, you and your colleagues
+> can hear the latest insights on the most important design topics
+> right from your office. Plus, we've put together an offer just for
+> our UIEtips subscribers. (You won't find this offer on the web site
+> -- you can only get the details at the bottom of this email.)
+>
+> --> The User is Always Right: Making Personas Work for Your Website
+>      Date: May 24th, 2007 -- 1pm ET / Noon CT / 11am MT / 10am PT
+>
+> Are you unsure whether your web site gives your users what they
+> need? Are you designing for too many different users, each with
+> conflicting goals? Is your team struggling to agree on a common
+> design because everyone has a different opinion about what's right?
+>
+> The best solution to deal with these types of critical issues is a
+> Persona. Personas give design teams the capability to understand
+> their users' goals, behaviors, and attitudes. A Persona is a
+> description of an archetypal user synthesized from a series of
+> interviews with real people. Each Persona provides goals that drive
+> product design and strategy, from the original conception and
+> feature list, all the way to the visual design.
+>
+> In this presentation, Steve will teach you:
+>
+> + How to identify the users most critical to your business by
+>    exploring each step in the persona creation process.
+>
+> + How to use your personas to direct overall business strategy,
+>    prioritize features, and make detailed decisions about information
+>    architecture, content, and design.
+>
+> + How to apply qualitative techniques for creating personas,
+>    including practical advice on how best to conduct user interviews.
+>
+> + How to create robust personas with new quantitative research
+>    methods such as surveys and log file analysis.
+>
+> This 90-minute seminar will include an extended Q & A where you'll
+> have the opportunity to ask Steve about your specific challenges.
+>
+> --> Pricing: $99 Pricing Only Available to UIEtips Subscribers
+>
+> As a UIEtips newsletter subscriber, you and your colleagues can
+> register for the UIE Virtual Seminar for our lowest pricing of $99
+> -- a savings of $30 off the regular price.
+>
+> When you register for the seminar, enter the promotion code "UIETIPS"
+> and you'll get in at the lowest price available. A week before the
+> presentation, you'll receive instructions on attending the seminar
+> and the seminar materials.
+>
+> We're expecting this seminar to sell out and space is limited. Sign
+> up today: http://www.uie.com/events/virtual_seminars/personas_basics/
+>
+> Jared M. Spool
+> Executive Producer, UIE Virtual Seminars
+>
+> p.s. Remember to sign up using promotion code "UIETIPS" for only
+> $99. This event will sell out. Register now at:
+> http://www.uie.com/events/virtual_seminars/personas_basics/
+>
+>
+> ---------------------------------------------------------------
+> This message was sent to you as a result of your previous business  
+> interactions with User Interface Engineering.
+>
+> You are currently subscribed to uietips as: dogle at umich.edu
+> To change this email address go here: http://www.uie.com/uietips/ 
+> change/?cEmail=dogle at umich.edu&cID=11776824E
+>
+> To unsubscribe go here: http://www.uie.com/uietips/unsubscribe/? 
+> cEmail=dogle at umich.edu&cID=11776824E
+>
+> Did a friend forward this email to you? Would you like to get your  
+> own copy? It's easy. Just visit: http://www.uie.com/uietips/
+>
+> -------------------------------------------------------------------
+> User Interface Engineering
+> 510 Turnpike St., Suite 102
+> North Andover, MA 01845
+> Phone: (978) 327-5561 or (800) 588-9855
+> Fax:  (978) 327-5568
+> http://www.uie.com
+
+Daphne Ogle
+Interaction Designer
+University of California, Berkeley
+Educational Technologies Services
+daphne at media.berkeley.edu
+cell (510)847-0308
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20070425/1ae74b18/attachment.html>
+
+From jonathan.hung at utoronto.ca  Wed Apr 25 20:24:24 2007
+From: jonathan.hung at utoronto.ca (Jonathan Hung)
+Date: Wed, 25 Apr 2007 16:24:24 -0400
+Subject: [Fwd: Webcast: Human Centered Computing and the
+	Future	of	Computing Science]
+In-Reply-To: <462F84F3.3010905@tfd.co.uk>
+References: <462E722D.8070206@utoronto.ca>
+	<462F1A29.6090602@tfd.co.uk>	<462F6421.5080807@utoronto.ca>
+	<462F84F3.3010905@tfd.co.uk>
+Message-ID: <462FB8F8.8040103@utoronto.ca>
+
+There is now a QuickTime version of the webcast. You will find it here:
+http://epresence.fis.utoronto.ca/archives/2007_apr24_633130211190328928/
+
+Please let us know if this works.
+
+- Jonathan.
+
+Ian Boston wrote:
+> Thanks
+>
+> Working now that I have re-installed the Real player.
+>
+> Coincidently I think the real player tag is referencing an rpm at 
+> Real.com on the embed.... presumably thats for Linux boxes ? Which is 
+> why FF could not find anything.
+>
+> Thanks
+> Ian
+>
+>
+>
+>
+> Joseph Scheuhammer wrote:
+>   
+>> All,
+>>
+>> Ian wrote:
+>>     
+>>> You dont know if there is a version of the presentation that works on 
+>>> OSX. Neither the real version or the WM version work since they appear 
+>>> to be targeted at windows only with <OBJECT CLASS-ID's etc
+>>>       
+>> It's odd because there are other presentations that FIS provides that 
+>> use the QuickTime plug-in (example:
+>> http://epresence.fis.utoronto.ca/archives/2006_may4_632823443235312500/?media=qt&archiveID=20).  
+>> I wonder if there is a way to request that be done consistently...
+>>
+>> On the other hand, the Real Version of Clayton's talk worked for me (OS 
+>> X 10.4.9, Real 9.0, plugin version 6.0.7.1232), but the video was very 
+>> jerky.
+>>
+>> Another possibility is to use the Flip4Mac Windows Media components for 
+>> QuickTime, although I haven't figured out how to make that work with 
+>> ePresence yet.  Those components are available here:
+>> http://www.flip4mac.com/wmv_download.htm
+>>
+>>     
+>
+> _______________________________________________
+> fluid-work mailing list
+> fluid-work at fluidproject.org
+> http://fluidproject.org/mailman/listinfo/fluid-work
+>
+>   
+
+
+-- 
+Jonathan Hung
+ATRC - University of Toronto
+
+Tel: (416)946-8312
+
+
+
+From jonathan.hung at utoronto.ca  Wed Apr 25 20:29:45 2007
+From: jonathan.hung at utoronto.ca (Jonathan Hung)
+Date: Wed, 25 Apr 2007 16:29:45 -0400
+Subject: [Fwd: Webcast: Human Centered Computing and
+	the	Future	of	Computing Science]
+In-Reply-To: <462FB8F8.8040103@utoronto.ca>
+References: <462E722D.8070206@utoronto.ca>	<462F1A29.6090602@tfd.co.uk>	<462F6421.5080807@utoronto.ca>	<462F84F3.3010905@tfd.co.uk>
+	<462FB8F8.8040103@utoronto.ca>
+Message-ID: <462FBA39.2070902@utoronto.ca>
+
+I just checked the QuickTime version on Mac and it appears that the 
+links to skip to sections in the movie do not work properly, however the 
+movie plays properly.
+
+- Jonathan.
+
+Jonathan Hung wrote:
+> There is now a QuickTime version of the webcast. You will find it here:
+> http://epresence.fis.utoronto.ca/archives/2007_apr24_633130211190328928/
+>
+> Please let us know if this works.
+>
+> - Jonathan.
+>
+> Ian Boston wrote:
+>   
+>> Thanks
+>>
+>> Working now that I have re-installed the Real player.
+>>
+>> Coincidently I think the real player tag is referencing an rpm at 
+>> Real.com on the embed.... presumably thats for Linux boxes ? Which is 
+>> why FF could not find anything.
+>>
+>> Thanks
+>> Ian
+>>
+>>
+>>
+>>
+>> Joseph Scheuhammer wrote:
+>>   
+>>     
+>>> All,
+>>>
+>>> Ian wrote:
+>>>     
+>>>       
+>>>> You dont know if there is a version of the presentation that works on 
+>>>> OSX. Neither the real version or the WM version work since they appear 
+>>>> to be targeted at windows only with <OBJECT CLASS-ID's etc
+>>>>       
+>>>>         
+>>> It's odd because there are other presentations that FIS provides that 
+>>> use the QuickTime plug-in (example:
+>>> http://epresence.fis.utoronto.ca/archives/2006_may4_632823443235312500/?media=qt&archiveID=20).  
+>>> I wonder if there is a way to request that be done consistently...
+>>>
+>>> On the other hand, the Real Version of Clayton's talk worked for me (OS 
+>>> X 10.4.9, Real 9.0, plugin version 6.0.7.1232), but the video was very 
+>>> jerky.
+>>>
+>>> Another possibility is to use the Flip4Mac Windows Media components for 
+>>> QuickTime, although I haven't figured out how to make that work with 
+>>> ePresence yet.  Those components are available here:
+>>> http://www.flip4mac.com/wmv_download.htm
+>>>
+>>>     
+>>>       
+>> _______________________________________________
+>> fluid-work mailing list
+>> fluid-work at fluidproject.org
+>> http://fluidproject.org/mailman/listinfo/fluid-work
+>>
+>>   
+>>     
+>
+>
+>   
+
+
+-- 
+Jonathan Hung
+ATRC - University of Toronto
+
+Tel: (416)946-8312
+
+
+
+From colin.clark at utoronto.ca  Fri Apr 27 22:08:42 2007
+From: colin.clark at utoronto.ca (Colin Clark)
+Date: Fri, 27 Apr 2007 18:08:42 -0400
+Subject: Notes and slides from the FLUID launch meeting last week
+Message-ID: <4632746A.4050809@utoronto.ca>
+
+An HTML attachment was scrubbed...
+URL: <http://fluidproject.org/pipermail/fluid-work/attachments/20070427/edb0bd18/attachment.html>
+
+From colin.clark at utoronto.ca  Sun Apr 29 17:28:26 2007
+From: colin.clark at utoronto.ca (Colin Clark)
+Date: Sun, 29 Apr 2007 13:28:26 -0400
+Subject: May 2nd: FLUID Project monthly meeting
+Message-ID: <4634D5BA.6090402@utoronto.ca>
+
+Hi everyone,
+
+At the launch meeting we agreed to hold monthly open meetings for the 
+FLUID Project. We tentatively scheduled these meetings for the first 
+Wednesday of each month at 8 am PDT/11 am EDT/4 pm BDT.
+
+Does this time work for everyone who is interested in attending? We'll 
+have the first such meeting this Wednesday, May 2nd.
+
+What medium do you think is most appropriate for this meeting? Here are 
+the options available:
+
+* teleconference (using a local Toronto phone bridge)
+* Breeze (web-based video conferencing; requires an audio headset)
+* H.323 videoconference (Polycom/Tandberg/etc.)
+
+Please let me know if this time works for you and what medium you would 
+prefer.
+
+Colin
+
+-- 
+Colin Clark
+Technical Lead, FLUID Project
+Adaptive Technology Resource Centre, University of Toronto
+http://fluidproject.org
+
+
+From colin.clark at utoronto.ca  Mon Apr 30 22:10:13 2007
+From: colin.clark at utoronto.ca (Colin Clark)
+Date: Mon, 30 Apr 2007 18:10:13 -0400
+Subject: ARIA Links
+Message-ID: <46366945.1020805@utoronto.ca>
+
+Hi everyone,
+
+Here are some links to information about the W3C's Accessible Rich 
+Internet Application (ARIA) specifications. Rich Schwerdtfeger's Roadmap 
+document provides a good overview of the specs and their intended usage.
+
+WAI ARIA Roadmap:
+http://www.w3.org/TR/aria-roadmap/
+
+WAI ARIA Roles:
+http://www.w3.org/TR/aria-role/
+
+WAI ARIA States and Properties:
+http://www.w3.org/TR/aria-state/
+
+An example of an accessible JavaScript spreadsheet with the ARIA 
+metadata attached:
+http://www.mozilla.org/access/dhtml/spreadsheet
+
+Colin
+
+-- 
+Colin Clark
+Technical Lead, FLUID Project
+Adaptive Technology Resource Centre, University of Toronto
+http://fluidproject.org
+
+
+From colin.clark at utoronto.ca  Mon Apr 30 22:56:43 2007
+From: colin.clark at utoronto.ca (Colin Clark)
+Date: Mon, 30 Apr 2007 18:56:43 -0400
+Subject: uPortal UX documentation
+Message-ID: <4636742B.1020800@utoronto.ca>
+
+Hi everyone,
+
+As promised at the FLUID launch meeting, here are some links to the user 
+experience documentation that Gary Thompson, Collier Jones, and others 
+in the uPortal community have assembled.
+
+We talked about Gary's heuristic analyses of the uPortal 2 
+administrative user interfaces at the launch meeting. I think he's done 
+an excellent job with this work, and we may want to use it as starting 
+point for our own FLUID heuristic protocols.
+
+You can find a list of the analyses he has done so far at:
+
+http://www.ja-sig.org/wiki/display/UPC/User+Experience+Analysis
+
+Here's a link to the general uPortal User Experience home, which 
+provides links to all kinds of interesting UX documentation and planning:
+
+http://www.ja-sig.org/wiki/display/UPC/Home
+
+What do you think?
+
+Colin
+
+-- 
+Colin Clark
+Technical Lead, FLUID Project
+Adaptive Technology Resource Centre, University of Toronto
+http://fluidproject.org
+
+

@@ -1,0 +1,156 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Uploader file types
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Uploader%20file%20types&In-Reply-To=%3CAA88E2D5-6242-4108-B3DD-C2657FA6895F%40media.berkeley.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="004309.html">
+   <LINK REL="Next"  HREF="004314.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Uploader file types</H1>
+    <B>Eli Cochran</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Uploader%20file%20types&In-Reply-To=%3CAA88E2D5-6242-4108-B3DD-C2657FA6895F%40media.berkeley.edu%3E"
+       TITLE="Uploader file types">eli at media.berkeley.edu
+       </A><BR>
+    <I>Tue Apr 28 03:12:08 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="004309.html">Uploader file types
+</A></li>
+        <LI>Next message: <A HREF="004314.html">Uploader file types
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4310">[ date ]</a>
+              <a href="thread.html#4310">[ thread ]</a>
+              <a href="subject.html#4310">[ subject ]</a>
+              <a href="author.html#4310">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Aaron, please send me the file. I have a Mac and I can probably get to  
+the bottom of it pretty quickly.
+
+Thanks,
+Eli
+
+On Apr 27, 2009, at 7:53 PM, Aaron Brown wrote:
+
+&gt;<i> Eli Cochran wrote:
+</I>&gt;&gt;<i> Fascinating. Great catch. I'll check it out on Monday.
+</I>&gt;&gt;<i> Curious about the .zip thing though. I would be surprised but it's  
+</I>&gt;&gt;<i> very easy to check.
+</I>&gt;<i>
+</I>&gt;<i> I now have a file that cannot be uploaded from Mac/Safari.  I  
+</I>&gt;<i> haven't yet tested any other browser since I don't own a Mac myself,  
+</I>&gt;<i> so I'm begging borrowed time from co-workers to do my debugging.  If  
+</I>&gt;<i> you'd like a copy of the file, I'll happily send it to you.
+</I>&gt;<i>
+</I>&gt;<i> My initial suspicion:  The culprit is the data/resource forking on  
+</I>&gt;<i> the file confusing the SWFupload widget into thinking there is no  
+</I>&gt;<i> file there.  If I'm right, there are several implications:
+</I>&gt;<i>
+</I>&gt;<i> 1) The problem is only testable on a Macintosh since the error is  
+</I>&gt;<i> related to the OS's file system.  Working with the same file on any  
+</I>&gt;<i> other platform produces a different result.
+</I>&gt;<i>
+</I>&gt;<i> 2) The problem lies in SWFupload, not in Infusion.
+</I>&gt;<i>
+</I>&gt;<i> 3) As a result of (2), you can't fix it, you can only hope that it  
+</I>&gt;<i> gets fixed.
+</I>&gt;<i>
+</I>&gt;<i> At this point it's only a hunch that this is the cause, and I'd like  
+</I>&gt;<i> to be wrong here since the outcome wouldn't be pretty.  The file I  
+</I>&gt;<i> have is actually a .zip file, created on Mac OS X, containing a  
+</I>&gt;<i> single file - a font file - and that internal file, once  
+</I>&gt;<i> uncompressed from the .zip, cannot be uploaded.
+</I>&gt;<i>
+</I>&gt;<i> When I unzip the file in Linux, I see typical Mac forked file  
+</I>&gt;<i> output: a file with the right filename, but a size of zero, plus a  
+</I>&gt;<i> MACOSX directory within which is a file that is actually the file I  
+</I>&gt;<i> want. (see terminal output below)
+</I>&gt;<i>
+</I>&gt;<i> When I try to upload the file using the Uploader on Mac/Safari, I  
+</I>&gt;<i> can Browse, pick the file from the list (I'm choosing the font file,  
+</I>&gt;<i> not the .zip file), and click OK.  When the file chooser disappears,  
+</I>&gt;<i> I see an empty file queue, as if I hadn't picked a file, after all.   
+</I>&gt;<i> I cannot click Upload - there isn't anything in the queue.
+</I>&gt;<i>
+</I>&gt;<i> So I should clarify a bit: The real problem is that I cannot add  
+</I>&gt;<i> this file to the queue.  Uploading is a moot point, since I can't  
+</I>&gt;<i> get that far.
+</I>&gt;<i>
+</I>&gt;<i> These experiences lead me to believe that the flash widget is  
+</I>&gt;<i> looking at the file in a not-native-MacOSX way, so it sees the null- 
+</I>&gt;<i> length file and not the actual data fork.  When it sees that I've  
+</I>&gt;<i> selected an empty file, it won't let me add it to the list.  Hence  
+</I>&gt;<i> my suspicions that I outlined above.  I can at least confirm that  
+</I>&gt;<i> the file picker/queue behaves the same way on my Linux system when I  
+</I>&gt;<i> choose to upload the zero-length file created from the .zip. (again,  
+</I>&gt;<i> see below)
+</I>&gt;<i>
+</I>&gt;<i> As I said, I'll be happy to email a copy of this .zip file to anyone  
+</I>&gt;<i> who wants to take a stab at debugging.  I'll keep testing on my end  
+</I>&gt;<i> so far as I'm able.  I couldn't find any reference to this problem  
+</I>&gt;<i> by googling for it re: SWFupload, but someone else may have better  
+</I>&gt;<i> luck there.
+</I>&gt;<i>
+</I>&gt;<i> Here's the terminal output I promised earlier:
+</I>&gt;<i>
+</I>&gt;<i> $ unzip Monotype\ Sorts.zip
+</I>&gt;<i> Archive:  Monotype Sorts.zip
+</I>&gt;<i> extracting: Monotype Sorts
+</I>&gt;<i>   creating: __MACOSX/
+</I>&gt;<i>  inflating: __MACOSX/._Monotype Sorts
+</I>&gt;<i>
+</I>&gt;<i> $ ls -al
+</I>&gt;<i> total 72
+</I>&gt;<i> drwxr-xr-x  3 brown brown  4096 2009-04-27 21:35 .
+</I>&gt;<i> drwxr-xr-x 10 brown brown  4096 2009-04-27 21:35 ..
+</I>&gt;<i> drwxrwxr-x  2 brown brown  4096 2009-04-27 10:48 __MACOSX
+</I>&gt;<i> -rwxrwxrwx  1 brown brown     0 2003-09-23 11:58 Monotype Sorts
+</I>&gt;<i> -rw-r--r--  1 brown brown 53739 2009-04-27 21:35 Monotype Sorts.zip
+</I>&gt;<i>
+</I>&gt;<i> - Aaron
+</I>&gt;<i>
+</I>&gt;<i> P.S. Forking Mac OS X file system.  Fork.
+</I>&gt;<i>
+</I>&gt;<i> -- 
+</I>&gt;<i> Aaron Brown :: <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">aaron at thebrownproject.com</A> :: www.thebrownproject.com
+</I>
+. . . . . . . . . . .  .  .   .    .      .         .              .                     .
+
+Eli Cochran
+user interaction developer
+ETS, UC Berkeley
+
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="004309.html">Uploader file types
+</A></li>
+	<LI>Next message: <A HREF="004314.html">Uploader file types
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4310">[ date ]</a>
+              <a href="thread.html#4310">[ thread ]</a>
+              <a href="subject.html#4310">[ subject ]</a>
+              <a href="author.html#4310">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

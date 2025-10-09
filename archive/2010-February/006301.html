@@ -1,0 +1,141 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Chromelessness in Engage 0.3
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Chromelessness%20in%20Engage%200.3&In-Reply-To=%3Cd113ee51002031029i7a93de52xf5b456eec1abed2f%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="006295.html">
+   <LINK REL="Next"  HREF="006305.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Chromelessness in Engage 0.3</H1>
+    <B>Sambhavi Chandrashekar</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Chromelessness%20in%20Engage%200.3&In-Reply-To=%3Cd113ee51002031029i7a93de52xf5b456eec1abed2f%40mail.gmail.com%3E"
+       TITLE="Chromelessness in Engage 0.3">sambhavic at gmail.com
+       </A><BR>
+    <I>Wed Feb  3 18:29:41 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="006295.html">Chromelessness in Engage 0.3
+</A></li>
+        <LI>Next message: <A HREF="006305.html">Chromelessness in Engage 0.3
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6301">[ date ]</a>
+              <a href="thread.html#6301">[ thread ]</a>
+              <a href="subject.html#6301">[ subject ]</a>
+              <a href="author.html#6301">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Colin,
+
+Thank you for your reply last evening. My main question was indeed about the
+chromelessness in Engage and how I was getting caught without being able to
+go back. I was starting new sessions of FE on the iPhone every time and
+wasn't sure if the earlier sessions actually ended or were still running
+somewhere and draining the battery. I was hesitant to spam the list about it
+because things are still under development. I did write about some other
+issues to the list.
+
+Thanks.
+
+Sam
+
+On Wed, Feb 3, 2010 at 11:20 AM, Colin Clark &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">colinbdclark at gmail.com</A>&gt; wrote:
+
+&gt;<i> Just as a follow up to this thread, I did indeed commit this fix to trunk a
+</I>&gt;<i> few days ago, and it's working nicely and chromelessly on the daily build
+</I>&gt;<i> instance of Engage 0.3.
+</I>&gt;<i>
+</I>&gt;<i> There's one caveat: we haven't yet implemented our own custom navigation
+</I>&gt;<i> bar and back button, so the only direction is forward for the next few days.
+</I>&gt;<i>
+</I>&gt;<i> Colin
+</I>&gt;<i>
+</I>&gt;<i> On 2010-02-01, at 4:30 PM, Colin Clark wrote:
+</I>&gt;<i>
+</I>&gt;<i> &gt; Hi Justin,
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; Wow, you're on to something here! Nice detective work!
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; On 2010-01-31, at 7:58 PM, Justin Obara wrote:
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> <A HREF="http://www.coldfusionjedi.com/index.cfm/2008/10/9/Two-iPhone-development-tips-and-jQuery-to-the-rescue">http://www.coldfusionjedi.com/index.cfm/2008/10/9/Two-iPhone-development-tips-and-jQuery-to-the-rescue</A>
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; The site mentioned above, talks a bit about these issues, but if you
+</I>&gt;<i> read on down into the comments, there may be some hacks to work around the
+</I>&gt;<i> problem for navigating between pages. Seems like some people have had
+</I>&gt;<i> success keeping the full screen webapp alive outside of safari if you use
+</I>&gt;<i> the link to have javascript change the window.location.href to the desired
+</I>&gt;<i> url.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; The comment on this blog does indeed mention how assigning to
+</I>&gt;<i> window.location won't cause Safari's chrome to appear. I tossed the
+</I>&gt;<i> following more unobtrusive code into the Home screen, and it worked!
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; jQuery(&quot;a:not([href^=#])&quot;).click(function (evt) {
+</I>&gt;<i> &gt;    window.location=$(this).attr(&quot;href&quot;);
+</I>&gt;<i> &gt;    evt.preventDefault();
+</I>&gt;<i> &gt; });
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; There are a couple of consequences to this. For starters, we're assuming
+</I>&gt;<i> that all links that start with # aren't going to cause a page transition.
+</I>&gt;<i> This is probably sensible, but not necessarily safe. I think it's reasonable
+</I>&gt;<i> for Engage 0.3, however.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; The only case this won't address is page transitions that occur as the
+</I>&gt;<i> result of a form submission. For now, we'll probably be fine. Perhaps the
+</I>&gt;<i> Jedi is correct and this won't be a problem anyway.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; We'll probably need to put this code into a JavaScript file that all our
+</I>&gt;<i> components use. Off the top of my head, it seems reasonable to bind it as a
+</I>&gt;<i> live() event so that it will work with all links, regardless of Renderer
+</I>&gt;<i> usage, etc.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; Thoughts, comments, or reasons why we shouldn't go ahead and do this for
+</I>&gt;<i> Engage 0.3?
+</I>&gt;<i>
+</I>&gt;<i> ---
+</I>&gt;<i> Colin Clark
+</I>&gt;<i> Technical Lead, Fluid Project
+</I>&gt;<i> <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20100203/d709806f/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20100203/d709806f/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="006295.html">Chromelessness in Engage 0.3
+</A></li>
+	<LI>Next message: <A HREF="006305.html">Chromelessness in Engage 0.3
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6301">[ date ]</a>
+              <a href="thread.html#6301">[ thread ]</a>
+              <a href="subject.html#6301">[ subject ]</a>
+              <a href="author.html#6301">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

@@ -1,0 +1,370 @@
+From obara.justin at gmail.com  Wed Aug  5 11:58:42 2020
+From: obara.justin at gmail.com (Justin Obara)
+Date: Wed, 5 Aug 2020 07:58:42 -0400
+Subject: Storytelling tool:  decoupling editing and viewing stories
+Message-ID: <7F9EEFE5-E7CE-4B4C-BAC3-05ED9B49F0D8@gmail.com>
+
+Hi Gregor and Dana,
+
+I was reading over the Branches <https://github.com/fluid-project/sjrk-story-telling/blob/master/docs/BRANCHES.md> doc for Storytelling this morning and also reflecting on the testing work that was needed following the 0.3.0 release last week. If I?m understanding things correctly, only the AIHEC <https://aihec.inclusivedesign.ca/> (currently in production use) and staging <https://staging-stories.floeproject.org/> sites allow for authoring stories. During the ?Storytelling Tool long-term technical road map discussion <https://docs.google.com/document/d/1Y7nXxUeCt9qcLQbjYoblzsrKLKpeLA2H6kFyu-EsIl4/edit#heading=h.wn80pjfkqwr2>? we spoke about the possibility of integrating with a SSG like 11ty <https://www.11ty.dev/>. I don?t think I fully grasped, and may still not, the distinction between the authoring of stories and viewing stories on the site. At the moment it appears that these are coupled together into a single system which can be set to enable story authoring/editing. In the case where editing is disabled there is still a server and database backing the browsing/viewing of stories.
+
+If our end goal is to decouple the authoring/editing from the story viewing/browsing, we should revisit this along with the login and authentication. It will probably depend on how things are actually implemented so I?ll just illustrate one possible scenario below. We should consider how we actually want this to work, what the benefits and tradeoffs are, and etc.
+
+Possibile scenario:
+
+The deployed story site is always a static site. When a story is authored/edited, the server triggers the site to redeploy at which point the static site is regenerated with the content stored in the database. When story authoring/editing is enabled, an instance of the storytelling tool is deployed alongside it. The storytelling tool being just an authoring interface which stores stories to the database. When login/authentication is provided, it will also provide a view into the users' stories for editing/deleting. When story authoring/editing is disabled we only deploy the static site; the storytelling tool does not need to be deployed. Additionally the backend database can be archived and disabled if the stories are intended for view only and are effectively archived.
+
+Points of configuration between the systems would include configuration for the SSG to enable/disable the link to the storytelling tool, linking from the storytelling tool to the published story on the static site, and styling for preview in the storytelling tool to match the output in the static site. 
+
+Please let me know what you think and if I?m misunderstanding anything.
+
+Thanks
+Justin
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20200805/c6b832e5/attachment.html>
+
+From obara.justin at gmail.com  Wed Aug  5 11:59:39 2020
+From: obara.justin at gmail.com (Justin Obara)
+Date: Wed, 5 Aug 2020 07:59:39 -0400
+Subject: Storytelling tool:  decoupling editing and viewing stories
+In-Reply-To: <7F9EEFE5-E7CE-4B4C-BAC3-05ED9B49F0D8@gmail.com>
+References: <7F9EEFE5-E7CE-4B4C-BAC3-05ED9B49F0D8@gmail.com>
+Message-ID: <B7A33854-5083-41F4-90DD-C874921160CA@gmail.com>
+
+Hi Gregor and Dana,
+
+Sorry, I had meant to CC you on the e-mail below.
+
+Thanks
+Justin
+
+> On Aug 5, 2020, at 7:58 AM, Justin Obara <obara.justin at gmail.com> wrote:
+> 
+> Hi Gregor and Dana,
+> 
+> I was reading over the Branches <https://github.com/fluid-project/sjrk-story-telling/blob/master/docs/BRANCHES.md> doc for Storytelling this morning and also reflecting on the testing work that was needed following the 0.3.0 release last week. If I?m understanding things correctly, only the AIHEC <https://aihec.inclusivedesign.ca/> (currently in production use) and staging <https://staging-stories.floeproject.org/> sites allow for authoring stories. During the ?Storytelling Tool long-term technical road map discussion <https://docs.google.com/document/d/1Y7nXxUeCt9qcLQbjYoblzsrKLKpeLA2H6kFyu-EsIl4/edit#heading=h.wn80pjfkqwr2>? we spoke about the possibility of integrating with a SSG like 11ty <https://www.11ty.dev/>. I don?t think I fully grasped, and may still not, the distinction between the authoring of stories and viewing stories on the site. At the moment it appears that these are coupled together into a single system which can be set to enable story authoring/editing. In the case where editing is disabled there is still a server and database backing the browsing/viewing of stories.
+> 
+> If our end goal is to decouple the authoring/editing from the story viewing/browsing, we should revisit this along with the login and authentication. It will probably depend on how things are actually implemented so I?ll just illustrate one possible scenario below. We should consider how we actually want this to work, what the benefits and tradeoffs are, and etc.
+> 
+> Possibile scenario:
+> 
+> The deployed story site is always a static site. When a story is authored/edited, the server triggers the site to redeploy at which point the static site is regenerated with the content stored in the database. When story authoring/editing is enabled, an instance of the storytelling tool is deployed alongside it. The storytelling tool being just an authoring interface which stores stories to the database. When login/authentication is provided, it will also provide a view into the users' stories for editing/deleting. When story authoring/editing is disabled we only deploy the static site; the storytelling tool does not need to be deployed. Additionally the backend database can be archived and disabled if the stories are intended for view only and are effectively archived.
+> 
+> Points of configuration between the systems would include configuration for the SSG to enable/disable the link to the storytelling tool, linking from the storytelling tool to the published story on the static site, and styling for preview in the storytelling tool to match the output in the static site. 
+> 
+> Please let me know what you think and if I?m misunderstanding anything.
+> 
+> Thanks
+> Justin
+> 
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20200805/1717a75c/attachment.html>
+
+From cli at ocadu.ca  Wed Aug  5 17:34:25 2020
+From: cli at ocadu.ca (Cindy Li)
+Date: Wed, 5 Aug 2020 17:34:25 +0000
+Subject: Storytelling tool:  decoupling editing and viewing stories
+In-Reply-To: <7F9EEFE5-E7CE-4B4C-BAC3-05ED9B49F0D8@gmail.com>
+References: <7F9EEFE5-E7CE-4B4C-BAC3-05ED9B49F0D8@gmail.com>
+Message-ID: <68DA6D71-76C8-4F02-A443-A93E5FB679B5@ocadu.ca>
+
+Hi Justin,
+
+I think using static websites for archived storytelling websites is a great idea.
+
+However, for the site that editing can be enabled, since each save to the database will trigger a re-deploy of the static site, we might like to understand and clarify some questions before making a decision:
+
+1. The usage of the editing tool: how are stories created? Are they usually created in workshops with a number of people editing/creating stories simultaneously, or the usage is spread over time?
+2. How fast the static viewing part can be deployed?
+3. Would swamped saves to the database mess up the deploy of the static part?
+
+Moreover, with the implementation of server side auto save <https://issues.fluidproject.org/browse/SJRK-289> for uploaded medias/files, creating/editing a story could lead to multiple saves to the database rather than at the publish step.
+
+Cindy
+
+> On Aug 5, 2020, at 7:58 AM, Justin Obara <obara.justin at gmail.com> wrote:
+> 
+> Hi Gregor and Dana,
+> 
+> I was reading over the Branches <https://github.com/fluid-project/sjrk-story-telling/blob/master/docs/BRANCHES.md> doc for Storytelling this morning and also reflecting on the testing work that was needed following the 0.3.0 release last week. If I?m understanding things correctly, only the AIHEC <https://aihec.inclusivedesign.ca/> (currently in production use) and staging <https://staging-stories.floeproject.org/> sites allow for authoring stories. During the ?Storytelling Tool long-term technical road map discussion <https://docs.google.com/document/d/1Y7nXxUeCt9qcLQbjYoblzsrKLKpeLA2H6kFyu-EsIl4/edit#heading=h.wn80pjfkqwr2>? we spoke about the possibility of integrating with a SSG like 11ty <https://www.11ty.dev/>. I don?t think I fully grasped, and may still not, the distinction between the authoring of stories and viewing stories on the site. At the moment it appears that these are coupled together into a single system which can be set to enable story authoring/editing. In the case where editing is disabled there is still a server and database backing the browsing/viewing of stories.
+> 
+> If our end goal is to decouple the authoring/editing from the story viewing/browsing, we should revisit this along with the login and authentication. It will probably depend on how things are actually implemented so I?ll just illustrate one possible scenario below. We should consider how we actually want this to work, what the benefits and tradeoffs are, and etc.
+> 
+> Possibile scenario:
+> 
+> The deployed story site is always a static site. When a story is authored/edited, the server triggers the site to redeploy at which point the static site is regenerated with the content stored in the database. When story authoring/editing is enabled, an instance of the storytelling tool is deployed alongside it. The storytelling tool being just an authoring interface which stores stories to the database. When login/authentication is provided, it will also provide a view into the users' stories for editing/deleting. When story authoring/editing is disabled we only deploy the static site; the storytelling tool does not need to be deployed. Additionally the backend database can be archived and disabled if the stories are intended for view only and are effectively archived.
+> 
+> Points of configuration between the systems would include configuration for the SSG to enable/disable the link to the storytelling tool, linking from the storytelling tool to the published story on the static site, and styling for preview in the storytelling tool to match the output in the static site. 
+> 
+> Please let me know what you think and if I?m misunderstanding anything.
+> 
+> Thanks
+> Justin
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20200805/c6f33946/attachment.html>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: smime.p7s
+Type: application/pkcs7-signature
+Size: 1487 bytes
+Desc: not available
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20200805/c6f33946/attachment.p7s>
+
+From obara.justin at gmail.com  Wed Aug  5 19:25:32 2020
+From: obara.justin at gmail.com (Justin Obara)
+Date: Wed, 5 Aug 2020 15:25:32 -0400
+Subject: Storytelling tool:  decoupling editing and viewing stories
+In-Reply-To: <68DA6D71-76C8-4F02-A443-A93E5FB679B5@ocadu.ca>
+References: <7F9EEFE5-E7CE-4B4C-BAC3-05ED9B49F0D8@gmail.com>
+ <68DA6D71-76C8-4F02-A443-A93E5FB679B5@ocadu.ca>
+Message-ID: <875AAF81-AD41-41D4-91A2-2E6A4C50673C@gmail.com>
+
+Hi Cindy,
+
+Thanks for your feedback on this, and you definitely raise some good points. 
+
+I wasn?t aware that auto save was happening on the server. I had thought it would be in the user?s local storage. In that case though, I think it would only be published changes that triggered the redeploy. 
+
+Regarding the redeploy, I wonder if we can update the deployed site with only the changes, so that the entire site doesn?t have to be rebuilt. However, we should be able to debounce the site redeploy, so that multiple incoming changes will be packaged together. In general, we?ll probably want some mechanism for telling the storytelling tool that the publishing has actually completed and that the story is available to view. Not sure how difficult all that will be.
+
+We could also look at ways of having editable sites be dynamic and readonly sites be static. However, it might be harder to maintain like that. I?m not sure.
+
+Cindy, could you explain a bit about the workflow for the WeCount site? That might give us some more ideas about how a potential setup might look and also some issues we may run into.
+
+Thanks
+Justin
+
+> On Aug 5, 2020, at 1:34 PM, Cindy Li <cli at ocadu.ca> wrote:
+> 
+> Hi Justin,
+> 
+> I think using static websites for archived storytelling websites is a great idea.
+> 
+> However, for the site that editing can be enabled, since each save to the database will trigger a re-deploy of the static site, we might like to understand and clarify some questions before making a decision:
+> 
+> 1. The usage of the editing tool: how are stories created? Are they usually created in workshops with a number of people editing/creating stories simultaneously, or the usage is spread over time?
+> 2. How fast the static viewing part can be deployed?
+> 3. Would swamped saves to the database mess up the deploy of the static part?
+> 
+> Moreover, with the implementation of server side auto save <https://issues.fluidproject.org/browse/SJRK-289> for uploaded medias/files, creating/editing a story could lead to multiple saves to the database rather than at the publish step.
+> 
+> Cindy
+> 
+>> On Aug 5, 2020, at 7:58 AM, Justin Obara <obara.justin at gmail.com <mailto:obara.justin at gmail.com>> wrote:
+>> 
+>> Hi Gregor and Dana,
+>> 
+>> I was reading over the Branches <https://github.com/fluid-project/sjrk-story-telling/blob/master/docs/BRANCHES.md> doc for Storytelling this morning and also reflecting on the testing work that was needed following the 0.3.0 release last week. If I?m understanding things correctly, only the AIHEC <https://aihec.inclusivedesign.ca/> (currently in production use) and staging <https://staging-stories.floeproject.org/> sites allow for authoring stories. During the ?Storytelling Tool long-term technical road map discussion <https://docs.google.com/document/d/1Y7nXxUeCt9qcLQbjYoblzsrKLKpeLA2H6kFyu-EsIl4/edit#heading=h.wn80pjfkqwr2>? we spoke about the possibility of integrating with a SSG like 11ty <https://www.11ty.dev/>. I don?t think I fully grasped, and may still not, the distinction between the authoring of stories and viewing stories on the site. At the moment it appears that these are coupled together into a single system which can be set to enable story authoring/editing. In the case where editing is disabled there is still a server and database backing the browsing/viewing of stories.
+>> 
+>> If our end goal is to decouple the authoring/editing from the story viewing/browsing, we should revisit this along with the login and authentication. It will probably depend on how things are actually implemented so I?ll just illustrate one possible scenario below. We should consider how we actually want this to work, what the benefits and tradeoffs are, and etc.
+>> 
+>> Possibile scenario:
+>> 
+>> The deployed story site is always a static site. When a story is authored/edited, the server triggers the site to redeploy at which point the static site is regenerated with the content stored in the database. When story authoring/editing is enabled, an instance of the storytelling tool is deployed alongside it. The storytelling tool being just an authoring interface which stores stories to the database. When login/authentication is provided, it will also provide a view into the users' stories for editing/deleting. When story authoring/editing is disabled we only deploy the static site; the storytelling tool does not need to be deployed. Additionally the backend database can be archived and disabled if the stories are intended for view only and are effectively archived.
+>> 
+>> Points of configuration between the systems would include configuration for the SSG to enable/disable the link to the storytelling tool, linking from the storytelling tool to the published story on the static site, and styling for preview in the storytelling tool to match the output in the static site. 
+>> 
+>> Please let me know what you think and if I?m misunderstanding anything.
+>> 
+>> Thanks
+>> Justin
+>> 
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+>> To unsubscribe, change settings or access archives,
+>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20200805/bb867e45/attachment.html>
+
+From cli at ocadu.ca  Thu Aug  6 14:11:47 2020
+From: cli at ocadu.ca (Cindy Li)
+Date: Thu, 6 Aug 2020 14:11:47 +0000
+Subject: Storytelling tool:  decoupling editing and viewing stories
+In-Reply-To: <875AAF81-AD41-41D4-91A2-2E6A4C50673C@gmail.com>
+References: <7F9EEFE5-E7CE-4B4C-BAC3-05ED9B49F0D8@gmail.com>
+ <68DA6D71-76C8-4F02-A443-A93E5FB679B5@ocadu.ca>
+ <875AAF81-AD41-41D4-91A2-2E6A4C50673C@gmail.com>
+Message-ID: <2F56F53F-B7D9-4C8E-B26F-3A06AEB8C879@ocadu.ca>
+
+Hi Justin,
+
+> I think it would only be published changes that triggered the redeploy. 
+
+I agree the redeploy should only be triggered by publish clicks.
+
+> Regarding the redeploy, I wonder if we can update the deployed site with only the changes, so that the entire site doesn?t have to be rebuilt.
+
+Using incremental builds is a good idea. WeCount site uses Eleventy to build the static site, which doesn?t support incremental builds for now but it does have an open in-progress project? <https://github.com/orgs/11ty/projects/3>for it. There might be other static site generators that already support incremental builds.
+
+In terms of the workflow for the WeCount site, WeCount has 2 backend APIs serving data: one is the WordPress site where WeCount team members create news, views and some site pages; the other is Airtable that serves WeCount workshop information, user comments for workshops, AI resources and tools data.
+
+For the WordPress backend, any save to pages and posts will trigger the WeCount static site to redeploy.
+
+For the Airtable backend, the work to support it is in progress. The plan is, adding new records to the ?Workshops? table, or marking user comments, AI resources and tools data as ?reviewed? will trigger the static site to redeploy.
+
+People who manage these backend data are WeCount team members, not the public, so there?s a smaller chance to have large swamped updates at one shot. From my experience, the time taken from updating a wordPress backend page to this change being reflected on the static site needs a couple of minutes. When Eleventy supports incremental builds, hopefully this time would be much shorter.
+
+As story telling tool is an authoring tool facing the public, the user experience is more important comparing to the WeCount site. Understanding:
+
+1. The time taken between a user clicking the publish button until the user can view the published story on the browse page;
+2. How will this lagging impact the user experience;
+
+are important.
+
+Thanks.
+
+Cindy
+
+> On Aug 5, 2020, at 3:25 PM, Justin Obara <obara.justin at gmail.com> wrote:
+> 
+> Hi Cindy,
+> 
+> Thanks for your feedback on this, and you definitely raise some good points. 
+> 
+> I wasn?t aware that auto save was happening on the server. I had thought it would be in the user?s local storage. In that case though, I think it would only be published changes that triggered the redeploy. 
+> 
+> Regarding the redeploy, I wonder if we can update the deployed site with only the changes, so that the entire site doesn?t have to be rebuilt. However, we should be able to debounce the site redeploy, so that multiple incoming changes will be packaged together. In general, we?ll probably want some mechanism for telling the storytelling tool that the publishing has actually completed and that the story is available to view. Not sure how difficult all that will be.
+> 
+> We could also look at ways of having editable sites be dynamic and readonly sites be static. However, it might be harder to maintain like that. I?m not sure.
+> 
+> Cindy, could you explain a bit about the workflow for the WeCount site? That might give us some more ideas about how a potential setup might look and also some issues we may run into.
+> 
+> Thanks
+> Justin
+> 
+>> On Aug 5, 2020, at 1:34 PM, Cindy Li <cli at ocadu.ca <mailto:cli at ocadu.ca>> wrote:
+>> 
+>> Hi Justin,
+>> 
+>> I think using static websites for archived storytelling websites is a great idea.
+>> 
+>> However, for the site that editing can be enabled, since each save to the database will trigger a re-deploy of the static site, we might like to understand and clarify some questions before making a decision:
+>> 
+>> 1. The usage of the editing tool: how are stories created? Are they usually created in workshops with a number of people editing/creating stories simultaneously, or the usage is spread over time?
+>> 2. How fast the static viewing part can be deployed?
+>> 3. Would swamped saves to the database mess up the deploy of the static part?
+>> 
+>> Moreover, with the implementation of server side auto save <https://issues.fluidproject.org/browse/SJRK-289> for uploaded medias/files, creating/editing a story could lead to multiple saves to the database rather than at the publish step.
+>> 
+>> Cindy
+>> 
+>>> On Aug 5, 2020, at 7:58 AM, Justin Obara <obara.justin at gmail.com <mailto:obara.justin at gmail.com>> wrote:
+>>> 
+>>> Hi Gregor and Dana,
+>>> 
+>>> I was reading over the Branches <https://github.com/fluid-project/sjrk-story-telling/blob/master/docs/BRANCHES.md> doc for Storytelling this morning and also reflecting on the testing work that was needed following the 0.3.0 release last week. If I?m understanding things correctly, only the AIHEC <https://aihec.inclusivedesign.ca/> (currently in production use) and staging <https://staging-stories.floeproject.org/> sites allow for authoring stories. During the ?Storytelling Tool long-term technical road map discussion <https://docs.google.com/document/d/1Y7nXxUeCt9qcLQbjYoblzsrKLKpeLA2H6kFyu-EsIl4/edit#heading=h.wn80pjfkqwr2>? we spoke about the possibility of integrating with a SSG like 11ty <https://www.11ty.dev/>. I don?t think I fully grasped, and may still not, the distinction between the authoring of stories and viewing stories on the site. At the moment it appears that these are coupled together into a single system which can be set to enable story authoring/editing. In the case where editing is disabled there is still a server and database backing the browsing/viewing of stories.
+>>> 
+>>> If our end goal is to decouple the authoring/editing from the story viewing/browsing, we should revisit this along with the login and authentication. It will probably depend on how things are actually implemented so I?ll just illustrate one possible scenario below. We should consider how we actually want this to work, what the benefits and tradeoffs are, and etc.
+>>> 
+>>> Possibile scenario:
+>>> 
+>>> The deployed story site is always a static site. When a story is authored/edited, the server triggers the site to redeploy at which point the static site is regenerated with the content stored in the database. When story authoring/editing is enabled, an instance of the storytelling tool is deployed alongside it. The storytelling tool being just an authoring interface which stores stories to the database. When login/authentication is provided, it will also provide a view into the users' stories for editing/deleting. When story authoring/editing is disabled we only deploy the static site; the storytelling tool does not need to be deployed. Additionally the backend database can be archived and disabled if the stories are intended for view only and are effectively archived.
+>>> 
+>>> Points of configuration between the systems would include configuration for the SSG to enable/disable the link to the storytelling tool, linking from the storytelling tool to the published story on the static site, and styling for preview in the storytelling tool to match the output in the static site. 
+>>> 
+>>> Please let me know what you think and if I?m misunderstanding anything.
+>>> 
+>>> Thanks
+>>> Justin
+>>> 
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca <mailto:fluid-work at lists.idrc.ocad.ca>
+>>> To unsubscribe, change settings or access archives,
+>>> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+> 
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20200806/744fa7c7/attachment.html>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: smime.p7s
+Type: application/pkcs7-signature
+Size: 1487 bytes
+Desc: not available
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20200806/744fa7c7/attachment.p7s>
+
+From jhung at ocadu.ca  Mon Aug 10 13:35:12 2020
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Mon, 10 Aug 2020 13:35:12 +0000
+Subject: Community Design Crit for Aug. 11: Web navigation with gamepad (a
+ Google Summer of Code project)
+Message-ID: <YTBPR01MB23978872E507C8190B867BB3D4440@YTBPR01MB2397.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+There will be a Community Design Crit on Tuesday August 11, at a special time of 10am EDT / 7:30pm IST.
+
+Topic
+
+Google Summer of Code student Divyanshu will be presenting his work on the gamepad navigator, a Chrome extension that enables browser navigation using any controller compatible with the HTML5 gamepad API.  He will demonstrate the feature set to date, including the ability to configure your own control schemes.  Although any feedback is welcome, the project is interested in:
+
+  1.  Getting feedback on the UI of the configuration panel.
+  2.  Having others who are working with Chrome extensions see what he's done and talk about a few key technical challenges.
+We encourage you to check out the project repository and try the extension if you are interested: https://github.com/fluid-lab/gamepad-navigator
+
+Meeting Details
+
+Date: Tuesday August 11, 2020
+Time: 10am to 11am EDT / 7:30pm to 8:30pm IST
+Zoom Meeting URL: https://ocadu.zoom.us/j/727986784
+
+---
+Jonathan Hung, Inclusive Design Collaborator / Researcher
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20200810/dc217ff4/attachment.html>
+
+From jhung at ocadu.ca  Mon Aug 17 15:30:19 2020
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Mon, 17 Aug 2020 15:30:19 +0000
+Subject: Community Design Crit for Aug 18 - IDRC Website project / tool page
+Message-ID: <YTBPR01MB374128A3829AB65FB343CB03D45F0@YTBPR01MB3741.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+There will be a Community Design Crit on Tuesday August 18, 2pm to 3pm EDT.
+
+Topic: IDRC Website - Individual project/tool page
+
+For this crit we'll be doing some co-designing through a sketching activity on what an individual project or tool page may look like (ex. The Platform Co-op project page, or the UI Options tool page).
+To prepare in advance, please create a Figma account (http://www.figma.com<http://www.figma.com/>) and familiarize yourself with how to draw basic shapes and text (tutorial: https://www.youtube.com/watch?v=DSrbwCrEIII).
+
+Meeting Details
+
+Date: Tuesday August 11, 2020
+Time: 2pm to 3pm EDT
+Zoom Meeting URL: https://ocadu.zoom.us/j/727986784
+
+Other Information
+
+For more information about Inclusive Design Critiques and Workshops including schedule, please visit this wiki page<https://wiki.fluidproject.org/display/fluid/Community+workshops+and+design+crits>.
+Contributions at Community Design Crits are licensed under Creative Commons Attribution 4.0 International License<http://creativecommons.org/licenses/by/4.0/> and follow the Fluid and Inclusive Design Community Code of Conduct<https://wiki.fluidproject.org/display/fluid/Inclusion+in+the+Fluid+Community>.
+
+---
+Jonathan Hung, Inclusive Design Collaborator / Researcher
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20200817/7c153397/attachment.html>
+

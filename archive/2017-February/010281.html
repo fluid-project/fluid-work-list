@@ -1,0 +1,184 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Meeting to discuss deploying versioned Infusion Docs
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Meeting%20to%20discuss%20deploying%20versioned%20Infusion%20Docs&In-Reply-To=%3CCAG0oyY%2BkVzVwFzioVyN-VbDhRWfM61Sak4M1Buczuu0p0VdyAw%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010276.html">
+   <LINK REL="Next"  HREF="010267.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Meeting to discuss deploying versioned Infusion Docs</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Meeting%20to%20discuss%20deploying%20versioned%20Infusion%20Docs&In-Reply-To=%3CCAG0oyY%2BkVzVwFzioVyN-VbDhRWfM61Sak4M1Buczuu0p0VdyAw%40mail.gmail.com%3E"
+       TITLE="Meeting to discuss deploying versioned Infusion Docs">obara.justin at gmail.com
+       </A><BR>
+    <I>Thu Feb  9 16:02:39 UTC 2017</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010276.html">Meeting to discuss deploying versioned Infusion Docs
+</A></li>
+        <LI>Next message: <A HREF="010267.html">fluid-lab GitHub organization
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10281">[ date ]</a>
+              <a href="thread.html#10281">[ thread ]</a>
+              <a href="subject.html#10281">[ subject ]</a>
+              <a href="author.html#10281">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hey everyone,
+
+We&#8217;ve captured the meeting notes in gpii-pad
+&lt;<A HREF="https://pad.gpii.net/p/infusion-docs-2017-02-09-wwf4ndx">https://pad.gpii.net/p/infusion-docs-2017-02-09-wwf4ndx</A>&gt;, but I&#8217;ve copied
+them below as well.
+
+Thanks
+Justin
+
+
+Meeting 2017/02/09 to discuss deploying versioned documentation for Infusion
+
+Present: Alan, Antranig, Dana, Giovanni, Jonathan, Joseph, Justin, Simon,
+Tony
+
+We have decided to move away from our implementation based on docpad
+plugins and github pages.
+We will instead run some kind of CI task which automatically monitors all
+branches and tags in the infusion-docs repository, and runs the docpad task
+WITHIN each branch to generate one directory per branch/tag
+We don't particularly trust either docpad or Jenkins plugins - the initial
+implementation should just use a basic technology such as shell
+scripts/Python/Grunt etc.
+
+WHAT WE WANT
+    - deploy documentation for all branches and tags
+    - low friction, probably simple enough to roll our own with Grunt or
+shell script rather than using plugins
+    - initially, a very simple index page like the following:
+<A HREF="https://nodejs.org/docs/">https://nodejs.org/docs/</A>
+    - in time, a properly styled (and UIO-enabled) landing page like the
+following: <A HREF="https://nodejs.org/en/docs/">https://nodejs.org/en/docs/</A>
+    - the Python docs are an example with a menu to select between versions
+using a drop-down: <A HREF="https://docs.python.org/3/">https://docs.python.org/3/</A>
+
+CURRENT URL: <A HREF="http://docs.fluidproject.org/infusion/development/">http://docs.fluidproject.org/infusion/development/</A>
+
+DESIRED URL STATE:
+<A HREF="http://docs.fluidproject.org/infusion/development">http://docs.fluidproject.org/infusion/development</A>
+<A HREF="http://docs.fluidproject.org/infusion/v.2.0.0">http://docs.fluidproject.org/infusion/v.2.0.0</A> &lt;-- many of these older tags
+are misnamed. We should retag using a standard scheme where the tag name is
+simply the &quot;version&quot; field from package.json of the corresponding version
+of Infusion
+<A HREF="http://docs.fluidproject.org/infusion/v.1.5.0">http://docs.fluidproject.org/infusion/v.1.5.0</A>
+
+SAMPLE STRUCTURE
+- /development - master
+- /v2.0.0 - from v2.0.0 tag
+- /v1.5.0 - from v1.5.0 tag
+
+Noone particularly has time to work on this. Gio says if someone can work
+on the build scripts, he will find it easy to implement the CI for this
+ALAN will spike something that generates a build for each branch and tag
+- 1) MAKE JSON FILE OF BRANCHES AND TAGS
+- 2) FEED TO A THING
+- 3) MAKE A DIRECTORY STRUCTURE
+- 4) PUT STUFF IN THAT DIRECTORY STRUCTURE
+- 5) ?!?!??
+- 6) PROFIT
+ADTKINS will write a &quot;version picker&quot; - &quot;2nd nail in the coffin&quot;
+A &quot;spike quality solution&quot; will be fine
+My spikes have tests (at least the good ones do).
+
+On February 7, 2017 at 7:23:48 AM, Justin Obara (<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">obara.justin at gmail.com</A>)
+wrote:
+
+Thanks Tony,
+
+Yes, that&#8217;s correct.
+
+Thanks
+Justin
+
+
+On February 7, 2017 at 4:34:31 AM, Tony Atkins (<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">tony at raisingthefloor.org</A>)
+wrote:
+
+Thanks, Justin.
+
+Just to be clear, it's *this Thursday* at 10-11 ET.
+
+Cheers,
+
+
+Tony
+
+On Mon, Feb 6, 2017 at 8:45 PM, Justin Obara &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">obara.justin at gmail.com</A>&gt; wrote:
+
+&gt;<i> The meeting is scheduled for 10 - 11am ET. We can sync up in the
+</I>&gt;<i> fluid-work channel before hand and meet in one of our vidyo rooms.
+</I>&gt;<i>
+</I>&gt;<i> Thanks
+</I>&gt;<i> Justin
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> On February 3, 2017 at 7:32:49 AM, Justin Obara (<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">obara.justin at gmail.com</A>)
+</I>&gt;<i> wrote:
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> Hello everyone,
+</I>&gt;<i>
+</I>&gt;<i> Now that Infusion 2.0 has been officially announced, we should discuss how
+</I>&gt;<i> and where we will deploy multiple versions of the Infusion Documentation.
+</I>&gt;<i> Currently we only deploy the development docs
+</I>&gt;<i> &lt;<A HREF="http://docs.fluidproject.org/infusion/development/">http://docs.fluidproject.org/infusion/development/</A>&gt;  but would like to
+</I>&gt;<i> deploy documentation for stable releases as well.
+</I>&gt;<i>
+</I>&gt;<i> I&#8217;ve created a Doodle Poll &lt;<A HREF="http://doodle.com/poll/dm4rmrv6we3die2u">http://doodle.com/poll/dm4rmrv6we3die2u</A>&gt; to
+</I>&gt;<i> arrange for the meeting. Please fill out the times you are available to
+</I>&gt;<i> join. It should be adjusted to your local time zone.
+</I>&gt;<i>
+</I>&gt;<i> Thanks
+</I>&gt;<i> Justin
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170209/19c78b39/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170209/19c78b39/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010276.html">Meeting to discuss deploying versioned Infusion Docs
+</A></li>
+	<LI>Next message: <A HREF="010267.html">fluid-lab GitHub organization
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10281">[ date ]</a>
+              <a href="thread.html#10281">[ thread ]</a>
+              <a href="subject.html#10281">[ subject ]</a>
+              <a href="author.html#10281">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

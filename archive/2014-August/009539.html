@@ -1,0 +1,133 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Experiences with Pandoc
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Experiences%20with%20Pandoc&In-Reply-To=%3C0B1EB1C972BCB740B522ACBCD5F48DEB0187045F37%40ocadmail-maildb.ocad.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009538.html">
+   <LINK REL="Next"  HREF="009541.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Experiences with Pandoc</H1>
+    <B>Richards, Jan</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Experiences%20with%20Pandoc&In-Reply-To=%3C0B1EB1C972BCB740B522ACBCD5F48DEB0187045F37%40ocadmail-maildb.ocad.ca%3E"
+       TITLE="Experiences with Pandoc">jrichards at ocadu.ca
+       </A><BR>
+    <I>Fri Aug 22 16:50:44 EDT 2014</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009538.html">Experiences with Pandoc
+</A></li>
+        <LI>Next message: <A HREF="009541.html">Experiences with Pandoc
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9539">[ date ]</a>
+              <a href="thread.html#9539">[ thread ]</a>
+              <a href="subject.html#9539">[ subject ]</a>
+              <a href="author.html#9539">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Since Pandoc's raison d'etre is to &quot;convert files from one markup format into another&quot; (<A HREF="http://johnmacfarlane.net/pandoc/">http://johnmacfarlane.net/pandoc/</A>), it's a major problem that it strips accessibility related content! I assume this means that the internal go-between format it uses (since I can't imagine there are 1-to-1 conversion paths for every format combination) doesn't have sufficient accessibility richness. 
+
+As an editor on ATAG 2.0, I note that this kind of loss of accessibility information is something that ATAG 2.0 tries to prevent (<A HREF="http://www.w3.org/TR/ATAG20/#gl_b12">http://www.w3.org/TR/ATAG20/#gl_b12</A>).
+
+Cheers,
+Jan
+
+
+
+(MR) JAN RICHARDS
+PROJECT MANAGER
+INCLUSIVE DESIGN RESEARCH CENTRE (IDRC)
+OCAD UNIVERSITY
+
+T 416 977 6000 x3957
+F 416 977 9844
+E <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jrichards at ocadu.ca</A>
+
+________________________________________
+From: <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work-bounces at fluidproject.org</A> [<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work-bounces at fluidproject.org</A>] on behalf of Cheetham, Anastasia [<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">acheetham at ocadu.ca</A>]
+Sent: August-22-14 2:19 PM
+To: Fluid Work
+Subject: Experiences with Pandoc
+
+Jon and I have been working with Pandoc (<A HREF="http://johnmacfarlane.net/Pandoc/">http://johnmacfarlane.net/Pandoc/</A>) to produce our EPUB 3 exemplar resource.
+
+Pandoc is a great conversion tool, and it has been helpful in the EPUB work, since it
+1) creates the navigation XML file,
+2) creates the manifest XML file,
+3) creates the metadata, and
+4) packages it all up.
+
+But Pandoc has some limitations, and I&#8217;m beginning to wonder if we&#8217;ve run up against those limitations hard enough to want to stop using it.
+
+Two of the EPUB 3 features we wish to use are a) media overlays and b) enhanced TTS support. Both of these require specific mark-up to be present in the HTML. Unfortunately, Pandoc strips much of this markup (and moves some of it!) as part of its conversion process. (Pandoc also strips aria attributes off block-level elements.)
+
+(We raised these issues with the Pandoc developers (<A HREF="https://github.com/jgm/pandoc/issues/1555">https://github.com/jgm/pandoc/issues/1555</A>). They did investigate and ponder, but their basic conclusion was &quot;If you already have your input in HTML, pandoc may not be the best approach.&#8221;)
+
+In addition to modifying the HTML in ways that cause problems, Pandoc cannot include in its output the extra SMIL and audio files required for media overlays.
+
+To work around these problems, we&#8217;ve tried a process that is roughly as follows:
+- use Pandoc to create the archive using the HTML;
+- unzip the archive to get access to the content;
+- restore the HTML to its un-molested form;
+- add the SMIL files, audio files and lexicons to the archive;
+- edit the manifest to add references to the SMIL files, audio files and lexicons;
+- re-insert the manifest and the HTML back into the archive.
+
+Further complication is added by the fact that Pandoc creates its own file/folder hierarchy within the archive and changes file names, so
+- authoring the SMIL file, which will be inserted into the archive, requires knowledge of the final file locations in the archive (which is currently not what we&#8217;ve got in our project), and
+- restoring the &#8220;original&#8221; HTML can also require adjusting paths in the markup.
+
+These latter problems would be alleviated if we modified our github repository structure to better mirror the hierarchy that Pandoc produces.
+
+But:
+I&#8217;m beginning to think our workflow would be smoother and easier if we stopped using Pandoc and simply constructed the archive ourselves. This would require manual editing of the navigation, manifest and metadata, but we could start with what Pandoc has already generated &#8211; and we&#8217;re already modifying the manifest, anyway. And there is plenty of documentation on how to structure an EPUB 3 archive, as well as freely available validators.
+
+
+Does anyone have any thoughts on this?
+
+
+--
+Anastasia Cheetham     Inclusive Design Research Centre
+<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">acheetham at ocadu.ca</A>           Inclusive Design Institute
+                                        OCAD University
+
+_______________________________________________________
+fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+To unsubscribe, change settings or access archives,
+see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</PRE>
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009538.html">Experiences with Pandoc
+</A></li>
+	<LI>Next message: <A HREF="009541.html">Experiences with Pandoc
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9539">[ date ]</a>
+              <a href="thread.html#9539">[ thread ]</a>
+              <a href="subject.html#9539">[ subject ]</a>
+              <a href="author.html#9539">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

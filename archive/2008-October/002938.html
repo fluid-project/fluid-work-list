@@ -1,0 +1,187 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> RASCAL Data Streaming Backend -- Which Technology to use?
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20RASCAL%20Data%20Streaming%20Backend%20--%20Which%20Technology%20to%20use%3F&In-Reply-To=%3C5249BE80-1C65-4C50-93EF-C12E86CBDAF7%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002937.html">
+   <LINK REL="Next"  HREF="002908.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>RASCAL Data Streaming Backend -- Which Technology to use?</H1>
+    <B>David Makalsky</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20RASCAL%20Data%20Streaming%20Backend%20--%20Which%20Technology%20to%20use%3F&In-Reply-To=%3C5249BE80-1C65-4C50-93EF-C12E86CBDAF7%40gmail.com%3E"
+       TITLE="RASCAL Data Streaming Backend -- Which Technology to use?">dmakalsky at gmail.com
+       </A><BR>
+    <I>Tue Oct  7 15:41:12 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002937.html">RASCAL Data Streaming Backend -- Which Technology to use?
+</A></li>
+        <LI>Next message: <A HREF="002908.html">Pain point sticky-note photos from 2007 summit
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2938">[ date ]</a>
+              <a href="thread.html#2938">[ thread ]</a>
+              <a href="subject.html#2938">[ subject ]</a>
+              <a href="author.html#2938">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Thank you Peter, Colin and Herb.  Streaming via https is doable, and I  
+can implement it as well.  This will of course require an additional  
+configuration of ssl on the deployed server.
+
+We must however remember that once an SSL session is started, we have  
+to stay authenticated to the same physical server, so session affinity  
+is an issue.  I will work through some of the details and draft a  
+design proposal for how this will work.
+
+Again, thanks everyone for your feedback and input.
+
+Regards,
+
+David Makalsky
+
+
+
+On 7-Oct-08, at 11:17 AM, Herb Wideman wrote:
+
+&gt;<i> Hi David,
+</I>&gt;<i>
+</I>&gt;<i> I'd like to echo Peter's call for the use of a secure communications
+</I>&gt;<i> protocol. From the research perspective, data security is critical as
+</I>&gt;<i> our research consent agreements with subjects as well as our ethics
+</I>&gt;<i> review submissions to the university and/or school boards typically
+</I>&gt;<i> include clauses stating that any data gathered will be kept  
+</I>&gt;<i> confidential
+</I>&gt;<i> by the research team, with an exception only being made for external
+</I>&gt;<i> publication when this is done in such a way as to ensure subject  
+</I>&gt;<i> anonymity.
+</I>&gt;<i>
+</I>&gt;<i> Herb
+</I>&gt;<i>
+</I>&gt;<i> Message: 3
+</I>&gt;<i> Date: Mon, 6 Oct 2008 18:08:10 -0400
+</I>&gt;<i> From: Peter Rowley &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">prowley at yorku.ca</A>&gt;
+</I>&gt;<i> Subject: Re: RASCAL Data Streaming Backend -- Which Technology to use?
+</I>&gt;<i> To: David Makalsky &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">dmakalsky at gmail.com</A>&gt;
+</I>&gt;<i> Cc: Fluid Mailing List &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>&gt;
+</I>&gt;<i> Message-ID:
+</I>&gt;<i> 	&lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">OFB2B98947.23F82F6E-ON852574DA.0076296B-852574DA.00799877 at yorku.ca</A>&gt;
+</I>&gt;<i> Content-Type: text/plain; charset=&quot;us-ascii&quot;
+</I>&gt;<i>
+</I>&gt;<i> Hi David and everyone,
+</I>&gt;<i>
+</I>&gt;<i> Following David's suggestion, I've converted an e-mail I sent to him  
+</I>&gt;<i> into
+</I>&gt;<i> one for fluid-work, so everyone can get in on the discussion.
+</I>&gt;<i>
+</I>&gt;<i> Based on some discussions within CNS at York, I'd suggest looking more
+</I>&gt;<i> closely at using HTTPS, i.e. HTTP over SSL.  HTTPS...
+</I>&gt;<i>
+</I>&gt;<i> - due to the possibility that the screen recordings contain secure  
+</I>&gt;<i> data
+</I>&gt;<i> and thus the need to transmit them securely to the server,
+</I>&gt;<i> - due to the fact that it encodes credentials used for authorization  
+</I>&gt;<i> to
+</I>&gt;<i> deposit recordings on the server, and
+</I>&gt;<i> - due to its acceptability to sysadmins from a security perspective
+</I>&gt;<i> (stemming from the nature of the protocol and greater level of comfort
+</I>&gt;<i> with the security of Apache than a typical FTP server),
+</I>&gt;<i> - due to its ability to pass through most firewalls,
+</I>&gt;<i> - due to it being built into Java SE, so licensing is not an issue
+</I>&gt;<i>
+</I>&gt;<i> As for the scalability, HTTP upload is certainly used for massive  
+</I>&gt;<i> sites
+</I>&gt;<i> such as Flickr.  Your approach to uploading the file in smaller  
+</I>&gt;<i> (e.g. 1MB)
+</I>&gt;<i> chunks is probably a good one to continue; you'll need to build (or  
+</I>&gt;<i> find)
+</I>&gt;<i> a simple protocol above HTTPS to keep track of which chunks still  
+</I>&gt;<i> have to
+</I>&gt;<i> be transmitted.
+</I>&gt;<i>
+</I>&gt;<i> As for alternatives, JDBC and JMS are overly complex for this, and  
+</I>&gt;<i> SFTP
+</I>&gt;<i> has firewall issues in some situations (Google &quot;sftp firewall&quot;).
+</I>&gt;<i>
+</I>&gt;<i> Peter
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> David Makalsky &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">dmakalsky at gmail.com</A>&gt;
+</I>&gt;<i> Sent by: <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work-bounces at fluidproject.org</A>
+</I>&gt;<i> 10/03/08 05:57 PM
+</I>&gt;<i>
+</I>&gt;<i> To
+</I>&gt;<i> Fluid Mailing List &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>&gt;
+</I>&gt;<i> cc
+</I>&gt;<i>
+</I>&gt;<i> Subject
+</I>&gt;<i> RASCAL Data Streaming Backend -- Which Technology to use?
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> Hi,
+</I>&gt;<i>
+</I>&gt;<i> We have a functional requirement in RASCAL for data to be streamed
+</I>&gt;<i> from the clients' browser (applet) to the server.  This is the data
+</I>&gt;<i> that will be converted into the video of the users' desktop (and audio
+</I>&gt;<i> from the microphone).  This functionality is essential, since without
+</I>&gt;<i> it, the data wouldn't get to the server.
+</I>&gt;<i>
+</I>&gt;<i> Currently, this solution is implemented via ftp.  An ftp connection is
+</I>&gt;<i> established from the client to the server and the data is uploaded in
+</I>&gt;<i> a separate thread in 1 MB chunks.  We chose this solution for various
+</I>&gt;<i> reasons (discussion in the table below) but would like to open this up
+</I>&gt;<i> to the fluid community.  Which of the proposed solutions below would
+</I>&gt;<i> you suggest, or are there other completely different solutions that we
+</I>&gt;<i> should consider?
+</I>&gt;<i>
+</I>&gt;<i> Regards,
+</I>&gt;<i>
+</I>&gt;<i> David Makalsky
+</I>&gt;<i>
+</I>&gt;&gt;<i> ****
+</I>&gt;&gt;<i>
+</I>&gt;<i> _______________________________________________
+</I>&gt;<i> fluid-work mailing list
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002937.html">RASCAL Data Streaming Backend -- Which Technology to use?
+</A></li>
+	<LI>Next message: <A HREF="002908.html">Pain point sticky-note photos from 2007 summit
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2938">[ date ]</a>
+              <a href="thread.html#2938">[ thread ]</a>
+              <a href="subject.html#2938">[ subject ]</a>
+              <a href="author.html#2938">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

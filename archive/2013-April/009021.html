@@ -1,0 +1,108 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> [GlobalPreferences] Preferences Architecture
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BGlobalPreferences%5D%20Preferences%20Architecture&In-Reply-To=%3CB2FCDB54-57CC-4088-A063-6887FAA14733%40ocadu.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009000.html">
+   <LINK REL="Next"  HREF="008993.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>[GlobalPreferences] Preferences Architecture</H1>
+    <B>Clark, Colin</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BGlobalPreferences%5D%20Preferences%20Architecture&In-Reply-To=%3CB2FCDB54-57CC-4088-A063-6887FAA14733%40ocadu.ca%3E"
+       TITLE="[GlobalPreferences] Preferences Architecture">cclark at ocadu.ca
+       </A><BR>
+    <I>Fri Apr 19 23:20:31 EDT 2013</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009000.html">[GlobalPreferences] Preferences Architecture
+</A></li>
+        <LI>Next message: <A HREF="008993.html">full page UIO
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9021">[ date ]</a>
+              <a href="thread.html#9021">[ thread ]</a>
+              <a href="subject.html#9021">[ subject ]</a>
+              <a href="author.html#9021">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Rich,
+
+Thanks for the feedback. Comments inline&#8230;
+
+On 2013-04-16, at 10:31 AM, Richard Schwerdtfeger &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">schwer at us.ibm.com</A>&gt; wrote:
+
+&gt;<i> You need to define &quot;Inversion of Control Philosophy&quot; in the first section. You provide a link to Fluid's Infusion but the page says nothing about it.
+</I>
+Thanks. I've added an extra sentence or two about this directly in the document. I don't want to go into too much technical detail in the context of this report; the citation I included here points to a paper that elaborates the approach for those who want more information.
+
+&gt;<i> The security and and privacy section says nothing about meeting U.S. Federal requirements for security or privacy. Is OAuth adequate? You may not know but I  think it should be the intent to meet U.S. Federal requirements.
+</I>
+Given that this project is a) focused on delivering a prototype and b) is global in scope, I'm not comfortable committing to meeting U.S. regulations specifically. I added a sentence about how the architecture is &quot;intended to support diverse privacy and security requirements internationally.&quot; Seem like a reasonable approach?
+
+&gt;<i> The document should also say something about how preferences are defined. They are not defined in terms of medical disabilities but rather functional limitations which could be cause by something as basic as a low light conditions when using a mobile device. This ties back to the main document goals.
+</I>
+Good point. I added a small section about this.
+
+&gt;<i> Persistence information: Preference should NOT be communicated in a &quot;cookie&quot;. This is a privacy issue as these preferences flow over the network and can be monitored. If we had to store domain-specific preferences I would recommend at least storing them in HTML5 local data storage, 
+</I>
+Due to same origin policy restrictions, preferences will have to flow from server to client and client to server whenever we're storing preferences in the GPII preferences server.
+
+The key point in this section of the document is that developers have control over which persistence strategy is most appropriate for their application or context. For example, sites that support older versions of IE (sadly still widely used in government and banks for example) will not be able to use local data storage. From an architectural perspective, developers need flexibility and choice. That said, I don't see any reason not to also offer a local data storage DataStore implementation. The default persistence store will be the GPII preferences server.
+
+&gt;<i> Regarding the name &quot;captions&quot;: The proper name should be subtitles. This is what they will be called in Indie UI and it is also the name used for the HTML5 video track element that exposes them. We are going to go back and change AccessForAll V3 for this.
+</I>
+This is a good way to start a flame war in the deaf community. Many people argue that there is an important distinction between between captions and subtitles. The issue is partly functional, partly ideological, and partly cultural. I changed references in the document to &quot;captions and subtitles&quot; to avoid the terminology debate.
+
+&gt;<i> Somewhere in here we need to specify how the user gets specific AT tools they need - such as a plug-in. For example, a key part of our solution must address Math Comprehension. This will require, at least in the near term, plug-ins like Math Player.
+</I>&gt;<i> 
+</I>&gt;<i> What we have here is heavily browser dependent. We need to specify why specific browser levels are necessary. Such as:
+</I>&gt;<i> 
+</I>&gt;<i> ARIA Support
+</I>&gt;<i> CSS2+ Support
+</I>&gt;<i> HTML5 and HTML5 Canvas support
+</I>
+I agree that we need to do this as part of the prototype when we are addressing particular implementation requirements. I expect it will be on an Enactor-by-Enactor basis (e.g. many of the current UI Options Enactors currently work just fine on IE 6, while more sophisticated ones will require modern browsers.) I don't want to narrow requirements down too early in the architecture phase.
+
+Thanks again for all your suggestions,
+
+Colin
+
+---
+Colin Clark
+Lead Software Architect,
+Inclusive Design Research Centre, OCAD University
+<A HREF="http://inclusivedesign.ca">http://inclusivedesign.ca</A>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009000.html">[GlobalPreferences] Preferences Architecture
+</A></li>
+	<LI>Next message: <A HREF="008993.html">full page UIO
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9021">[ date ]</a>
+              <a href="thread.html#9021">[ thread ]</a>
+              <a href="subject.html#9021">[ subject ]</a>
+              <a href="author.html#9021">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

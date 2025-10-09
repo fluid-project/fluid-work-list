@@ -1,0 +1,1903 @@
+From obara.justin at gmail.com  Tue Apr  1 09:28:49 2014
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 1 Apr 2014 09:28:49 -0400
+Subject: Code Climate - code evaluation
+Message-ID: <2D7264E8-BDF0-4BFC-BC64-39BD50B6730D@gmail.com>
+
+I've registered Infusion on Code Climate. You can see our results on their site https://codeclimate.com/github/fluid-project/infusion
+
+Right now our score is pretty low, but I believe a large part of that will be taken care of in my work on http://issues.fluidproject.org/browse/FLUID-5284
+I've been doing a large amount of linting of our codebase and hope to have a pull request for that work soon. You can follow along with these to branches if you are interested in seeing the changes.
+
+https://github.com/jobara/infusion/tree/FLUID-5284
+https://github.com/jobara/infusion/tree/FLUID-5284-linting
+
+Additionally, we are also getting low scores on some of our lib files and the instance of FLUID 0.3 that we use for testing.
+I've sent an e-mail to them to see if there is a way to filter these out from the reporting.
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140401/ea0d2f05/attachment.html>
+
+From acheetham at ocadu.ca  Wed Apr  2 11:45:41 2014
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Wed, 2 Apr 2014 15:45:41 +0000
+Subject: Code Climate - code evaluation
+In-Reply-To: <2D7264E8-BDF0-4BFC-BC64-39BD50B6730D@gmail.com>
+References: <2D7264E8-BDF0-4BFC-BC64-39BD50B6730D@gmail.com>
+Message-ID: <5E863D63-5702-4DEF-B2E6-7DCB4DCCD32F@ocadu.ca>
+
+
+On 2014-04-01, at 9:28 AM, Justin Obara wrote:
+
+> Additionally, we are also getting low scores on some of our lib files and the instance of FLUID 0.3 that we use for testing.
+
+Justin, I found this article in the Code Climate docs ? might be helpful?
+
+http://docs.codeclimate.com/article/39-can-i-exclude-certain-files-from-the-analysis
+
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+
+From obara.justin at gmail.com  Fri Apr  4 16:40:47 2014
+From: obara.justin at gmail.com (Justin Obara)
+Date: Fri, 4 Apr 2014 16:40:47 -0400
+Subject: Infusion 1.5 open issues
+Message-ID: <F21FE12B-EB62-4067-AF53-9E51FD53F85D@gmail.com>
+
+We're aiming to have all of the open issues for Infusion 1.5 addressed by the end of April. This will allow us to ship Infusion 1.5 in early May. Below you'll find a list of the open issues sorted by assignee. If you are assigned, it will be your responsibility to shepherd the issue till it's addressed and closed. If you feel that you should not be assigned to a particular issue, please let me know.
+
+Thanks
+Justin
+
+Jira Filter
+
+Anastasia
+
+FLUID-5000: Migrate the 'Climate Change' demo into the master branch
+FLUID-5207: Rename the preferences framework's "msgBundle" and "stringBundle"
+FLUID-5217: Move 'demos' and 'tests' folders (etc?) to be sibling of 'src' instead of child
+FLUID-5289: Integrate the Overview Panel with an existing Infusion demo
+
+Antranig
+
+FLUID-4678: Discuss and settle on APIs introduced since 1.4
+FLUID-4890: Firing an event to a listener registered by a destroyed component should trigger an error immediately
+FLUID-5188: Deprecate anything that we plan to remove in 2.0
+FLUID-5293: The model relay using "fluid.transforms.arrayToSetMembership" isn't transformed properly
+FLUID-5298: strict mode breaks Infusion components in Safari
+
+Cindy
+
+FLUID-4698: UI Options won't resize text sized with rem
+FLUID-5221: The table of content switch doesn't show "on" state in full page demos
+
+Jon
+
+FLUID-5273: Implement the new Fluid Infusion Demo overlay
+FLUID-5291: Rename demoMenu classnames to overviewPanel
+
+Justin
+
+FLUID-5284: switch from jslint to jshint
+
+Simon
+
+FLUID-5276: Create component for Fluid Infusion Overview Panel
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140404/7995df08/attachment.html>
+
+From antranig.basman at colorado.edu  Sun Apr  6 11:20:14 2014
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Sun, 06 Apr 2014 16:20:14 +0100
+Subject: Linting standards: Bitwise operators
+Message-ID: <534170AE.3050005@colorado.edu>
+
+Checking with the community about a jshint option that came up in the 
+channel on Friday - do we agree that the prohibition against the bitwise 
+operators (which I believe was simply inherited into jshint from the 
+Crockford days) is irrational?
+
+Their annotation simply reads
+http://jshint.com/docs/options/#bitwise
+
+"This option prohibits the use of bitwise operators such as ^ (XOR), | 
+(OR) and others. Bitwise operators are very rare in JavaScript programs 
+and quite often & is simply a mistyped &&."
+
+IMO just because they are "rare" doesn't mean that they are not to be 
+recommended - also the XOR operator seems indispensable without which we 
+would write monstrosities such as if (!!a !== !!b).
+
+Are we ok to just turn off this option in our linting?
+
+Cheers,
+a
+
+From colinbdclark at gmail.com  Mon Apr  7 09:59:36 2014
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Mon, 7 Apr 2014 09:59:36 -0400
+Subject: Linting standards: Bitwise operators
+In-Reply-To: <534170AE.3050005@colorado.edu>
+References: <534170AE.3050005@colorado.edu>
+Message-ID: <F4854853-01C5-4B68-80B9-C6EF7942AD73@gmail.com>
+
+If I remember correctly, Crockford?s prohibition on them in JSLint involved trying to remind developers coming from other languages that using these operators in ?clever? ways isn?t actually as fast as they might be in C or Java. Here?s what he said in the Good Parts:
+
+"In Java, the bitwise operators work with integers. JavaScript doesn't have integers. It only has double precision floating-point numbers. So, the bitwise operators convert their number operands into integers, do their business, and then convert them back. In most languages, these operators are very close to the hardware and very fast. In JavaScript, they are very far from the hardware and very slow. JavaScript is rarely used for doing bit manipulation. As a result, in JavaScript programs, it is more likely that & is a mistyped && operator. The presence of the bitwise operators reduces some of the language's redundancy, making it easier for bugs to hide.?
+
+The argument ?JavaScript is rarely used for doing bit manipulation? is increasingly not the case. I suspect that use of typed arrays may even allow a runtime to optimize on integers where appropriate. So I see no reason why we shouldn?t allow them. I use "cattt | 0" to truncate numbers in Flocking quite a lot.
+
++1 for allowing bitwise operators.
+
+Colin
+
+On Apr 6, 2014, at 11:20 AM, Antranig Basman <Antranig.Basman at colorado.edu> wrote:
+
+> Checking with the community about a jshint option that came up in the channel on Friday - do we agree that the prohibition against the bitwise operators (which I believe was simply inherited into jshint from the Crockford days) is irrational?
+> 
+> Their annotation simply reads
+> http://jshint.com/docs/options/#bitwise
+> 
+> "This option prohibits the use of bitwise operators such as ^ (XOR), | (OR) and others. Bitwise operators are very rare in JavaScript programs and quite often & is simply a mistyped &&."
+> 
+> IMO just because they are "rare" doesn't mean that they are not to be recommended - also the XOR operator seems indispensable without which we would write monstrosities such as if (!!a !== !!b).
+> 
+> Are we ok to just turn off this option in our linting?
+> 
+> Cheers,
+> a
+
+
+From michelled33 at gmail.com  Mon Apr  7 12:24:14 2014
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Mon, 7 Apr 2014 12:24:14 -0400
+Subject: Floe Planning Meeting April 7, 2014
+Message-ID: <1D1B0B29-8A6A-4ED8-B374-3BC6A1535283@gmail.com>
+
+Hi everyone, 
+
+Here are the outcomes from the planning meeting today. Antranig and Simon, I know you weren't in the meeting so please let everyone know if what we have planned for the overview panel is unreasonable.
+
+As always, you can see what we are up to on the iteration plan page: http://wiki.fluidproject.org/display/fluid/Floe+Iteration+Plan
+
+
+By Friday, April 11: 
+
+	1. Justin, Cindy and Jon will finish up work on FLOE-177 and FLOE-178. http://wiki.fluidproject.org/display/fluid/FLOE+Metadata+Authoring+Design
+
+	2. Dana and Joanna will tie up the designs for the Floe story and get the assets to Anastasia. http://wiki.fluidproject.org/download/attachments/24945059/floe-tools.pdf?api=v2
+
+	3. Anastasia will finish the PCP/PMT screen cast.
+
+	4. Simon, Antranig and Jon will get the overview panel into master. https://github.com/fluid-project/infusion/pull/487
+
+	5. If the overview panel gets into master in the next couple days, Justin will work on integrating it into the exploration tool, otherwise we might not be able to integrate it into the exploration tool. 
+
+
+By Thursday, April 17:
+
+	1. Joanna and Dana will get the content finding designs to the point where they are happy to show them off.
+
+	2. Cindy, Anastasia and Jon will focus on integrating the demo overview panel into the infusion demos, the metadata demo and the climate change demo. http://issues.fluidproject.org/secure/attachment/13353/fluidProject-justdemos.pdf
+
+	3. Anastasia will work on putting the floe story onto the Floe website.
+
+
+Note:  FLOE-116, FLOE-160 and FLOE-171 are being put on hold until April 22. 
+
+Michelle
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140407/9d50bcdb/attachment.html>
+
+From jvass at ocadu.ca  Tue Apr  8 17:51:32 2014
+From: jvass at ocadu.ca (Vass, Joanna)
+Date: Tue, 8 Apr 2014 21:51:32 +0000
+Subject: floe tools
+In-Reply-To: <01AC9A9E-908D-4BEA-924C-50255A5B53A8@gmail.com>
+References: <169E036A-9675-4D31-9608-C9C64780DC3E@ocadu.ca>
+	<5231CE8C-6E76-459D-844C-5C78E337E6E0@gmail.com>
+	<01AC9A9E-908D-4BEA-924C-50255A5B53A8@gmail.com>
+Message-ID: <91925BF7-492C-475B-88E4-1EFEB302978A@ocadu.ca>
+
+
+Hi all,
+
+Linked is the updated floe narrative mocked up in the floe site. Let me know if you have any feedback.
+
+Thanks!
+Joanna
+
+
+On Mar 27, 2014, at 12:16 PM, Dana Ayotte <dana.ayotte at gmail.com> wrote:
+
+> Hey Joanna,
+> 
+> Yes, this is looking good!  I have a few comments as well.
+> 
+> I agree with Colin about "starters" being unclear and I like your suggestion Colin.
+> 
+> Regarding the image, I think the connections between the circles are not entirely clear.  For the first and second circles, it might help to show something related to captions in the "starters" somehow.
+> 
+> The link from Pref Editing Tools to UIOptions makes sense to me, but then retrieving preferences from the cloud (the third circle in this group) is such a different action that I'm thinking it would be good to distinguish it/separate it out somehow.
+> 
+> The connection between the GPII cloud and metatdata editor also seems unclear - I'm not sure how to solve this.  Maybe rather than a linear flow these are more like branches that come together? I'll give this some more thought and let's discuss.
+> 
+> Thanks,
+> Dana
+> 
+> On Mar 26, 2014, at 1:02 PM, Colin Clark <colinbdclark at gmail.com> wrote:
+> 
+>> Wow, I like this a lot! Very nicely done, Joanna.
+>> 
+>> Some really minor edits below.
+>> 
+>> On Mar 26, 2014, at 11:56 AM, Vass, Joanna <jvass at ocadu.ca> wrote:
+>> 
+>>> Watching a video in a loud room or learning a new language? 
+>>> We think being able to transform, augment, and personalize educational resources to fit your needs is essential to a great learning experience.
+>> 
+>> Perhaps rather than just a ?great? learning experience, we should make it clear that the stakes are higher?that it?s about an inclusive learning experience that reflects what we each need to be successful.
+>> 
+>>> Preference editing tools help learners discover and customize resources. The [Preference Exploration Tool] offers learners  starters to find out what works best for them. 
+>> 
+>> ?Starters? here is ambiguous. Can we clarify what a ?starter? is in some way? ?The Preferences Exploration Tool offers learners a set of starter preferences that they can try out to help them find out what works best for them? or something like that? 
+>> 
+>>> While [User Interface Options] allows for more granular preference adjustments. Resources need to be flexible and multi-modal to adopt to a range of learning needs - from enabling content to be  spoken aloud so it's easier to follow along to enhancing keyboard interactions so it's easier to use.
+>>> 
+>>> Happy with the customized preferences? [Save them to the GPII cloud] for later use on other devices.
+>> 
+>> We should probably unpack our acronyms wherever we can. So ?Global Public Inclusive Infrastructure? probably will make more sense to newcomers.
+>> 
+>>> Creating content? The [Inclusive Design Learning Handbook] offers tips on producing rich resources to help reach a diversity of learners.
+>>> 
+>>> Have your content already? The [Metadata Editor] encourages relevant metadata and accessibility features to be added. This way a learner with unique preferences, such as captions for all audio content, will be matched with resources that fits their needs.
+>> 
+>> I guess the audience for the metadata editing components is somewhat different. They?re particularly for developers of OER content creation tools who want to enable their system to produce more accessible content. So we should reflect that, but I also like how you?ve described the impact of these tools on the end-user.
+>> 
+>>> With the [Video Player] learners can provide feedback if a resource doesn't fit their preference needs. A learner can request captions or create captions themselves for the video.   
+>> 
+>> There?s probably more to the Video Player, in that it?s designed to offer a multimodal or ?layered? experience out of the box, and then if that content is available, learners or teachers can provide feedback, request captions, make captions, etc.
+>> 
+>> Again, this is really awesome. I like how we?re really working to tell a clear and meaningful story about our vision and tools to learners, teachers, stakeholders and funders.
+>> 
+>> Colin
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at fluidproject.org
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+> 
+
+
+From jvass at ocadu.ca  Tue Apr  8 17:54:08 2014
+From: jvass at ocadu.ca (Vass, Joanna)
+Date: Tue, 8 Apr 2014 21:54:08 +0000
+Subject: floe tools
+In-Reply-To: <91925BF7-492C-475B-88E4-1EFEB302978A@ocadu.ca>
+References: <169E036A-9675-4D31-9608-C9C64780DC3E@ocadu.ca>
+	<5231CE8C-6E76-459D-844C-5C78E337E6E0@gmail.com>
+	<01AC9A9E-908D-4BEA-924C-50255A5B53A8@gmail.com>
+	<91925BF7-492C-475B-88E4-1EFEB302978A@ocadu.ca>
+Message-ID: <7240C0AB-E788-4EE2-88AB-A48DA2AB6352@ocadu.ca>
+
+Oops, here?s the link: http://wiki.fluidproject.org/download/attachments/24945059/floe-tools.pdf?api=v2
+
+
+On Apr 8, 2014, at 5:51 PM, Vass, Joanna <jvass at ocadu.ca> wrote:
+
+> 
+> Hi all,
+> 
+> Linked is the updated floe narrative mocked up in the floe site. Let me know if you have any feedback.
+> 
+> Thanks!
+> Joanna
+> 
+> 
+> On Mar 27, 2014, at 12:16 PM, Dana Ayotte <dana.ayotte at gmail.com> wrote:
+> 
+>> Hey Joanna,
+>> 
+>> Yes, this is looking good!  I have a few comments as well.
+>> 
+>> I agree with Colin about "starters" being unclear and I like your suggestion Colin.
+>> 
+>> Regarding the image, I think the connections between the circles are not entirely clear.  For the first and second circles, it might help to show something related to captions in the "starters" somehow.
+>> 
+>> The link from Pref Editing Tools to UIOptions makes sense to me, but then retrieving preferences from the cloud (the third circle in this group) is such a different action that I'm thinking it would be good to distinguish it/separate it out somehow.
+>> 
+>> The connection between the GPII cloud and metatdata editor also seems unclear - I'm not sure how to solve this.  Maybe rather than a linear flow these are more like branches that come together? I'll give this some more thought and let's discuss.
+>> 
+>> Thanks,
+>> Dana
+>> 
+>> On Mar 26, 2014, at 1:02 PM, Colin Clark <colinbdclark at gmail.com> wrote:
+>> 
+>>> Wow, I like this a lot! Very nicely done, Joanna.
+>>> 
+>>> Some really minor edits below.
+>>> 
+>>> On Mar 26, 2014, at 11:56 AM, Vass, Joanna <jvass at ocadu.ca> wrote:
+>>> 
+>>>> Watching a video in a loud room or learning a new language? 
+>>>> We think being able to transform, augment, and personalize educational resources to fit your needs is essential to a great learning experience.
+>>> 
+>>> Perhaps rather than just a ?great? learning experience, we should make it clear that the stakes are higher?that it?s about an inclusive learning experience that reflects what we each need to be successful.
+>>> 
+>>>> Preference editing tools help learners discover and customize resources. The [Preference Exploration Tool] offers learners  starters to find out what works best for them. 
+>>> 
+>>> ?Starters? here is ambiguous. Can we clarify what a ?starter? is in some way? ?The Preferences Exploration Tool offers learners a set of starter preferences that they can try out to help them find out what works best for them? or something like that? 
+>>> 
+>>>> While [User Interface Options] allows for more granular preference adjustments. Resources need to be flexible and multi-modal to adopt to a range of learning needs - from enabling content to be  spoken aloud so it's easier to follow along to enhancing keyboard interactions so it's easier to use.
+>>>> 
+>>>> Happy with the customized preferences? [Save them to the GPII cloud] for later use on other devices.
+>>> 
+>>> We should probably unpack our acronyms wherever we can. So ?Global Public Inclusive Infrastructure? probably will make more sense to newcomers.
+>>> 
+>>>> Creating content? The [Inclusive Design Learning Handbook] offers tips on producing rich resources to help reach a diversity of learners.
+>>>> 
+>>>> Have your content already? The [Metadata Editor] encourages relevant metadata and accessibility features to be added. This way a learner with unique preferences, such as captions for all audio content, will be matched with resources that fits their needs.
+>>> 
+>>> I guess the audience for the metadata editing components is somewhat different. They?re particularly for developers of OER content creation tools who want to enable their system to produce more accessible content. So we should reflect that, but I also like how you?ve described the impact of these tools on the end-user.
+>>> 
+>>>> With the [Video Player] learners can provide feedback if a resource doesn't fit their preference needs. A learner can request captions or create captions themselves for the video.   
+>>> 
+>>> There?s probably more to the Video Player, in that it?s designed to offer a multimodal or ?layered? experience out of the box, and then if that content is available, learners or teachers can provide feedback, request captions, make captions, etc.
+>>> 
+>>> Again, this is really awesome. I like how we?re really working to tell a clear and meaningful story about our vision and tools to learners, teachers, stakeholders and funders.
+>>> 
+>>> Colin
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at fluidproject.org
+>>> To unsubscribe, change settings or access archives,
+>>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>> 
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From antranig.basman at colorado.edu  Wed Apr  9 01:40:41 2014
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Tue, 08 Apr 2014 23:40:41 -0600
+Subject: More RFC on linting - unused parameters
+Message-ID: <5344DD59.5040807@colorado.edu>
+
+An odd issue that has come up in going through the jshint output on our framework and component files 
+relates to its treatment of unused function parameters. Like the previous issue relating to bitwise 
+operators, it is somewhat systemic in that we have numerous locations in the code flagged by this, but this 
+time the underlying values seem a bit less clear-cut.
+
+It seems to me that in some situations, but by no means all, there is useful documentation value in 
+highlighting the presence of some arguments that are always supplied but not always used - for example, the 
+following situation from InlineEdit.js seems fairly clear -
+
+fluid.inlineEdit.bindHoverHandlers = function (displayModeRenderer, invitationStyle) {
+         var over = function (evt) {
+
+In this case, the argument "evt" is unused but is a clear hint to the reader that this is a DOM or jQuery 
+event handler. One from Tooltip.js:
+
+    fluid.tooltip.idSearchFunc = function (idToContentFunc) {
+         return function (callback) {
+
+in this case this represents a somewhat peculiar feature of the tooltip callback API that could easily be 
+overlooked - and might return to use in a future version of this callback, or an alternative implemented by 
+an integrator.
+
+Other cases are similar.
+
+It's clear that not ALL unused function arguments are actually benign - in fact majority really do represent 
+sloppy refactoring, and may even be a positive evolution risk as signatures change whilst misleading unused 
+arguments get left behind. But it seems to me that there is some kind of "hard core of benign unused 
+parameters" case -
+
+I guess a possible summary that covers this case is - "function arguments which form part of a stable 
+signature, but which due to possibly accidental details of a callback implementation are not currently used, 
+but might become used again with only a small change in requirements". It seems to me better to be able to 
+document such things in code rather than in comments - since code is at least in theory machine readable, 
+and will take exactly the same form should the unused arguments become used.
+
+It seems undesirably noisy to bracket these entire blocks with a jshint:ignore directive. If possible, we 
+might mark these with the one-line jshint ignore form. Alternatively, if there is a dedicated option for 
+this, we might get jshint to not complain about the entire class of "unused function parameter" cases.
+
+Thoughts and comments?
+
+Cheers,
+A
+
+From obara.justin at gmail.com  Wed Apr  9 08:35:11 2014
+From: obara.justin at gmail.com (Justin Obara)
+Date: Wed, 9 Apr 2014 08:35:11 -0400
+Subject: More RFC on linting - unused parameters
+In-Reply-To: <5344DD59.5040807@colorado.edu>
+References: <5344DD59.5040807@colorado.edu>
+Message-ID: <BE10D804-A10A-4543-BBA9-FDD394BBEA4C@gmail.com>
+
+I generally agree with your sentiments, in that there are cases where you may want to use unused arguments for documentation purposes, and that there are cases where it is mistaken and/or misleading.
+
+Here's an example of the former.
+https://github.com/fluid-project/infusion/blob/master/src/framework/core/js/Fluid.js#L171-L181
+
+However, I feel that the latter is much more likely to be the case of most of our current instances. I'd rather guard against having misleading arguments and require ourselves to have to think an explicitly mark off cases where we want to leave in unused arguments. Furthermore, turning off this setting will likely not alert any unused variables, which opens us up to a lot of potential refactoring crumbs.
+
+I agree that we should avoid using the jshint ignore blocks, and opt for the single line wherever possible. Not only does the block style have the potential to ignore more errors, but in my experience it seems to also confuse jshint about variables and function declarations (may be fixed in newer versions of jshint).
+
+Thanks
+Justin
+
+On Apr 9, 2014, at 1:40 AM, Antranig Basman <Antranig.Basman at colorado.edu> wrote:
+
+> An odd issue that has come up in going through the jshint output on our framework and component files relates to its treatment of unused function parameters. Like the previous issue relating to bitwise operators, it is somewhat systemic in that we have numerous locations in the code flagged by this, but this time the underlying values seem a bit less clear-cut.
+> 
+> It seems to me that in some situations, but by no means all, there is useful documentation value in highlighting the presence of some arguments that are always supplied but not always used - for example, the following situation from InlineEdit.js seems fairly clear -
+> 
+> fluid.inlineEdit.bindHoverHandlers = function (displayModeRenderer, invitationStyle) {
+>        var over = function (evt) {
+> 
+> In this case, the argument "evt" is unused but is a clear hint to the reader that this is a DOM or jQuery event handler. One from Tooltip.js:
+> 
+>   fluid.tooltip.idSearchFunc = function (idToContentFunc) {
+>        return function (callback) {
+> 
+> in this case this represents a somewhat peculiar feature of the tooltip callback API that could easily be overlooked - and might return to use in a future version of this callback, or an alternative implemented by an integrator.
+> 
+> Other cases are similar.
+> 
+> It's clear that not ALL unused function arguments are actually benign - in fact majority really do represent sloppy refactoring, and may even be a positive evolution risk as signatures change whilst misleading unused arguments get left behind. But it seems to me that there is some kind of "hard core of benign unused parameters" case -
+> 
+> I guess a possible summary that covers this case is - "function arguments which form part of a stable signature, but which due to possibly accidental details of a callback implementation are not currently used, but might become used again with only a small change in requirements". It seems to me better to be able to document such things in code rather than in comments - since code is at least in theory machine readable, and will take exactly the same form should the unused arguments become used.
+> 
+> It seems undesirably noisy to bracket these entire blocks with a jshint:ignore directive. If possible, we might mark these with the one-line jshint ignore form. Alternatively, if there is a dedicated option for this, we might get jshint to not complain about the entire class of "unused function parameter" cases.
+> 
+> Thoughts and comments?
+> 
+> Cheers,
+> A
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From obara.justin at gmail.com  Wed Apr  9 08:49:06 2014
+From: obara.justin at gmail.com (Justin Obara)
+Date: Wed, 9 Apr 2014 08:49:06 -0400
+Subject: More RFC on linting - unused parameters
+In-Reply-To: <BE10D804-A10A-4543-BBA9-FDD394BBEA4C@gmail.com>
+References: <5344DD59.5040807@colorado.edu>
+	<BE10D804-A10A-4543-BBA9-FDD394BBEA4C@gmail.com>
+Message-ID: <0140D4EC-8042-4F71-8D50-B60AB452733D@gmail.com>
+
+As a followup, you can just check unused vars and not function parameters. This is done by setting unused: "vars" instead of unused: true
+
+http://jshint.com/docs/options/#unused
+
+On Apr 9, 2014, at 8:35 AM, Justin Obara <obara.justin at gmail.com> wrote:
+
+> I generally agree with your sentiments, in that there are cases where you may want to use unused arguments for documentation purposes, and that there are cases where it is mistaken and/or misleading.
+> 
+> Here's an example of the former.
+> https://github.com/fluid-project/infusion/blob/master/src/framework/core/js/Fluid.js#L171-L181
+> 
+> However, I feel that the latter is much more likely to be the case of most of our current instances. I'd rather guard against having misleading arguments and require ourselves to have to think an explicitly mark off cases where we want to leave in unused arguments. Furthermore, turning off this setting will likely not alert any unused variables, which opens us up to a lot of potential refactoring crumbs.
+> 
+> I agree that we should avoid using the jshint ignore blocks, and opt for the single line wherever possible. Not only does the block style have the potential to ignore more errors, but in my experience it seems to also confuse jshint about variables and function declarations (may be fixed in newer versions of jshint).
+> 
+> Thanks
+> Justin
+> 
+> On Apr 9, 2014, at 1:40 AM, Antranig Basman <Antranig.Basman at colorado.edu> wrote:
+> 
+>> An odd issue that has come up in going through the jshint output on our framework and component files relates to its treatment of unused function parameters. Like the previous issue relating to bitwise operators, it is somewhat systemic in that we have numerous locations in the code flagged by this, but this time the underlying values seem a bit less clear-cut.
+>> 
+>> It seems to me that in some situations, but by no means all, there is useful documentation value in highlighting the presence of some arguments that are always supplied but not always used - for example, the following situation from InlineEdit.js seems fairly clear -
+>> 
+>> fluid.inlineEdit.bindHoverHandlers = function (displayModeRenderer, invitationStyle) {
+>>       var over = function (evt) {
+>> 
+>> In this case, the argument "evt" is unused but is a clear hint to the reader that this is a DOM or jQuery event handler. One from Tooltip.js:
+>> 
+>>  fluid.tooltip.idSearchFunc = function (idToContentFunc) {
+>>       return function (callback) {
+>> 
+>> in this case this represents a somewhat peculiar feature of the tooltip callback API that could easily be overlooked - and might return to use in a future version of this callback, or an alternative implemented by an integrator.
+>> 
+>> Other cases are similar.
+>> 
+>> It's clear that not ALL unused function arguments are actually benign - in fact majority really do represent sloppy refactoring, and may even be a positive evolution risk as signatures change whilst misleading unused arguments get left behind. But it seems to me that there is some kind of "hard core of benign unused parameters" case -
+>> 
+>> I guess a possible summary that covers this case is - "function arguments which form part of a stable signature, but which due to possibly accidental details of a callback implementation are not currently used, but might become used again with only a small change in requirements". It seems to me better to be able to document such things in code rather than in comments - since code is at least in theory machine readable, and will take exactly the same form should the unused arguments become used.
+>> 
+>> It seems undesirably noisy to bracket these entire blocks with a jshint:ignore directive. If possible, we might mark these with the one-line jshint ignore form. Alternatively, if there is a dedicated option for this, we might get jshint to not complain about the entire class of "unused function parameter" cases.
+>> 
+>> Thoughts and comments?
+>> 
+>> Cheers,
+>> A
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at fluidproject.org
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+> 
+
+
+From jvass at ocadu.ca  Wed Apr  9 17:34:23 2014
+From: jvass at ocadu.ca (Vass, Joanna)
+Date: Wed, 9 Apr 2014 21:34:23 +0000
+Subject: metadata search mockups
+Message-ID: <E10D0B22-6250-4839-914A-EC00D1DF4DFB@ocadu.ca>
+
+
+Hi all,
+Linked are mockups around searching with metadata and content preferences<http://wiki.fluidproject.org/download/attachments/37855787/metadata-search.pdf?version=1&modificationDate=1397078966717&api=v2>. The text pasted below describes them. Let me know if you have any questions or feedback
+
+Thanks!
+Joanna
+
+
+1
+A learner searches for resources. Results are ordered by the number of modalities they have.  The learner could further specify what they want through a set of filters.
+
+2
+Filtering the results brings up relevant resources and makes appropriate content transformations where possible.  For example, selecting content with 'more words' finds content with text and also reveals the alt text for images and turns on transcripts for videos (when the resource is accessed). While selecting content with 'large text' increases the text size for all resources.
+
+3
+Filtering resources by 'audio' and 'captions' highlights resources with the available modalities.  An optional text-to-speech widget is also activated if the learner wishes to transform any text content on the resource to audio as well (when the resource is accessed).
+
+4-6
+The learner selects a resource. The filters used to find the resource are added as content preferences at the top of the page. The icons serve as an indicator if the preferred content is available on the resource and make appropriate content transformations where available.
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140409/8428ab3f/attachment.html>
+
+From colinbdclark at gmail.com  Wed Apr  9 21:25:21 2014
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Wed, 9 Apr 2014 21:25:21 -0400
+Subject: More RFC on linting - unused parameters
+In-Reply-To: <BE10D804-A10A-4543-BBA9-FDD394BBEA4C@gmail.com>
+References: <5344DD59.5040807@colorado.edu>
+	<BE10D804-A10A-4543-BBA9-FDD394BBEA4C@gmail.com>
+Message-ID: <F88F50D2-EA76-4330-B65D-C25E3E3BADC5@gmail.com>
+
+I agree with Justin that this JSHint option is will typically help us guard against refactoring errors; turning it off will be a loss. It?s not the nicest of style, but could we comment out unused parameters or have a convention where we document arguments where it is helpful for readers of the source code to know that there are optional parameters available?
+
+Colin
+
+On Apr 9, 2014, at 8:35 AM, Justin Obara <obara.justin at gmail.com> wrote:
+
+> However, I feel that the latter is much more likely to be the case of most of our current instances. I'd rather guard against having misleading arguments and require ourselves to have to think an explicitly mark off cases where we want to leave in unused arguments. Furthermore, turning off this setting will likely not alert any unused variables, which opens us up to a lot of potential refactoring crumbs.
+> 
+> I agree that we should avoid using the jshint ignore blocks, and opt for the single line wherever possible. Not only does the block style have the potential to ignore more errors, but in my experience it seems to also confuse jshint about variables and function declarations (may be fixed in newer versions of jshint).
+
+
+From michelled33 at gmail.com  Thu Apr 10 16:55:15 2014
+From: michelled33 at gmail.com (Michelle)
+Date: Thu, 10 Apr 2014 16:55:15 -0400
+Subject: Infusion Documentation
+Message-ID: <9CF160D1-D851-47C4-A620-2C399A87DEA2@gmail.com>
+
+Hi everyone,
+
+At yesterday's community meeting we discussed the Infusion documentation and made some decisions for what we will be doing with it. Our current documentation has portions that are out of date and misleading. This is for a number of reasons, including the sheer quantity of the current docs and the fast rate of change that the framework has been undergoing. We are currently at the point where it is difficult to know which docs are up to date and which require updating. We have also been discussing for some time a change in strategy for how we make our docs and where we keep them. 
+
+We decided: 
+
+1. We will start storing our documentation in github: https://github.com/fluid-project/infusion-docs
+2. We will mark the current documentation as out of date and move only the accurate docs into the github repo.
+3. API style documentation will be moved into the source code.
+4. New documentation will be written using Markdown and organized as a flat hierarchy of topic specific pages.
+5. New pull requests to the code base will need to be accompanied by a pull request to the documentation with the appropriate changes.
+6. The documentation working group will review new features coming into the framework and the documentation for them. That group is currently comprised of Antranig, Simon, Anastasia and me.
+
+
+We also discussed some ideas for what we would like our documentation to consist of. See the notes below:
+
+
+
+Three types of documentation, from the top down:
+A reference guide (definitive explanation of what's in the framework)
+This is different from what  other software projects have in that we have moved away from having APIs
+Consists of descriptions of the various kinds of JSON configuration that is valid for different types of grades
+As well as describing default values which are supplied by grades, it needs to describe what configuration is accepted by both grades and builtin piece of framework machinery
+This also needs to include background information about different types of components (e.g. the Change Applier), what they're for, and how they work
+The "how do I do X?" documentation (i.e. information that answers specific questions and is indexed by particular tasks or functionality)
+Concepts, goals, intent and style documentation that provides the "big picture" view of the goals and intention of our framework design (examples include, perhaps, the Being and Time wiki page)
+Another example of this is the background information that explains our approach to, say, APIs and their alternatives
+This kind of documentation isn't just "background information," but equally important as part of understanding why the system is the way it is and how you should use it.
+"Speaking like a native" documentation that describes the "natural" or idiomatic ways to develop with Infusion
+
+As always, comments, corrections, questions and suggestions are welcome. :)
+
+Thanks,
+
+Michelle
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140410/d1cdc7ef/attachment.html>
+
+From antranig.basman at colorado.edu  Fri Apr 11 19:42:39 2014
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Fri, 11 Apr 2014 17:42:39 -0600
+Subject: JSHint and whitespace
+Message-ID: <53487DEF.5070101@colorado.edu>
+
+As Justin and I observed in the IRC channel today, jshint has removed all options and capabilities relating 
+to whitespace.
+
+The developer explains that this change is permanent and complete:
+
+http://javascriptjabber.com/082-jsj-jshint-with-anton-kovalyov/
+
+I was unable to find the blog posting he refers to in the transcript in which he claims he announced this 
+change.
+
+He recommends a tool named "jscs" for stylistic issues including whitespace. We could consider adding a 
+further grunt task for this (at the cost of making our somewhat slow lint checking yet slower). It also has 
+a SublimeText plugin
+
+https://github.com/mdevils/node-jscs
+
+Unfortunately this tool is bristling with options in which it seems unprofitable to make a great investment. 
+Another option is to freeze the version of jshint we use at an earlier revision which had support both for 
+"ignore" as well as "trailing" -
+
+It appears that this feature ("ignore") was added at revision
+https://github.com/jshint/jshint/commit/4921d720215126ed5c7c005ac728b2215e9c5e94
+of about 6 months ago
+
+whereas the block of commits which started to remove whitespace support started only a few weeks ago at 
+March 26th, for example
+
+https://github.com/jshint/jshint/commit/4035fef1af4ef426e9dc99918ca3aac0ce44b784
+
+This leaves a substantial window of jshint releases which should be good for us - say from 2.2.0 up to 2.4.4
+
+Personally I'm in favour of this option since I don't suppose we really want a linter that is a "moving 
+target" - should we have once succeeded in linting a file with particular options we don't really want fresh 
+issues emerging or old checks failing.
+
+Alternatively we could abandon the expectation of regularity in whitespace, with the risk that abominations 
+such as my occasional 3-space indents and rampant trailing whitespace start to proliferate once more :)
+
+Cheers,
+A
+
+
+From antranig.basman at colorado.edu  Mon Apr 14 00:35:44 2014
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Sun, 13 Apr 2014 22:35:44 -0600
+Subject: Linting commit
+Message-ID: <534B65A0.2010104@colorado.edu>
+
+I've taken the liberty of following my last suggestion and capping our JSHint version at what in npm is 
+called ~2.4.0 which will currently pull in version 2.4.4 of jshint - this more or less provides what we need 
+in terms of whitespace checking and a reasonably low quantity of bugs.
+
+
+This was done by setting our grunt-contrib-jshint npm version to ~0.9.0. This will continue to work unless 
+either the plugin or jshint release a minor update which backports the whitespace removal. This seems an 
+unlikely result - in that case we would probably have no alternative to fork both projects to freeze their 
+versions at an appropriate point. npm does include a facility which in theory could help us here by the name 
+of "npm shrinkwrap" but from reading the docs it seems to make too many assumptions about the project 
+versioning structure to be applicable to our case of just wanting to freeze the version of one dev 
+dependency. It is a possible avenue to research though.
+
+This result is not quite ideal since the revision of jshint that we would really want is this one:
+
+https://github.com/jshint/jshint/commit/bf886b8f07124ddfbef158d7269e7b3b184a65fe
+
+This fixes a bug that stops jshint ignore:line from being able to counteract the effect of an unused 
+parameter warning. Unfortunately this revision was not assigned a version number (it falls between 2.4.4 and 
+2.5.0), and the commits to eliminate whitespace support follow directly afterwards. In order to compensate 
+for this, I adjusted the several lines where this ignore was applied to instead include the unused parameter 
+in a comment. I also fixed up a case of trailing whitespace that already reappeared in the framework during 
+the couple of days we ran with a jshint which didn't detect it :)
+
+These decisions are easily revisited - I thought it best to push this now since this is a change that will 
+conflict with any outstanding work and it is best that we push ahead as best we can, especially since Justin 
+will be away for the next couple of weeks. Could all those who have outstanding pull requests please now 
+update them against master since probably 1 line in 5 of our codebase has been affected by these linting 
+changes.
+
+Thanks to Justin for steadfastly and consistently pushing through the long work necessary to get this 
+improvement made -
+
+Cheers,
+A
+
+From acheetham at ocadu.ca  Tue Apr 15 10:20:41 2014
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Tue, 15 Apr 2014 14:20:41 +0000
+Subject: floe tools
+In-Reply-To: <91925BF7-492C-475B-88E4-1EFEB302978A@ocadu.ca>
+References: <169E036A-9675-4D31-9608-C9C64780DC3E@ocadu.ca>
+	<5231CE8C-6E76-459D-844C-5C78E337E6E0@gmail.com>
+	<01AC9A9E-908D-4BEA-924C-50255A5B53A8@gmail.com>
+	<91925BF7-492C-475B-88E4-1EFEB302978A@ocadu.ca>
+Message-ID: <70A44128-B73D-4C56-8B30-851BE9CD2BB0@ocadu.ca>
+
+
+On 2014-04-08, at 5:51 PM, Vass, Joanna wrote:
+
+> Linked is the updated floe narrative mocked up in the floe site. Let me know if you have any feedback.
+
+Joanna, this looks really good. The language seems pretty good. I've noticed a couple of places where punctuation might be adjusted, and other small things, but I can adjust them with the HTML implementation. I'll give it a second look-through, and let you know if I have any more major suggestions.
+
+I'd like to start working up the HTML and CSS for this page. Would you be able to update the JIRA with the images, colour codes, etc.?
+    http://issues.fluidproject.org/browse/FLOE-180
+
+Thanks!
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+
+From jtreviranus at faculty.ocadu.ca  Tue Apr 15 11:56:13 2014
+From: jtreviranus at faculty.ocadu.ca (Treviranus, Jutta (Academic))
+Date: Tue, 15 Apr 2014 15:56:13 +0000
+Subject: floe tools
+In-Reply-To: <70A44128-B73D-4C56-8B30-851BE9CD2BB0@ocadu.ca>
+References: <169E036A-9675-4D31-9608-C9C64780DC3E@ocadu.ca>
+	<5231CE8C-6E76-459D-844C-5C78E337E6E0@gmail.com>
+	<01AC9A9E-908D-4BEA-924C-50255A5B53A8@gmail.com>
+	<91925BF7-492C-475B-88E4-1EFEB302978A@ocadu.ca>
+	<70A44128-B73D-4C56-8B30-851BE9CD2BB0@ocadu.ca>
+Message-ID: <E8A0A9DA-3A67-4CE7-A44A-755E89B5094D@faculty.ocadu.ca>
+
+I like the graphics and simple layout and as always the graphics are great.
+
+The opening statement "personally relevant, engaging learning opportunities" points to content and not delivery. We are not diversifying or customizing content but the mode of learning and learning delivery. We are also helping individuals learn how to learn and learn how they learn best. 
+
+I like that we generalize the inclusive design principles but I think we should also indicate that we are addressing the needs of students experiencing disabilities. This is our most urgent user group. Can we add a link to the IDRC and the definition of Inclusive Design? 
+
+The story of FLOE is that learners are diverse, not standard or typical, that accessibility is not achieved through a single configuration or design, that learners learn best when learning is personalized. Also that the OER ecosystem is the perfect place to diversify and personalize learning because of the diversity of resources and the opportunity to collectively create variants. 
+
+Rather than the one TV watching example, which is very limited and doesn't encourage imagining the range of possibilities, can we show a diversity of learners with a diversity of configurations? Among these examples should be learners among the full spectrum of disabilities or barriers to learning including "environmental disabilities."
+
+thanks
+Jutta
+
+
+On Apr 15, 2014, at 10:20 AM, Cheetham, Anastasia <acheetham at ocadu.ca> wrote:
+
+> 
+> On 2014-04-08, at 5:51 PM, Vass, Joanna wrote:
+> 
+>> Linked is the updated floe narrative mocked up in the floe site. Let me know if you have any feedback.
+> 
+> Joanna, this looks really good. The language seems pretty good. I've noticed a couple of places where punctuation might be adjusted, and other small things, but I can adjust them with the HTML implementation. I'll give it a second look-through, and let you know if I have any more major suggestions.
+> 
+> I'd like to start working up the HTML and CSS for this page. Would you be able to update the JIRA with the images, colour codes, etc.?
+>    http://issues.fluidproject.org/browse/FLOE-180
+> 
+> Thanks!
+> 
+> -- 
+> Anastasia Cheetham     Inclusive Design Research Centre
+> acheetham at ocadu.ca           Inclusive Design Institute
+>                                        OCAD University
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From colinbdclark at gmail.com  Tue Apr 15 16:46:56 2014
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Tue, 15 Apr 2014 16:46:56 -0400
+Subject: metadata search mockups
+In-Reply-To: <E10D0B22-6250-4839-914A-EC00D1DF4DFB@ocadu.ca>
+References: <E10D0B22-6250-4839-914A-EC00D1DF4DFB@ocadu.ca>
+Message-ID: <BC5AB47E-054E-46FE-A687-F9975AE9A557@gmail.com>
+
+Hi Joanna,
+
+I?m sorry for being so late to respond to this. They?re really nice mockups. 
+
+A quick question: if the learner has already described their needs and preferences using something like Learner Options or the Exploration Tool, would the relevant filters be automatically selected for them? Or if not, how would search interact with your personal preferences set?
+
+Colin
+
+On Apr 9, 2014, at 5:34 PM, Vass, Joanna <jvass at ocadu.ca> wrote:
+
+> 
+> Hi all,
+> Linked are mockups around searching with metadata and content preferences. The text pasted below describes them. Let me know if you have any questions or feedback
+> 
+> Thanks!
+> Joanna
+> 
+> 
+> 1
+> A learner searches for resources. Results are ordered by the number of modalities they have.  The learner could further specify what they want through a set of filters.
+> 
+> 2
+> Filtering the results brings up relevant resources and makes appropriate content transformations where possible.  For example, selecting content with 'more words' finds content with text and also reveals the alt text for images and turns on transcripts for videos (when the resource is accessed). While selecting content with 'large text' increases the text size for all resources.
+> 
+> 3
+> Filtering resources by 'audio' and 'captions' highlights resources with the available modalities.  An optional text-to-speech widget is also activated if the learner wishes to transform any text content on the resource to audio as well (when the resource is accessed).
+> 
+> 4-6
+> The learner selects a resource. The filters used to find the resource are added as content preferences at the top of the page. The icons serve as an indicator if the preferred content is available on the resource and make appropriate content transformations where available. 
+
+
+From jvass at ocadu.ca  Tue Apr 15 18:11:49 2014
+From: jvass at ocadu.ca (Vass, Joanna)
+Date: Tue, 15 Apr 2014 22:11:49 +0000
+Subject: metadata search mockups
+In-Reply-To: <BC5AB47E-054E-46FE-A687-F9975AE9A557@gmail.com>
+References: <E10D0B22-6250-4839-914A-EC00D1DF4DFB@ocadu.ca>
+	<BC5AB47E-054E-46FE-A687-F9975AE9A557@gmail.com>
+Message-ID: <026847BE-DD39-4A0A-B8B7-3554C59A1CDE@ocadu.ca>
+
+Hi Colin,
+
+I?m not sure what?s the best way to approach this.
+
+If the search filters are effected by preference sets, there will be consistency across all the preference setting tools we have - but this may limit a user to only certain types of content.
+
+If the search filters are not effected by a preference set, each search the user would specify the type of content they want. However, any resource a user selects will be customized according to their preferences. And where a preference is not available, the user would be notified. In these mockups, I was imagining this interaction . The availability of a preference notification is shown through a different icon state.
+
+Let me know your thoughts on this.
+
+Thanks!
+Joanna
+On Apr 15, 2014, at 4:46 PM, Colin Clark <colinbdclark at gmail.com> wrote:
+
+> Hi Joanna,
+> 
+> I?m sorry for being so late to respond to this. They?re really nice mockups. 
+> 
+> A quick question: if the learner has already described their needs and preferences using something like Learner Options or the Exploration Tool, would the relevant filters be automatically selected for them? Or if not, how would search interact with your personal preferences set?
+> 
+> Colin
+> 
+> On Apr 9, 2014, at 5:34 PM, Vass, Joanna <jvass at ocadu.ca> wrote:
+> 
+>> 
+>> Hi all,
+>> Linked are mockups around searching with metadata and content preferences. The text pasted below describes them. Let me know if you have any questions or feedback
+>> 
+>> Thanks!
+>> Joanna
+>> 
+>> 
+>> 1
+>> A learner searches for resources. Results are ordered by the number of modalities they have.  The learner could further specify what they want through a set of filters.
+>> 
+>> 2
+>> Filtering the results brings up relevant resources and makes appropriate content transformations where possible.  For example, selecting content with 'more words' finds content with text and also reveals the alt text for images and turns on transcripts for videos (when the resource is accessed). While selecting content with 'large text' increases the text size for all resources.
+>> 
+>> 3
+>> Filtering resources by 'audio' and 'captions' highlights resources with the available modalities.  An optional text-to-speech widget is also activated if the learner wishes to transform any text content on the resource to audio as well (when the resource is accessed).
+>> 
+>> 4-6
+>> The learner selects a resource. The filters used to find the resource are added as content preferences at the top of the page. The icons serve as an indicator if the preferred content is available on the resource and make appropriate content transformations where available. 
+> 
+
+
+From antranig.basman at colorado.edu  Wed Apr 16 01:21:03 2014
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Tue, 15 Apr 2014 23:21:03 -0600
+Subject: Notes from last week's GPII Architecture special session on Model
+	Transformations
+Message-ID: <534E133F.3080007@colorado.edu>
+
+I've wikified our notes from last Wednesday's meeting (that were taken down in a PiratePad, that we know 
+from painful experience are so easy to get lost) onto this page -
+
+http://wiki.fluidproject.org/display/fluid/Notes+on+Model+Transformation+Semantics
+
+See you all tomorrow,
+Antranig
+
+From acheetham at ocadu.ca  Wed Apr 16 15:13:58 2014
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Wed, 16 Apr 2014 19:13:58 +0000
+Subject: metadata search mockups
+In-Reply-To: <E10D0B22-6250-4839-914A-EC00D1DF4DFB@ocadu.ca>
+References: <E10D0B22-6250-4839-914A-EC00D1DF4DFB@ocadu.ca>
+Message-ID: <72853E5E-6B2D-4051-852F-FE9EAE4830A2@ocadu.ca>
+
+
+On 2014-04-09, at 5:34 PM, Vass, Joanna wrote:
+
+
+Hi all,
+Linked are mockups around searching with metadata and content preferences<http://wiki.fluidproject.org/download/attachments/37855787/metadata-search.pdf?version=1&modificationDate=1397078966717&api=v2>. The text pasted below describes them. Let me know if you have any questions or feedback
+
+Joanna, one thing I don't see is a way to filter results to show things that don't have something. For example, how could I restrict results to items that don't have any text, or don't have any audio? I imagine that might be something users would want to do.
+
+--
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca<mailto:acheetham at ocadu.ca>           Inclusive Design Institute
+                                        OCAD University
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140416/558ac718/attachment.html>
+
+From jvass at ocadu.ca  Wed Apr 16 17:39:36 2014
+From: jvass at ocadu.ca (Vass, Joanna)
+Date: Wed, 16 Apr 2014 21:39:36 +0000
+Subject: metadata search mockups
+In-Reply-To: <72853E5E-6B2D-4051-852F-FE9EAE4830A2@ocadu.ca>
+References: <E10D0B22-6250-4839-914A-EC00D1DF4DFB@ocadu.ca>
+	<72853E5E-6B2D-4051-852F-FE9EAE4830A2@ocadu.ca>
+Message-ID: <321D29EF-E4F7-4B36-B93C-8507B66CCF97@ocadu.ca>
+
+Joanna, one thing I don't see is a way to filter results to show things that don't have something. For example, how could I restrict results to items that don't have any text, or don't have any audio? I imagine that might be something users would want to do.
+
+Good point - I will look into incorporating that.
+
+Thanks!
+Joanna
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140416/b7f79964/attachment.html>
+
+From jhung at ocadu.ca  Thu Apr 17 08:38:02 2014
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Thu, 17 Apr 2014 08:38:02 -0400
+Subject: Metadata Demo Revision 2 - initial testing and remaining tasks
+Message-ID: <CAM7qu_HzCT+qXsnDWPfM3Jr_EqokCYxD0KMnFsqpeLtCykfYzA@mail.gmail.com>
+
+Hi everyone,
+
+I did some initial testing of the Metadata Demo and uncovered some issues.
+We would like to prioritize the remaining fixes / tasks if possible - so
+your input is appreciated.
+
+1. In Safari, when the overview panel is minimized, the "star" button to
+maximize the overview panel should be visible but it is not. This area is
+still clickable and would maximize the panel.
+
+>From the user's perspective, it looks like the panel disappears unless they
+manage to click this invisible zone in the top-left corner. This may be
+related to styling (maybe z-index isn't set properly?).
+
+2. If providing an URL to a valid video, the video does not render and
+isn't playable in the Preview Content tab. This appears to be a regression
+as the preview used to function in the previous demo.
+
+This only happens if choosing "Create new resource" from the landing page.
+
+3. Demo does not work in IE8, and IE9 - the following error appears in the
+console in IE9:
+
+No valid adapter found: pouchDBDataSource.js line 62 character 9
+>
+
+4. Various styling tasks:
+- missing code styling for HTML Output tab
+- initial "<article>" tag is indented too far in the output tab
+- OpenSans permission is incorrect for IE
+
+> @font-face failed Open-Type embedding permission check. Permission must be
+> Installable: OpenSans-Regular.ttf
+> @font-face failed Open-Type embedding permission check. Permission must be
+> Installable: OpenSans-Bold.ttf
+
+
+- Jon.
+
+-- 
+
+*JONATHAN HUNG*
+
+INCLUSIVE DESIGNER, IDRC
+
+
+
+*T:* 416 977 6000 x3951
+
+*F:* 416 977 9844
+
+*E:* jhung at ocadu.ca
+
+
+
+*OCAD UNIVERSITY*
+
+Inclusive Design Research Centre
+
+205 Richmond Street W, Toronto, ON, M5V 1V3
+
+
+
+www.ocadu.ca
+
+www.idrc.ocad.ca
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140417/40068a8f/attachment.html>
+
+From jhung at ocadu.ca  Thu Apr 17 08:39:28 2014
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Thu, 17 Apr 2014 08:39:28 -0400
+Subject: Metadata Demo Revision 2 - initial testing and remaining tasks
+In-Reply-To: <CAM7qu_HzCT+qXsnDWPfM3Jr_EqokCYxD0KMnFsqpeLtCykfYzA@mail.gmail.com>
+References: <CAM7qu_HzCT+qXsnDWPfM3Jr_EqokCYxD0KMnFsqpeLtCykfYzA@mail.gmail.com>
+Message-ID: <CAM7qu_Gg6VYq+S2LqAqA3TzY4Fw7RpiKsrNTeBSwjR65ACqSVg@mail.gmail.com>
+
+Also forgot #5:
+- ensure aria markup is used throughout and markup is valid.
+
+
+On Thu, Apr 17, 2014 at 8:38 AM, Jonathan Hung <jhung at ocadu.ca> wrote:
+
+> Hi everyone,
+>
+> I did some initial testing of the Metadata Demo and uncovered some issues.
+> We would like to prioritize the remaining fixes / tasks if possible - so
+> your input is appreciated.
+>
+> 1. In Safari, when the overview panel is minimized, the "star" button to
+> maximize the overview panel should be visible but it is not. This area is
+> still clickable and would maximize the panel.
+>
+> From the user's perspective, it looks like the panel disappears unless
+> they manage to click this invisible zone in the top-left corner. This may
+> be related to styling (maybe z-index isn't set properly?).
+>
+> 2. If providing an URL to a valid video, the video does not render and
+> isn't playable in the Preview Content tab. This appears to be a regression
+> as the preview used to function in the previous demo.
+>
+> This only happens if choosing "Create new resource" from the landing page.
+>
+> 3. Demo does not work in IE8, and IE9 - the following error appears in the
+> console in IE9:
+>
+> No valid adapter found: pouchDBDataSource.js line 62 character 9
+>>
+>
+> 4. Various styling tasks:
+> - missing code styling for HTML Output tab
+> - initial "<article>" tag is indented too far in the output tab
+> - OpenSans permission is incorrect for IE
+>
+>> @font-face failed Open-Type embedding permission check. Permission must
+>> be Installable: OpenSans-Regular.ttf
+>> @font-face failed Open-Type embedding permission check. Permission must
+>> be Installable: OpenSans-Bold.ttf
+>
+>
+> - Jon.
+>
+> --
+>
+> *JONATHAN HUNG*
+>
+> INCLUSIVE DESIGNER, IDRC
+>
+>
+>
+> *T:* 416 977 6000 x3951
+>
+> *F:* 416 977 9844
+>
+> *E:* jhung at ocadu.ca
+>
+>
+>
+> *OCAD UNIVERSITY*
+>
+> Inclusive Design Research Centre
+>
+> 205 Richmond Street W, Toronto, ON, M5V 1V3
+>
+>
+>
+> www.ocadu.ca
+>
+> www.idrc.ocad.ca
+>
+
+
+
+-- 
+
+*JONATHAN HUNG*
+
+INCLUSIVE DESIGNER, IDRC
+
+
+
+*T:* 416 977 6000 x3951
+
+*F:* 416 977 9844
+
+*E:* jhung at ocadu.ca
+
+
+
+*OCAD UNIVERSITY*
+
+Inclusive Design Research Centre
+
+205 Richmond Street W, Toronto, ON, M5V 1V3
+
+
+
+www.ocadu.ca
+
+www.idrc.ocad.ca
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140417/2c07579a/attachment.html>
+
+From cli at ocadu.ca  Thu Apr 17 11:32:00 2014
+From: cli at ocadu.ca (Li, Cindy)
+Date: Thu, 17 Apr 2014 15:32:00 +0000
+Subject: Metadata Demo Revision 2 - initial testing and remaining tasks
+In-Reply-To: <CAM7qu_Gg6VYq+S2LqAqA3TzY4Fw7RpiKsrNTeBSwjR65ACqSVg@mail.gmail.com>
+References: <CAM7qu_HzCT+qXsnDWPfM3Jr_EqokCYxD0KMnFsqpeLtCykfYzA@mail.gmail.com>
+	<CAM7qu_Gg6VYq+S2LqAqA3TzY4Fw7RpiKsrNTeBSwjR65ACqSVg@mail.gmail.com>
+Message-ID: <7FE3CE59-1C22-4568-8ABB-09CAE52830F9@ocad.ca>
+
+3. Demo does not work in IE8, and IE9 - the following error appears in the console in IE9:
+
+No valid adapter found: pouchDBDataSource.js line 62 character 9
+
+According to pouchDB documentation: http://pouchdb.com/learn.html
+
+?PouchDB is experimental on Internet Explorer 10+, Opera and various mobile browsers and environments?
+"PouchDB requires an ES5 environment, if your browser does not support this (IE < 9, Android < 4.0, Opera Mini) you will need to include the es5-shim<https://github.com/es-shims/es5-shim> library.?
+
+I?ve tried by adding shim and sham libraries but pouchDB still doesn?t work properly with IE8 & 9.
+
+Considering our time limit, we decide to drop the IE8 & 9 support for the metadata demo for the time being.
+
+Cindy
+
+On Apr 17, 2014, at 8:39 AM, Jonathan Hung <jhung at ocadu.ca<mailto:jhung at ocadu.ca>> wrote:
+
+Also forgot #5:
+- ensure aria markup is used throughout and markup is valid.
+
+
+On Thu, Apr 17, 2014 at 8:38 AM, Jonathan Hung <jhung at ocadu.ca<mailto:jhung at ocadu.ca>> wrote:
+Hi everyone,
+
+I did some initial testing of the Metadata Demo and uncovered some issues. We would like to prioritize the remaining fixes / tasks if possible - so your input is appreciated.
+
+1. In Safari, when the overview panel is minimized, the "star" button to maximize the overview panel should be visible but it is not. This area is still clickable and would maximize the panel.
+
+>From the user's perspective, it looks like the panel disappears unless they manage to click this invisible zone in the top-left corner. This may be related to styling (maybe z-index isn't set properly?).
+
+2. If providing an URL to a valid video, the video does not render and isn't playable in the Preview Content tab. This appears to be a regression as the preview used to function in the previous demo.
+
+This only happens if choosing "Create new resource" from the landing page.
+
+3. Demo does not work in IE8, and IE9 - the following error appears in the console in IE9:
+
+No valid adapter found: pouchDBDataSource.js line 62 character 9
+
+4. Various styling tasks:
+- missing code styling for HTML Output tab
+- initial "<article>" tag is indented too far in the output tab
+- OpenSans permission is incorrect for IE
+@font-face failed Open-Type embedding permission check. Permission must be Installable: OpenSans-Regular.ttf
+@font-face failed Open-Type embedding permission check. Permission must be Installable: OpenSans-Bold.ttf
+
+- Jon.
+
+--
+
+JONATHAN HUNG
+
+INCLUSIVE DESIGNER, IDRC
+
+T: 416 977 6000 x3951
+F: 416 977 9844
+E: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+
+OCAD UNIVERSITY
+Inclusive Design Research Centre
+205 Richmond Street W, Toronto, ON, M5V 1V3
+
+www.ocadu.ca<http://www.ocadu.ca/>
+www.idrc.ocad.ca<http://www.idrc.ocad.ca/>
+
+
+
+--
+
+JONATHAN HUNG
+
+INCLUSIVE DESIGNER, IDRC
+
+T: 416 977 6000 x3951
+F: 416 977 9844
+E: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+
+OCAD UNIVERSITY
+Inclusive Design Research Centre
+205 Richmond Street W, Toronto, ON, M5V 1V3
+
+www.ocadu.ca<http://www.ocadu.ca/>
+www.idrc.ocad.ca<http://www.idrc.ocad.ca/>
+_______________________________________________________
+fluid-work mailing list - fluid-work at fluidproject.org<mailto:fluid-work at fluidproject.org>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140417/d8b14063/attachment.html>
+
+From michelled33 at gmail.com  Mon Apr 21 16:34:35 2014
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Mon, 21 Apr 2014 16:34:35 -0400
+Subject: Demo Overview in Infusion
+Message-ID: <4C182649-A221-4BFA-808F-5B95002E987D@gmail.com>
+
+Hey everyone,
+
+The long awaited demo overviews have landed! As part of this change, we have improved the folder hierarchy in the repository. Many of the old links have been updated to reflect this change, but if you come across a issue, please either fix it or let us know about it. 
+
+http://build.fluidproject.org/
+
+http://build.fluidproject.org/infusion/src/demos/
+
+Thanks!
+
+Michelle
+
+
+
+
+
+
+From jhung at ocadu.ca  Wed Apr 23 11:26:15 2014
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Wed, 23 Apr 2014 11:26:15 -0400
+Subject: CSS Framework - Wrap up
+Message-ID: <CAM7qu_FrhFzsd0KdUsV0fpbDZgT4VuG4L1NKwHdn-atq8mx9Ag@mail.gmail.com>
+
+Hi everyone,
+
+I'm just trying to wrap up the discussion about the CSS framework
+recommendation for Infusion.
+
+To summarize the following is the updated recommendation based on earlier
+discussions:
+
+- CSS framework is not recommended for Fluid components at this time
+primarily due to the lack of custom name spacing. Without proper name
+spacing, there is a chance that there will be classname collisions which
+will make it difficult to integrate Fluid components.
+
+- CSS framework is fine to be used for websites, demos, and other
+integration / non-component scenarios.
+
+- Zurb Foundation is the suggested framework to be used.
+
+- Continue using default styles in Fluid components and leave it to the
+integrator to customize with their own CSS framework if they choose to.
+
+- There may be an opportunity to add new features to Learner Preferences
+that can transform CSS framework components (like navigation bars and
+button links). Further discussion is encouraged.
+
+- We will not create contrast themes for CSS frameworks. Creating a theme
+is non-trivial (lots of values to adapt) and s high maintenance (each major
+or minor release will need to be tested - occurs roughly once a month).
+
+- Contrast theme generation using a CSS pre-processor to be investigated.
+Possible pre-processors include: Less, SASS, and Stylus. This will be a
+separate discussion.
+
+For additional details, please refer to this document on the Fluid wiki:
+http://wiki.fluidproject.org/display/fluid/Fluid+Project+Support+for+CSS+Frameworks
+
+
+We have already adopted some of these recommendations internally (i.e for
+the FLOE Metadata Authoring
+demo<http://metadata.floeproject.org/demos/html/index.html>),
+and we would like to formalize this going forward.
+
+Please chime in.
+
+- Jon.
+
+-- 
+
+*JONATHAN HUNG*
+
+INCLUSIVE DESIGNER, IDRC
+
+
+
+*T:* 416 977 6000 x3951
+
+*F:* 416 977 9844
+
+*E:* jhung at ocadu.ca
+
+
+
+*OCAD UNIVERSITY*
+
+Inclusive Design Research Centre
+
+205 Richmond Street W, Toronto, ON, M5V 1V3
+
+
+
+www.ocadu.ca
+
+www.idrc.ocad.ca
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140423/1362453d/attachment.html>
+
+From tony at raisingthefloor.org  Thu Apr 24 04:35:36 2014
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Thu, 24 Apr 2014 10:35:36 +0200
+Subject: Who can update the Infusion docs?
+Message-ID: <CAE9TW9DibDTjnbtvQ5WKq0og5LLpVm-iboi_b8ghq6+P8iej0Q@mail.gmail.com>
+
+Hi, All:
+
+I posted this on the IRC channel a while back with no answer, so I thought
+I'd try the mailing list.
+
+I'm the type of person who likes to tidy up small things when I encounter
+them, and I found a typo on this page ("enlarge" is spelled "enlage" at one
+point):
+
+http://wiki.fluidproject.org/x/KQDcAQ
+
+When I've encountered broken links and typos in other areas of the wiki, I
+can (and do) just fix them.  In this case it seems like I don't have
+permission.  My question is, who is supposed to have permission?
+
+If there's a group and I'm supposed to put in bug reports, just clue me in.
+
+If there's no group and I'm supposed to be able to edit these pages, then
+I'd like to know who can fix that.
+
+Please advise.
+
+Thanks,
+
+
+Tony
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140424/5593c292/attachment.html>
+
+From tony at raisingthefloor.org  Thu Apr 24 04:55:09 2014
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Thu, 24 Apr 2014 10:55:09 +0200
+Subject: Demo Overview in Infusion
+In-Reply-To: <4C182649-A221-4BFA-808F-5B95002E987D@gmail.com>
+References: <4C182649-A221-4BFA-808F-5B95002E987D@gmail.com>
+Message-ID: <CAE9TW9BwN5eKoiERoejOuC25v12wqWMy5L3Dpx7jz1BPdfMGqw@mail.gmail.com>
+
+Hi, All:
+
+Happy to see these shaping up.  I wanted to ask about FSS. On this page and
+other sections of the wiki demo documentation, we mentioned that FSS will
+be deprecated in 1.5:
+
+http://wiki.fluidproject.org/display/docs/FSS+Themes+-+Mist
+
+However the content you sent includes demos for FSS that are built on 1.5:
+
+http://build.fluidproject.org/infusion/src/demos/fss/themes/
+
+In reading some of the threads on FSS, CSS, etc., it sounds like there is
+still a need for parts of FSS (i.e. themes).  It also seems like the
+conversation is ongoing.
+
+My concern is that the two sources don't match.  We should draft a short
+explanation of whether it's deprecated, when people should or shouldn't use
+FSS.  That text should appear in the wiki and the demo site, IMO.
+
+Cheers,
+
+
+Tony
+
+
+On Mon, Apr 21, 2014 at 10:34 PM, Michelle D'Souza <michelled33 at gmail.com>wrote:
+
+> Hey everyone,
+>
+> The long awaited demo overviews have landed! As part of this change, we
+> have improved the folder hierarchy in the repository. Many of the old links
+> have been updated to reflect this change, but if you come across a issue,
+> please either fix it or let us know about it.
+>
+> http://build.fluidproject.org/
+>
+> http://build.fluidproject.org/infusion/src/demos/
+>
+> Thanks!
+>
+> Michelle
+>
+>
+>
+>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140424/4ad11e42/attachment.html>
+
+From acheetham at ocadu.ca  Thu Apr 24 09:08:30 2014
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Thu, 24 Apr 2014 13:08:30 +0000
+Subject: Who can update the Infusion docs?
+In-Reply-To: <CAE9TW9DibDTjnbtvQ5WKq0og5LLpVm-iboi_b8ghq6+P8iej0Q@mail.gmail.com>
+References: <CAE9TW9DibDTjnbtvQ5WKq0og5LLpVm-iboi_b8ghq6+P8iej0Q@mail.gmail.com>
+Message-ID: <672D2A08-E58B-438A-86CF-A300FE17D9A6@ocadu.ca>
+
+
+On 2014-04-24, at 4:35 AM, Tony Atkins wrote:
+
+When I've encountered broken links and typos in other areas of the wiki, I can (and do) just fix them.  In this case it seems like I don't have permission.  My question is, who is supposed to have permission?
+
+Hi, Tony,
+
+We certainly appreciate your efforts at improving our documentation - thanks!
+
+It seems the permissions on the Documentation wiki space were set incorrectly, restricting edit to only internal team members, which was never our intention. I've updated them, so you should have edit permission now. If not, please let me know.
+
+As a heads up, we are planning to completely re-do our Infusion documentation in the semi-near future, switching from a wiki-based platform to HTML in github, so stay tuned for that improvement!
+
+--
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca<mailto:acheetham at ocadu.ca>           Inclusive Design Institute
+                                        OCAD University
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140424/1262c118/attachment.html>
+
+From acheetham at ocadu.ca  Thu Apr 24 09:15:19 2014
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Thu, 24 Apr 2014 13:15:19 +0000
+Subject: Demo Overview in Infusion
+In-Reply-To: <CAE9TW9BwN5eKoiERoejOuC25v12wqWMy5L3Dpx7jz1BPdfMGqw@mail.gmail.com>
+References: <4C182649-A221-4BFA-808F-5B95002E987D@gmail.com>
+	<CAE9TW9BwN5eKoiERoejOuC25v12wqWMy5L3Dpx7jz1BPdfMGqw@mail.gmail.com>
+Message-ID: <7B37BE9D-63CF-4F1E-A6C2-DB687CA7B4D9@ocadu.ca>
+
+
+On 2014-04-24, at 4:55 AM, Tony Atkins wrote:
+
+ I wanted to ask about FSS. On this page and other sections of the wiki demo documentation, we mentioned that FSS will be deprecated in 1.5:
+http://wiki.fluidproject.org/display/docs/FSS+Themes+-+Mist
+
+However the content you sent includes demos for FSS that are built on 1.5:
+http://build.fluidproject.org/infusion/src/demos/fss/themes/
+
+
+Hi, Tony,
+
+We will indeed be deprecating FSS in 1.5, but we will not actually be removing it yet. Since FSS will still technically be part of the 1.5 release, we've left the demos in place. When we formally remove FSS from the following Infusion release, we'll remove the demos as well.
+
+My concern is that the two sources don't match.  We should draft a short explanation of whether it's deprecated, when people should or shouldn't use FSS.  That text should appear in the wiki and the demo site, IMO.
+
+You're absolutely right. We will be ensuring that the status of FSS is clearly communicated with the 1.5 release.
+
+--
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca<mailto:acheetham at ocadu.ca>           Inclusive Design Institute
+                                        OCAD University
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140424/772f7d97/attachment.html>
+
+From tony at raisingthefloor.org  Thu Apr 24 10:08:41 2014
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Thu, 24 Apr 2014 16:08:41 +0200
+Subject: Who can update the Infusion docs?
+In-Reply-To: <672D2A08-E58B-438A-86CF-A300FE17D9A6@ocadu.ca>
+References: <CAE9TW9DibDTjnbtvQ5WKq0og5LLpVm-iboi_b8ghq6+P8iej0Q@mail.gmail.com>
+	<672D2A08-E58B-438A-86CF-A300FE17D9A6@ocadu.ca>
+Message-ID: <CAE9TW9CnAgTvizy7NRqSQgWp6h_dUgtRYdrCq6cH6b+hsZzi3A@mail.gmail.com>
+
+Thanks, Anastasia!
+
+
+Tony
+
+
+On Thu, Apr 24, 2014 at 3:08 PM, Cheetham, Anastasia <acheetham at ocadu.ca>wrote:
+
+>
+>  On 2014-04-24, at 4:35 AM, Tony Atkins wrote:
+>
+>  When I've encountered broken links and typos in other areas of the wiki,
+> I can (and do) just fix them.  In this case it seems like I don't have
+> permission.  My question is, who is supposed to have permission?
+>
+>
+>  Hi, Tony,
+>
+>  We certainly appreciate your efforts at improving our documentation -
+> thanks!
+>
+>  It seems the permissions on the Documentation wiki space were set
+> incorrectly, restricting edit to only internal team members, which was
+> never our intention. I've updated them, so you should have edit permission
+> now. If not, please let me know.
+>
+>  As a heads up, we are planning to completely re-do our Infusion
+> documentation in the semi-near future, switching from a wiki-based platform
+> to HTML in github, so stay tuned for that improvement!
+>
+>  --
+> Anastasia Cheetham     Inclusive Design Research Centre
+> acheetham at ocadu.ca           Inclusive Design Institute
+>                                         OCAD University
+>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140424/b24ad729/attachment.html>
+
+From tony at raisingthefloor.org  Thu Apr 24 10:11:04 2014
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Thu, 24 Apr 2014 16:11:04 +0200
+Subject: Demo Overview in Infusion
+In-Reply-To: <7B37BE9D-63CF-4F1E-A6C2-DB687CA7B4D9@ocadu.ca>
+References: <4C182649-A221-4BFA-808F-5B95002E987D@gmail.com>
+	<CAE9TW9BwN5eKoiERoejOuC25v12wqWMy5L3Dpx7jz1BPdfMGqw@mail.gmail.com>
+	<7B37BE9D-63CF-4F1E-A6C2-DB687CA7B4D9@ocadu.ca>
+Message-ID: <CAE9TW9D8dhuzt3KbRdbkc-NxF9v2NC0WwhCFcjnCL0KsOqhsyw@mail.gmail.com>
+
+Awesome, thanks again.
+
+T
+
+
+On Thu, Apr 24, 2014 at 3:15 PM, Cheetham, Anastasia <acheetham at ocadu.ca>wrote:
+
+>
+>  On 2014-04-24, at 4:55 AM, Tony Atkins wrote:
+>
+>   I wanted to ask about FSS. On this page and other sections of the wiki
+> demo documentation, we mentioned that FSS will be deprecated in 1.5:
+> http://wiki.fluidproject.org/display/docs/FSS+Themes+-+Mist
+>
+>  However the content you sent includes demos for FSS that are built on
+> 1.5:
+> http://build.fluidproject.org/infusion/src/demos/fss/themes/
+>
+>
+>  Hi, Tony,
+>
+>  We will indeed be deprecating FSS in 1.5, but we will not actually be
+> removing it yet. Since FSS will still technically be part of the 1.5
+> release, we've left the demos in place. When we formally remove FSS from
+> the following Infusion release, we'll remove the demos as well.
+>
+>  My concern is that the two sources don't match.  We should draft a short
+> explanation of whether it's deprecated, when people should or shouldn't use
+> FSS.  That text should appear in the wiki and the demo site, IMO.
+>
+>
+>  You're absolutely right. We will be ensuring that the status of FSS is
+> clearly communicated with the 1.5 release.
+>
+>  --
+> Anastasia Cheetham     Inclusive Design Research Centre
+> acheetham at ocadu.ca           Inclusive Design Institute
+>                                         OCAD University
+>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140424/51c29586/attachment.html>
+
+From sbates at ocadu.ca  Fri Apr 25 12:50:08 2014
+From: sbates at ocadu.ca (Bates, Simon)
+Date: Fri, 25 Apr 2014 16:50:08 +0000
+Subject: Infusion 1.5 Dcoumentation
+Message-ID: <30439F1C517CDB4D9D6993D3504E1B08507E46D2@ocadmail-maildb.ocad.ca>
+
+Yesterday afternoon, Michelle, Anastasia, Antranig, and I met to discuss a plan for the documentation for the 1.5 release.
+
+Here's what we are thinking:
+
+
+*       We will use Markdown formatted documents stored in GitHub for the documentation
+
+o   https://github.com/fluid-project/infusion-docs
+
+*       We will try out Steve Githen's tool to extract documentation comments from source code for APIs
+
+In the meeting, we identified the documentation currently in the wiki that we want to move over to Markdown and the other documentation tasks for 1.5.
+
+The meeting notes are below.
+
+Simon
+
+Documentation good right now and to be moved over:
+
+
+*       Developer Guide / How Infusion Works
+
+o   http://wiki.fluidproject.org/display/docs/How+Infusion+Works
+
+*       API - some nodes are "good"
+
+o   such as http://wiki.fluidproject.org/display/docs/ChangeApplier+API - modern and complete
+
+o   http://wiki.fluidproject.org/display/docs/fluid.model.transformWithRules - old but somewhat correct
+
+o   http://wiki.fluidproject.org/display/docs/DOM+Binder+API - old, somewhat correct, but misleading since insufficiently declarative
+
+o   http://wiki.fluidproject.org/display/docs/Renderer+API - old, mostly correct, but documents the renderer which we despise
+
+o   http://wiki.fluidproject.org/display/docs/fluid.progressiveChecker - rubbish and unhelpful
+
+*       http://wiki.fluidproject.org/display/docs/Component+APIs - these are mostly correct and good since we have tried not to make component API changes for several releases now
+
+*       Anything under Utilities can be "stevified"
+
+o   http://wiki.fluidproject.org/display/docs/Utilities
+
+Things we really want that need updating:
+
+
+*       How to Guides may be out of date
+
+Tasks:
+
+
+*       Antranig to check through JIRA: http://issues.fluidproject.org/issues/?jql=project%20%3D%20FLUID%20AND%20fixVersion%20%3D%20%221.5%22%20AND%20resolution%20%3D%20Unresolved%20AND%20component%20%3D%20%22Tech.%20Documentation%22%20ORDER%20BY%20priority%20DESC
+
+Simon to make JIRAs (Blocker 1.5 Component Technical Documentation):
+
+
+*       Convert the non-API docs that we want to keep to markdown and commit to new doc space
+
+o   https://daringfireball.net/projects/markdown/syntax
+
+o   https://github.com/fluid-project/infusion-docs
+
+*       Look over the How To Guides and identify what we want to keep and update
+
+*       Find Steve's doc tool
+
+*       Move individual API docs to comments in the source and use Steve's tool to generate docs
+
+*       Investigate GitHub Pages as a deployment solution
+
+*       Grunt task to concatenate individual Markdown files into a single file
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140425/51a13cb2/attachment.html>
+
+From michelled33 at gmail.com  Fri Apr 25 15:20:40 2014
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Fri, 25 Apr 2014 15:20:40 -0400
+Subject: Demo Overview in Infusion
+In-Reply-To: <7B37BE9D-63CF-4F1E-A6C2-DB687CA7B4D9@ocadu.ca>
+References: <4C182649-A221-4BFA-808F-5B95002E987D@gmail.com>
+	<CAE9TW9BwN5eKoiERoejOuC25v12wqWMy5L3Dpx7jz1BPdfMGqw@mail.gmail.com>
+	<7B37BE9D-63CF-4F1E-A6C2-DB687CA7B4D9@ocadu.ca>
+Message-ID: <5F6CD611-3595-4795-A68A-939992734875@gmail.com>
+
+I actually think it might be better to remove the demos now, since we don't really want *new* users of FSS. Old users can continue with what they were doing and we won't be advertising functionality that is making its way out. 
+
+Michelle
+
+
+
+
+
+On 2014-04-24, at 9:15 AM, "Cheetham, Anastasia" <acheetham at ocadu.ca> wrote:
+
+> 
+> On 2014-04-24, at 4:55 AM, Tony Atkins wrote:
+> 
+>>  I wanted to ask about FSS. On this page and other sections of the wiki demo documentation, we mentioned that FSS will be deprecated in 1.5:
+>> http://wiki.fluidproject.org/display/docs/FSS+Themes+-+Mist
+>> 
+>> However the content you sent includes demos for FSS that are built on 1.5:
+>> http://build.fluidproject.org/infusion/src/demos/fss/themes/
+>> 
+> 
+> Hi, Tony,
+> 
+> We will indeed be deprecating FSS in 1.5, but we will not actually be removing it yet. Since FSS will still technically be part of the 1.5 release, we've left the demos in place. When we formally remove FSS from the following Infusion release, we'll remove the demos as well.
+> 
+>> My concern is that the two sources don't match.  We should draft a short explanation of whether it's deprecated, when people should or shouldn't use FSS.  That text should appear in the wiki and the demo site, IMO.
+> 
+> You're absolutely right. We will be ensuring that the status of FSS is clearly communicated with the 1.5 release.
+> 
+> -- 
+> Anastasia Cheetham     Inclusive Design Research Centre
+> acheetham at ocadu.ca           Inclusive Design Institute
+>                                         OCAD University
+> 
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140425/2d6a0522/attachment.html>
+
+From sbates at ocadu.ca  Fri Apr 25 15:25:48 2014
+From: sbates at ocadu.ca (Bates, Simon)
+Date: Fri, 25 Apr 2014 19:25:48 +0000
+Subject: Infusion 1.5 Dcoumentation
+In-Reply-To: <30439F1C517CDB4D9D6993D3504E1B08507E46D2@ocadmail-maildb.ocad.ca>
+References: <30439F1C517CDB4D9D6993D3504E1B08507E46D2@ocadmail-maildb.ocad.ca>
+Message-ID: <30439F1C517CDB4D9D6993D3504E1B08507E46F4@ocadmail-maildb.ocad.ca>
+
+I have created Jira tickets for the tasks discussed below and added them to a new documentation planning wiki page:
+
+http://wiki.fluidproject.org/display/fluid/Infusion+Documentation+Plan
+
+Simon
+
+From: fluid-work-bounces at fluidproject.org [mailto:fluid-work-bounces at fluidproject.org] On Behalf Of Bates, Simon
+Sent: Friday, April 25, 2014 12:50 PM
+To: Fluid Work
+Subject: Infusion 1.5 Dcoumentation
+
+Yesterday afternoon, Michelle, Anastasia, Antranig, and I met to discuss a plan for the documentation for the 1.5 release.
+
+Here's what we are thinking:
+
+
+*       We will use Markdown formatted documents stored in GitHub for the documentation
+
+o   https://github.com/fluid-project/infusion-docs
+
+*       We will try out Steve Githen's tool to extract documentation comments from source code for APIs
+
+In the meeting, we identified the documentation currently in the wiki that we want to move over to Markdown and the other documentation tasks for 1.5.
+
+The meeting notes are below.
+
+Simon
+
+Documentation good right now and to be moved over:
+
+
+*       Developer Guide / How Infusion Works
+
+o   http://wiki.fluidproject.org/display/docs/How+Infusion+Works
+
+*       API - some nodes are "good"
+
+o   such as http://wiki.fluidproject.org/display/docs/ChangeApplier+API - modern and complete
+
+o   http://wiki.fluidproject.org/display/docs/fluid.model.transformWithRules - old but somewhat correct
+
+o   http://wiki.fluidproject.org/display/docs/DOM+Binder+API - old, somewhat correct, but misleading since insufficiently declarative
+
+o   http://wiki.fluidproject.org/display/docs/Renderer+API - old, mostly correct, but documents the renderer which we despise
+
+o   http://wiki.fluidproject.org/display/docs/fluid.progressiveChecker - rubbish and unhelpful
+
+*       http://wiki.fluidproject.org/display/docs/Component+APIs - these are mostly correct and good since we have tried not to make component API changes for several releases now
+
+*       Anything under Utilities can be "stevified"
+
+o   http://wiki.fluidproject.org/display/docs/Utilities
+
+Things we really want that need updating:
+
+
+*       How to Guides may be out of date
+
+Tasks:
+
+
+*       Antranig to check through JIRA: http://issues.fluidproject.org/issues/?jql=project%20%3D%20FLUID%20AND%20fixVersion%20%3D%20%221.5%22%20AND%20resolution%20%3D%20Unresolved%20AND%20component%20%3D%20%22Tech.%20Documentation%22%20ORDER%20BY%20priority%20DESC
+
+Simon to make JIRAs (Blocker 1.5 Component Technical Documentation):
+
+
+*       Convert the non-API docs that we want to keep to markdown and commit to new doc space
+
+o   https://daringfireball.net/projects/markdown/syntax
+
+o   https://github.com/fluid-project/infusion-docs
+
+*       Look over the How To Guides and identify what we want to keep and update
+
+*       Find Steve's doc tool
+
+*       Move individual API docs to comments in the source and use Steve's tool to generate docs
+
+*       Investigate GitHub Pages as a deployment solution
+
+*       Grunt task to concatenate individual Markdown files into a single file
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140425/b24d0b84/attachment.html>
+
+From colinbdclark at gmail.com  Mon Apr 28 09:43:48 2014
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Mon, 28 Apr 2014 09:43:48 -0400
+Subject: Demo Overview in Infusion
+In-Reply-To: <5F6CD611-3595-4795-A68A-939992734875@gmail.com>
+References: <4C182649-A221-4BFA-808F-5B95002E987D@gmail.com>
+	<CAE9TW9BwN5eKoiERoejOuC25v12wqWMy5L3Dpx7jz1BPdfMGqw@mail.gmail.com>
+	<7B37BE9D-63CF-4F1E-A6C2-DB687CA7B4D9@ocadu.ca>
+	<5F6CD611-3595-4795-A68A-939992734875@gmail.com>
+Message-ID: <EAF2364B-8EFD-4EF0-9743-B2382B55738C@gmail.com>
+
++1. We should remove the demos for deprecated features like the FSS before releasing 1.5.
+
+Colin
+
+On Apr 25, 2014, at 3:20 PM, Michelle D'Souza <michelled33 at gmail.com> wrote:
+
+> I actually think it might be better to remove the demos now, since we don't really want *new* users of FSS. Old users can continue with what they were doing and we won't be advertising functionality that is making its way out. 
+> 
+> Michelle
+> 
+> 
+> 
+> 
+> 
+> On 2014-04-24, at 9:15 AM, "Cheetham, Anastasia" <acheetham at ocadu.ca> wrote:
+> 
+>> 
+>> On 2014-04-24, at 4:55 AM, Tony Atkins wrote:
+>> 
+>>>  I wanted to ask about FSS. On this page and other sections of the wiki demo documentation, we mentioned that FSS will be deprecated in 1.5:
+>>> http://wiki.fluidproject.org/display/docs/FSS+Themes+-+Mist
+>>> 
+>>> However the content you sent includes demos for FSS that are built on 1.5:
+>>> http://build.fluidproject.org/infusion/src/demos/fss/themes/
+>>> 
+>> 
+>> Hi, Tony,
+>> 
+>> We will indeed be deprecating FSS in 1.5, but we will not actually be removing it yet. Since FSS will still technically be part of the 1.5 release, we've left the demos in place. When we formally remove FSS from the following Infusion release, we'll remove the demos as well.
+>> 
+>>> My concern is that the two sources don't match.  We should draft a short explanation of whether it's deprecated, when people should or shouldn't use FSS.  That text should appear in the wiki and the demo site, IMO.
+>> 
+>> You're absolutely right. We will be ensuring that the status of FSS is clearly communicated with the 1.5 release.
+>> 
+>> -- 
+>> Anastasia Cheetham     Inclusive Design Research Centre
+>> acheetham at ocadu.ca           Inclusive Design Institute
+>>                                         OCAD University
+>> 
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+

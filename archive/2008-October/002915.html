@@ -1,0 +1,147 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Infusion 0.5 - Reorderer problem
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Infusion%200.5%20-%20Reorderer%20problem&In-Reply-To=%3C1223238071.48e921b7be8a4%40mail.caret.cam.ac.uk%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002914.html">
+   <LINK REL="Next"  HREF="002916.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Infusion 0.5 - Reorderer problem</H1>
+    <B>nicolaas.matthijs at caret.cam.ac.uk</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Infusion%200.5%20-%20Reorderer%20problem&In-Reply-To=%3C1223238071.48e921b7be8a4%40mail.caret.cam.ac.uk%3E"
+       TITLE="Infusion 0.5 - Reorderer problem">nicolaas.matthijs at caret.cam.ac.uk
+       </A><BR>
+    <I>Sun Oct  5 20:21:11 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002914.html">Infusion 0.5 - Reorderer problem
+</A></li>
+        <LI>Next message: <A HREF="002916.html">Infusion 0.5 - Reorderer problem
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2915">[ date ]</a>
+              <a href="thread.html#2915">[ thread ]</a>
+              <a href="subject.html#2915">[ subject ]</a>
+              <a href="author.html#2915">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>This is the code I use:
+
+======================
+
+var grabHandleFinder, createAvatar, options;
+
+grabHandleFinder = function(item){
+  return jQuery(&quot;[id=draghandle_&quot; + item.id + &quot;]&quot;);
+};
+
+createAvatar = function(el){
+  var div = document.createElement(&quot;div&quot;);
+  var element = $(el);
+  div.style.width = element.width() + &quot;px&quot;;
+  div.style.height = element.height() + &quot;px&quot;;
+  div.innerHTML = el.innerHTML;
+  div.style.backgroundColor = &quot;#EEEEEE&quot;;
+  div.className = &quot;widget_dragging&quot;;
+  return div;
+};
+
+options = {
+  styles:  {
+    mouseDrag: &quot;orderable-mouse-drag&quot;,
+    dropMarker: &quot;orderable-drop-marker-box&quot;,
+    avatar: &quot;orderable-avatar-clone&quot;
+  },
+  selectors: {
+    columns: &quot;.groupWrapper&quot;,
+    modules: &quot;.widget1&quot;,
+    grabHandle: grabHandleFinder,
+  },
+  listeners: {
+    afterMove: saveState
+  },
+  avatarCreator: createAvatar
+};
+
+fluid.reorderLayout(&quot;#widgetscontainer&quot;, options);
+
+======================
+
+Interestingly, if I remove 'avatarCreator: createAvatar' from the options
+and use the default avatar creator, everything works fine. (And it has
+improved quite a lot, congratulations !). For me, the default one is just
+fine, so I'm no longer blocked.
+
+Nicolaas
+
+&gt;<i> Quoting <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">antranig at caret.cam.ac.uk</A>:
+</I>&gt;<i>
+</I>&gt;<i> Hi there Nico - no, this isn't something I've seen before. Can you paste
+</I>&gt;<i> your options structure that you are passing to the Reorderer, in particular
+</I>&gt;<i> the section which defines the grab handle?
+</I>&gt;<i>
+</I>&gt;<i> Cheers,
+</I>&gt;<i> A.
+</I>&gt;<i>
+</I>&gt;<i> Quoting <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">nicolaas.matthijs at caret.cam.ac.uk</A>:
+</I>&gt;<i>
+</I>&gt;<i> &gt; Thanks for the response Antranig. I have now found out that I had some
+</I>&gt;<i> &gt; old version of the Fluid Keyboard a11y plugin included somewhere. If I
+</I>&gt;<i> &gt; removed that one, it started working ...
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; But I do see a different problem now. I am able to drag portlets around,
+</I>&gt;<i> &gt; but if I drop one, and then immediately try to drag the same one again,
+</I>&gt;<i> &gt; nothing happens and I get the following error :
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; ========
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; handlePos has no properties
+</I>&gt;<i> &gt; [Break on this error] var handleMidX = handlePos[0] + handleWidth / 2;
+</I>&gt;<i> &gt; GeometricManager.... (line 329)
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> ----------------------------------------------------------------
+</I>&gt;<i> This message was sent using IMP, the Internet Messaging Program.
+</I>&gt;<i>
+</I>&gt;<i>
+</I>
+
+
+
+----------------------------------------------------------------
+This message was sent using IMP, the Internet Messaging Program.
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002914.html">Infusion 0.5 - Reorderer problem
+</A></li>
+	<LI>Next message: <A HREF="002916.html">Infusion 0.5 - Reorderer problem
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2915">[ date ]</a>
+              <a href="thread.html#2915">[ thread ]</a>
+              <a href="subject.html#2915">[ subject ]</a>
+              <a href="author.html#2915">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

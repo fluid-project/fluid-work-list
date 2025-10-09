@@ -1,0 +1,141 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> First pass at default order convention
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20First%20pass%20at%20default%20order%20convention&In-Reply-To=%3C93CB4868-5237-4389-ABCE-07C4540B7B52%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008788.html">
+   <LINK REL="Next"  HREF="008791.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>First pass at default order convention</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20First%20pass%20at%20default%20order%20convention&In-Reply-To=%3C93CB4868-5237-4389-ABCE-07C4540B7B52%40gmail.com%3E"
+       TITLE="First pass at default order convention">obara.justin at gmail.com
+       </A><BR>
+    <I>Thu Jan 31 10:53:03 EST 2013</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008788.html">First pass at default order convention
+</A></li>
+        <LI>Next message: <A HREF="008791.html">First pass at default order convention
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8790">[ date ]</a>
+              <a href="thread.html#8790">[ thread ]</a>
+              <a href="subject.html#8790">[ subject ]</a>
+              <a href="author.html#8790">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Thanks for catching those missed renderer options. 
+
+I'm happy with the changes you've made too. In particular the grouping of the component specific options adjacent to the invokers. I figure many of these will fit into the new section we talked about at the meeting yesterday for adding properties onto a component, and having them close to the components methods would make sense. 
+
+In terms of where the events are. I kind of like having the renderer options close to the view ones, as they are more semantically related to one another. However, it's not a deal breaker for me either way. If we did move events, I think it might make sense to place them closer to the model options or below the renderer ones. 
+
+Thanks
+Justin
+
+On 2013-01-31, at 10:43 AM, &quot;Cheetham, Anastasia&quot; &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">acheetham at ocadu.ca</A>&gt; wrote:
+
+&gt;<i> 
+</I>&gt;<i> On 2013-01-31, at 9:40 AM, Justin Obara wrote:
+</I>&gt;<i> 
+</I>&gt;&gt;<i> As part of the community meeting yesterday we talked about developing a convention for how we order our options in a components defaults. Below is the first pass at developing that convention. Please provide feedback and alternatives as necessary. Also, feel free to add in any missing options.
+</I>&gt;<i> 
+</I>&gt;<i> This looks pretty good, Justin. The comments on the groups really help to make it clear what's what.
+</I>&gt;<i> 
+</I>&gt;<i> One thing I notice (and like) is the grouping of options related to specific grades (renderer, view, etc). I think that makes a lot of sense. With that conceptual grouping going on, would it make sense to keep all of the grade-based groupings together? That would mean moving the event-related options up before the component-specific options. It's only a small change, but since we're thinking this through&#8230;
+</I>&gt;<i> 
+</I>&gt;<i> I've also added a couple of renderer-specific options.
+</I>&gt;<i> 
+</I>&gt;<i> So it might look like this:
+</I>&gt;<i> 
+</I>&gt;<i> fluid.defaults(&quot;fluid.component&quot;, {
+</I>&gt;<i> 
+</I>&gt;<i>   // gradeNames should always go first, so we know what &quot;type&quot; of component is being defined.
+</I>&gt;<i>   gradeNames: [&quot;fluid.rendererComponent&quot;, &quot;autoInit&quot;],
+</I>&gt;<i> 
+</I>&gt;<i>   // init functions should go next
+</I>&gt;<i>   // note these can be inferred by the framework now, and soon will be obsolete
+</I>&gt;<i>   preInitFunction: &quot;fluid.component.preInit&quot;,
+</I>&gt;<i>   postInitFunction: &quot;fluid.component.postInit&quot;,
+</I>&gt;<i>   finalInitFunction: &quot;fluid.component.finalInit&quot;,
+</I>&gt;<i> 
+</I>&gt;<i>   // standard option for model defaults
+</I>&gt;<i>   model: {},
+</I>&gt;<i>   applier: &quot;&quot;
+</I>&gt;<i> 
+</I>&gt;<i>   // standard options for defining view related options
+</I>&gt;<i>   selectors: {},
+</I>&gt;<i>   strings: {},
+</I>&gt;<i>   styles: {},
+</I>&gt;<i> 
+</I>&gt;<i>   // event related options
+</I>&gt;<i>   events: {},
+</I>&gt;<i>   listeners: {},
+</I>&gt;<i> 
+</I>&gt;<i>   // standard options for renderer components 
+</I>&gt;<i>   renderOnInit: true,
+</I>&gt;<i>   selectorsToIgnore: [],
+</I>&gt;<i>   repeatingSelectors: [],
+</I>&gt;<i>   protoTree: {},  // mutually exclusive with produceTree
+</I>&gt;<i>   produceTree: &quot;&quot;,
+</I>&gt;<i>   rendererFnOptions: {},
+</I>&gt;<i>   rendererOptions: {},
+</I>&gt;<i> 
+</I>&gt;<i>   // templates, usually used with renderer components
+</I>&gt;<i>   resources: {} // template
+</I>&gt;<i> 
+</I>&gt;<i>   // component specific options
+</I>&gt;<i>   compOpt1: &quot;&quot;,
+</I>&gt;<i>   compOpt2: {},
+</I>&gt;<i>   compOptETC: [],
+</I>&gt;<i> 
+</I>&gt;<i>   // component methods
+</I>&gt;<i>   invokers: {},
+</I>&gt;<i> 
+</I>&gt;<i>   // child components
+</I>&gt;<i>   components: {}
+</I>&gt;<i> });
+</I>&gt;<i> 
+</I>&gt;<i> -- 
+</I>&gt;<i> Anastasia Cheetham     Inclusive Design Research Centre
+</I>&gt;<i> <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">acheetham at ocadu.ca</A>           Inclusive Design Institute
+</I>&gt;<i>                                        OCAD University
+</I>&gt;<i> 
+</I>&gt;<i> &lt;winmail.dat&gt;
+</I>
+</PRE>
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008788.html">First pass at default order convention
+</A></li>
+	<LI>Next message: <A HREF="008791.html">First pass at default order convention
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8790">[ date ]</a>
+              <a href="thread.html#8790">[ thread ]</a>
+              <a href="subject.html#8790">[ subject ]</a>
+              <a href="author.html#8790">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

@@ -1,0 +1,137 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Crikey, it's a pull request! (was Re: Pull requests and review on every merge to master)
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Crikey%2C%20it%27s%20a%20pull%20request%21%20%28was%20Re%3A%20Pull%20requests%20and%20review%20on%0A%20every%20merge%20to%20master%29&In-Reply-To=%3C4EBF635E.7040102%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008245.html">
+   <LINK REL="Next"  HREF="008248.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Crikey, it's a pull request! (was Re: Pull requests and review on every merge to master)</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Crikey%2C%20it%27s%20a%20pull%20request%21%20%28was%20Re%3A%20Pull%20requests%20and%20review%20on%0A%20every%20merge%20to%20master%29&In-Reply-To=%3C4EBF635E.7040102%40colorado.edu%3E"
+       TITLE="Crikey, it's a pull request! (was Re: Pull requests and review on every merge to master)">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Sun Nov 13 06:27:42 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008245.html">Video player minimum viable product
+</A></li>
+        <LI>Next message: <A HREF="008248.html">Crikey, it's a pull request! (was Re: Pull requests and review on every merge to master)
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8246">[ date ]</a>
+              <a href="thread.html#8246">[ thread ]</a>
+              <a href="subject.html#8246">[ subject ]</a>
+              <a href="author.html#8246">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>I've just issued our first pull request in a little while for Cindy and my FLUID-4525 FatPanel 
+simplification work - here is the headline summary from the request:
+
+&gt;<i> The main goal of this branch was a considerable simplification of the code in &quot;FatPanel&quot; UIOptions - this
+</I>&gt;<i> has slashed 1/3 of the code in FatPanelUIOptions.js leaving behind 240 lines which are a lot more
+</I>&gt;<i> semantic than before. This has required widespread tweaks to framework support for &quot;foreign iframes&quot; -
+</I>&gt;<i> the new strategy is to send only jQuery's code (and direct dependents, such as jQuery UI plugins) into
+</I>&gt;<i> the foreign iframes, and keep all of the Fluid framework code (IoC and components) etc. behind as a
+</I>&gt;<i> single system in the &quot;home iframe&quot;. This makes a lot of the workflow in FatPanel very much simpler and
+</I>&gt;<i> returns its structure as a single-rooted component tree to be very similar to that in the other two
+</I>&gt;<i> configurations.
+</I>
+&gt;<i> The opportunity was also taken to resolve a number of issues with the event system that
+</I>&gt;<i> were discovered in the phase leading up to the Infusion 1.4 release (FLUID-4338, FLUID-4398, FLUID-4337,
+</I>&gt;<i> FLUID-4151, and a much older issue FLUID-4028). This rationalises the system a lot and adds considerable
+</I>&gt;<i> expressiveness in the form of new &quot;boiled listeners&quot; - that is, it is not necessary to create an entire
+</I>&gt;<i> new event for each required signature, each listener may freely adjust the signature that it receives
+</I>&gt;<i> just for itself. Also notable is support for &quot;composite boiled events&quot; which allow an event to be derived
+</I>&gt;<i> (&quot;boiled&quot;) from more than one base event. The derived event fires only once one firing is received from
+</I>&gt;<i> each of the base set, and its signature may be boiled over any of the component events.
+</I>
+&gt;<i> The general improvements to the framework for cross-iframe support are under FLUID-4536 - there have also been
+</I>&gt;<i> general improvements in framework diagnostics. Each event firer in the system is now supplied with a
+</I>&gt;<i> descriptive name that allows the identity of each event firing to be logged reasonably intelligibly. This
+</I>&gt;<i> is a prelude to a more general UI for getting access to IoC diagnostics at runtime. There were also some
+</I>&gt;<i> defensive fixes to the IoC system heading off some errors which have (probably) not yet been observed in
+</I>&gt;<i> cases where components are created as a result of the firing of non-IoC events. The &quot;instantiator&quot; system
+</I>&gt;<i> awaits more comprehensive overhaul as part of the FLUID-4392 additive demands blocks work.
+</I>
+I thought this was also a great time to respond to Michelle's point below. It's one I agree wholeheartedly 
+with the principle of - but I wanted to air a few concerns about whether we can make it work in practice.
+
+Having more review is certainly a great thing - but there are two real-world issues which intrude
+i) Our resources as a community to provide review are quite limited - even during the urgent period during 
+our last review cycle, there were some times when reviews were backed up as much as two weeks.
+ii) Many of our &quot;disasters&quot; (Colin will now surely take the opportunity to warn me for the use of 
+unnecessary emotive language : P) that we have run into as potentially dangerous bits of code getting into 
+trunk have IME been disaster of review rather than disasters after lack of review... I have been guilty as 
+well as many others in just not looking closely enough at code I have been given to review to see the latent 
+problems in it...
+
+So these suggest to me that review is a weapon to be used sparingly - I worry that if we put up everything 
+for review constantly, it may just reduce our vigilance for those cases where review is even more important. 
+Personally I appreciated our &quot;two-phase&quot; model, where the period leading up to a release is more tightly 
+controlled, with smaller changes, more carefully reviewed, leaving the period after a release where more 
+sweeping changes can be made more quickly without so much formality.
+
+That said, I am extremely excited for us to move to the 100% review model, assuming we can actually make it 
+work economically - in the interests of testing this out, I am putting this FLUID-4525 branch up for pull + 
+review in order to see what happens to it :)
+
+Cheers,
+A.
+
+On 14/10/2011 13:22, Michelle D'Souza wrote:
+&gt;<i> Hi everyone,
+</I>&gt;<i>
+</I>&gt;<i> Now that we have 1.4 out I think it's a good time to reflect on our process and consider if we want to make
+</I>&gt;<i> some changes. We had a very long bug parade this time around which has got us into the habit of working in
+</I>&gt;<i> branches and making pull requests. I really like working in this way and I'm wondering what people think
+</I>&gt;<i> about extending that process to open coding.
+</I>&gt;<i>
+</I>&gt;<i> On the positive side it will mean that at least two people will have knowledge of code before it gets into
+</I>&gt;<i> the master repo. It should also catch bugs earlier in the process and might cut down on some of the review
+</I>&gt;<i> tasks we end up doing at the end of a release cycle.
+</I>&gt;<i>
+</I>&gt;<i> On the negative side it means that people with push access to the repo will need to be vigilant about
+</I>&gt;<i> looking at pull requests throughout the release cycle.
+</I>&gt;<i>
+</I>&gt;<i> I'd love to hear what other people think about this as we enter open coding again.
+</I>&gt;<i>
+</I>&gt;<i> Thanks,
+</I>&gt;<i>
+</I>&gt;<i> Michelle
+</I></PRE>
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008245.html">Video player minimum viable product
+</A></li>
+	<LI>Next message: <A HREF="008248.html">Crikey, it's a pull request! (was Re: Pull requests and review on every merge to master)
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8246">[ date ]</a>
+              <a href="thread.html#8246">[ thread ]</a>
+              <a href="subject.html#8246">[ subject ]</a>
+              <a href="author.html#8246">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

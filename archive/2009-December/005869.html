@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Wrapping around in ListReorderer
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Wrapping%20around%20in%20ListReorderer&In-Reply-To=%3C4B188E21.1030107%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005868.html">
+   <LINK REL="Next"  HREF="005939.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Wrapping around in ListReorderer</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Wrapping%20around%20in%20ListReorderer&In-Reply-To=%3C4B188E21.1030107%40colorado.edu%3E"
+       TITLE="Wrapping around in ListReorderer">Antranig.Basman at colorado.edu
+       </A><BR>
+    <I>Fri Dec  4 04:20:49 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005868.html">Wrapping around in ListReorderer
+</A></li>
+        <LI>Next message: <A HREF="005939.html">Wrapping around in ListReorderer
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5869">[ date ]</a>
+              <a href="thread.html#5869">[ thread ]</a>
+              <a href="subject.html#5869">[ subject ]</a>
+              <a href="author.html#5869">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi there Armin - the LayoutHandlers within the Reorderer are now 
+parameterised with &quot;parallel&quot; and &quot;perpendicular&quot; &quot;strategies&quot; (if Colin 
+has had even a thimbleful of wine this evening he is going to come after 
+me now :)  which are used to compute the results of keyboard and other 
+navigation. These directions are assessed relative to the &quot;dominant&quot; 
+orientation configured into the LayoutHandler (horizontal, vertical). 
+Around line 576 these are mapped onto methods of the corresponding name 
+in GeometricManager - the one of greatest interest to you is 
+&quot;that.logicalFrom&quot; defined at line 464. In order to configure 
+non-wrapped navigation, the best method would be to add an extra 
+argument to &quot;getRelativeElement&quot; above it to defeat wrapping and then 
+define a new GeometricManager strategy and label to go with it. The best 
+naming would probably be to rename the existing &quot;logicalFrom&quot; to 
+&quot;logicalWrapFrom&quot; by analogy to &quot;lockedWrapFrom&quot; below it, and call your 
+new strategy &quot;logicalFrom&quot;. This is fine since these methods have never 
+been advertised as part of a public API...
+
+Sorry for the slight obscurity of implementation but it at least means 
+that this work you are doing now has a clear place to take in an 
+existing infrastructure of named parameterisation :P
+
+Do ask more if there are any further obscure points -
+Cheers,
+A.
+
+Armin Krauss wrote:
+&gt;<i> Hi everyone,
+</I>&gt;<i> 
+</I>&gt;<i> I am intending to work on this JIRA 
+</I>&gt;<i> <A HREF="http://issues.fluidproject.org/browse/FLUID-3391">http://issues.fluidproject.org/browse/FLUID-3391</A>
+</I>&gt;<i> 
+</I>&gt;<i> The idea is to make the wrapping around in the list reorderer 
+</I>&gt;<i> configurable since it might
+</I>&gt;<i> confuse some users (especially blind user might find it challenging to 
+</I>&gt;<i> move an item in a
+</I>&gt;<i> list with no end).
+</I>&gt;<i> 
+</I>&gt;<i> I tried to understand how it is done but I am lost. I did some diffs of 
+</I>&gt;<i> old code that fixed
+</I>&gt;<i> JIRA <A HREF="http://issues.fluidproject.org/browse/FLUID-1491">http://issues.fluidproject.org/browse/FLUID-1491</A>
+</I>&gt;<i> which fixes the wrapping issue.
+</I>&gt;<i> 
+</I>&gt;<i> There are not much comments in the code explaining what is going on and 
+</I>&gt;<i> I would be
+</I>&gt;<i> happy for any help that points me in the right direction.
+</I>&gt;<i> 
+</I>&gt;<i> I will be in tomorrow morning to work on this for 2 or 3 hours.
+</I>&gt;<i> 
+</I>&gt;<i> Thanks for any hint.
+</I>&gt;<i> 
+</I>&gt;<i> Armin
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> ------------------------------------------------------------------------
+</I>&gt;<i> 
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005868.html">Wrapping around in ListReorderer
+</A></li>
+	<LI>Next message: <A HREF="005939.html">Wrapping around in ListReorderer
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5869">[ date ]</a>
+              <a href="thread.html#5869">[ thread ]</a>
+              <a href="subject.html#5869">[ subject ]</a>
+              <a href="author.html#5869">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

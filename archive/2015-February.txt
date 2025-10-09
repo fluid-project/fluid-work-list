@@ -1,0 +1,158 @@
+From obara.justin at gmail.com  Thu Feb  5 13:39:07 2015
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 5 Feb 2015 13:39:07 -0500
+Subject: GSoC 2015 community meeting (Feb 11)
+Message-ID: <A69EC69D-F0C9-4A0F-83E8-8E598452DD65@gmail.com>
+
+For the upcoming community meeting (Feb 11) we'll be brainstorming project ideas for the upcoming GSoC year. Please come and share your ideas. They should be inclusion related, and (since this is GSoC) require some development. 
+
+Thanks
+Justin
+
+
+From colinbdclark at gmail.com  Thu Feb  5 17:27:35 2015
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Thu, 5 Feb 2015 17:27:35 -0500
+Subject: GSoC 2015 community meeting (Feb 11)
+In-Reply-To: <A69EC69D-F0C9-4A0F-83E8-8E598452DD65@gmail.com>
+References: <A69EC69D-F0C9-4A0F-83E8-8E598452DD65@gmail.com>
+Message-ID: <1FCF26A8-20D4-4A2C-9FD3-05C83E53923F@gmail.com>
+
+In case people aren't familiar with GSoC, it's Google Summer of Code, a program that Google runs to support participation in open source communities by students. Here's a link:
+
+https://developers.google.com/open-source/soc/?csw=1
+
+Colin
+
+> On Feb 5, 2015, at 1:39 PM, Justin Obara <obara.justin at gmail.com> wrote:
+> 
+> For the upcoming community meeting (Feb 11) we'll be brainstorming project ideas for the upcoming GSoC year. Please come and share your ideas. They should be inclusion related, and (since this is GSoC) require some development. 
+> 
+> Thanks
+> Justin
+
+
+From Aaron.S.Davis at Colorado.EDU  Mon Feb  9 11:33:46 2015
+From: Aaron.S.Davis at Colorado.EDU (Aaron S Davis)
+Date: Mon, 9 Feb 2015 09:33:46 -0700
+Subject: Documentation for "Adding a Basic Preferences Editor to a Site"
+Message-ID: <CABfAVdFdc+fsThqXEZUp4mTPDK_FALJC2-=Qgm9_mbn6A2LASg@mail.gmail.com>
+
+Hello,
+
+I am attempting to add a preferences editor to a site I am working on. My
+intention is to add an editor like the one on http://www.floeproject.org.
+I've followed the instructions here:
+http://wiki.fluidproject.org/display/docs/Tutorial+-+Adding+a+Basic+Preferences+Editor+to+a+Site
+because this is still a TODO in the github documentation.
+
+However, it seems like this documentation is out of sync with the current
+master. Notably, the fss package seems to have been deprecated.
+
+I've got the editor to show up by changing some paths and adding some other
+css files, but most of the functions don't appear to do anything, or do the
+wrong thing. For instance, right now, changing the text size or text style
+changes things in preferences editor, but not on the page itself (though
+you need to hide and show the editor for these changes to take effect). You
+can see what I've attempted on our dev server here:
+http://phet-dev.colorado.edu/
+
+I haven't spent too much time debugging this, but I wanted to see if there
+is an easy answer first before spending a lot of time on it. Thanks! Also,
+if this is the wrong place to send questions like this, please let me know.
+I couldn't seem to find a help email address to send this to.
+
+Warmly,
+Aaron
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150209/f252ea7a/attachment.html>
+
+From obara.justin at gmail.com  Mon Feb  9 12:26:48 2015
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 9 Feb 2015 12:26:48 -0500
+Subject: Documentation for "Adding a Basic Preferences Editor to a Site"
+In-Reply-To: <CABfAVdFdc+fsThqXEZUp4mTPDK_FALJC2-=Qgm9_mbn6A2LASg@mail.gmail.com>
+References: <CABfAVdFdc+fsThqXEZUp4mTPDK_FALJC2-=Qgm9_mbn6A2LASg@mail.gmail.com>
+Message-ID: <B63FF900-3F15-492B-ACC4-6C5872297400@gmail.com>
+
+Hi Aaron,
+
+Comments inline below.
+
+Thanks
+Justin
+
+
+> On Feb 9, 2015, at 11:33 AM, Aaron S Davis <Aaron.S.Davis at Colorado.EDU> wrote:
+> 
+> Hello,
+> 
+> I am attempting to add a preferences editor to a site I am working on. My intention is to add an editor like the one on http://www.floeproject.org <http://www.floeproject.org/>. I've followed the instructions here: http://wiki.fluidproject.org/display/docs/Tutorial+-+Adding+a+Basic+Preferences+Editor+to+a+Site <http://wiki.fluidproject.org/display/docs/Tutorial+-+Adding+a+Basic+Preferences+Editor+to+a+Site> because this is still a TODO in the github documentation.
+
+Sorry about the confusion, we are in the process of moving our documentation over to a new site. There is some additional documentation in github, https://github.com/fluid-project/infusion-docs/blob/master/src/documents/tutorial-userInterfaceOptions/UserInterfaceOptions.md ; however this has also not yet been updated for the changes made in master. 
+
+But judging by a quick look at the site you linked to, it seems you are on the right track.
+
+> 
+> However, it seems like this documentation is out of sync with the current master. Notably, the fss package seems to have been deprecated.
+
+Yes, FSS was removed after the 1.5 release and will not be included in the 2.0 release. As mentioned, the docs have not yet been updated for the current work in master.
+
+> 
+> I've got the editor to show up by changing some paths and adding some other css files, but most of the functions don't appear to do anything, or do the wrong thing. For instance, right now, changing the text size or text style changes things in preferences editor, but not on the page itself (though you need to hide and show the editor for these changes to take effect). You can see what I've attempted on our dev server here: http://phet-dev.colorado.edu/ <http://phet-dev.colorado.edu/>
+Part of the trick may be in understanding how the changes are made. For text-size we change the font-size set on the HTML element. For this to change your page, you'll need to have sizes set in units bound to the font-size such as "em" or "rem". You could also create your own enactor if you'd prefer a different way for modifying the text-size on your page. I did a quick look, and it seems the text-size you have specified is in "px", which won't change. Here's a simple tool that would help you convert those to em values if you'd like, http://pxtoem.com.
+
+The editor itself will not show any changes until it is re-opened. This is to prevent the interface from changing on a users as they are interacting with it. This prevents issues where a user puts it into a state where they can no longer interact with it (e.g. making the font too large, setting a contrast that they can no longer distinguish the items on the screen, or just having items move under their mouse). 
+
+> I haven't spent too much time debugging this, but I wanted to see if there is an easy answer first before spending a lot of time on it. Thanks! Also, if this is the wrong place to send questions like this, please let me know. I couldn't seem to find a help email address to send this to.
+
+Hope that helps. You can also send questions to the infusion-users list <http://lists.idrc.ocad.ca/cgi-bin/mailman/listinfo/infusion-users>.
+
+> 
+> Warmly,
+> Aaron
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150209/3c7a4821/attachment.html>
+
+From dana.ayotte at gmail.com  Tue Feb 17 13:17:44 2015
+From: dana.ayotte at gmail.com (Dana Ayotte)
+Date: Tue, 17 Feb 2015 13:17:44 -0500
+Subject: Not Impossible Labs
+Message-ID: <63506613-EC23-4C68-9B91-7DFA143BEBB2@gmail.com>
+
+Hi All,
+Came across this and thought it was relevant to our work and particularly to the Prosperity for All project. By solving design problems for particular "edge cases" they aim to provide open-source solutions for many, using crowd-sourcing, collaboration and DIY hacking/making. 
+http://www.notimpossiblelabs.com/
+Dana
+
+From steve at opendirective.com  Sat Feb 21 07:32:09 2015
+From: steve at opendirective.com (Steve Lee)
+Date: Sat, 21 Feb 2015 12:32:09 +0000
+Subject: Video player
+Message-ID: <CAEsWMvToKYFyqRrpvqwDDipaOvi+k4wFp_Ngco7SbLnxSauM2Q@mail.gmail.com>
+
+Further to recent comments by Colin and Justin about rework for the Video
+Player I intend to attend the following 2 CSUN sessions and it would be
+cool to mention the Infusion player in the context of DSpace which lists a
+number of players
+
+Do you think it might be in better shape for CSUN? A list of advantages
+would be good, though I can work that out. The PayPal player covered by
+Dennis in the 2nd link is one of the better one at the moment.
+
+http://www.csun.edu/cod/conference/2015/sessions/index.php/public/presentations/view/307
+http://www.csun.edu/cod/conference/2015/sessions/index.php/public/presentations/view/61
+
+Steve Lee
+OpenDirective http://opendirective.com
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150221/6ae22e65/attachment.html>
+

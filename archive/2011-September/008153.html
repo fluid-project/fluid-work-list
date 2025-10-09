@@ -1,0 +1,87 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> 4461 - Problem with px -&gt; em conversion
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%204461%20-%20Problem%20with%20px%20-%3E%20em%20conversion&In-Reply-To=%3C4A06FEDA-1361-4E8F-87EF-69AF7F75CB14%40ocad.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008151.html">
+   <LINK REL="Next"  HREF="008154.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>4461 - Problem with px -&gt; em conversion</H1>
+    <B>Li, Cindy</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%204461%20-%20Problem%20with%20px%20-%3E%20em%20conversion&In-Reply-To=%3C4A06FEDA-1361-4E8F-87EF-69AF7F75CB14%40ocad.ca%3E"
+       TITLE="4461 - Problem with px -&gt; em conversion">cli at ocad.ca
+       </A><BR>
+    <I>Thu Sep 22 15:29:32 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008151.html">FLUID-4443
+</A></li>
+        <LI>Next message: <A HREF="008154.html">4461 - Problem with px -&gt; em conversion
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8153">[ date ]</a>
+              <a href="thread.html#8153">[ thread ]</a>
+              <a href="subject.html#8153">[ subject ]</a>
+              <a href="author.html#8153">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi,
+
+I'm looking into FLUID-4461, which is UIEnhancer unit tests fail in IE9 because the line spacing size returns 1.51 rather than expected 1.5.
+
+The problem is resulted from our recently-introduced px to em conversion on &quot;font-size&quot;. Since retrieving &quot;font-size&quot; value via jQuery returns in px but we all agreed that it's better to set font size in &quot;em&quot;, a new UIEnhancer option &quot;px2emFactor&quot; with default value &quot;16&quot; is introduced to convert jQuery returned px value into em before it's applied by UIO. However, the next time this UIO-set em value being retrieve by jQuery from browser, it is converted back to px. Seems the browser uses a different factor value which creates the issue.
+
+For instance, the value returned by first query on &quot;font-size&quot; via jQuery is &quot;10px&quot;, UIO converts and sets &quot;0.625em&quot; onto main page. The next retrieval via jQuery on &quot;font-size&quot; returns &quot;9.93px&quot; instead.
+
+I had a peek into jQuery code on how it gets font size value, seems it uses browser supported function getComputedStyle() or property currentStyle. With IE, getComputedStyle() is supported since IE9. The older IE version uses currentStyle. In other words, the em to px conversion and the factor being used is determined by the browser rather than a jQuery behaviour.
+
+<A HREF="https://github.com/fluid-project/infusion/blob/master/src/webapp/lib/jquery/core/js/jquery.js#L6541">https://github.com/fluid-project/infusion/blob/master/src/webapp/lib/jquery/core/js/jquery.js#L6541</A>
+<A HREF="https://github.com/fluid-project/infusion/blob/master/src/webapp/lib/jquery/core/js/jquery.js#L6487-6504">https://github.com/fluid-project/infusion/blob/master/src/webapp/lib/jquery/core/js/jquery.js#L6487-6504</A>
+
+Another interesting thing I noticed with IE9 is, if I turned on &quot;compatible view&quot;, which is an IE9 feature saying &quot;to make the websites designed for older browsers look better and problems such as out-of-place menus, images or text will be corrected&quot;, getComputedStyle() would return the expected &quot;10px&quot; and UIEnhancer unit test would pass. This gives me an impression that the regular IE9 deals with css a bit differently from its older siblings.
+
+Any idea of the solution to this issue?
+
+Thanks.
+
+Cindy
+</PRE>
+
+
+
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008151.html">FLUID-4443
+</A></li>
+	<LI>Next message: <A HREF="008154.html">4461 - Problem with px -&gt; em conversion
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8153">[ date ]</a>
+              <a href="thread.html#8153">[ thread ]</a>
+              <a href="subject.html#8153">[ subject ]</a>
+              <a href="author.html#8153">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

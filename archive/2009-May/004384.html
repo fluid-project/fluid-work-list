@@ -1,0 +1,120 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> patch for json files - jira 2648 and 2639
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20patch%20for%20json%20files%20-%20jira%202648%20and%202639&In-Reply-To=%3CCAA15C05-C560-4C86-8928-DF0B39686A6B%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="004380.html">
+   <LINK REL="Next"  HREF="004386.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>patch for json files - jira 2648 and 2639</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20patch%20for%20json%20files%20-%20jira%202648%20and%202639&In-Reply-To=%3CCAA15C05-C560-4C86-8928-DF0B39686A6B%40utoronto.ca%3E"
+       TITLE="patch for json files - jira 2648 and 2639">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Tue May  5 17:48:43 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="004380.html">patch for json files - jira 2648 and 2639
+</A></li>
+        <LI>Next message: <A HREF="004386.html">patch for json files - jira 2648 and 2639
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4384">[ date ]</a>
+              <a href="thread.html#4384">[ thread ]</a>
+              <a href="subject.html#4384">[ subject ]</a>
+              <a href="author.html#4384">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hey Laurel,
+
+On 5-May-09, at 12:33 PM, Laurel A. Williams wrote:
+
+&gt;<i> As part of the custom build front end that Jacob emailed about  
+</I>&gt;<i> today, I've altered the json files to reflect three new fields.
+</I>&gt;<i>
+</I>&gt;<i> 1) name - a verbose name for the component - to be used on the web  
+</I>&gt;<i> page
+</I>&gt;<i> 2) description - a verbose description for the component - also to  
+</I>&gt;<i> be used on the web page
+</I>&gt;<i> 3) cssFiles - This isn't required by the build front end, but there  
+</I>&gt;<i> was another jira (2639) which requested this change, so we took the  
+</I>&gt;<i> opportunity to put those changes in too.
+</I>&gt;<i>
+</I>&gt;<i> My concern about the cssFiles field is that I got the order of the  
+</I>&gt;<i> cssFiles correct for each component - it wasn't always clear  
+</I>&gt;<i> (particularly in UIOptions and the FSS). Also if anyone can  
+</I>&gt;<i> recommend a quick method for parsing the files to check that I got  
+</I>&gt;<i> the syntax correct and didn't miss any commas, etc., please let me  
+</I>&gt;<i> know. Possibly that task is already being performed by some code in  
+</I>&gt;<i> fluid?
+</I>&gt;<i>
+</I>&gt;<i> The patch is posted for your review. <A HREF="http://issues.fluidproject.org/browse/FLUID-2648">http://issues.fluidproject.org/browse/FLUID-2648</A>
+</I>
+Thanks for the patch. I've taken some time to review it, and have a  
+couple of comments:
+
+  * The new &quot;name&quot; and &quot;description&quot; properties in each dependency  
+declaration file look good. Nice work!
+
+  * The FSS module appears to a have a couple of problems that may  
+require a bit more thinking with Jacob and Michelle in the mix. I  
+think we probably don't want to treat FSS as one big module, but break  
+it up into several smaller chunks instead. Perhaps a separate module  
+for reset, layout, text, and themes. My rationale for this is that  
+several parts of the FSS are optional, particularly the reset file. If  
+the reset file were included without the user specifically asking for  
+it, visual problems will ensue.
+
+  * The dependencies for each module should be updated to also include  
+dependencies on these new FSS modules.
+
+So I'm going to suggest that you submit a version of the patch with  
+just the changes to &quot;name&quot; and &quot;description.&quot; We'll get that committed  
+ASAP. We can hash out any of the issues related to adding the FSS  
+modules in the channel, and then when you're ready, you can submit a  
+second patch with the CSS changes.
+
+Hopefully this isn't too inconvenient. Great first patch!
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="004380.html">patch for json files - jira 2648 and 2639
+</A></li>
+	<LI>Next message: <A HREF="004386.html">patch for json files - jira 2648 and 2639
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4384">[ date ]</a>
+              <a href="thread.html#4384">[ thread ]</a>
+              <a href="subject.html#4384">[ subject ]</a>
+              <a href="author.html#4384">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

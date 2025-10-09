@@ -1,0 +1,157 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Infusion 0.5 - Reorderer problem
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Infusion%200.5%20-%20Reorderer%20problem&In-Reply-To=%3C1223229022.48e8fe5e3035a%40mail.caret.cam.ac.uk%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002911.html">
+   <LINK REL="Next"  HREF="002913.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Infusion 0.5 - Reorderer problem</H1>
+    <B>antranig at caret.cam.ac.uk</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Infusion%200.5%20-%20Reorderer%20problem&In-Reply-To=%3C1223229022.48e8fe5e3035a%40mail.caret.cam.ac.uk%3E"
+       TITLE="Infusion 0.5 - Reorderer problem">antranig at caret.cam.ac.uk
+       </A><BR>
+    <I>Sun Oct  5 17:50:22 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002911.html">Infusion 0.5 - Reorderer problem
+</A></li>
+        <LI>Next message: <A HREF="002913.html">Infusion 0.5 - Reorderer problem
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2912">[ date ]</a>
+              <a href="thread.html#2912">[ thread ]</a>
+              <a href="subject.html#2912">[ subject ]</a>
+              <a href="author.html#2912">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>&gt;<i>From following the chat logs you posted, it does seem that this problem
+</I>is a naming collision between our keyboard a11y &quot;selectable&quot; plugin and
+a recent development in JQuery UI. Since JQuery UI plugins are not
+scoped in any way this is a sort of difficulty which can happen :P
+At the moment the solution would seem to be do drop back to a version
+of JQuery UI (probably 1.5.1?) before their &quot;selectable&quot; was introduced,
+or perhaps modularise your inclusion so that you do not take in the part
+of JQuery UI which defines their &quot;selectable&quot;. Could you paste in here
+your complete list of Javascript includes (with version numbers if
+possible)?
+We will be renaming our plugin for the next release... but this all goes
+to show the value of proper namespacing :)
+
+Cheers,
+A.
+
+Quoting <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">nicolaas.matthijs at caret.cam.ac.uk</A>:
+
+&gt;<i> Hi,
+</I>&gt;<i>
+</I>&gt;<i> I just tried to update my codebase from the Fluid Infusion 0.5 Beta to the
+</I>&gt;<i> Fluid Infusion 0.5 and am experiencing some problems with the Reorderer.
+</I>&gt;<i>
+</I>&gt;<i> I get the following error during the load of my page in Firefox 2:
+</I>&gt;<i>
+</I>&gt;<i> thatReorderer.selectableContext has no properties
+</I>&gt;<i> [Break on this error] thatReorderer.selectableContext.selectables =
+</I>&gt;<i> thatReorderer.dom.fast...
+</I>&gt;<i> Reorderer.js (line 512
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> This is the code I am using:
+</I>&gt;<i>
+</I>&gt;<i> ======================
+</I>&gt;<i>
+</I>&gt;<i> var grabHandleFinder, createAvatar, options;
+</I>&gt;<i>
+</I>&gt;<i> grabHandleFinder = function(item){
+</I>&gt;<i>   return jQuery(&quot;[id=draghandle_&quot; + item.id + &quot;]&quot;);
+</I>&gt;<i> };
+</I>&gt;<i>
+</I>&gt;<i> createAvatar = function(el){
+</I>&gt;<i>   var div = document.createElement(&quot;div&quot;);
+</I>&gt;<i>   var element = $(el);
+</I>&gt;<i>   div.style.width = element.width() + &quot;px&quot;;
+</I>&gt;<i>   div.style.height = element.height() + &quot;px&quot;;
+</I>&gt;<i>   div.innerHTML = el.innerHTML;
+</I>&gt;<i>   div.style.backgroundColor = &quot;#EEEEEE&quot;;
+</I>&gt;<i>   div.className = &quot;widget_dragging&quot;;
+</I>&gt;<i>   return div;
+</I>&gt;<i> };
+</I>&gt;<i>
+</I>&gt;<i> options = {
+</I>&gt;<i>   styles:  {
+</I>&gt;<i>     mouseDrag: &quot;orderable-mouse-drag&quot;,
+</I>&gt;<i>     dropMarker: &quot;orderable-drop-marker-box&quot;,
+</I>&gt;<i>     avatar: &quot;orderable-avatar-clone&quot;
+</I>&gt;<i>   },
+</I>&gt;<i>   selectors: {
+</I>&gt;<i>     columns: &quot;.groupWrapper&quot;,
+</I>&gt;<i>     modules: &quot;.widget1&quot;,
+</I>&gt;<i>     grabHandle: grabHandleFinder,
+</I>&gt;<i>   },
+</I>&gt;<i>   listeners: {
+</I>&gt;<i>     afterMove: saveState
+</I>&gt;<i>   },
+</I>&gt;<i>   avatarCreator: createAvatar
+</I>&gt;<i> };
+</I>&gt;<i>
+</I>&gt;<i> fluid.reorderLayout(&quot;#widgetscontainer&quot;, options);
+</I>&gt;<i>
+</I>&gt;<i> ===================================
+</I>&gt;<i>
+</I>&gt;<i> I've seen this error coming through on one of the Fluid chat logs
+</I>&gt;<i> (<A HREF="http://wiki.fluidproject.org/display/fluid/fluid-work+IRC+Logs-2008-09-25">http://wiki.fluidproject.org/display/fluid/fluid-work+IRC+Logs-2008-09-25</A>),
+</I>&gt;<i> but I can't really find the solution there.
+</I>&gt;<i>
+</I>&gt;<i> Any idea what's going wrong ?
+</I>&gt;<i>
+</I>&gt;<i> Nicolaas
+</I>&gt;<i>
+</I>&gt;<i> ----------------------------------------------------------------
+</I>&gt;<i> This message was sent using IMP, the Internet Messaging Program.
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________
+</I>&gt;<i> fluid-work mailing list
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>
+
+
+
+----------------------------------------------------------------
+This message was sent using IMP, the Internet Messaging Program.
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002911.html">Infusion 0.5 - Reorderer problem
+</A></li>
+	<LI>Next message: <A HREF="002913.html">Infusion 0.5 - Reorderer problem
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2912">[ date ]</a>
+              <a href="thread.html#2912">[ thread ]</a>
+              <a href="subject.html#2912">[ subject ]</a>
+              <a href="author.html#2912">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

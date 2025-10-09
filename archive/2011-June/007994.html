@@ -1,0 +1,291 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> New Framework and Renderer functionality: need documentation?
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20New%20Framework%20and%20Renderer%20functionality%3A%20need%20documentation%3F&In-Reply-To=%3C4DEF6559.9050506%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007993.html">
+   <LINK REL="Next"  HREF="007996.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>New Framework and Renderer functionality: need documentation?</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20New%20Framework%20and%20Renderer%20functionality%3A%20need%20documentation%3F&In-Reply-To=%3C4DEF6559.9050506%40colorado.edu%3E"
+       TITLE="New Framework and Renderer functionality: need documentation?">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Wed Jun  8 12:04:41 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007993.html">Code formatting in JIRAs
+</A></li>
+        <LI>Next message: <A HREF="007996.html">New Framework and Renderer functionality: need documentation?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7994">[ date ]</a>
+              <a href="thread.html#7994">[ thread ]</a>
+              <a href="subject.html#7994">[ subject ]</a>
+              <a href="author.html#7994">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Thanks, Anastasia - I've replied inline where there are any changes or 
+additions needed
+
+On 24/05/2011 18:53, Cheetham, Anastasia wrote:
+&gt;<i>
+</I>&gt;<i> I'm putting together an overview of new functionality and functions present in the Framework and Renderer that currently don't have documentation (or have inadequate docs), and I'm assuming need it for 1.4. I'd appreciate a review of this list to see if
+</I>&gt;<i>    a) I've missed anything, or
+</I>&gt;<i>    b) I've included anything that should not be documented yet (or at all)
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> Functionality
+</I>&gt;<i> -------------
+</I>&gt;<i>
+</I>&gt;<i> static environment
+</I>&gt;<i> model transformation
+</I>&gt;<i> progressive enhancement
+</I>&gt;<i> instantiators
+</I>&gt;<i> event priorities
+</I>Also, component priorities (these use the same set of values as event 
+priorities)
+&gt;<i> extensions to model accessors (now accepting JSON)
+</I>&gt;<i> changes to produceTree configuration
+</I>&gt;<i> renderOnInit configuration flag
+</I>&gt;<i> new handling of decorators, including
+</I>&gt;<i> 	clearDecorators()
+</I>&gt;<i> 	visitDecorators()
+</I>also getDecoratorComponents() which is probably more useful
+
+&gt;<i> protoTree expansion (current docs incomplete)
+</I>&gt;<i> 	slight change of semantic with the &quot;deferredFetcher&quot; expander
+</I>Including both repetition and condition expander
+&gt;<i> support for contextual reference {styles} in renderer trees
+</I>These are not really supported - clarity is needed here that {} 
+references in renderer trees only refer to RENDERER variables, of the 
+kind instantiated by the repeating expander. If IoC references are 
+required, this must be done via demands or defaults blocks as before.
+
+&gt;<i> downgrading rendererComponent to non-ioc via configuration
+</I>
+* A page is needed on &quot;pseudoarguments&quot; and explaining both how to use 
+them, and how to define them using the &quot;argumentMap&quot; option.
+
+* A page on fluid.fetchResources, as well as the use of &quot;fetchClass&quot; to 
+enable &quot;Proleptic Joinsets&quot;
+
+* A page explaining the kind of logging you (currently) get from IoC if 
+you enable it, as well as the &quot;extended stack traces&quot; would probably be 
+helpful
+
+* A page on the use of &quot;mergeOptions&quot; and &quot;mergeAllOptions&quot; for giving 
+fine-grained policy on the merge priority of options contributed via 
+demands, defaults and direct arguments as well as any combinations thereof
+
+&gt;<i> Specific Functions
+</I>&gt;<i> ------------------
+</I>&gt;<i>
+</I>&gt;<i> Fluid.js:
+</I>&gt;<i> fluid.applyHostFunction
+</I>This should be non-API
+&gt;<i> fluid.filterKeys
+</I>&gt;<i> fluid.censorKeys
+</I>&gt;<i> fluid.clearLifecycleFunctions
+</I>Non-API
+&gt;<i> fluid.checkTryCatchParameter
+</I>Non-API
+&gt;<i> fluid.composePath
+</I>&gt;<i> fluid.contains
+</I>&gt;<i> fluid.event.addListenerToFirer
+</I>&gt;<i> fluid.event.getEventFirer
+</I>&gt;<i> fluid.event.listenerComparator
+</I>Non-API
+&gt;<i> fluid.event.mapPriority
+</I>Non-API
+&gt;<i> fluid.event.sortListeners
+</I>Non-API
+&gt;<i> fluid.expectFilledSelector
+</I>Non-API
+&gt;<i> fluid.hasGrade
+</I>&gt;<i> fluid.identity
+</I>&gt;<i> fluid.initDomBinder
+</I>&gt;<i> fluid.isDOMNode
+</I>&gt;<i> fluid.isLogging
+</I>&gt;<i> fluid.isValue
+</I>&gt;<i> fluid.findKeyInObject
+</I>&gt;<i> fluid.keyForValue
+</I>&gt;<i> fluid.keys
+</I>&gt;<i> fluid.makeArray
+</I>&gt;<i> fluid.makeComponent
+</I>&gt;<i> fluid.makeComponents
+</I>&gt;<i> fluid.mergeListeners
+</I>non-API
+&gt;<i> fluid.mergeListenersPolicy
+</I>non-API
+&gt;<i> fluid.mergePolicyIs
+</I>non-API
+&gt;<i> fluid.model.copyModel
+</I>&gt;<i> fluid.model.defaultCreatorStrategy
+</I>&gt;<i> fluid.model.defaultFetchStrategy
+</I>&gt;<i> fluid.model.defaultGetConfig
+</I>&gt;<i> fluid.model.defaultSetConfig
+</I>&gt;<i> fluid.model.environmentStrategy
+</I>&gt;<i> fluid.model.funcResolverStrategy
+</I>&gt;<i> fluid.model.getPenultimate
+</I>&gt;<i> fluid.model.parseEL
+</I>&gt;<i> fluid.tryCatch
+</I>&gt;<i> fluid.notrycatch
+</I>&gt;<i> fluid.path
+</I>&gt;<i> fluid.composePath
+</I>&gt;<i> fluid.preInitModelComponent
+</I>&gt;<i> fluid.pushSoftFailure
+</I>&gt;<i> fluid.registerGlobalFunction
+</I>&gt;<i> fluid.setGlobalValue
+</I>&gt;<i> fluid.renderTimestamp
+</I>&gt;<i> fluid.rootMergePolicy
+</I>non-API
+&gt;<i> fluid.typeFount
+</I>&gt;<i> fluid.typeTag
+</I>&gt;<i> fluid.VALUE
+</I>&gt;<i> fluid.NO_VALUE
+</I>&gt;<i> fluid.EXPAND
+</I>non_API
+&gt;<i> fluid.EXPAND_NOW
+</I>non-API
+&gt;<i>
+</I>&gt;<i> FluidDocument.js:
+</I>&gt;<i> fluid.enabled
+</I>&gt;<i> fluid.getLastFocusedElement
+</I>&gt;<i> fluid.getScopedData, fluid.setScopedData
+</I>&gt;<i> fluid.initEnablement
+</I>&gt;<i>
+</I>&gt;<i> DataBinding.js:
+</I>&gt;<i> fluid.attachModel
+</I>&gt;<i> fluid.findData
+</I>&gt;<i> fluid.findForm
+</I>&gt;<i> fluid.makeSuperApplier
+</I>&gt;<i> fluid.model.isNullChange
+</I>&gt;<i> fluid.model.mergeModel
+</I>&gt;<i> fluid.pathUtil.*
+</I>&gt;<i> fluid.value
+</I>&gt;<i>
+</I>&gt;<i> FluidDOMUtilities.js:
+</I>All of FluidDOMUtilities should be considered non-API
+&gt;<i> fluid.dom.getElementText
+</I>&gt;<i> fluid.dom.isContainer
+</I>&gt;<i> fluid.dom.iterateDom
+</I>&gt;<i>
+</I>&gt;<i> FluidView.js:
+</I>&gt;<i> fluid.ariaLabeller
+</I>&gt;<i> fluid.ariaLabeller.generateLiveElement
+</I>&gt;<i> fluid.deadMansBlur
+</I>&gt;<i> fluid.getAriaLabeller
+</I>&gt;<i> fluid.updateAriaLabeller
+</I>&gt;<i>
+</I>&gt;<i> FluidRequests.js:
+</I>&gt;<i> fluid.expander.deferredFetcher
+</I>&gt;<i> fluid.expander.makeFetchExpander
+</I>&gt;<i> fluid.fetchResources
+</I>&gt;<i> fluid.fetchResources.clearResourceCache
+</I>&gt;<i> fluid.fetchResources.fetchResourcesImpl
+</I>non-API
+&gt;<i> fluid.fetchResources.primeCacheFromResources
+</I>&gt;<i>
+</I>&gt;<i> FluidIoC.js:
+</I>&gt;<i> fluid.alias
+</I>This has dubious status... we had an IRC chat about this but I can't 
+remember what we decided
+&gt;<i> fluid.deferredCall
+</I>&gt;<i> fluid.deferredInvokeCall
+</I>&gt;<i> fluid.expander.deferredCall
+</I>&gt;<i> fluid.expander.noexpand
+</I>&gt;<i> fluid.expandOptions
+</I>&gt;<i> fluid.fetchContextReference
+</I>&gt;<i> fluid.freeInstantiator
+</I>non-API
+&gt;<i> fluid.locateTransformationRecord
+</I>non-API
+&gt;<i> fluid.makeFreeInvoker
+</I>&gt;<i> fluid.makeInvoker
+</I>&gt;<i> fluid.noexpand
+</I>&gt;<i> fluid.parseContextReference
+</I>&gt;<i> fluid.renderContextReference
+</I>&gt;<i> fluid.resolveEnvironment
+</I>&gt;<i> fluid.singleThreadLocal
+</I>&gt;<i> fluid.staticEnvironment
+</I>&gt;<i> fluid.staticEnvironment.environmentClass
+</I>&gt;<i> fluid.threadLocal
+</I>&gt;<i>
+</I>&gt;<i> fluidRenderer.js:
+</I>&gt;<i> fluid.explode
+</I>&gt;<i> fluid.explodeSelectionToInputs
+</I>&gt;<i> fluid.extractTemplate
+</I>&gt;<i> fluid.NULL_STRING
+</I>&gt;<i> fluid.render
+</I>&gt;<i> fluid.renderer
+</I>&gt;<i> fluid.renderTemplates
+</I>&gt;<i> fluid.reRender
+</I>&gt;<i> fluid.resolveMessageSource
+</I>&gt;<i> fluid.selfRender
+</I>&gt;<i>
+</I>&gt;<i> RendererUtilities.js:
+</I>&gt;<i> fluid.renderer.clearDecorators
+</I>&gt;<i> fluid.renderer.getDecoratorComponents
+</I>&gt;<i> fluid.renderer.visitDecorators
+</I>&gt;<i> fluid.renderer.condition
+</I>&gt;<i> fluid.renderer.makeProtoExpander
+</I>&gt;<i> fluid.renderer.mergeComponents
+</I>&gt;<i> fluid.renderer.modeliseOptions
+</I>non-API
+&gt;<i> fluid.renderer.NO_COMPONENT
+</I>non-API
+&gt;<i> fluid.renderer.repeat
+</I>&gt;<i> fluid.renderer.reverseMerge
+</I>non-API
+&gt;<i> fluid.renderer.selection.inputs
+</I>&gt;<i> fluid.renderer.selectorsToCutpoints
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> FluidDebugging.js:
+</I>&gt;<i> fluid.decodeStack
+</I>&gt;<i> fluid.detectStackStyle
+</I>&gt;<i> fluid.dumpEl
+</I>&gt;<i> fluid.exceptionDecoders.firefox
+</I>&gt;<i> fluid.getCallerInfo
+</I>&gt;<i> fluid.obtainException
+</I>&gt;<i> fluid.prettyPrintJSON
+</I>&gt;<i> fluid.renderTimestamp
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007993.html">Code formatting in JIRAs
+</A></li>
+	<LI>Next message: <A HREF="007996.html">New Framework and Renderer functionality: need documentation?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7994">[ date ]</a>
+              <a href="thread.html#7994">[ thread ]</a>
+              <a href="subject.html#7994">[ subject ]</a>
+              <a href="author.html#7994">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

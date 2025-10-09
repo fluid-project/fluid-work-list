@@ -1,0 +1,110 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> FLUID-3006
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-3006&In-Reply-To=%3C4A5385D7.3090106%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="004771.html">
+   <LINK REL="Next"  HREF="004773.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>FLUID-3006</H1>
+    <B>Laurel A. Williams</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-3006&In-Reply-To=%3C4A5385D7.3090106%40utoronto.ca%3E"
+       TITLE="FLUID-3006">laurel.williams at utoronto.ca
+       </A><BR>
+    <I>Tue Jul  7 17:28:55 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="004771.html">FLUID-3006
+</A></li>
+        <LI>Next message: <A HREF="004773.html">Recent WebAIM survey of screen reader users
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4772">[ date ]</a>
+              <a href="thread.html#4772">[ thread ]</a>
+              <a href="subject.html#4772">[ subject ]</a>
+              <a href="author.html#4772">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Ok...I just rethought this and it wasn't a bug - so my checked in code 
+needs to be reverted - I will do that.
+
+Why it is not a bug:
+I have written the validation code to set the values of the post 
+variables to default values if any invalid data is submitted.
+This is a reasonable technique because the variables should be posted 
+automatically via selections on a web page, so shouldn't contain invalid 
+data unless Justin and I make a mistake.
+Therefore, the only source of invalid data would be someone attempting 
+to hack or someone entering the url without posting any data.
+If no data is posted, a 400 error is returned.
+If data is posted but is invalid, it is ignored by our server side code, 
+which returns a default minified version of infusion in this case.
+
+Do you think this is a reasonable way to manage the validation issue?
+
+Laurel
+
+Laurel A. Williams wrote:
+&gt;<i> The following JIRA addresses Colin's point below about 
+</I>&gt;<i> processPostVariables
+</I>&gt;<i> <A HREF="http://issues.fluidproject.org/browse/FLUID-3006">http://issues.fluidproject.org/browse/FLUID-3006</A>
+</I>&gt;<i>
+</I>&gt;<i> I've committed the changes to address this (commit 7527) if Colin and 
+</I>&gt;<i> others would like to check it out.
+</I>&gt;<i>
+</I>&gt;<i> Laurel
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> I notice that you always return true from your 
+</I>&gt;&gt;&gt;<i> processPostVariables() method, but then this value is checked in 
+</I>&gt;&gt;&gt;<i> case any errors occurred. Looks like a bug to me, or perhaps 
+</I>&gt;&gt;&gt;<i> something you haven't had a chance to implement yet.
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> $successPost = processPostVariables();
+</I>&gt;&gt;&gt;<i> if (!$successPost)
+</I>&gt;&gt;&gt;<i> {
+</I>&gt;&gt;&gt;<i>     returnError(&quot;Cannot process input variables&quot;);
+</I>&gt;&gt;&gt;<i>     exit (1);
+</I>&gt;&gt;&gt;<i> }
+</I>&gt;<i> If you look carefully at processPostVariables line 37, you will note 
+</I>&gt;<i> that if the post variable does not exist, the function returns false. 
+</I>&gt;<i> However you are correct that I didn't check the other post variables 
+</I>&gt;<i> and return false if they had a problem. Thx for catching that.
+</I>&gt;<i>
+</I>
+-- 
+Laurel A. Williams
+Adaptive Technology Resource Centre
+University of Toronto
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="004771.html">FLUID-3006
+</A></li>
+	<LI>Next message: <A HREF="004773.html">Recent WebAIM survey of screen reader users
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4772">[ date ]</a>
+              <a href="thread.html#4772">[ thread ]</a>
+              <a href="subject.html#4772">[ subject ]</a>
+              <a href="author.html#4772">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

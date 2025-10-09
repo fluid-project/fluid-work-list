@@ -1,0 +1,143 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> 4461 - Problem with px -&gt; em conversion
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%204461%20-%20Problem%20with%20px%20-%3E%20em%20conversion&In-Reply-To=%3CFA6FC7DD-1299-42E5-A337-AA0BA4DF563E%40ocad.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008154.html">
+   <LINK REL="Next"  HREF="008158.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>4461 - Problem with px -&gt; em conversion</H1>
+    <B>Li, Cindy</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%204461%20-%20Problem%20with%20px%20-%3E%20em%20conversion&In-Reply-To=%3CFA6FC7DD-1299-42E5-A337-AA0BA4DF563E%40ocad.ca%3E"
+       TITLE="4461 - Problem with px -&gt; em conversion">cli at ocad.ca
+       </A><BR>
+    <I>Fri Sep 23 18:43:53 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008154.html">4461 - Problem with px -&gt; em conversion
+</A></li>
+        <LI>Next message: <A HREF="008158.html">4461 - Problem with px -&gt; em conversion
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8155">[ date ]</a>
+              <a href="thread.html#8155">[ thread ]</a>
+              <a href="subject.html#8155">[ subject ]</a>
+              <a href="author.html#8155">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>More updates:
+
+In summary, 4461 leads to the discovery of 2 issues:
+
+1. Auto-detect px to em conversion factor rather than counting on the integrator, who has no idea of the page viewers' browser setting, to provide it.
+
+After more search and experiment, this factor can be detected as easy as the font-size of the parent element, which is what the children &quot;em&quot;s  are relative to. So, This issue is fixed. Now UIEnhancer unit tests run through no matter how the browser default font size is adjusted.
+
+2. IE9's odd em -&gt; px calculation:
+
+The odd is that &quot;0.625em&quot; is calculated into &quot;9.93px&quot; by IE9 rather than &quot;10px&quot;, with detected px2emFactor &quot;16px&quot;.
+
+The first guess is IE9 uses a different factor like &quot;15.888&quot;. To prove, I set the initial font size to &quot;16px&quot;, an equivalent of &quot;body&quot; font size, which is also the detected px2emFactor. IE9 happily returns &quot;16px&quot; for &quot;1em&quot;, which indicates &quot;15.888&quot; factor may not be the case.
+
+So more guessing and math, probably IE9 only keeps 2 decimal digits?! 0.625 is truncated into 0.62 since 0.62 * 16 = 9.92, close but still not exact 9.93.
+
+So, still not surely sure about where 9.93 comes from. The only outcome is that IE9 behaves same as other browsers on integer em -&gt; px conversion, but not guaranteed on decimal ems.
+
+I can temporarily fixed IE9 by faking out the integer em numbers, but it certainly doesn't solve the root problem. However, unless we could figure out a universal way of em to px conversion that works across all browsers including IE9, fixing IE9 will likely break the UIEnhancer unit tests on IE8 and other browsers. 
+
+Let me know if any opinion? I will continue looking for a universal conversion. :)
+
+On 2011-09-22, at 1:32 PM, Li, Cindy wrote:
+
+&gt;<i> After sending out the first email, I was looking into the issue that UIEnhancer unit tests fail in my Mac firefox6.
+</I>&gt;<i> 
+</I>&gt;<i> It turns out that it's because I explicitly set the default font size in my ff6 to 24px, which overwrites the original default &quot;16px&quot; and turns 1em === 24px.
+</I>&gt;<i> 
+</I>&gt;<i> Further more, another factor that would affect the default font size is,
+</I>&gt;<i> 
+</I>&gt;<i> For example, if the user has scale-down (or scale-up) css as:
+</I>&gt;<i> 
+</I>&gt;<i> body: {font-size: 62.5%}
+</I>&gt;<i> 
+</I>&gt;<i> Assuming the current default font size is 16px, this css takes it down to &quot;10px&quot;.
+</I>&gt;<i> 
+</I>&gt;<i> I'm now thinking it might be less risky to have UIO directly apply the browser-computed font size in px, rather than discovering all the possible factors and re-computing px back into em, especially considering the computed font size is dynamically calculated and applied based on the current browser setting and css at every page refresh.
+</I>&gt;<i> 
+</I>&gt;<i> Of course, I may miss some good reasons that we should stick with em. Your comments are welcome. 
+</I>&gt;<i> 
+</I>&gt;<i> Thanks.
+</I>&gt;<i> 
+</I>&gt;<i> Cindy
+</I>&gt;<i> 
+</I>&gt;<i> On 2011-09-22, at 11:29 AM, Li, Cindy wrote:
+</I>&gt;<i> 
+</I>&gt;&gt;<i> Hi,
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> I'm looking into FLUID-4461, which is UIEnhancer unit tests fail in IE9 because the line spacing size returns 1.51 rather than expected 1.5.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> The problem is resulted from our recently-introduced px to em conversion on &quot;font-size&quot;. Since retrieving &quot;font-size&quot; value via jQuery returns in px but we all agreed that it's better to set font size in &quot;em&quot;, a new UIEnhancer option &quot;px2emFactor&quot; with default value &quot;16&quot; is introduced to convert jQuery returned px value into em before it's applied by UIO. However, the next time this UIO-set em value being retrieve by jQuery from browser, it is converted back to px. Seems the browser uses a different factor value which creates the issue.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> For instance, the value returned by first query on &quot;font-size&quot; via jQuery is &quot;10px&quot;, UIO converts and sets &quot;0.625em&quot; onto main page. The next retrieval via jQuery on &quot;font-size&quot; returns &quot;9.93px&quot; instead.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> I had a peek into jQuery code on how it gets font size value, seems it uses browser supported function getComputedStyle() or property currentStyle. With IE, getComputedStyle() is supported since IE9. The older IE version uses currentStyle. In other words, the em to px conversion and the factor being used is determined by the browser rather than a jQuery behaviour.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> <A HREF="https://github.com/fluid-project/infusion/blob/master/src/webapp/lib/jquery/core/js/jquery.js#L6541">https://github.com/fluid-project/infusion/blob/master/src/webapp/lib/jquery/core/js/jquery.js#L6541</A>
+</I>&gt;&gt;<i> <A HREF="https://github.com/fluid-project/infusion/blob/master/src/webapp/lib/jquery/core/js/jquery.js#L6487-6504">https://github.com/fluid-project/infusion/blob/master/src/webapp/lib/jquery/core/js/jquery.js#L6487-6504</A>
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Another interesting thing I noticed with IE9 is, if I turned on &quot;compatible view&quot;, which is an IE9 feature saying &quot;to make the websites designed for older browsers look better and problems such as out-of-place menus, images or text will be corrected&quot;, getComputedStyle() would return the expected &quot;10px&quot; and UIEnhancer unit test would pass. This gives me an impression that the regular IE9 deals with css a bit differently from its older siblings.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Any idea of the solution to this issue?
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Thanks.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Cindy
+</I>&gt;&gt;<i> _______________________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;<i> 
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>
+</PRE>
+
+
+
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008154.html">4461 - Problem with px -&gt; em conversion
+</A></li>
+	<LI>Next message: <A HREF="008158.html">4461 - Problem with px -&gt; em conversion
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8155">[ date ]</a>
+              <a href="thread.html#8155">[ thread ]</a>
+              <a href="subject.html#8155">[ subject ]</a>
+              <a href="author.html#8155">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

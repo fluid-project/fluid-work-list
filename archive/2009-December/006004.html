@@ -1,0 +1,106 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> [Tech] IE issue
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BTech%5D%20IE%20issue&In-Reply-To=%3C00148468-CB38-47EA-86B8-FA856480B06F%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="006002.html">
+   <LINK REL="Next"  HREF="006007.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>[Tech] IE issue</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BTech%5D%20IE%20issue&In-Reply-To=%3C00148468-CB38-47EA-86B8-FA856480B06F%40gmail.com%3E"
+       TITLE="[Tech] IE issue">obara.justin at gmail.com
+       </A><BR>
+    <I>Tue Dec 22 15:37:32 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="006002.html">[Tech] IE issue
+</A></li>
+        <LI>Next message: <A HREF="006007.html">[Decapod] Christmas updates
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6004">[ date ]</a>
+              <a href="thread.html#6004">[ thread ]</a>
+              <a href="subject.html#6004">[ subject ]</a>
+              <a href="author.html#6004">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hello,
+
+As Colin and Dan have mentioned, automated GUI testing is very brittle, especially when you factor in cross browser support. Below I've mentioned some problem areas, these are not all. It seems like a lot of the tools solve one of the problems while missing the other. This may be okay for your particular use case. It all depends on what you need to do, what your expectations for the tests are, and ensuring that the cost of maintenance and development don't out weigh the cost of manual testing. Also don't forget that you will always have to do at least some manual testing, for things like visual styling and etc. 
+
+There are a couple of methods that I have seen to find an element on the screen. One is to use the xpath or something like that to point at an element, another is the pixel position. Here is a list of some issues with these.
+
+xpath:
+
+can be different in different browsers
+will break if path changes due to design change
+
+pixel position
+
+can change with window size
+can be different in different browsers even with same window size
+
+Another issue that I encountered is that simulated events are not always passed along. Dojo got around this by using a java applet to call java's robot, which makes actual system calls. 
+
+I'm not sure how far along you are in your setup, but here is what I would like to get setup first for Fluid. We have a suite of unit tests that we can manually trigger to run. I'd like to get TestSwarm setup and have a machine running with vm's for all of our configurations allowing us to easily have all of our unit tests running automatically.
+
+Here are some links:
+
+Doh Robot:
+<A HREF="http://www.dojotoolkit.org/2008/08/11/doh-robot-automating-web-ui-unit-tests-real-user-events">http://www.dojotoolkit.org/2008/08/11/doh-robot-automating-web-ui-unit-tests-real-user-events</A>
+
+TestSwarm:
+<A HREF="http://testswarm.com/">http://testswarm.com/</A>
+
+Hope that's been helpful
+Justin
+
+On 2009-12-21, at 3:08 PM, Aron Roberts wrote:
+
+&gt;<i> Thanks much, Dan and Colin, for these great summaries.  It'll be
+</I>&gt;<i> interesting to see Justin's perspectives, as well.
+</I>&gt;<i> 
+</I>&gt;<i> Dan:
+</I>&gt;&gt;<i> I agree re the brittleness issue with my experience of selenium,
+</I>&gt;&gt;<i> particularly on very dynamic interfaces. I had a project quite similar to
+</I>&gt;&gt;<i> collectionspace where I was always rearranging things, and doing major UI
+</I>&gt;&gt;<i> refactors. I spent most of my time updating the selenium selectors!
+</I>&gt;<i> 
+</I>&gt;<i> Colin:
+</I>&gt;&gt;<i> Automated acceptance testing is a holy grail we've been questing after for about three years now. It'll be awesome when we can do it. Biggest problems: brittleness and &quot;reach.&quot; Many scripted acceptance tests tend to come crashing down when design changes occur because they're tied to concrete features in the markup such IDs and the like. The reach issue is simply that it can be hard to automate some tasks that extend beyond the insides of the browser frame.
+</I>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20091222/bebff624/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20091222/bebff624/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="006002.html">[Tech] IE issue
+</A></li>
+	<LI>Next message: <A HREF="006007.html">[Decapod] Christmas updates
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6004">[ date ]</a>
+              <a href="thread.html#6004">[ thread ]</a>
+              <a href="subject.html#6004">[ subject ]</a>
+              <a href="author.html#6004">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

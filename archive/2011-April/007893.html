@@ -1,0 +1,111 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> renderer question
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20renderer%20question&In-Reply-To=%3CF2FD8FC3-3348-47EF-8F72-AA371CC1130B%40ocad.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007895.html">
+   <LINK REL="Next"  HREF="007896.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>renderer question</H1>
+    <B>Cheetham, Anastasia</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20renderer%20question&In-Reply-To=%3CF2FD8FC3-3348-47EF-8F72-AA371CC1130B%40ocad.ca%3E"
+       TITLE="renderer question">acheetham at ocad.ca
+       </A><BR>
+    <I>Tue Apr 26 14:58:05 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007895.html">testswarm
+</A></li>
+        <LI>Next message: <A HREF="007896.html">Instructional Demo builder (was Re: renderer question)
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7893">[ date ]</a>
+              <a href="thread.html#7893">[ thread ]</a>
+              <a href="subject.html#7893">[ subject ]</a>
+              <a href="author.html#7893">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>
+[ Sorry, I meant to cc the fluid-work list on this thread, so I'm doing that now. ]
+
+As a quick recap:
+
+On 2011-04-21, at 5:26 PM, Cheetham, Anastasia wrote:
+
+&gt;&gt;<i> If I use a &quot;UIVerbatim&quot; component type to render a string that is actually markup, it works for me, generally (e.g. a &lt;ul&gt; will actually end up looking like a nice list, a &lt;style&gt; tag will actually result in styles being applied, etc.).
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> However, if the verbatim string includes a &lt;script&gt; tag, the contained script doesn't seem to be executed. Should I expect it to be executed, or is what I'm seeing the correct behaviour?
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> I know there is the &quot;InitBlock&quot; component type, but that seems to be intended for a single function. I have an actual short script, of unknown length (it will be different in different scenarios, of course).
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> If the Verbatim component type can't be expected to result in the execution of my &lt;script&gt; tag, do you have any suggestions for how to accomplish my goal?
+</I>
+On 2011-04-21, at 9:10 PM, Antranig Basman responded:
+
+&gt;<i> Hi, Anastasia - I think as our experience proved on Fluid Engage, trying to dynamically inject scripts into 
+</I>&gt;<i> a page at the markup level is an unstable and hazardous process :) I would recommend that you just load all 
+</I>&gt;<i> the scripts you require up front in the page header, and distinguish dynamically between different 
+</I>&gt;<i> implementations using IoC resolution. Can you describe a bit more what application you are working on, and 
+</I>&gt;<i> where the markup is coming from?
+</I>
+
+Hi, Antranig,
+
+Thanks for your email, and I'm sorry for the delay in responding: I was home sick yesterday.
+
+The use case for this is the &quot;instructional demos&quot; that will be used in our documentation. The source code for the demos will live in the main code base (as with the showcase demos now), and we want some JS to pull the demos into the website pages.
+
+You can see a mock-up of what this will look like here:
+
+<A HREF="http://wiki.fluidproject.org/display/fluid/Infusion+documentation+redesign+%28April+2011%29#Infusiondocumentationredesign%28April2011%29-Demos%3AComponent%3AVariation">http://wiki.fluidproject.org/display/fluid/Infusion+documentation+redesign+%28April+2011%29#Infusiondocumentationredesign%28April2011%29-Demos%3AComponent%3AVariation</A>
+
+One thing to note is that we're showing both a working demo as well as a viewable text version of the code/markup/css used for that demo. We want to create a component that will extract the code/markup/css from the demo in the main source tree and build the content of the docs page with it.
+
+Another thing to note in the mock-up is the navigational list on the sidebar. The plan is to have almost a one-to-one mapping between each integrator-configurable option of each component and the instructional demos: One demo per option. As you can imagine, this will be a lot of demos.
+
+I like your idea of loading all the scripts up-front and switching dynamically, but obviously the planned number of demos might be an issue. Because these demos are for instructional purposes, we want them to be as simple and succinct as possible. Each script should stand alone: it should not be a small part of a single large script that obfuscates what's going on with the actual option being demonstrated.
+
+Grouping the scripts by component (i.e. one JS file per component) could help alleviate the issues with the number of demos. The body of the docs page could be re-rendered based on the option that was selected in the sidebar: the option selection could adjust the IoC context appropriately, so that the correct script/markup/css blocks are selected and rendered... Does that sound feasible to you? Do you have any other thoughts?
+
+
+And regarding my original question, so that I can understand the Renderer better: I know that simply inserting a &lt;script&gt; tag into a page can result in the script being executed (that's how jQuery works their UI widget demos, and I've replicated it with our demos). Is the Renderer deliberately doing something to avoid this? 
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">acheetham at ocad.ca</A>            Inclusive Design Institute
+                                        OCAD University
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007895.html">testswarm
+</A></li>
+	<LI>Next message: <A HREF="007896.html">Instructional Demo builder (was Re: renderer question)
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7893">[ date ]</a>
+              <a href="thread.html#7893">[ thread ]</a>
+              <a href="subject.html#7893">[ subject ]</a>
+              <a href="author.html#7893">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

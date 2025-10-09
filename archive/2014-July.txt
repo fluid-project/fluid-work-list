@@ -1,0 +1,1549 @@
+From jhung at ocadu.ca  Thu Jul  3 10:12:48 2014
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Thu, 3 Jul 2014 10:12:48 -0400
+Subject: Interesting documentation feature: updating URL field
+Message-ID: <CAM7qu_E3B1R0E4uY308GJGHpUkfM0e6icHLgfaF_2dGnwxXHiw@mail.gmail.com>
+
+Hi Simon and Anastasia.
+
+I came across this site in doing EPUB 3 research.
+http://chimera.labs.oreilly.com/books/1234000000770/ch03.html
+
+If you visit the site and scroll up or down the page, the browser's address
+field will update according to the anchors within the document.
+
+I have to say that this functionality is very handy for bookmarking or
+sharing links. It also saves having to hunt down a link or a permalink to
+bookmark a specific location on a page.
+
+I don't know exactly how this is done - I assume it's some form of arcane
+magic, or at least some Javascript.
+
+Do you think something like this would be useful for Infusion
+documentation? I don't know how much of the content will benefit from this
+functionality.
+
+- Jon.
+
+-- 
+
+*JONATHAN HUNG*
+
+INCLUSIVE DESIGNER, IDRC
+
+
+
+*T:* 416 977 6000 x3951
+
+*F:* 416 977 9844
+
+*E:* jhung at ocadu.ca
+
+
+
+*OCAD UNIVERSITY*
+
+Inclusive Design Research Centre
+
+205 Richmond Street W, Toronto, ON, M5V 1V3
+
+
+
+www.ocadu.ca
+
+www.idrc.ocad.ca
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140703/fe550ed6/attachment.html>
+
+From sbates at ocadu.ca  Mon Jul  7 15:04:07 2014
+From: sbates at ocadu.ca (Bates, Simon)
+Date: Mon, 7 Jul 2014 19:04:07 +0000
+Subject: Infusion Docs for Framework API
+Message-ID: <30439F1C517CDB4D9D6993D3504E1B08507E9894@ocadmail-maildb.ocad.ca>
+
+Hi all,
+
+We have recently been looking at the documentation for Infusion Framework API functions. We would like to move the docs from the wiki to comments in the source code. We will then use Steve's infusion-tags tool to generate HTML from the source code.
+
+Last week, I was having a look at the existing Framework API documentation in the wiki and in some cases we have more information in the wiki than would comfortably be expressed in source code comments. For example: http://wiki.fluidproject.org/display/docs/fluid.fetchResources and http://wiki.fluidproject.org/display/docs/fluid.messageResolver each contain tables and source code blocks.
+
+When we first discussed this issue at last week's community meeting, we proposed making infusion-docs Markdown pages for API functions such as those above; for pages with information that we do not want to move to the source code. We proposed inserting hyperlinks into the source code comments of the form "For more information see <a href="...">...</a>" which would point to the corresponding doc page.
+
+My thinking is now that putting hyperlinks directly into the source code is a little too fragile. There would be ways to deal with this fragility in the future, but initially, I would like to propose that we instead point the user to a doc page simply in text: "For more information see the ... page in the Infusion documentation".
+
+In the future, I can see us potentially augmenting the infusion-docs tool to process an extra configuration table which specifies which API functions have doc pages. The tool would then insert appropriate links into the generated HTML, rather than the URLs being hardcoded into the source code.
+
+Does directing the user with text and without an automated hyperlink seem like a reasonable initial solution? Please let me know.
+
+Thanks,
+Simon
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140707/36072957/attachment.html>
+
+From obara.justin at gmail.com  Mon Jul  7 15:11:56 2014
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 7 Jul 2014 15:11:56 -0400
+Subject: Infusion Docs for Framework API
+In-Reply-To: <30439F1C517CDB4D9D6993D3504E1B08507E9894@ocadmail-maildb.ocad.ca>
+References: <30439F1C517CDB4D9D6993D3504E1B08507E9894@ocadmail-maildb.ocad.ca>
+Message-ID: <5AD16DF2-F514-4414-AC80-1C1DB1426419@gmail.com>
+
++1 Seems like a practical solution, especially at this point in time where things like the doc repo structure and the url for the static site have yet to be fully determined.
+On Jul 7, 2014, at 3:04 PM, Bates, Simon <sbates at ocadu.ca> wrote:
+
+> Hi all,
+> 
+> We have recently been looking at the documentation for Infusion Framework API functions. We would like to move the docs from the wiki to comments in the source code. We will then use Steve's infusion-tags tool to generate HTML from the source code.
+> 
+> Last week, I was having a look at the existing Framework API documentation in the wiki and in some cases we have more information in the wiki than would comfortably be expressed in source code comments. For example:http://wiki.fluidproject.org/display/docs/fluid.fetchResources andhttp://wiki.fluidproject.org/display/docs/fluid.messageResolver each contain tables and source code blocks.
+> 
+> When we first discussed this issue at last week's community meeting, we proposed making infusion-docs Markdown pages for API functions such as those above; for pages with information that we do not want to move to the source code. We proposed inserting hyperlinks into the source code comments of the form "For more information see <a href="...">...</a>" which would point to the corresponding doc page.
+> 
+> My thinking is now that putting hyperlinks directly into the source code is a little too fragile. There would be ways to deal with this fragility in the future, but initially, I would like to propose that we instead point the user to a doc page simply in text: "For more information see the ... page in the Infusion documentation".
+> 
+> In the future, I can see us potentially augmenting the infusion-docs tool to process an extra configuration table which specifies which API functions have doc pages. The tool would then insert appropriate links into the generated HTML, rather than the URLs being hardcoded into the source code.
+> 
+> Does directing the user with text and without an automated hyperlink seem like a reasonable initial solution? Please let me know.
+> 
+> Thanks,
+> Simon
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140707/cba65aa0/attachment.html>
+
+From acheetham at ocadu.ca  Tue Jul  8 09:20:42 2014
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Tue, 8 Jul 2014 13:20:42 +0000
+Subject: Infusion Docs for Framework API
+In-Reply-To: <30439F1C517CDB4D9D6993D3504E1B08507E9894@ocadmail-maildb.ocad.ca>
+References: <30439F1C517CDB4D9D6993D3504E1B08507E9894@ocadmail-maildb.ocad.ca>
+Message-ID: <53A3BE7B-F9F8-4238-8258-E9B2DC718DDC@ocadu.ca>
+
+
+On 2014-07-07, at 3:04 PM, Bates, Simon wrote:
+
+Does directing the user with text and without an automated hyperlink seem like a reasonable initial solution? Please let me know.
+
+It seems reasonable, but I think the text should include an active link to the root of the Infusion Documentation itself. Would that still be too brittle?
+
+--
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca<mailto:acheetham at ocadu.ca>           Inclusive Design Institute
+                                        OCAD University
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140708/11cc8b3f/attachment.html>
+
+From sbates at ocadu.ca  Tue Jul  8 09:56:20 2014
+From: sbates at ocadu.ca (Bates, Simon)
+Date: Tue, 8 Jul 2014 13:56:20 +0000
+Subject: Infusion Docs for Framework API
+In-Reply-To: <53A3BE7B-F9F8-4238-8258-E9B2DC718DDC@ocadu.ca>
+References: <30439F1C517CDB4D9D6993D3504E1B08507E9894@ocadmail-maildb.ocad.ca>
+	<53A3BE7B-F9F8-4238-8258-E9B2DC718DDC@ocadu.ca>
+Message-ID: <30439F1C517CDB4D9D6993D3504E1B08507E9911@ocadmail-maildb.ocad.ca>
+
+Hi Anastasia,
+
+I'm thinking that I would like to keep hardcoded links out of the source code. I definitely see the benefit of hyperlinks in the Framework API docs but I think it would be better to insert those links into generated HTML with a tool rather than put them directly in the source code.
+
+Specifically, I want to avoid putting links in the source code that take the form of absolute URLs to a specific version of the docs. This seems brittle. However, some sort of linking to the docs that has a more declarative form does seem like a good thing. Such as references to related API functions or doc pages. I would suggest that we do this with some declarative notation that gets turned into a specific hyperlink by the infusion-tags tool as it generates the HTML.
+
+Directing the user to look somewhere without a hyperlink isn't ideal but I am hoping that it is a temporary situation and that we can use tooling in the future to provide links.
+
+Simon
+
+From: Cheetham, Anastasia
+Sent: Tuesday, July 08, 2014 9:21 AM
+To: Bates, Simon
+Cc: fluid-work at fluidproject.org
+Subject: Re: Infusion Docs for Framework API
+
+
+On 2014-07-07, at 3:04 PM, Bates, Simon wrote:
+
+
+Does directing the user with text and without an automated hyperlink seem like a reasonable initial solution? Please let me know.
+
+It seems reasonable, but I think the text should include an active link to the root of the Infusion Documentation itself. Would that still be too brittle?
+
+--
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca<mailto:acheetham at ocadu.ca>           Inclusive Design Institute
+                                        OCAD University
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140708/2e2f9aec/attachment.html>
+
+From obara.justin at gmail.com  Thu Jul 10 11:05:19 2014
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 10 Jul 2014 11:05:19 -0400
+Subject: Infusion directory restructuring
+Message-ID: <1816DA53-6D06-4D19-8A67-11DC415DBA2E@gmail.com>
+
+The work for FLUID-5217 was just merged today. Please make sure to update any of the branches you may have. The changes were quite extensive as they involved moving tests, examples, and demos up to the top level, as siblings of src. Additionally there were changes/restructuring for the contents of the demos, examples, and manual tests. The build scripts have also been updated to reflect the changes. 
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140710/25ef5264/attachment.html>
+
+From tony at raisingthefloor.org  Thu Jul 10 12:41:51 2014
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Thu, 10 Jul 2014 11:41:51 -0500
+Subject: Enabling better collaboration by allowing users to see each other...
+Message-ID: <CAE9TW9DmbJRN971qdNDTkX3suaPfbvheGoSj97B3oeF7LP1L2w@mail.gmail.com>
+
+Hi, All:
+
+Till pointed out recently that it's very difficult to involve people in
+issues using shares and mentions, because of the way our JIRA instance is
+configured:
+
+http://issues.gpii.net/browse/GPII-869
+
+Right now, we only allow our developers to see the list of users on our
+JIRA instance, which means that only developers can easily share tickets
+using the built in share and "at mention" mechanisms.
+
+I would propose opening this up so that people can more easily involve
+other members of the community who we have not set up as developers in our
+instance.  This seems much more in keeping with our overall philosophy of
+inclusion.
+
+The only small concern is that the "browse user" permission allows users to
+see each other's email address.  If this is a concern at all, I would
+propose configuring JIRA to not show email addresses.  It will still be
+possible to share content with other users through mentions and shares.
+
+The model is similar to LinkedIn, where you only know the user's LinkedIn
+credentials and they can choose whether to share anything further with you.
+
+I am putting this out for discussion today.  If there are no objections by
+close of business tomorrow, I will go ahead and allow all JIRA users to see
+other users and hide user email addresses in JIRA.  Each change is easily
+reversible if there are any concerns or we choose to do things differently.
+
+Cheers,
+
+
+Tony
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140710/9fab7be0/attachment.html>
+
+From tony at raisingthefloor.org  Thu Jul 10 13:08:04 2014
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Thu, 10 Jul 2014 12:08:04 -0500
+Subject: Interesting documentation feature: updating URL field
+In-Reply-To: <CAM7qu_E3B1R0E4uY308GJGHpUkfM0e6icHLgfaF_2dGnwxXHiw@mail.gmail.com>
+References: <CAM7qu_E3B1R0E4uY308GJGHpUkfM0e6icHLgfaF_2dGnwxXHiw@mail.gmail.com>
+Message-ID: <CAE9TW9ApjLYbqVUtzhcd_+xRFqakyuc6ZBNpnV+ZXuPZhsEPgQ@mail.gmail.com>
+
+Hi, All:
+
+I too was curious and had ten minutes before a meeting... ;)
+
+I read a good stack overflow post
+<http://stackoverflow.com/questions/6146560/is-it-possible-to-have-the-url-change-while-you-scroll-down-a-single-page>,
+Mozilla's dev docs
+<https://developer.mozilla.org/en-US/docs/Web/Guide/API/DOM/Manipulating_the_browser_history>,
+and the original source.  I couldn't find a library they use (side note,
+they use about ten analytics and tracking stacks, it's crazy).
+
+I did find what looks like the way this is done, namely by using
+window.history.pushState().  Check the dev docs link for the full syntax,
+but to see it in action, just fire up the javascript console while viewing
+a page that doesn't have any hash content, and issue a command like:
+
+window.history.pushState({},"","#foo");
+>
+
+You'll immediately see the URL update without reloading the browser window,
+and the update survives moving back and forward.
+
+I'd imagine you'd just wire that in to something that monitors the scroll
+activity to get the same effect they have.
+
+Cheers,
+
+
+
+Tony
+
+
+On Thu, Jul 3, 2014 at 9:12 AM, Jonathan Hung <jhung at ocadu.ca> wrote:
+
+> Hi Simon and Anastasia.
+>
+> I came across this site in doing EPUB 3 research.
+> http://chimera.labs.oreilly.com/books/1234000000770/ch03.html
+>
+> If you visit the site and scroll up or down the page, the browser's
+> address field will update according to the anchors within the document.
+>
+> I have to say that this functionality is very handy for bookmarking or
+> sharing links. It also saves having to hunt down a link or a permalink to
+> bookmark a specific location on a page.
+>
+> I don't know exactly how this is done - I assume it's some form of arcane
+> magic, or at least some Javascript.
+>
+> Do you think something like this would be useful for Infusion
+> documentation? I don't know how much of the content will benefit from this
+> functionality.
+>
+> - Jon.
+>
+> --
+>
+> *JONATHAN HUNG*
+>
+> INCLUSIVE DESIGNER, IDRC
+>
+>
+>
+> *T:* 416 977 6000 x3951
+>
+> *F:* 416 977 9844
+>
+> *E:* jhung at ocadu.ca
+>
+>
+>
+> *OCAD UNIVERSITY*
+>
+> Inclusive Design Research Centre
+>
+> 205 Richmond Street W, Toronto, ON, M5V 1V3
+>
+>
+>
+> www.ocadu.ca
+>
+> www.idrc.ocad.ca
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140710/f057becf/attachment.html>
+
+From jhung at ocadu.ca  Thu Jul 10 15:48:46 2014
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Thu, 10 Jul 2014 15:48:46 -0400
+Subject: Inclusive EPUB 3 Guide - progress update
+Message-ID: <CAM7qu_HR_PybSdcTJUwb-DtLRw+_GHWNHhYm=82WOwFVmWvdiw@mail.gmail.com>
+
+Hi everyone,
+
+Over the past few weeks, Beth and I have been making progress on the
+creation of an inclusive EPUB 3 guide. While the work is being carried out
+on the Fluid Project wiki, the finished content will be migrated to the
+Inclusive Learning Design Handbook at http://handbook.floeproject.org/
+
+Work on this guide is now split into two streams:
+
+1. Refining and editing the content that is nearly complete and ready for
+migration / publishing.
+2. Work that is still ongoing and requires more research.
+
+
+The content that is nearly complete can be found at this URL:
+http://wiki.fluidproject.org/display/fluid/Inclusive+EPUB+3+Guide+for+ILDH
+
+The work that is still ongoing can be found at this URL:
+http://wiki.fluidproject.org/display/fluid/Inclusive+EPUB+3+Ongoing+Research
+
+
+Beth, Anastasia, and I will continue our work in these areas. As research
+matures and content is ready for publishing, we will add it to the
+Inclusive Learning Design Handbook. Our goal is to have good usable content
+accessible by end of July (if not sooner).
+
+We welcome any feedback from the community as this is an evolving area of
+interest.
+
+Thanks!
+
+- Jon.
+
+-- 
+
+*JONATHAN HUNG*
+
+INCLUSIVE DESIGNER, IDRC
+
+
+
+*T:* 416 977 6000 x3951
+
+*F:* 416 977 9844
+
+*E:* jhung at ocadu.ca
+
+
+
+*OCAD UNIVERSITY*
+
+Inclusive Design Research Centre
+
+205 Richmond Street W, Toronto, ON, M5V 1V3
+
+
+
+www.ocadu.ca
+
+www.idrc.ocad.ca
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140710/2206e46b/attachment.html>
+
+From tony at raisingthefloor.org  Thu Jul 10 17:20:18 2014
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Thu, 10 Jul 2014 16:20:18 -0500
+Subject: Infusion directory restructuring
+In-Reply-To: <1816DA53-6D06-4D19-8A67-11DC415DBA2E@gmail.com>
+References: <1816DA53-6D06-4D19-8A67-11DC415DBA2E@gmail.com>
+Message-ID: <CAE9TW9DaUse=xgvn70z4b+-ZXkUJ36+Azf+k7n82f9BUjh6gwg@mail.gmail.com>
+
+Hi, All:
+
+There has been good discussion on IRC, but in case anyone not there is
+seeing oddities with their unit tests as of today:
+
+This change broke jqUnit the next time I updated my dependencies.  Turns
+out jqUnit didn't specify a tag and was pulling from master and could not
+longer find its test cases.  Antranig is working on cutting a release that
+points to infusion 1.5.
+
+In the mean time, if you are using jqUnit and see messages like the
+following, you'll need to manually replace SNAPSHOT-2.0.0 with 1.5 in
+jqUnit's node_modules:
+
+Error: ENOENT, no such file or directory
+> '/Users/duhrer/Source/rtf/rtf-terms-registry/express/node_modules/jqUnit/node_modules/infusion/src/tests/lib/qunit/js/qunit.js'
+>
+
+If you are reading this tomorrow, you likely just need to update your
+jqUnit dependency to use a version instead of pointing at the node-jqUnit
+repo.
+
+Cheers,
+
+
+Tony
+
+
+On Thu, Jul 10, 2014 at 10:05 AM, Justin Obara <obara.justin at gmail.com>
+wrote:
+
+> The work for FLUID-5217 <http://issues.fluidproject.org/browse/FLUID-5217> was
+> just merged
+> <https://github.com/fluid-project/infusion/commit/78593a2af5d62fe724404d9f5585a85c5c90ca9f> today.
+> Please make sure to update any of the branches you may have. The changes
+> were quite extensive as they involved moving tests, examples, and demos up
+> to the top level, as siblings of src. Additionally there were
+> changes/restructuring for the contents of the demos, examples, and manual
+> tests. The build scripts have also been updated to reflect the changes.
+>
+> Thanks
+> Justin
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140710/f67b5571/attachment.html>
+
+From obara.justin at gmail.com  Fri Jul 11 08:38:59 2014
+From: obara.justin at gmail.com (Justin Obara)
+Date: Fri, 11 Jul 2014 08:38:59 -0400
+Subject: Infusion directory restructuring
+In-Reply-To: <CAE9TW9DaUse=xgvn70z4b+-ZXkUJ36+Azf+k7n82f9BUjh6gwg@mail.gmail.com>
+References: <1816DA53-6D06-4D19-8A67-11DC415DBA2E@gmail.com>
+	<CAE9TW9DaUse=xgvn70z4b+-ZXkUJ36+Azf+k7n82f9BUjh6gwg@mail.gmail.com>
+Message-ID: <29594D05-880A-46B0-A97F-30133EFB8F6C@gmail.com>
+
+The pathing issue should be fixed in Infusion master now. ( see merged pull request: https://github.com/fluid-project/infusion/pull/543 ). Note that this change is only for the pathing issue inside infusion itself, and doesn't change which version of infusion is pulled down by node-jqunit.
+
+Thanks
+Justin
+
+On Jul 10, 2014, at 5:20 PM, Tony Atkins <tony at raisingthefloor.org> wrote:
+
+> Hi, All:
+> 
+> There has been good discussion on IRC, but in case anyone not there is seeing oddities with their unit tests as of today:
+> 
+> This change broke jqUnit the next time I updated my dependencies.  Turns out jqUnit didn't specify a tag and was pulling from master and could not longer find its test cases.  Antranig is working on cutting a release that points to infusion 1.5.
+> 
+> In the mean time, if you are using jqUnit and see messages like the following, you'll need to manually replace SNAPSHOT-2.0.0 with 1.5 in jqUnit's node_modules:
+> 
+> Error: ENOENT, no such file or directory '/Users/duhrer/Source/rtf/rtf-terms-registry/express/node_modules/jqUnit/node_modules/infusion/src/tests/lib/qunit/js/qunit.js'
+> 
+> If you are reading this tomorrow, you likely just need to update your jqUnit dependency to use a version instead of pointing at the node-jqUnit repo.
+> 
+> Cheers,
+> 
+> 
+> Tony
+> 
+> 
+> On Thu, Jul 10, 2014 at 10:05 AM, Justin Obara <obara.justin at gmail.com> wrote:
+> The work for FLUID-5217 was just merged today. Please make sure to update any of the branches you may have. The changes were quite extensive as they involved moving tests, examples, and demos up to the top level, as siblings of src. Additionally there were changes/restructuring for the contents of the demos, examples, and manual tests. The build scripts have also been updated to reflect the changes. 
+> 
+> Thanks
+> Justin
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+> 
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140711/b326ad52/attachment.html>
+
+From obara.justin at gmail.com  Fri Jul 11 13:05:35 2014
+From: obara.justin at gmail.com (Justin Obara)
+Date: Fri, 11 Jul 2014 13:05:35 -0400
+Subject: Removing FSS from Infusion
+Message-ID: <62B348B4-7057-43B3-BEF4-038A16AC5BE7@gmail.com>
+
+The Fluid Skinning System was deprecated in Infusion 1.5 and slated for removal from Infusion 2.0. http://issues.fluidproject.org/browse/FLUID-5469
+
+We found that for the most part the components weren't using FSS. The plan is to use Foundation for demos and the like, but to keep the actual components free from a dependence on any given framework. However, FSS also provided a few extra handy features namely a css reset and base file, both adapted from YUI. Foundation relies on Normalize.css, which seems to be the popular choice for reducing browser inconsistencies.
+
+Another issue is the set of themes that we have. These are really only used for the preferences framework and UI Options for the contrast themes. However, we already have copies of these in the preference framework. Ideally we'd replace all of these with a CSS preprocessor to construct the themes and make it easier for a user to generate their own.
+
+Proposals:
+
+1) I propose that we make use of Normalize.css in our components as well as demos and etc. 
+
+2) I propose that we remove the themes from within the fss directory and just keep the ones that are in the preferences framework. Later we should re-implement the themes using a CSS preprocessor.
+
+Thanks
+Justin
+
+From obara.justin at gmail.com  Fri Jul 11 14:05:47 2014
+From: obara.justin at gmail.com (Justin Obara)
+Date: Fri, 11 Jul 2014 14:05:47 -0400
+Subject: Removing FSS from Infusion
+In-Reply-To: <62B348B4-7057-43B3-BEF4-038A16AC5BE7@gmail.com>
+References: <62B348B4-7057-43B3-BEF4-038A16AC5BE7@gmail.com>
+Message-ID: <93D4FB4F-C3A5-4C94-B4DF-60463C269ECA@gmail.com>
+
+As a follow up, I started looking more into CSS pre-processors. Beth, one of our community members, past this along to me a while back. https://speakerdeck.com/bermonpainter/css-pre-processors-stylus-less-and-sass It provides a fairly concise comparison between Less, Sass, and Stylus. 
+
+As mentioned before, we'd probably mostly want to use these for generating the contrast themes used by the preferences framework, and any other styles than require !important injections.
+
+https://github.com/fluid-project/infusion/tree/master/src/framework/preferences/css/fss
+
+We may also find use cases within our component styling. In particular I could see this being useful for generating the style sheets needed for the icon-fonts.
+
+At this point, I'm leaning towards Stylus. It offers most if not all of the same features as Sass while also being JavaScript based. The benefit of running in JavaScript is that we are already familiar and setup to use it. There is also a grunt plugin available that doesn't require any external dependencies. On the downside, the syntax permits omitting punctuation, but this seems optional.
+
+Let me know what you think. 
+
+Thanks
+Justin
+
+
+On Jul 11, 2014, at 1:05 PM, Justin Obara <obara.justin at gmail.com> wrote:
+
+> The Fluid Skinning System was deprecated in Infusion 1.5 and slated for removal from Infusion 2.0. http://issues.fluidproject.org/browse/FLUID-5469
+> 
+> We found that for the most part the components weren't using FSS. The plan is to use Foundation for demos and the like, but to keep the actual components free from a dependence on any given framework. However, FSS also provided a few extra handy features namely a css reset and base file, both adapted from YUI. Foundation relies on Normalize.css, which seems to be the popular choice for reducing browser inconsistencies.
+> 
+> Another issue is the set of themes that we have. These are really only used for the preferences framework and UI Options for the contrast themes. However, we already have copies of these in the preference framework. Ideally we'd replace all of these with a CSS preprocessor to construct the themes and make it easier for a user to generate their own.
+> 
+> Proposals:
+> 
+> 1) I propose that we make use of Normalize.css in our components as well as demos and etc. 
+> 
+> 2) I propose that we remove the themes from within the fss directory and just keep the ones that are in the preferences framework. Later we should re-implement the themes using a CSS preprocessor.
+> 
+> Thanks
+> Justin
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140711/7526f129/attachment.html>
+
+From swgithen at mtu.edu  Mon Jul 14 10:06:27 2014
+From: swgithen at mtu.edu (Steven Githens)
+Date: Mon, 14 Jul 2014 19:36:27 +0530
+Subject: [Architecture] Enabling better collaboration by allowing users to
+	see each other...
+In-Reply-To: <CAE9TW9DmbJRN971qdNDTkX3suaPfbvheGoSj97B3oeF7LP1L2w@mail.gmail.com>
+References: <CAE9TW9DmbJRN971qdNDTkX3suaPfbvheGoSj97B3oeF7LP1L2w@mail.gmail.com>
+Message-ID: <10DD9D41-47E7-434B-AB99-3B9E8749121C@mtu.edu>
+
+Hi Tony,
+
+This sounds great.  Did you make the change? ( I?m a dev so I?m not sure I would have noticed it not happening ).
+
+-Steve
+
+
+On Jul 10, 2014, at 10:11 PM, Tony Atkins <tony at raisingthefloor.org> wrote:
+
+> Hi, All:
+> 
+> Till pointed out recently that it's very difficult to involve people in issues using shares and mentions, because of the way our JIRA instance is configured:
+> 
+> http://issues.gpii.net/browse/GPII-869
+> 
+> Right now, we only allow our developers to see the list of users on our JIRA instance, which means that only developers can easily share tickets using the built in share and "at mention" mechanisms.
+> 
+> I would propose opening this up so that people can more easily involve other members of the community who we have not set up as developers in our instance.  This seems much more in keeping with our overall philosophy of inclusion.
+> 
+> The only small concern is that the "browse user" permission allows users to see each other's email address.  If this is a concern at all, I would propose configuring JIRA to not show email addresses.  It will still be possible to share content with other users through mentions and shares.
+> 
+> The model is similar to LinkedIn, where you only know the user's LinkedIn credentials and they can choose whether to share anything further with you.
+> 
+> I am putting this out for discussion today.  If there are no objections by close of business tomorrow, I will go ahead and allow all JIRA users to see other users and hide user email addresses in JIRA.  Each change is easily reversible if there are any concerns or we choose to do things differently.
+> 
+> Cheers,
+> 
+> 
+> Tony
+> _______________________________________________
+> Architecture mailing list
+> Architecture at lists.gpii.net
+> http://lists.gpii.net/cgi-bin/mailman/listinfo/architecture
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140714/23bc9e6e/attachment.html>
+
+From jhung at ocadu.ca  Mon Jul 14 14:11:49 2014
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Mon, 14 Jul 2014 14:11:49 -0400
+Subject: Removing FSS from Infusion
+In-Reply-To: <93D4FB4F-C3A5-4C94-B4DF-60463C269ECA@gmail.com>
+References: <62B348B4-7057-43B3-BEF4-038A16AC5BE7@gmail.com>
+	<93D4FB4F-C3A5-4C94-B4DF-60463C269ECA@gmail.com>
+Message-ID: <CAM7qu_EzaA=ztmnvAwqHAkgq=r8rzpAws10Z7F6uR5tzooaj0g@mail.gmail.com>
+
+Hi Justin,
+
+I have used all three pre-processors and all three of these would do what
+we want in terms of simplifying the building of themes. If for technical
+reasons Stylus is better for our workflow, then I would +1 that.
+
+I have used Stylus and it was a good experience - even better when you add
+on Nib (https://visionmedia.github.io/nib/).
+
+- Jon.
+
+
+
+On Fri, Jul 11, 2014 at 2:05 PM, Justin Obara <obara.justin at gmail.com>
+wrote:
+
+> As a follow up, I started looking more into CSS pre-processors. Beth, one
+> of our community members, past this along to me a while back.
+> https://speakerdeck.com/bermonpainter/css-pre-processors-stylus-less-and-sass
+> It provides a fairly concise comparison between Less <http://lesscss.org/>
+> , Sass <http://sass-lang.com/>, and Stylus
+> <https://learnboost.github.io/stylus/>.
+>
+> As mentioned before, we'd probably mostly want to use these for generating
+> the contrast themes used by the preferences framework, and any other styles
+> than require !important injections.
+>
+>
+> https://github.com/fluid-project/infusion/tree/master/src/framework/preferences/css/fss
+>
+> We may also find use cases within our component styling. In particular I
+> could see this being useful for generating the style sheets needed for the
+> icon-fonts.
+>
+> At this point, I'm leaning towards Stylus. It offers most if not all of
+> the same features as Sass while also being JavaScript based. The benefit of
+> running in JavaScript is that we are already familiar and setup to use it.
+> There is also a grunt plugin
+> <https://www.npmjs.org/package/grunt-contrib-stylus> available that
+> doesn't require any external dependencies. On the downside, the syntax
+> permits omitting punctuation, but this seems optional.
+>
+> Let me know what you think.
+>
+> Thanks
+> Justin
+>
+>
+> On Jul 11, 2014, at 1:05 PM, Justin Obara <obara.justin at gmail.com> wrote:
+>
+> The Fluid Skinning System was deprecated in Infusion 1.5 and slated for
+> removal from Infusion 2.0.
+> http://issues.fluidproject.org/browse/FLUID-5469
+>
+> We found that for the most part the components weren't using FSS. The plan
+> is to use Foundation for demos and the like, but to keep the actual
+> components free from a dependence on any given framework. However, FSS also
+> provided a few extra handy features namely a css reset and base file, both
+> adapted from YUI. Foundation relies on Normalize.css, which seems to be the
+> popular choice for reducing browser inconsistencies.
+>
+> Another issue is the set of themes that we have. These are really only
+> used for the preferences framework and UI Options for the contrast themes.
+> However, we already have copies of these in the preference framework.
+> Ideally we'd replace all of these with a CSS preprocessor to construct the
+> themes and make it easier for a user to generate their own.
+>
+> Proposals:
+>
+> 1) I propose that we make use of Normalize.css in our components as well
+> as demos and etc.
+>
+> 2) I propose that we remove the themes from within the fss directory and
+> just keep the ones that are in the preferences framework. Later we should
+> re-implement the themes using a CSS preprocessor.
+>
+> Thanks
+> Justin
+>
+>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+
+
+
+-- 
+
+*JONATHAN HUNG*
+
+INCLUSIVE DESIGNER, IDRC
+
+
+
+*T:* 416 977 6000 x3951
+
+*F:* 416 977 9844
+
+*E:* jhung at ocadu.ca
+
+
+
+*OCAD UNIVERSITY*
+
+Inclusive Design Research Centre
+
+205 Richmond Street W, Toronto, ON, M5V 1V3
+
+
+
+www.ocadu.ca
+
+www.idrc.ocad.ca
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140714/860cf791/attachment.html>
+
+From tony at raisingthefloor.org  Thu Jul 17 10:42:18 2014
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Thu, 17 Jul 2014 09:42:18 -0500
+Subject: [Architecture] Enabling better collaboration by allowing users to
+	see each other...
+In-Reply-To: <CAEsWMvRF18EArPoVBvE4_nNwtpNFU5tZ60AMJqgMtPKi5Ki93w@mail.gmail.com>
+References: <CAE9TW9DmbJRN971qdNDTkX3suaPfbvheGoSj97B3oeF7LP1L2w@mail.gmail.com>
+	<10DD9D41-47E7-434B-AB99-3B9E8749121C@mtu.edu>
+	<CAEsWMvRF18EArPoVBvE4_nNwtpNFU5tZ60AMJqgMtPKi5Ki93w@mail.gmail.com>
+Message-ID: <CAE9TW9AiGwRcJvjYhcCGaE_g9YGY_wKo4YCncSBiGeY-X7o1YA@mail.gmail.com>
+
+Hi, Steves... :)
+
+I work on Thursday and Friday, so everyone got a bit longer grace period.
+ I just opened up the "browse users" permission, which should fix the
+original concern Till reported.
+
+I did also hide our email address as originally proposed, but wanted to
+point out the full range of options:
+
+   1. Email addresses can be visible to everyone (including bots).
+   2. Obfuscated addresses (tony at raisingthefloor dot org) can visible to
+   everyone (including bots).
+   3. Email addresses can be visible to people who are logged in.
+   4. Email addresses can be completely withheld from everyone.
+
+As discussed last week, I have configured our JIRA instance for the fourth
+option.  People can share issues with each other by using "at mentions" in
+comments, or by using the "share" function on the top right side of the
+issue view, but will not see each other's email addresses.
+
+I can see moving to option 3 if we feel that not having addresses is
+stifling communication at all.  The other two seem more like a privacy
+violation to me.
+
+In any case, we can change at any time, I say we live with it for a week or
+two and comment here if there are concerns or problems.
+
+Cheers,
+
+
+Tony
+
+
+On Thu, Jul 17, 2014 at 7:42 AM, Steve Lee <steve at opendirective.com> wrote:
+
+> I also offer a late +1 and wonder if you made the change?
+>
+>
+> Steve Lee
+> OpenDirective http://opendirective.com
+>
+>
+> On 14 July 2014 15:06, Steven Githens <swgithen at mtu.edu> wrote:
+>
+>> Hi Tony,
+>>
+>> This sounds great.  Did you make the change? ( I?m a dev so I?m not sure
+>> I would have noticed it not happening ).
+>>
+>> -Steve
+>>
+>>
+>> On Jul 10, 2014, at 10:11 PM, Tony Atkins <tony at raisingthefloor.org>
+>> wrote:
+>>
+>> Hi, All:
+>>
+>> Till pointed out recently that it's very difficult to involve people in
+>> issues using shares and mentions, because of the way our JIRA instance is
+>> configured:
+>>
+>> http://issues.gpii.net/browse/GPII-869
+>>
+>> Right now, we only allow our developers to see the list of users on our
+>> JIRA instance, which means that only developers can easily share tickets
+>> using the built in share and "at mention" mechanisms.
+>>
+>> I would propose opening this up so that people can more easily involve
+>> other members of the community who we have not set up as developers in our
+>> instance.  This seems much more in keeping with our overall philosophy of
+>> inclusion.
+>>
+>> The only small concern is that the "browse user" permission allows users
+>> to see each other's email address.  If this is a concern at all, I would
+>> propose configuring JIRA to not show email addresses.  It will still be
+>> possible to share content with other users through mentions and shares.
+>>
+>> The model is similar to LinkedIn, where you only know the user's LinkedIn
+>> credentials and they can choose whether to share anything further with you.
+>>
+>> I am putting this out for discussion today.  If there are no objections
+>> by close of business tomorrow, I will go ahead and allow all JIRA users to
+>> see other users and hide user email addresses in JIRA.  Each change is
+>> easily reversible if there are any concerns or we choose to do things
+>> differently.
+>>
+>> Cheers,
+>>
+>>
+>> Tony
+>> _______________________________________________
+>> Architecture mailing list
+>> Architecture at lists.gpii.net
+>> http://lists.gpii.net/cgi-bin/mailman/listinfo/architecture
+>>
+>>
+>>
+>> _______________________________________________
+>> Architecture mailing list
+>> Architecture at lists.gpii.net
+>> http://lists.gpii.net/cgi-bin/mailman/listinfo/architecture
+>>
+>>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140717/e8a9bff0/attachment.html>
+
+From swgithen at mtu.edu  Thu Jul 17 10:46:00 2014
+From: swgithen at mtu.edu (Steven Githens)
+Date: Thu, 17 Jul 2014 20:16:00 +0530
+Subject: [Architecture] Enabling better collaboration by allowing users to
+	see each other...
+In-Reply-To: <CAE9TW9AiGwRcJvjYhcCGaE_g9YGY_wKo4YCncSBiGeY-X7o1YA@mail.gmail.com>
+References: <CAE9TW9DmbJRN971qdNDTkX3suaPfbvheGoSj97B3oeF7LP1L2w@mail.gmail.com>
+	<10DD9D41-47E7-434B-AB99-3B9E8749121C@mtu.edu>
+	<CAEsWMvRF18EArPoVBvE4_nNwtpNFU5tZ60AMJqgMtPKi5Ki93w@mail.gmail.com>
+	<CAE9TW9AiGwRcJvjYhcCGaE_g9YGY_wKo4YCncSBiGeY-X7o1YA@mail.gmail.com>
+Message-ID: <A72D1E29-DD92-440F-8742-90011C52B978@mtu.edu>
+
+Hi Tony!
+
+I?d sort of be in favor of eventually using option 3 since that would likely make life easier and faster in a number of situations when one is bursting with activity, and can avoid going somewhere else to look it up quick.
+
+I?m not sure what process we?d use to make that decision (maybe the one Colin is drafting), but I think it?s reasonable that if you have an account and log in, you can find the emails for other project members.
+
+-Steve
+
+On Jul 17, 2014, at 8:12 PM, Tony Atkins <tony at raisingthefloor.org> wrote:
+
+> Hi, Steves... :)
+> 
+> I work on Thursday and Friday, so everyone got a bit longer grace period.  I just opened up the "browse users" permission, which should fix the original concern Till reported.
+> 
+> I did also hide our email address as originally proposed, but wanted to point out the full range of options:
+> Email addresses can be visible to everyone (including bots).
+> Obfuscated addresses (tony at raisingthefloor dot org) can visible to everyone (including bots).
+> Email addresses can be visible to people who are logged in.
+> Email addresses can be completely withheld from everyone.
+> As discussed last week, I have configured our JIRA instance for the fourth option.  People can share issues with each other by using "at mentions" in comments, or by using the "share" function on the top right side of the issue view, but will not see each other's email addresses.
+> 
+> I can see moving to option 3 if we feel that not having addresses is stifling communication at all.  The other two seem more like a privacy violation to me.  
+> 
+> In any case, we can change at any time, I say we live with it for a week or two and comment here if there are concerns or problems.
+> 
+> Cheers,
+> 
+> 
+> Tony
+> 
+> 
+> On Thu, Jul 17, 2014 at 7:42 AM, Steve Lee <steve at opendirective.com> wrote:
+> I also offer a late +1 and wonder if you made the change? 
+> 
+> Steve Lee
+> OpenDirective http://opendirective.com
+> 
+> 
+> On 14 July 2014 15:06, Steven Githens <swgithen at mtu.edu> wrote:
+> Hi Tony,
+> 
+> This sounds great.  Did you make the change? ( I?m a dev so I?m not sure I would have noticed it not happening ).
+> 
+> -Steve
+> 
+> 
+> On Jul 10, 2014, at 10:11 PM, Tony Atkins <tony at raisingthefloor.org> wrote:
+> 
+>> Hi, All:
+>> 
+>> Till pointed out recently that it's very difficult to involve people in issues using shares and mentions, because of the way our JIRA instance is configured:
+>> 
+>> http://issues.gpii.net/browse/GPII-869
+>> 
+>> Right now, we only allow our developers to see the list of users on our JIRA instance, which means that only developers can easily share tickets using the built in share and "at mention" mechanisms.
+>> 
+>> I would propose opening this up so that people can more easily involve other members of the community who we have not set up as developers in our instance.  This seems much more in keeping with our overall philosophy of inclusion.
+>> 
+>> The only small concern is that the "browse user" permission allows users to see each other's email address.  If this is a concern at all, I would propose configuring JIRA to not show email addresses.  It will still be possible to share content with other users through mentions and shares.
+>> 
+>> The model is similar to LinkedIn, where you only know the user's LinkedIn credentials and they can choose whether to share anything further with you.
+>> 
+>> I am putting this out for discussion today.  If there are no objections by close of business tomorrow, I will go ahead and allow all JIRA users to see other users and hide user email addresses in JIRA.  Each change is easily reversible if there are any concerns or we choose to do things differently.
+>> 
+>> Cheers,
+>> 
+>> 
+>> Tony
+>> _______________________________________________
+>> Architecture mailing list
+>> Architecture at lists.gpii.net
+>> http://lists.gpii.net/cgi-bin/mailman/listinfo/architecture
+> 
+> 
+> _______________________________________________
+> Architecture mailing list
+> Architecture at lists.gpii.net
+> http://lists.gpii.net/cgi-bin/mailman/listinfo/architecture
+> 
+> 
+> 
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140717/f066c31f/attachment.html>
+
+From tony at raisingthefloor.org  Thu Jul 17 14:37:41 2014
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Thu, 17 Jul 2014 13:37:41 -0500
+Subject: [Architecture] Enabling better collaboration by allowing users to
+	see each other...
+In-Reply-To: <CAEsWMvQNJTDBSRENgQMau_PmBFXS6JxP3v2Ysu8oXggJsxZ-9A@mail.gmail.com>
+References: <CAE9TW9DmbJRN971qdNDTkX3suaPfbvheGoSj97B3oeF7LP1L2w@mail.gmail.com>
+	<10DD9D41-47E7-434B-AB99-3B9E8749121C@mtu.edu>
+	<CAEsWMvRF18EArPoVBvE4_nNwtpNFU5tZ60AMJqgMtPKi5Ki93w@mail.gmail.com>
+	<CAE9TW9AiGwRcJvjYhcCGaE_g9YGY_wKo4YCncSBiGeY-X7o1YA@mail.gmail.com>
+	<A72D1E29-DD92-440F-8742-90011C52B978@mtu.edu>
+	<CAEsWMvQNJTDBSRENgQMau_PmBFXS6JxP3v2Ysu8oXggJsxZ-9A@mail.gmail.com>
+Message-ID: <CAE9TW9D3U3=soAoeGRS5ZJgyACDC5tbvKZfJuTCwz9brH3CxeQ@mail.gmail.com>
+
+Hi, Steve:
+
+The fact that we have self-signups is incredibly common for open source
+communities.  Every so often someone will manage to crack the current
+generation of Captchas and you will get a spam account in a context like
+this ("Neat pull request!  It reminds me of this shoe site I saw: [LINK]").
+
+
+However, the vast majority of spam would come from having our profiles
+visible along with email addresses, so the risk is currently quite low IMO.
+
+The issue of creating bugs is a little different, and is configured per
+project.  For those who are curious, I reviewed the current setup briefly,
+a summary follows.
+
+Anonymous users (people not logged in) can:
+
+   1. See the list of projects
+   2. View issues
+   3. Search
+
+Registered users (who can self-signup) can also do things like:
+
+   1. Create new tickets
+   2. Comment on existing tickets
+   3. Edit their own comments, including removing them
+   4. Add attachments to issues
+   5. Delete files they have attached
+   6. Assign issues (not sure why that's the case)
+   7. See each other's profiles (but not email addresses).
+
+Developers can also do things like:
+
+   1. Move issues to another project
+   2. Edit existing tickets
+   3. Resolve issues
+   4. Close issues
+   5. Change someone else's comment content, including removing it
+   6. Log Work on Issues (IMO, if we are going to allow people to assign
+   issues to themselves, we should allow them to log work)
+
+Cheers,
+
+
+Tony
+
+
+
+On Thu, Jul 17, 2014 at 10:40 AM, Steve Lee <steve at opendirective.com> wrote:
+
+> Great
+>
+> So can anyone create bugs without being logged in? How do we authenticate
+> those who get login privileges? How paranoid should we be?
+>
+> Personally 3 works for me as my email address is 'out there' anyway and my
+> spam filters seem to work.
+>
+> Steve Lee
+> OpenDirective http://opendirective.com
+>
+>
+> On 17 July 2014 15:46, Steven Githens <swgithen at mtu.edu> wrote:
+>
+>> Hi Tony!
+>>
+>> I?d sort of be in favor of eventually using option 3 since that would
+>> likely make life easier and faster in a number of situations when one is
+>> bursting with activity, and can avoid going somewhere else to look it up
+>> quick.
+>>
+>> I?m not sure what process we?d use to make that decision (maybe the one
+>> Colin is drafting), but I think it?s reasonable that if you have an account
+>> and log in, you can find the emails for other project members.
+>>
+>> -Steve
+>>
+>> On Jul 17, 2014, at 8:12 PM, Tony Atkins <tony at raisingthefloor.org>
+>> wrote:
+>>
+>> Hi, Steves... :)
+>>
+>> I work on Thursday and Friday, so everyone got a bit longer grace period.
+>>  I just opened up the "browse users" permission, which should fix the
+>> original concern Till reported.
+>>
+>> I did also hide our email address as originally proposed, but wanted to
+>> point out the full range of options:
+>>
+>>    1. Email addresses can be visible to everyone (including bots).
+>>    2. Obfuscated addresses (tony at raisingthefloor dot org) can visible
+>>    to everyone (including bots).
+>>    3. Email addresses can be visible to people who are logged in.
+>>    4. Email addresses can be completely withheld from everyone.
+>>
+>> As discussed last week, I have configured our JIRA instance for the
+>> fourth option.  People can share issues with each other by using "at
+>> mentions" in comments, or by using the "share" function on the top right
+>> side of the issue view, but will not see each other's email addresses.
+>>
+>> I can see moving to option 3 if we feel that not having addresses is
+>> stifling communication at all.  The other two seem more like a privacy
+>> violation to me.
+>>
+>> In any case, we can change at any time, I say we live with it for a week
+>> or two and comment here if there are concerns or problems.
+>>
+>> Cheers,
+>>
+>>
+>> Tony
+>>
+>>
+>> On Thu, Jul 17, 2014 at 7:42 AM, Steve Lee <steve at opendirective.com>
+>> wrote:
+>>
+>>> I also offer a late +1 and wonder if you made the change?
+>>>
+>>> Steve Lee
+>>> OpenDirective http://opendirective.com
+>>>
+>>>
+>>> On 14 July 2014 15:06, Steven Githens <swgithen at mtu.edu> wrote:
+>>>
+>>>> Hi Tony,
+>>>>
+>>>> This sounds great.  Did you make the change? ( I?m a dev so I?m not
+>>>> sure I would have noticed it not happening ).
+>>>>
+>>>> -Steve
+>>>>
+>>>>
+>>>> On Jul 10, 2014, at 10:11 PM, Tony Atkins <tony at raisingthefloor.org>
+>>>> wrote:
+>>>>
+>>>> Hi, All:
+>>>>
+>>>> Till pointed out recently that it's very difficult to involve people in
+>>>> issues using shares and mentions, because of the way our JIRA instance is
+>>>> configured:
+>>>>
+>>>> http://issues.gpii.net/browse/GPII-869
+>>>>
+>>>> Right now, we only allow our developers to see the list of users on our
+>>>> JIRA instance, which means that only developers can easily share tickets
+>>>> using the built in share and "at mention" mechanisms.
+>>>>
+>>>> I would propose opening this up so that people can more easily involve
+>>>> other members of the community who we have not set up as developers in our
+>>>> instance.  This seems much more in keeping with our overall philosophy of
+>>>> inclusion.
+>>>>
+>>>> The only small concern is that the "browse user" permission allows
+>>>> users to see each other's email address.  If this is a concern at all, I
+>>>> would propose configuring JIRA to not show email addresses.  It will still
+>>>> be possible to share content with other users through mentions and shares.
+>>>>
+>>>> The model is similar to LinkedIn, where you only know the user's
+>>>> LinkedIn credentials and they can choose whether to share anything further
+>>>> with you.
+>>>>
+>>>> I am putting this out for discussion today.  If there are no objections
+>>>> by close of business tomorrow, I will go ahead and allow all JIRA users to
+>>>> see other users and hide user email addresses in JIRA.  Each change is
+>>>> easily reversible if there are any concerns or we choose to do things
+>>>> differently.
+>>>>
+>>>> Cheers,
+>>>>
+>>>>
+>>>> Tony
+>>>> _______________________________________________
+>>>> Architecture mailing list
+>>>> Architecture at lists.gpii.net
+>>>> http://lists.gpii.net/cgi-bin/mailman/listinfo/architecture
+>>>>
+>>>>
+>>>>
+>>>> _______________________________________________
+>>>> Architecture mailing list
+>>>> Architecture at lists.gpii.net
+>>>> http://lists.gpii.net/cgi-bin/mailman/listinfo/architecture
+>>>>
+>>>>
+>>>
+>>
+>>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140717/73cce797/attachment.html>
+
+From cclark at ocadu.ca  Thu Jul 17 15:21:30 2014
+From: cclark at ocadu.ca (Clark, Colin)
+Date: Thu, 17 Jul 2014 19:21:30 +0000
+Subject: [Architecture] Enabling better collaboration by allowing users
+	to see each other...
+In-Reply-To: <CAEsWMvQqqyyOu29VnXT6BiiGZFf=MDZht6aWHPjciCV2SVncjw@mail.gmail.com>
+References: <CAE9TW9DmbJRN971qdNDTkX3suaPfbvheGoSj97B3oeF7LP1L2w@mail.gmail.com>
+	<10DD9D41-47E7-434B-AB99-3B9E8749121C@mtu.edu>
+	<CAEsWMvRF18EArPoVBvE4_nNwtpNFU5tZ60AMJqgMtPKi5Ki93w@mail.gmail.com>
+	<CAE9TW9AiGwRcJvjYhcCGaE_g9YGY_wKo4YCncSBiGeY-X7o1YA@mail.gmail.com>
+	<A72D1E29-DD92-440F-8742-90011C52B978@mtu.edu>
+	<CAEsWMvQNJTDBSRENgQMau_PmBFXS6JxP3v2Ysu8oXggJsxZ-9A@mail.gmail.com>
+	<CAE9TW9D3U3=soAoeGRS5ZJgyACDC5tbvKZfJuTCwz9brH3CxeQ@mail.gmail.com>
+	<CAEsWMvQqqyyOu29VnXT6BiiGZFf=MDZht6aWHPjciCV2SVncjw@mail.gmail.com>
+Message-ID: <80328574-B1A1-402E-A349-FE24F66F57BC@ocadu.ca>
+
+Hey Steve,
+
+On Jul 17, 2014, at 2:57 PM, Steve Lee <steve at opendirective.com> wrote:
+
+> BTW @Colin shouldn't the earned developer rights on the tracker be documented in the governance doc? Or at least somewhere else?
+
+Hopefully JIRA has an easy way to display this list; keeping track of it in the governance doc would be pretty time consuming and error prone. There isn't (and probably shouldn't be) a 1:1 correspondence between JIRA developers and committers.
+
+Colin
+
+---
+Colin Clark
+Lead Software Architect,
+Inclusive Design Research Centre, OCAD University
+http://inclusivedesign.ca
+
+From antranig.basman at colorado.edu  Fri Jul 18 09:22:22 2014
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Fri, 18 Jul 2014 14:22:22 +0100
+Subject: Notes from Fluid Community Meeting 16/07/14 - Kettle
+Message-ID: <53C91F8E.6050709@colorado.edu>
+
+I've wikified the notes from our Community Meeting held this Wednesday. The subject was "Kettle", the 
+serverside framework based on Fluid's Infusion and the standard node.js "express" server which is the basis 
+for the GPII realtime architecture.
+
+http://wiki.fluidproject.org/display/fluid/Notes+on+Kettle
+
+Topics covered included:
+
+i) Previous incarnations of Kettle and elements of its roadmap
+ii) Goals of the framework, both achieved and unachieved
+iii) Interaction of Infusion's global namespacing idiom with the node/npm module loading and resolution process
+
+From steve at opendirective.com  Fri Jul 18 09:45:29 2014
+From: steve at opendirective.com (Steve Lee)
+Date: Fri, 18 Jul 2014 14:45:29 +0100
+Subject: [Architecture] Notes from Fluid Community Meeting 16/07/14 -
+	Kettle
+In-Reply-To: <53C91F8E.6050709@colorado.edu>
+References: <53C91F8E.6050709@colorado.edu>
+Message-ID: <CAEsWMvTBtcYy90bu0Dv=GXHetN_9JnZsoqJgDzUG=aDYwQO6rw@mail.gmail.com>
+
+Thanks, the summary is really usefull.
+Steve Lee
+OpenDirective http://opendirective.com
+
+
+On 18 July 2014 14:22, Antranig Basman <antranig.basman at colorado.edu> wrote:
+> I've wikified the notes from our Community Meeting held this Wednesday. The
+> subject was "Kettle", the serverside framework based on Fluid's Infusion and
+> the standard node.js "express" server which is the basis for the GPII
+> realtime architecture.
+>
+> http://wiki.fluidproject.org/display/fluid/Notes+on+Kettle
+>
+> Topics covered included:
+>
+> i) Previous incarnations of Kettle and elements of its roadmap
+> ii) Goals of the framework, both achieved and unachieved
+> iii) Interaction of Infusion's global namespacing idiom with the node/npm
+> module loading and resolution process
+> _______________________________________________
+> Architecture mailing list
+> Architecture at lists.gpii.net
+> http://lists.gpii.net/cgi-bin/mailman/listinfo/architecture
+
+From tony at raisingthefloor.org  Fri Jul 18 10:06:16 2014
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Fri, 18 Jul 2014 09:06:16 -0500
+Subject: [Architecture] Enabling better collaboration by allowing users to
+	see each other...
+In-Reply-To: <80328574-B1A1-402E-A349-FE24F66F57BC@ocadu.ca>
+References: <CAE9TW9DmbJRN971qdNDTkX3suaPfbvheGoSj97B3oeF7LP1L2w@mail.gmail.com>
+	<10DD9D41-47E7-434B-AB99-3B9E8749121C@mtu.edu>
+	<CAEsWMvRF18EArPoVBvE4_nNwtpNFU5tZ60AMJqgMtPKi5Ki93w@mail.gmail.com>
+	<CAE9TW9AiGwRcJvjYhcCGaE_g9YGY_wKo4YCncSBiGeY-X7o1YA@mail.gmail.com>
+	<A72D1E29-DD92-440F-8742-90011C52B978@mtu.edu>
+	<CAEsWMvQNJTDBSRENgQMau_PmBFXS6JxP3v2Ysu8oXggJsxZ-9A@mail.gmail.com>
+	<CAE9TW9D3U3=soAoeGRS5ZJgyACDC5tbvKZfJuTCwz9brH3CxeQ@mail.gmail.com>
+	<CAEsWMvQqqyyOu29VnXT6BiiGZFf=MDZht6aWHPjciCV2SVncjw@mail.gmail.com>
+	<80328574-B1A1-402E-A349-FE24F66F57BC@ocadu.ca>
+Message-ID: <CAE9TW9BNJ470=8Agp+Hgp-hvek2x+6hZFn8SxOdnUDE6MpP1mQ@mail.gmail.com>
+
+Hi, All:
+
+The group names and permissions for our projects are modified versions of
+the out of the box setup, and were not chosen to imply anything about
+committers, etc.  We can trivially rename groups and roles if there is any
+confusion at all between committers and people with greater authority to
+curate issues in JIRA.
+
+Cheers,
+
+
+Tony
+
+
+On Thu, Jul 17, 2014 at 2:21 PM, Clark, Colin <cclark at ocadu.ca> wrote:
+
+> Hey Steve,
+>
+> On Jul 17, 2014, at 2:57 PM, Steve Lee <steve at opendirective.com> wrote:
+>
+> > BTW @Colin shouldn't the earned developer rights on the tracker be
+> documented in the governance doc? Or at least somewhere else?
+>
+> Hopefully JIRA has an easy way to display this list; keeping track of it
+> in the governance doc would be pretty time consuming and error prone. There
+> isn't (and probably shouldn't be) a 1:1 correspondence between JIRA
+> developers and committers.
+>
+> Colin
+>
+> ---
+> Colin Clark
+> Lead Software Architect,
+> Inclusive Design Research Centre, OCAD University
+> http://inclusivedesign.ca
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140718/162825bd/attachment.html>
+
+From tony at raisingthefloor.org  Fri Jul 18 10:32:08 2014
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Fri, 18 Jul 2014 09:32:08 -0500
+Subject: Fwd: Accessible Dropdown - iteration 2
+In-Reply-To: <CAAKHyU6KiXALvDu3-wOGxcmRxo=7P18ayppt-KbivqkwQx-xWw@mail.gmail.com>
+References: <CAM8i-XUt8_SUcn=TejhyAd1wwKVV+Se+EmoWoAJp2f9+AQw07w@mail.gmail.com>
+	<CAAKHyU6KiXALvDu3-wOGxcmRxo=7P18ayppt-KbivqkwQx-xWw@mail.gmail.com>
+Message-ID: <CAE9TW9DHUHOvwmFG=0gVYBfjPqUeuc8=R7JH9TYaZj0wGjYbrQ@mail.gmail.com>
+
+Hi, All:
+
+Some of you may have participated in our discussions around Confluence's
+lack of support for keyboard navigation, and how that affects our decision
+to use or not use it when trying to build an inclusive wiki to house parts
+of our information.
+
+I have been corresponding with Sean Curtis, the developer charged with
+refactoring the Atlassian design library that powers the common menus and
+other design patterns across all Atlassian products.  He has shared his
+first drop-down prototype for review, and could use your feedback.  Please
+take a minute to give it a look.
+
+Thanks,
+
+
+Tony
+
+---------- Forwarded message ----------
+From: Sean Curtis <scurtis at atlassian.com>
+Date: Thu, Jun 19, 2014 at 9:20 AM
+Subject: Accessible Dropdown - iteration 2
+
+
+Hi all (everyone is BCC'd),
+
+I know it's been a while, but we haven't been sitting on our hands. We've
+been defining expected behaviour and auditing what the various
+markup/interaction patterns announce in a variety of different screen
+readers and browsers. The combinations tested so far:
+
+VoiceOver with:
+
+   - Safari
+   - Firefox
+   - Chrome
+   - Chrome Canary
+
+JAWS 15 with:
+
+   - IE11
+   - Firefox
+
+NVDA with:
+
+   - IE11
+   - Firefox
+
+Window Eyes with:
+
+   - IE11
+   - Firefox
+
+VoiceOver and NVDA performed best in my tests. Window Eyes was pretty
+terrible and JAWS confused me with a heap of beeps where it enters into
+certain modes. I'm unsure if it'd confuse people used to using it though
+(eg I had to hit escape twice to close, or enter twice to exit the mode).
+I'd love some training on what these beeps mean and whether or not this
+dropdown menu code clashes with them.
+
+We'll be collating our results and compiling them into something more
+digestible. In the meantime, I'd love your feedback on this latest demo:
+
+http://seancurtis.com/experiments/aria-dropdown/
+
+Things to test are keyboard interactions:
+
+   - space/up/down/enter opens the menu
+   - escape closes the menu and returns focus to the trigger
+   - tab closes and moves to the next focusable item in the page (I've put
+   an extra button after it for testing purposes)
+   - up/down to focus different items
+   - enter/space/AT key (eg VoiceOver Control + Alt + Space or NVDA +
+   Space) toggle checkbox/radio state and that state should be announced
+   - enter/space/AT key cause menu item links to be followed (they'll take
+   you to http://example.com)
+   - Group headings should be announced (JAWS fails at this - I'll be
+   raising a bug with them)
+   - Disabled menu items can be focused and will announce as dimmed, but no
+   interactions work on them (there's one link, one radio and one checkbox)
+   - The correct number of items in each section are announced (3 in each)
+
+
+Cheers,
+
+Sean
+
+
+
+-- 
+Free code hosting... forever. http://www.atlassian.com/hosted/bitbucket/
+Tony Atkins, Lean Innovation Program Manager, Atlassian -
+aatkins at atlassian.com
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140718/4818a6a7/attachment.html>
+
+From obara.justin at gmail.com  Fri Jul 25 09:27:11 2014
+From: obara.justin at gmail.com (Justin Obara)
+Date: Fri, 25 Jul 2014 09:27:11 -0400
+Subject: Removing FSS from Infusion
+In-Reply-To: <CAM7qu_EzaA=ztmnvAwqHAkgq=r8rzpAws10Z7F6uR5tzooaj0g@mail.gmail.com>
+References: <62B348B4-7057-43B3-BEF4-038A16AC5BE7@gmail.com>
+	<93D4FB4F-C3A5-4C94-B4DF-60463C269ECA@gmail.com>
+	<CAM7qu_EzaA=ztmnvAwqHAkgq=r8rzpAws10Z7F6uR5tzooaj0g@mail.gmail.com>
+Message-ID: <FF489BC0-D1C7-4D12-BA16-2C71591E39CE@gmail.com>
+
+It's been a couple of weeks since I sent out my proposals regarding FSS. I haven't heard any negative responses, which I'll take as confirmation to go forward. 
+
+In Summary:
+
+http://issues.fluidproject.org/browse/FLUID-5469
+We'll remove FSS from the repository. We'll add the latest version of Foundation, as the CSS framework of choice for demos and examples. All components will remain framework independent. However, we will use normalize.css to provide a common starting point for styling. Normalize.css can be used in all locations, components, demos, examples, and etc.  
+
+http://issues.fluidproject.org/browse/FLUID-5482
+For contrast themes, and anywhere else that it makes sense, we will start using the Stylus css-preprocessor. This will allow us to generate the themes and other complex css files much easier. 
+
+Thanks
+Justin
+
+
+On Jul 14, 2014, at 2:11 PM, Jonathan Hung <jhung at ocadu.ca> wrote:
+
+> Hi Justin,
+> 
+> I have used all three pre-processors and all three of these would do what we want in terms of simplifying the building of themes. If for technical reasons Stylus is better for our workflow, then I would +1 that.
+> 
+> I have used Stylus and it was a good experience - even better when you add on Nib (https://visionmedia.github.io/nib/).
+> 
+> - Jon.
+> 
+> 
+> 
+> On Fri, Jul 11, 2014 at 2:05 PM, Justin Obara <obara.justin at gmail.com> wrote:
+> As a follow up, I started looking more into CSS pre-processors. Beth, one of our community members, past this along to me a while back. https://speakerdeck.com/bermonpainter/css-pre-processors-stylus-less-and-sass It provides a fairly concise comparison between Less, Sass, and Stylus. 
+> 
+> As mentioned before, we'd probably mostly want to use these for generating the contrast themes used by the preferences framework, and any other styles than require !important injections.
+> 
+> https://github.com/fluid-project/infusion/tree/master/src/framework/preferences/css/fss
+> 
+> We may also find use cases within our component styling. In particular I could see this being useful for generating the style sheets needed for the icon-fonts.
+> 
+> At this point, I'm leaning towards Stylus. It offers most if not all of the same features as Sass while also being JavaScript based. The benefit of running in JavaScript is that we are already familiar and setup to use it. There is also a grunt plugin available that doesn't require any external dependencies. On the downside, the syntax permits omitting punctuation, but this seems optional.
+> 
+> Let me know what you think. 
+> 
+> Thanks
+> Justin
+> 
+> 
+> On Jul 11, 2014, at 1:05 PM, Justin Obara <obara.justin at gmail.com> wrote:
+> 
+>> The Fluid Skinning System was deprecated in Infusion 1.5 and slated for removal from Infusion 2.0. http://issues.fluidproject.org/browse/FLUID-5469
+>> 
+>> We found that for the most part the components weren't using FSS. The plan is to use Foundation for demos and the like, but to keep the actual components free from a dependence on any given framework. However, FSS also provided a few extra handy features namely a css reset and base file, both adapted from YUI. Foundation relies on Normalize.css, which seems to be the popular choice for reducing browser inconsistencies.
+>> 
+>> Another issue is the set of themes that we have. These are really only used for the preferences framework and UI Options for the contrast themes. However, we already have copies of these in the preference framework. Ideally we'd replace all of these with a CSS preprocessor to construct the themes and make it easier for a user to generate their own.
+>> 
+>> Proposals:
+>> 
+>> 1) I propose that we make use of Normalize.css in our components as well as demos and etc. 
+>> 
+>> 2) I propose that we remove the themes from within the fss directory and just keep the ones that are in the preferences framework. Later we should re-implement the themes using a CSS preprocessor.
+>> 
+>> Thanks
+>> Justin
+> 
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+> 
+> 
+> 
+> -- 
+> JONATHAN HUNG
+> 
+> INCLUSIVE DESIGNER, IDRC
+>  
+> T: 416 977 6000 x3951
+> F: 416 977 9844
+> E: jhung at ocadu.ca
+>  
+> OCAD UNIVERSITY
+> Inclusive Design Research Centre
+> 205 Richmond Street W, Toronto, ON, M5V 1V3
+>  
+> www.ocadu.ca
+> www.idrc.ocad.ca
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140725/8115a361/attachment.html>
+
+From antranig.basman at colorado.edu  Thu Jul 31 18:11:47 2014
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Thu, 31 Jul 2014 23:11:47 +0100
+Subject: Notes on Modularisation of Infusion
+Message-ID: <53DABF23.3050804@colorado.edu>
+
+Colin, Justin and I had a meeting this afternoon about prospective strategies for modularising Infusion, 
+especially, with respect to the currently popular "bower" package manager. I've written up our piratePad 
+with an addition of a few traditionally inflammatory personal reflections at
+
+http://wiki.fluidproject.org/display/fluid/Notes+on+Modularisation+of+Infusion
+
+Cheers,
+Antranig
+

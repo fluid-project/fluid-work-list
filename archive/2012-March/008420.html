@@ -1,0 +1,103 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Getting the video player demo branch into master
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Getting%20the%20video%20player%20demo%20branch%20into%20master&In-Reply-To=%3CBC41C3B8-9567-4389-A486-16AEE91C3C57%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008425.html">
+   <LINK REL="Next"  HREF="008421.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Getting the video player demo branch into master</H1>
+    <B>Michelle D'Souza</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Getting%20the%20video%20player%20demo%20branch%20into%20master&In-Reply-To=%3CBC41C3B8-9567-4389-A486-16AEE91C3C57%40gmail.com%3E"
+       TITLE="Getting the video player demo branch into master">michelled33 at gmail.com
+       </A><BR>
+    <I>Wed Mar  7 18:30:55 UTC 2012</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008425.html">When UIO meets &lt;iframe&gt;
+</A></li>
+        <LI>Next message: <A HREF="008421.html">Getting the video player demo branch into master
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8420">[ date ]</a>
+              <a href="thread.html#8420">[ thread ]</a>
+              <a href="subject.html#8420">[ subject ]</a>
+              <a href="author.html#8420">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi,
+
+We made a big push for the recent demo of the video player. In order to get more functionality in quickly we cut some corners. I'd like the demo branch that we've been working on to become the master branch but I feel that we need to go back to do some clean up before this can happen. 
+
+Before merging the demo branch into master I think we should address these issues:
+
+	* We did some hacking of the framework and added an additional framework file for the video player. I think we should have a branch in the Infusion repo from where we can build a new MyInfusion for the video player and this should be documented in the Readme file in the lib/infusion directory. Eventually, the framework supports that we require should move into Infusion. 
+	* We have duplicate Reorganize Future captions files - we should remove the extra ones. 
+	* We should look into the reference to FLUID-4606 in MenuButton - it looks like we are doing a hack for a bug that no longer exists. 
+	* We should take a closer look at controllers line 224 - we have two bindings of starttime with different functions and it looks like it could be a source of bugs.
+	* We did some hacking on the captionator file. We should fork captionator and make our changes in our fork.
+	* We should create tests for transcripts.
+	* We should create tests for menu button.
+	* We should create tests for toggle button.
+	* We should create video player integration tests.
+
+
+After merging into master there are still several refactoring and cleanup tasks that will need to be done. These include: 
+
+	* Update the video player API docs and consider moving them to the wiki.
+	* Add the ability to use existing captions files for transcripts and remove the JSON ones we are currently using. 
+	* Change the scrubber and volume to use the infusion slider instead of the jquery slider directly. 
+	* Get rid of pixels in the video player css file.
+	* Make the video player responsive to small and large screens. Johnny Taylor has a patch for this.
+	* Get rid of our dependence on jquery ui lightness.
+	* Consider restructuring the demos directory.
+	* Complete the tasks on this wiki page that have not been done: <A HREF="http://wiki.fluidproject.org/display/fluid/Floe+Demo+Plan">http://wiki.fluidproject.org/display/fluid/Floe+Demo+Plan</A>
+
+
+Is there anything that I've missed? Do you think some of the tasks can wait until after the merge?
+
+Thanks!
+
+Michelle
+
+
+
+
+
+</PRE>
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008425.html">When UIO meets &lt;iframe&gt;
+</A></li>
+	<LI>Next message: <A HREF="008421.html">Getting the video player demo branch into master
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8420">[ date ]</a>
+              <a href="thread.html#8420">[ thread ]</a>
+              <a href="subject.html#8420">[ subject ]</a>
+              <a href="author.html#8420">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

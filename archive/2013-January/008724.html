@@ -1,0 +1,159 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> UIO Architecture
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20UIO%20Architecture&In-Reply-To=%3C50F9B08B.8040905%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008723.html">
+   <LINK REL="Next"  HREF="008725.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>UIO Architecture</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20UIO%20Architecture&In-Reply-To=%3C50F9B08B.8040905%40colorado.edu%3E"
+       TITLE="UIO Architecture">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Fri Jan 18 15:28:59 EST 2013</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008723.html">UIO Architecture
+</A></li>
+        <LI>Next message: <A HREF="008725.html">UIO Architecture
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8724">[ date ]</a>
+              <a href="thread.html#8724">[ thread ]</a>
+              <a href="subject.html#8724">[ subject ]</a>
+              <a href="author.html#8724">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>This JIRA should also be part of the collection since it describes the Store bug that is on our work list:
+
+<A HREF="http://issues.fluidproject.org/browse/FLUID-4686">http://issues.fluidproject.org/browse/FLUID-4686</A>
+
+Perhaps an umbrella JIRA for the whole collection would be useful?
+
+Cheers,
+A
+
+On 18/01/2013 13:23, Zenevich, Yura wrote:
+&gt;<i> Hi,
+</I>&gt;<i>
+</I>&gt;<i> I have created a UIO Options iteration page that is for now very barebones:
+</I>&gt;<i>
+</I>&gt;<i> <A HREF="http://wiki.fluidproject.org/display/fluid/User+Interface+Options+Iteration+Planning">http://wiki.fluidproject.org/display/fluid/User+Interface+Options+Iteration+Planning</A>
+</I>&gt;<i>
+</I>&gt;<i> It contains a list of JIRA tickets that describe the actual work that we are planning to tackle first. Let me know if you see anything missing or in case I am describing something incorrectly (I tried to write those JIRA's up based on the notes that were sent previously in this thread :) ).
+</I>&gt;<i>
+</I>&gt;<i> Regards,
+</I>&gt;<i>
+</I>&gt;<i> Yura
+</I>&gt;<i>
+</I>&gt;<i> On 2013-01-16, at 10:24 AM, Yura Zenevich &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">yzenevich at ocad.ca</A>&gt; wrote:
+</I>&gt;<i>
+</I>&gt;&gt;<i> Here's are notes from yesterdays meeting:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> <A HREF="http://openetherpad.org/er3uvaXL1x">http://openetherpad.org/er3uvaXL1x</A>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Yura
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> On 2013-01-11, at 3:55 PM, &quot;Zenevich, Yura&quot; &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">yzenevich at ocadu.ca</A>&gt; wrote:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Hi everyone,
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Today we continued talking about the challenges that we need to address during the upcoming
+</I>&gt;&gt;&gt;<i> architecture work for UI Options component. Antranig provided an excellent summary of what
+</I>&gt;&gt;&gt;<i> our action items should be. So here it is:
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> 1) Store problem: Store.js depends on the exact concrete panels that are in UIO and cannot
+</I>&gt;&gt;&gt;<i> have new default values for new options contributed in.
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> 2) Options distribution problem: Pointy configuration is required for all new panels (e.g. video
+</I>&gt;&gt;&gt;<i> panel) and &quot;new&quot; panels can not be first class in the same way as existing ones (cannot have
+</I>&gt;&gt;&gt;<i> their options promoted to top level in the options structure)
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> 3) A BUG: The component behaves incorrectly with a change in defaults. ONLY the changes
+</I>&gt;&gt;&gt;<i> users make to default options should be saved in the store - in the following sequence:
+</I>&gt;&gt;&gt;<i> 	a) User changes option a
+</I>&gt;&gt;&gt;<i> 	b) Default changes for option b
+</I>&gt;&gt;&gt;<i> 	c) Next time user loads the component, they get the old default for option b even though
+</I>&gt;&gt;&gt;<i> 	they never requested it
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> 4) In general, we need a &quot;UIOptions builder&quot; that can fabricate a UIO which shows any
+</I>&gt;&gt;&gt;<i> particular set of options/panels in a model-driven way - this should not require new code for
+</I>&gt;&gt;&gt;<i> each configuration
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> 5) Increased understanding of SCHEMA - when new options appear of previously familiar
+</I>&gt;&gt;&gt;<i> types, we shouldn't have to do extra work in order to figure out how to render the UI for them -
+</I>&gt;&gt;&gt;<i> this will also feed into generation of &quot;guards&quot; (in the ChangeApplier sense) performing
+</I>&gt;&gt;&gt;<i> model-directed validation to ensure that out-of-range values are not stored. The
+</I>&gt;&gt;&gt;<i> &quot;linearRangeGuard&quot; currently living in the VideoPlayer integration is an example of this
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Some of these points look like they can be investigated independently ((3) and (5)), yet it
+</I>&gt;&gt;&gt;<i> seems like the rest of them are still a little too high level and should serve as a sort of umbrella
+</I>&gt;&gt;&gt;<i> tasks. In order for us to come up with concrete sizeable chunks to start working on we still
+</I>&gt;&gt;&gt;<i> need to take a closer look at the current architecture and see/document in JIRA what needs
+</I>&gt;&gt;&gt;<i> to be done to address them (in particular (2) and (4)).
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Regards,
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Yura
+</I>&gt;&gt;&gt;<i> _______________________________________________________
+</I>&gt;&gt;&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>
+</PRE>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008723.html">UIO Architecture
+</A></li>
+	<LI>Next message: <A HREF="008725.html">UIO Architecture
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8724">[ date ]</a>
+              <a href="thread.html#8724">[ thread ]</a>
+              <a href="subject.html#8724">[ subject ]</a>
+              <a href="author.html#8724">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

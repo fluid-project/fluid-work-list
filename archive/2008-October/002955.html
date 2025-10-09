@@ -1,0 +1,203 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Early results on injecting style sheets into DOM
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Early%20results%20on%20injecting%20style%20sheets%20into%20DOM&In-Reply-To=%3CE2D2E37D-A013-46EF-8126-3275319D2185%40media.berkeley.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002954.html">
+   <LINK REL="Next"  HREF="002956.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Early results on injecting style sheets into DOM</H1>
+    <B>Eli Cochran</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Early%20results%20on%20injecting%20style%20sheets%20into%20DOM&In-Reply-To=%3CE2D2E37D-A013-46EF-8126-3275319D2185%40media.berkeley.edu%3E"
+       TITLE="Early results on injecting style sheets into DOM">eli at media.berkeley.edu
+       </A><BR>
+    <I>Tue Oct 14 16:21:27 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002954.html">Early results on injecting style sheets into DOM
+</A></li>
+        <LI>Next message: <A HREF="002956.html">Early results on injecting style sheets into DOM
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2955">[ date ]</a>
+              <a href="thread.html#2955">[ thread ]</a>
+              <a href="subject.html#2955">[ subject ]</a>
+              <a href="author.html#2955">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>I think that Jacob's comment is good news. Although, as our css files  
+get more sophisticated, especially as we try to make fairly global  
+changes at run time for Transformable, we may run into problems. What  
+I'm thinking of is a case where we were injecting a CSS file to change  
+the global font size but still want the main css file to control the  
+relative sizes for headers, etc.
+
+I'll try to create some test cases for this.
+
+- Eli
+
+On Oct 13, 2008, at 11:09 AM, Jacob Farber wrote:
+
+&gt;<i> Actually, I should revise:  other than the reset, the order of the  
+</I>&gt;<i> files doesnt matter. And the reset file is a nicety anyways.
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> On Mon, Oct 13, 2008 at 2:06 PM, Jacob Farber  
+</I>&gt;<i> &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">jacob.farber at gmail.com</A>&gt; wrote:
+</I>&gt;<i> From what I've seen, as long as our stylesheets exist in the  
+</I>&gt;<i> document they operate as intended. The dependencies are not in the  
+</I>&gt;<i> order but rather that they exist at all.
+</I>&gt;<i> Jacob
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> On Fri, Oct 10, 2008 at 5:44 PM, Antranig Basman &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">antranig at caret.cam.ac.uk</A> 
+</I>&gt;<i> &gt; wrote:
+</I>&gt;<i> Eli - this is really fantastically useful research, and addresses a  
+</I>&gt;<i> number of
+</I>&gt;<i> crucial issues that we are worried about. It, correct me if I am  
+</I>&gt;<i> wrong, looks
+</I>&gt;<i> &quot;a bit grim&quot; for any possibly &quot;subtle&quot; usage of CSS in this model -  
+</I>&gt;<i> is it
+</I>&gt;<i> fair to say that one must expect that the effects of CSS injection  
+</I>&gt;<i> to be
+</I>&gt;<i> treated as if they were essentially equivalent to styling rules with
+</I>&gt;<i> !important written on them? Or is it even more complex than that.
+</I>&gt;<i>
+</I>&gt;<i> Jacob - does it look like our proposed skinning system will be able  
+</I>&gt;<i> to function
+</I>&gt;<i> in such an environment, or will we have to insist that any users of  
+</I>&gt;<i> our
+</I>&gt;<i> style of ruleset have all of their CSS sheets physically written  
+</I>&gt;<i> into the
+</I>&gt;<i> document by the server?
+</I>&gt;<i>
+</I>&gt;<i> Eli - would it be possible to detect if there is any difference in  
+</I>&gt;<i> behaviour
+</I>&gt;<i> from the @import versus the &lt;link style of referencing CSS?
+</I>&gt;<i>
+</I>&gt;<i> Look forward to the results of your future testing. Should we create  
+</I>&gt;<i> an area
+</I>&gt;<i> in our Confluence where we can have a &quot;quirksMode&quot; like &quot;scoreboard&quot;  
+</I>&gt;<i> of the
+</I>&gt;<i> different browsers under different situations?
+</I>&gt;<i>
+</I>&gt;<i> Marvellous stuff,
+</I>&gt;<i> Boz.
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> Eli Cochran wrote:
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; Background:
+</I>&gt;<i> &gt; The skinning team is looking at ways to inject style sheets into  
+</I>&gt;<i> DOM at run-time as a
+</I>&gt;<i> &gt; way to transform pages that we don't know very much about.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; Early results:
+</I>&gt;<i> &gt; I'm still in the midst of my tests on injecting CSS style sheets  
+</I>&gt;<i> into the head using
+</I>&gt;<i> &gt; Javascript.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; The good news is that it works on FF3 and Safari3 on the Mac and  
+</I>&gt;<i> FF3, IE6 and IE7 on
+</I>&gt;<i> &gt; Windows. After the page has loaded you can inject a style sheets  
+</I>&gt;<i> into the HEAD and the
+</I>&gt;<i> &gt; style changes are reflected in the DOM. Sweet!
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; The bad news is that only FF3 and Safari seem to respect the CSS  
+</I>&gt;<i> hierarchy. Inject a
+</I>&gt;<i> &gt; style sheet that sets your text to blue after all the other style  
+</I>&gt;<i> sheets in the HEAD,
+</I>&gt;<i> &gt; and your text changes to blue, and then if you inject a style  
+</I>&gt;<i> sheet that changes all the
+</I>&gt;<i> &gt; text to red before all the style sheets in the HEAD, your text  
+</I>&gt;<i> stays blue. Which is as
+</I>&gt;<i> &gt; it should be, since the blue sheet still comes after the red sheet  
+</I>&gt;<i> in the hierarchy.
+</I>&gt;<i> &gt; Happiness!
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; But under the IEs if you follow the same steps, all your text  
+</I>&gt;<i> turns red. Whatever styles
+</I>&gt;<i> &gt; get injected last, win, even if they were injected higher up in  
+</I>&gt;<i> the hierarchy. Sadness!
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; Interestingly, if you inspect the DOM as reported to Debugbar from  
+</I>&gt;<i> IE, the stylesheets
+</I>&gt;<i> &gt; are getting loaded into the DOM in the correct order, they just  
+</I>&gt;<i> aren't being parsed
+</I>&gt;<i> &gt; correctly.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; This is still a technique that may be useful to us, but one of the  
+</I>&gt;<i> things that we could
+</I>&gt;<i> &gt; not do is inject a CSS reset before all the other style sheets. We  
+</I>&gt;<i> would then crush any
+</I>&gt;<i> &gt; subsequent styling.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; I still want to test what happens if I inject stylesheets after  
+</I>&gt;<i> the HEAD loads but
+</I>&gt;<i> &gt; before the BODY loads and a few other things.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; More to come...
+</I>&gt;<i> _______________________________________________
+</I>&gt;<i> fluid-work mailing list
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> -- 
+</I>&gt;<i> Jacob Farber
+</I>&gt;<i> University of Toronto - ATRC
+</I>&gt;<i> Tel: (416) 946-3002
+</I>&gt;<i> www.fluidproject.org
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> -- 
+</I>&gt;<i> Jacob Farber
+</I>&gt;<i> University of Toronto - ATRC
+</I>&gt;<i> Tel: (416) 946-3002
+</I>&gt;<i> www.fluidproject.org
+</I>&gt;<i>
+</I>
+. . . . . . . . . . .  .  .   .    .      .         .              .                     .
+
+Eli Cochran
+user interaction developer
+ETS, UC Berkeley
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20081014/2ffb2bdf/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20081014/2ffb2bdf/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002954.html">Early results on injecting style sheets into DOM
+</A></li>
+	<LI>Next message: <A HREF="002956.html">Early results on injecting style sheets into DOM
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2955">[ date ]</a>
+              <a href="thread.html#2955">[ thread ]</a>
+              <a href="subject.html#2955">[ subject ]</a>
+              <a href="author.html#2955">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

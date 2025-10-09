@@ -1,0 +1,117 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> InlineEdit API change?
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20InlineEdit%20API%20change%3F&In-Reply-To=%3C50048B58.6020309%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008560.html">
+   <LINK REL="Next"  HREF="008562.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>InlineEdit API change?</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20InlineEdit%20API%20change%3F&In-Reply-To=%3C50048B58.6020309%40colorado.edu%3E"
+       TITLE="InlineEdit API change?">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Mon Jul 16 21:44:56 UTC 2012</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008560.html">InlineEdit API change?
+</A></li>
+        <LI>Next message: <A HREF="008562.html">InlineEdit API change?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8561">[ date ]</a>
+              <a href="thread.html#8561">[ thread ]</a>
+              <a href="subject.html#8561">[ subject ]</a>
+              <a href="author.html#8561">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Anastasia - I think the API change in itself is harmless here since 
+the function has already been documented as non-API forming. However, 
+I'm against the particular change suggested here since we have so far 
+been at least moderately careful to avoid &quot;that-ist leak&quot; in the 
+InlineEdit infrastructure, restricting our utility functions to only 
+expecting the minimum information in their argument lists, rather than 
+leaking a reference to the entire component &quot;that&quot; which then makes the 
+expectations of the function unclear.
+
+What I would recommend here is to take the opportunity for a bit of 
+&quot;opportunistic refactoring&quot;. The best times for this kind of thing are 
+exactly times like the present - where some additional requirement 
+increases costs within the component and makes its architectural 
+problems more impactful. In this case, there are some comments attached 
+to some strings in the options block of this form:
+
+         // this is here for backwards API compatibility, but should be 
+in the strings block
+         defaultViewText: &quot;Click here to edit&quot;,
+
+etc.
+
+A good move here would be to write some code to actually copy these 
+options into the strings block after initialisation, and to rewrite the 
+InlineEdit implementation so that the versions in the strings block are 
+the ones used throughout. You can then supply the signature to 
+bindHighlightHandler as (element, displayModeRenderer, styles, strings) 
+which I think would be a reasonable and communicative signature. 
+Although &quot;displayModeRenderer&quot; is I think a quite misleading name for 
+this DOM element argument.
+
+The string options accepted at top level can then be marked as properly 
+deprecated and scheduled for removal in some future version of the API 
+(perhaps 2.0)
+
+Cheers,
+Antranig
+
+
+On 16/07/2012 22:40, Cheetham, Anastasia wrote:
+&gt;<i>
+</I>&gt;<i> I'm working on implementing a change to InlineEdit requested by the designers: the ability to change the invitation text when focus lands on the field.
+</I>&gt;<i>
+</I>&gt;<i> 	<A HREF="http://issues.fluidproject.org/browse/FLUID-4725">http://issues.fluidproject.org/browse/FLUID-4725</A>
+</I>&gt;<i>
+</I>&gt;<i> The implementation requires a small API change to one of the functions, fluid.inlineEdit.bindHighlightHandler(), changing the last parameter:
+</I>&gt;<i>
+</I>&gt;<i> -    fluid.inlineEdit.bindHighlightHandler = function (element, displayModeRenderer, styles) {
+</I>&gt;<i> +    fluid.inlineEdit.bindHighlightHandler = function (element, displayModeRenderer, that) {
+</I>&gt;<i>
+</I>&gt;<i> This function binds keyboard focus and blur event handlers to an element. It is not part of the 'public' API, and I suspect that it's not something that is being overridden by implementations: the function basically adds and removes classes, so customization would likely occur by adjusting the styles themselves or overriding the classnames.
+</I>&gt;<i>
+</I>&gt;<i> I'm wondering how the community feels about this API change. Does anyone want to point out reasons not to make the change?
+</I>&gt;<i>
+</I>
+
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008560.html">InlineEdit API change?
+</A></li>
+	<LI>Next message: <A HREF="008562.html">InlineEdit API change?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8561">[ date ]</a>
+              <a href="thread.html#8561">[ thread ]</a>
+              <a href="subject.html#8561">[ subject ]</a>
+              <a href="author.html#8561">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

@@ -1,0 +1,197 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> [GlobalPreferences] Preferences Architecture
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BGlobalPreferences%5D%20Preferences%20Architecture&In-Reply-To=%3COF892F33A1.2C01FA8C-ON86257B4E.0081562F-86257B4F.004FC684%40us.ibm.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008991.html">
+   <LINK REL="Next"  HREF="009021.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>[GlobalPreferences] Preferences Architecture</H1>
+    <B>Richard Schwerdtfeger</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BGlobalPreferences%5D%20Preferences%20Architecture&In-Reply-To=%3COF892F33A1.2C01FA8C-ON86257B4E.0081562F-86257B4F.004FC684%40us.ibm.com%3E"
+       TITLE="[GlobalPreferences] Preferences Architecture">schwer at us.ibm.com
+       </A><BR>
+    <I>Tue Apr 16 10:31:20 EDT 2013</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008991.html">Preferences Architecture
+</A></li>
+        <LI>Next message: <A HREF="009021.html">[GlobalPreferences] Preferences Architecture
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9000">[ date ]</a>
+              <a href="thread.html#9000">[ thread ]</a>
+              <a href="subject.html#9000">[ subject ]</a>
+              <a href="author.html#9000">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>
+Hi Colin,
+
+I have reviewed the document. Thank you for putting this together.
+
+You need to define &quot;Inversion of Control Philosophy&quot; in the first section.
+You provide a link to Fluid's Infusion but the page says nothing about it.
+
+The security and and privacy section says nothing about meeting U.S.
+Federal requirements for security or privacy. Is OAuth adequate? You may
+not know but I  think it should be the intent to meet U.S. Federal
+requirements.
+
+The document should also say something about how preferences are defined.
+They are not defined in terms of medical disabilities but rather functional
+limitations which could be cause by something as basic as a low light
+conditions when using a mobile device. This ties back to the main document
+goals.
+
+When it talks about the Enactor you give an example of removing landmarks:
+&quot;Enactors can be of arbitrary complexity. In many cases, an Enactor may
+well manipulate DOM elements directly (such as a content simplifier that
+removes HTML5 landmarks such as &quot;banner&quot; and &quot;navigation&quot;, leaving the
+&quot;main&quot; content untouched). In other cases, such as this closed captions
+example, the Enactor may delegate the actual work of performing the action
+to another module (such as an HTML5 video player component). Here's an
+example of how a developer might configure a UI Enhancer component with
+this new closed closed caption Enactor along with others:&quot;
+
+Where you talk about simplification, I think what you meant to say is that
+you are removing the landmark regions. Also, technically these are HTML5
+ARIA landmarks. I say this as we will also need to be able to remove HTML5
+elements which have equivalent semantic means as those ARIA landmarks (e.g.
+&lt;nav&gt;, &lt;aside&gt;, &lt;footer&gt;, and &lt;main&gt;)
+
+Persistence information: Preference should NOT be communicated in a
+&quot;cookie&quot;. This is a privacy issue as these preferences flow over the
+network and can be monitored. If we had to store domain-specific
+preferences I would recommend at least storing them in HTML5 local data
+storage,
+
+Regarding the name &quot;captions&quot;: The proper name should be subtitles. This is
+what they will be called in Indie UI and it is also the name used for the
+HTML5 video track element that exposes them. We are going to go back and
+change AccessForAll V3 for this.
+
+We need to also consider context adaptation. Even if we have an initial set
+of preferences specified by the user, future devices will be passing
+preferences that are modified as a result of environmental changes. For
+example, the student is watching a video lesson and goes into a noisy room.
+The subtitle preference may then be activated. Our UI components need to be
+flexible in a mobile environment.
+
+Somewhere in here we need to specify how the user gets specific AT tools
+they need - such as a plug-in. For example, a key part of our solution must
+address Math Comprehension. This will require, at least in the near term,
+plug-ins like Math Player.
+
+What we have here is heavily browser dependent. We need to specify why
+specific browser levels are necessary. Such as:
+
+ARIA Support
+CSS2+ Support
+HTML5 and HTML5 Canvas support
+
+Etc.
+
+
+
+
+
+
+Rich Schwerdtfeger
+
+
+
+From:	&quot;Clark, Colin&quot; &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">cclark at ocadu.ca</A>&gt;
+To:	&quot;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">globalpreferences at fluidproject.org</A>&quot;
+            &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">globalpreferences at fluidproject.org</A>&gt;, Fluid Work
+            &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>&gt;,
+Date:	04/12/2013 08:24 AM
+Subject:	[GlobalPreferences] Preferences Architecture
+Sent by:	<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">globalpreferences-bounces at fluidproject.org</A>
+
+
+
+Hi everyone,
+
+For the upcoming Preferences for Global Access report, I have been working
+on an overview of our how we're designing an architecture to support
+preferences discovery, editing, and management:
+
+<A HREF="http://wiki.fluidproject.org/display/fluid/Preferences+for+Global+Access">http://wiki.fluidproject.org/display/fluid/Preferences+for+Global+Access</A>
++Architecture
+
+I've tried to give an overview of our technical approach, particularly
+highlighting the need for a general framework that enables us to build the
+diverse preferences editors that our designers have been working on across
+the Floe, Cloud4all, and PGA projects. I also discuss the linkage between
+PGA and the Infusion and GPII architectures as well as showing some
+diagrams and sample code to illustrate how the pieces are starting to fit
+together in practice.
+
+I'd love to hear your feedback and suggestions on this document.
+
+Jess, Vera, and Cynthia, once the community has had a chance to comment and
+edit, I think this should be ready to cherry pick from for the Google Doc
+you're working on.
+
+Thanks,
+
+Colin
+
+---
+Colin Clark
+Lead Software Architect,
+Inclusive Design Research Centre, OCAD University
+<A HREF="http://inclusivedesign.ca">http://inclusivedesign.ca</A>
+
+_______________________________________________
+GlobalPreferences mailing list
+<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">GlobalPreferences at fluidproject.org</A>
+<A HREF="http://lists.idrc.ocad.ca/cgi-bin/mailman/listinfo/globalpreferences">http://lists.idrc.ocad.ca/cgi-bin/mailman/listinfo/globalpreferences</A>
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20130416/5e42ceb0/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20130416/5e42ceb0/attachment.html</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: graycol.gif
+Type: image/gif
+Size: 105 bytes
+Desc: not available
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20130416/5e42ceb0/attachment.gif">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20130416/5e42ceb0/attachment.gif</A>&gt;
+</PRE>
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008991.html">Preferences Architecture
+</A></li>
+	<LI>Next message: <A HREF="009021.html">[GlobalPreferences] Preferences Architecture
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9000">[ date ]</a>
+              <a href="thread.html#9000">[ thread ]</a>
+              <a href="subject.html#9000">[ subject ]</a>
+              <a href="author.html#9000">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

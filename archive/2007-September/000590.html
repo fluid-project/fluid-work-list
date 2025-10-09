@@ -1,0 +1,275 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> [Fwd: Re: Using maven for JavaScript projects]
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BFwd%3A%20Re%3A%20Using%20maven%20for%20JavaScript%20projects%5D&In-Reply-To=%3C46FBCB7D.8030207%40doit.wisc.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="000589.html">
+   <LINK REL="Next"  HREF="000591.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>[Fwd: Re: Using maven for JavaScript projects]</H1>
+    <B>Eric Dalquist</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BFwd%3A%20Re%3A%20Using%20maven%20for%20JavaScript%20projects%5D&In-Reply-To=%3C46FBCB7D.8030207%40doit.wisc.edu%3E"
+       TITLE="[Fwd: Re: Using maven for JavaScript projects]">eric.dalquist at doit.wisc.edu
+       </A><BR>
+    <I>Thu Sep 27 15:25:49 UTC 2007</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="000589.html">Integrate Business Modeling &amp; Interaction Design article
+</A></li>
+        <LI>Next message: <A HREF="000591.html">[Summit] Thursday evening social idea
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#590">[ date ]</a>
+              <a href="thread.html#590">[ thread ]</a>
+              <a href="subject.html#590">[ subject ]</a>
+              <a href="author.html#590">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Not sure what build systems fluid is currently using but it looks like 
+the JavaScript tools are becoming available for Maven managed projects.
+
+-Eric
+
+-------- Original Message --------
+Subject: 	Re: Using maven for JavaScript projects
+Date: 	Thu, 27 Sep 2007 10:11:20 -0500
+From: 	Harlan Iverson &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">h.iverson at gmail.com</A>&gt;
+Reply-To: 	Maven Users List &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">users at maven.apache.org</A>&gt;
+To: 	Maven Users List &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">users at maven.apache.org</A>&gt;
+References: 
+&lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">4c39e3030709270350k35050986j1739f9a2b5e9a0c7 at mail.gmail.com</A>&gt; 
+&lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">9AEC5F50BD7E0F48891AE45ADC561184016CCA8D at ldnukms2.caplin.com</A>&gt; 
+&lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">4c39e3030709270656r461e48f2qfd3ab41522b6be23 at mail.gmail.com</A>&gt;
+
+
+
+It looks like there is a good array of tools coming to light from this
+thread. I, myself, have been tackling the problem of making JS library
+development more like Java development, as far as automated running of unit
+tests, documentation, packaging, etc, in recent months.
+
+I see a growing demand for a nice tool chain of things like jslint,
+shrinksafe, jsunit + jscoverage, selenium, jsdoc, and dependency management.
+Maybe it's because I just came back to JS after several years with a bunch
+of Java development under my belt; but I see all these tools and feel like
+they should be integrated. Especially when I make the connection between
+web2.0 and people who promote Agile development practice. JS tools are
+hardly in the state to accommodate good Agile, IMO. If integration were
+better, it would be a different story.
+
+My original approach was to create an Ant script that would download various
+things using the &lt;get&gt; task, and use Maven Antlib for JSUnit, Selenium and
+ShrinkSafe dependencies. But now I am getting to the point where I want to
+break my library into multiple parts (project-core, project-ext,
+project-ext-gui, etc) and Maven seems like the natural answer. And of course
+when Maven comes into the picture, I want to manage my other JS dependencies
+as such.
+
+So last night I gave it a shot, and it seems to work well using war
+packaging and their built-in overlay behavior. There are a few kinks to work
+out, and probably Mojos to write, but I think it will work.
+
+My immediate need is for JSUnit, which I have hacked into a series of
+executions (see pom link below). I'll definitely be looking at some of these
+tools and seeing how I can use them (namely the ShrinkSafe mojo!), and
+hopefully getting a JSUnit mojo out of them at the very least. I've never
+written a plugin (beyond hello world), but I'm eager to give it a shot.
+
+I have high hopes that Maven can bring the state of JS development up to par
+with the Agile way that so many web2.0 people want to develop. I'm looking
+forward to hearing more of everyone's great ideas!
+
+Harlan
+
+ps.
+Here's my main POM with JSUnit (in-progress proof of concept, by no means a
+final product). The executions for JSUnit are basically a copy of
+Selenium's:
+<A HREF="http://soashable.googlecode.com/svn/xmpp4js/branches/maven/pom.xml">http://soashable.googlecode.com/svn/xmpp4js/branches/maven/pom.xml</A>
+
+And here's my old Ant script &quot;JSLibBuilder&quot;:
+<A HREF="http://soashable.googlecode.com/svn/jslibbuilder/trunk/">http://soashable.googlecode.com/svn/jslibbuilder/trunk/</A>
+
+
+On 9/27/07, nicolas de loof &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">nicolas.deloof at gmail.com</A>&gt; wrote:
+&gt;<i>
+</I>&gt;<i> I myself make test based on scriptaculous and prototype. I'm not
+</I>&gt;<i> developer on this project so this is only a proof-of-concept.
+</I>&gt;<i> Prototype is based on multiple simple js files and requires some
+</I>&gt;<i> packaging, so maven fits naturally. scriptaculous has a dependency on
+</I>&gt;<i> prototype, so it's a good example for js dependencies.
+</I>&gt;<i>
+</I>&gt;<i> I'll soon setup a sample project to demonstrate building prototype
+</I>&gt;<i> using my plugin...
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> I just added some initial (not yet working...) support for jsDoc in my
+</I>&gt;<i> plugin.
+</I>&gt;<i> You can checkout
+</I>&gt;<i>
+</I>&gt;<i> <A HREF="https://hammerfest.svn.sourceforge.net/svnroot/hammerfest/maven-javascript-plugin/trunk/">https://hammerfest.svn.sourceforge.net/svnroot/hammerfest/maven-javascript-plugin/trunk/</A>
+</I>&gt;<i>
+</I>&gt;<i> I never saw any quality-metric tool for javascript. jslinker could be
+</I>&gt;<i> a very interesting contrib for this purpose. I also never wrote a
+</I>&gt;<i> report-Mojo, so cannot help much on that side...
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> 2007/9/27, Richard Chamberlain &lt; <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">richard.chamberlain at caplin.com</A>&gt;:
+</I>&gt;<i> &gt; Maybe we could create an example dev project (or archetype) that uses
+</I>&gt;<i> &gt; these plugins if there isn't one already? It would be a good starting
+</I>&gt;<i> &gt; point for people who want to use maven for JavaScript.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; -----Original Message-----
+</I>&gt;<i> &gt; From: nicolas de loof [mailto:<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">nicolas.deloof at gmail.com</A>]
+</I>&gt;<i> &gt; Sent: 27 September 2007 11:51
+</I>&gt;<i> &gt; To: Maven Users List
+</I>&gt;<i> &gt; Subject: Re: Using maven for JavaScript projects
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; I just commited a second Mojo that does the merge of multiple js files.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; With this, a JS projet can be splitted into multiple js files and
+</I>&gt;<i> &gt; merged into a main artifact.js
+</I>&gt;<i> &gt; The CompressMojo also has been updated to allow attaching a compressed
+</I>&gt;<i> &gt; version of the artifact on install/deploy.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; To Manos :
+</I>&gt;<i> &gt; how do you integrate with jsDoc ? AFAIK this is a JS based tool, not
+</I>&gt;<i> &gt; really simple to invoke from a Java Mojo. Or maybe you use a JS Mojo ?
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; Would you like to colaborate on a common javascript plugin ? Would you
+</I>&gt;<i> &gt; publish it as part of the Mojo project ?
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; 2007/9/27, nicolas de loof &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">nicolas.deloof at gmail.com</A>&gt;:
+</I>&gt;<i> &gt; &gt; That was one goal of my plugin : provide a maven extention to allow
+</I>&gt;<i> &gt; &gt; &quot;js&quot; packaging type.
+</I>&gt;<i> &gt; &gt;
+</I>&gt;<i> &gt; &gt; I proposed for contrib on the mojo dev list but got fiew interest.
+</I>&gt;<i> &gt; &gt;
+</I>&gt;<i> &gt; &gt; My goal is to allow build projects like scriptaculous using maven :
+</I>&gt;<i> &gt; &gt; dependency on prototype, merging of multiple individual .js,
+</I>&gt;<i> &gt; &gt; attachement of compressed version...
+</I>&gt;<i> &gt; &gt;
+</I>&gt;<i> &gt; &gt; Your help is welcome if you have
+</I>&gt;<i> &gt; &gt; - ideas
+</I>&gt;<i> &gt; &gt; - experience on JS toolkits and/or maven
+</I>&gt;<i> &gt; &gt; - time !
+</I>&gt;<i> &gt; &gt;
+</I>&gt;<i> &gt; &gt; Nico.
+</I>&gt;<i> &gt; &gt;
+</I>&gt;<i> &gt; &gt;
+</I>&gt;<i> &gt; &gt;
+</I>&gt;<i> &gt; &gt; 2007/9/27, Richard Chamberlain &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">richard.chamberlain at caplin.com</A>&gt;:
+</I>&gt;<i> &gt; &gt; &gt; Thanks for that. I'll look into it, have you had any experiences
+</I>&gt;<i> &gt; with
+</I>&gt;<i> &gt; &gt; &gt; dependency management in JavaScript? Our company has a lot of
+</I>&gt;<i> &gt; &gt; &gt; JavaScript, some of which are common libraries, shared across
+</I>&gt;<i> &gt; projects.
+</I>&gt;<i> &gt; &gt; &gt;
+</I>&gt;<i> &gt; &gt; &gt; Thanks,
+</I>&gt;<i> &gt; &gt; &gt;
+</I>&gt;<i> &gt; &gt; &gt; Richard
+</I>&gt;<i> &gt; &gt; &gt;
+</I>&gt;<i> &gt; &gt; &gt; -----Original Message-----
+</I>&gt;<i> &gt; &gt; &gt; From: Manos Batsis [mailto:<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">manos_lists at geekologue.com</A> ]
+</I>&gt;<i> &gt; &gt; &gt; Sent: 26 September 2007 12:41
+</I>&gt;<i> &gt; &gt; &gt; To: Maven Users List
+</I>&gt;<i> &gt; &gt; &gt; Subject: Re: Using maven for JavaScript projects
+</I>&gt;<i> &gt; &gt; &gt;
+</I>&gt;<i> &gt; &gt; &gt;
+</I>&gt;<i> &gt; &gt; &gt; I've worked with Ross Simpson on a Maven Javascript Tools Plugin
+</I>&gt;<i> &gt; [1].
+</I>&gt;<i> &gt; &gt; &gt; Currently the plugin has two reporting mojos, for JSDoc Toolkit and
+</I>&gt;<i> &gt; &gt; &gt; JSLint respectively. We intent to add support for stuff like JSUnit,
+</I>&gt;<i> &gt; &gt; &gt; ECMAUnit etc. I just shared the code on CVS two days ago. It needs
+</I>&gt;<i> &gt; more
+</I>&gt;<i> &gt; &gt; &gt; work but it is usable.
+</I>&gt;<i> &gt; &gt; &gt;
+</I>&gt;<i> &gt; &gt; &gt; For compression you can use the MobilVox Maven JavaScript Plugin
+</I>&gt;<i> &gt; [2],
+</I>&gt;<i> &gt; &gt; &gt; works great. I use it myself for sarissa.
+</I>&gt;<i> &gt; &gt; &gt;
+</I>&gt;<i> &gt; &gt; &gt; [1] <A HREF="https://sourceforge.net/projects/mvn-jstools">https://sourceforge.net/projects/mvn-jstools</A>
+</I>&gt;<i> &gt; &gt; &gt; [2] <A HREF="https://sourceforge.net/projects/maven-js-plugin">https://sourceforge.net/projects/maven-js-plugin</A>
+</I>&gt;<i> &gt; &gt; &gt;
+</I>&gt;<i> &gt; &gt; &gt; Cheers,
+</I>&gt;<i> &gt; &gt; &gt;
+</I>&gt;<i> &gt; &gt; &gt; Manos
+</I>&gt;<i> &gt; &gt; &gt;
+</I>&gt;<i> &gt; &gt; &gt;
+</I>&gt;<i> &gt; ---------------------------------------------------------------------
+</I>&gt;<i> &gt; &gt; &gt; To unsubscribe, e-mail: <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">users-unsubscribe at maven.apache.org</A>
+</I>&gt;<i> &gt; &gt; &gt; For additional commands, e-mail: <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">users-help at maven.apache.org</A>
+</I>&gt;<i> &gt; &gt; &gt;
+</I>&gt;<i> &gt; &gt; &gt;
+</I>&gt;<i> &gt; &gt; &gt;
+</I>&gt;<i> &gt; ---------------------------------------------------------------------
+</I>&gt;<i> &gt; &gt; &gt; To unsubscribe, e-mail: <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">users-unsubscribe at maven.apache.org</A>
+</I>&gt;<i> &gt; &gt; &gt; For additional commands, e-mail: <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">users-help at maven.apache.org</A>
+</I>&gt;<i> &gt; &gt; &gt;
+</I>&gt;<i> &gt; &gt; &gt;
+</I>&gt;<i> &gt; &gt;
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; ---------------------------------------------------------------------
+</I>&gt;<i> &gt; To unsubscribe, e-mail: <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">users-unsubscribe at maven.apache.org</A>
+</I>&gt;<i> &gt; For additional commands, e-mail: <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">users-help at maven.apache.org</A>
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; ---------------------------------------------------------------------
+</I>&gt;<i> &gt; To unsubscribe, e-mail: <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">users-unsubscribe at maven.apache.org</A>
+</I>&gt;<i> &gt; For additional commands, e-mail: <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">users-help at maven.apache.org</A>
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt;
+</I>&gt;<i>
+</I>&gt;<i> ---------------------------------------------------------------------
+</I>&gt;<i> To unsubscribe, e-mail: <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">users-unsubscribe at maven.apache.org</A>
+</I>&gt;<i> For additional commands, e-mail: <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">users-help at maven.apache.org</A>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>
+
+-- 
+Harlan Iverson
+<A HREF="http://blog.devspan.com">http://blog.devspan.com</A>
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20070927/2831bc96/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20070927/2831bc96/attachment.html</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: smime.p7s
+Type: application/x-pkcs7-signature
+Size: 3336 bytes
+Desc: S/MIME Cryptographic Signature
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20070927/2831bc96/attachment.bin">http://fluidproject.org/pipermail/fluid-work/attachments/20070927/2831bc96/attachment.bin</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="000589.html">Integrate Business Modeling &amp; Interaction Design article
+</A></li>
+	<LI>Next message: <A HREF="000591.html">[Summit] Thursday evening social idea
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#590">[ date ]</a>
+              <a href="thread.html#590">[ thread ]</a>
+              <a href="subject.html#590">[ subject ]</a>
+              <a href="author.html#590">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

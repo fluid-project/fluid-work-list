@@ -1,0 +1,143 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> RASCAL Data Streaming Backend -- Which Technology to use?
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20RASCAL%20Data%20Streaming%20Backend%20--%20Which%20Technology%20to%20use%3F&In-Reply-To=%3CD0DD3AC5-3F36-4B01-B0B8-5C5259452F74%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002920.html">
+   <LINK REL="Next"  HREF="002928.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>RASCAL Data Streaming Backend -- Which Technology to use?</H1>
+    <B>David Makalsky</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20RASCAL%20Data%20Streaming%20Backend%20--%20Which%20Technology%20to%20use%3F&In-Reply-To=%3CD0DD3AC5-3F36-4B01-B0B8-5C5259452F74%40gmail.com%3E"
+       TITLE="RASCAL Data Streaming Backend -- Which Technology to use?">dmakalsky at gmail.com
+       </A><BR>
+    <I>Fri Oct  3 21:52:28 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002920.html">Date Picker Show &amp; Tell: Part I
+</A></li>
+        <LI>Next message: <A HREF="002928.html">RASCAL Data Streaming Backend -- Which Technology to use?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2907">[ date ]</a>
+              <a href="thread.html#2907">[ thread ]</a>
+              <a href="subject.html#2907">[ subject ]</a>
+              <a href="author.html#2907">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi,
+
+We have a functional requirement in RASCAL for data to be streamed  
+from the clients' browser (applet) to the server.  This is the data  
+that will be converted into the video of the users' desktop (and audio  
+from the microphone).  This functionality is essential, since without  
+it, the data wouldn't get to the server.
+
+Currently, this solution is implemented via ftp.  An ftp connection is  
+established from the client to the server and the data is uploaded in  
+a separate thread in 1 MB chunks.  We chose this solution for various  
+reasons (discussion in the table below) but would like to open this up  
+to the fluid community.  Which of the proposed solutions below would  
+you suggest, or are there other completely different solutions that we  
+should consider?
+
+Regards,
+
+David Makalsky
+
+FTP
+===
+
+Pros:
+- Already implemented
+- Many java libraries available (license compatible)
+- Only virtual user needs to be created with only write access granted
+- Simple to implement
+
+Cons:
+- Password is sent as plaintext
+- There is a maximum simultaneous connection limit
+- Not transactional
+
+SFTP
+====
+
+Pros:
+- Password is encrypted
+- Simple to implement (if you have a good library)
+
+Cons:
+- No License Compatible java libraries
+- Same cons as FTP except password is encrypted
+
+Message Queue
+=============
+
+Pros:
+- Transactional
+- Secure
+- Easy to implement on the client side
+- Scalable
+
+Cons:
+- Significant administration and installation effort
+- Resource-intensive
+
+JDBC
+====
+
+Pros:
+- Scalable
+- Secure
+- Easy to implement on both sides
+- Transactional
+
+Cons:
+- Database will grow quite big unless blobs are written out to files  
+regularly and cleaned from database
+
+
+HTTP
+====
+
+Pros:
+- transactional
+- fairly easy to implement
+
+Cons:
+- Bad for streaming large chunks of data
+- Puts a large strain on http server
+- not scalable easily (will have to cluster web servers with session  
+affinity)
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002920.html">Date Picker Show &amp; Tell: Part I
+</A></li>
+	<LI>Next message: <A HREF="002928.html">RASCAL Data Streaming Backend -- Which Technology to use?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2907">[ date ]</a>
+              <a href="thread.html#2907">[ thread ]</a>
+              <a href="subject.html#2907">[ subject ]</a>
+              <a href="author.html#2907">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

@@ -1,0 +1,120 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> ENGAGE-284 | Language selection
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20ENGAGE-284%20%7C%20Language%20selection&In-Reply-To=%3C59E53B0D-37A8-4F42-BF46-8B8E0639494A%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="006180.html">
+   <LINK REL="Next"  HREF="006190.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>ENGAGE-284 | Language selection</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20ENGAGE-284%20%7C%20Language%20selection&In-Reply-To=%3C59E53B0D-37A8-4F42-BF46-8B8E0639494A%40gmail.com%3E"
+       TITLE="ENGAGE-284 | Language selection">colinbdclark at gmail.com
+       </A><BR>
+    <I>Tue Jan 26 03:46:53 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="006180.html">ENGAGE-284 | Language selection
+</A></li>
+        <LI>Next message: <A HREF="006190.html">ENGAGE-284 | Language selection
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6189">[ date ]</a>
+              <a href="thread.html#6189">[ thread ]</a>
+              <a href="subject.html#6189">[ subject ]</a>
+              <a href="author.html#6189">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Andrea,
+
+I took a look at your patch. You've got a nice start here.
+
+Big picture issues to think about:
+ * Language selection is closely related to the user work Sveto has implemented. It occurs to me that the language selection screen is going to be the very first time we meet most users--this is probably the best time to create a record for the user and store their language preference. Can you work with Sveto to move the code he's got for handling users in to a more general spot that you can use?
+
+* We'll want to dynamically generate the list of languages based on the museum. Some museums will have content in only one language (bypassing the need for this screen), while others like McCord will have multiple languages. For the Home screen, I started to sketch something out but haven't yet had a chance to commit it to the repository. Can you build your component so that it renders from sample data like this? Here's what I was thinking the museum document would look like for McCord:
+
+{
+   &quot;_id&quot;: &quot;mccord&quot;,
+   &quot;_rev&quot;: &quot;1-b7cf5fa17688439515f77a9c14b2275f&quot;,
+   &quot;type&quot;: &quot;fluid.engage.docs.museum&quot;,
+   &quot;name&quot;: &quot;McCord Museum&quot;,
+   &quot;languages&quot;: [
+       &quot;en&quot;,
+       &quot;fr&quot;
+   ],
+   &quot;lat&quot;: 43.662424,
+   &quot;long&quot;: -79.441134
+}
+
+Smaller details:
+ * You've got .flc-screenNavigator-backButton classes attached to both links, the English and the French. Class names that start with flc- tend to be unique to a particular component, so you're going to want to make your own. If you're using it to select several of the language links, perhaps flc-languageSelection-links might be appropriate?
+
+* You've wrapped fluid.engage.setCookie() fluid.engage.getCookie() in your own private getter/setter functions, but they don't seem to do anything. You can remove that code and use the methods provided in engageClientUtils.js directly.
+
+* We tend to prefer the use of script blocks in the HTML over calls to jQuery.ready() wherever possible.
+
+I hope this helps,
+
+Colin
+
+On 2010-01-25, at 10:14 AM, Andrea Leutgoeb . wrote:
+
+&gt;<i> Hi all,
+</I>&gt;<i> 
+</I>&gt;<i> I created a jira for the Language Selection screen and uploaded my first version as a patch. It would be great if somebody could have a look at it:
+</I>&gt;<i> <A HREF="http://issues.fluidproject.org/browse/ENGAGE-284">http://issues.fluidproject.org/browse/ENGAGE-284</A>
+</I>&gt;<i> 
+</I>&gt;<i> The next steps will be:
+</I>&gt;<i> 
+</I>&gt;<i> 1) Specs:
+</I>&gt;<i> Language cookie: &quot;language&quot;
+</I>&gt;<i> Language labels to be stored: &quot;en&quot;, &quot;fr&quot;
+</I>&gt;<i> 
+</I>&gt;<i> 2) Markup &amp; Css
+</I>&gt;<i> 
+</I>&gt;<i> Thanks,
+</I>&gt;<i> Andrea _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+---
+Colin Clark
+Technical Lead, Fluid Project
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="006180.html">ENGAGE-284 | Language selection
+</A></li>
+	<LI>Next message: <A HREF="006190.html">ENGAGE-284 | Language selection
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6189">[ date ]</a>
+              <a href="thread.html#6189">[ thread ]</a>
+              <a href="subject.html#6189">[ subject ]</a>
+              <a href="author.html#6189">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

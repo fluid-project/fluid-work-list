@@ -1,0 +1,212 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Continuous integration and Wordpress development
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Continuous%20integration%20and%20Wordpress%20development&In-Reply-To=%3CCAG0oyYJVpcb3ePN4VCZCoY2dqGT9ub7-F_VsPz7ZAm4VLGJ_CA%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010409.html">
+   <LINK REL="Next"  HREF="010411.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Continuous integration and Wordpress development</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Continuous%20integration%20and%20Wordpress%20development&In-Reply-To=%3CCAG0oyYJVpcb3ePN4VCZCoY2dqGT9ub7-F_VsPz7ZAm4VLGJ_CA%40mail.gmail.com%3E"
+       TITLE="Continuous integration and Wordpress development">obara.justin at gmail.com
+       </A><BR>
+    <I>Wed Jul 12 15:07:32 UTC 2017</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010409.html">Continuous integration and Wordpress development
+</A></li>
+        <LI>Next message: <A HREF="010411.html">Continuous integration and Wordpress development
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10410">[ date ]</a>
+              <a href="thread.html#10410">[ thread ]</a>
+              <a href="subject.html#10410">[ subject ]</a>
+              <a href="author.html#10410">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Jon,
+
+I&#8217;m not sure I know enough about Wordrpress to accurately way in, but I
+think you&#8217;d still want to use GitHub for the sites we maintain. I think
+it&#8217;s just easier to keep track of what is there and for
+deploying/redeploying. I&#8217;m not sure that we have to go through the same
+procedure of pr and code review, that can probably be determined on a site
+by site basis.
+
+Hope that helps.
+
+Thanks
+Justin
+
+
+On July 12, 2017 at 10:48:07 AM, Hung, Jonathan (<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jhung at ocadu.ca</A>) wrote:
+
+I was thinking about this workflow a little more and have a question:
+
+
+Would we require child theme development be done through github and follow
+our community procedures for submitting pull requests, code review, etc?
+
+
+I have concerns as not everyone who is asked to work on these Wordpress
+sites are developers.
+
+
+On one hand, doing everything through Github and following the community
+procedure has many benefits, but it also creates a burden on the reviewer
+and the author, and adds overhead to the website operation.
+
+
+For example, I'm not entirely sure if a website like BIG IDeA will benefit
+from the standard community process. Would it be reasonable for the
+Wordpress admins (who may not be technical) to modify the child theme
+directly through the WP built-in theme editor? This would also mean that
+whenever changes are pushed to the parent theme, the admins will need to
+ensure the child theme still functions properly. Is that ideal?
+
+
+Thoughts?
+
+
+- Jon.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jhung at ocadu.ca</A>
+OCAD University
+Inclusive Design Research Centre
+
+------------------------------
+*From:* Colin Clark &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">colinbdclark at gmail.com</A>&gt;
+*Sent:* July 10, 2017 4:40:30 PM
+*To:* Hung, Jonathan
+*Cc:* Fluid Work
+*Subject:* Re: Continuous integration and Wordpress development
+
+Hi Jon,
+
+Great explanation of the issues involved! It doesn't sound like the two
+approaches are mutually exclusive, which is good.
+
+For sites that we host within our community, I think it's very reasonable
+to work with Gio and others to create a standard container that includes
+our supported version of WordPress, the UIO plugin, our parent theme, and a
+&quot;blank&quot; or &quot;stub&quot; child theme all set up for people to edit. Then it's
+(hopefully) as simple as spinning up the container for a new site and
+regenerating it when upgrades to the theme or plugin are required. As you
+say, a simple tutorial for people who aren't WordPress or Git experts will
+be crucial so that people understand where to put their changes and
+enhancements so that they won't get replaced when upgrades occur.
+
+When the theme gets to the point where it's ready for broad use by people
+who aren't within our community or aren't quite WP-savvy, then we can
+publish to the official theme repository.
+
+Colin
+
+On Jul 10, 2017, at 4:12 PM, Hung, Jonathan &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jhung at ocadu.ca</A>&gt; wrote:
+
+Hi everyone,
+
+We've been designing, developing, and deploying more and more Wordpress
+sites for various IDRC projects. Many of these sites are using two common
+components:
+
+
+   - Floe UI Options Wordpress Plugin
+   &lt;<A HREF="https://github.com/fluid-project/uio-wordpress-plugin">https://github.com/fluid-project/uio-wordpress-plugin</A>&gt;
+   - Floe wp-a11y theme
+   &lt;<A HREF="https://github.com/jhung/wp-a11y-theme/tree/foundation">https://github.com/jhung/wp-a11y-theme/tree/foundation</A>&gt;(in development)
+
+
+Since many of these production sites are using their own customizations on
+the wp-a11y theme, there needs to be a good way to propagate changes to the
+wp-a11y theme to these sites without affecting the customizations.
+
+*Approach 1: Core features + Continuous Integration*
+
+A possible approach to this would be to create a standard WP configuration
+with the following features:
+
+
+   - UIO Plugin + Continuous Integration configured to get changes from
+   github
+   - wp-a11y theme configured to get changes from github
+   - a wp-a11y child theme stub for the customizations
+   - documentation explaining how child theme development would work
+
+
+This would give us the ability to push changes to the UIO Plugin and the
+wp-a11y theme without clobbering any changes (assuming the site authors did
+not directly edit the theme files).
+
+*Approach 2: Register with Wordpress.org &lt;<A HREF="http://wordpress.org/">http://wordpress.org/</A>&gt;*
+
+Another approach is to register both the UIO Plugin and the wp-a11y theme
+with Wordpress.org &lt;<A HREF="http://wordpress.org/">http://wordpress.org/</A>&gt; and have changes pushed out
+using the WP update process. Ultimately I think this would be ideal for end
+users outside of the IDRC, but the wp-a11y theme has a way to go before
+it's ready.
+
+
+Does anyone have any thoughts on how we might do this? Does Approach #1
+seem reasonable?
+
+- Jon.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jhung at ocadu.ca</A>
+OCAD University
+Inclusive Design Research Centre
+
+_______________________________________________________
+fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>
+To unsubscribe, change settings or access archives,
+see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+
+
+_______________________________________________________
+fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>
+To unsubscribe, change settings or access archives,
+see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170712/761775c3/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170712/761775c3/attachment.html</A>&gt;
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010409.html">Continuous integration and Wordpress development
+</A></li>
+	<LI>Next message: <A HREF="010411.html">Continuous integration and Wordpress development
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10410">[ date ]</a>
+              <a href="thread.html#10410">[ thread ]</a>
+              <a href="subject.html#10410">[ subject ]</a>
+              <a href="author.html#10410">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

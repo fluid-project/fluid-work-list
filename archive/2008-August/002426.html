@@ -1,0 +1,91 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Unit testing our exception handling
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Unit%20testing%20our%20exception%20handling&In-Reply-To=%3CE04F4453-1451-46DA-9A51-13F435685DB8%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002425.html">
+   <LINK REL="Next"  HREF="002427.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Unit testing our exception handling</H1>
+    <B>Anastasia Cheetham</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Unit%20testing%20our%20exception%20handling&In-Reply-To=%3CE04F4453-1451-46DA-9A51-13F435685DB8%40utoronto.ca%3E"
+       TITLE="Unit testing our exception handling">a.cheetham at utoronto.ca
+       </A><BR>
+    <I>Mon Aug 11 16:04:45 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002425.html">Layout Customizer Round 2 User Testing results available
+</A></li>
+        <LI>Next message: <A HREF="002427.html">Please Ignore - Re: Unit testing our exception handling
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2426">[ date ]</a>
+              <a href="thread.html#2426">[ thread ]</a>
+              <a href="subject.html#2426">[ subject ]</a>
+              <a href="author.html#2426">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>
+A recent change to the Fluid framework's infrastructure has made it  
+difficult to unit test our exception handling.
+
+The unit tests in FluidJSTest.js attempt to confirm that if you try to  
+initialize a components with an invalid container element, an  
+exception occurs. When you run the unit tests, the exception does,  
+indeed occur.
+
+The problem is this: Our fluid.fail() function, which is correctly  
+being called, now deliberately causes an error to occur. This is good,  
+because otherwise in the real world, there would be no indication that  
+anything was wrong. But in the unit tests, this has the effect of  
+halting the execution of the script, which means that any further  
+tests are skipped altogether - with no indication that they even  
+should have been run. If you open the unit test file in the browser,  
+you see all green. If you don't look at the status bar along the  
+bottom of the window, you wouldn't even know anything was amiss.
+
+I'm not sure what's a good approach to dealing with this issue. Move  
+the test for the exception to be the very last test in the script?  
+That's a bit brittle...
+
+Any other suggestions?
+
+-- 
+Anastasia Cheetham                   <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">a.cheetham at utoronto.ca</A>
+Software Designer, Fluid Project    <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+Adaptive Technology Resource Centre / University of Toronto
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002425.html">Layout Customizer Round 2 User Testing results available
+</A></li>
+	<LI>Next message: <A HREF="002427.html">Please Ignore - Re: Unit testing our exception handling
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2426">[ date ]</a>
+              <a href="thread.html#2426">[ thread ]</a>
+              <a href="subject.html#2426">[ subject ]</a>
+              <a href="author.html#2426">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

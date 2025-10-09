@@ -1,0 +1,115 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> review: bug parade component patch
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20review%3A%20bug%20parade%20component%20patch&In-Reply-To=%3CF1BBBF47-79C8-4BD3-ACA9-860683E5E107%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005993.html">
+   <LINK REL="Next"  HREF="005994.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>review: bug parade component patch</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20review%3A%20bug%20parade%20component%20patch&In-Reply-To=%3CF1BBBF47-79C8-4BD3-ACA9-860683E5E107%40gmail.com%3E"
+       TITLE="review: bug parade component patch">colinbdclark at gmail.com
+       </A><BR>
+    <I>Mon Dec 21 17:49:37 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005993.html">review: bug parade component patch
+</A></li>
+        <LI>Next message: <A HREF="005994.html">Asynchronous server side ajax calls throwing an exception
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6000">[ date ]</a>
+              <a href="thread.html#6000">[ thread ]</a>
+              <a href="subject.html#6000">[ subject ]</a>
+              <a href="author.html#6000">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Andrea,
+
+On 18-Dec-09, at 8:24 AM, Andrea Leutgoeb . wrote:
+
+&gt;<i> Patch to be reviewed pls:
+</I>&gt;<i>
+</I>&gt;<i> <A HREF="http://issues.fluidproject.org/browse/FLUID-3305?focusedCommentId=16874&amp;page=com.atlassian.jira.plugin.system.issuetabpanels%3Acomment-tabpanel#action_16874">http://issues.fluidproject.org/browse/FLUID-3305?focusedCommentId=16874&amp;page=com.atlassian.jira.plugin.system.issuetabpanels%3Acomment-tabpanel#action_16874</A>
+</I>&gt;<i>
+</I>&gt;<i> *Changes*
+</I>&gt;<i> - Jslinted parade.html &amp; parade.js
+</I>&gt;<i> - New jslinted standalone version parade-standalone.html
+</I>
+Thanks for the patch!
+
+I'm wondering if you can explain a bit more about your goals with the  
+parade-standalone.html page? At first glance, I'm not sure if it's the  
+best approach to duplicate all the markup and code from parade.html.  
+Is it the case that you're trying to switch between loading data from  
+the server and from a local test file?
+
+If that's the case, you can probably use a common technique we use  
+throughout Engage: check the URL at window.location to see if it's a  
+<A HREF="file://">file://</A> URL instead of a server-based URL. Here's an example of some  
+sketch code in Engage for this task:
+
+<A HREF="http://source.fluidproject.org/svn/fluid/engage/fluid-engage-core/trunk/framework/js/loadData.js">http://source.fluidproject.org/svn/fluid/engage/fluid-engage-core/trunk/framework/js/loadData.js</A>
+
+As for the rest of the patch, I'm wondering if you could address a few  
+structural issues before running JSLint. I think this will make it  
+easier to read, review, and lint:
+
+1. Remove the unnecessary code from the script block in parade.js. It  
+looks like Joan still has code in here that has been cut and pasted  
+from a demo related to instantiating Inline Edits. No need to lint  
+code that is old and unused.
+
+2. Move the remaining code located in parade.html into the Parade.js  
+file. This way, the component can be entirely self-contained and can  
+be initialized and run with a single function call. I can help you  
+with the specifics of
+
+Here's a code review from Michelle that outlines a few of these issues:
+
+<A HREF="http://old.nabble.com/Bug-Parade-Component-Review-td26504172.html#a26504172">http://old.nabble.com/Bug-Parade-Component-Review-td26504172.html#a26504172</A>
+
+I hope this helps, and please don't hesitate to ping us in the channel  
+in the New Year if you want someone to walk you through the specifics  
+of these fixes. We're happy to help.
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005993.html">review: bug parade component patch
+</A></li>
+	<LI>Next message: <A HREF="005994.html">Asynchronous server side ajax calls throwing an exception
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6000">[ date ]</a>
+              <a href="thread.html#6000">[ thread ]</a>
+              <a href="subject.html#6000">[ subject ]</a>
+              <a href="author.html#6000">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

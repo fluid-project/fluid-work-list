@@ -1,0 +1,125 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Core framework upgrades - FLUID-3658 and FLUID-3680
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Core%20framework%20upgrades%20-%20FLUID-3658%20and%20FLUID-3680&In-Reply-To=%3C4C566F66.3030901%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   
+   <LINK REL="Next"  HREF="006928.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Core framework upgrades - FLUID-3658 and FLUID-3680</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Core%20framework%20upgrades%20-%20FLUID-3658%20and%20FLUID-3680&In-Reply-To=%3C4C566F66.3030901%40colorado.edu%3E"
+       TITLE="Core framework upgrades - FLUID-3658 and FLUID-3680">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Mon Aug  2 07:10:30 UTC 2010</I>
+    <P><UL>
+        
+        <LI>Next message: <A HREF="006928.html">Proposal for New Dev Meeting Time
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6927">[ date ]</a>
+              <a href="thread.html#6927">[ thread ]</a>
+              <a href="subject.html#6927">[ subject ]</a>
+              <a href="author.html#6927">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Having finally completed a working implementation of the &quot;protocomponent 
+expander&quot; a lot of work is now unblocked for merging into trunk. This is 
+being somewhat &quot;fast tracked&quot; since it will aid the CollectionSpace work 
+in a few areas.
+
+
+FLUID-3658 - protocomponent expander
+
+CSpace has been tied to an unofficial expander which was implemented as 
+part of Fluid Engage for a number of months now, and also has various 
+private implementations of functionality which is now provided by 
+&quot;expanders&quot;. There are three expanders currently implemented:
+
+fluid.renderer.selection.inputs - does the work of expanding a UISelect 
+component into a set of matching UIInputs (for use as radio buttons or 
+checkboxes) - this is functionality which was programmatically provided 
+by fluid.explodeSelectionToInputs
+
+fluid.renderer.repeat - takes a section of component tree and replicates 
+it once for each element of an array found in the backing model (taking 
+care of appropriate bindings)
+
+fluid.renderer.noexpand - this is applied not to primary component tree, 
+but is used to &quot;bracket off&quot; pieces of component tree which have 
+unexpectedly appeared in what the expander considers to be &quot;raw model&quot; - 
+for example, inside the arguments to a decorator. The need for this was 
+suggested by Yura on observing that in CSpace, there are some 
+renderer-bearing components attached as decorators whose arguments are 
+again component tree - which must NOT be expanded by the expander the 
+first time round.
+
+Documentation will be forthcoming, but in the meantime please consult 
+the test cases at
+<A HREF="http://source.fluidproject.org/svn/fluid/infusion/trunk/src/webapp/tests/framework-tests/renderer/js/RendererUtilitiesTests.js">http://source.fluidproject.org/svn/fluid/infusion/trunk/src/webapp/tests/framework-tests/renderer/js/RendererUtilitiesTests.js</A>
+
+
+FLUID-3680 - transactional ChangeApplier
+
+This will be useful in CollectionSpace to replace some of the code used 
+with &quot;Data Context&quot; - but is a longer shot than the expander which will 
+be useful right away. The test cases mainly demonstrate transactionality 
+through the work of &quot;guards&quot; which respond to changes can choose to veto 
+them, therefore backing out of the transaction - whilst all the same 
+being able to observe a &quot;private&quot; model state where the change has been 
+applied before it is backed out - see the last test in file
+<A HREF="http://source.fluidproject.org/svn/fluid/infusion/trunk/src/webapp/tests/framework-tests/core/js/DataBindingTests.js">http://source.fluidproject.org/svn/fluid/infusion/trunk/src/webapp/tests/framework-tests/core/js/DataBindingTests.js</A>
+
+Another new feature of this ChangeApplier is &quot;change culling&quot; - changes 
+which (perhaps after adjustment through a guard) no longer change the 
+state of the model are &quot;culled&quot; and do not cause notifications to listeners.
+
+Tests are required for demonstrating transactions externally - the 
+protocol for this is to call applier.initiate() which then returns a 
+FURTHER applier which lives in the transactional world. This applier in 
+addition to the standard applier methods has methods &quot;commit&quot; which will 
+commit the changes in it, unless they have been requested to be 
+cancelled by a failed guard. Unless the &quot;commit&quot; method is called, any 
+changes made in the transactional applier will be ignored, and if/when 
+it is called, they will all be applied at once (generating a SINGLE 
+notification to any listener(s)).
+
+
+The next most immediate work is on creating &quot;renderer components&quot; since 
+there are a number of awkward points in the CollectionSpace workflow 
+relating to collecting and fetching markup templates in complex 
+rendering scenarios.
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	
+	<LI>Next message: <A HREF="006928.html">Proposal for New Dev Meeting Time
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6927">[ date ]</a>
+              <a href="thread.html#6927">[ thread ]</a>
+              <a href="subject.html#6927">[ subject ]</a>
+              <a href="author.html#6927">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

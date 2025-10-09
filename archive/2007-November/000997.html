@@ -1,0 +1,298 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Response to Fluid demo page
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Response%20to%20Fluid%20demo%20page&In-Reply-To=%3CA8FCB3AB-CC54-4CAE-999B-0BE317BE838B%40berkeley.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="000971.html">
+   <LINK REL="Next"  HREF="000998.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Response to Fluid demo page</H1>
+    <B>Allison Bloodworth</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Response%20to%20Fluid%20demo%20page&In-Reply-To=%3CA8FCB3AB-CC54-4CAE-999B-0BE317BE838B%40berkeley.edu%3E"
+       TITLE="Response to Fluid demo page">abloodworth at berkeley.edu
+       </A><BR>
+    <I>Wed Nov 28 00:26:39 UTC 2007</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="000971.html">Response to Fluid demo page
+</A></li>
+        <LI>Next message: <A HREF="000998.html">Response to Fluid demo page
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#997">[ date ]</a>
+              <a href="thread.html#997">[ thread ]</a>
+              <a href="subject.html#997">[ subject ]</a>
+              <a href="author.html#997">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>What I was really suggesting is that perhaps the interactions  
+*should* be the same. Shaw-Han and I were just working on the drag- 
+and-drop design patterns which just made me believe this even more.  
+They are still rough, but we have two different sub-patterns, one for  
+Layout Preview (<A HREF="http://wiki.fluidproject.org/display/fluid/Drag+and">http://wiki.fluidproject.org/display/fluid/Drag+and</A> 
++Drop+-+Layout+Preview) and one for List Ordering (<A HREF="http://">http://</A> 
+wiki.fluidproject.org/display/fluid/Drag+and+Drop+-+List+Ordering).   
+The argument is that in certain situations it is helpful and in  
+others disorienting to give the users a preview of what will happen  
+before they drop the image/object. We believe that in List Ordering  
+(which is what the Lightbox is) it is usually not helpful to show a  
+preview of the new order of the images/objects before the one being  
+moved is dropped. We see that in the Lightbox where with the keyboard  
+interaction it is difficult to follow what is happening. Currently  
+the reasons we feel it is a good idea to show a layout preview  
+include (feel free to add to this!):
+
+* When it isn't possible to make clear how the layout will change  
+using an indicator such as a bar or an arrow (e.g. portals with  
+different sized portlets) without moving any of the objects themselves
+* When a user needs to see the visual form (e.g. shape, balance,  
+negative space) of the new layout in order to know whether to drop  
+the object (which doesn't usually happen in a horizontal line or grid)
+* When a user needs to see all the objects in their new order before  
+making a decision that they should complete the movement an object  
+(this one is more open-ended, but I don't think this can really be  
+argued for the Lightbox as that's not the way the mouse works, and it  
+is more implementation than user need which is driving this keyboard  
+interaction)
+
+Though in the implementation of the Lightbox, the when the keyboard  
+is used an image is currently moved each time a user hits CTRL+Arrow,  
+maybe instead we should wait until they release the CTRL key. I would  
+argue that the immediate movement of the image may actually not match  
+a user's mental model in that if the user is holding down the CTRL  
+key, they may not think of the image as being &quot;dropped&quot; until that  
+key is released. It would certainly be good to do some user testing  
+on this, but I'm guessing that most users would hold down the CTRL  
+key long enough to make displaying a red bar before the CTRL key is  
+released and the item is dropped a helpful affordance. Then  
+(hopefully) they would understand that they can get a preview before  
+actually moving the image and the whole interaction would be easier  
+to follow.
+
+By the way, though our time is limited before the release we would  
+*definitely* welcome feedback on these design patterns! In the future  
+we will plan for more time for review of design patterns. This  
+release snunk up on me a bit, but I will be thinking about an  
+appropriate review process for future patterns before they are put  
+into a release (and these patterns can certainly be updated for  
+future releases).
+
+Cheers,
+Allison
+
+On Nov 26, 2007, at 4:39 PM, Daphne Ogle wrote:
+
+&gt;<i> Good points but I don't think we want the mouse and keyboard visual  
+</I>&gt;<i> cues to be the same since the interactions are not the same.
+</I>&gt;<i>
+</I>&gt;<i> With drag &amp; drop the image doesn't actually move anyplace until the  
+</I>&gt;<i> mouse click is released.  The avatar shows where you are dragging  
+</I>&gt;<i> the image to and where it would drop if you let go right now.   
+</I>&gt;<i> Keyboard interaction moves the image one spot immediately so there  
+</I>&gt;<i> isn't the preview of where it will land.  There is not avatar since  
+</I>&gt;<i> the image is actually being moved with each ctrl+arrow. The  
+</I>&gt;<i> important cue is going to be: where did it just land.  Can I follow  
+</I>&gt;<i> it as I move it along?
+</I>&gt;<i>
+</I>&gt;<i> -Daphne
+</I>&gt;<i>
+</I>&gt;<i> On Nov 26, 2007, at 3:09 PM, Allison Bloodworth wrote:
+</I>&gt;<i>
+</I>&gt;&gt;<i> It seems like the proper interaction takes place when you &quot;pick  
+</I>&gt;&gt;<i> up&quot; the image using the keyboard--it turns gray just like the  
+</I>&gt;&gt;<i> original image does when you pick it up with the mouse. I agree  
+</I>&gt;&gt;<i> that when you have moved it but not yet &quot;dropped&quot; it, however, it  
+</I>&gt;&gt;<i> is really hard to follow. The interaction also seems correct for  
+</I>&gt;&gt;<i> when the image is dropped via keyboard--just as it does with the  
+</I>&gt;&gt;<i> mouse, it appears as a selected image. It is just that with the  
+</I>&gt;&gt;<i> keyboard in that midway state where it isn't in its old spot  
+</I>&gt;&gt;<i> anymore and is in a temporary spot but not yet &quot;dropped&quot; at its  
+</I>&gt;&gt;<i> new spot that it's hard to know what has happened.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> However, I think I see what the person making the comments below  
+</I>&gt;&gt;<i> is suggesting, and it sounds like it could be a good solution.  
+</I>&gt;&gt;<i> Essentially, until the keyboard user has &quot;dropped&quot; the image by  
+</I>&gt;&gt;<i> releasing CTRL+arrow, they image shouldn't move. Instead, the half- 
+</I>&gt;&gt;<i> tone image should remain in its old spot and the new (potential)  
+</I>&gt;&gt;<i> spot should be indicated by the red line (the same way it happens  
+</I>&gt;&gt;<i> with the mouse). After it's dropped, the image moves to that spot  
+</I>&gt;&gt;<i> and the red indicator goes away. It seems that would make what is  
+</I>&gt;&gt;<i> happening easiest to follow for the user, and it would match the  
+</I>&gt;&gt;<i> mouse interaction almost exactly.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> On Nov 19, 2007, at 9:49 AM, Daphne Ogle wrote:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Comments below...
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> On Nov 19, 2007, at 6:58 AM, Joseph Scheuhammer wrote:
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> All,
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> A few weeks back, I posted a message to the wai-xtech DHTML  
+</I>&gt;&gt;&gt;&gt;<i> style guide
+</I>&gt;&gt;&gt;&gt;<i> working group asking for their opinions about the fluid demos on
+</I>&gt;&gt;&gt;&gt;<i> <A HREF="http://build.fluidproject.org/.">http://build.fluidproject.org/.</A> Specifcially, I asked:
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;<i> In terms of keyboard accessibility, the Reorderer currently  
+</I>&gt;&gt;&gt;&gt;&gt;<i> defines:
+</I>&gt;&gt;&gt;&gt;&gt;<i> 1. the arrow keys for navigating among the orderable items, and
+</I>&gt;&gt;&gt;&gt;&gt;<i> 2. control+arrow to move an orderable item to a new location.
+</I>&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;<i> The latter constitutes a kind of keyboard based drag-and-drop. In
+</I>&gt;&gt;&gt;&gt;&gt;<i> terms of this interest group, are these reasonable keystroke
+</I>&gt;&gt;&gt;&gt;&gt;<i> definitions given the context?
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> I received a number of interesting responses. In particular, one  
+</I>&gt;&gt;&gt;&gt;<i> fellow
+</I>&gt;&gt;&gt;&gt;<i> had a lot of comments about the visual feedback regarding  
+</I>&gt;&gt;&gt;&gt;<i> selection and
+</I>&gt;&gt;&gt;&gt;<i> focus in the lightbox. I asked him if he would mind my  
+</I>&gt;&gt;&gt;&gt;<i> forwarding his
+</I>&gt;&gt;&gt;&gt;<i> email to this group, since his ideas were of a &quot;design&quot; nature.  
+</I>&gt;&gt;&gt;&gt;<i> I have
+</I>&gt;&gt;&gt;&gt;<i> not heard a response. But, since his ideas are worth discussing,  
+</I>&gt;&gt;&gt;&gt;<i> I've
+</I>&gt;&gt;&gt;&gt;<i> decided to just quote his suggestions and post them here without
+</I>&gt;&gt;&gt;&gt;<i> providing his email.
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> So: these aren't my ideas, but someone else's. What do people  
+</I>&gt;&gt;&gt;&gt;<i> think?
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;<i> Keyboard Interaction:
+</I>&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;<i> The use of the ctrl key with the arrow keys is good. We usually  
+</I>&gt;&gt;&gt;&gt;&gt;<i> also
+</I>&gt;&gt;&gt;&gt;&gt;<i> map Ctrl+Home and Ctrl+End to move the items (here the image)
+</I>&gt;&gt;&gt;&gt;&gt;<i> horizontally , similar to the effect of standard home and end.
+</I>&gt;&gt;&gt;<i> Ctrl+home and Ctrl+End are a great idea.  In fact, I think they  
+</I>&gt;&gt;&gt;<i> were included in the original descriptions of behavior (or at  
+</I>&gt;&gt;&gt;<i> least should have been :) ).
+</I>&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;<i> Recognition:
+</I>&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;<i> I think it is quite helpful to indicate the use of the Ctrl  
+</I>&gt;&gt;&gt;&gt;&gt;<i> key. But
+</I>&gt;&gt;&gt;&gt;&gt;<i> the indication currently is counter-productive because while  
+</I>&gt;&gt;&gt;&gt;&gt;<i> moving
+</I>&gt;&gt;&gt;&gt;&gt;<i> the user needs to know where the object has moved to. Due to the
+</I>&gt;&gt;&gt;&gt;&gt;<i> half-tone coloring it is much harder to recognize than using the
+</I>&gt;&gt;&gt;&gt;&gt;<i> standard focus coloring . From my opinion the focus should keep  
+</I>&gt;&gt;&gt;&gt;&gt;<i> the
+</I>&gt;&gt;&gt;&gt;&gt;<i> current colo rs (you don &#8217; t really lose the focus here) but a  
+</I>&gt;&gt;&gt;&gt;&gt;<i> small
+</I>&gt;&gt;&gt;&gt;&gt;<i> icon or other additional indicator shows the effect of m oving,  
+</I>&gt;&gt;&gt;&gt;&gt;<i> most
+</I>&gt;&gt;&gt;&gt;&gt;<i> favorable a similar indicator as the mouse would indicate when  
+</I>&gt;&gt;&gt;&gt;&gt;<i> moving
+</I>&gt;&gt;&gt;&gt;&gt;<i> objects in all directions. (Use Alt+Space, then select &#8220; move &#8221; in
+</I>&gt;&gt;&gt;&gt;&gt;<i> Windows. The mouse cursor changes to indicate the effect.)
+</I>&gt;&gt;&gt;<i> Took me a minute to understand what this meant but I think I do  
+</I>&gt;&gt;&gt;<i> now and totally agree.  Essentially, the visual feedback on the  
+</I>&gt;&gt;&gt;<i> image being moved via keyboard is backwards from moving with a  
+</I>&gt;&gt;&gt;<i> mouse.  We currently display the moving image opaquely for  
+</I>&gt;&gt;&gt;<i> keyboard but not mouse.  Since the keyboard moves the image  
+</I>&gt;&gt;&gt;<i> immediately (rather than just showing where it would be moved  
+</I>&gt;&gt;&gt;<i> until it is dropped like with the mouse) showing where it moved  
+</I>&gt;&gt;&gt;<i> to is tricky.  It takes a lot of focus to &quot;see&quot; the image as it  
+</I>&gt;&gt;&gt;<i> is moving (and others are moving to make room for it) and I don't  
+</I>&gt;&gt;&gt;<i> think we can expect users will have that kind of focus on a task  
+</I>&gt;&gt;&gt;<i> like this.  I think this person suggests we also use the red line  
+</I>&gt;&gt;&gt;<i> indicator to show where the image is moving to.  Since the image  
+</I>&gt;&gt;&gt;<i> moves right away I'm not sure how helpful that would be.  In my  
+</I>&gt;&gt;&gt;<i> mind the problem is staying with the image as it moves.  Perhaps  
+</I>&gt;&gt;&gt;<i> it could use less opacity and a strong outline to help  
+</I>&gt;&gt;&gt;<i> differentiate it from the other thumbnails on the page?
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> -Daphne
+</I>&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> -- 
+</I>&gt;&gt;&gt;&gt;<i> ;;;;joseph
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> 'A dog, a panic in a pagoda'
+</I>&gt;&gt;&gt;&gt;<i>  - &quot;Bob&quot;, W. A. Yankovic -
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> _______________________________________________
+</I>&gt;&gt;&gt;&gt;<i> fluid-work mailing list
+</I>&gt;&gt;&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Daphne Ogle
+</I>&gt;&gt;&gt;<i> Senior Interaction Designer
+</I>&gt;&gt;&gt;<i> University of California, Berkeley
+</I>&gt;&gt;&gt;<i> Educational Technology Services
+</I>&gt;&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">daphne at media.berkeley.edu</A>
+</I>&gt;&gt;&gt;<i> cell (510)847-0308
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> _______________________________________________
+</I>&gt;&gt;&gt;<i> fluid-work mailing list
+</I>&gt;&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Allison Bloodworth
+</I>&gt;&gt;<i> Senior User Interaction Designer
+</I>&gt;&gt;<i> Educational Technology Services
+</I>&gt;&gt;<i> University of California, Berkeley
+</I>&gt;&gt;<i> (415) 377-8243
+</I>&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">abloodworth at berkeley.edu</A>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> Daphne Ogle
+</I>&gt;<i> Senior Interaction Designer
+</I>&gt;<i> University of California, Berkeley
+</I>&gt;<i> Educational Technology Services
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">daphne at media.berkeley.edu</A>
+</I>&gt;<i> cell (510)847-0308
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>
+Allison Bloodworth
+Senior User Interaction Designer
+Educational Technology Services
+University of California, Berkeley
+(415) 377-8243
+<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">abloodworth at berkeley.edu</A>
+
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20071127/55641b21/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20071127/55641b21/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="000971.html">Response to Fluid demo page
+</A></li>
+	<LI>Next message: <A HREF="000998.html">Response to Fluid demo page
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#997">[ date ]</a>
+              <a href="thread.html#997">[ thread ]</a>
+              <a href="subject.html#997">[ subject ]</a>
+              <a href="author.html#997">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

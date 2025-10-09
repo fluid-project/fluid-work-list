@@ -1,0 +1,399 @@
+From obara.justin at gmail.com  Tue Sep 16 12:02:09 2014
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 16 Sep 2014 12:02:09 -0400
+Subject: Unit test issues with the feedback tool
+Message-ID: <A1CD0574-AD3B-4749-9CEC-DB4F542B2F7B@gmail.com>
+
+Hi Antranig,
+
+I wonder if you would be able to provide some assistance on some issues that I'm having with the unit tests for the feedback tool? In trying to write the integration tests for the requestSummary dialog with the rest of the feedback tool I have encountered two issues. The work is currently in my FLOE-196 branch
+
+1) When I try to verify the requests property of the requestSummary component's model, the modelListener doesn't seem to fire. The requests property is actually hooked up via the modelRelay to a dataSourceValue property which takes in the raw data from a pouchDB instance. The dataSourceValue is being properly updated, but the relay doesn't seem to be triggering. Note that this is only an issue in the tests. The demo appears to be working correctly. 
+
+This is a link to the commented out test https://github.com/jobara/metadata/blob/FLOE-196/tests/components/feedback/js/feedbackTests.js#L455-L463
+
+The test configuration for the feedback tool can be seen here https://github.com/jobara/metadata/blob/FLOE-196/tests/components/feedback/js/feedbackTests.js#L36-L77
+
+2) The other issue is one we talked about in the channel at the end of last week. Basically if both tests trees are run, they seem to be conflicting with each other and causing tests to fail. If the tests are run separately they will pass.
+
+https://github.com/jobara/metadata/blob/FLOE-196/tests/components/feedback/js/feedbackTests.js#L559-L560
+
+You had recommended that I try your FLUID-5506 branch to see if that would solve the problem. I did try it in my branch, but without noticing any changes to the failing tests.
+
+Thanks for your help.
+Justin
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140916/8b391018/attachment.html>
+
+From antranig.basman at colorado.edu  Tue Sep 16 12:06:01 2014
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Tue, 16 Sep 2014 10:06:01 -0600
+Subject: Unit test issues with the feedback tool
+In-Reply-To: <A1CD0574-AD3B-4749-9CEC-DB4F542B2F7B@gmail.com>
+References: <A1CD0574-AD3B-4749-9CEC-DB4F542B2F7B@gmail.com>
+Message-ID: <54185FE9.5030902@colorado.edu>
+
+Thanks for this report, Justin - can you make sure that your branch is 
+updated to my pull 559 branch of Infusion, and then I'll take a look 
+later today.
+
+Cheers,
+Antranig
+
+On 16/09/2014 10:02, Justin Obara wrote:
+> Hi Antranig,
+>
+> I wonder if you would be able to provide some assistance on some issues
+> that I'm having with the unit tests for the feedback tool? In trying to
+> write the integration tests for the requestSummary dialog with the rest
+> of the feedback tool I have encountered two issues. The work is
+> currently in my FLOE-196
+> <https://github.com/jobara/metadata/tree/FLOE-196> branch
+>
+> 1) When I try to verify the requests property of the requestSummary
+> component's model, the modelListener doesn't seem to fire. The requests
+> property is actually hooked up via the modelRelay to a dataSourceValue
+> property which takes in the raw data from a pouchDB instance. The
+> dataSourceValue is being properly updated, but the relay doesn't seem to
+> be triggering. Note that this is only an issue in the tests. The demo
+> appears to be working correctly.
+>
+> This is a link to the commented out test
+> https://github.com/jobara/metadata/blob/FLOE-196/tests/components/feedback/js/feedbackTests.js#L455-L463
+>
+> The test configuration for the feedback tool can be seen here
+> https://github.com/jobara/metadata/blob/FLOE-196/tests/components/feedback/js/feedbackTests.js#L36-L77
+>
+> 2) The other issue is one we talked about in the channel at the end of
+> last week. Basically if both tests trees are run, they seem to be
+> conflicting with each other and causing tests to fail. If the tests are
+> run separately they will pass.
+>
+> https://github.com/jobara/metadata/blob/FLOE-196/tests/components/feedback/js/feedbackTests.js#L559-L560
+>
+> You had recommended that I try your FLUID-5506
+> <https://github.com/fluid-project/infusion/pull/559> branch to see if
+> that would solve the problem. I did try it in my branch, but without
+> noticing any changes to the failing tests.
+>
+> Thanks for your help.
+> Justin
+>
+>
+
+
+From obara.justin at gmail.com  Tue Sep 16 13:16:19 2014
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 16 Sep 2014 13:16:19 -0400
+Subject: Unit test issues with the feedback tool
+In-Reply-To: <54185FE9.5030902@colorado.edu>
+References: <A1CD0574-AD3B-4749-9CEC-DB4F542B2F7B@gmail.com>
+	<54185FE9.5030902@colorado.edu>
+Message-ID: <393D4001-46DF-471A-A5B0-CB5418C25E8A@gmail.com>
+
+Hi Antranig,
+
+Thanks for the help. I've created a new branch that uses a custom build of Infusion that was built from your FLUID-5506 branch.
+https://github.com/jobara/metadata/tree/FLOE-196-with-FLUID-5506
+
+Thanks
+Justin
+
+On Sep 16, 2014, at 12:06 PM, Antranig Basman <Antranig.Basman at colorado.edu> wrote:
+
+> Thanks for this report, Justin - can you make sure that your branch is updated to my pull 559 branch of Infusion, and then I'll take a look later today.
+> 
+> Cheers,
+> Antranig
+> 
+> On 16/09/2014 10:02, Justin Obara wrote:
+>> Hi Antranig,
+>> 
+>> I wonder if you would be able to provide some assistance on some issues
+>> that I'm having with the unit tests for the feedback tool? In trying to
+>> write the integration tests for the requestSummary dialog with the rest
+>> of the feedback tool I have encountered two issues. The work is
+>> currently in my FLOE-196
+>> <https://github.com/jobara/metadata/tree/FLOE-196> branch
+>> 
+>> 1) When I try to verify the requests property of the requestSummary
+>> component's model, the modelListener doesn't seem to fire. The requests
+>> property is actually hooked up via the modelRelay to a dataSourceValue
+>> property which takes in the raw data from a pouchDB instance. The
+>> dataSourceValue is being properly updated, but the relay doesn't seem to
+>> be triggering. Note that this is only an issue in the tests. The demo
+>> appears to be working correctly.
+>> 
+>> This is a link to the commented out test
+>> https://github.com/jobara/metadata/blob/FLOE-196/tests/components/feedback/js/feedbackTests.js#L455-L463
+>> 
+>> The test configuration for the feedback tool can be seen here
+>> https://github.com/jobara/metadata/blob/FLOE-196/tests/components/feedback/js/feedbackTests.js#L36-L77
+>> 
+>> 2) The other issue is one we talked about in the channel at the end of
+>> last week. Basically if both tests trees are run, they seem to be
+>> conflicting with each other and causing tests to fail. If the tests are
+>> run separately they will pass.
+>> 
+>> https://github.com/jobara/metadata/blob/FLOE-196/tests/components/feedback/js/feedbackTests.js#L559-L560
+>> 
+>> You had recommended that I try your FLUID-5506
+>> <https://github.com/fluid-project/infusion/pull/559> branch to see if
+>> that would solve the problem. I did try it in my branch, but without
+>> noticing any changes to the failing tests.
+>> 
+>> Thanks for your help.
+>> Justin
+>> 
+>> 
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From obara.justin at gmail.com  Wed Sep 24 16:15:50 2014
+From: obara.justin at gmail.com (Justin Obara)
+Date: Wed, 24 Sep 2014 16:15:50 -0400
+Subject: Fluid Project Site and Infusion Docs Community Meeting Discussion.
+Message-ID: <40A02A9D-1BD6-44D6-91EE-8C4CEF783C2A@gmail.com>
+
+Below is a summary of the conversation we had today regarding the fluidproject.org site and the upcoming infusion docs site.
+
+Thanks
+Justin
+
+Fluid Project Site:
+on About page, remove white squares, just bold the 'heading' instead
+
+Build site:
+re-do to look like designs in Fluid site designs
+
+Infusion Docs Site:
+use github pages to host
+the site will be updated by committers (not through jenkins)
+try docpad plugin for deploying to gh-pages
+use the gh-pages branch of the infusion-docs repo
+
+Infusion Docs:
+Create branches coresponding to Infusion versions (e.g 1.5 branch)
+We should create a 1.5 branch now
+When all 1.5 related pull requests have been merged and the branch created Simon will merge docpad into the Infusion-Docs repo
+We will hold off on the api tool (Lichen) for now and add in the API docs when it is ready
+ask steve 
+need to generate html fragments so that we can insert into a template
+still producing defaults blocks for empty fluid.defaults()
+indentation of code is incorrect
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140924/4f9568ad/attachment.html>
+
+From swgithen at mtu.edu  Wed Sep 24 16:51:29 2014
+From: swgithen at mtu.edu (Steven Githens)
+Date: Wed, 24 Sep 2014 16:51:29 -0400
+Subject: Fluid Project Site and Infusion Docs Community Meeting Discussion.
+In-Reply-To: <40A02A9D-1BD6-44D6-91EE-8C4CEF783C2A@gmail.com>
+References: <40A02A9D-1BD6-44D6-91EE-8C4CEF783C2A@gmail.com>
+Message-ID: <9DE34D62-31E6-4E22-8C44-34DBFE028AEF@mtu.edu>
+
+Hi,
+
+On Sep 24, 2014, at 4:15 PM, Justin Obara <obara.justin at gmail.com> wrote:
+
+> 
+> We will hold off on the api tool (Lichen) for now and add in the API docs when it is ready
+> ask steve 
+> need to generate html fragments so that we can insert into a template
+
+I added a new theme based on Simon?s comment before to generate html fragments without the head/body and without code mirror markup [1]
+
+Did you try the plain code theme?  
+node fluid-tags.js --theme plaincode
+
+If you need any other changes to the markup just let me know.
+
+> still producing defaults blocks for empty fluid.defaults()
+
+Will take a look at this.
+
+> indentation of code is incorrect
+
+Can you give an example of this, or more description?
+
+Cheers,
+Steve
+
+
+[1] https://github.com/sgithens/lichen/issues/1
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140924/e9d0ba48/attachment.html>
+
+From obara.justin at gmail.com  Thu Sep 25 09:18:50 2014
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 25 Sep 2014 09:18:50 -0400
+Subject: Fluid Project Site and Infusion Docs Community Meeting Discussion.
+In-Reply-To: <9DE34D62-31E6-4E22-8C44-34DBFE028AEF@mtu.edu>
+References: <40A02A9D-1BD6-44D6-91EE-8C4CEF783C2A@gmail.com>
+	<9DE34D62-31E6-4E22-8C44-34DBFE028AEF@mtu.edu>
+Message-ID: <ACD0AACF-A863-4A2F-9B61-160750CFEB0B@gmail.com>
+
+Hi Steve,
+
+I left some comments inline. 
+
+Thanks
+Justin
+
+On Sep 24, 2014, at 4:51 PM, Steven Githens <swgithen at mtu.edu> wrote:
+
+> Hi,
+> 
+> On Sep 24, 2014, at 4:15 PM, Justin Obara <obara.justin at gmail.com> wrote:
+> 
+>> 
+>> We will hold off on the api tool (Lichen) for now and add in the API docs when it is ready
+>> ask steve 
+>> need to generate html fragments so that we can insert into a template
+> 
+> I added a new theme based on Simon?s comment before to generate html fragments without the head/body and without code mirror markup [1]
+> 
+> Did you try the plain code theme?  
+> node fluid-tags.js --theme plaincode
+> 
+> If you need any other changes to the markup just let me know.
+
+Sorry, this is my mistake. I had run the plaincode as well but just opened the file in a browser, which seems to have taken care of the missing head and body. Now that I've opened the file in an editor I see that it is stripped down.
+
+> 
+>> still producing defaults blocks for empty fluid.defaults()
+> 
+> Will take a look at this.
+> 
+>> indentation of code is incorrect
+
+
+I've attached a couple of screenshots to illustrate the issue. In the default view the top line isn't indented at all so the rest of the code appears to be indented too far. In the plaincode view the top line is indented too far and lined up with the content of the function.
+
+
+> 
+> Can you give an example of this, or more description?
+> 
+> Cheers,
+> Steve
+> 
+> 
+> [1] https://github.com/sgithens/lichen/issues/1
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140925/d718130c/attachment.html>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: Screen Shot - plaincode view.png
+Type: image/png
+Size: 38130 bytes
+Desc: not available
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140925/d718130c/attachment.png>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: Screen Shot - default view.png
+Type: image/png
+Size: 40708 bytes
+Desc: not available
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140925/d718130c/attachment-0001.png>
+
+From obara.justin at gmail.com  Mon Sep 29 10:37:16 2014
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 29 Sep 2014 10:37:16 -0400
+Subject: Formal proposal for Infusion Modularization with Bower
+In-Reply-To: <53DABF23.3050804@colorado.edu>
+References: <53DABF23.3050804@colorado.edu>
+Message-ID: <5B5B7F83-A6DB-4F13-B17F-94FA5A40E490@gmail.com>
+
+It's been a few months since Antranig sent out our notes on modularization, and I think now might be a good time to put forward a formal proposal. Your thoughts and feedback are appreciated.
+
+See proposal below.
+
+Thanks
+Justin
+
+
+A couple notes before the proposal:
+
+the current outstanding pull requests should be merged before enacting this proposal
+this proposal only covers the initial modularization step that will help us better manage dependencies and allow integrators to use Infusion via bower.
+
+Proposal:
+
+*Based on Proposal 2a from Noes on Modularization of Infusion
+
+Create a companion repo, "infusion-bower"
+will allow users to fetch infusion via bower
+will only contain a set of common builds
+Use bower to pull in dependencies into Infusion
+may require a change to our build scripts
+Establish a workflow for generating the bower builds and pushing to the bower repo
+should happen on push ( automatically through Jenkins or manually )
+Update our build scripts to handle 
+should update our build scripts to generate all these builds with a single command
+
+Common builds should include the following:
+Infusion-all
+Framework only (no components)
+jQunit (for testing infrastructure)
+UI Options (integrators, websites)
+preferences framework + overviewPanel (used by: GPII prefsEditors)
+tooltip, uiOptions, tabs, overviewPanel (used by: Metadata)
+enhancement, uiOptions, progress, tooltip, jQueryScrollToPlugin (used by: videoPlayer)
+
+Questions:
+
+Should the builds include 3rd party dependencies or should the infusion-bower repo have these as dependencies that a user will need to link in as well?
+Should pushing to the infusion-bower repo be handled in an automated or manual process?
+
+On Jul 31, 2014, at 6:11 PM, Antranig Basman <Antranig.Basman at colorado.edu> wrote:
+
+> Colin, Justin and I had a meeting this afternoon about prospective strategies for modularising Infusion, especially, with respect to the currently popular "bower" package manager. I've written up our piratePad with an addition of a few traditionally inflammatory personal reflections at
+> 
+> http://wiki.fluidproject.org/display/fluid/Notes+on+Modularisation+of+Infusion
+> 
+> Cheers,
+> Antranig
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20140929/c0761788/attachment.html>
+
+From cli at ocadu.ca  Mon Sep 29 16:06:44 2014
+From: cli at ocadu.ca (Li, Cindy)
+Date: Mon, 29 Sep 2014 20:06:44 +0000
+Subject: The use of the pouch DB in the metadata authoring tool demo
+Message-ID: <BE19E4C0-72A7-4501-85A0-072C87206147@ocad.ca>
+
+Hi Jon,
+
+Justin and I were looking into a pouchDB issue (http://issues.fluidproject.org/browse/FLOE-211) with the metadata authoring tool - http://metadata.floeproject.org/demos/metadata/index.html. 
+
+In the authoring tool demo, after users pick one of the two options, create or edit, they are redirected the edit resource page. On this page, any changes on the content or metadata are reflected right away on "preview content" and "view output html? tabs without going thru any database operation.
+
+To determine how we fix FLOE-211 issue and another issue with the save functionality, our question is, when users refresh the editing page, is it ok for the demo to be re-started all over without saving changes that have been made previously? If the previous changes were not re-presented, would the demo still be clear enough to demonstrate its goals?
+
+If the demo works without saving the old changes, the pouchDB can be completely removed from the authoring tool demo.
+
+Thanks.
+
+Cindy
+

@@ -1,0 +1,120 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Framework merge: FLUID-4055 branch for GRADES
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Framework%20merge%3A%20FLUID-4055%20branch%20for%20GRADES&In-Reply-To=%3C90115016-DB0F-4DAC-AB08-5906E92B4766%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007760.html">
+   <LINK REL="Next"  HREF="007768.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Framework merge: FLUID-4055 branch for GRADES</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Framework%20merge%3A%20FLUID-4055%20branch%20for%20GRADES&In-Reply-To=%3C90115016-DB0F-4DAC-AB08-5906E92B4766%40gmail.com%3E"
+       TITLE="Framework merge: FLUID-4055 branch for GRADES">obara.justin at gmail.com
+       </A><BR>
+    <I>Tue Mar  8 13:18:40 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007760.html">Framework merge: FLUID-4055 branch for GRADES
+</A></li>
+        <LI>Next message: <A HREF="007768.html">Framework merge: FLUID-4055 branch for GRADES
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7761">[ date ]</a>
+              <a href="thread.html#7761">[ thread ]</a>
+              <a href="subject.html#7761">[ subject ]</a>
+              <a href="author.html#7761">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hey Antranig, 
+
+This looks really nice, and I can't wait to start using it. Looking forward to learning more about it. In advance of the dev meeting and documentation, here are my first two questions. 1) Since the grading is specified in the defaults, does that mean that an integrator will be able to change the grading, and wouldn't this potentially lead to issues if the expected grade doesn't match the supplied one? 2) What is a case where you wouldn't want to use &quot;autoinit&quot;? Is this just for backwards compatability? What would happen if you didn't use &quot;autoinit&quot; and supplied an incompatible creator function?
+
+Sorry, that was more than two questions. 
+
+Thanks
+Justin
+
+On 2011-03-08, at 5:31 AM, Antranig Basman wrote:
+
+&gt;<i> I have just now merged in my branch labelled &quot;FLUID-4055&quot; into trunk - this was forked off before the Infusion 1.3.1 release to comprise a number of changes to the framework (both to the core as well as IoC and the Renderer) that it was decided best not to disturb the release process with. Some of this implementation is even considerably older, taken from the FLUID-3681 SVN branch which was created during the halcyon days of Fluid Engage, in fact predating the IoC implementation itself.
+</I>&gt;<i> A few of these changes are quite fundamental, and whilst they should not break existing code, do create new recommendations for the creation of new code. The most important is the introduction of a basic new framework facility for what has come to be called &quot;grades&quot;. One way to think of grades is that they fulfil some of the roles that &quot;types&quot; would fill in our framework - if we had any - which we don't. A more accurate and basic way to think about grades is that a &quot;grade&quot; is a name for a particular block of material which is supplied to fluid.defaults, which should be merged in BEFORE (that is - with LOWER priority than) the creator-specific block of defaults registered for a particular component. This is in fact the complete sum total of effects for &quot;grades&quot; - they have no particular runtime effect on the behaviour of a component - but they do enable a lot of construction-time effects to occur more reliably and readably.
+</I>&gt;<i> 
+</I>&gt;<i> There will be a full set of documentation forthcoming for grades for the 1.4 release, but for now here is a short sample of grade-enabled code taken from the test cases:
+</I>&gt;<i> 
+</I>&gt;<i>        fluid.defaults(&quot;fluid.tests.paychequeComponent&quot;, {
+</I>&gt;<i>            gradeNames: [&quot;fluid.viewComponent&quot;, &quot;autoInit&quot;],
+</I>&gt;<i>            selectors: {
+</I>&gt;<i>                child: &quot;.flc-renderUtils-test&quot;
+</I>&gt;<i>            },
+</I>&gt;<i>            components: {
+</I>&gt;<i>                renderChild: {
+</I>&gt;<i>                    type: &quot;fluid.tests.paychequeRenderer&quot;,
+</I>&gt;<i>                    container: &quot;{paychequeComponent}.dom.child&quot;
+</I>&gt;<i>                }
+</I>&gt;<i>            }
+</I>&gt;<i>        });
+</I>&gt;<i> 
+</I>&gt;<i> This demonstrates a few new effects - firstly, the with the &quot;autoInit&quot; grade, the component's actual creator function need not be written at all - it will be automatically inferred from the graded material. Secondly, a new directive &quot;container&quot; is available inside the subcomponent block for &quot;renderChild&quot; - this used to require a specific demands block to resolve but may now more readably be written inline.
+</I>&gt;<i> 
+</I>&gt;<i> As another change, a few kinds of material that were available within IoC configuration blocks have been renamed (the old forms are still retained for backwards compatibility) -
+</I>&gt;<i> fluid.COMPONENT_OPTIONS is now written as the context EL path {options}
+</I>&gt;<i> @1, @2, @3 ... etc as argument references are now written as context EL paths {arguments}.1, {arguments}.2 etc.
+</I>&gt;<i> 
+</I>&gt;<i> A number of new other facilities, for example, the use of a new kind of component called an &quot;instantiator&quot; to allow IoC-derived configuration to be applied at times later than the overall construction time of the tree, have been provided, which need not disturb basic users of the framework. More discussion and documentation to come. A list (not complete) of the JIRAs which have been addressed in this branch as well as the headline issue is:
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> FLUID-4055: Deferred instantiation of IoC material using &quot;instantiator&quot;
+</I>&gt;<i> FLUID-3681: Implementation of &quot;grades&quot;
+</I>&gt;<i> FLUID-4039: Implement &quot;resolvers&quot; allows generalised &quot;direct models&quot; (&quot;queries&quot;) - provides &quot;trundlers&quot;
+</I>&gt;<i> FLUID-4106: IoC enabled decorators now usable with the Fluid renderer
+</I>&gt;<i> FLUID-4129: Correction to allow generalised application of &quot;noexpand&quot; mergePolicy
+</I>&gt;<i> FLUID-4130: Additional &quot;merge paths&quot; for component options can be specified from arbitrary IoC locations
+</I>&gt;<i> FLUID-3905: Delinting has been applied for Fluid.js, FluidRenderer.js, FluidParser.js using new jslint impl
+</I>&gt;<i> FLUID-4034: Fix to original implementation of &quot;conditional expander&quot; managing conditional within repetition
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> These changes are being merged in &quot;slightly early&quot; to make sure we get as much time as possible to assess their impact before the 1.4 release. The test cases seem to be working but please be on the lookout for any odd behaviour that looks like it may have been caused by these changes. More discussion at the dev meeting on Wednesday. The naming and API for these changes is not final, and there are a few more changes related to this work that are expected before the final 1.4 release, most notably &quot;event injection and boiling&quot;.
+</I>&gt;<i> 
+</I>&gt;<i> Thanks,
+</I>&gt;<i> Antranig.
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007760.html">Framework merge: FLUID-4055 branch for GRADES
+</A></li>
+	<LI>Next message: <A HREF="007768.html">Framework merge: FLUID-4055 branch for GRADES
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7761">[ date ]</a>
+              <a href="thread.html#7761">[ thread ]</a>
+              <a href="subject.html#7761">[ subject ]</a>
+              <a href="author.html#7761">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

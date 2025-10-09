@@ -1,0 +1,113 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Current best practices for representing text edits in a screen reader?...
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Current%20best%20practices%20for%20representing%20text%20edits%20in%20a%20screen%0A%20reader%3F...&In-Reply-To=%3CCAE9TW9C-B-zQqCBOPYbCYoAc4PEJDx00Q-E1zDd4vw2j0R0Hjg%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010521.html">
+   <LINK REL="Next"  HREF="010525.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Current best practices for representing text edits in a screen reader?...</H1>
+    <B>Tony Atkins</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Current%20best%20practices%20for%20representing%20text%20edits%20in%20a%20screen%0A%20reader%3F...&In-Reply-To=%3CCAE9TW9C-B-zQqCBOPYbCYoAc4PEJDx00Q-E1zDd4vw2j0R0Hjg%40mail.gmail.com%3E"
+       TITLE="Current best practices for representing text edits in a screen reader?...">tony at raisingthefloor.org
+       </A><BR>
+    <I>Mon Oct 23 12:57:49 UTC 2017</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010521.html">New CentOS 7 and Fedora 26 vagrant boxes
+</A></li>
+        <LI>Next message: <A HREF="010525.html">Current best practices for representing text edits in a screen reader?...
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10522">[ date ]</a>
+              <a href="thread.html#10522">[ thread ]</a>
+              <a href="subject.html#10522">[ subject ]</a>
+              <a href="author.html#10522">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi, All:
+
+In recent work on the UL, I have been trying to represent revisions to a
+document in a way that also makes sense with a screen reader.
+
+I started by using *aria-label* attribute to add hints like &quot;this content
+was added&quot; and &quot;this content was removed&quot;.   At least with VoiceOver, this
+resulted in odd artefacts like announcing each change as a group containing
+two items.
+
+I moved on to trying to use the HTML &lt;ins&gt; and &lt;del&gt; elements to enclose
+insertions and deletions respectively.  This made no difference at all in
+the way VoiceOver read the content.
+
+I then updated this approach based on the strategy described here
+&lt;<A HREF="http://pauljadam.com/demos/css-line-through-del-ins-accessibility.html">http://pauljadam.com/demos/css-line-through-del-ins-accessibility.html</A>&gt; under
+&quot;CSS Generated Content + Visually Clipped Text&quot;, which is to add
+visually-clipped content before &lt;ins&gt; and &lt;del&gt; elements using something
+like the following HTML and CSS snippets:
+
+This string &lt;del&gt;is unchanged&lt;/del&gt; &lt;ins&gt;has been updated&lt;/ins&gt;.
+
+ins:before {
+&gt;<i>     content: &quot;content added:&quot;;
+</I>&gt;<i>     position: absolute;
+</I>&gt;<i>     clip: rect(0 0 0 0);
+</I>&gt;<i> }
+</I>&gt;<i>
+</I>&gt;<i> del:before {
+</I>&gt;<i>     content: &quot;content removed:&quot;;
+</I>&gt;<i>     position: absolute;
+</I>&gt;<i>     clip: rect(0 0 0 0);
+</I>&gt;<i> }
+</I>&gt;<i>
+</I>&gt;<i> In my limited testing with VoiceOver, this requires more effort on the
+</I>user's part to move through the content, as the screen reader stops on each
+before as well as each element.  However, the text read aloud is clear and
+does not add odd &quot;group&quot; announcements like the &quot;labeled-by&quot; strategy.
+
+I was hoping to get some input from the wider group, as I know very many of
+you are quite knowledgeable in this area, and have experience with a wider
+range of screen readers as well.  Any ideas or pointers to previous work in
+this area would be appreciated.
+
+Thanks,
+
+
+Tony
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20171023/7dc5d29d/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20171023/7dc5d29d/attachment.html</A>&gt;
+</PRE>
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010521.html">New CentOS 7 and Fedora 26 vagrant boxes
+</A></li>
+	<LI>Next message: <A HREF="010525.html">Current best practices for representing text edits in a screen reader?...
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10522">[ date ]</a>
+              <a href="thread.html#10522">[ thread ]</a>
+              <a href="subject.html#10522">[ subject ]</a>
+              <a href="author.html#10522">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

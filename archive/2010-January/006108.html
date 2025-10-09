@@ -1,0 +1,101 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Some notes on Capture
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Some%20notes%20on%20Capture&In-Reply-To=%3CF0FA3A60-49AF-44FB-8B36-D1FB5EE32A2F%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="006107.html">
+   <LINK REL="Next"  HREF="006134.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Some notes on Capture</H1>
+    <B>Michelle D'Souza</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Some%20notes%20on%20Capture&In-Reply-To=%3CF0FA3A60-49AF-44FB-8B36-D1FB5EE32A2F%40utoronto.ca%3E"
+       TITLE="Some notes on Capture">michelle.dsouza at utoronto.ca
+       </A><BR>
+    <I>Thu Jan 14 19:25:25 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="006107.html">Design - notes from ROM trip
+</A></li>
+        <LI>Next message: <A HREF="006134.html">Some notes on Capture
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6108">[ date ]</a>
+              <a href="thread.html#6108">[ thread ]</a>
+              <a href="subject.html#6108">[ subject ]</a>
+              <a href="author.html#6108">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Boyan,
+
+I've been taking a closer look at your work in Capture and I thought  
+I'd send along a few notes that may help in improving the code.
+
+I noticed that you were able to remove the use of 'find' on line 89  
+which released the API restriction of the selector for the  
+deleteButton. However, on line 182 the issue is reintroduced. After  
+looking at it a bit longer, I'm feeling like the handling of the  
+delete button is more complicated then it needs to be. Instead of  
+using show and hide like I suggested, you could simply use CSS to deal  
+with the styling. This should do the trick:
+
+.fl-reorderer-movable-default .flc-capture-button-delete {
+    display: none;
+}
+
+I might be missing something here, but I think the actual click  
+handling of the button could be handled by adding the click handler at  
+the time of rendering using a jQuery decorator. At that time you  
+should know which item you are rendering so your click handler would  
+know which item to delete.
+
+It seems to me that we could find a better name for 'initialModel'.  
+The word model implies the data for the component that is abstracted  
+from the DOM where as in this case we are talking about a DOM element.  
+Is that actually a thumb template perhaps? I'm really not good at  
+naming so hopefully you'll find a better name.
+
+There is some repeated code in the 'if' and 'else' blocks starting on  
+line 243 - perhaps there is a better way to factor this code. At the  
+very least the 3 identical lines could be pulled out of the if and  
+else blocks.
+
+I'll be looking at your code regularly so expect more of these  
+messages as you progress.
+
+Hope this is useful,
+
+Michelle
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="006107.html">Design - notes from ROM trip
+</A></li>
+	<LI>Next message: <A HREF="006134.html">Some notes on Capture
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6108">[ date ]</a>
+              <a href="thread.html#6108">[ thread ]</a>
+              <a href="subject.html#6108">[ subject ]</a>
+              <a href="author.html#6108">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

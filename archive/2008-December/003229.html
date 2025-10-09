@@ -1,0 +1,158 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Fix for FLUID-1947
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Fix%20for%20FLUID-1947&In-Reply-To=%3CD202E5CF-B5D9-47A7-A40C-29F234F1569F%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="003226.html">
+   <LINK REL="Next"  HREF="003236.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Fix for FLUID-1947</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Fix%20for%20FLUID-1947&In-Reply-To=%3CD202E5CF-B5D9-47A7-A40C-29F234F1569F%40utoronto.ca%3E"
+       TITLE="Fix for FLUID-1947">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Sat Dec 13 17:30:40 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="003226.html">Fix for FLUID-1947
+</A></li>
+        <LI>Next message: <A HREF="003236.html">Fix for FLUID-1947
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3229">[ date ]</a>
+              <a href="thread.html#3229">[ thread ]</a>
+              <a href="subject.html#3229">[ subject ]</a>
+              <a href="author.html#3229">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Eli,
+
+Wow, this is incredible detective work. Thanks very much for your  
+clear overview of the issue.
+
+I gave your patch a detailed review, and it does indeed fix the issue.  
+I found one thing that I think might be an error, and I made a few  
+minor changes to improve readability. I've attached a new version of  
+the patch to the FLUID-1947 issue:
+
+<A HREF="http://issues.fluidproject.org/browse/FLUID-1947">http://issues.fluidproject.org/browse/FLUID-1947</A>
+
+So the one issue that I think might be an error is the removal of the  
+call to the afterFileComplete event in stopDemo(). I believe we should  
+still be firing an afterFileComplete event even if there was an error  
+or the upload was stopped. In part, this will ensure that  
+SWFUploadManager cleans up the state of the queue correctly. I put the  
+call back in and tested, and it seems consistent with the behaviour of  
+the server-backed version. Does this make sense, or am I missing  
+something subtle here?
+
+Here's a summary of the other changes I made, all of which were minor  
+readability tweaks:
+
+1. I renamed pauseDemo to stopDemo to be consistent with the our  
+naming conventions throughout the component.
+3. I removed a unnecessary nested if statement in simulateUpload() by  
+first checking if we're not uploading and bailing immediately.
+4. I similarly removed a layer of indenting in finishUploading() using  
+the same strategy.
+
+Can you take a look at this version of the patch and double-check that  
+it is correct? If so, go ahead and commit.
+
+Colin
+
+On 12-Dec-08, at 8:33 PM, Eli Cochran wrote:
+
+&gt;<i> It took me a long time to get my head around FLUID-1947 but finally  
+</I>&gt;<i> I figured out that what was happening was because we insert a delay  
+</I>&gt;<i> between each file progress event. We do this to simulate what would  
+</I>&gt;<i> happen during and actual upload, and give the user a chance to  
+</I>&gt;<i> respond to the behavior of the component in a simulated upload.
+</I>&gt;<i>
+</I>&gt;<i> What was happening was that between the moment that we queued up the  
+</I>&gt;<i> next progress and the time that the progress actually happened, the  
+</I>&gt;<i> user could click the Stop Upload button thus firing a bunch of other  
+</I>&gt;<i> events. Depending on the timing of the click, different odd things  
+</I>&gt;<i> would happen.
+</I>&gt;<i>
+</I>&gt;<i> So instead of doing:
+</I>&gt;<i>
+</I>&gt;<i> 	check if we can progress
+</I>&gt;<i> 		set next progress on the timer
+</I>&gt;<i> 			timer fires next progress
+</I>&gt;<i> 				next progress
+</I>&gt;<i> 				
+</I>&gt;<i>
+</I>&gt;<i> We need to
+</I>&gt;<i>
+</I>&gt;<i> 	check if we can progress
+</I>&gt;<i> 		set next progress on the timer
+</I>&gt;<i> 			timer fires next progress
+</I>&gt;<i> 				check if we can progress
+</I>&gt;<i> 					next progress
+</I>&gt;<i>
+</I>&gt;<i> I also removed the delay on finishUploading because this was another  
+</I>&gt;<i> place where the user could slip an event in, and it wasn't really  
+</I>&gt;<i> necessary for the simulation.  At the point that the finishUpload  
+</I>&gt;<i> fires, we should not wait but start in immediately into the next file.
+</I>&gt;<i>
+</I>&gt;<i> And I switched the code to use that.queue.isUploading instead of  
+</I>&gt;<i> that.demoState.shouldPause which meant that pauseDemo could be  
+</I>&gt;<i> simplified a little bit and we're using a consistent variable to  
+</I>&gt;<i> checking the state of the upload.
+</I>&gt;<i>
+</I>&gt;<i> Obviously this needs a very detailed review.
+</I>&gt;<i>
+</I>&gt;<i> - Eli
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> &lt;FLUID-1947.b.patch&gt;
+</I>&gt;<i>
+</I>&gt;<i> . . . . . . . . . . .  .  .   .    .      .         .              .                     .
+</I>&gt;<i>
+</I>&gt;<i> Eli Cochran
+</I>&gt;<i> user interaction developer
+</I>&gt;<i> ETS, UC Berkeley
+</I>&gt;<i>
+</I>&gt;<i>
+</I>
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="003226.html">Fix for FLUID-1947
+</A></li>
+	<LI>Next message: <A HREF="003236.html">Fix for FLUID-1947
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3229">[ date ]</a>
+              <a href="thread.html#3229">[ thread ]</a>
+              <a href="subject.html#3229">[ subject ]</a>
+              <a href="author.html#3229">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

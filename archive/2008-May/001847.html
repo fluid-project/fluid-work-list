@@ -1,0 +1,168 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> some questions about uploader
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20some%20questions%20about%20uploader&In-Reply-To=%3C79F9514E-78DA-4F61-8250-B7C74594C446%40media.berkeley.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="001846.html">
+   <LINK REL="Next"  HREF="001852.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>some questions about uploader</H1>
+    <B>Eli Cochran</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20some%20questions%20about%20uploader&In-Reply-To=%3C79F9514E-78DA-4F61-8250-B7C74594C446%40media.berkeley.edu%3E"
+       TITLE="some questions about uploader">eli at media.berkeley.edu
+       </A><BR>
+    <I>Mon May 12 19:11:23 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="001846.html">Mixing in defaults
+</A></li>
+        <LI>Next message: <A HREF="001852.html">some questions about uploader
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#1847">[ date ]</a>
+              <a href="thread.html#1847">[ thread ]</a>
+              <a href="subject.html#1847">[ subject ]</a>
+              <a href="author.html#1847">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Justin,
+I'm going to take this to the list since your questions are right on,  
+and I'd like to give others a chance to chime in with other opinions.
+
+Comments inline...
+
+On May 12, 2008, at 11:10 AM, Justin Obara wrote:
+
+&gt;<i> Hello Eli,
+</I>&gt;<i>
+</I>&gt;<i> As I had mentioned in the standup today, I'm working on a test  
+</I>&gt;<i> protocol for the Uploader.
+</I>&gt;<i>
+</I>&gt;<i> I've played around with it for a bit and just had a few questions  
+</I>&gt;<i> about the correct functionality of Uploader. (<A HREF="http://build.fluidproject.org/sakai-imagegallery-tool/sample-code/uploader/inline/index.html">http://build.fluidproject.org/sakai-imagegallery-tool/sample-code/uploader/inline/index.html</A> 
+</I>&gt;<i> )
+</I>&gt;<i>
+</I>&gt;<i> Michelle had directed me to the wiki entry (<A HREF="http://wiki.fluidproject.org/display/fluid/Multi-File+Uploader+Overview">http://wiki.fluidproject.org/display/fluid/Multi-File+Uploader+Overview</A> 
+</I>&gt;<i> ), but I still had a few left over questions.
+</I>&gt;<i>
+</I>&gt;<i> 1) Should the &quot;Files to Upload&quot; size be the total of all files in  
+</I>&gt;<i> the queue, including files which were already uploaded, or just the  
+</I>&gt;<i> ones to be uploaded?
+</I>&gt;<i>        - Currently it shows the total of all files if you do an  
+</I>&gt;<i> upload, and then browse and add some more to the queue. If you do an  
+</I>&gt;<i> upload of multiple files and pause the upload progress, the &quot;Files  
+</I>&gt;<i> to Upload&quot; size is equal to that of the remaining files. I am  
+</I>&gt;<i> assuming that the latter method is the intended way, but not sure.
+</I>
+Files to upload should represent the file count and total size of the  
+files not yet uploaded, not the cumulative total. But if you had to  
+ask the question then I think that UI isn't completely clear.
+
+&gt;<i> 2) Here is a two part question.
+</I>&gt;<i>     a) If a large file is paused in the middle, is it supposed to  
+</I>&gt;<i> resume from where it was left off or is the partial upload deleted?
+</I>
+The partial upload is deleted. There is no way to resume a partial  
+upload. There are a number of good back-end reasons for this.
+
+&gt;<i>     b) If the partial download is not deleted, what happens to it if  
+</I>&gt;<i> the user clicks &quot;Cancel&quot; (or clicks the remove button) after  
+</I>&gt;<i> clicking pause? Will the file be left in the queue, will it be  
+</I>&gt;<i> deleted from the system, or will it just sit on the hdd for someone  
+</I>&gt;<i> else to delete?
+</I>
+Irrespective of the lack of partial upload, the Cancel button is an  
+interesting question and partially up to the capabilities built into  
+the back-end (which we are not specifying but I'm wondering if we  
+should recommend behavior). My recommended behavior would be that when  
+the back-end gets a &quot;Cancel&quot; that it should discard the entire upload  
+session since that is consistent with what Cancel usually means.
+
+
+&gt;<i> 3) Currently the user is able to add multiple instances of the same  
+</I>&gt;<i> file (with the same name) to the file queue and upload them. I am  
+</I>&gt;<i> assuming that this should not be allowed. Will there be some error  
+</I>&gt;<i> message given to the user? Similarly will the user be able to upload  
+</I>&gt;<i> a file with an identical name and type to one that already resides  
+</I>&gt;<i> in the upload folder or will they be warned? Unfortunately I cannot  
+</I>&gt;<i> test this out myself right now, as the upload process is only  
+</I>&gt;<i> simulated.
+</I>
+Great question and another one of those tricky spots.
+
+Here is the scenario that the uploader is supposed to be able to  
+support: user selects file A from folder Foo, and then selects file A  
+from folder Bar. Foo/A and Bar/A are different files, but there is  
+nothing in the Uploader that knows that A in our list is Foo/A or Bar/ 
+A, so we really can't discern whether they are different files or the  
+same files. [For security reasons, our good friends at Adobe have  
+decided that we *can't* know, even if we ask nicely.]
+
+We could have a quick and dirty rule in the Uploader that says we do  
+not accept two files with the same names, or (better) two files with  
+the same names of the same exact size. In the context of one person's  
+computer, it is quite possible that there are two files with the same  
+name and exact size that actually have different contents. But  
+tripping over them in the course of one upload session are pretty slim.
+
+Right now, we don't check for this case at all.
+
+And again, the back-end should have a policy for this and handle it.  
+The back-end could do a quick hash on the file data, and use the more  
+robust criteria that two files with the same name and the same hash  
+are not allowed. The Uploader then needs to be able to accept and  
+display an error in that case.
+
+Thank you for taking on this task.
+
+- Eli
+
+&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> Thanks
+</I>&gt;<i> Justin
+</I>
+. . . . . . . . . . .  .  .   .    .      .         .              .                     .
+
+Eli Cochran
+user interaction developer
+ETS, UC Berkeley
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20080512/807049ac/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20080512/807049ac/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="001846.html">Mixing in defaults
+</A></li>
+	<LI>Next message: <A HREF="001852.html">some questions about uploader
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#1847">[ date ]</a>
+              <a href="thread.html#1847">[ thread ]</a>
+              <a href="subject.html#1847">[ subject ]</a>
+              <a href="author.html#1847">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

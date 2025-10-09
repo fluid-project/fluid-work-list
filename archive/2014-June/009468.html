@@ -1,0 +1,121 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Infusion-docs with DocPad
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Infusion-docs%20with%20DocPad&In-Reply-To=%3C30439F1C517CDB4D9D6993D3504E1B08507E8A92%40ocadmail-maildb.ocad.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009491.html">
+   <LINK REL="Next"  HREF="009469.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Infusion-docs with DocPad</H1>
+    <B>Bates, Simon</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Infusion-docs%20with%20DocPad&In-Reply-To=%3C30439F1C517CDB4D9D6993D3504E1B08507E8A92%40ocadmail-maildb.ocad.ca%3E"
+       TITLE="Infusion-docs with DocPad">sbates at ocadu.ca
+       </A><BR>
+    <I>Wed Jun 18 11:22:59 EDT 2014</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009491.html">Post Infusion 1.5 proposal
+</A></li>
+        <LI>Next message: <A HREF="009469.html">Infusion-docs with DocPad
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9468">[ date ]</a>
+              <a href="thread.html#9468">[ thread ]</a>
+              <a href="subject.html#9468">[ subject ]</a>
+              <a href="author.html#9468">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi all,
+
+Apologies for the delay in following up on the documentation conversation. I was away from work for a couple of weeks.
+
+This week, I have been working on some GitHub and DocPad interoperability to enable us to view the documentation in both the GitHub source view and rendered with DocPad. I've updated my <A HREF="https://github.com/simonbates/infusion-docs-docpad">https://github.com/simonbates/infusion-docs-docpad</A> with the following:
+
+- Pages are now call Page.md rather than Page.html.md
+- I have in place regular expression replacement of links (some details below) so that we can use link targets of Page.md in our markdown pages -- when viewed on GitHub, these links will work, and when rendered with DocPad, the links will be replaced with Page.html
+
+My thinking here is that there is some value in being able to view the documentation, follow links, and edit through the GitHub UI as well as locally with DocPad. Now, I can imagine that we might adopt functionality in the future that is DocPad (or other documentation/site generator) specific because it offers us something that GitHub cannot do -- and that functionality would not render consistently across GitHub and our final generated docs. But, I think that that can evolve with time and that if our base situation is that the docs are viewable both on GitHub and with the generator, we are in a good place to start.
+
+You can view my DocPad version of the docs here: <A HREF="https://github.com/simonbates/infusion-docs-docpad/blob/master/src/documents/index.md">https://github.com/simonbates/infusion-docs-docpad/blob/master/src/documents/index.md</A>
+
+I'd like to propose the following path forward:
+
+1. We continue our conversion process as we have been doing so far, adding docs to <A HREF="https://github.com/fluid-project/infusion-docs">https://github.com/fluid-project/infusion-docs</A>
+2. In parallel, I will maintain the DocPad version of the docs at <A HREF="https://github.com/simonbates/infusion-docs-docpad">https://github.com/simonbates/infusion-docs-docpad</A> which we will use for testing
+3. We go ahead and start on some design and templating/styling for the docs
+4. Once we are happy with the DocPad version of the docs, we update the main infusion-docs repo
+
+Please let me know if you have thoughts.
+
+As mentioned above, here are some notes on the link replacement. I'm using this regular expression for link replacement: content.replace(/(&lt;a\s[^&gt;]*href=&quot;[\w]+)\.md([&quot;#])/gm, '$1.html$2') Please have a look at it and see if you can see any issues. I'm aiming to be conservative to start and the expression will very likely need expanded in the future (for example it won't handle links with &quot;/&quot; or &quot;..&quot; currently) but I'd like to do that as needed.
+
+Thanks,
+Simon
+
+-----Original Message-----
+From: Colin Clark [mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">colinbdclark at gmail.com</A>] 
+Sent: Friday, May 30, 2014 4:39 PM
+To: Tony Atkins
+Cc: Bates, Simon; <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+Subject: Re: Infusion-docs with DocPad
+
+Hi Tony,
+
+On May 29, 2014, at 6:56 AM, Tony Atkins &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">tony at raisingthefloor.org</A>&gt; wrote:
+
+&gt;<i> Why is markdown so important?  The main risk in my opinion of using a static site generator is that we could shrink our circle of contributors to just developers, or worse, just developers familiar with our stack.  As long as we keep markdown (or GFM) for the raw document format, we can pretty safely assume that most developers are very familiar with the format.  There are also a range of tools that non-developers can use to edit markdown.  In the &quot;how to work with this&quot; instructions in the README, I would include markdown editor details along side the docpad instructions for devs and site maintainers.
+</I>
+I'm glad you highlighted the issue of ensuring that contributing to our documentation is easy and within reach for non-developers. It's really question of the right tool for the job. The Infusion framework documentation is written by technical people for an audience of developers, so I think it's quite reasonable to use a Markdown, Git, and static site generator workflow. It certainly gives us a lot more flexibility in terms of styling, embedding code examples and demos, and a lot more simplicity from the system administrator perspective.
+
+But for other types of resources, we should make sure that the barrier to contribution is very, very low. That's where a wiki is probably most appropriate. I'm thinking about things like, say, the Inclusive Learning Design Handbook or work documents such as proposals, architecture planning, etc. These should remain in the wiki so that anyone can quickly and smoothly contribute.
+
+Colin
+</PRE>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009491.html">Post Infusion 1.5 proposal
+</A></li>
+	<LI>Next message: <A HREF="009469.html">Infusion-docs with DocPad
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9468">[ date ]</a>
+              <a href="thread.html#9468">[ thread ]</a>
+              <a href="subject.html#9468">[ subject ]</a>
+              <a href="author.html#9468">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

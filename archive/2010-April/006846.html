@@ -1,0 +1,133 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> FLUID-3590 investigatoins
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-3590%20investigatoins&In-Reply-To=%3C4BBCF0CE.3050302%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="006845.html">
+   <LINK REL="Next"  HREF="006847.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>FLUID-3590 investigatoins</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-3590%20investigatoins&In-Reply-To=%3C4BBCF0CE.3050302%40colorado.edu%3E"
+       TITLE="FLUID-3590 investigatoins">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Wed Apr  7 20:53:34 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="006845.html">Infusion 1.2 Beta released
+</A></li>
+        <LI>Next message: <A HREF="006847.html">More on FLUID-3590
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6846">[ date ]</a>
+              <a href="thread.html#6846">[ thread ]</a>
+              <a href="subject.html#6846">[ subject ]</a>
+              <a href="author.html#6846">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Justin has put together an excellent breakdown of the various subcases 
+of our last release blocker, FLUID-3590 which relates to the failure of 
+keyboard navigation wrt. the Reorderer. Interestingly this as far as I 
+can see appears to be an &quot;emergent&quot; issue - not relating to a regression 
+in our codebase but a change in strategy by browsers released after our 
+original implementation of the Reorderer. In particular, Firefox 3.6 
+(but fascinatingly, *NOT* Firefox 3.5) and Webkit 4 browsers treat the 
+case of tab-key navigation sufficiently differently to break our 
+implementation.
+
+I haven't spent very long today looking into this issue but enough to be 
+able to usefully report some initial findings. My best understanding of 
+the issue so far is that it is caused by a change in the default 
+navigation order through the browser controls via the tab key. If I were 
+to guess, I would say that on the two &quot;newer&quot; browsers, navigation takes 
+in elements with higher tabindex earlier than before, but there also 
+seems to be some interaction with containment as well. Not fully 
+investigated yet, but it seems that all of the &quot;variation&quot; seen in 
+Justin's table can be explained by the variation of tabindex values in 
+the markup surrounding the demos. For the demos which have a &quot;tabindex = 
+1&quot; hidden div containing instructions, this element is the one which 
+gets focus immediately trying to tab out of the reorderer. For the demos 
+without this, focus simply becomes trapped permanently inside the 
+container, since the effect of trying to tab out of the container has 
+the effect of immediately focusing the container itself, which returns 
+focus to the first element.
+
+I remember that Colin and I debated our strategy for &quot;forward and 
+reverse tabbing&quot; through selectable contexts as early as 2008, but it 
+looks like the time has come to bite some tougher bullets if we want to 
+maintain it. My best guess is that the only feasible strategy for 
+maintaining this idiom across newer and older browsers is a &quot;dead Man's 
+X&quot; approach as seen currently only in the InlineEdit integrations. A 
+draft outline of a strategy:
+
+i) initially detect a &quot;putative focus leave event&quot; by means of setting 
+off a &quot;dead Man's blur&quot; timer on receiving a blur event from an 
+individual selectable item.
+
+ii) if within the short timeout, focus has not been received on ANY of 
+the controlled items (including the container itself, as well as any of 
+the other selectables) conclude that focus has truly left the container 
+- in this case, &quot;arm&quot; a flag such that if focus is received on the 
+container after this period, transfer focus onto the &quot;selected item&quot; as 
+per our ancestral algorithm. OTHERWISE
+
+iii) if focus is received on the container itself during this period, 
+conclude that navigation is in progress out of the container, and defeat 
+the flag mentioned before (currently named 
+&quot;selectionContext.focusIsLeavingContainer&quot;).
+
+If this algorithm truly works, it might even simplify the keyboard-a11y 
+logic slightly since we will now have a common way of detecting this 
+condition rather than relying on explicit detection of the Shift-TAB 
+case signally backward navigation.
+
+This is all somewhat speculative since these focus-related issues can 
+take some time to interpret. But I thought I would leave this summary 
+before turning in tonight in case anyone is thinking of working on this 
+issue in the meantime, since I believe it is the only one holding up the 
+upcoming release.
+
+I've attached a couple of patches to FLUID-3590 which revitalise our old 
+&quot;DebugFocus.js&quot; utility which has drifted a bit since the last time it 
+was dusted off with respect to its jQuery support. Note that the 
+argument to &quot;document.ready&quot; is now provided itself provided with an 
+argument by jQuery which confuses our old impl.
+
+<A HREF="http://issues.fluidproject.org/browse/FLUID-3590">http://issues.fluidproject.org/browse/FLUID-3590</A>
+
+Until the Day Dawning,
+Antranig.
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="006845.html">Infusion 1.2 Beta released
+</A></li>
+	<LI>Next message: <A HREF="006847.html">More on FLUID-3590
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6846">[ date ]</a>
+              <a href="thread.html#6846">[ thread ]</a>
+              <a href="subject.html#6846">[ subject ]</a>
+              <a href="author.html#6846">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

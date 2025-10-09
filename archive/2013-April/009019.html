@@ -1,0 +1,153 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Architectural Issues around Text to Speech
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Architectural%20Issues%20around%20Text%20to%20Speech&In-Reply-To=%3CB74E50D4-F5AD-4465-8DCB-FDD208718B1B%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009018.html">
+   <LINK REL="Next"  HREF="009020.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Architectural Issues around Text to Speech</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Architectural%20Issues%20around%20Text%20to%20Speech&In-Reply-To=%3CB74E50D4-F5AD-4465-8DCB-FDD208718B1B%40gmail.com%3E"
+       TITLE="Architectural Issues around Text to Speech">obara.justin at gmail.com
+       </A><BR>
+    <I>Fri Apr 19 10:39:05 EDT 2013</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009018.html">Content Simplification Meeting
+</A></li>
+        <LI>Next message: <A HREF="009020.html">Architectural Issues around Text to Speech
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9019">[ date ]</a>
+              <a href="thread.html#9019">[ thread ]</a>
+              <a href="subject.html#9019">[ subject ]</a>
+              <a href="author.html#9019">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Yesterday afternoon we started talking and tasking out the work for implementing the text-to-speech feature in UI options. The notes from that meeting are up on the wiki.
+<A HREF="http://wiki.fluidproject.org/display/fluid/UI+Options+Text+to+Speech+Tasking">http://wiki.fluidproject.org/display/fluid/UI+Options+Text+to+Speech+Tasking</A>
+
+In looking through the designs, there are several architectural issues that have arisen. In the current designs, text-to-speech will read out the contents of a predesignated section on the page, likely the contents of the &lt;article&gt;. The user will be able to play and pause the reading, but also be able to select a portion of the text via, keyboard or mouse, to start reading from. This raises two high level questions.
+
+How do we make a selection?
+How do we start reading from that selection?
+How do we know when a selection was made?
+
+How do we make a selection?
+=======================
+
+Mouse: 
+
+This is straight forward, and should likely be supported on any system that supports a mouse.
+
+
+Touch: 
+
+This is also likely handled by any current OS that supports touch.
+
+
+Keyboard:
+
+We should be able to make use of the browsers built in caret navigation. Although this may require the user to enable it in the browsers settings. Safari and chrome (tested on mac os x) seem to behave the same, in that you have to first double click on a word before you can use the keyboard to modify the selection. However, this interaction from Safari and Chrome is not ideal, as the user would still have to use the mouse to start the selection.
+
+<A HREF="http://hkitago.com/2009/03/safari-and-caret-browsing/">http://hkitago.com/2009/03/safari-and-caret-browsing/</A>
+<A HREF="http://windows.microsoft.com/en-CA/windows7/select-text-and-move-around-a-webpage-with-your-keyboard">http://windows.microsoft.com/en-CA/windows7/select-text-and-move-around-a-webpage-with-your-keyboard</A>
+
+
+How do we start reading from a that selection?
+====================================
+
+This question was particularly nebulous. We would have to know what was selected, what DOM node that selection was from, and where in that DOM node the selection came from. 
+
+Example 1:
+
+&lt;p&gt; A fool thinks himself to be wise, but a &lt;strong&gt;wise man&lt;/strong&gt; knows himself to be a fool.&lt;/p&gt;
+
+In Example 1, suppose we select &quot;a &lt;strong&gt;wise&quot;. There are at least two potential issues 1) starting in the middle of the DOM node, and 2) crossing DOM nodes.
+
+
+Example 2:
+
+&lt;p&gt; Give every man thy ear, but few thy voice. &lt;p&gt;
+
+In Example 2, suppose we selected &quot;thy&quot;. Since the word &quot;thy&quot; is contained within the text for the node multiple times, how would we know which one was correct?
+
+
+One possible would be to make use of window.getSelection(). This will provide us with a selection object that we can use to get the text selected as well as the node(s) that the selection starts and ends in. We should also be able to determine where in the DOM node the text  selection is, making it possible to distinguish between multiple occurrences of the same text.
+
+<A HREF="https://developer.mozilla.org/en/docs/DOM/Selection">https://developer.mozilla.org/en/docs/DOM/Selection</A>
+<A HREF="http://blogs.msdn.com/b/ie/archive/2010/05/11/dom-range.aspx">http://blogs.msdn.com/b/ie/archive/2010/05/11/dom-range.aspx</A>
+
+There is a question of browser support, particularly for IE 8 and below, but we might be able to find a polyfil to help with that.
+
+<A HREF="http://www.quirksmode.org/dom/range_intro.html">http://www.quirksmode.org/dom/range_intro.html</A>
+<A HREF="http://code.google.com/p/rangy/">http://code.google.com/p/rangy/</A>
+
+
+How do we know when a selection was made?
+====================================
+
+There doesn't seem to be any specific selection events that we could listen to. However we could probably use mouse presses, key presses and touch events to trigger a check of the selection object (see above).
+
+<A HREF="http://stackoverflow.com/questions/2859985/event-on-html-selection">http://stackoverflow.com/questions/2859985/event-on-html-selection</A>
+
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20130419/c2ce5498/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20130419/c2ce5498/attachment.html</A>&gt;
+</PRE>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009018.html">Content Simplification Meeting
+</A></li>
+	<LI>Next message: <A HREF="009020.html">Architectural Issues around Text to Speech
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9019">[ date ]</a>
+              <a href="thread.html#9019">[ thread ]</a>
+              <a href="subject.html#9019">[ subject ]</a>
+              <a href="author.html#9019">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

@@ -1,0 +1,169 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Questions regarding uPortal portlet moveability and precedence
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Questions%20regarding%20uPortal%20portlet%20moveability%20and%20precedence&In-Reply-To=%3C4730D2D3.4020301%40msu.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="000868.html">
+   <LINK REL="Next"  HREF="000867.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Questions regarding uPortal portlet moveability and precedence</H1>
+    <B>Michael S Elledge</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Questions%20regarding%20uPortal%20portlet%20moveability%20and%20precedence&In-Reply-To=%3C4730D2D3.4020301%40msu.edu%3E"
+       TITLE="Questions regarding uPortal portlet moveability and precedence">elledge at msu.edu
+       </A><BR>
+    <I>Tue Nov  6 20:47:15 UTC 2007</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="000868.html">[uportal-dev] Questions regarding uPortal portlet moveability and	precedence
+</A></li>
+        <LI>Next message: <A HREF="000867.html">Early Sakai UCamp Meeting requested
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#873">[ date ]</a>
+              <a href="thread.html#873">[ thread ]</a>
+              <a href="subject.html#873">[ subject ]</a>
+              <a href="author.html#873">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Anastasia--
+
+See my thoughts below. In general, it would seem that the unmovable item 
+would remain stationary, with other items wrapping around it.
+
+I love puzzles...
+
+Mike
+
+Anastasia Cheetham wrote:
+&gt;<i> The Fluid team is working towards implementing the Fluid Reorderer in  
+</I>&gt;<i> uPortal for rearranging portlets. Our discussions have raised some  
+</I>&gt;<i> questions about the meaning and effect of precedence and restrictions  
+</I>&gt;<i> on movement. We have our own guesses as to the answers to some of  
+</I>&gt;<i> these questions, but we'd like some expert verification :-)
+</I>&gt;<i>
+</I>&gt;<i> These questions arise out of a plan to encode the current portlet  
+</I>&gt;<i> layout, and the potential drop targets for moving portlets, in a pair  
+</I>&gt;<i> of JSON objects. This plan is roughly described on the Fluid project  
+</I>&gt;<i> wiki, at
+</I>&gt;<i>
+</I>&gt;<i> 	<A HREF="http://wiki.fluidproject.org/x/FAka">http://wiki.fluidproject.org/x/FAka</A>
+</I>&gt;<i>
+</I>&gt;<i> Our understanding is that there are (at least) three pieces of  
+</I>&gt;<i> information associated with a portlet that are relevant to moving  
+</I>&gt;<i> portlets:
+</I>&gt;<i> 	a) a boolean flag indicating whether or not a portlet is moveable at  
+</I>&gt;<i> all
+</I>&gt;<i> 	b) a precedence - an integer ranging from 1 to 100, 100 being  
+</I>&gt;<i> highest precedence
+</I>&gt;<i> 	c) a boolean flag indicating whether or not a portlet can be removed
+</I>&gt;<i>
+</I>&gt;<i> Given this...
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> Question 1: What, exactly, does it mean that a portlet cannot be  
+</I>&gt;<i> moved (point (a) above)?
+</I>&gt;<i>
+</I>&gt;<i> Considering a mouse-based drag-and-drop scenario for simplicity of  
+</I>&gt;<i> discussion, I understand that it means I cannot click on a non- 
+</I>&gt;<i> moveable portlet and drag it to a new location.
+</I>&gt;<i>
+</I>&gt;<i> However: Suppose, for example, the non-moveable portlet is currently  
+</I>&gt;<i> the second portlet down its column (the first portlet being  
+</I>&gt;<i> moveable). Does it also mean I cannot place another portlet into the  
+</I>&gt;<i> same column anywhere above the non-moveable portlet, because if I did  
+</I>&gt;<i> that would effectively 'move' the non-moveable portlet to become the  
+</I>&gt;<i> third item in its column?
+</I>&gt;<i>   
+</I>Items would move around the non-movable item (item B). If you placed 
+item D above the first portlet (item A) in the column, item A would drop 
+down below item B.
+&gt;<i> Another question regarding non-moveable portlets:
+</I>&gt;<i>
+</I>&gt;<i> Suppose the first portlet at the top of a column is moveable, but the  
+</I>&gt;<i> second portlet below it is not. If I move the top portlet to another  
+</I>&gt;<i> column, does the second portlet, which is not moveable, move up to  
+</I>&gt;<i> become the first portlet, or does it remain where it was, leaving a  
+</I>&gt;<i> gap above it?
+</I>&gt;<i>   
+</I>It would leave a gap above it. Again, the location is steadfast.
+&gt;<i>
+</I>&gt;<i> Question 2: How, exactly, does precedence affect moveability?
+</I>&gt;<i>
+</I>&gt;<i> Consider the following example scenario:
+</I>&gt;<i>    - Portlet P1, the top portlet in column 1, has precedence 70
+</I>&gt;<i>    - Portlet P2, the top portlet in column 2, has precedence 50
+</I>&gt;<i>
+</I>&gt;<i> My understanding is that P2 cannot be placed above P1 in column 1,  
+</I>&gt;<i> since the precedence of P2 is lower than that of P1.
+</I>&gt;<i>   
+</I>True.
+&gt;<i> Can P1 be placed below P2 in column 2? That would result in P2 being  
+</I>&gt;<i> 'above' the higher-precedence P1 - is that allowed, or prohibited?
+</I>&gt;<i>   
+</I>Prohibited. Visually-speaking, it would leap back in place.
+&gt;<i>
+</I>&gt;<i> Question 3: Will the user who is moving portlets about know anything  
+</I>&gt;<i> about the current moveability and precedence settings of the  
+</I>&gt;<i> portlets? If so, how -- for example are they coloured differently?
+</I>&gt;<i>   
+</I>Yes they will. Steadfast items should be differentiated by non-color 
+means, perhaps by a change in shape or outline. Their state should also 
+be made clear to adaptive technology. Precedence settings should also be 
+shown, perhaps by an asterisk for those with precedence. Their location 
+will illustrate the nature (direction) of their precedence.
+&gt;<i> Question 4: What is the default precedence of a portlet, if none is  
+</I>&gt;<i> specified?
+</I>&gt;<i>   
+</I>Default precedence should be &quot;0&quot; for all portlets.
+&gt;<i> Question 5: Can columns have a precedence?
+</I>&gt;<i>   
+</I>No. Precedence should be limited to the object, and, for the sake of 
+simplicity, be limited to a vertical hierarchy.
+&gt;<i> Question 6: What is the implication of having a non-moveable portlet  
+</I>&gt;<i> inside a moveable column?
+</I>&gt;<i>   
+</I>The non-movable portlet remains steadfast within its original column. 
+Attempting to move a non-movable portlet results in an error message.
+&gt;<i> Question 7: What is the implication of having a non-removeable  
+</I>&gt;<i> portlet inside a removeable column?
+</I>&gt;<i>   
+</I>The non-removable portlet remains steadfast within its original column. 
+Attempting to remove a non-removable portlet results in an error message.
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: elledge.vcf
+Type: text/x-vcard
+Size: 313 bytes
+Desc: not available
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20071106/4daa34a8/attachment.vcf">http://fluidproject.org/pipermail/fluid-work/attachments/20071106/4daa34a8/attachment.vcf</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="000868.html">[uportal-dev] Questions regarding uPortal portlet moveability and	precedence
+</A></li>
+	<LI>Next message: <A HREF="000867.html">Early Sakai UCamp Meeting requested
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#873">[ date ]</a>
+              <a href="thread.html#873">[ thread ]</a>
+              <a href="subject.html#873">[ subject ]</a>
+              <a href="author.html#873">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

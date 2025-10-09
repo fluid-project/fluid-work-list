@@ -1,0 +1,123 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Captionator
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Captionator&In-Reply-To=%3C30B76D9B-3910-4686-860C-97ED2CB7D1BA%40ocadu.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008370.html">
+   <LINK REL="Next"  HREF="008372.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Captionator</H1>
+    <B>Cheetham, Anastasia</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Captionator&In-Reply-To=%3C30B76D9B-3910-4686-860C-97ED2CB7D1BA%40ocadu.ca%3E"
+       TITLE="Captionator">acheetham at ocadu.ca
+       </A><BR>
+    <I>Thu Feb 16 21:03:52 UTC 2012</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008370.html">Captionator
+</A></li>
+        <LI>Next message: <A HREF="008372.html">Captionator
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8371">[ date ]</a>
+              <a href="thread.html#8371">[ thread ]</a>
+              <a href="subject.html#8371">[ subject ]</a>
+              <a href="author.html#8371">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>
+On 2012-02-16, at 2:42 AM, Antranig Basman wrote:
+
+&gt;<i> I have a suggestion that both &quot;video&quot; and &quot;captions&quot; structures (except for &quot;currentTrack&quot;, etc.) be moved out of the model area of this component's options to top level, since they are &quot;not ordinarily modifiable&quot; during the lifetime of the component.
+</I>
+This makes a lot of sense to me.
+
+&gt;<i> That change being done I'm happy we can push, but thought we should have a final check for any objections since it is a significant API change to the component
+</I>
+This is a pretty wide-reaching change. Might it be wise to do it under its own JIRA?
+
+&gt;<i> we considered that returning the  captions.sources option to being an array to match video.sources was a sound idea
+</I>
+I think that converting the list of captions into an array makes sense (I've done so in my refactoring of the captions menu code), but I just want to double-check my understanding of how this works: The array of captions doesn't actually &quot;match&quot; the array of videos, right? There isn't any correlation between the list of videos and the list of captions: You could have a single video with several captions, or several video sources, but only one caption. And we'll also have transcripts, audio descriptions, etc. I'm just checking that there's not something I'm missing&#8230;
+
+So assuming I'm understanding correctly, we're proposing that the Video Player accept two new options: an array of video source objects and an array of caption specification. The model will be reduced to mostly what's currently in a &quot;states&quot; object plus some of what was in the captions part of the model.
+
+For example:
+
+    var vp = fluid.videoPlayer(&quot;.videoPlayer&quot;, {
+        videos: [{
+            src: &quot;ReorganizeFuture.mp4&quot;,
+            type: &quot;video/mp4&quot;
+        },
+        {
+            src: &quot;ReorganizeFuture.webm&quot;,
+            type: &quot;video/webm&quot;
+    
+        }],
+        captions: [{
+            src: &quot;ReorganizeFuture.en.vtt&quot;,
+            type: &quot;text/vtt&quot;,
+            srclang: &quot;en&quot;,
+            label: &quot;English Subtitles&quot;,
+            kind: &quot;subtitles&quot;
+        },
+        {
+            src: &quot;ReorganizeFuture.fr.vtt&quot;,
+            type: &quot;text/vtt&quot;,
+            srclang: &quot;fr&quot;,
+            label: &quot;French Subtitles&quot;,
+            kind: &quot;subtitles&quot;
+        }],
+        model: {
+            currentTrack: 0  // 0-based index into captions array
+            fullscreen: true,
+            volume: 60
+        },
+        controls: &quot;custom&quot;,
+        etc...
+    });
+
+Does this look like what people are thinking?
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">acheetham at ocadu.ca</A>           Inclusive Design Institute
+                                        OCAD University
+
+</PRE>
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008370.html">Captionator
+</A></li>
+	<LI>Next message: <A HREF="008372.html">Captionator
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8371">[ date ]</a>
+              <a href="thread.html#8371">[ thread ]</a>
+              <a href="subject.html#8371">[ subject ]</a>
+              <a href="author.html#8371">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

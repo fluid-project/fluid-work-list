@@ -1,0 +1,111 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Time warp and the question of flipping the graph
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Time%20warp%20and%20the%20question%20of%20flipping%20the%20graph&In-Reply-To=%3CF9E68C6E-4D18-4F80-88AE-983D743B8601%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007955.html">
+   <LINK REL="Next"  HREF="007954.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Time warp and the question of flipping the graph</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Time%20warp%20and%20the%20question%20of%20flipping%20the%20graph&In-Reply-To=%3CF9E68C6E-4D18-4F80-88AE-983D743B8601%40gmail.com%3E"
+       TITLE="Time warp and the question of flipping the graph">obara.justin at gmail.com
+       </A><BR>
+    <I>Fri May 20 13:46:14 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007955.html">Time warp and the question of flipping the graph
+</A></li>
+        <LI>Next message: <A HREF="007954.html">Fixing bugs
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7956">[ date ]</a>
+              <a href="thread.html#7956">[ thread ]</a>
+              <a href="subject.html#7956">[ subject ]</a>
+              <a href="author.html#7956">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Colin,
+
+Yes this solution is a bit heavy handed. I think it's most dangerous if other people have already updated from upstream. 
+
+&gt;<i> The fix is really brute force--we're basically invalidating our shared definition of the master branch is and replacing it with an individual one, forcing everyone to update all their branches to match. 
+</I>
+In regards to the above comment, I'm not sure this is actually as big an issue as it may seem. Basically, I believe a replacement actually happens, pretty much, every time we push up to the project repos master; which is why the graph ever flips. We actually rarely, if ever, merge into the project repos master, we always replace it with one of ours. This theory may seem weird, but I'll try to explain.
+
+So the first thing to remember is that our copy of the master branch, our local master, is not the same branch as the remote one. They are two separate branches on two separate repos, they just happen to contain the same changes. When we push up to the project repo, it is likely that we are not doing a merge, but rather a fast forward. 
+
+I think I'm finally understanding the process of a fast forward, and what it actually does. If you attempt to merge Branch A into Branch B and Branch A already contains all of the changes that are in Branch B, a fast forward will occur. What a fast forward will do is to replace Branch B with Branch A. 
+
+I'll represent this in some pseudo code.
+
+if ( all change in branchB are in BranchA) {
+	branchB = BranchA;
+}
+
+So you can see that we are commonly replacing the master repo with one of our own.
+
+All that being said, I don't think we need to worry about this most of the time. The graph flipping caused by the commit last Friday was much more serious because it stretched back so far, and it contained some unusual commit logs and etc. I think for minor flips here and there we needn't worry about. The code is always there at any rate. The history does become harder to navigate though, but for small flips I think it shouldn't be too much of an issue.
+
+Thanks
+Justin
+
+
+On 2011-05-19, at 5:10 PM, Colin Clark wrote:
+
+&gt;<i> Hi everyone,
+</I>&gt;<i> 
+</I>&gt;<i> This afternoon, I forgot to include the --no-ff flag when merging Mike's FLUID-4243 branch into the project repo. This caused the graph to &quot;flip.&quot; Justin kindly walked me through the steps to fix it, which involved deleting the master branch in the project repo and replacing it with a version that had been reset to the point immediately prior to my merge.
+</I>&gt;<i> 
+</I>&gt;<i> The result, however, was an unbelievably massive commit message to fluid-commits documenting every change to Infusion since its inception in 2007. If you're feeling nostalgic, have a look. If not, avoid it. It caused my email client to thrash for a good 30 seconds.
+</I>&gt;<i> 
+</I>&gt;<i> The more I think about this, the more the fix seems wrong. It's an easy mistake to make--virtually any time you forget the &quot;no fast forwards&quot; flag, you'll cause the graph to flip. The fix is really brute force--we're basically invalidating our shared definition of the master branch is and replacing it with an individual one, forcing everyone to update all their branches to match. It takes time, and it's a really high cost thing.
+</I>&gt;<i> 
+</I>&gt;<i> Are we sure we want to keep doing a fix like this when people flip the graph, or the graph flip something we can live with from time to time?
+</I>&gt;<i> 
+</I>&gt;<i> Colin
+</I>&gt;<i> 
+</I>&gt;<i> ---
+</I>&gt;<i> Colin Clark
+</I>&gt;<i> Technical Lead, Fluid Project
+</I>&gt;<i> <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+</I>&gt;<i> 
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007955.html">Time warp and the question of flipping the graph
+</A></li>
+	<LI>Next message: <A HREF="007954.html">Fixing bugs
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7956">[ date ]</a>
+              <a href="thread.html#7956">[ thread ]</a>
+              <a href="subject.html#7956">[ subject ]</a>
+              <a href="author.html#7956">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

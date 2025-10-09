@@ -1,0 +1,83 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Review of fix to eventFirer.removeListener()
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Review%20of%20fix%20to%20eventFirer.removeListener%28%29&In-Reply-To=%3C1F3F4C4D-69D2-4D53-8032-6929A726F564%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="006912.html">
+   <LINK REL="Next"  HREF="006914.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Review of fix to eventFirer.removeListener()</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Review%20of%20fix%20to%20eventFirer.removeListener%28%29&In-Reply-To=%3C1F3F4C4D-69D2-4D53-8032-6929A726F564%40gmail.com%3E"
+       TITLE="Review of fix to eventFirer.removeListener()">colinbdclark at gmail.com
+       </A><BR>
+    <I>Wed Jun 16 21:12:04 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="006912.html">Review of fix to eventFirer.removeListener()
+</A></li>
+        <LI>Next message: <A HREF="006914.html">Fwd: [Members] Exciting News From Disney
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6913">[ date ]</a>
+              <a href="thread.html#6913">[ thread ]</a>
+              <a href="subject.html#6913">[ subject ]</a>
+              <a href="author.html#6913">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>I noticed this issue when I looked at the patch as well. The extra type check is just going to slow us down. 
+
+My first instinct is to remove the type checks in the else case altogether and go for a duckier solution. The key thing we're interested in here is the presence of the special $$guid property which identifies the listener to the event system. If it's there, remove the listener. If it's not, don't.
+
+Colin
+
+On 2010-06-16, at 4:38 PM, Anastasia Cheetham wrote:
+
+&gt;<i> Laurel, I've just had a look at the patch you attached to
+</I>&gt;<i>    <A HREF="http://issues.fluidproject.org/browse/FLUID-3672">http://issues.fluidproject.org/browse/FLUID-3672</A>
+</I>&gt;<i> 
+</I>&gt;<i> Your test is nice and simple, and clearly illustrates that removeListener() does not actually remove listeners.
+</I>&gt;<i> 
+</I>&gt;<i> I'm wondering about the fix: The problem is that removeListener() is only trying to remove listeners of type &quot;object&quot; instead of type &quot;function.&quot; Your patch changes the condition to look for *both* &quot;object&quot; and &quot;function.&quot; I'm not sure whether or not a listener of type &quot;object&quot; would even be reasonable, but my understanding of the event system is not quite as thorough as it could be.
+</I>&gt;<i> 
+</I>&gt;<i> I'm wondering if anyone else has a moment to look at the patch, and comment on whether my suspicion (that removeListener() need only look for &quot;function&quot;, and not &quot;object) is correct or not?
+</I>
+---
+Colin Clark
+Technical Lead, Fluid Project
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="006912.html">Review of fix to eventFirer.removeListener()
+</A></li>
+	<LI>Next message: <A HREF="006914.html">Fwd: [Members] Exciting News From Disney
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6913">[ date ]</a>
+              <a href="thread.html#6913">[ thread ]</a>
+              <a href="subject.html#6913">[ subject ]</a>
+              <a href="author.html#6913">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

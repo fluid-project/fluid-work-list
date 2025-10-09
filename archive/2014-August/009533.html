@@ -1,0 +1,224 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Need to pick an accessible drop-down...
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Need%20to%20pick%20an%20accessible%20drop-down...&In-Reply-To=%3CCAEsWMvQOdw6KDtbh5zvmecO%3Dpe2X0-X_7he-_t8DJCXLpAeTwg%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009532.html">
+   <LINK REL="Next"  HREF="009534.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Need to pick an accessible drop-down...</H1>
+    <B>Steve Lee</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Need%20to%20pick%20an%20accessible%20drop-down...&In-Reply-To=%3CCAEsWMvQOdw6KDtbh5zvmecO%3Dpe2X0-X_7he-_t8DJCXLpAeTwg%40mail.gmail.com%3E"
+       TITLE="Need to pick an accessible drop-down...">steve at opendirective.com
+       </A><BR>
+    <I>Fri Aug 15 04:15:51 EDT 2014</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009532.html">Need to pick an accessible drop-down...
+</A></li>
+        <LI>Next message: <A HREF="009534.html">Need to pick an accessible drop-down...
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9533">[ date ]</a>
+              <a href="thread.html#9533">[ thread ]</a>
+              <a href="subject.html#9533">[ subject ]</a>
+              <a href="author.html#9533">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Thanks Colin, thats does help and highlights yet another facet of the
+accessibility problem.
+
+I do think the point you raise about the problems of being able to
+adapt Web UIs on the fly using Web tooling is going to be important.
+Especially for cognitive accessibility (coga11y). Thanks for raising
+the potential issue with web components encapsulation here. I'd be
+interested in hearing more about other patterns such as facade that
+you use that might help mitigate.
+
+It's interesting to note that browsers effectively use web components
+internally for standard HTML controls. I'm largely guessing but I
+expect &lt;input type=&quot;date&quot;&gt; renders the picker element behind shadow
+DOM. You have to accept this and don't fret about having no deep
+access as the control is defined in the standard and the accessibility
+has been careful designed in. Except coga11y or adaptation have not
+really been thought about that much yet. We may see new requirements
+arising to get inside the boxes to allow changes - eg add symbols.
+
+As things stand the standard HTML controls have fixed semantics that
+act as contracts for external AT that use the a11y APIs and also
+provide a black box in the DOM. Providing a11y semantic extension
+mechanisms for web components could help make web components
+accessible to AT, both external and HTML, but I agree won't help with
+adaptation of internal details.
+
+One idea might be to provide a standard mechanism to &quot;open the box&quot; in
+order to make changes to the UX that do not effect the semantics seen
+in the APIs or DOM. You'd then separate the using code (the html app)
+from the adaptation code (preferences control) as we do already. That
+is more restricted than having full access to the internals so might
+not cover all adaptation use cases and might not even be realistic -
+but sometime restrictions are good.
+
+to be discussed.....  :)
+
+Steve Lee
+OpenDirective <A HREF="http://opendirective.com">http://opendirective.com</A>
+
+
+On 14 August 2014 20:41, <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">colinbdclark at gmail.com</A> &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">colinbdclark at gmail.com</A>&gt; wrote:
+&gt;<i> To put a bit more of a pragmatic spin on Antranig's rather abstract or
+</I>&gt;<i> ideological response, it might help to consider a concrete example:
+</I>&gt;<i>
+</I>&gt;<i> Imagine you're writing a browser-based assistive technology. Something that,
+</I>&gt;<i> for example, restructures a page to make it easier to read, or makes it
+</I>&gt;<i> simpler. Or perhaps even a screenreader, where it needs to see and
+</I>&gt;<i> understand all the widgets, sections, and controls on a page.
+</I>&gt;<i>
+</I>&gt;<i> With Web Components, as they exist today, the rich semantics of a component
+</I>&gt;<i> are hidden away--encapsulated as you say, Steve. The browser itself has
+</I>&gt;<i> access to the &quot;shadow DOM&quot; used by the component, but other components and
+</I>&gt;<i> scripts in the page don't. The shadow DOM is completely inaccessible to
+</I>&gt;<i> JavaScript code outside the component. So while a desktop AT is able to
+</I>&gt;<i> break through the encapsulation of a Web Component's markup using the
+</I>&gt;<i> &quot;composed tree&quot; that is exposed by the browser to the platform assistive
+</I>&gt;<i> technology API, web-based tools can't.
+</I>&gt;<i>
+</I>&gt;<i> I think there is a really strong future for assistive technology and user
+</I>&gt;<i> interface adaption implemented entirely using Web technologies--HTML, CSS,
+</I>&gt;<i> and JavaScript. But if all the components that a web-based AT needs to
+</I>&gt;<i> represent or adapt are invisible to it, this whole possibility is
+</I>&gt;<i> foreclosed.
+</I>&gt;<i>
+</I>&gt;<i> One of the primary advantages to HTML and the DOM is that it provides a
+</I>&gt;<i> clear, standard, and open way for scripts to be able to traverse and
+</I>&gt;<i> understand the semantics of a page. That's why, at least in Infusion, we
+</I>&gt;<i> really encourage the use open, transparent markup and JSON configuration for
+</I>&gt;<i> all the presentational, behavioural, and compositional aspects of a web
+</I>&gt;<i> application--so that an assistive technology, built using web technologies,
+</I>&gt;<i> can fully understand how the application works and can adapt it according to
+</I>&gt;<i> the user's needs and preferences.
+</I>&gt;<i>
+</I>&gt;<i> Unfortunately, at least as they're implemented today, Web Components seem to
+</I>&gt;<i> work against that vision.
+</I>&gt;<i>
+</I>&gt;<i> The good news is that I don't think transparency and lack of
+</I>&gt;<i> hiding/encapsulation has to involve &quot;exposing all the guts&quot; of a component.
+</I>&gt;<i> There are plenty of great ways to provide a user-friendly facade for a
+</I>&gt;<i> component without hiding and encapsulating everything in such a way that it
+</I>&gt;<i> can't later be adapted.
+</I>&gt;<i>
+</I>&gt;<i> Colin
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> On Thu, Aug 14, 2014 at 3:26 PM, Steve Lee &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">steve at opendirective.com</A>&gt; wrote:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Ah, a slightly different angle. One I heard about at ICCHP when you where
+</I>&gt;&gt;<i> mentioned.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Would be good to discuss when we next meet.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> My stance, for now, is encapsulation is useful if carefully applied. Grey
+</I>&gt;&gt;<i> or white boxes rather than black. If I use a tool I'm happy to learn how to
+</I>&gt;&gt;<i> use it without all its guts exposed to confuse me. Unless I want to adapt
+</I>&gt;&gt;<i> it, then I dig in and learn the glorious details within.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Steve
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Autocomplete may have messed with my text
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> On 14 Aug 2014 20:11, &quot;Antranig Basman&quot; &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">antranig.basman at colorado.edu</A>&gt;
+</I>&gt;&gt;<i> wrote:
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> There's modularisation, and there's balkanisation. Web components fight
+</I>&gt;&gt;&gt;<i> against the spirit and also the practice of the free and open web, by making
+</I>&gt;&gt;&gt;<i> it impossible to influence or even access the markup and UI material
+</I>&gt;&gt;&gt;<i> operated by another component. &quot;black boxes&quot; are exactly what we don't want.
+</I>&gt;&gt;&gt;<i> The aim of Infusion, for example, is to make even more parts of an
+</I>&gt;&gt;&gt;<i> implementation open for inspection and modification than were previously
+</I>&gt;&gt;&gt;<i> available - by taking material that used to be locked up in JS
+</I>&gt;&gt;&gt;<i> implementation files and exposing it publically as JSON configuration. Web
+</I>&gt;&gt;&gt;<i> Components take us decisively in the wrong direction, by taking what used to
+</I>&gt;&gt;&gt;<i> be exposed in a public DOM with public behaviour and locking it away.
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> These issues take a while to talk around and to establish - since this
+</I>&gt;&gt;&gt;<i> terrain isn't easy or obvious. A lot of what is &quot;established wisdom&quot; in
+</I>&gt;&gt;&gt;<i> Computer Science - re, for example, modularisation, insulation,
+</I>&gt;&gt;&gt;<i> encapsulation, and abstraction, has grown up over the years as a
+</I>&gt;&gt;&gt;<i> self-reinforcing network of ideas - and may not well-founded. Such
+</I>&gt;&gt;&gt;<i> &quot;insulation-based thinking&quot; is certainly inappropriate and unhelpful for a
+</I>&gt;&gt;&gt;<i> community whose aim is to promote the development and use of accessible
+</I>&gt;&gt;&gt;<i> interfaces. As well as working in the open (open source), we need to promote
+</I>&gt;&gt;&gt;<i> the creation of open artifacts. Open artifacts are ones where the intention
+</I>&gt;&gt;&gt;<i> of the user can reach down right to the ground level in every area of the
+</I>&gt;&gt;&gt;<i> implementation - with no &quot;black boxes&quot;.
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Cheers,
+</I>&gt;&gt;&gt;<i> Antranig
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> On 14/08/2014 19:53, Steve Lee wrote:
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> Hmm, I disagree. Web components are simply an architectural
+</I>&gt;&gt;&gt;&gt;<i> modularisation technique. At least with custom elements, and largely
+</I>&gt;&gt;&gt;&gt;<i> shadow DOM etc.
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> You get all the advantages of ease of use of your new tags as a black
+</I>&gt;&gt;&gt;&gt;<i> box (just like standard elements) but all code is part of your project.
+</I>&gt;&gt;&gt;&gt;<i> If you use existing web components you just pick open source ones with
+</I>&gt;&gt;&gt;&gt;<i> healthy community. Same as any thing else you will depend on.
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> Or am I missing your point?
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> I used XBL, a precursor W3C standard, in Maavis and found the approach
+</I>&gt;&gt;&gt;&gt;<i> added much to what is otherwise architecturally easy in JS.
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> Steve
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> _______________________________________________________
+</I>&gt;&gt;&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> _______________________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>&gt;<i>
+</I></PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009532.html">Need to pick an accessible drop-down...
+</A></li>
+	<LI>Next message: <A HREF="009534.html">Need to pick an accessible drop-down...
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9533">[ date ]</a>
+              <a href="thread.html#9533">[ thread ]</a>
+              <a href="subject.html#9533">[ subject ]</a>
+              <a href="author.html#9533">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

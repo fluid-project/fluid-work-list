@@ -1,0 +1,222 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> First try at ARIA role and state markup -- looking for advice
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20First%20try%20at%20ARIA%20role%20and%20state%20markup%20--%20looking%20for%20advice&In-Reply-To=%3COFC93E4447.4FCA762B-ON862572F7.0077691A-862572F7.0078A0AC%40us.ibm.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="000197.html">
+   <LINK REL="Next"  HREF="000208.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>First try at ARIA role and state markup -- looking for advice</H1>
+    <B>Richard Schwerdtfeger</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20First%20try%20at%20ARIA%20role%20and%20state%20markup%20--%20looking%20for%20advice&In-Reply-To=%3COFC93E4447.4FCA762B-ON862572F7.0077691A-862572F7.0078A0AC%40us.ibm.com%3E"
+       TITLE="First try at ARIA role and state markup -- looking for advice">schwer at us.ibm.com
+       </A><BR>
+    <I>Mon Jun 11 21:57:38 UTC 2007</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="000197.html">First try at ARIA role and state markup -- looking for advice
+</A></li>
+        <LI>Next message: <A HREF="000208.html">First try at ARIA role and state markup -- looking for advice
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#202">[ date ]</a>
+              <a href="thread.html#202">[ thread ]</a>
+              <a href="subject.html#202">[ subject ]</a>
+              <a href="author.html#202">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>
+Hi Joseph,
+
+At my first look ...
+
+1. The grid does not have to have a readonly attribute on or off. You will
+want to set that on the individual girdcells as these are what will receive
+focus and these are for which the AT will want to speak &quot;readonly.&quot;
+2.  Activedescendent is not supported yet in IE. but you could use tabindex
+to manage your focus on the cells.
+3. You don't need to put a namespace on role for FF.  ... could have
+role=&quot;wairole:gridcell&quot;
+4. This solution works for xhtml. If you want an html solution go to
+<A HREF="http://www.w3.org/WAI/PF/adaptable/HTML4/embedding-20060318.html">http://www.w3.org/WAI/PF/adaptable/HTML4/embedding-20060318.html</A>
+
+If you want to see a working grid that works in FF:
+<A HREF="http://www.mozilla.org/access/dhtml/spreadsheet">http://www.mozilla.org/access/dhtml/spreadsheet</A>
+
+Cheers,
+
+Rich
+
+
+
+
+Rich Schwerdtfeger
+Distinguished Engineer, SWG Accessibility Architect/Strategist
+Chair, IBM Accessibility Architecture Review  Board
+blog: <A HREF="http://www.ibm.com/developerworks/blogs/page/schwer">http://www.ibm.com/developerworks/blogs/page/schwer</A>
+
+
+                                                                           
+             Joseph                                                        
+             Scheuhammer                                                   
+             &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">clown at utoronto.c</A>                                          To 
+             a&gt;                        Richard                             
+                                       Schwerdtfeger/Austin/<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">IBM at IBMUS</A>      
+             06/08/2007 03:22                                           cc 
+             PM                        <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>         
+                                                                   Subject 
+                                       First try at ARIA role and state    
+             Please respond to         markup -- looking for advice        
+             <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidp</A>                                             
+                roject.org                                                 
+                                                                           
+                                                                           
+                                                                           
+                                                                           
+
+
+
+
+Hi Rich,
+
+We have made our first attempt at adding ARIA markup to the lightbox
+component.  We are looking for advice as to whether this is accurate,
+and/or needs more attributes.
+
+The header:
+--- ------
+&lt;!--
+    Notes on the following name spaces.
+    1.  For ARIA roles:
+xmlns:xhtml10=&quot;<A HREF="http://www.w3.org/1999/xhtml">http://www.w3.org/1999/xhtml</A>&quot;
+         xmlns:wairole=&quot;
+<A HREF="http://www.w3.org/2005/01/wai-rdf/GUIRoleTaxonomy#">http://www.w3.org/2005/01/wai-rdf/GUIRoleTaxonomy#</A>&quot;
+     
+         See
+section &quot;2.4.1 Applying roles in XHTML&quot;, specifically
+         the paragraph
+about XHTML1.0.  The DOCTYPE above declares
+         this document as &quot;XHTML
+1.0 Transitional&quot;):
+<A HREF="http://www.w3.org/TR/2007/WD-aria-role-20070601/#applying_roles">http://www.w3.org/TR/2007/WD-aria-role-20070601/#applying_roles</A>
+   
+    2.
+For ARIA states:
+            xmlns:aaa=&quot;<A HREF="http://www.w3.org/2005/07/aaa">http://www.w3.org/2005/07/aaa</A>&quot;
+See section &quot;3.1 Document Conformance&quot;, specifically the section
+2.2:
+            <A HREF="http://www.w3.org/TR/2007/WD-aria-state-20070601/#docconf">http://www.w3.org/TR/2007/WD-aria-state-20070601/#docconf</A>
+--&gt;
+
+&lt;html    xmlns:xhtml10=&quot;<A HREF="http://www.w3.org/1999/xhtml">http://www.w3.org/1999/xhtml</A>&quot;
+        xmlns:wairole=&quot;<A HREF="http://www.w3.org/2005/01/wai-rdf/GUIRoleTaxonomy#">http://www.w3.org/2005/01/wai-rdf/GUIRoleTaxonomy#</A>&quot;
+        xmlns:aaa=&quot;<A HREF="http://www.w3.org/2005/07/aaa">http://www.w3.org/2005/07/aaa</A>&quot;&gt;
+  &lt;head&gt;
+...
+
+Application role:
+----------- ----
+
+    &lt;!-- The application role is a div that surrounds the thumbnail grid
+--&gt;
+    &lt;div xhtml10:role=&quot;wairole:application&quot; id=&quot;lightbox-parent&quot;&gt;
+
+The Thumbnails:
+--- ----------
+
+    &lt;!--
+        Declare the thumbnails as an ARIA grid, that is
+single-selectable, writeable, and, when
+        first loaded, has the first
+thumbnail focussed.
+    --&gt;
+    &lt;div tabIndex=&quot;2&quot; id=&quot;gallery:::gallery-thumbs:::&quot;
+        xhtml10:role=&quot;wairole:grid&quot;
+        aaa:multiselectable=&quot;false&quot;
+        aaa:readonly=&quot;false&quot;
+        aaa:activedescendent=&quot;fluid.thumbFirst&quot;
+        aaa:disabled=&quot;false&quot;&gt;
+
+An Example Thumbnail:
+-- ------- ---------
+
+        &lt;div class=&quot;float image-container-default&quot; id=&quot;fluid.thumbFirst&quot;
+            xhtml10:role=&quot;wairole:gridcell&quot;
+            aaa:selected=&quot;true&quot;
+            aaa:readonly=&quot;false&quot;
+            aaa:disabled=&quot;false&quot;
+            aaa:grab=&quot;supported&quot;&gt;
+                &lt;div class=&quot;image-inner-container&quot;&gt;
+                    &lt;a href=&quot;images/Dragonfruit.jpg&quot;&gt;
+                        &lt;img src=&quot;images/Dragonfruit.jpg&quot; border=&quot;0&quot;
+alt=&quot;Dragonfruit&quot;/&gt;
+                    &lt;/a&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;caption image-title&quot;&gt;
+                    &lt;a href=&quot;images/Dragonfruit.jpg&quot;&quot;&gt;Dragonfruit&lt;/a&gt;
+                &lt;/div&gt;
+        &lt;/div&gt;
+
+--
+;;;;joseph
+
+'Was it a car or a cat I saw?'
+  - &quot;Bob&quot;, W. A. Yankovic -
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20070611/968d2093/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20070611/968d2093/attachment.html</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: graycol.gif
+Type: image/gif
+Size: 105 bytes
+Desc: not available
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20070611/968d2093/attachment.gif">http://fluidproject.org/pipermail/fluid-work/attachments/20070611/968d2093/attachment.gif</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: pic26539.gif
+Type: image/gif
+Size: 1255 bytes
+Desc: not available
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20070611/968d2093/attachment-0001.gif">http://fluidproject.org/pipermail/fluid-work/attachments/20070611/968d2093/attachment-0001.gif</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: ecblank.gif
+Type: image/gif
+Size: 45 bytes
+Desc: not available
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20070611/968d2093/attachment-0002.gif">http://fluidproject.org/pipermail/fluid-work/attachments/20070611/968d2093/attachment-0002.gif</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="000197.html">First try at ARIA role and state markup -- looking for advice
+</A></li>
+	<LI>Next message: <A HREF="000208.html">First try at ARIA role and state markup -- looking for advice
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#202">[ date ]</a>
+              <a href="thread.html#202">[ thread ]</a>
+              <a href="subject.html#202">[ subject ]</a>
+              <a href="author.html#202">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

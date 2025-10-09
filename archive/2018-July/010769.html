@@ -1,0 +1,223 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> [Architecture] Headless mode coming for Chrome...
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20%5BArchitecture%5D%20Headless%20mode%20coming%20for%20Chrome...&In-Reply-To=%3CYTOPR01MB005807CA6B417D453C745AF7A6420%40YTOPR01MB0058.CANPRD01.PROD.OUTLOOK.COM%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010768.html">
+   <LINK REL="Next"  HREF="010770.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>[Architecture] Headless mode coming for Chrome...</H1>
+    <B>Tirloni, Giovanni</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20%5BArchitecture%5D%20Headless%20mode%20coming%20for%20Chrome...&In-Reply-To=%3CYTOPR01MB005807CA6B417D453C745AF7A6420%40YTOPR01MB0058.CANPRD01.PROD.OUTLOOK.COM%3E"
+       TITLE="[Architecture] Headless mode coming for Chrome...">gtirloni at ocadu.ca
+       </A><BR>
+    <I>Tue Jul  3 16:03:08 UTC 2018</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010768.html">[Architecture] Headless mode coming for Chrome...
+</A></li>
+        <LI>Next message: <A HREF="010770.html">Community Meeting ( July 4 ): BIG IDeA and Our Doors Are Open
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10769">[ date ]</a>
+              <a href="thread.html#10769">[ thread ]</a>
+              <a href="subject.html#10769">[ subject ]</a>
+              <a href="author.html#10769">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Justin,
+
+   Using vagrant and full browsers locally will be easier to troubleshoot and test small changes in a dev environment.
+
+   Tony also raised a good point that, in order to test Windows browsers, we can't use Docker (because it runs on Linux without a desktop environment). I sometimes forget we're working with frontend components and need to test different environments :|
+
+   Thinking more about this, the workflow I've proposed in the PR is actually mainly for backend components that will be deployed to Linux servers. It does seem like a good replacement for the *current* CI pipeline but it would hinder our ability to expand the test cases to other OSes.
+
+   It's a complicated set of requirements to satisfy in a single way though:
+
+   * Dev environment that's flexible for iterative programming
+   * Tests that run locally and on the cloud, while minimizing run time and resource comsumption
+   * Local environments that are as close as possible to production, to minimize surprises
+   * UX is easy for end users but is powerful for more elaborated tests on the servers (complex scenarios that would be difficult to run on a laptop)
+
+   All of this is easier with satisfy for backend microservices but that's not our reality. I think a hybrid approach might be doable for microservices (i.e. dev environment is Vagrant-based but tests run inside Docker containers... while on the CI servers they only run inside Docker containers without the virtualization layer). The improvement in test run time is probably not worth the complexity, considering the number of builds per week that we have.
+
+   I'm working with Tony on testing out other tools and scenarios and will have more to share in the following weeks but would love to hear more about what people think in the meantime.
+
+Cheers,
+Giovanni
+
+On 07/03/2018 10:33 AM, Justin Obara wrote:
+&gt;<i> Hi Gio,
+</I>&gt;<i> 
+</I>&gt;<i> Would we still use vagrant and full browsers when running testem locally? Or would we switch that to the same setup as CI as well?
+</I>&gt;<i> 
+</I>&gt;<i> Thanks
+</I>&gt;<i> Justin
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> On June 29, 2018 at 6:17:50 PM, Tirloni, Giovanni (<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">gtirloni at ocadu.ca</A> &lt;mailto:<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">gtirloni at ocadu.ca</A>&gt;) wrote:
+</I>&gt;<i> 
+</I>&gt;&gt;<i> Closed that PR as it was getting too polluted with all the different things I was trying.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Here's a new and simplified PR: <A HREF="https://github.com/fluid-project/infusion/pull/910">https://github.com/fluid-project/infusion/pull/910</A>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Thanks!
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> On 06/18/2018 02:09 PM, Tirloni, Giovanni wrote:
+</I>&gt;&gt;<i> &gt; Hello, 
+</I>&gt;&gt;<i> &gt; 
+</I>&gt;&gt;<i> &gt; I'm proposing we switch infusion's CI tests to use containers and headless browsers:
+</I>&gt;&gt;<i> &gt; 
+</I>&gt;&gt;<i> &gt; <A HREF="https://github.com/fluid-project/infusion/pull/909">https://github.com/fluid-project/infusion/pull/909</A>
+</I>&gt;&gt;<i> &gt; 
+</I>&gt;&gt;<i> &gt; I'd like to thank Tony for his work on enabling headless browsers in gpii-testem. It made everything easier while working on this.
+</I>&gt;&gt;<i> &gt; 
+</I>&gt;&gt;<i> &gt; All feedback is welcome! 
+</I>&gt;&gt;<i> &gt; 
+</I>&gt;&gt;<i> &gt; Cheers, 
+</I>&gt;&gt;<i> &gt; Giovanni 
+</I>&gt;&gt;<i> &gt; 
+</I>&gt;&gt;<i> &gt; On 05/30/2018 10:44 AM, Tirloni, Giovanni wrote: 
+</I>&gt;&gt;<i> &gt;&gt; With Firefox 60 and Chrome 66, all tests pass in headless mode for fluid-project/infusion.
+</I>&gt;&gt;<i> &gt;&gt; 
+</I>&gt;&gt;<i> &gt;&gt; 
+</I>&gt;&gt;<i> &gt;&gt; 
+</I>&gt;&gt;<i> &gt;&gt; gpii-testem$ git diff src/js/testem-component.js 
+</I>&gt;&gt;<i> &gt;&gt; 
+</I>&gt;&gt;<i> &gt;&gt; diff --git a/src/js/testem-component.js b/src/js/testem-component.js 
+</I>&gt;&gt;<i> &gt;&gt; index 60b0968..416836c 100644 
+</I>&gt;&gt;<i> &gt;&gt; --- a/src/js/testem-component.js 
+</I>&gt;&gt;<i> &gt;&gt; +++ b/src/js/testem-component.js 
+</I>&gt;&gt;<i> &gt;&gt; @@ -429,10 +429,9 @@ fluid.defaults(&quot;gpii.testem.base&quot;, { 
+</I>&gt;&gt;<i> &gt;&gt; ] 
+</I>&gt;&gt;<i> &gt;&gt; }, 
+</I>&gt;&gt;<i> &gt;&gt; &quot;headlessBrowserArgs&quot;: { 
+</I>&gt;&gt;<i> &gt;&gt; - // TODO: enable once a new enough version of Firefox is available in CI. 
+</I>&gt;&gt;<i> &gt;&gt; - // &quot;Firefox&quot;: [ 
+</I>&gt;&gt;<i> &gt;&gt; - // &quot;--headless&quot; 
+</I>&gt;&gt;<i> &gt;&gt; - // ], 
+</I>&gt;&gt;<i> &gt;&gt; + &quot;Firefox&quot;: [ 
+</I>&gt;&gt;<i> &gt;&gt; + &quot;--headless&quot; 
+</I>&gt;&gt;<i> &gt;&gt; + ], 
+</I>&gt;&gt;<i> &gt;&gt; // See this ticket for details on the minimum options required to get &quot;headless&quot; Chrome working: <A HREF="https://github.com/testem/testem/issues/1106#issuecomment-298841383">https://github.com/testem/testem/issues/1106#issuecomment-298841383</A>
+</I>&gt;&gt;<i> &gt;&gt; &quot;Chrome&quot;: [ 
+</I>&gt;&gt;<i> &gt;&gt; &quot;--disable-gpu&quot;, 
+</I>&gt;&gt;<i> &gt;&gt; 
+</I>&gt;&gt;<i> &gt;&gt; 
+</I>&gt;&gt;<i> &gt;&gt; 
+</I>&gt;&gt;<i> &gt;&gt; If this is all there's to it, we can start migrating CI to headless if people are confident in the new headless features in Chrome/Firefox.
+</I>&gt;&gt;<i> &gt;&gt; 
+</I>&gt;&gt;<i> &gt;&gt; 
+</I>&gt;&gt;<i> &gt;&gt; On 06/06/2017 11:01 AM, Tirloni, Giovanni wrote: 
+</I>&gt;&gt;<i> &gt;&gt;&gt; On 07/11/2016 05:56 AM, Tony Atkins wrote: 
+</I>&gt;&gt;<i> &gt;&gt;&gt;&gt; To continue our ongoing discussions around browser testing, I wanted to point out the upcoming release of a &quot;headless&quot; mode for Chromium.
+</I>&gt;&gt;<i> &gt;&gt;&gt;&gt; <A HREF="https://bugs.chromium.org/p/chromium/issues/detail?id=546953">https://bugs.chromium.org/p/chromium/issues/detail?id=546953</A>
+</I>&gt;&gt;<i> &gt;&gt;&gt; 
+</I>&gt;&gt;<i> &gt;&gt;&gt; Hello, 
+</I>&gt;&gt;<i> &gt;&gt;&gt; 
+</I>&gt;&gt;<i> &gt;&gt;&gt; I tested Chrome 59 and Firefox 55 Nightly in headless mode [0][1]. Everything worked fine with Chrome (all tests pass).
+</I>&gt;&gt;<i> &gt;&gt;&gt; 
+</I>&gt;&gt;<i> &gt;&gt;&gt; Firefox is not quite there yet (multiple failures in Infusion and OAuth2 fail in GPII/universal).
+</I>&gt;&gt;<i> &gt;&gt;&gt; 
+</I>&gt;&gt;<i> &gt;&gt;&gt; This should greatly simplify our CI setup, once it's ready (no need for Xorg/Xfvb, the browser could be in a container image).
+</I>&gt;&gt;<i> &gt;&gt;&gt; 
+</I>&gt;&gt;<i> &gt;&gt;&gt; 
+</I>&gt;&gt;<i> &gt;&gt;&gt; 0 - <A HREF="https://bugzilla.mozilla.org/show_bug.cgi?id=1338004">https://bugzilla.mozilla.org/show_bug.cgi?id=1338004</A>
+</I>&gt;&gt;<i> &gt;&gt;&gt; 1 - <A HREF="https://www.mozilla.org/en-US/firefox/channel/desktop/">https://www.mozilla.org/en-US/firefox/channel/desktop/</A>
+</I>&gt;&gt;<i> &gt;&gt;&gt; 
+</I>&gt;&gt;<i> &gt;&gt;&gt; Regards, 
+</I>&gt;&gt;<i> &gt;&gt;&gt; Giovanni 
+</I>&gt;&gt;<i> &gt;&gt;&gt; 
+</I>&gt;&gt;<i> &gt;&gt;&gt; 
+</I>&gt;&gt;<i> &gt;&gt;&gt; 
+</I>&gt;&gt;<i> &gt;&gt;&gt; #GPII/universal/tests/web/testem_qi.json: 
+</I>&gt;&gt;<i> &gt;&gt;&gt; 
+</I>&gt;&gt;<i> &gt;&gt;&gt; { 
+</I>&gt;&gt;<i> &gt;&gt;&gt; &quot;test_page&quot;: &quot;tests/web/html/all-tests.html&quot;, 
+</I>&gt;&gt;<i> &gt;&gt;&gt; &quot;reporter&quot;: &quot;tap&quot;, 
+</I>&gt;&gt;<i> &gt;&gt;&gt; &quot;report_file&quot;: &quot;report.tap&quot;, 
+</I>&gt;&gt;<i> &gt;&gt;&gt; &quot;browser_args&quot;: { 
+</I>&gt;&gt;<i> &gt;&gt;&gt; &quot;Chrome&quot;: [ &quot;--headless&quot;, &quot;--disable-gpu&quot;, &quot;--remote-debugging-port=9222&quot; ] 
+</I>&gt;&gt;<i> &gt;&gt;&gt; }, 
+</I>&gt;&gt;<i> &gt;&gt;&gt; &quot;launchers&quot;: { 
+</I>&gt;&gt;<i> &gt;&gt;&gt; &quot;Firefox Nightly&quot;: { 
+</I>&gt;&gt;<i> &gt;&gt;&gt; &quot;command&quot;: &quot;/home/gtirloni/Downloads/firefox-nightly/firefox/firefox --headless &lt;url&gt;&quot;,
+</I>&gt;&gt;<i> &gt;&gt;&gt; &quot;protocol&quot;: &quot;browser&quot; 
+</I>&gt;&gt;<i> &gt;&gt;&gt; } 
+</I>&gt;&gt;<i> &gt;&gt;&gt; } 
+</I>&gt;&gt;<i> &gt;&gt;&gt; 
+</I>&gt;&gt;<i> &gt;&gt;&gt; } 
+</I>&gt;&gt;<i> &gt;&gt;&gt; 
+</I>&gt;&gt;<i> &gt;&gt;&gt; # fluid-project/infusion/tests/testem.json 
+</I>&gt;&gt;<i> &gt;&gt;&gt; 
+</I>&gt;&gt;<i> &gt;&gt;&gt; { 
+</I>&gt;&gt;<i> &gt;&gt;&gt; &quot;test_page&quot;: &quot;tests/all-tests.html&quot;, 
+</I>&gt;&gt;<i> &gt;&gt;&gt; &quot;timeout&quot;: 300, 
+</I>&gt;&gt;<i> &gt;&gt;&gt; &quot;reporter&quot;: &quot;tap&quot;, 
+</I>&gt;&gt;<i> &gt;&gt;&gt; &quot;report_file&quot;: &quot;report.tap&quot;, 
+</I>&gt;&gt;<i> &gt;&gt;&gt; &quot;browser_args&quot;: { 
+</I>&gt;&gt;<i> &gt;&gt;&gt; &quot;Chrome&quot;: [ &quot;--headless&quot;, &quot;--disable-gpu&quot;, &quot;--remote-debugging-port=9222&quot; ] 
+</I>&gt;&gt;<i> &gt;&gt;&gt; }, 
+</I>&gt;&gt;<i> &gt;&gt;&gt; &quot;launchers&quot;: { 
+</I>&gt;&gt;<i> &gt;&gt;&gt; &quot;Node Module Basic Packaging Tests&quot;: { 
+</I>&gt;&gt;<i> &gt;&gt;&gt; &quot;command&quot;: &quot;node tests/node-tests/basic-node-tests.js --tap&quot;, 
+</I>&gt;&gt;<i> &gt;&gt;&gt; &quot;protocol&quot;: &quot;tap&quot; 
+</I>&gt;&gt;<i> &gt;&gt;&gt; }, 
+</I>&gt;&gt;<i> &gt;&gt;&gt; &quot;Firefox Nightly&quot;: { 
+</I>&gt;&gt;<i> &gt;&gt;&gt; &quot;command&quot;: &quot;/home/gtirloni/Downloads/firefox-nightly/firefox/firefox --headless &lt;url&gt;&quot;,
+</I>&gt;&gt;<i> &gt;&gt;&gt; &quot;protocol&quot;: &quot;browser&quot; 
+</I>&gt;&gt;<i> &gt;&gt;&gt; } 
+</I>&gt;&gt;<i> &gt;&gt;&gt; } 
+</I>&gt;&gt;<i> &gt;&gt;&gt; } 
+</I>&gt;&gt;<i> &gt;&gt;&gt; 
+</I>&gt;&gt;<i> &gt;&gt;&gt; 
+</I>&gt;&gt;<i> &gt;&gt;&gt; 
+</I>&gt;&gt;<i> &gt;&gt; _______________________________________________________ 
+</I>&gt;&gt;<i> &gt;&gt; fluid-work mailing list - <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A> &lt;mailto:<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&gt;
+</I>&gt;&gt;<i> &gt;&gt; To unsubscribe, change settings or access archives, 
+</I>&gt;&gt;<i> &gt;&gt; see <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;&gt;<i> &gt;&gt; 
+</I>&gt;&gt;<i> &gt; _______________________________________________________ 
+</I>&gt;&gt;<i> &gt; fluid-work mailing list - <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A> &lt;mailto:<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&gt;
+</I>&gt;&gt;<i> &gt; To unsubscribe, change settings or access archives, 
+</I>&gt;&gt;<i> &gt; see <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;&gt;<i> &gt; 
+</I>&gt;&gt;<i> _______________________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list - <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A> &lt;mailto:<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&gt;
+</I>&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;<i> see <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I></PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010768.html">[Architecture] Headless mode coming for Chrome...
+</A></li>
+	<LI>Next message: <A HREF="010770.html">Community Meeting ( July 4 ): BIG IDeA and Our Doors Are Open
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10769">[ date ]</a>
+              <a href="thread.html#10769">[ thread ]</a>
+              <a href="subject.html#10769">[ subject ]</a>
+              <a href="author.html#10769">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

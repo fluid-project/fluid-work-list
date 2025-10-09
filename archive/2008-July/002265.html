@@ -1,0 +1,157 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Modal dialogs
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Modal%20dialogs&In-Reply-To=%3CC7A88D2A-D260-450F-926D-CDA9E6FFE1D1%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002266.html">
+   <LINK REL="Next"  HREF="002327.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Modal dialogs</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Modal%20dialogs&In-Reply-To=%3CC7A88D2A-D260-450F-926D-CDA9E6FFE1D1%40utoronto.ca%3E"
+       TITLE="Modal dialogs">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Wed Jul 16 22:32:22 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002266.html">Uploader bugs against sample code
+</A></li>
+        <LI>Next message: <A HREF="002327.html">Modal dialogs
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2265">[ date ]</a>
+              <a href="thread.html#2265">[ thread ]</a>
+              <a href="subject.html#2265">[ subject ]</a>
+              <a href="author.html#2265">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Jim,
+
+Apologies for responding to this thread so late. It got lost in the  
+whirlwind of conference travel and preparation.
+
+Fluid is using the Dialog widget from jQuery UI 1.5 for our Uploader  
+component.  It seems to work pretty well for us, and it has some nice  
+features. You can try out a working demo here:
+
+<A HREF="http://ui.jquery.com/functional_demos/#ui.dialog">http://ui.jquery.com/functional_demos/#ui.dialog</A>
+
+At the moment, we're working on adding keyboard navigation and ARIA  
+support to Uploader for the Infusion 0.4 release. As part of this  
+work, we're going to make the jQuery UI Dialog accessible, too. If all  
+goes well, I hope these improvements will be included in an upcoming  
+release of jQuery.
+
+As for your specific issues, I don't know how it would work within an  
+iFrame, but I suspect this is a common problem.
+
+Noah had mentioned problems with some dialog where they weren't truly  
+modal, allowing users to navigate via keyboard outside the document.  
+The jQuery UI Dialog does seem to correctly swallow both mouse and  
+keyboard events outside of the dialog, so it functions in a truly  
+modal way.
+
+Hope this helps,
+
+Colin
+
+On 22-Jun-08, at 4:18 PM, Jim Eng wrote:
+
+&gt;<i> In the authoring environment for Sakaibrary's Subject Research Guide  
+</I>&gt;<i> tool, there are a few places where we need a modal dialog. We have  
+</I>&gt;<i> been using the jquery.simplemodal.js plug-in for that (<A HREF="http://www.ericmmartin.com/projects/simplemodal/">http://www.ericmmartin.com/projects/simplemodal/</A> 
+</I>&gt;<i> ).  It works pretty well but there are some open issues.  In another  
+</I>&gt;<i> project, Noah Botimer is using the SimpleModal plug-in and has  
+</I>&gt;<i> outlined some changes he made to fix some of the issues we're  
+</I>&gt;<i> having.  I haven't had a chance to look at Noah's work yet.
+</I>&gt;<i>
+</I>&gt;<i> I am writing to inquire whether anyone else is working on similar  
+</I>&gt;<i> issues in sakai or implementing modal dialogs in other ways.  My  
+</I>&gt;<i> hope is that we can agree on a standard approach to modal dialogs  
+</I>&gt;<i> across sakai that will not have the problems we've encountered.
+</I>&gt;<i>
+</I>&gt;<i> Here's a brief description of the issues we are having:  When  
+</I>&gt;<i> launched, SimpleModal covers our current document with a grey  
+</I>&gt;<i> overlay (in a div) and shows the modal dialog in the center of that  
+</I>&gt;<i> overlay.  There are two problems with the way we have implemented  
+</I>&gt;<i> that using the SimpleModal plug-in.  First, our document is in an  
+</I>&gt;<i> iframe, so only that part of the UI is greyed-out.  Ideally the  
+</I>&gt;<i> entire sakai UI would be covered to make the dialog more fully modal  
+</I>&gt;<i> (i.e. the user would need to dismiss the modal dialog before  
+</I>&gt;<i> initiating some action within sakai but outside the modal dialog).   
+</I>&gt;<i> Also, the modal dialog is centered in the overlay, which may extend  
+</I>&gt;<i> well beyond the visible portion of the document in the browser  
+</I>&gt;<i> window.  The user may need to scroll up or down to see the modal  
+</I>&gt;<i> dialog. I think it's likely that this is a problem in our  
+</I>&gt;<i> configuration of the plug-in, but I haven't yet seen a way to fix  
+</I>&gt;<i> that (still need to look at Noah's work to see whether this is  
+</I>&gt;<i> addressed there).  Our most immediate need is to fix the positioning  
+</I>&gt;<i> of the modal dialog so the user doesn't need to scroll to find it.
+</I>&gt;<i>
+</I>&gt;<i> My major question is whether anybody else is working with  
+</I>&gt;<i> SimpleModal or other methods of implementing modal dialogs in  
+</I>&gt;<i> sakai.  Is there already a preferred way to do this in sakai?  If  
+</I>&gt;<i> not, does anybody have suggestions about how we should decide on a  
+</I>&gt;<i> preferred way to do this?
+</I>&gt;<i>
+</I>&gt;<i> Thanks.
+</I>&gt;<i>
+</I>&gt;<i> Jim
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> ----------------------
+</I>&gt;<i> This automatic notification message was sent by Sakai Collab (<A HREF="https://collab.sakaiproject.org/portal">https://collab.sakaiproject.org/portal</A> 
+</I>&gt;<i> ) from the DG: Development (a.k.a. sakai-dev) site.
+</I>&gt;<i> You can modify how you receive notifications at My Workspace &gt;  
+</I>&gt;<i> Preferences.
+</I>&gt;<i>
+</I>
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002266.html">Uploader bugs against sample code
+</A></li>
+	<LI>Next message: <A HREF="002327.html">Modal dialogs
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2265">[ date ]</a>
+              <a href="thread.html#2265">[ thread ]</a>
+              <a href="subject.html#2265">[ subject ]</a>
+              <a href="author.html#2265">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

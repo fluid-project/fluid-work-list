@@ -1,0 +1,165 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> [Architecture] GitHub - Restricting third-party application access
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.inclusivedesign.ca?Subject=Re:%20Re%3A%20%5BArchitecture%5D%20GitHub%20-%20Restricting%20third-party%20application%20access&In-Reply-To=%3CCAJGhMz1F%2BBxgKtUZhdA2HJHxHGybWHqWMx1TigXpByiJueka6w%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010469.html">
+   <LINK REL="Next"  HREF="010471.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>[Architecture] GitHub - Restricting third-party application access</H1>
+    <B>Javier Hernandez</B> 
+    <A HREF="mailto:fluid-work%40lists.inclusivedesign.ca?Subject=Re:%20Re%3A%20%5BArchitecture%5D%20GitHub%20-%20Restricting%20third-party%20application%20access&In-Reply-To=%3CCAJGhMz1F%2BBxgKtUZhdA2HJHxHGybWHqWMx1TigXpByiJueka6w%40mail.gmail.com%3E"
+       TITLE="[Architecture] GitHub - Restricting third-party application access">javi at raisingthefloor.org
+       </A><BR>
+    <I>Mon Sep 11 15:38:44 UTC 2017</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010469.html">[Architecture] GitHub - Restricting third-party application access
+</A></li>
+        <LI>Next message: <A HREF="010471.html">[Architecture] GitHub - Restricting third-party application access
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10470">[ date ]</a>
+              <a href="thread.html#10470">[ thread ]</a>
+              <a href="subject.html#10470">[ subject ]</a>
+              <a href="author.html#10470">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hey there,
+
+by following Gio's recommendation, I've just enabled the &quot;Third-party
+application access&quot; restrictions in the GPII organization.
+
+As a heads up, this change has immediately blocked all unapproved
+applications and *disabled SSH keys created before February 2014*.
+
+This means that if your SSH key was added before February 2014, you have to
+approve that key in order to restore git access to the GPII organization.
+You will notice this when trying to push to any repository from the GPII
+organization, you will see a message like this:
+
+*ERROR: Sorry, but @GPII has blocked access to SSH keys created by some
+third-party applications. Your key was created before GitHub tracked keys
+created by applications, so we need your help.*
+
+*If you personally created this key, you can approve it at:*
+
+*  <A HREF="https://github.com/settings/ssh/audit/xxxxxxx/policy">https://github.com/settings/ssh/audit/xxxxxxx/policy</A>
+&lt;<A HREF="https://github.com/settings/ssh/audit/xxxxxxx/policy">https://github.com/settings/ssh/audit/xxxxxxx/policy</A>&gt;*
+
+*Otherwise, please upload a new key:*
+
+*  <A HREF="https://github.com/settings/keys">https://github.com/settings/keys</A> &lt;<A HREF="https://github.com/settings/keys">https://github.com/settings/keys</A>&gt;*
+
+*Fingerprint: xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx*
+
+*[EPOLICYKEYAGE]*
+
+*fatal: Could not read from remote repository.*
+
+*Please make sure you have the correct access rights*
+*and the repository exists.*
+
+I assume that this applies to fluid-project as well. Fixing this is as
+simple as browsing to *<A HREF="https://github.com/settings/ssh/audit/xxxxxxx/policy">https://github.com/settings/ssh/audit/xxxxxxx/policy</A>
+&lt;<A HREF="https://github.com/settings/ssh/audit/xxxxxxx/policy">https://github.com/settings/ssh/audit/xxxxxxx/policy</A>&gt; *and approve your
+key as suggested in the error message.
+
+Let us know if you find any other abnormal behavior that can be caused by
+this change.
+
+Best regards,
+Javi
+
+On Mon, Sep 11, 2017 at 4:21 PM, Justin Obara &lt;<A HREF="https://lists.inclusivedesign.ca/mailman/listinfo/fluid-work">obara.justin at gmail.com</A>&gt;
+wrote:
+
+&gt;<i> Hi Gio,
+</I>&gt;<i>
+</I>&gt;<i> I&#8217;ve updated fluid-project per your request. fluid-lab seems to already
+</I>&gt;<i> have restrictions enabled, probably because it was created recently.
+</I>&gt;<i>
+</I>&gt;<i> ( See discussion in fluid-work IRC channel, <A HREF="https://botbot.me/">https://botbot.me/</A>
+</I>&gt;<i> freenode/fluid-work/2017-09-11/?msg=90950577&amp;page=1 ).
+</I>&gt;<i>
+</I>&gt;<i> Thanks
+</I>&gt;<i> Justin
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> On September 8, 2017 at 10:15:17 AM, Tirloni, Giovanni (<A HREF="https://lists.inclusivedesign.ca/mailman/listinfo/fluid-work">gtirloni at ocadu.ca</A>)
+</I>&gt;<i> wrote:
+</I>&gt;<i>
+</I>&gt;<i> Hello,
+</I>&gt;<i>
+</I>&gt;<i> Whenever I try to use some application that is integrated with GitHub, it
+</I>&gt;<i> asks for authorization to use my account.
+</I>&gt;<i>
+</I>&gt;<i> However, not only it's granted access to my account, it's also granted
+</I>&gt;<i> access to all organizations I belong to.
+</I>&gt;<i>
+</I>&gt;<i> This is a bit scary because, if I'm testing some unknown app, I don't want
+</I>&gt;<i> it with full admin or write access to GPII or the fluid-project
+</I>&gt;<i> organizations.
+</I>&gt;<i>
+</I>&gt;<i> The way to ensure our most important organizations aren't automatically
+</I>&gt;<i> authorized is to enable &quot;Third-party application access&quot; restrictions on
+</I>&gt;<i> them. Once this is enabled, users have to be explicit and request access to
+</I>&gt;<i> that organization separately.
+</I>&gt;<i>
+</I>&gt;<i> * To enable this, go to the organization &gt; Settings &gt; Third-party access &gt;
+</I>&gt;<i> Enable restrictions
+</I>&gt;<i>
+</I>&gt;<i> I'd like to suggest we enable this. It'll make things safer for our main
+</I>&gt;<i> project and let users experiment with 3rd-party apps without worrying too
+</I>&gt;<i> much.
+</I>&gt;<i>
+</I>&gt;<i> Regards,
+</I>&gt;<i> Giovanni
+</I>&gt;<i> _______________________________________________
+</I>&gt;<i> Architecture mailing list
+</I>&gt;<i> <A HREF="https://lists.inclusivedesign.ca/mailman/listinfo/fluid-work">Architecture at lists.inclusivedesign.ca</A>
+</I>&gt;<i> <A HREF="https://lists.inclusivedesign.ca/mailman/listinfo/architecture">https://lists.inclusivedesign.ca/mailman/listinfo/architecture</A>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="https://lists.inclusivedesign.ca/mailman/listinfo/fluid-work">fluid-work at lists.inclusivedesign.ca</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="https://lists.inclusivedesign.ca/mailman/listinfo/fluid-work">https://lists.inclusivedesign.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.inclusivedesign.ca/pipermail/fluid-work/attachments/20170911/fbd50653/attachment.html">http://lists.inclusivedesign.ca/pipermail/fluid-work/attachments/20170911/fbd50653/attachment.html</A>&gt;
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010469.html">[Architecture] GitHub - Restricting third-party application access
+</A></li>
+	<LI>Next message: <A HREF="010471.html">[Architecture] GitHub - Restricting third-party application access
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10470">[ date ]</a>
+              <a href="thread.html#10470">[ thread ]</a>
+              <a href="subject.html#10470">[ subject ]</a>
+              <a href="author.html#10470">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="https://lists.inclusivedesign.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

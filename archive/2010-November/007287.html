@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Non-public public functions: Conventions for identifying?
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Non-public%20public%20functions%3A%20Conventions%20for%20identifying%3F&In-Reply-To=%3CD5BF713E-8FCA-4AA9-B1EB-AF6775C5412B%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007285.html">
+   <LINK REL="Next"  HREF="007293.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Non-public public functions: Conventions for identifying?</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Non-public%20public%20functions%3A%20Conventions%20for%20identifying%3F&In-Reply-To=%3CD5BF713E-8FCA-4AA9-B1EB-AF6775C5412B%40gmail.com%3E"
+       TITLE="Non-public public functions: Conventions for identifying?">colinbdclark at gmail.com
+       </A><BR>
+    <I>Mon Nov  8 23:35:12 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007285.html">Non-public public functions: Conventions for identifying?
+</A></li>
+        <LI>Next message: <A HREF="007293.html">Non-public public functions: Conventions for identifying?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7287">[ date ]</a>
+              <a href="thread.html#7287">[ thread ]</a>
+              <a href="subject.html#7287">[ subject ]</a>
+              <a href="author.html#7287">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hey Antranig,
+
+Wow, quite an essay! I think that you actually summarize your point quite well with this snippet:
+
+On 2010-11-08, at 5:28 PM, Antranig Basman wrote:
+
+&gt;<i> i) Fluid has a known and acknowledged audience of &quot;expert and/or desperate users&quot; who would prefer to knowingly make the choice of trading functionality for stability in the case they need to deliver new user features in a hurry - that is, their development cycles are significantly faster than Fluid can make a framework release.
+</I>&gt;<i> ii) Hiding functions in private scopes creates the risk of cut'n'paste code or even wholesale development of new approaches that can't be easily contributed back to the framework in future.
+</I>&gt;<i> iii) Writing core functions as public &quot;utilities&quot; forces us to think more clearly about their contract and also constrains their range of side-effects which improves the quality of the codebase in any case.
+</I>
+
+So, we're taking a different approach in Infusion, where we ensure that everything useful that we create is also available for our users to adapt and extend. This actually speaks to another issue touched on by Eli earlier in the thread--exposing functionality for testing. In reality, we've found that if a function needs to be made public in order to be unit tested, it's usually a sign that our users may also need that functionality in order to be able to fully customize or adapt the component. Our instinct to make something private is usually a sign of poor factoring, rather than a need to legitimately encapsulate it.
+
+This approach puts a burden on us to think deeply about the contract and API of all our public functions, and means we have to do a better job of communicating which functions are in progress or subject to change in future versions.
+
+I think we already have a tool for how to handle this sort of thing: our component status levels. In particular, the &quot;Sneak Peek&quot; status gives users an opportunity to work with new features early, yet clearly identifies APIs that are likely to change in the future. Perhaps we want to augment this by labelling certain functions as sneak peek and not providing detailed documentation for them at all. I'd suggest that developers can simply label such functions in the source code like this: 
+
+/** 
+ * This function has a status of sneak peek and is subject to change. As a result, it is currently undocumented. 
+ */
+
+A comment like this should provide both our users and &quot;the poor documentation sod,&quot; as Anastasia hilariously put it, with enough information to use bleeding-edge APIs wisely.
+
+This brings us to Michelle's point: we need to compile a list of all the functions in Infusion 1.3 that are &quot;sneak peek,&quot; as well as an accompanying list of all functions that we'd prefer to leave undocumented. Antranig, since you raised this issue originally, can you start us off by compiling a list of the functions you're aware of that are currently in this category?
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007285.html">Non-public public functions: Conventions for identifying?
+</A></li>
+	<LI>Next message: <A HREF="007293.html">Non-public public functions: Conventions for identifying?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7287">[ date ]</a>
+              <a href="thread.html#7287">[ thread ]</a>
+              <a href="subject.html#7287">[ subject ]</a>
+              <a href="author.html#7287">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

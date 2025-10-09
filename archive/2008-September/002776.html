@@ -1,0 +1,102 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> RASCAL Web Component
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20RASCAL%20Web%20Component&In-Reply-To=%3C3E7A694D-73FA-4524-98D3-2DB8106B2BC3%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002775.html">
+   <LINK REL="Next"  HREF="002779.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>RASCAL Web Component</H1>
+    <B>David Makalsky</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20RASCAL%20Web%20Component&In-Reply-To=%3C3E7A694D-73FA-4524-98D3-2DB8106B2BC3%40gmail.com%3E"
+       TITLE="RASCAL Web Component">dmakalsky at gmail.com
+       </A><BR>
+    <I>Mon Sep 22 14:44:45 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002775.html">More Fluid.js changes...
+</A></li>
+        <LI>Next message: <A HREF="002779.html">Wiki Cleanup
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2776">[ date ]</a>
+              <a href="thread.html#2776">[ thread ]</a>
+              <a href="subject.html#2776">[ subject ]</a>
+              <a href="author.html#2776">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi,
+
+Currently RASCAL sends a sequence of screenshots and an audio wav file  
+to the server as a zip via ftp.  I wrote a simple BASH script that  
+runs every few minutes as a cron job to look for new zip files and  
+convert them via mencoder to a playable AVI file.
+
+I was wondering if someone can take a look at it, and help me convert  
+this to an rc-level service, so that the RASCAL server component can  
+be installed as a runlevel linux service (in /etc/init.d).
+
+Any thoughts or assistance are appreciated.
+
+Regards,
+
+David Makalsky
+
+Begin Script:
+
+#!/bin/sh
+RASCAL_DIR='/home/dmakalsky/www/rascaldir'
+####################################
+cd $RASCAL_DIR
+for i in `ls *.zip`
+do
+sessionid=`echo $i | cut -f1 -d'.'`
+zipfile=&quot;$sessionid&quot;.zip
+silentmovie=&quot;$sessionid&quot;.silent.avi
+soundmovie=&quot;$sessionid&quot;.avi
+mkdir $sessionid
+mv $zipfile $sessionid
+unzip -j  &quot;$sessionid&quot;/&quot;$zipfile&quot; -d $sessionid
+cd $sessionid
+mencoder &quot;<A HREF="mf://*.jpg">mf://*.jpg</A>&quot; -mf fps=4 -o $silentmovie -ovc lavc -lavcopts  
+vcodec=msmpeg4v2:vbitrate=800
+mencoder $silentmovie -o $soundmovie -ovc copy -oac pcm  -audiofile  
+output.wav
+mv $soundmovie ..
+cd ..
+rm -fr $sessionid
+done
+
+End Script
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002775.html">More Fluid.js changes...
+</A></li>
+	<LI>Next message: <A HREF="002779.html">Wiki Cleanup
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2776">[ date ]</a>
+              <a href="thread.html#2776">[ thread ]</a>
+              <a href="subject.html#2776">[ subject ]</a>
+              <a href="author.html#2776">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

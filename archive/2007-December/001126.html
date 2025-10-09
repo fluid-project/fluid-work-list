@@ -1,0 +1,139 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Getting the tabindex value with JavaScript on elements without a	tabindex attribute
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Getting%20the%20tabindex%20value%20with%20JavaScript%20on%20elements%20without%20a%0A%09tabindex%20attribute&In-Reply-To=%3C4762FBCD.8080107%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="001128.html">
+   <LINK REL="Next"  HREF="001129.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Getting the tabindex value with JavaScript on elements without a	tabindex attribute</H1>
+    <B>Simon Bates</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Getting%20the%20tabindex%20value%20with%20JavaScript%20on%20elements%20without%20a%0A%09tabindex%20attribute&In-Reply-To=%3C4762FBCD.8080107%40utoronto.ca%3E"
+       TITLE="Getting the tabindex value with JavaScript on elements without a	tabindex attribute">simon.bates at utoronto.ca
+       </A><BR>
+    <I>Fri Dec 14 21:55:25 UTC 2007</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="001128.html">[Fwd: Wheeling in SL video (text transcript)]
+</A></li>
+        <LI>Next message: <A HREF="001129.html">Getting the tabindex value with JavaScript on elements without a	tabindex attribute
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#1126">[ date ]</a>
+              <a href="thread.html#1126">[ thread ]</a>
+              <a href="subject.html#1126">[ subject ]</a>
+              <a href="author.html#1126">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>I have been writing a function for Dojo's DHTML accessibility support 
+that determines if an element is tab-navigable. The function will use 
+the extended tabindex usage defined by the current ARIA and HTML5 
+drafts. That is, tabindex on all elements, and tabindex=&quot;-1&quot; for removal 
+from tab order. I have discovered that there is some variation across 
+browsers in the value that one gets when retrieving the tabindex value 
+on an element without a tabindex attribute. This note summaries what I 
+have seen.
+
+I have looked at two elements: div and input. I am using div as an 
+example of an element that did not have a tabindex attribute in HTML4 
+and input as an example of one that did. I document here two mechanisms 
+for retrieving the tabindex: getAttribute(), and the tabIndex property. 
+Please see below for a link to my test file and a link to the full results.
+
+Firefox 2.0.0.11 Windows XP
+and Minefield nightly 3.0b3pre 2007121405 Windows XP
+
+div with no tabindex:
+	elem.getAttribute(&quot;tabindex&quot;) = null
+	elem.tabIndex = -1
+
+input with no tabindex:
+	elem.getAttribute(&quot;tabindex&quot;) = null
+	elem.tabIndex = 0
+
+Internet Explorer 7.0.5730.11 Windows XP
+and Internet Explorer 6 Windows XP
+
+div with no tabindex:
+	elem.getAttribute(&quot;tabindex&quot;) = 0
+	elem.getAttribute(&quot;tabindex&quot;, 2) = 32768
+	elem.tabIndex = 0
+
+input with no tabindex:
+	elem.getAttribute(&quot;tabindex&quot;) = 0
+	elem.getAttribute(&quot;tabindex&quot;, 2) = 32768
+	elem.tabIndex = 0
+
+On IE it is not possible to determine whether a div has no tabindex or 
+tabindex=&quot;0&quot; using elem.getAttribute(&quot;tabindex&quot;) or elem.tabIndex 
+because a default value of 0 is returned. Microsoft provides an 
+extension to getAttribute() that can be used to determine if the 
+tabindex is unset. If a second parameter of value &quot;2&quot; is passed to 
+getAttribute(), a value of 32768 is returned whenever tabindex is not 
+set. See Microsoft's documentation on getAttribute:
+
+<A HREF="http://msdn2.microsoft.com/en-us/library/ms536429.aspx">http://msdn2.microsoft.com/en-us/library/ms536429.aspx</A>
+
+I have been unable to find documentation on the value of 32768 as used 
+for tabIndex but it is outside of the range of 0 to 32767 specified by 
+HTML 4:
+
+<A HREF="http://www.w3.org/TR/html401/interact/forms.html#adef-tabindex">http://www.w3.org/TR/html401/interact/forms.html#adef-tabindex</A>
+
+Safari 3.0.4 Mac
+
+div with no tabindex:
+	elem.getAttribute(&quot;tabindex&quot;) = null
+	elem.tabIndex = undefined
+
+input with no tabindex:
+	elem.getAttribute(&quot;tabindex&quot;) = null
+	elem.tabIndex = 0
+
+Test file used to gather results:
+
+<A HREF="http://trac.bitstructures.com/browser/collected/trunk/html-test-cases/getting-tabindex.html?format=raw">http://trac.bitstructures.com/browser/collected/trunk/html-test-cases/getting-tabindex.html?format=raw</A>
+
+Collected test results:
+
+<A HREF="http://trac.bitstructures.com/browser/collected/trunk/html-test-cases/getting-tabindex-results.html?format=raw">http://trac.bitstructures.com/browser/collected/trunk/html-test-cases/getting-tabindex-results.html?format=raw</A>
+
+Please let me know if you see any shortcomings in the test file or results.
+
+Simon Bates
+Adaptive Technology Resource Centre
+University of Toronto
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="001128.html">[Fwd: Wheeling in SL video (text transcript)]
+</A></li>
+	<LI>Next message: <A HREF="001129.html">Getting the tabindex value with JavaScript on elements without a	tabindex attribute
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#1126">[ date ]</a>
+              <a href="thread.html#1126">[ thread ]</a>
+              <a href="subject.html#1126">[ subject ]</a>
+              <a href="author.html#1126">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

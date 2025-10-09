@@ -1,0 +1,101 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> UIO Architecture
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20UIO%20Architecture&In-Reply-To=%3C07B55DFA38042A45A959326BE00FD25F03A86E47%40ocadmail-maildb.ocad.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008712.html">
+   <LINK REL="Next"  HREF="008710.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>UIO Architecture</H1>
+    <B>Zenevich, Yura</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20UIO%20Architecture&In-Reply-To=%3C07B55DFA38042A45A959326BE00FD25F03A86E47%40ocadmail-maildb.ocad.ca%3E"
+       TITLE="UIO Architecture">yzenevich at ocadu.ca
+       </A><BR>
+    <I>Fri Jan 11 15:55:02 EST 2013</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008712.html">Thinking about debugging, visualising,	authoring trees - next Wednesday's community meeting and FLUID-4884
+</A></li>
+        <LI>Next message: <A HREF="008710.html">Notes from last Cloud4All meeting
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8709">[ date ]</a>
+              <a href="thread.html#8709">[ thread ]</a>
+              <a href="subject.html#8709">[ subject ]</a>
+              <a href="author.html#8709">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi everyone,
+
+Today we continued talking about the challenges that we need to address during the upcoming
+architecture work for UI Options component. Antranig provided an excellent summary of what
+our action items should be. So here it is:
+
+1) Store problem: Store.js depends on the exact concrete panels that are in UIO and cannot
+have new default values for new options contributed in.
+
+2) Options distribution problem: Pointy configuration is required for all new panels (e.g. video
+panel) and &quot;new&quot; panels can not be first class in the same way as existing ones (cannot have
+their options promoted to top level in the options structure)
+
+3) A BUG: The component behaves incorrectly with a change in defaults. ONLY the changes
+users make to default options should be saved in the store - in the following sequence:
+	a) User changes option a
+	b) Default changes for option b
+	c) Next time user loads the component, they get the old default for option b even though
+	they never requested it
+
+4) In general, we need a &quot;UIOptions builder&quot; that can fabricate a UIO which shows any
+particular set of options/panels in a model-driven way - this should not require new code for
+each configuration
+
+5) Increased understanding of SCHEMA - when new options appear of previously familiar
+types, we shouldn't have to do extra work in order to figure out how to render the UI for them -
+this will also feed into generation of &quot;guards&quot; (in the ChangeApplier sense) performing
+model-directed validation to ensure that out-of-range values are not stored. The
+&quot;linearRangeGuard&quot; currently living in the VideoPlayer integration is an example of this
+
+Some of these points look like they can be investigated independently ((3) and (5)), yet it
+seems like the rest of them are still a little too high level and should serve as a sort of umbrella
+tasks. In order for us to come up with concrete sizeable chunks to start working on we still
+need to take a closer look at the current architecture and see/document in JIRA what needs
+to be done to address them (in particular (2) and (4)).
+
+Regards,
+
+Yura
+</PRE>
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008712.html">Thinking about debugging, visualising,	authoring trees - next Wednesday's community meeting and FLUID-4884
+</A></li>
+	<LI>Next message: <A HREF="008710.html">Notes from last Cloud4All meeting
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8709">[ date ]</a>
+              <a href="thread.html#8709">[ thread ]</a>
+              <a href="subject.html#8709">[ subject ]</a>
+              <a href="author.html#8709">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

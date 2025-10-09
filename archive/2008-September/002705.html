@@ -1,0 +1,186 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> jQuery pattern for DOM building (from strings)?
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20jQuery%20pattern%20for%20DOM%20building%20%28from%20strings%29%3F&In-Reply-To=%3CA22662BE-8132-42A1-BABC-E38D670B23BA%40umich.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002679.html">
+   <LINK REL="Next"  HREF="002706.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>jQuery pattern for DOM building (from strings)?</H1>
+    <B>Noah Botimer</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20jQuery%20pattern%20for%20DOM%20building%20%28from%20strings%29%3F&In-Reply-To=%3CA22662BE-8132-42A1-BABC-E38D670B23BA%40umich.edu%3E"
+       TITLE="jQuery pattern for DOM building (from strings)?">botimer at umich.edu
+       </A><BR>
+    <I>Thu Sep 11 17:32:31 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002679.html">jQuery pattern for DOM building (from strings)?
+</A></li>
+        <LI>Next message: <A HREF="002706.html">jQuery pattern for DOM building (from strings)?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2705">[ date ]</a>
+              <a href="thread.html#2705">[ thread ]</a>
+              <a href="subject.html#2705">[ subject ]</a>
+              <a href="author.html#2705">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Eli,
+
+Thanks for the thoughts.  I don't have much preference between  
+thing.find('...') vs. $('...', thing).  Is there a reason to prefer one?
+
+Also, I generally try to build the strings then jam it all in, but I  
+was trying to accommodate something special here.  I guess the  
+question is:  When I'm assembling various chunks that have their own  
+encapsulated markup and handlers I don't know about, which is preferred?
+
+  1. Returning DOM with the handlers/tweaks already in place, or
+  2. Returning strings and some generic find specs/callbacks to be  
+attached after the big assembly, or
+  3. Forgetting modular construction and doing a big conditionally  
+built string, then a big conditional hookup
+
+To be specific here, I'm working in Sakai and am building a dialog.   
+There are some common elements, but some role-based stuff.  I was  
+trying to avoid lots of long, repetitive/overlapping conditions, a la  
+classical ASP/PHP/JSP.
+
+I'm also looking for specific feedback on wrapping up my markup then  
+stripping off the wrapper with children().  I have not found a single  
+jQuery function that acts as a logical &quot;filter() or find()&quot;, so this  
+was my workaround.
+
+Thanks,
+-Noah
+
+On Sep 10, 2008, at 5:52 PM, <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">eli at media.berkeley.edu</A> wrote:
+
+&gt;<i> Noah,
+</I>&gt;<i> I think that the pattern you want is this:
+</I>&gt;<i>
+</I>&gt;<i>     // build some HTML into a jquery object
+</I>&gt;<i>     var someDOM = $(&quot;&lt;div&gt;&lt;span&gt;&quot; +
+</I>&gt;<i>         &quot;This is a div with a click on it.&quot; +
+</I>&gt;<i>         &quot;&lt;/span&gt;&lt;/div&gt;&quot;);
+</I>&gt;<i>
+</I>&gt;<i>     // bind events to elements, note the (element, container) syntax
+</I>&gt;<i>     $(&quot;span&quot;, someDOM).click(function(){
+</I>&gt;<i>         alert(&quot;foo&quot;);
+</I>&gt;<i>     })
+</I>&gt;<i>
+</I>&gt;<i>     // append the new object into the body
+</I>&gt;<i>     $('body').append(someDOM);
+</I>&gt;<i>
+</I>&gt;<i> By the way, I know it seems totally clunky and unprogrammery. But it's
+</I>&gt;<i> often easier and almost always more performant to build HTML as  
+</I>&gt;<i> strings
+</I>&gt;<i> and then inject it into the DOM.
+</I>&gt;<i>
+</I>&gt;<i> Did I _get_ the question?
+</I>&gt;<i>
+</I>&gt;<i> - Eli
+</I>&gt;<i>
+</I>&gt;&gt;<i> Hi folks,
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> I can't think of a more qualified group to offer insight here.  When
+</I>&gt;&gt;<i> doing some modular DOM building, I hit an interesting jQuery thing.
+</I>&gt;&gt;<i> Specifically, I'm building up small chunks of DOM (from string) and
+</I>&gt;&gt;<i> returning them where they are being dropped in a larger chunk of DOM,
+</I>&gt;&gt;<i> etc.  I'm wondering if I'm what I'm doing is halfway clean, naive, or
+</I>&gt;&gt;<i> ill-advised.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> It's roughly like a decorator pattern.  What I'm running into is
+</I>&gt;&gt;<i> that, when I build up a given DOM chunk, it's at the top level in the
+</I>&gt;&gt;<i> jQuery object.  This forces me to make a decision between find() and
+</I>&gt;&gt;<i> filter() to attach events and so on.  It also makes append() / after
+</I>&gt;&gt;<i> () seem a little flaky.  So, I hacked it...
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> My simple hack around this has been to start with something like var
+</I>&gt;&gt;<i> dom = $('&lt;div&gt;&lt;/div&gt;'); and then doing append()s to that.  I can then
+</I>&gt;&gt;<i> do find() unconditionally, but I end up returning dom.children().
+</I>&gt;&gt;<i> Included p.s. is a contrived example of my technique, with respectful
+</I>&gt;&gt;<i> nods to Steve G.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Does anyone have any particular opinion about this?  Are the Fluid
+</I>&gt;&gt;<i> components handling this in some super elegant way?
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Also, can someone advise about the warning about escaping slashes in
+</I>&gt;&gt;<i> strings going to DOM/jQuery objects: $('...markup...')? <A HREF="http://">http://</A>
+</I>&gt;&gt;<i> docs.jquery.com/Core/jQuery#jQuery.28.C2.A0html_.29
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Thanks,
+</I>&gt;&gt;<i> -Noah
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> $(document).ready(function() { $('body').append(buildPanel
+</I>&gt;&gt;<i> ('awesome!')); });
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> function buildPanel(someParam) {
+</I>&gt;&gt;<i>    var dom = $('&lt;div&gt;&lt;/div&gt;');
+</I>&gt;&gt;<i>    dom.append('&lt;div class=&quot;awesomePanel&quot;&gt;&lt;/div&gt;');
+</I>&gt;&gt;<i>    dom.find('div.awesomePanel').append(buildTitleBar());
+</I>&gt;&gt;<i>    var awesomeData = {};  //go get some awesome data based on  
+</I>&gt;&gt;<i> someParam
+</I>&gt;&gt;<i>    dom.find('div.awesomePanel').append(buildPanelBody(awesomeData));
+</I>&gt;&gt;<i>    return dom.children();
+</I>&gt;&gt;<i> }
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> function buildTitleBar() {
+</I>&gt;&gt;<i>    var dom = $('&lt;div&gt;&lt;/div&gt;');
+</I>&gt;&gt;<i>    dom.append('&lt;div class=&quot;awesomeTitle&quot;&gt;&lt;/div&gt;');
+</I>&gt;&gt;<i>    dom.find('div.awesomeTitle').hover(...);
+</I>&gt;&gt;<i>    return dom.children();
+</I>&gt;&gt;<i> }
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> function buildPanelBody(data) {
+</I>&gt;&gt;<i>    var dom = $('&lt;div&gt;&lt;/div&gt;');
+</I>&gt;&gt;<i>    //make a table of the awesome data
+</I>&gt;&gt;<i>    dom.append('&lt;table class=&quot;awesomeTable&quot;&gt;...&lt;/table&gt;');
+</I>&gt;&gt;<i>    return dom.children();
+</I>&gt;&gt;<i> }
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> _______________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list
+</I>&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002679.html">jQuery pattern for DOM building (from strings)?
+</A></li>
+	<LI>Next message: <A HREF="002706.html">jQuery pattern for DOM building (from strings)?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2705">[ date ]</a>
+              <a href="thread.html#2705">[ thread ]</a>
+              <a href="subject.html#2705">[ subject ]</a>
+              <a href="author.html#2705">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

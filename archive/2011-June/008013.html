@@ -1,0 +1,99 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> fluid.stringTemplate and multiple replacement
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20fluid.stringTemplate%20and%20multiple%20replacement&In-Reply-To=%3CBANLkTi%3DLJ%3DQxexVAEwyqUpy9q_HxQVpB3g%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008011.html">
+   <LINK REL="Next"  HREF="008014.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>fluid.stringTemplate and multiple replacement</H1>
+    <B>charly molter</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20fluid.stringTemplate%20and%20multiple%20replacement&In-Reply-To=%3CBANLkTi%3DLJ%3DQxexVAEwyqUpy9q_HxQVpB3g%40mail.gmail.com%3E"
+       TITLE="fluid.stringTemplate and multiple replacement">charly.molter at gmail.com
+       </A><BR>
+    <I>Thu Jun 16 23:27:10 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008011.html">UIOptions live preview update
+</A></li>
+        <LI>Next message: <A HREF="008014.html">fluid.stringTemplate and multiple replacement
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8013">[ date ]</a>
+              <a href="thread.html#8013">[ thread ]</a>
+              <a href="subject.html#8013">[ subject ]</a>
+              <a href="author.html#8013">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hello,
+I'm currently using the stringTemplate function on a template like
+that &quot;&lt;%tag %classes %attributes &gt;%content &lt;/%tag &gt;&quot; my problem is
+that it doesn't do the multiple replacement of %tag after checking the
+code:
+    fluid.stringTemplate = function (template, values) {
+        var newString = template;
+        for (var key in values) {
+            var searchStr = &quot;%&quot; + key;
+            newString = newString.replace(searchStr, values[key]);
+        }
+        return newString;
+    };
+It seems quite obvious that it doesn't do it. However I think this is
+a lack, you expect from this kind of function to replace every
+occurrences of a similar token.
+So please tell me if there's something I've missed to use it that way...
+Otherwise after looking for a little bit I've found that enhancement
+that would enable to do that:
+
+    fluid.stringTemplate = function (template, values) {
+        var newString;
+        var tmpString = template;
+        for (var key in values) {
+            var searchStr = &quot;%&quot; + key;
+            do {
+                newString = tmpString;
+                tmpString = newString.replace(searchStr, values[key]);
+            } while(tmpString !== newString);
+        }
+        return newString;
+    };
+
+So what do you think about it? Am I the only one thinking that the
+replacement in a template should be repetitive?
+
+-- 
+Charly Molter
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008011.html">UIOptions live preview update
+</A></li>
+	<LI>Next message: <A HREF="008014.html">fluid.stringTemplate and multiple replacement
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8013">[ date ]</a>
+              <a href="thread.html#8013">[ thread ]</a>
+              <a href="subject.html#8013">[ subject ]</a>
+              <a href="author.html#8013">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

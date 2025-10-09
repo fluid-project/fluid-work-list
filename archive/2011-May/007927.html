@@ -1,0 +1,78 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> UIOptions code review review - FLUID-4171
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20UIOptions%20code%20review%20review%20-%20FLUID-4171&In-Reply-To=%3CC941EB18-013E-45C3-989A-094C932DF786%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007920.html">
+   <LINK REL="Next"  HREF="007929.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>UIOptions code review review - FLUID-4171</H1>
+    <B>Michelle D'Souza</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20UIOptions%20code%20review%20review%20-%20FLUID-4171&In-Reply-To=%3CC941EB18-013E-45C3-989A-094C932DF786%40gmail.com%3E"
+       TITLE="UIOptions code review review - FLUID-4171">michelled33 at gmail.com
+       </A><BR>
+    <I>Fri May 13 21:36:12 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007920.html">UIOptions code review review - FLUID-4171
+</A></li>
+        <LI>Next message: <A HREF="007929.html">UIOptions code review review - FLUID-4171
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7927">[ date ]</a>
+              <a href="thread.html#7927">[ thread ]</a>
+              <a href="subject.html#7927">[ subject ]</a>
+              <a href="author.html#7927">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi everyone,
+
+Antranig, Cindy, Colin and I just had a meeting to discuss how we will structure UI Options. Our overarching goal with this refactoring is to make it very easy for an implementor to add a new setting to UI Options. Currently, there are several places where an implementor would need to touch code in order to add a setting. Our strategy would change this so that an implementor could add new behaviour through IoC style configuration.
+
+To accomplish this UI Options will be changed to have a subcomponent for every setting. These subcomponents will be composed of everything relating to a particular setting including: a selector, a proto-tree, a model and the strategy for transforming the page based on the setting state. Concretely, this will require building many small components that can be composed into these settings. We will create renderer components for each way a setting can be set - for example a range, a boolean or a select. We would also create small components for each transformation strategy.
+
+UI Options itself will become a shell containing subcomponents that are a composition of a renderer component and a transformation strategy. All UI Options would do is compose proto-trees from the subcomponents and render the UI. Eventually, even this work will be in the framework and UI Options will do nothing but hold settings. Similarly, UI Enhancer would defer to these subcomponents when transforming the page. The only real work that would be left in UI Enhancer is any global clean up that needs to be done before performing the transformation. 
+
+This is a fairly large but also straightforward refactoring. We will attempt to do this for 1.4 but will prioritize implementing the new wireframes over the refactoring. 
+
+I'm looking forward to the new and improved UI Options! :)
+
+Michelle
+
+  
+
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007920.html">UIOptions code review review - FLUID-4171
+</A></li>
+	<LI>Next message: <A HREF="007929.html">UIOptions code review review - FLUID-4171
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7927">[ date ]</a>
+              <a href="thread.html#7927">[ thread ]</a>
+              <a href="subject.html#7927">[ subject ]</a>
+              <a href="author.html#7927">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

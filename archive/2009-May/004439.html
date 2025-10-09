@@ -1,0 +1,107 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> JAWS announces that an inline edit area is a button
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20JAWS%20announces%20that%20an%20inline%20edit%20area%20is%20a%20button&In-Reply-To=%3C4A09C396.6010009%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="004437.html">
+   <LINK REL="Next"  HREF="004445.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>JAWS announces that an inline edit area is a button</H1>
+    <B>Joseph Scheuhammer</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20JAWS%20announces%20that%20an%20inline%20edit%20area%20is%20a%20button&In-Reply-To=%3C4A09C396.6010009%40utoronto.ca%3E"
+       TITLE="JAWS announces that an inline edit area is a button">clown at utoronto.ca
+       </A><BR>
+    <I>Tue May 12 18:44:38 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="004437.html">JAWS announces that an inline edit area is a button
+</A></li>
+        <LI>Next message: <A HREF="004445.html">JAWS announces that an inline edit area is a button
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4439">[ date ]</a>
+              <a href="thread.html#4439">[ thread ]</a>
+              <a href="subject.html#4439">[ subject ]</a>
+              <a href="author.html#4439">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi all,
+
+Colin wrote:
+&gt;<i> At heart, the problem is that ARIA doesn't provide a suitable role for 
+</I>&gt;<i> the kind of interaction provided by Inline Edit.
+</I>It goes beyond ARIA.  There (probably)  isn't an  &quot;Inline Edit&quot; role in 
+any of the a11y APIs.  So, even if the role was added to ARIA, it 
+wouldn't do at lot of good until a11y APIs caught up.
+
+The reason for the &quot;probably&quot; is that there *may* be such a thing.  
+Consider that a11y APIs were created first for desktop apps.  Desktop 
+icons have a label that acts like an inline edit.  It's inert until the 
+user clicks (double clicks) on it, and then becomes active editable 
+text.  Loss of focus or a &quot;return&quot; keystroke accepts any changes, and 
+the label returns to its inert state.
+
+What do a11y APIs have to say about that label?  I'll take a look at 
+some point.
+
+As a first pass, given that there isn't an inline edit role, how does 
+this look:
+
+&lt;div role=&quot;textbox&quot; aria-readonly=&quot;true&quot; aria-pressed=&quot;false&quot; 
+aria-labelledby=&quot;labelId&quot; ...&gt;
+
+where,
+- readonly + not-pressed indicate that it's in its inactive state.
+- clicking on or pressing return switches to aria-readonly=&quot;false&quot; + 
+aria-pressed=&quot;true&quot;; users can edit the contents.
+- clicking away, or pressing return, switches it back to its readonly 
+not-pressed state.
+
+Note that aria-pressed is a property of role=&quot;button&quot; and was introduced 
+to handle toggle buttons.  At present it isn't a property of 
+role=&quot;textbox&quot;.  But, it kind of captures the dual state of an inline 
+edit box.
+
+I'm willing to take the suggestion to the PFWG if there isn't an obvious 
+flaw in this approach.
+
+-- 
+;;;;joseph
+
+'What did one snowman say to the other snowman?'
+             - &quot;Adrift&quot;, D. Hume -
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="004437.html">JAWS announces that an inline edit area is a button
+</A></li>
+	<LI>Next message: <A HREF="004445.html">JAWS announces that an inline edit area is a button
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4439">[ date ]</a>
+              <a href="thread.html#4439">[ thread ]</a>
+              <a href="subject.html#4439">[ subject ]</a>
+              <a href="author.html#4439">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

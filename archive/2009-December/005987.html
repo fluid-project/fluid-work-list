@@ -1,0 +1,132 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> ENGAGE-213 and Re: Fluid Engage nightly build broken
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20ENGAGE-213%20and%20Re%3A%20Fluid%20Engage%20nightly%20build%20broken&In-Reply-To=%3C6029F8AC-E09C-4E91-BF0D-12396EEE0523%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005959.html">
+   <LINK REL="Next"  HREF="005989.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>ENGAGE-213 and Re: Fluid Engage nightly build broken</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20ENGAGE-213%20and%20Re%3A%20Fluid%20Engage%20nightly%20build%20broken&In-Reply-To=%3C6029F8AC-E09C-4E91-BF0D-12396EEE0523%40gmail.com%3E"
+       TITLE="ENGAGE-213 and Re: Fluid Engage nightly build broken">colinbdclark at gmail.com
+       </A><BR>
+    <I>Thu Dec 17 16:32:17 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005959.html">ENGAGE-213 and Re: Fluid Engage nightly build broken
+</A></li>
+        <LI>Next message: <A HREF="005989.html">Couch access, ENGAGE-213, etc.
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5987">[ date ]</a>
+              <a href="thread.html#5987">[ thread ]</a>
+              <a href="subject.html#5987">[ subject ]</a>
+              <a href="author.html#5987">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hey Antranig,
+
+On 15-Dec-09, at 4:16 AM, Antranig Basman wrote:
+
+&gt;<i> Actually although everything looks hot, it is in fact not - we have  
+</I>&gt;<i> a recurrence of the &quot;excessive path depth&quot; syndrome in the mounted  
+</I>&gt;<i> URLs which will mean that the standalone version of Engage is almost  
+</I>&gt;<i> certainly broken again. Here is a standard link from the head of the  
+</I>&gt;<i> page below:
+</I>&gt;<i>
+</I>&gt;<i> &lt;link type=&quot;text/css&quot; rel=&quot;stylesheet&quot; href=&quot;../../../../fluid- 
+</I>&gt;<i> infusion/src/webapp/framework/fss/css/fss-layout.css&quot;&gt;&lt;/link&gt;
+</I>&gt;<i>
+</I>&gt;<i> As you can see it has grown four up-segments where only two are  
+</I>&gt;<i> required. I've filed ENGAGE-216 and also want to draw attention to  
+</I>&gt;<i> Justin's ENGAGE-193.
+</I>
+Can you elaborate on ENGAGE-216? You say that the &quot;standalone version  
+of Engage is almost certainly broken again,&quot; but the daily build link  
+I sent along earlier is indeed the standalone version of Engage. It  
+seems to be working just fine. The Eclpise build is similarly working.
+
+This highlights to a certain extent, I think, the ongoing fuzziness we  
+all have about how the path rewriting system in Kettle works, and the  
+need to keep everything working across three environments--local  
+filesystem, Eclipse, and standalone. We'll get it.
+
+&gt;<i> I have committed a fix for ENGAGE-213 reworked slightly from Sveto's  
+</I>&gt;<i> original patch to supply content length as well as to guarantee  
+</I>&gt;<i> stream closing. We should now be able to use POST and PUT  
+</I>&gt;<i> successfully from within Kettle, and I have also added a  
+</I>&gt;<i> &quot;demonstration&quot; patch to the ENGAGE-213 issue which elaborates  
+</I>&gt;<i> engageDemo.js to demonstrate this.
+</I>
+Excellent!
+
+&gt;<i> In this patch are also the beginnings of a rudimentary Couch &quot;API&quot;  
+</I>&gt;<i> similar to some of Joan's work in the scratchpad, including  
+</I>&gt;<i> demonstration of how to issue an HTTP HEAD request to retrieve a  
+</I>&gt;<i> document revision number from etags supplied by Couch. We should  
+</I>&gt;<i> talk about these directions further at the tech meeting on Thursday.
+</I>
+Tell us more about how this new code relates to the couch.js and  
+jquery.couch.js utilities that ship directly with Couch?
+
+<A HREF="http://titan.atrc.utoronto.ca:5984/_utils/script/couch.js">http://titan.atrc.utoronto.ca:5984/_utils/script/couch.js</A>
+<A HREF="http://titan.atrc.utoronto.ca:5984/_utils/script/jquery.couch.js">http://titan.atrc.utoronto.ca:5984/_utils/script/jquery.couch.js</A>
+
+It's clear that, for the low-level database access, we'll want as  
+little of our own code as possible--either of these seem to be a  
+suitable alternative to Joan's database.js. At the high level, you and  
+Michelle and I have chatted about some exciting framework supports for  
+data access that I still need to document in the wiki. Expect more in  
+the new year for sure.
+
+Colin
+
+&gt;<i> Colin Clark wrote:
+</I>&gt;&gt;<i> Hey again,
+</I>&gt;&gt;<i> Since I sent my last note, it noticed that Jacob has fixed the  
+</I>&gt;&gt;<i> issue in Engage trunk at r8878. I rebuilt the daily build, and it's  
+</I>&gt;&gt;<i> looking hot again:
+</I>&gt;&gt;<i> <A HREF="http://build.fluidproject.org:8095/engage/artifacts/browse.html?db=mmi&amp;q=Merchandising">http://build.fluidproject.org:8095/engage/artifacts/browse.html?db=mmi&amp;q=Merchandising</A> 
+</I>&gt;&gt;<i>  Just a reminder to those of us committing code that breaking the  
+</I>&gt;&gt;<i> build makes everyone sad. :P
+</I>
+---
+Colin Clark
+Technical Lead, Fluid Project
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005959.html">ENGAGE-213 and Re: Fluid Engage nightly build broken
+</A></li>
+	<LI>Next message: <A HREF="005989.html">Couch access, ENGAGE-213, etc.
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5987">[ date ]</a>
+              <a href="thread.html#5987">[ thread ]</a>
+              <a href="subject.html#5987">[ subject ]</a>
+              <a href="author.html#5987">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

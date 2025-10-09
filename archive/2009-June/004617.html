@@ -1,0 +1,173 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> jQuery XML to JSON Plugin
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20jQuery%20XML%20to%20JSON%20Plugin&In-Reply-To=%3CC0C1FC0F-ECA5-4BBF-81A9-96041C2DB896%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="004616.html">
+   <LINK REL="Next"  HREF="004618.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>jQuery XML to JSON Plugin</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20jQuery%20XML%20to%20JSON%20Plugin&In-Reply-To=%3CC0C1FC0F-ECA5-4BBF-81A9-96041C2DB896%40utoronto.ca%3E"
+       TITLE="jQuery XML to JSON Plugin">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Wed Jun 10 18:52:33 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="004616.html">jQuery XML to JSON Plugin
+</A></li>
+        <LI>Next message: <A HREF="004618.html">Safari and ARIA
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4617">[ date ]</a>
+              <a href="thread.html#4617">[ thread ]</a>
+              <a href="subject.html#4617">[ subject ]</a>
+              <a href="author.html#4617">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hey David,
+
+Thanks for the update. Some thoughts below...
+
+On 10-Jun-09, at 1:09 PM, David Trelles wrote:
+
+&gt;<i> Hi everyone,
+</I>&gt;<i>
+</I>&gt;<i> This is David from Barcelona. After reading and researching about  
+</I>&gt;<i> xml, json, jquery I found a plugin &quot;jQuery XML to JSON Plugin&quot;  <A HREF="http://www.fyneworks.com/jquery/xml-to-json/">http://www.fyneworks.com/jquery/xml-to-json/</A> 
+</I>&gt;<i>  ( MIT License and the GPL License). I think this plugin that  
+</I>&gt;<i> converts from xml to json is a good solution.
+</I>
+Can you tell us a bit more about the advantages of this particular  
+plugin? For those who are curious, here's the source code for it:
+
+<A HREF="http://jquery-xml2json-plugin.googlecode.com/svn/trunk/jquery.xml2json.js">http://jquery-xml2json-plugin.googlecode.com/svn/trunk/jquery.xml2json.js</A>
+
+As we all dig deeper into the McCord data in particular--and the  
+problem of converting XML to JSON in general--some interesting  
+questions arise. Here's an example from Hugues' data:
+
+&lt;imagefile id=&quot;664223&quot; format=&quot;mini&quot; label=&quot;Square&quot; height=&quot;74&quot;  
+width=&quot;74&quot; filesize=&quot;5&quot; sizeunit=&quot;kB&quot;&gt;<A HREF="http://www.mccord-museum.qc.ca/ThumbView/M996.10.62.jpg">http://www.mccord-museum.qc.ca/ThumbView/M996.10.62.jpg</A> 
+&lt;/imagefile&gt;
+
+This particular chunk of markup initially appears pretty  
+straightforward to convert to JSON. You'd probably create an object  
+called imagefile, that might look something like this:
+
+imagefile: {
+    id: 664223,
+    format: &quot;mini&quot;,
+    label: &quot;Square&quot;,
+    height: &quot;74&quot;,
+    width: &quot;74&quot;,
+    filesize: &quot;5&quot;,
+    sizeunit: &quot;kB&quot;
+}
+
+But then there's an interesting problem. What do you do with the URL  
+nested inside the &lt;imagefile&gt; tag? Should it be an attribute of the  
+imagefile object? If so, what should it be called? I'm not sure what  
+your XML to JSON plugin does in the particular scenario. It would be  
+interesting to see the output of it.
+
+Either way, this particular issue highlights the fact that our import  
+process can't be entirely generic. Undoubtedly we'd like it to be as  
+general as possible, so we clearly need some way to express content- 
+specific processing rules. I can't see any way that we'd do this with  
+the jQuery plugin, except to crack open their code and modify it  
+directly.
+
+Totally off the top of my head, I can imagine these rules could be  
+expressed entirely declaratively, mapping a bit of XPath from the  
+source document into an EL path in the resulting JSON structure.
+
+Interesting stuff! Just for comparison, here's what Yura's  
+implementation looks like in Python. At the moment, he hardcodes a  
+rule that takes the URL and adds it to a &quot;textvalue&quot; propery on the  
+imagefile object.
+
+<A HREF="http://issues.fluidproject.org/secure/attachment/10632/patch.txt">http://issues.fluidproject.org/secure/attachment/10632/patch.txt</A>
+
+
+&gt;<i> I've tried this plugin with Mccord xml data and it worked perfectly.  
+</I>&gt;<i> We have to see then with Jura and Michelle how we can import  
+</I>&gt;<i> directly from xml to Couch with this plugin or something similar.
+</I>Can you post your code as a patch file to your JIRA issue so we can  
+take a look at your implementation? Perhaps it would also be helpful  
+to attach some sample output, too.
+
+<A HREF="http://issues.fluidproject.org/browse/FLUID-2882">http://issues.fluidproject.org/browse/FLUID-2882</A>
+
+As for the next step of importing your JSON data into CouchDB, it's  
+really just a matter of making a POST request to the database to  
+persist your data. Can you hang out in the IRC channel and stay in  
+touch with Yura and Antranig about these issues? This will be much  
+easier if we all stay in touch in the channel, keeping each other  
+updated on our progress.
+
+&gt;<i> Tell me what you think about it. I think we should do a demo for All- 
+</I>&gt;<i> hands meeting with a xml from mccord or other museums and convert it  
+</I>&gt;<i> to json and then we import it to CouchDB.
+</I>
+That is the plan, yes.
+
+Our goal is to have some real, comparative examples of the data  
+conversion and import process. We're implementing three different  
+versions that run in JavaScript on the client, JavaScript on the  
+server, and in Python. With some added profiling information, this  
+should provide us with a good comparison of the performance of each  
+implementation and the overall experience of building them. That'll  
+help me with the server-side technology decision, too.
+
+We'd like to have these prototypes in place before the all-hands  
+meeting so that the dev team can have the opportunity to talk through  
+the implementations, compare notes, and define our next steps at the  
+meeting.
+
+Hope this helps. I'd love to hear everyone's thoughts on all of this!
+
+Keep it coming,
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="004616.html">jQuery XML to JSON Plugin
+</A></li>
+	<LI>Next message: <A HREF="004618.html">Safari and ARIA
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4617">[ date ]</a>
+              <a href="thread.html#4617">[ thread ]</a>
+              <a href="subject.html#4617">[ subject ]</a>
+              <a href="author.html#4617">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

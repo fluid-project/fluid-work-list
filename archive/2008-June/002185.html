@@ -1,0 +1,120 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Patch for FLUID-839: multiple inline edits
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Patch%20for%20FLUID-839%3A%20multiple%20inline%20edits&In-Reply-To=%3C20080628033449.60uq3z34000cgc8w%40webmail.utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002183.html">
+   <LINK REL="Next"  HREF="002182.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Patch for FLUID-839: multiple inline edits</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Patch%20for%20FLUID-839%3A%20multiple%20inline%20edits&In-Reply-To=%3C20080628033449.60uq3z34000cgc8w%40webmail.utoronto.ca%3E"
+       TITLE="Patch for FLUID-839: multiple inline edits">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Sat Jun 28 07:34:49 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002183.html">Patch for FLUID-839: multiple inline edits
+</A></li>
+        <LI>Next message: <A HREF="002182.html">WAI-ARIA and Fluid Inline Edit
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2185">[ date ]</a>
+              <a href="thread.html#2185">[ thread ]</a>
+              <a href="subject.html#2185">[ subject ]</a>
+              <a href="author.html#2185">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Anastasia,
+
+Thanks for taking a look at the patch...
+
+Quoting Anastasia Cheetham &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">a.cheetham at utoronto.ca</A>&gt;:
+&gt;<i> You use fluid.defaults() to define defaults for &quot;inlineEdits&quot;
+</I>&gt;<i> The InlineEdit component still has separate defaults defined on the
+</I>&gt;<i> prototype, a practice we're moving away from.
+</I>&gt;<i> Is it the intention that we eventually move the current prototype
+</I>&gt;<i> defaults in with the ones you assigned to &quot;inlineEdits&quot;?
+</I>&gt;<i> Or are the defaults for &quot;inlineEdits&quot; different than the defaults for
+</I>&gt;<i> &quot;InlineEdit&quot;?
+</I>
+We'll be moving away from the use of prototypes in order to simplify  
+our component structure. I'm hoping to get some time to port Inline  
+Edit to this new style sometime during the conference, but in the  
+meantime we'll maintain both styles to keep the tests passing. One  
+step at a time. The Tabs example, part of the Fearless JavaScript  
+workshop, outlines the new style.
+
+The defaults for inlineEdits are different than those for a single  
+Inline Edit component. These defaults store selectors specific to the  
+creation of a *set* of inline edits.
+
+&gt;<i> I guess the real question has to do with the intended use of
+</I>&gt;<i> fluid.defaults() (and forgive me if this was already discussed - if so,
+</I>&gt;<i> I missed the discussion (I couldn't find anything on the list or on
+</I>&gt;<i> IRC)):
+</I>
+I haven't yet had a chance to document my thinking on this topic, so I  
+apologize if it's still a bit fuzzy. The creation of fluid.defaults()  
+was the product of discussions with Antranig and Michelle over the  
+past week or so, as part of our move to using plain old JavaScript  
+objects and functions.
+
+&gt;<i> Is the intended general practice going to be that we create a single
+</I>&gt;<i> set of defaults for each component?
+</I>&gt;<i> Or that we use the centrally stored defaults to store as many small
+</I>&gt;<i> chunks of defaults as we feel is appropriate (e.g. a set for the main
+</I>&gt;<i> constructor, another set for the inlineEdits() function, maybe another
+</I>&gt;<i> set for other yet-to-be-defined convenience functions, etc)?
+</I>
+I'm open to suggestions for how to handle this. In my mind, the  
+fluid.defaults() is a central registry for the default settings for  
+components. The decision on how defaults should be organized is based  
+on ensuring a separation of concerns. In this particular example,  
+InlineEdit represents a single instance of the component, while  
+inlineEdits() is a set of them. Hence separate defaults.
+
+Thoughts?
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002183.html">Patch for FLUID-839: multiple inline edits
+</A></li>
+	<LI>Next message: <A HREF="002182.html">WAI-ARIA and Fluid Inline Edit
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2185">[ date ]</a>
+              <a href="thread.html#2185">[ thread ]</a>
+              <a href="subject.html#2185">[ subject ]</a>
+              <a href="author.html#2185">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

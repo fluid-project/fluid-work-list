@@ -1,0 +1,162 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Uglify modifies code in minified builds
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Uglify%20modifies%20code%20in%20minified%20builds&In-Reply-To=%3CetPan.5655ebd4.1f27b938.150%40Justins-MacBook-Pro.local%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009822.html">
+   <LINK REL="Next"  HREF="009829.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Uglify modifies code in minified builds</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Uglify%20modifies%20code%20in%20minified%20builds&In-Reply-To=%3CetPan.5655ebd4.1f27b938.150%40Justins-MacBook-Pro.local%3E"
+       TITLE="Uglify modifies code in minified builds">obara.justin at gmail.com
+       </A><BR>
+    <I>Wed Nov 25 17:11:48 UTC 2015</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009822.html">Uglify modifies code in minified builds
+</A></li>
+        <LI>Next message: <A HREF="009829.html">Uglify modifies code in minified builds
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9826">[ date ]</a>
+              <a href="thread.html#9826">[ thread ]</a>
+              <a href="subject.html#9826">[ subject ]</a>
+              <a href="author.html#9826">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Currently the build process is either minified or source, and it looks like the minified version is the one being used for the build site. It could be an option to change the build process to produce both a minified and source version, and to host both of these on the daily build site.
+
+On November 25, 2015 at 11:33:09 AM, Tirloni, Giovanni (<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">gtirloni at ocadu.ca</A>) wrote:
+
+Changing those options seem to be trying to make the uglified code  
+closer to the original version for understandability purposes.  
+
+I wonder if it's not better to always use the non-uglified code when  
+debugging and only switch focus to the uglified version if the issue  
+can't be reproduced with the original code (which would point to a issue  
+with the uglifier). Are we producing non-uglified code during the build  
+process?  
+
+Regarding file size, the difference is so small I'm sure it'll be made  
+irrelevant by server-side compression before it arrives at the client. A  
+worse problem is websites that load Infusion multiple times, but I guess  
+that is not in scope here.  
+
+On 11/25/2015 02:16 PM, Justin Obara wrote:  
+&gt;<i>  
+</I>&gt;<i>  
+</I>&gt;<i> I was code reviewing FLUID-5759  
+</I>&gt;<i> &lt;<A HREF="https://github.com/fluid-project/infusion/pull/655">https://github.com/fluid-project/infusion/pull/655</A>&gt; this morning and  
+</I>&gt;<i> was looking into the change that was made. I was trying to step through  
+</I>&gt;<i> the debugger to compare the change against what had previously been in  
+</I>&gt;<i> the codebase. I went to the build site  
+</I>&gt;<i> &lt;<A HREF="http://build.fluidproject.org">http://build.fluidproject.org</A>&gt; to step through the tests. First off the  
+</I>&gt;<i> code for Infusion is all minified; however, Safari does a decent job of  
+</I>&gt;<i> separating the code to make it readable. Unfortunately I still could not  
+</I>&gt;<i> find the part of the code I was looking for.  
+</I>&gt;<i>  
+</I>&gt;<i> After more digging I found the line I wanted but noticed that the code  
+</I>&gt;<i> was actually different. I checked through the repository and confirmed  
+</I>&gt;<i> that it was not an issue with the code being out of sync. After running  
+</I>&gt;<i> some local builds it seems that the reason is the compression being done  
+</I>&gt;<i> by Uglify &lt;<A HREF="https://github.com/gruntjs/grunt-contrib-uglify">https://github.com/gruntjs/grunt-contrib-uglify</A>&gt;. It seems  
+</I>&gt;<i> that be default most of the compression options  
+</I>&gt;<i> &lt;<A HREF="https://github.com/mishoo/UglifyJS2#compressor-options">https://github.com/mishoo/UglifyJS2#compressor-options</A>&gt; are enabled.  
+</I>&gt;<i>  
+</I>&gt;<i> Example of the change:  
+</I>&gt;<i>  
+</I>&gt;<i> In source:  
+</I>&gt;<i> if (!fluid.isPrimitive(thisCompositeOptions.panels)) {  
+</I>&gt;<i> fluid.each(thisCompositeOptions.panels, function  
+</I>&gt;<i> (subpanelArray, pref) {  
+</I>&gt;<i> subPanelList = subPanelList.concat(subpanelArray);  
+</I>&gt;<i> if (pref !== &quot;always&quot;) {  
+</I>&gt;<i> fluid.each(subpanelArray, function (onePanel) {  
+</I>&gt;<i> fluid.set(subPanelRenderOn, onePanel, pref);  
+</I>&gt;<i> });  
+</I>&gt;<i> }  
+</I>&gt;<i> });  
+</I>&gt;<i> } else {  
+</I>&gt;<i> subPanelList = thisCompositeOptions.panels;  
+</I>&gt;<i> }  
+</I>&gt;<i>  
+</I>&gt;<i> In minified:  
+</I>&gt;<i>  
+</I>&gt;<i> fluid.isPrimitive(thisCompositeOptions.panels)?subPanelList=thisCompositeOptions.panels:fluid.each(thisCompositeOptions.panels,function(subpanelArray,pref){subPanelList=subPanelList.concat(subpanelArray),&quot;always&quot;!==pref&amp;&amp;fluid.each(subpanelArray,function(onePanel){fluid.set(subPanelRenderOn,onePanel,pref)})})  
+</I>&gt;<i>  
+</I>&gt;<i>  
+</I>&gt;<i> So far it doesn&#8217;t seem to have caused any issues, and they do disable  
+</I>&gt;<i> &#8220;unsafe&#8221; compression options by default. In theory it should be safe to  
+</I>&gt;<i> leave these on. However, it will mean we have a difference in code  
+</I>&gt;<i> between the minified and source versions. Which, in the least, will make  
+</I>&gt;<i> tracking down code between the two more difficult.  
+</I>&gt;<i>  
+</I>&gt;<i> What are you thoughts, should we keep the full compression or use  
+</I>&gt;<i> smaller subset?  
+</I>&gt;<i>  
+</I>&gt;<i> infusion-all.js with full default compression options is 831KB  
+</I>&gt;<i>  
+</I>&gt;<i> infusion-all.js with the following options disabled, is 844KB  
+</I>&gt;<i>  
+</I>&gt;<i> compress: {  
+</I>&gt;<i> sequences: false,  
+</I>&gt;<i> dead_code: false,  
+</I>&gt;<i> conditionals: false,  
+</I>&gt;<i> booleans: false,  
+</I>&gt;<i> unused: false,  
+</I>&gt;<i> if_return: false,  
+</I>&gt;<i> join_vars: false,  
+</I>&gt;<i> drop_console: false  
+</I>&gt;<i> }  
+</I>&gt;<i>  
+</I>&gt;<i> Thanks  
+</I>&gt;<i> Justin  
+</I>_______________________________________________________
+fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>
+To unsubscribe, change settings or access archives,
+see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20151125/a55ac931/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20151125/a55ac931/attachment.html</A>&gt;
+</PRE>
+
+
+
+
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009822.html">Uglify modifies code in minified builds
+</A></li>
+	<LI>Next message: <A HREF="009829.html">Uglify modifies code in minified builds
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9826">[ date ]</a>
+              <a href="thread.html#9826">[ thread ]</a>
+              <a href="subject.html#9826">[ subject ]</a>
+              <a href="author.html#9826">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

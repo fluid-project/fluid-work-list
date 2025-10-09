@@ -1,0 +1,102 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> New model relay facilities: FLUID-5361, FLUID-5371
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20New%20model%20relay%20facilities%3A%20FLUID-5361%2C%20FLUID-5371&In-Reply-To=%3C537470D1.6050200%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009398.html">
+   <LINK REL="Next"  HREF="009402.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>New model relay facilities: FLUID-5361, FLUID-5371</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20New%20model%20relay%20facilities%3A%20FLUID-5361%2C%20FLUID-5371&In-Reply-To=%3C537470D1.6050200%40colorado.edu%3E"
+       TITLE="New model relay facilities: FLUID-5361, FLUID-5371">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Thu May 15 03:46:25 EDT 2014</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009398.html">UIO/Prefs Framework documentation
+</A></li>
+        <LI>Next message: <A HREF="009402.html">New model relay facilities: FLUID-5361, FLUID-5371
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9401">[ date ]</a>
+              <a href="thread.html#9401">[ thread ]</a>
+              <a href="subject.html#9401">[ subject ]</a>
+              <a href="author.html#9401">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>This work is being driven by cindyli's requirements for upgrading our metadata editing component for the 
+FLOE project to use the new model relay system. We're trying to ensure for the Infusion 1.5 release that the 
+system is usable for at least one use case beyond the ones that were already in place when it was first 
+designed.
+
+<A HREF="http://issues.fluidproject.org/browse/FLUID-5361">http://issues.fluidproject.org/browse/FLUID-5361</A> implements global ordering for notification of 
+modelListeners across the entire component tree. The &quot;priority&quot; element which has been supported as standard 
+for all Infusion listeners and change listeners was ignored in the initial delivered implementation of model 
+relay since it was not immediately clear how it should be honoured. Model listeners were notified in an 
+indeterminate order. With FLUID-5361 listeners are now notified in priority order, sorted across all 
+components/models participating in the update transaction - that is, for example, all listeners with 
+priority 1 will be notified definitely before all listeners with no priority, which will be notified before 
+all listeners annotated as &quot;last&quot;.
+
+
+<A HREF="http://issues.fluidproject.org/browse/FLUID-5371">http://issues.fluidproject.org/browse/FLUID-5371</A> introduces new configuration options accepted in 
+&quot;modelRelay&quot; blocks under the names &quot;forward&quot; and &quot;backward&quot; - please comment on naming and apparent sanity.
+
+The supported values for these options are:
+
+&quot;always&quot; (default value - same effect as undefined or falsy): Always operate this relay in the specified 
+direction.
+&quot;liveOnly&quot;: Do not operate the relay in this direction during initialisation of this component's model 
+(during the &quot;initial transaction&quot;)
+&quot;initOnly&quot;: ONLY operate the relay in this direction during the initial transaction (no plausible use can be 
+thought of for this option, entered only for completeness)
+&quot;never&quot;: Never operate this relay in this direction.
+
+Clearly the &quot;backward&quot; options will be ignored if the relay rule is not invertible.
+
+Pull request <A HREF="https://github.com/fluid-project/infusion/pull/520">https://github.com/fluid-project/infusion/pull/520</A> is ready for checking by cindyli to see if 
+further blockers are encountered in the metadata component work - it's not yet ready for merging since it 
+needs a few more test cases for the new FLUID-5371 functionality.
+
+Several significant bugs have come to light in the model relay implementation but hopefully they will not 
+need to be considered blockers for 1.5.
+
+Cheers,
+A
+</PRE>
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009398.html">UIO/Prefs Framework documentation
+</A></li>
+	<LI>Next message: <A HREF="009402.html">New model relay facilities: FLUID-5361, FLUID-5371
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9401">[ date ]</a>
+              <a href="thread.html#9401">[ thread ]</a>
+              <a href="subject.html#9401">[ subject ]</a>
+              <a href="author.html#9401">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

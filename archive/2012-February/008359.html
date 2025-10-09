@@ -1,0 +1,106 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> [videoPlayer] Fluid 4559 - Re-wiring the timeupdate event to control the timing for the updates on time progress and captions (#13)
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BvideoPlayer%5D%20Fluid%204559%20-%20Re-wiring%20the%20timeupdate%20event%20to%0A%20control%20the%20timing%20for%20the%20updates%20on%20time%20progress%20and%20captions%20%28%2313%29&In-Reply-To=%3C4F33AF65.7050005%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008353.html">
+   <LINK REL="Next"  HREF="008360.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>[videoPlayer] Fluid 4559 - Re-wiring the timeupdate event to control the timing for the updates on time progress and captions (#13)</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BvideoPlayer%5D%20Fluid%204559%20-%20Re-wiring%20the%20timeupdate%20event%20to%0A%20control%20the%20timing%20for%20the%20updates%20on%20time%20progress%20and%20captions%20%28%2313%29&In-Reply-To=%3C4F33AF65.7050005%40colorado.edu%3E"
+       TITLE="[videoPlayer] Fluid 4559 - Re-wiring the timeupdate event to control the timing for the updates on time progress and captions (#13)">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Thu Feb  9 11:35:01 UTC 2012</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008353.html">[videoPlayer] Fluid 4559 - Re-wiring the timeupdate event to control the timing for the updates on time progress and captions (#13)
+</A></li>
+        <LI>Next message: <A HREF="008360.html">[videoPlayer] Fluid 4559 - Re-wiring the timeupdate event to control the timing for the updates on time progress and captions (#13)
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8359">[ date ]</a>
+              <a href="thread.html#8359">[ thread ]</a>
+              <a href="subject.html#8359">[ subject ]</a>
+              <a href="author.html#8359">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Thanks, cindy - looking very good now, and the remaining comments are very minor -
+
+js/VideoPlayer_captionLoader.js line 42
+              args: [&quot;@0&quot;]
+
+This style of referring to arguments in IoC configuration is deprecated and will be removed in a coming 
+version of the framework. Please use &quot;{arguments}.0&quot; instead
+
+Thanks for the comment on this impl which refers readers to the WebVTT or json format - could we have a link 
+which explicitly directs the reader to the standard in question where the definition of this time format 
+appears (I hope!) - which is the &quot;json format&quot;?
+
+js/VideoPlayer_intervalEventsConductor.js line 87
+        for (var intervalId in intervalList) {
+
+I believe that intervalList is an array (as described in the component comments) and so this form of 
+iteration is not one that we encourage. Should our JIRA come back up, you can read discussion on this kind 
+of issue at <A HREF="http://issues.fluidproject.org/browse/FLUID-4028">http://issues.fluidproject.org/browse/FLUID-4028</A>
+
+I encourage a replacement of this search for the interval with an idiomatic use of the fluid.find function, 
+which guarantees to iterate safely over whatever kind of container the user has supplied.
+
+VideoPlayerIntervalEventsConductorTests.js
+
+Good work on removing all references to the HTML5 driver from this file. I am puzzled about why and how the 
+interval Ids become converted to strings, e.g. &quot;0&quot; rather than the numerical indexes that they doubtless are 
+in the interval list. I can't easily see where in the implementation of either the component or the test 
+cases this occurs.... this shouldn't happen as far as I can see. Can you discover where it happens and 
+explain it? (And preferably, make it go away : P)
+
+
+
+On 06/02/2012 14:42, Li, Cindy wrote:
+&gt;<i> Hi Antranig,
+</I>&gt;<i>
+</I>&gt;<i> Thanks for taking the time to share the thoughts and explain in such a detail.
+</I>&gt;<i>
+</I>&gt;<i> Your suggestions have been applied. The pull request for this branch is ready for another round of review,
+</I>&gt;<i>
+</I>&gt;<i> <A HREF="https://github.com/fluid-project/videoPlayer/pull/13">https://github.com/fluid-project/videoPlayer/pull/13</A>
+</I>&gt;<i>
+</I>&gt;<i> Cheers!
+</I>&gt;<i>
+</I>&gt;<i> Cindy
+</I>&gt;<i>
+</I></PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008353.html">[videoPlayer] Fluid 4559 - Re-wiring the timeupdate event to control the timing for the updates on time progress and captions (#13)
+</A></li>
+	<LI>Next message: <A HREF="008360.html">[videoPlayer] Fluid 4559 - Re-wiring the timeupdate event to control the timing for the updates on time progress and captions (#13)
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8359">[ date ]</a>
+              <a href="thread.html#8359">[ thread ]</a>
+              <a href="subject.html#8359">[ subject ]</a>
+              <a href="author.html#8359">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

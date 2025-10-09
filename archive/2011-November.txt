@@ -1,0 +1,2290 @@
+From cli at ocad.ca  Tue Nov  1 15:01:46 2011
+From: cli at ocad.ca (Li, Cindy)
+Date: Tue, 1 Nov 2011 15:01:46 +0000
+Subject: FLUID-4525: Update of simplifying fat panel
+In-Reply-To: <A39C9E11-3488-452D-9FE8-C68D9025B833@ocad.ca>
+References: <A8F95DF6-0BFF-4618-B740-577B5EFF1FE9@ocad.ca>
+ <4EA64DF5.7080403@colorado.edu>
+ <E1E057FB-6D0A-440A-854C-D91A3FCFA1C3@ocad.ca>
+ <E98FA111-6A2F-4A9E-9A95-7D71E0355699@gmail.com>
+ <A39C9E11-3488-452D-9FE8-C68D9025B833@ocad.ca>
+Message-ID: <E524CB5C-032A-4CAE-90CF-398FA0E46622@ocad.ca>
+
+Hi Antranig,
+
+I'm switching to work on AContent and AChecker projects for a couple of weeks. Michelle hopes that you can take over FLUID-4525, which is why I'm wrapping up here with more updates.
+
+1. framework enhancement to add a new renderer option for jQuery injection
+I've created jira 4530 (http://issues.fluidproject.org/browse/FLUID-4530) for this issue but haven't got it working.
+
+I was trying to find the way to pass the new renderer option and the existing renderOptions.document, which is the iFrame DOM object, into changeApplier where both options are used to perform the modelChanged listener functions. Unfortunately, no success yet.
+
+2. Another part of code I wanna call your attention is,
+https://github.com/cindyli/infusion/blob/FLUID-4525/src/webapp/components/uiOptions/js/UIOptions.js#L280
+
+This line has been commented out because the munged option "prefix" is now being used twice for the location of iframe source html and UIO templates.
+
+https://github.com/cindyli/infusion/blob/FLUID-4525/src/webapp/components/uiOptions/js/FatPanelUIOptions.js#L183
+& line 187
+
+Once the rendering of iframe and UIO interface are combined into one component, this double usage of "prefix" can be thrown out and UIOptions.js#L280 could be put back.
+
+That's all for now. The branch with the latest code: https://github.com/cindyli/infusion/tree/FLUID-4525
+
+Let me know if any question. Thanks.
+
+Cindy
+
+On 2011-10-27, at 9:40 AM, Li, Cindy wrote:
+
+> Thanks for recalling what you'd experienced. Hopefully we could come up with a solution this time around. :)
+> 
+> Cindy
+> 
+> On 2011-10-27, at 9:29 AM, Justin Obara wrote:
+> 
+>> Hi Cindy,
+>> 
+>> I had this problem when we were working UIO for 1.4 and was trying to implement a similar strategy. I'm trying to remember what I had discovered. I think it was something to do with events being bound to the wrong document. I didn't make it to a solution before we switched to the two world strategy though.
+>> 
+>> Hope that helps a bit
+>> Justin
+>> On 2011-10-26, at 5:17 PM, Li, Cindy wrote:
+>> 
+>>> In the meantime I will be working on the slider issue which is fairly interesting that the slider handle is  not slidable in the iFrame but if I click on the handle and move the mouse cursor out of the iFrame into the main page, the handle is back to slidable. This prompts me like a kind of js detector is sort of in action at sliding which is missing from the iFrame. This detector thing however is pretty bizarre.
+>> 
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From michelled33 at gmail.com  Wed Nov  2 16:55:10 2011
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Wed, 2 Nov 2011 12:55:10 -0400
+Subject: Floe Video Player Meeting on Monday
+Message-ID: <1AF271B1-4BC8-4F08-92DB-24B5F8233E75@gmail.com>
+
+Hi everyone,
+
+Tona will be taking us through the designs for the Floe video player on Monday at 10:00 am eastern. As usual everyone is welcome. Ping us in the irc channel or reply to this e-mail if you want to be added to the Skype call.
+
+Thanks,
+
+Michelle 
+
+
+
+------------------------------------------------------------------------
+Michelle D'Souza
+Senior Inclusive Developer
+Inclusive Design Research Centre, OCAD University
+
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20111102/510e10e9/attachment.html>
+
+From charly.molter at gmail.com  Fri Nov  4 11:34:12 2011
+From: charly.molter at gmail.com (charly molter)
+Date: Fri, 4 Nov 2011 12:34:12 +0100
+Subject: Floe Video Player Meeting on Monday
+In-Reply-To: <1AF271B1-4BC8-4F08-92DB-24B5F8233E75@gmail.com>
+References: <1AF271B1-4BC8-4F08-92DB-24B5F8233E75@gmail.com>
+Message-ID: <CAMi2YZSjWk662oEqG8vU7Z4VTr660xKJ4u3r8SSA-2Sv3UQpsA@mail.gmail.com>
+
+Hi,
+I would like to take part but I'm at uni at that time...
+Do you know if there will be any way to catch up with what was said?
+
+Thanks
+
+On Wed, Nov 2, 2011 at 5:55 PM, Michelle D'Souza <michelled33 at gmail.com>wrote:
+
+> Hi everyone,
+>
+> Tona will be taking us through the designs for the Floe video player on
+> Monday at 10:00 am eastern. As usual everyone is welcome. Ping us in the
+> irc channel or reply to this e-mail if you want to be added to the Skype
+> call.
+>
+> Thanks,
+>
+> Michelle
+>
+>
+>
+>  ------------------------------------------------------------------------
+> Michelle D'Souza
+> Senior Inclusive Developer
+> Inclusive Design Research Centre, OCAD University
+>
+>
+>
+>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+
+
+
+-- 
+Charly Molter
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20111104/8d770513/attachment.html>
+
+From michelled33 at gmail.com  Fri Nov  4 11:59:08 2011
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Fri, 4 Nov 2011 07:59:08 -0400
+Subject: Floe Video Player Meeting on Monday
+In-Reply-To: <CAFzAHg0sbx38p7oVRfzGnaLdFqCS4nCkq0btz4Jw0KZAjJqi0A@mail.gmail.com>
+References: <1AF271B1-4BC8-4F08-92DB-24B5F8233E75@gmail.com>
+ <CAMi2YZSjWk662oEqG8vU7Z4VTr660xKJ4u3r8SSA-2Sv3UQpsA@mail.gmail.com>
+ <CAFzAHg0sbx38p7oVRfzGnaLdFqCS4nCkq0btz4Jw0KZAjJqi0A@mail.gmail.com>
+Message-ID: <CAFzAHg3Ey6Aidakvz-sLZoeKhaLvb8WGYuLgemgnLm5WUEny-Q@mail.gmail.com>
+
+Certainly - let me know when a good time for you is and we'll meet. We'll
+also update the list with what happened at the meeting.
+
+Michelle
+
+On 2011-11-04 7:34 AM, "charly molter" <charly.molter at gmail.com> wrote:
+
+Hi,
+I would like to take part but I'm at uni at that time...
+Do you know if there will be any way to catch up with what was said?
+
+Thanks
+
+On Wed, Nov 2, 2011 at 5:55 PM, Michelle D'Souza <michelled33 at gmail.com>
+wrote:
+
+> >
+> > Hi everyone,
+> >
+> > Tona will be taking us through the designs for the Floe video player on
+> Monday ...
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+
+
+
+-- 
+Charly Molter
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20111104/a070fa8f/attachment.html>
+
+From tonamonjo at gmail.com  Mon Nov  7 14:57:43 2011
+From: tonamonjo at gmail.com (tona monjo)
+Date: Mon, 7 Nov 2011 15:57:43 +0100
+Subject: Floe Video Player Meeting on Monday
+In-Reply-To: <CAFzAHg3Ey6Aidakvz-sLZoeKhaLvb8WGYuLgemgnLm5WUEny-Q@mail.gmail.com>
+References: <1AF271B1-4BC8-4F08-92DB-24B5F8233E75@gmail.com>
+ <CAMi2YZSjWk662oEqG8vU7Z4VTr660xKJ4u3r8SSA-2Sv3UQpsA@mail.gmail.com>
+ <CAFzAHg0sbx38p7oVRfzGnaLdFqCS4nCkq0btz4Jw0KZAjJqi0A@mail.gmail.com>
+ <CAFzAHg3Ey6Aidakvz-sLZoeKhaLvb8WGYuLgemgnLm5WUEny-Q@mail.gmail.com>
+Message-ID: <CALdR=Q0PFfZ27RA11+rv4gR3+_zF3o6jbJXLGwz5Ly8P1W=a5w@mail.gmail.com>
+
+Hi all,
+
+I've just left a PDF with the last version of the mockups here:
+http://dl.dropbox.com/u/960267/video%20player%20mockups.zip
+
+Sorry for the file size! Later, I will also publish the mockups on the wiki.
+
+Tona
+
+
+
+On Fri, Nov 4, 2011 at 12:59 PM, Michelle D'Souza <michelled33 at gmail.com>wrote:
+
+> Certainly - let me know when a good time for you is and we'll meet. We'll
+> also update the list with what happened at the meeting.
+>
+> Michelle
+>
+> On 2011-11-04 7:34 AM, "charly molter" <charly.molter at gmail.com> wrote:
+>
+> Hi,
+> I would like to take part but I'm at uni at that time...
+> Do you know if there will be any way to catch up with what was said?
+>
+> Thanks
+>
+> On Wed, Nov 2, 2011 at 5:55 PM, Michelle D'Souza <michelled33 at gmail.com>
+> wrote:
+>
+>> >
+>> > Hi everyone,
+>> >
+>> > Tona will be taking us through the designs for the Floe video player on
+>> Monday ...
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at fluidproject.org
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>
+>
+>
+>
+> --
+> Charly Molter
+>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+
+
+
+-- 
+Tona Monjo
+LATENT, User Experience Design
+http://www.latent-design.com
+T (+34) 654 402 387
+Skype: tona.monjo
+Twitter: tona_monjo
+Blog: http://blogs.elpunt.cat/tonamonjo/
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20111107/afafab34/attachment.html>
+
+From michelled33 at gmail.com  Mon Nov  7 22:01:59 2011
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Mon, 7 Nov 2011 17:01:59 -0500
+Subject: Browser Support and Testing
+Message-ID: <77981681-E4C6-4FB7-AB00-33BB9E3AF683@gmail.com>
+
+Hi everyone,
+
+At a recent community meeting, we talked about our browser support strategy for Infusion. I offered to share our conversation here so that we can come to consensus. 
+
+We talked a little about the identity of Infusion, which is both forward looking and accommodating of many platforms and configurations. This requires a true balancing act considering all our possible users, along with a practicality regarding our limited resources. Since we build tools for other people to use in their websites and applications, we must be conscious of their users' requirements. We currently don't have an extensive list of people who are using Infusion and in fact it may not be feasible to gather such a list.  
+
+We touched on several aspects of our current development process.  This included the cost of QA particularly when we modify the framework or upgrade jQuery. It takes us about a week to complete a full QA cycle which ends up being a significant deterrent to making framework changes and doing frequent releases. We also talked about the amount of time we are spending on supporting older browsers. We estimate that at least a month of development time during 1.4 was spent on making UIO work in IE6. 
+
+The final proposal we came to was two part:
+	1.  We would stop trying to provide the same rich experience on all browsers and platforms. Instead, we would move to a simpler, stripped down experience on the older browsers. Practically speaking this will mean designing and implementing a simpler version which would of course also need to be tested during a QA cycle. 
+
+	2.  We would move to testing fewer combinations of browsers & platforms. Likely we would test the latest Firefox, latest Chrome, latest Safari, IE 8 and IE 9 on what ever OS the tester feels like testing. We would address issues that crop up in other browser and platform combinations when integrators or users find them. This strategy means that some amount of testing burden would fall on integrators that require a browser that we don't QA. 
+
+Everyone, please comment on whether you'd support a move to this policy and those that were at the meeting please correct any mistakes I've made or add detail where it's needed. 
+
+Thanks,
+
+Michelle
+
+
+
+From tonamonjo at gmail.com  Tue Nov  8 12:42:39 2011
+From: tonamonjo at gmail.com (tona monjo)
+Date: Tue, 8 Nov 2011 13:42:39 +0100
+Subject: Floe Video Player Meeting on Monday
+In-Reply-To: <CALdR=Q0PFfZ27RA11+rv4gR3+_zF3o6jbJXLGwz5Ly8P1W=a5w@mail.gmail.com>
+References: <1AF271B1-4BC8-4F08-92DB-24B5F8233E75@gmail.com>
+ <CAMi2YZSjWk662oEqG8vU7Z4VTr660xKJ4u3r8SSA-2Sv3UQpsA@mail.gmail.com>
+ <CAFzAHg0sbx38p7oVRfzGnaLdFqCS4nCkq0btz4Jw0KZAjJqi0A@mail.gmail.com>
+ <CAFzAHg3Ey6Aidakvz-sLZoeKhaLvb8WGYuLgemgnLm5WUEny-Q@mail.gmail.com>
+ <CALdR=Q0PFfZ27RA11+rv4gR3+_zF3o6jbJXLGwz5Ly8P1W=a5w@mail.gmail.com>
+Message-ID: <CALdR=Q0ffhY4ursOZt3W8rsgwxVx3eHBNgOvfMYdoHQXV2DJTQ@mail.gmail.com>
+
+Hi,
+
+The Video Player mockups in which James, Joanna and myself are working, are
+already available on the wiki:
+http://wiki.fluidproject.org/display/fluid/Concept+designs+for+the+Video+Player
+.
+
+Thanks for your comments, questions and suggestions in yesterday's review.
+All new comments will be welcome!
+
+Tona
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20111108/afa5ddb3/attachment.html>
+
+From acheetham at ocad.ca  Tue Nov  8 15:51:16 2011
+From: acheetham at ocad.ca (Cheetham, Anastasia)
+Date: Tue, 8 Nov 2011 15:51:16 +0000
+Subject: Video Player Questions and Feature List
+Message-ID: <B5845763-ED00-42B2-BF45-5DB0BAEE54D5@ocad.ca>
+
+
+Hi, Tona,
+
+Yesterday afternoon, Michelle, Antranig and I reviewed Video Player your Video Player  mock-ups in detail and put together a list of questions:
+
+    http://wiki.fluidproject.org/display/fluid/Video+Player+Questions
+
+It would be helpful if you (and anyone else with comments) could edit this page with answers, comments, more questions, etc. (rather than respond to this email).
+
+For reference, we also identified a list of what we see as the features of the Video Player, based on the mockups:
+
+    http://wiki.fluidproject.org/display/fluid/Video+Player+Feature+List
+
+We're currently reviewing existing Video Players that we could possibly build upon, to see how they currently measure up to the feature list.
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocad.ca            Inclusive Design Institute
+                                        OCAD University
+
+
+From tonamonjo at gmail.com  Tue Nov  8 20:30:19 2011
+From: tonamonjo at gmail.com (tona monjo)
+Date: Tue, 8 Nov 2011 21:30:19 +0100
+Subject: Video Player Questions and Feature List
+In-Reply-To: <B5845763-ED00-42B2-BF45-5DB0BAEE54D5@ocad.ca>
+References: <B5845763-ED00-42B2-BF45-5DB0BAEE54D5@ocad.ca>
+Message-ID: <CALdR=Q0RqT+Ox0RKTNyAdZt5wYK+Z798fxjdskw-+5fUkGnFZQ@mail.gmail.com>
+
+Thanks, Anastasia! I will review these questions to answer or comment them,
+or to complete the current mockups.
+
+Tona
+
+On Tue, Nov 8, 2011 at 4:51 PM, Cheetham, Anastasia <acheetham at ocad.ca>wrote:
+
+>
+> Hi, Tona,
+>
+> Yesterday afternoon, Michelle, Antranig and I reviewed Video Player your
+> Video Player  mock-ups in detail and put together a list of questions:
+>
+>    http://wiki.fluidproject.org/display/fluid/Video+Player+Questions
+>
+> It would be helpful if you (and anyone else with comments) could edit this
+> page with answers, comments, more questions, etc. (rather than respond to
+> this email).
+>
+> For reference, we also identified a list of what we see as the features of
+> the Video Player, based on the mockups:
+>
+>    http://wiki.fluidproject.org/display/fluid/Video+Player+Feature+List
+>
+> We're currently reviewing existing Video Players that we could possibly
+> build upon, to see how they currently measure up to the feature list.
+>
+> --
+> Anastasia Cheetham     Inclusive Design Research Centre
+> acheetham at ocad.ca            Inclusive Design Institute
+>                                        OCAD University
+>
+>
+
+
+-- 
+Tona Monjo
+LATENT, User Experience Design
+http://www.latent-design.com
+T (+34) 654 402 387
+Skype: tona.monjo
+Twitter: tona_monjo
+Blog: http://blogs.elpunt.cat/tonamonjo/
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20111108/361c8398/attachment.html>
+
+From tonamonjo at gmail.com  Wed Nov  9 11:25:13 2011
+From: tonamonjo at gmail.com (tona monjo)
+Date: Wed, 9 Nov 2011 12:25:13 +0100
+Subject: Video Player Questions and Feature List
+In-Reply-To: <CALdR=Q0RqT+Ox0RKTNyAdZt5wYK+Z798fxjdskw-+5fUkGnFZQ@mail.gmail.com>
+References: <B5845763-ED00-42B2-BF45-5DB0BAEE54D5@ocad.ca>
+ <CALdR=Q0RqT+Ox0RKTNyAdZt5wYK+Z798fxjdskw-+5fUkGnFZQ@mail.gmail.com>
+Message-ID: <CALdR=Q3dpYCP_kwQH1xfMjEq4q7O6cz5DPXNvVe3YWmdbU_eBw@mail.gmail.com>
+
+Anastasia, I'm working on the keyboard interactions, and I've been looking
+for the link you sent with standard keyboard shortcuts for video.
+Unfortunately, seems that Skype didn't save the chat.
+
+Could you send the link again? It looked really useful!
+
+Thanks!
+
+Tona
+
+
+
+On Tue, Nov 8, 2011 at 9:30 PM, tona monjo <tonamonjo at gmail.com> wrote:
+
+> Thanks, Anastasia! I will review these questions to answer or comment
+> them, or to complete the current mockups.
+>
+> Tona
+>
+>
+> On Tue, Nov 8, 2011 at 4:51 PM, Cheetham, Anastasia <acheetham at ocad.ca>wrote:
+>
+>>
+>> Hi, Tona,
+>>
+>> Yesterday afternoon, Michelle, Antranig and I reviewed Video Player your
+>> Video Player  mock-ups in detail and put together a list of questions:
+>>
+>>    http://wiki.fluidproject.org/display/fluid/Video+Player+Questions
+>>
+>> It would be helpful if you (and anyone else with comments) could edit
+>> this page with answers, comments, more questions, etc. (rather than respond
+>> to this email).
+>>
+>> For reference, we also identified a list of what we see as the features
+>> of the Video Player, based on the mockups:
+>>
+>>    http://wiki.fluidproject.org/display/fluid/Video+Player+Feature+List
+>>
+>> We're currently reviewing existing Video Players that we could possibly
+>> build upon, to see how they currently measure up to the feature list.
+>>
+>> --
+>> Anastasia Cheetham     Inclusive Design Research Centre
+>> acheetham at ocad.ca            Inclusive Design Institute
+>>                                        OCAD University
+>>
+>>
+>
+>
+> --
+> Tona Monjo
+> LATENT, User Experience Design
+> http://www.latent-design.com
+> T (+34) 654 402 387
+> Skype: tona.monjo
+> Twitter: tona_monjo
+> Blog: http://blogs.elpunt.cat/tonamonjo/
+>
+>
+
+
+-- 
+Tona Monjo
+LATENT, User Experience Design
+http://www.latent-design.com
+T (+34) 654 402 387
+Skype: tona.monjo
+Twitter: tona_monjo
+Blog: http://blogs.elpunt.cat/tonamonjo/
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20111109/69bafbff/attachment.html>
+
+From cli at ocad.ca  Wed Nov  9 13:56:53 2011
+From: cli at ocad.ca (Li, Cindy)
+Date: Wed, 9 Nov 2011 13:56:53 +0000
+Subject: Video Player Questions and Feature List
+In-Reply-To: <CALdR=Q3dpYCP_kwQH1xfMjEq4q7O6cz5DPXNvVe3YWmdbU_eBw@mail.gmail.com>
+References: <B5845763-ED00-42B2-BF45-5DB0BAEE54D5@ocad.ca>
+ <CALdR=Q0RqT+Ox0RKTNyAdZt5wYK+Z798fxjdskw-+5fUkGnFZQ@mail.gmail.com>
+ <CALdR=Q3dpYCP_kwQH1xfMjEq4q7O6cz5DPXNvVe3YWmdbU_eBw@mail.gmail.com>
+Message-ID: <83B45390-B8D4-455F-B850-BC59C8AE8457@ocad.ca>
+
+Hi Tona,
+
+The link you need: http://dev.aol.com/dhtml_style_guide#mediaplayer
+
+Anastasia is sick and stay at home today. She might work a bit in the afternoon though.
+
+Cindy
+
+On 2011-11-09, at 6:25 AM, tona monjo wrote:
+
+Anastasia, I'm working on the keyboard interactions, and I've been looking for the link you sent with standard keyboard shortcuts for video. Unfortunately, seems that Skype didn't save the chat.
+
+Could you send the link again? It looked really useful!
+
+Thanks!
+
+Tona
+
+
+
+On Tue, Nov 8, 2011 at 9:30 PM, tona monjo <tonamonjo at gmail.com<mailto:tonamonjo at gmail.com>> wrote:
+Thanks, Anastasia! I will review these questions to answer or comment them, or to complete the current mockups.
+
+Tona
+
+
+On Tue, Nov 8, 2011 at 4:51 PM, Cheetham, Anastasia <acheetham at ocad.ca<mailto:acheetham at ocad.ca>> wrote:
+
+Hi, Tona,
+
+Yesterday afternoon, Michelle, Antranig and I reviewed Video Player your Video Player  mock-ups in detail and put together a list of questions:
+
+   http://wiki.fluidproject.org/display/fluid/Video+Player+Questions
+
+It would be helpful if you (and anyone else with comments) could edit this page with answers, comments, more questions, etc. (rather than respond to this email).
+
+For reference, we also identified a list of what we see as the features of the Video Player, based on the mockups:
+
+   http://wiki.fluidproject.org/display/fluid/Video+Player+Feature+List
+
+We're currently reviewing existing Video Players that we could possibly build upon, to see how they currently measure up to the feature list.
+
+--
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocad.ca<mailto:acheetham at ocad.ca>            Inclusive Design Institute
+                                       OCAD University
+
+
+
+
+--
+Tona Monjo
+LATENT, User Experience Design
+http://www.latent-design.com<http://www.latent-design.com/>
+T (+34) 654 402 387<tel:%28%2B34%29%20654%20402%20387>
+Skype: tona.monjo
+Twitter: tona_monjo
+Blog: http://blogs.elpunt.cat/tonamonjo/
+
+
+
+
+--
+Tona Monjo
+LATENT, User Experience Design
+http://www.latent-design.com<http://www.latent-design.com/>
+T (+34) 654 402 387
+Skype: tona.monjo
+Twitter: tona_monjo
+Blog: http://blogs.elpunt.cat/tonamonjo/
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at fluidproject.org<mailto:fluid-work at fluidproject.org>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20111109/fea98cc1/attachment.html>
+
+From tonamonjo at gmail.com  Wed Nov  9 14:26:40 2011
+From: tonamonjo at gmail.com (tona monjo)
+Date: Wed, 9 Nov 2011 15:26:40 +0100
+Subject: Video Player Questions and Feature List
+In-Reply-To: <83B45390-B8D4-455F-B850-BC59C8AE8457@ocad.ca>
+References: <B5845763-ED00-42B2-BF45-5DB0BAEE54D5@ocad.ca>
+ <CALdR=Q0RqT+Ox0RKTNyAdZt5wYK+Z798fxjdskw-+5fUkGnFZQ@mail.gmail.com>
+ <CALdR=Q3dpYCP_kwQH1xfMjEq4q7O6cz5DPXNvVe3YWmdbU_eBw@mail.gmail.com>
+ <83B45390-B8D4-455F-B850-BC59C8AE8457@ocad.ca>
+Message-ID: <CALdR=Q2Vg1ONGBKcuvROZs+pabivsWn8DEm7uGfAP1nUV+fqwA@mail.gmail.com>
+
+Thanks Cindy, and I hope Anastasia get better.
+
+Tona
+
+On Wed, Nov 9, 2011 at 2:56 PM, Li, Cindy <cli at ocad.ca> wrote:
+
+>  Hi Tona,
+>
+>  The link you need: http://dev.aol.com/dhtml_style_guide#mediaplayer
+>
+>  Anastasia is sick and stay at home today. She might work a bit in the
+> afternoon though.
+>
+>  Cindy
+>
+>  On 2011-11-09, at 6:25 AM, tona monjo wrote:
+>
+> Anastasia, I'm working on the keyboard interactions, and I've been looking
+> for the link you sent with standard keyboard shortcuts for video.
+> Unfortunately, seems that Skype didn't save the chat.
+>
+>  Could you send the link again? It looked really useful!
+>
+>  Thanks!
+>
+>  Tona
+>
+>
+>
+> On Tue, Nov 8, 2011 at 9:30 PM, tona monjo <tonamonjo at gmail.com> wrote:
+>
+>> Thanks, Anastasia! I will review these questions to answer or comment
+>> them, or to complete the current mockups.
+>>
+>>  Tona
+>>
+>>
+>> On Tue, Nov 8, 2011 at 4:51 PM, Cheetham, Anastasia <acheetham at ocad.ca>wrote:
+>>
+>>>
+>>> Hi, Tona,
+>>>
+>>> Yesterday afternoon, Michelle, Antranig and I reviewed Video Player your
+>>> Video Player  mock-ups in detail and put together a list of questions:
+>>>
+>>>    http://wiki.fluidproject.org/display/fluid/Video+Player+Questions
+>>>
+>>> It would be helpful if you (and anyone else with comments) could edit
+>>> this page with answers, comments, more questions, etc. (rather than respond
+>>> to this email).
+>>>
+>>> For reference, we also identified a list of what we see as the features
+>>> of the Video Player, based on the mockups:
+>>>
+>>>    http://wiki.fluidproject.org/display/fluid/Video+Player+Feature+List
+>>>
+>>> We're currently reviewing existing Video Players that we could possibly
+>>> build upon, to see how they currently measure up to the feature list.
+>>>
+>>> --
+>>> Anastasia Cheetham     Inclusive Design Research Centre
+>>> acheetham at ocad.ca            Inclusive Design Institute
+>>>                                        OCAD University
+>>>
+>>>
+>>
+>>
+>>   --
+>> Tona Monjo
+>> LATENT, User Experience Design
+>> http://www.latent-design.com
+>> T (+34) 654 402 387
+>> Skype: tona.monjo
+>> Twitter: tona_monjo
+>> Blog: http://blogs.elpunt.cat/tonamonjo/
+>>
+>>
+>
+>
+>  --
+> Tona Monjo
+> LATENT, User Experience Design
+> http://www.latent-design.com
+> T (+34) 654 402 387
+> Skype: tona.monjo
+> Twitter: tona_monjo
+> Blog: http://blogs.elpunt.cat/tonamonjo/
+>
+>  _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+>
+>
+
+
+-- 
+Tona Monjo
+LATENT, User Experience Design
+http://www.latent-design.com
+T (+34) 654 402 387
+Skype: tona.monjo
+Twitter: tona_monjo
+Blog: http://blogs.elpunt.cat/tonamonjo/
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20111109/1baa7634/attachment.html>
+
+From charly.molter at gmail.com  Wed Nov  9 17:36:16 2011
+From: charly.molter at gmail.com (charly molter)
+Date: Wed, 9 Nov 2011 18:36:16 +0100
+Subject: Video Player Questions and Feature List
+In-Reply-To: <CALdR=Q2Vg1ONGBKcuvROZs+pabivsWn8DEm7uGfAP1nUV+fqwA@mail.gmail.com>
+References: <B5845763-ED00-42B2-BF45-5DB0BAEE54D5@ocad.ca>
+ <CALdR=Q0RqT+Ox0RKTNyAdZt5wYK+Z798fxjdskw-+5fUkGnFZQ@mail.gmail.com>
+ <CALdR=Q3dpYCP_kwQH1xfMjEq4q7O6cz5DPXNvVe3YWmdbU_eBw@mail.gmail.com>
+ <83B45390-B8D4-455F-B850-BC59C8AE8457@ocad.ca>
+ <CALdR=Q2Vg1ONGBKcuvROZs+pabivsWn8DEm7uGfAP1nUV+fqwA@mail.gmail.com>
+Message-ID: <CAMi2YZREhYO63dZG=v0Zu1a=_a6K5Gsj9TUXP44sqHWcLauc0w@mail.gmail.com>
+
+Hello,
+This summer when I was working on the video player I emailed the mailing
+list to get opinions about keyboard controls for video players. I found the
+emails and thought it might help you.
+http://lists.idrc.ocad.ca/pipermail/fluid-work/2011-August/008075.html
+
+Hope it will help
+Charly
+
+On Wed, Nov 9, 2011 at 3:26 PM, tona monjo <tonamonjo at gmail.com> wrote:
+
+> Thanks Cindy, and I hope Anastasia get better.
+>
+> Tona
+>
+>
+> On Wed, Nov 9, 2011 at 2:56 PM, Li, Cindy <cli at ocad.ca> wrote:
+>
+>>  Hi Tona,
+>>
+>>  The link you need: http://dev.aol.com/dhtml_style_guide#mediaplayer
+>>
+>>  Anastasia is sick and stay at home today. She might work a bit in the
+>> afternoon though.
+>>
+>>  Cindy
+>>
+>>  On 2011-11-09, at 6:25 AM, tona monjo wrote:
+>>
+>> Anastasia, I'm working on the keyboard interactions, and I've been
+>> looking for the link you sent with standard keyboard shortcuts for video.
+>> Unfortunately, seems that Skype didn't save the chat.
+>>
+>>  Could you send the link again? It looked really useful!
+>>
+>>  Thanks!
+>>
+>>  Tona
+>>
+>>
+>>
+>> On Tue, Nov 8, 2011 at 9:30 PM, tona monjo <tonamonjo at gmail.com> wrote:
+>>
+>>> Thanks, Anastasia! I will review these questions to answer or comment
+>>> them, or to complete the current mockups.
+>>>
+>>>  Tona
+>>>
+>>>
+>>> On Tue, Nov 8, 2011 at 4:51 PM, Cheetham, Anastasia <acheetham at ocad.ca>wrote:
+>>>
+>>>>
+>>>> Hi, Tona,
+>>>>
+>>>> Yesterday afternoon, Michelle, Antranig and I reviewed Video Player
+>>>> your Video Player  mock-ups in detail and put together a list of questions:
+>>>>
+>>>>    http://wiki.fluidproject.org/display/fluid/Video+Player+Questions
+>>>>
+>>>> It would be helpful if you (and anyone else with comments) could edit
+>>>> this page with answers, comments, more questions, etc. (rather than respond
+>>>> to this email).
+>>>>
+>>>> For reference, we also identified a list of what we see as the features
+>>>> of the Video Player, based on the mockups:
+>>>>
+>>>>    http://wiki.fluidproject.org/display/fluid/Video+Player+Feature+List
+>>>>
+>>>> We're currently reviewing existing Video Players that we could possibly
+>>>> build upon, to see how they currently measure up to the feature list.
+>>>>
+>>>> --
+>>>> Anastasia Cheetham     Inclusive Design Research Centre
+>>>> acheetham at ocad.ca            Inclusive Design Institute
+>>>>                                        OCAD University
+>>>>
+>>>>
+>>>
+>>>
+>>>   --
+>>> Tona Monjo
+>>> LATENT, User Experience Design
+>>> http://www.latent-design.com
+>>> T (+34) 654 402 387
+>>> Skype: tona.monjo
+>>> Twitter: tona_monjo
+>>> Blog: http://blogs.elpunt.cat/tonamonjo/
+>>>
+>>>
+>>
+>>
+>>  --
+>> Tona Monjo
+>> LATENT, User Experience Design
+>> http://www.latent-design.com
+>> T (+34) 654 402 387
+>> Skype: tona.monjo
+>> Twitter: tona_monjo
+>> Blog: http://blogs.elpunt.cat/tonamonjo/
+>>
+>>  _______________________________________________________
+>> fluid-work mailing list - fluid-work at fluidproject.org
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>
+>>
+>>
+>
+>
+> --
+> Tona Monjo
+> LATENT, User Experience Design
+> http://www.latent-design.com
+> T (+34) 654 402 387
+> Skype: tona.monjo
+> Twitter: tona_monjo
+> Blog: http://blogs.elpunt.cat/tonamonjo/
+>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+
+
+
+-- 
+Charly Molter
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20111109/7c08ed93/attachment.html>
+
+From tonamonjo at gmail.com  Wed Nov  9 19:32:30 2011
+From: tonamonjo at gmail.com (tona monjo)
+Date: Wed, 9 Nov 2011 20:32:30 +0100
+Subject: Video Player Questions and Feature List
+In-Reply-To: <CAMi2YZREhYO63dZG=v0Zu1a=_a6K5Gsj9TUXP44sqHWcLauc0w@mail.gmail.com>
+References: <B5845763-ED00-42B2-BF45-5DB0BAEE54D5@ocad.ca>
+ <CALdR=Q0RqT+Ox0RKTNyAdZt5wYK+Z798fxjdskw-+5fUkGnFZQ@mail.gmail.com>
+ <CALdR=Q3dpYCP_kwQH1xfMjEq4q7O6cz5DPXNvVe3YWmdbU_eBw@mail.gmail.com>
+ <83B45390-B8D4-455F-B850-BC59C8AE8457@ocad.ca>
+ <CALdR=Q2Vg1ONGBKcuvROZs+pabivsWn8DEm7uGfAP1nUV+fqwA@mail.gmail.com>
+ <CAMi2YZREhYO63dZG=v0Zu1a=_a6K5Gsj9TUXP44sqHWcLauc0w@mail.gmail.com>
+Message-ID: <CALdR=Q2x1UPYcLttgcVjTuMzRr7J+mjv13vNVdLmO6KSsgJCRg@mail.gmail.com>
+
+Hi Charly,
+
+Thanks for sending the link to this thread: is immensely helpful! I will
+gather all these ideas to prepare a proposal for the keyboard shortcuts.
+
+I've found two specially outstanding ideas (aside from the lists of
+keyboard standards) :
+
+- The global/local controls mentioned by Collin (tab control)
+- Allowing the user to customize the keyboard shortcuts. This is an idea
+that was commented in Monday's meeting, but you confirm its interest.
+
+In the first message, you suggest to use "one key at a time". This detail
+is commented by Collin as not being a requisite, but the thread doesn't
+refer to this anymore, and I wonder if you have continued working on it. If
+shortcuts don't use key combination, maybe can appear some interferences in
+case that all the interface is managed by keyboard (given that the number
+of possible shortcuts is  much lower). What is your opinion about this?
+
+Many thanks for your help and for so much information!
+
+Tona
+
+
+On Wed, Nov 9, 2011 at 6:36 PM, charly molter <charly.molter at gmail.com>wrote:
+
+> Hello,
+> This summer when I was working on the video player I emailed the mailing
+> list to get opinions about keyboard controls for video players. I found the
+> emails and thought it might help you.
+> http://lists.idrc.ocad.ca/pipermail/fluid-work/2011-August/008075.html
+>
+> Hope it will help
+> Charly
+>
+>
+> On Wed, Nov 9, 2011 at 3:26 PM, tona monjo <tonamonjo at gmail.com> wrote:
+>
+>> Thanks Cindy, and I hope Anastasia get better.
+>>
+>> Tona
+>>
+>>
+>> On Wed, Nov 9, 2011 at 2:56 PM, Li, Cindy <cli at ocad.ca> wrote:
+>>
+>>>  Hi Tona,
+>>>
+>>>  The link you need: http://dev.aol.com/dhtml_style_guide#mediaplayer
+>>>
+>>>  Anastasia is sick and stay at home today. She might work a bit in the
+>>> afternoon though.
+>>>
+>>>  Cindy
+>>>
+>>>  On 2011-11-09, at 6:25 AM, tona monjo wrote:
+>>>
+>>> Anastasia, I'm working on the keyboard interactions, and I've been
+>>> looking for the link you sent with standard keyboard shortcuts for video.
+>>> Unfortunately, seems that Skype didn't save the chat.
+>>>
+>>>  Could you send the link again? It looked really useful!
+>>>
+>>>  Thanks!
+>>>
+>>>  Tona
+>>>
+>>>
+>>>
+>>> On Tue, Nov 8, 2011 at 9:30 PM, tona monjo <tonamonjo at gmail.com> wrote:
+>>>
+>>>> Thanks, Anastasia! I will review these questions to answer or comment
+>>>> them, or to complete the current mockups.
+>>>>
+>>>>  Tona
+>>>>
+>>>>
+>>>> On Tue, Nov 8, 2011 at 4:51 PM, Cheetham, Anastasia <acheetham at ocad.ca>wrote:
+>>>>
+>>>>>
+>>>>> Hi, Tona,
+>>>>>
+>>>>> Yesterday afternoon, Michelle, Antranig and I reviewed Video Player
+>>>>> your Video Player  mock-ups in detail and put together a list of questions:
+>>>>>
+>>>>>    http://wiki.fluidproject.org/display/fluid/Video+Player+Questions
+>>>>>
+>>>>> It would be helpful if you (and anyone else with comments) could edit
+>>>>> this page with answers, comments, more questions, etc. (rather than respond
+>>>>> to this email).
+>>>>>
+>>>>> For reference, we also identified a list of what we see as the
+>>>>> features of the Video Player, based on the mockups:
+>>>>>
+>>>>>
+>>>>> http://wiki.fluidproject.org/display/fluid/Video+Player+Feature+List
+>>>>>
+>>>>> We're currently reviewing existing Video Players that we could
+>>>>> possibly build upon, to see how they currently measure up to the feature
+>>>>> list.
+>>>>>
+>>>>> --
+>>>>> Anastasia Cheetham     Inclusive Design Research Centre
+>>>>> acheetham at ocad.ca            Inclusive Design Institute
+>>>>>                                        OCAD University
+>>>>>
+>>>>>
+>>>>
+>>>>
+>>>>   --
+>>>> Tona Monjo
+>>>> LATENT, User Experience Design
+>>>> http://www.latent-design.com
+>>>> T (+34) 654 402 387
+>>>> Skype: tona.monjo
+>>>> Twitter: tona_monjo
+>>>> Blog: http://blogs.elpunt.cat/tonamonjo/
+>>>>
+>>>>
+>>>
+>>>
+>>>  --
+>>> Tona Monjo
+>>> LATENT, User Experience Design
+>>> http://www.latent-design.com
+>>> T (+34) 654 402 387
+>>> Skype: tona.monjo
+>>> Twitter: tona_monjo
+>>> Blog: http://blogs.elpunt.cat/tonamonjo/
+>>>
+>>>  _______________________________________________________
+>>> fluid-work mailing list - fluid-work at fluidproject.org
+>>> To unsubscribe, change settings or access archives,
+>>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>>
+>>>
+>>>
+>>
+>>
+>> --
+>> Tona Monjo
+>> LATENT, User Experience Design
+>> http://www.latent-design.com
+>> T (+34) 654 402 387
+>> Skype: tona.monjo
+>> Twitter: tona_monjo
+>> Blog: http://blogs.elpunt.cat/tonamonjo/
+>>
+>>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at fluidproject.org
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>
+>
+>
+>
+> --
+> Charly Molter
+>
+>
+
+
+-- 
+Tona Monjo
+LATENT, User Experience Design
+http://www.latent-design.com
+T (+34) 654 402 387
+Skype: tona.monjo
+Twitter: tona_monjo
+Blog: http://blogs.elpunt.cat/tonamonjo/
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20111109/84479d94/attachment.html>
+
+From yzenevich at ocad.ca  Wed Nov  9 21:24:22 2011
+From: yzenevich at ocad.ca (Zenevich, Yura)
+Date: Wed, 9 Nov 2011 21:24:22 +0000
+Subject: TDD Exercies
+Message-ID: <5FA0C028-7EBE-41ED-BA9A-93933C4AB678@ocad.ca>
+
+Hello everyone,
+
+Here's the link to the GIT repo with the code that we wrote during our text driven development exercise:
+https://github.com/yzen/TDD-Framework-example
+
+Regards,
+
+Yura
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20111109/064a38fb/attachment.html>
+
+From yzenevich at ocad.ca  Wed Nov  9 21:27:26 2011
+From: yzenevich at ocad.ca (Zenevich, Yura)
+Date: Wed, 9 Nov 2011 21:27:26 +0000
+Subject: TDD Exercies
+In-Reply-To: <5FA0C028-7EBE-41ED-BA9A-93933C4AB678@ocad.ca>
+References: <5FA0C028-7EBE-41ED-BA9A-93933C4AB678@ocad.ca>
+Message-ID: <9FB261B9-226E-43DF-86E5-C88899D38F5A@ocad.ca>
+
+Sorry , test driven development :(
+
+On 2011-11-09, at 4:24 PM, Yura Zenevich wrote:
+
+Hello everyone,
+
+Here's the link to the GIT repo with the code that we wrote during our text driven development exercise:
+https://github.com/yzen/TDD-Framework-example
+
+Regards,
+
+Yura
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20111109/96fdb031/attachment.html>
+
+From tonamonjo at gmail.com  Thu Nov 10 14:32:48 2011
+From: tonamonjo at gmail.com (tona monjo)
+Date: Thu, 10 Nov 2011 15:32:48 +0100
+Subject: Today's stand-up
+Message-ID: <CALdR=Q3V9nkZGdqNNbHTOx30r952efdW76j5JKc2-gu8=oa+0Q@mail.gmail.com>
+
+Hello everybody!
+
+I won't be able to attend today's stand-up because, as a part of the World
+Usability Day, the UOC organizes some conferences in the (our) afternoon.
+So I leave you here my stand-up: yesterday I was editing the Video Player
+Questions<http://wiki.fluidproject.org/display/fluid/Video+Player+Questions>,
+to try to answer to some of them. I'm now gathering information about
+keyboard shortcuts, starting from the huge amount documentation you all
+have sent (many thanks!).
+
+This morning I've been doing some try-outs with Universal Subtitles, to
+start working on its usability testing.
+
+I will continue with both tasks tomorrow.
+
+Cheers,
+
+Tona
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20111110/06d12c4c/attachment.html>
+
+From michelled33 at gmail.com  Thu Nov 10 15:29:02 2011
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Thu, 10 Nov 2011 10:29:02 -0500
+Subject: TDD Exercies
+In-Reply-To: <5FA0C028-7EBE-41ED-BA9A-93933C4AB678@ocad.ca>
+References: <5FA0C028-7EBE-41ED-BA9A-93933C4AB678@ocad.ca>
+Message-ID: <57DBCFDC-31D3-41CE-A905-5C886A575701@gmail.com>
+
+Hi everyone,
+
+Yesterday's exercise in TDD was a lot of fun and very informative. One of the things I found most useful was the simple example of using the Infusion framework that we came out with. Anastasia encouraged me to write down the process that we went through so that people who were not able to make it could benefit, so here you go. :)
+
+
+We started with the idea that we would build a calculator using TDD. Asking Joanna for her input, we determined that the first thing we'd build was the ability to enter numbers. 
+
+This led to our first test which checked for the existence of a calculator: 
+https://github.com/yzen/TDD-Framework-example/blob/master/test.js#L8-11
+
+We wrote and ran the test which of course failed and then we implemented the code. The implementation was merely a defaults block with the appropriate grade name:
+https://github.com/yzen/TDD-Framework-example/blob/master/calc.js#L3-4
+
+and the markup to go with it: 
+https://github.com/yzen/TDD-Framework-example/blob/master/test.html#L22
+
+
+Writing our second test involved determining a little more about the shape of the component. We decided that we would have a model that was auto bound to 'line1' in the DOM. 
+https://github.com/yzen/TDD-Framework-example/blob/master/test.js#L13-18
+
+Implementing this involved adding the selector to the defaults block:
+https://github.com/yzen/TDD-Framework-example/blob/master/calc.js#L5-6
+
+adding a model and prototree: 
+https://github.com/yzen/TDD-Framework-example/blob/master/calc.js#L14-16
+
+setting render on init:
+https://github.com/yzen/TDD-Framework-example/blob/master/calc.js#L29
+
+and adding to the markup:
+https://github.com/yzen/TDD-Framework-example/blob/master/test.html#L23
+
+
+At this point we discussed the workflow we were trying to implement - put in a number, click add, put in another number, click equals and see the result. From this we decided that our third test would be to check for the appropriate buttons:
+https://github.com/yzen/TDD-Framework-example/blob/master/test.js#L20-24
+
+The implementation was two more selectors:
+https://github.com/yzen/TDD-Framework-example/blob/master/calc.js#L7-8
+
+strings and an addition to the prototree to render them:
+https://github.com/yzen/TDD-Framework-example/blob/master/calc.js#L17-26
+
+and markup additions:
+https://github.com/yzen/TDD-Framework-example/blob/master/test.html#L24-25
+
+
+Our last test checked the workflow that I described above. We had quite a bit of conversation while building this test and we ended up writing it to test both the user interaction with the page as well as the underlying model changes: 
+https://github.com/yzen/TDD-Framework-example/blob/master/test.js#L26-47
+
+Implementation required events: 
+https://github.com/yzen/TDD-Framework-example/blob/master/calc.js#L10-13
+
+listeners:
+https://github.com/yzen/TDD-Framework-example/blob/master/calc.js#L28
+
+and both a pre and post init function:
+https://github.com/yzen/TDD-Framework-example/blob/master/calc.js#L30-55
+
+
+We ran out of time to continue our implementation and refactor and improve the code but we did end up with a good structure in place. One of our next steps would have been to build a demo of the calculator. 
+
+Hope this is useful. Next week we are having a javascript and jQuery primer - feel free to join us. 
+
+Michelle
+
+------------------------------------------------------------------------
+Michelle D'Souza
+Senior Inclusive Developer
+Inclusive Design Research Centre, OCAD University
+
+
+
+
+On 2011-11-09, at 4:24 PM, Zenevich, Yura wrote:
+
+> Hello everyone, 
+> 
+> Here's the link to the GIT repo with the code that we wrote during our text driven development exercise:
+> https://github.com/yzen/TDD-Framework-example
+> 
+> Regards,
+> 
+> Yura
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20111110/d613def8/attachment.html>
+
+From acheetham at ocad.ca  Thu Nov 10 15:58:50 2011
+From: acheetham at ocad.ca (Cheetham, Anastasia)
+Date: Thu, 10 Nov 2011 15:58:50 +0000
+Subject: TDD Exercies
+In-Reply-To: <57DBCFDC-31D3-41CE-A905-5C886A575701@gmail.com>
+References: <5FA0C028-7EBE-41ED-BA9A-93933C4AB678@ocad.ca>
+ <57DBCFDC-31D3-41CE-A905-5C886A575701@gmail.com>
+Message-ID: <8FB2A930-2E9A-4A88-8D26-BC411738D805@ocad.ca>
+
+
+On 2011-11-10, at 10:29 AM, Michelle D'Souza wrote:
+
+> Anastasia encouraged me to write down the process that we went through so that people who were not able to make it could benefit, so here you go. :)
+
+Michelle, thanks so much for taking the time to put these notes together - they're great! I think with the help of your notes, this code could be the start of a great tutorial - or tutorials. I look forward to working on it.
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocad.ca            Inclusive Design Institute
+                                        OCAD University
+
+
+From michelled33 at gmail.com  Thu Nov 10 16:00:52 2011
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Thu, 10 Nov 2011 11:00:52 -0500
+Subject: Picking an existing video player 
+Message-ID: <D8D6B0EE-E7E1-4DE9-89E7-AE28C0350E03@gmail.com>
+
+Hi everyone,
+
+Anastasia and I are currently looking at some existing HTML5 video players with the hope of finding one that we can build upon. We are planning on meeting on Monday at 2:30 eastern to talk about the ones we have looked into. Feel free to join us. Also, if you have suggestions for ones we should look at please let us know.
+
+Michelle
+
+
+------------------------------------------------------------------------
+Michelle D'Souza
+Senior Inclusive Developer
+Inclusive Design Research Centre, OCAD University
+
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20111110/8f1fb60b/attachment.html>
+
+From colinbdclark at gmail.com  Fri Nov 11 17:48:17 2011
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Fri, 11 Nov 2011 12:48:17 -0500
+Subject: Getting back to Fluid
+In-Reply-To: <CAMi2YZQNYas0VUnnj0Lv372FekBqkjjs0SsO_j8MB0oOzMzwKA@mail.gmail.com>
+References: <CAMi2YZQNYas0VUnnj0Lv372FekBqkjjs0SsO_j8MB0oOzMzwKA@mail.gmail.com>
+Message-ID: <54C24DD9-ECEF-4861-99F7-FD5F5EB66AC7@gmail.com>
+
+Hey Charly,
+
+Sorry for taking so long to respond back to you. Comments inline...
+
+On 2011-10-26, at 4:04 PM, charly molter wrote:
+
+> Now that university is little less busy and that you released 1.4 I finally can thank all of you for the really pleasant time I had during my summer working with you. Especially Colin and Heidi who showed me the ropes of Fluid Infusion and looked after my code, gave critics, advice and raised new bugs without ever complaining ;) . 
+
+It was really great to have you working in the community, and I'm really impressed with the progress you made on your video player! How could we complain about awesomeness?
+
+> It was so nice to work with you that I would like to continue to be part of the community. (as long as you want me :) ).
+> However this year is quite busy for me and I won't be able to give as much time as I used to for the project. So I thought I could either keep on working on the video player but I don't think I'll be able to make it progress quickly enough (except if some people join me). 
+> Otherwise I could try to work in minor parts of the development and fix bugs. I don't know what you think is best for the community...
+
+It's up to you. If you'd like to keep working on the Video Player, that'd be great. Or if you'd like to contribute features or bug fixes to Infusion itself, we'd be happy to have your help there, too. 
+
+There's been a lot of work going on with the UI Options component recently, and we're starting to build out a series of components that are complimentary to your video player work, providing a seamless and personalized Open Educational Resource delivery experience. So, in short, we'll weave together some of the Video Player components with UI Options, Universal Subtitles, and a simple content management system such as MediaWiki or WordPress. Perhaps something there will be interesting to you?
+
+In the long run, we hope this will lead to a much bigger collaboration within the OER community related to social media delivery platforms and authoring.
+
+> Concerning the videoplayer: 
+> - I've made a pull request from my github repo with the code I worked on. 
+> - I've also cleaned the issues that were related to the video player in Jira. 
+> - They are a few bugs that were raised by Heidi and I didn't have to fix yet. I'll try to add them to Jira and fix them if possible.
+> - I don't know what you planed on doing with the player but if you plan to put it a little more forward I've written quite a bit of docs at the end of the project I can hand it to you if you want.
+
+The plan for the Video Player is to include it as part of what we're calling "Fluid Studios," an informal space for incubating ideas, experiments, student work, and promising new implementations. We're not sure if we'll use the Video Player or another tool for our Floe-related work, but it's going to be really interesting to see how it compares to other players out there, and whether we can weave together many of its components with other off-the-shelf tools out there.
+
+I've been a bit distracted with travel and other project work, but I'm happy to review your pull request one last time and get all your great changes into the repository. It might take me a few more days, but I'm on it. Huge apologies for the delay; you definitely deserve the satisfaction of getting all your work into the main repository!
+
+> I'm opened to any comments or suggestion on what I could do for the community! I'll try to pop as soon as possible on the IRC. 
+
+Michelle, Justin, and Antranig all probably have some ideas for things you might want to contribute to within the broader community.
+
+> Thanks again for the lovely summer I spent working with you
+
+Thank you! It was really fun indeed!
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+http://fluidproject.org
+
+
+From jyoon at ocad.ca  Fri Nov 11 18:25:53 2011
+From: jyoon at ocad.ca (James W. Yoon)
+Date: Fri, 11 Nov 2011 13:25:53 -0500
+Subject: Picking an existing video player
+In-Reply-To: <D8D6B0EE-E7E1-4DE9-89E7-AE28C0350E03@gmail.com>
+References: <D8D6B0EE-E7E1-4DE9-89E7-AE28C0350E03@gmail.com>
+Message-ID: <C8987F23-8ECB-4191-8FDF-E66775DF85E8@ocad.ca>
+
+Won't be able to make the meeting, but I thought I'd punch in a couple of video player options:
+
+- videojs is a GNU licensed (GPL3) video player with good skinability
+- jwplayer got a lot of chatter from the Toronto Accessibility Camp as a top candidate for a keyboard accessible video player
+
+James
+
+On 2011-11-10, at 11:00 AM, Michelle D'Souza wrote:
+
+> Hi everyone,
+> 
+> Anastasia and I are currently looking at some existing HTML5 video players with the hope of finding one that we can build upon. We are planning on meeting on Monday at 2:30 eastern to talk about the ones we have looked into. Feel free to join us. Also, if you have suggestions for ones we should look at please let us know.
+> 
+> Michelle
+> 
+> 
+> ------------------------------------------------------------------------
+> Michelle D'Souza
+> Senior Inclusive Developer
+> Inclusive Design Research Centre, OCAD University
+> 
+> 
+> 
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20111111/07621a0d/attachment.html>
+
+From jyoon at OCAD.CA  Fri Nov 11 18:29:54 2011
+From: jyoon at OCAD.CA (James W. Yoon)
+Date: Fri, 11 Nov 2011 13:29:54 -0500
+Subject: Video player minimum viable product
+In-Reply-To: <67A5D493-BA3D-4B3A-84CA-BE497788F242@gmail.com>
+References: <67A5D493-BA3D-4B3A-84CA-BE497788F242@gmail.com>
+Message-ID: <6ACC3B0D-C715-4F55-88F3-E68A4A48E83C@OCAD.CA>
+
+Hi Michelle and Tona,
+
+I think this is something we can prioritize together. I've set aside time in the calendar for Tuesday, November 15th at 10 AM Eastern to chat about this.
+
+Anyone wanting to participate in the discussion is welcome to join.
+
+James
+
+On 2011-11-10, at 9:53 AM, Michelle D'Souza wrote:
+
+> Hi James and Tona,
+> 
+> Now that we have your full wireframes, I'm wondering whether you'd be able to define a minimum viable product for the video player. This would help us to strive for something in the shorter term and would result in a player that we would integrate into the ILDH. After we have reached that goal we will be able to devote more time to developing the full vision. 
+> 
+> Thoughts?
+> 
+> Michelle
+> 
+> 
+> ------------------------------------------------------------------------
+> Michelle D'Souza
+> Senior Inclusive Developer
+> Inclusive Design Research Centre, OCAD University
+> 
+> 
+> 
+> 
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20111111/e1604a33/attachment.html>
+
+From tonamonjo at gmail.com  Fri Nov 11 18:42:22 2011
+From: tonamonjo at gmail.com (tonamonjo)
+Date: Fri, 11 Nov 2011 19:42:22 +0100
+Subject: Video player minimum viable product
+In-Reply-To: <6ACC3B0D-C715-4F55-88F3-E68A4A48E83C@OCAD.CA>
+References: <67A5D493-BA3D-4B3A-84CA-BE497788F242@gmail.com>
+ <6ACC3B0D-C715-4F55-88F3-E68A4A48E83C@OCAD.CA>
+Message-ID: <7456758C-A6F9-4C14-A17A-FB3087E549AB@gmail.com>
+
+I confirm I will attend. 
+
+Cheers, 
+
+Tona
+
+El 11/11/2011, a las 19:29, James W. Yoon <jyoon at OCAD.CA> escribi?:
+
+> Hi Michelle and Tona,
+> 
+> I think this is something we can prioritize together. I've set aside time in the calendar for Tuesday, November 15th at 10 AM Eastern to chat about this.
+> 
+> Anyone wanting to participate in the discussion is welcome to join.
+> 
+> James
+> 
+> On 2011-11-10, at 9:53 AM, Michelle D'Souza wrote:
+> 
+>> Hi James and Tona,
+>> 
+>> Now that we have your full wireframes, I'm wondering whether you'd be able to define a minimum viable product for the video player. This would help us to strive for something in the shorter term and would result in a player that we would integrate into the ILDH. After we have reached that goal we will be able to devote more time to developing the full vision. 
+>> 
+>> Thoughts?
+>> 
+>> Michelle
+>> 
+>> 
+>> ------------------------------------------------------------------------
+>> Michelle D'Souza
+>> Senior Inclusive Developer
+>> Inclusive Design Research Centre, OCAD University
+>> 
+>> 
+>> 
+>> 
+> 
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20111111/a03bca26/attachment.html>
+
+From antranig.basman at colorado.edu  Sun Nov 13 06:27:42 2011
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Sat, 12 Nov 2011 23:27:42 -0700
+Subject: Crikey, it's a pull request! (was Re: Pull requests and review on
+ every merge to master)
+In-Reply-To: <3A43CC50-7F95-43DC-BB0B-29345F6C2B92@gmail.com>
+References: <3A43CC50-7F95-43DC-BB0B-29345F6C2B92@gmail.com>
+Message-ID: <4EBF635E.7040102@colorado.edu>
+
+I've just issued our first pull request in a little while for Cindy and my FLUID-4525 FatPanel 
+simplification work - here is the headline summary from the request:
+
+> The main goal of this branch was a considerable simplification of the code in "FatPanel" UIOptions - this
+> has slashed 1/3 of the code in FatPanelUIOptions.js leaving behind 240 lines which are a lot more
+> semantic than before. This has required widespread tweaks to framework support for "foreign iframes" -
+> the new strategy is to send only jQuery's code (and direct dependents, such as jQuery UI plugins) into
+> the foreign iframes, and keep all of the Fluid framework code (IoC and components) etc. behind as a
+> single system in the "home iframe". This makes a lot of the workflow in FatPanel very much simpler and
+> returns its structure as a single-rooted component tree to be very similar to that in the other two
+> configurations.
+
+> The opportunity was also taken to resolve a number of issues with the event system that
+> were discovered in the phase leading up to the Infusion 1.4 release (FLUID-4338, FLUID-4398, FLUID-4337,
+> FLUID-4151, and a much older issue FLUID-4028). This rationalises the system a lot and adds considerable
+> expressiveness in the form of new "boiled listeners" - that is, it is not necessary to create an entire
+> new event for each required signature, each listener may freely adjust the signature that it receives
+> just for itself. Also notable is support for "composite boiled events" which allow an event to be derived
+> ("boiled") from more than one base event. The derived event fires only once one firing is received from
+> each of the base set, and its signature may be boiled over any of the component events.
+
+> The general improvements to the framework for cross-iframe support are under FLUID-4536 - there have also been
+> general improvements in framework diagnostics. Each event firer in the system is now supplied with a
+> descriptive name that allows the identity of each event firing to be logged reasonably intelligibly. This
+> is a prelude to a more general UI for getting access to IoC diagnostics at runtime. There were also some
+> defensive fixes to the IoC system heading off some errors which have (probably) not yet been observed in
+> cases where components are created as a result of the firing of non-IoC events. The "instantiator" system
+> awaits more comprehensive overhaul as part of the FLUID-4392 additive demands blocks work.
+
+I thought this was also a great time to respond to Michelle's point below. It's one I agree wholeheartedly 
+with the principle of - but I wanted to air a few concerns about whether we can make it work in practice.
+
+Having more review is certainly a great thing - but there are two real-world issues which intrude
+i) Our resources as a community to provide review are quite limited - even during the urgent period during 
+our last review cycle, there were some times when reviews were backed up as much as two weeks.
+ii) Many of our "disasters" (Colin will now surely take the opportunity to warn me for the use of 
+unnecessary emotive language : P) that we have run into as potentially dangerous bits of code getting into 
+trunk have IME been disaster of review rather than disasters after lack of review... I have been guilty as 
+well as many others in just not looking closely enough at code I have been given to review to see the latent 
+problems in it...
+
+So these suggest to me that review is a weapon to be used sparingly - I worry that if we put up everything 
+for review constantly, it may just reduce our vigilance for those cases where review is even more important. 
+Personally I appreciated our "two-phase" model, where the period leading up to a release is more tightly 
+controlled, with smaller changes, more carefully reviewed, leaving the period after a release where more 
+sweeping changes can be made more quickly without so much formality.
+
+That said, I am extremely excited for us to move to the 100% review model, assuming we can actually make it 
+work economically - in the interests of testing this out, I am putting this FLUID-4525 branch up for pull + 
+review in order to see what happens to it :)
+
+Cheers,
+A.
+
+On 14/10/2011 13:22, Michelle D'Souza wrote:
+> Hi everyone,
+>
+> Now that we have 1.4 out I think it's a good time to reflect on our process and consider if we want to make
+> some changes. We had a very long bug parade this time around which has got us into the habit of working in
+> branches and making pull requests. I really like working in this way and I'm wondering what people think
+> about extending that process to open coding.
+>
+> On the positive side it will mean that at least two people will have knowledge of code before it gets into
+> the master repo. It should also catch bugs earlier in the process and might cut down on some of the review
+> tasks we end up doing at the end of a release cycle.
+>
+> On the negative side it means that people with push access to the repo will need to be vigilant about
+> looking at pull requests throughout the release cycle.
+>
+> I'd love to hear what other people think about this as we enter open coding again.
+>
+> Thanks,
+>
+> Michelle
+
+From antranig.basman at colorado.edu  Sun Nov 13 08:51:43 2011
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Sun, 13 Nov 2011 01:51:43 -0700
+Subject: Renderer binding issue
+In-Reply-To: <CACxddAnR3OQcg1V_Hzij9YxTMsytZk-W4GKzpYgDcT4=SYUAeg@mail.gmail.com>
+References: <CACxddAnR3OQcg1V_Hzij9YxTMsytZk-W4GKzpYgDcT4=SYUAeg@mail.gmail.com>
+Message-ID: <4EBF851F.3010802@colorado.edu>
+
+Thanks for reporting this problem, Jen - this is an error in the framework which I have raised as
+http://issues.fluidproject.org/browse/FLUID-4537
+and issued a fix for at
+https://github.com/fluid-project/infusion/pull/191
+
+Thanks,
+Antranig
+
+
+On 09/11/2011 07:59, Jen Bourey wrote:
+> Attaching a stripped-down file that demonstrates the issue I'm seeing.
+>
+>
+>
+> --
+> Jen Bourey
+
+
+From obara.justin at gmail.com  Mon Nov 14 15:46:41 2011
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 14 Nov 2011 10:46:41 -0500
+Subject: Crikey,
+ it's a pull request! (was Re: Pull requests and review on every merge
+ to master)
+In-Reply-To: <4EBF635E.7040102@colorado.edu>
+References: <3A43CC50-7F95-43DC-BB0B-29345F6C2B92@gmail.com>
+ <4EBF635E.7040102@colorado.edu>
+Message-ID: <302FE394-FC94-48CF-B6BB-3E15609DF525@gmail.com>
+
+Hi Antranig,
+
+I previously sent out an e-mail on why I thought this was a good idea. I'm not 100% sure it made it out, as it was sent when our lists were having technical issues. If you didn't get it, please let me know and I'll dig it up and resend. I basically supported the idea on the grounds that it puts all contributors at an equal level, in terms of getting code in. Those who had been committers, now serve more as trustees of the code base.
+
+As for the reviews not taking place, I think there are a few potential reasons.
+
+Reviewers are too busy
+Reviewers think another reviewer will look at it
+http://en.wikipedia.org/wiki/Bystander_effect
+Reviewers don't feel qualified ( could be related to the previous point )
+
+I think we should start by finding solutions to the second two issues. Lack of time is something that will always creep up, and would most likely be addressed by adding more people. However, if we haven't solved the last two issues, it won't matter how many people we throw at it. I'm open for potential solutions, and to hear what others think might be issues. 
+
+Thanks
+Justin
+
+On 2011-11-13, at 1:27 AM, Antranig Basman wrote:
+
+> I've just issued our first pull request in a little while for Cindy and my FLUID-4525 FatPanel simplification work - here is the headline summary from the request:
+> 
+>> The main goal of this branch was a considerable simplification of the code in "FatPanel" UIOptions - this
+>> has slashed 1/3 of the code in FatPanelUIOptions.js leaving behind 240 lines which are a lot more
+>> semantic than before. This has required widespread tweaks to framework support for "foreign iframes" -
+>> the new strategy is to send only jQuery's code (and direct dependents, such as jQuery UI plugins) into
+>> the foreign iframes, and keep all of the Fluid framework code (IoC and components) etc. behind as a
+>> single system in the "home iframe". This makes a lot of the workflow in FatPanel very much simpler and
+>> returns its structure as a single-rooted component tree to be very similar to that in the other two
+>> configurations.
+> 
+>> The opportunity was also taken to resolve a number of issues with the event system that
+>> were discovered in the phase leading up to the Infusion 1.4 release (FLUID-4338, FLUID-4398, FLUID-4337,
+>> FLUID-4151, and a much older issue FLUID-4028). This rationalises the system a lot and adds considerable
+>> expressiveness in the form of new "boiled listeners" - that is, it is not necessary to create an entire
+>> new event for each required signature, each listener may freely adjust the signature that it receives
+>> just for itself. Also notable is support for "composite boiled events" which allow an event to be derived
+>> ("boiled") from more than one base event. The derived event fires only once one firing is received from
+>> each of the base set, and its signature may be boiled over any of the component events.
+> 
+>> The general improvements to the framework for cross-iframe support are under FLUID-4536 - there have also been
+>> general improvements in framework diagnostics. Each event firer in the system is now supplied with a
+>> descriptive name that allows the identity of each event firing to be logged reasonably intelligibly. This
+>> is a prelude to a more general UI for getting access to IoC diagnostics at runtime. There were also some
+>> defensive fixes to the IoC system heading off some errors which have (probably) not yet been observed in
+>> cases where components are created as a result of the firing of non-IoC events. The "instantiator" system
+>> awaits more comprehensive overhaul as part of the FLUID-4392 additive demands blocks work.
+> 
+> I thought this was also a great time to respond to Michelle's point below. It's one I agree wholeheartedly with the principle of - but I wanted to air a few concerns about whether we can make it work in practice.
+> 
+> Having more review is certainly a great thing - but there are two real-world issues which intrude
+> i) Our resources as a community to provide review are quite limited - even during the urgent period during our last review cycle, there were some times when reviews were backed up as much as two weeks.
+> ii) Many of our "disasters" (Colin will now surely take the opportunity to warn me for the use of unnecessary emotive language : P) that we have run into as potentially dangerous bits of code getting into trunk have IME been disaster of review rather than disasters after lack of review... I have been guilty as well as many others in just not looking closely enough at code I have been given to review to see the latent problems in it...
+> 
+> So these suggest to me that review is a weapon to be used sparingly - I worry that if we put up everything for review constantly, it may just reduce our vigilance for those cases where review is even more important. Personally I appreciated our "two-phase" model, where the period leading up to a release is more tightly controlled, with smaller changes, more carefully reviewed, leaving the period after a release where more sweeping changes can be made more quickly without so much formality.
+> 
+> That said, I am extremely excited for us to move to the 100% review model, assuming we can actually make it work economically - in the interests of testing this out, I am putting this FLUID-4525 branch up for pull + review in order to see what happens to it :)
+> 
+> Cheers,
+> A.
+> 
+> On 14/10/2011 13:22, Michelle D'Souza wrote:
+>> Hi everyone,
+>> 
+>> Now that we have 1.4 out I think it's a good time to reflect on our process and consider if we want to make
+>> some changes. We had a very long bug parade this time around which has got us into the habit of working in
+>> branches and making pull requests. I really like working in this way and I'm wondering what people think
+>> about extending that process to open coding.
+>> 
+>> On the positive side it will mean that at least two people will have knowledge of code before it gets into
+>> the master repo. It should also catch bugs earlier in the process and might cut down on some of the review
+>> tasks we end up doing at the end of a release cycle.
+>> 
+>> On the negative side it means that people with push access to the repo will need to be vigilant about
+>> looking at pull requests throughout the release cycle.
+>> 
+>> I'd love to hear what other people think about this as we enter open coding again.
+>> 
+>> Thanks,
+>> 
+>> Michelle
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20111114/c172fa4a/attachment.html>
+
+From colinbdclark at gmail.com  Mon Nov 14 19:32:08 2011
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Mon, 14 Nov 2011 14:32:08 -0500
+Subject: Crikey,
+ it's a pull request! (was Re: Pull requests and review on every merge
+ to master)
+In-Reply-To: <4EBF635E.7040102@colorado.edu>
+References: <3A43CC50-7F95-43DC-BB0B-29345F6C2B92@gmail.com>
+ <4EBF635E.7040102@colorado.edu>
+Message-ID: <4E646347-4382-4154-B36D-983EBCF8E8F4@gmail.com>
+
+Hi all,
+
+On the subject of review-before-push, I find myself curiously quiet. 
+
+I am interested in the idea that, as Justin points out, this new proposal might serve as a bit of an equalizer. Regardless of being a contributor or a formal committer, we all go through the same general workflow. Code in a personal repository, make a pull request for inclusion into the project repository, and get reviewed by a peer. At the same time, I also see the argument about resources. Can we scale the review process to a point where it can be done in a timely manner for each new change to Infusion? 
+
+Any reason not to just try it and find out?
+
+On 2011-11-13, at 1:27 AM, Antranig Basman wrote:
+
+> That said, I am extremely excited for us to move to the 100% review model, assuming we can actually make it work economically - in the interests of testing this out, I am putting this FLUID-4525 branch up for pull + review in order to see what happens to it :)
+
+I'll take this review task on. It looks like a worthwhile set of changes.
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+http://fluidproject.org
+
+
+From colinbdclark at gmail.com  Mon Nov 14 19:36:39 2011
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Mon, 14 Nov 2011 14:36:39 -0500
+Subject: Fwd: [infusion] FLUID-4532: Reverting ARIA labeller component to
+ pre-IoC strategy (#190)
+References: <fluid-project/infusion/pull/190@github.com>
+Message-ID: <877E4FB7-67F9-4D2A-AA1A-50E59498BFA5@gmail.com>
+
+Who wants to take on the review of this change?
+
+Colin
+
+Begin forwarded message:
+
+> From: Antranig Basman <reply+i-2220522-c7d656119e53f33fe07c7202206458cf3ce604b3-558076 at reply.github.com>
+> Subject: [infusion] FLUID-4532: Reverting ARIA labeller component to pre-IoC strategy (#190)
+> Date: 13 November, 2011 2:40:33 AM EST
+> To: Colin Clark <colinbdclark at gmail.com>
+> 
+> This implementation should never have been using IoC - this looks like a grievous conceptual error left over from some cleanup after CSpace/1.3 work of late last year. As well as running into the FLUID-4192 "broken trees" issue, this unacceptably exposes users of FluidView.js onto a dependence on the IoC system. It should be possible for anyone to use the aria labeller without including IoC - I have reverted the impl onto an old-fashioned "unicast" event for the time being which will still enable this strategy to be customised as per the apparent original intention. 
+> 
+> You can merge this Pull Request by running:
+> 
+>  git pull https://github.com/amb26/infusion FLUID-4532
+> 
+> Or you can view, comment on it, or merge it online at:
+> 
+>  https://github.com/fluid-project/infusion/pull/190
+> 
+> -- Commit Summary --
+> 
+> * FLUID-4532: Reverting ARIA labeller component to pre-IoC strategy
+> 
+> -- File Changes --
+> 
+> M src/webapp/framework/core/js/FluidView.js (10)
+> A src/webapp/tests/component-tests/reorderer/html/AriaLabeller-test.html (72)
+> A src/webapp/tests/component-tests/reorderer/js/AriaLabellerTests.js (57)
+> 
+> -- Patch Links --
+> 
+>  https://github.com/fluid-project/infusion/pull/190.patch
+>  https://github.com/fluid-project/infusion/pull/190.diff
+> 
+> --- 
+> Reply to this email directly or view it on GitHub:
+> https://github.com/fluid-project/infusion/pull/190
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+http://fluidproject.org
+
+
+From michelled33 at gmail.com  Mon Nov 14 20:28:41 2011
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Mon, 14 Nov 2011 15:28:41 -0500
+Subject: [infusion] FLUID-4532: Reverting ARIA labeller component to
+ pre-IoC strategy (#190)
+In-Reply-To: <877E4FB7-67F9-4D2A-AA1A-50E59498BFA5@gmail.com>
+References: <fluid-project/infusion/pull/190@github.com>
+ <877E4FB7-67F9-4D2A-AA1A-50E59498BFA5@gmail.com>
+Message-ID: <3FE08D96-06AD-40A0-8A71-3E6D14B3B89B@gmail.com>
+
+I'll look at this one and FLUID-4537.
+
+Michelle
+
+
+
+
+
+On 2011-11-14, at 2:36 PM, Colin Clark wrote:
+
+> Who wants to take on the review of this change?
+> 
+> Colin
+> 
+> Begin forwarded message:
+> 
+>> From: Antranig Basman <reply+i-2220522-c7d656119e53f33fe07c7202206458cf3ce604b3-558076 at reply.github.com>
+>> Subject: [infusion] FLUID-4532: Reverting ARIA labeller component to pre-IoC strategy (#190)
+>> Date: 13 November, 2011 2:40:33 AM EST
+>> To: Colin Clark <colinbdclark at gmail.com>
+>> 
+>> This implementation should never have been using IoC - this looks like a grievous conceptual error left over from some cleanup after CSpace/1.3 work of late last year. As well as running into the FLUID-4192 "broken trees" issue, this unacceptably exposes users of FluidView.js onto a dependence on the IoC system. It should be possible for anyone to use the aria labeller without including IoC - I have reverted the impl onto an old-fashioned "unicast" event for the time being which will still enable this strategy to be customised as per the apparent original intention. 
+>> 
+>> You can merge this Pull Request by running:
+>> 
+>> git pull https://github.com/amb26/infusion FLUID-4532
+>> 
+>> Or you can view, comment on it, or merge it online at:
+>> 
+>> https://github.com/fluid-project/infusion/pull/190
+>> 
+>> -- Commit Summary --
+>> 
+>> * FLUID-4532: Reverting ARIA labeller component to pre-IoC strategy
+>> 
+>> -- File Changes --
+>> 
+>> M src/webapp/framework/core/js/FluidView.js (10)
+>> A src/webapp/tests/component-tests/reorderer/html/AriaLabeller-test.html (72)
+>> A src/webapp/tests/component-tests/reorderer/js/AriaLabellerTests.js (57)
+>> 
+>> -- Patch Links --
+>> 
+>> https://github.com/fluid-project/infusion/pull/190.patch
+>> https://github.com/fluid-project/infusion/pull/190.diff
+>> 
+>> --- 
+>> Reply to this email directly or view it on GitHub:
+>> https://github.com/fluid-project/infusion/pull/190
+> 
+> ---
+> Colin Clark
+> Technical Lead, Fluid Project
+> http://fluidproject.org
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20111114/de7b55a5/attachment.html>
+
+From obara.justin at gmail.com  Fri Nov 18 16:45:36 2011
+From: obara.justin at gmail.com (Justin Obara)
+Date: Fri, 18 Nov 2011 11:45:36 -0500
+Subject: Browser Support and Testing
+In-Reply-To: <77981681-E4C6-4FB7-AB00-33BB9E3AF683@gmail.com>
+References: <77981681-E4C6-4FB7-AB00-33BB9E3AF683@gmail.com>
+Message-ID: <F11DC230-AABC-4E95-929E-DCF98A468644@gmail.com>
+
+Thanks for sending this out Michelle. 
+
+I had been waiting for others to respond first, but I figured it was time to push this up a bit.
+
+I'm not sure we fully decided what to do with older browsers. I know we discussed the merits of a degraded version, but there were also concerns about the complexity of trying to develop degraded versions of all our components. 
+
+Smashing magazine had an interesting article about IE support. 
+( http://www.smashingmagazine.com/2011/11/03/?but-the-client-wants-ie-6-support? ) 
+It is really taken from the point of view of a freelance web developer, so it's not fully applicable. However, there are some good points to think about. Here's a snippet of the article talking about factors affecting the extra development time.
+You
+How modern are your development techniques? The more cutting-edge they are, then the more effort you will need to put into making good fallbacks or coming up with alternative techniques for old Internet Explorers (but less effort to make the original prototype)
+The project
+If it?s a brochure website, the main thing that will need extra effort in order to work in old IEs is the styling. If it?s a Web application, it gets way trickier (and more time-consuming).
+Level of support
+Supporting a browser is not black and white, either no support or full support. How good your fallbacks need to be will greatly determine how much extra time you have to spend on them.
+I think we need to assess each of our components based on these points. Also what will it mean to our framework, can we simplify code for the render, IoC, or other parts? If so, what would a degraded system look like for that?
+
+I hoping that this isn't just rehashing old debates, but will spur on the discussion of this important topic.
+
+Thanks
+Justin
+
+On 2011-11-07, at 5:01 PM, Michelle D'Souza wrote:
+
+> Hi everyone,
+> 
+> At a recent community meeting, we talked about our browser support strategy for Infusion. I offered to share our conversation here so that we can come to consensus. 
+> 
+> We talked a little about the identity of Infusion, which is both forward looking and accommodating of many platforms and configurations. This requires a true balancing act considering all our possible users, along with a practicality regarding our limited resources. Since we build tools for other people to use in their websites and applications, we must be conscious of their users' requirements. We currently don't have an extensive list of people who are using Infusion and in fact it may not be feasible to gather such a list.  
+> 
+> We touched on several aspects of our current development process.  This included the cost of QA particularly when we modify the framework or upgrade jQuery. It takes us about a week to complete a full QA cycle which ends up being a significant deterrent to making framework changes and doing frequent releases. We also talked about the amount of time we are spending on supporting older browsers. We estimate that at least a month of development time during 1.4 was spent on making UIO work in IE6. 
+> 
+> The final proposal we came to was two part:
+> 	1.  We would stop trying to provide the same rich experience on all browsers and platforms. Instead, we would move to a simpler, stripped down experience on the older browsers. Practically speaking this will mean designing and implementing a simpler version which would of course also need to be tested during a QA cycle. 
+> 
+> 	2.  We would move to testing fewer combinations of browsers & platforms. Likely we would test the latest Firefox, latest Chrome, latest Safari, IE 8 and IE 9 on what ever OS the tester feels like testing. We would address issues that crop up in other browser and platform combinations when integrators or users find them. This strategy means that some amount of testing burden would fall on integrators that require a browser that we don't QA. 
+> 
+> Everyone, please comment on whether you'd support a move to this policy and those that were at the meeting please correct any mistakes I've made or add detail where it's needed. 
+> 
+> Thanks,
+> 
+> Michelle
+> 
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20111118/dcef7ebb/attachment.html>
+
+From michelled33 at gmail.com  Thu Nov 24 16:19:54 2011
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Thu, 24 Nov 2011 11:19:54 -0500
+Subject: Community Meetings Schedule 
+Message-ID: <84897427-5BA5-415F-8003-6880C908A9AE@gmail.com>
+
+Hi everyone,
+
+The community meetings have become a great way to learn from each other and share our knowledge and expertise. These are held on Wednesdays at 2:30 Eastern. We have a few of the upcoming meeting topics scheduled but there are also a couple gaps. Here is the upcoming schedule:
+
+November 30th:   Need a topic
+December 7th: 	Infusion (led by Colin)
+December 14th: 	Need a topic
+December 21st: 	Looking forward to Fluid in 2012 (led by Colin)
+January 4th: 		Colour Blindness (led by Lizna and Michelle)  Note that this meeting will be at 3:00 Eastern.
+
+Are there topics you'd either like to hear about or can cover November 30th and/or December 14th? 
+
+Thanks!
+
+Michelle
+
+
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20111124/f5cc0413/attachment.html>
+
+From johnny at abledaccess.com  Thu Nov 24 16:39:31 2011
+From: johnny at abledaccess.com (Johnny Taylor)
+Date: Thu, 24 Nov 2011 11:39:31 -0500
+Subject: Community Meetings Schedule 
+In-Reply-To: <84897427-5BA5-415F-8003-6880C908A9AE@gmail.com>
+References: <84897427-5BA5-415F-8003-6880C908A9AE@gmail.com>
+Message-ID: <EBF02A36-4A11-4F7B-89B8-352030C64E1C@abledaccess.com>
+
+Michelle,
+
+How about a primer on ARIA? I'd be interested in hearing about that.
+
+Johnny
+
+johnny at abledaccess.com
+http://abledaccess.com
+? And the solution is inclusion
+
+
+
+
+
+
+
+On 2011-11-24, at 11:19 AM, Michelle D'Souza wrote:
+
+> Hi everyone,
+> 
+> The community meetings have become a great way to learn from each other and share our knowledge and expertise. These are held on Wednesdays at 2:30 Eastern. We have a few of the upcoming meeting topics scheduled but there are also a couple gaps. Here is the upcoming schedule:
+> 
+> November 30th:   Need a topic
+> December 7th: 	Infusion (led by Colin)
+> December 14th: 	Need a topic
+> December 21st: 	Looking forward to Fluid in 2012 (led by Colin)
+> January 4th: 		Colour Blindness (led by Lizna and Michelle)  Note that this meeting will be at 3:00 Eastern.
+> 
+> Are there topics you'd either like to hear about or can cover November 30th and/or December 14th? 
+> 
+> Thanks!
+> 
+> Michelle
+> 
+> 
+> 
+> 
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20111124/e77de320/attachment.html>
+
+From michelled33 at gmail.com  Thu Nov 24 18:52:59 2011
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Thu, 24 Nov 2011 13:52:59 -0500
+Subject: Community Meetings Schedule
+In-Reply-To: <EBF02A36-4A11-4F7B-89B8-352030C64E1C@abledaccess.com>
+References: <84897427-5BA5-415F-8003-6880C908A9AE@gmail.com>
+ <EBF02A36-4A11-4F7B-89B8-352030C64E1C@abledaccess.com>
+Message-ID: <B94BFBE9-1390-4C82-9FB7-B4D01124CAF8@gmail.com>
+
+That sounds good to me Johnny. Is anyone willing to lead a conversation on ARIA? 
+
+Michelle
+
+
+
+
+On 2011-11-24, at 11:39 AM, Johnny Taylor wrote:
+
+> Michelle,
+> 
+> How about a primer on ARIA? I'd be interested in hearing about that.
+> 
+> Johnny
+> 
+> johnny at abledaccess.com
+> http://abledaccess.com
+> ? And the solution is inclusion
+> 
+> 
+> 
+> 
+> 
+> 
+> 
+> On 2011-11-24, at 11:19 AM, Michelle D'Souza wrote:
+> 
+>> Hi everyone,
+>> 
+>> The community meetings have become a great way to learn from each other and share our knowledge and expertise. These are held on Wednesdays at 2:30 Eastern. We have a few of the upcoming meeting topics scheduled but there are also a couple gaps. Here is the upcoming schedule:
+>> 
+>> November 30th:   Need a topic
+>> December 7th: 	Infusion (led by Colin)
+>> December 14th: 	Need a topic
+>> December 21st: 	Looking forward to Fluid in 2012 (led by Colin)
+>> January 4th: 		Colour Blindness (led by Lizna and Michelle)  Note that this meeting will be at 3:00 Eastern.
+>> 
+>> Are there topics you'd either like to hear about or can cover November 30th and/or December 14th? 
+>> 
+>> Thanks!
+>> 
+>> Michelle
+>> 
+>> 
+>> 
+>> 
+>> 
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at fluidproject.org
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+> 
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20111124/c0773293/attachment.html>
+
+From michelled33 at gmail.com  Thu Nov 24 20:49:04 2011
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Thu, 24 Nov 2011 15:49:04 -0500
+Subject: Evaluating existing video players
+Message-ID: <FBA5A634-2349-4DF7-A3C7-CD59E3301AC5@gmail.com>
+
+Hi everyone,
+
+Anastasia and I have been looking at existing HTML 5 video players and making notes about them on the wiki. 
+
+http://wiki.fluidproject.org/display/fluid/Evaluations+of+Existing+HTML5+VIdeo+Players
+
+Take a look and if you think we've missed something feel free to add it. 
+
+Thanks,
+
+Michelle
+
+ 
+
+
+From acheetham at ocad.ca  Fri Nov 25 15:26:12 2011
+From: acheetham at ocad.ca (Cheetham, Anastasia)
+Date: Fri, 25 Nov 2011 15:26:12 +0000
+Subject: Video Player plans
+Message-ID: <4AB29DAE-63C5-4166-B0FF-6C53007DE8DF@ocad.ca>
+
+
+Michelle and I have reviewed many existing HTML5 video players and summarized our findings on the wiki, at
+
+  http://wiki.fluidproject.org/display/fluid/Evaluations+of+Existing+HTML5+VIdeo+Players
+
+We want to create a video player that can be fully configured by the integrator, and that can be further customized through UI Options. To that end, we considered how modular and configurable each of the existing video players are (as well as other factors such as license, general code quality, etc).
+
+We found that none of the players we looked at offered enough of what we were looking for to serve as the basis for our video player, though we did find some modules that offered functionality that could be useful. Yesterday, we met with Colin to review our findings and impressions, and we've come up with the following plan:
+
+We will create a Video Player that supports full configurability and customizability by designing it in the Infusion tradition: combining smaller modules that focus on one thing and do it well. We will create some pieces and use others that exist already:
+
+- mediaelement.js  http://mediaelementjs.com/
+- Captionator  http://captionatorjs.com/
+- John Dyer's full-screen support   http://johndyer.name/native-fullscreen-javascript-api-plus-jquery-plugin/
+
+We will start with Charly Molter's video player code as the base for tying the pieces together.
+
+Our next steps will be to create an iteration plan for the 'minimum viable user experience,' as described at the top of the full Feature List on the wiki:
+
+  http://wiki.fluidproject.org/display/fluid/Video+Player+Feature+List
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocad.ca            Inclusive Design Institute
+                                        OCAD University
+
+
+From johnny at abledaccess.com  Tue Nov 29 19:10:04 2011
+From: johnny at abledaccess.com (Johnny Taylor)
+Date: Tue, 29 Nov 2011 14:10:04 -0500
+Subject: uiOptions Bug...
+Message-ID: <36B88C6B-2872-460C-B1E5-7A5DFF04FF78@abledaccess.com>
+
+Hey,
+
+So the word on the street is I tripped over a rather significant bug in uiOptions. On my site <http://abledaccess.com> when I change the display setting via uiOptions in the latest versions of Safari, Chrome, Opera and IE, then quit each browser, my settings I set have been reset. Same goes with your demo across said browsers, as well. I saw on Colin's computer this behaviour doesn't happen in Firefox, but it happens on my machine in Firefox, as well. But the reset did happen in Safari, Chrome and Opera on his computer. 
+
+Johnny
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20111129/a13eaee0/attachment.html>
+
+From cli at ocad.ca  Tue Nov 29 19:56:30 2011
+From: cli at ocad.ca (Li, Cindy)
+Date: Tue, 29 Nov 2011 19:56:30 +0000
+Subject: uiOptions Bug...
+In-Reply-To: <36B88C6B-2872-460C-B1E5-7A5DFF04FF78@abledaccess.com>
+References: <36B88C6B-2872-460C-B1E5-7A5DFF04FF78@abledaccess.com>
+Message-ID: <9C4F1287-94AA-4042-BBBF-10545EC1AF81@ocad.ca>
+
+Good finding, Johnny. Yes, I produced the same behaviour as you did with Colin's computer.
+
+After digging a bit into the code, seems the bug is a result of our improper default value for the cookie "expiry" attribute, which is blank by default:
+
+https://github.com/fluid-project/infusion/blob/master/src/webapp/components/uiOptions/js/Store.js#L60
+
+According to http://www.tutorialspoint.com/javascript/javascript_cookies.htm, which says,
+
+Expires : The date the cookie will expire. If this is blank, the cookie will expire when the visitor quits the browser.
+
+So, a blank default apparently is not enough if what we meant is to keep the user-selected settings forever. We probably should consider to have a default expiry date of 50 years from now. :-P
+
+I've filed a jira for it - http://issues.fluidproject.org/browse/FLUID-4562
+
+Thanks, Jonny.
+
+Cindy
+
+On 2011-11-29, at 2:10 PM, Johnny Taylor wrote:
+
+Hey,
+
+So the word on the street is I tripped over a rather significant bug in uiOptions. On my site <http://abledaccess.com<http://abledaccess.com/>> when I change the display setting via uiOptions in the latest versions of Safari, Chrome, Opera and IE, then quit each browser, my settings I set have been reset. Same goes with your demo across said browsers, as well. I saw on Colin's computer this behaviour doesn't happen in Firefox, but it happens on my machine in Firefox, as well. But the reset did happen in Safari, Chrome and Opera on his computer.
+
+Johnny
+_______________________________________________________
+fluid-work mailing list - fluid-work at fluidproject.org<mailto:fluid-work at fluidproject.org>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20111129/af707e16/attachment.html>
+
+From colinbdclark at gmail.com  Tue Nov 29 21:25:39 2011
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Tue, 29 Nov 2011 16:25:39 -0500
+Subject: uiOptions Bug...
+In-Reply-To: <9C4F1287-94AA-4042-BBBF-10545EC1AF81@ocad.ca>
+References: <36B88C6B-2872-460C-B1E5-7A5DFF04FF78@abledaccess.com>
+ <9C4F1287-94AA-4042-BBBF-10545EC1AF81@ocad.ca>
+Message-ID: <A2752555-B953-45E2-86E4-DB521073C6A6@gmail.com>
+
+It looks like the good news is that the cookie's expiry value is an option to the PageEnhancer's CookieStore, so you can override it with something that actually works. Here's a sketch:
+
+    var expiry = new Date();
+    expiry.setYear(expiry.getYear() + 10);
+
+    fluid.pageEnhancer({
+        tocTemplate: "<path to your copy of Infusion>/components/tableOfContents/html/TableOfContents.html",
+	components: {
+            settingsStore: {
+                options: {
+                    cookie: {
+                        expires: expiry.getGMTString()
+                    }
+		}
+	    }
+         }
+    });
+
+How's that for some LISPish bracketing? Lemme know if it works; keep in mind that I typed this directly into email, so it may need a bit of tweaking.
+
+Colin
+
+On 2011-11-29, at 2:56 PM, Li, Cindy wrote:
+
+> Good finding, Johnny. Yes, I produced the same behaviour as you did with Colin's computer.
+> 
+> After digging a bit into the code, seems the bug is a result of our improper default value for the cookie "expiry" attribute, which is blank by default:
+> 
+> https://github.com/fluid-project/infusion/blob/master/src/webapp/components/uiOptions/js/Store.js#L60
+> 
+> According to http://www.tutorialspoint.com/javascript/javascript_cookies.htm, which says,
+> 
+> Expires : The date the cookie will expire. If this is blank, the cookie will expire when the visitor quits the browser.
+> 
+> So, a blank default apparently is not enough if what we meant is to keep the user-selected settings forever. We probably should consider to have a default expiry date of 50 years from now. :-P
+> 
+> I've filed a jira for it - http://issues.fluidproject.org/browse/FLUID-4562
+> 
+> Thanks, Jonny.
+> 
+> Cindy
+> 
+> On 2011-11-29, at 2:10 PM, Johnny Taylor wrote:
+> 
+>> Hey,
+>> 
+>> So the word on the street is I tripped over a rather significant bug in uiOptions. On my site <http://abledaccess.com> when I change the display setting via uiOptions in the latest versions of Safari, Chrome, Opera and IE, then quit each browser, my settings I set have been reset. Same goes with your demo across said browsers, as well. I saw on Colin's computer this behaviour doesn't happen in Firefox, but it happens on my machine in Firefox, as well. But the reset did happen in Safari, Chrome and Opera on his computer. 
+>> 
+>> Johnny
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at fluidproject.org
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+http://fluidproject.org
+
+
+From colinbdclark at gmail.com  Wed Nov 30 17:33:11 2011
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Wed, 30 Nov 2011 12:33:11 -0500
+Subject: Crikey,
+ it's a pull request! (was Re: Pull requests and review on every merge
+ to master)
+In-Reply-To: <4E646347-4382-4154-B36D-983EBCF8E8F4@gmail.com>
+References: <3A43CC50-7F95-43DC-BB0B-29345F6C2B92@gmail.com>
+ <4EBF635E.7040102@colorado.edu>
+ <4E646347-4382-4154-B36D-983EBCF8E8F4@gmail.com>
+Message-ID: <969A4778-C209-4D0E-AAD0-8C4CD2629BAB@gmail.com>
+
+Hi all,
+
+I haven't heard any further comments about this. So far, contributors seem interested in but cautious about the idea.
+
+We'll only know for sure if we try it out. I'd like to propose that we test this "100% review" approach with Infusion for six months, and assess how it well it has worked in May. 
+
+Any complaints/concerns/comments?
+
+Colin
+
+On 2011-11-14, at 2:32 PM, Colin Clark wrote:
+
+> I am interested in the idea that, as Justin points out, this new proposal might serve as a bit of an equalizer. Regardless of being a contributor or a formal committer, we all go through the same general workflow. Code in a personal repository, make a pull request for inclusion into the project repository, and get reviewed by a peer. At the same time, I also see the argument about resources. Can we scale the review process to a point where it can be done in a timely manner for each new change to Infusion? 
+> 
+> Any reason not to just try it and find out?
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+http://fluidproject.org
+
+
+From antranig.basman at colorado.edu  Wed Nov 30 19:39:45 2011
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Wed, 30 Nov 2011 12:39:45 -0700
+Subject: Pull requests and review on every merge to master
+In-Reply-To: <969A4778-C209-4D0E-AAD0-8C4CD2629BAB@gmail.com>
+References: <3A43CC50-7F95-43DC-BB0B-29345F6C2B92@gmail.com>
+ <4EBF635E.7040102@colorado.edu>
+ <4E646347-4382-4154-B36D-983EBCF8E8F4@gmail.com>
+ <969A4778-C209-4D0E-AAD0-8C4CD2629BAB@gmail.com>
+Message-ID: <4ED68681.10703@colorado.edu>
+
+Hi Colin - sounds like a great plan to me. How about a 3 month review period? I think it should be clear by 
+then whatever the implications of the policy are.
+Cheers,
+Antranig.
+
+On 30/11/2011 10:33, Colin Clark wrote:
+> Hi all,
+>
+> I haven't heard any further comments about this. So far, contributors seem interested in but cautious about the idea.
+>
+> We'll only know for sure if we try it out. I'd like to propose that we test this "100% review" approach with Infusion for six months, and assess how it well it has worked in May.
+>
+> Any complaints/concerns/comments?
+>
+> Colin
+>
+> On 2011-11-14, at 2:32 PM, Colin Clark wrote:
+>
+>> I am interested in the idea that, as Justin points out, this new proposal might serve as a bit of an equalizer. Regardless of being a contributor or a formal committer, we all go through the same general workflow. Code in a personal repository, make a pull request for inclusion into the project repository, and get reviewed by a peer. At the same time, I also see the argument about resources. Can we scale the review process to a point where it can be done in a timely manner for each new change to Infusion?
+>>
+>> Any reason not to just try it and find out?
+
+From cclark at ocad.ca  Wed Nov 30 22:32:13 2011
+From: cclark at ocad.ca (Clark, Colin)
+Date: Wed, 30 Nov 2011 22:32:13 +0000
+Subject: Proposal: Fluid Studios
+Message-ID: <4BF11608-9AB6-439C-A81C-BDA18DD0A1FD@ocad.ca>
+
+Hi everyone,
+
+For awhile now, we've been keen to find new ways to engage with a broader community of designers, developers, testers, and users who are committed to improving the usability and accessibility of open source software. While Infusion remains a core area of our activity, Fluid is more than just our framework and components. To this end, I'd like to propose a new initiative within the Fluid community called the Fluid Studios, an informal space to incubate new ideas, projects and collaborations.
+
+Based on discussions with many people in the community, I have written up a description of the Fluid Studios and the impact we hope it will have on the growth and reach of our community. Joanna Vass has also attached mockups of the Fluid Studios gallery website to give you a more concrete sense of what we will offer at first:
+
+http://wiki.fluidproject.org/display/fluid/Fluid+Community+Studios
+
+While there are still a lot of details to be worked out, I'd love to see us take the initiative to start incubating new ideas, design sketches, student projects, and more. We'll take little steps: define our goals, set up the Studios gallery website, and welcome newcomers onto our fluid-talk mailing list and our IRC channel. As a first step, James Yoon has offered to pilot the Studios concept with his Inclusive Design Lab course students:
+
+http://www.ocad.ca/students/records_registration/course_calendar/1112/graduate/courses.htm#INCD+6C01
+
+What do you think of this idea? Feedback, comments, and suggestions are always appreciated.
+
+Colin
+
+---
+Colin Clark
+Lead Software Architect,
+Inclusive Design Research Centre, OCAD University
+http://inclusivedesign.ca
+
+

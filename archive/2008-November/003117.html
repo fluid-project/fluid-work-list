@@ -1,0 +1,161 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Uploader Broken! &gt; Re: [Commits] svn commit: 6068
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Uploader%20Broken%21%20%3E%20Re%3A%20%5BCommits%5D%20svn%20commit%3A%206068&In-Reply-To=%3Cd77b7f380811200857l6b4b2787s82ef0faaec9d6c41%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="003115.html">
+   <LINK REL="Next"  HREF="003118.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Uploader Broken! &gt; Re: [Commits] svn commit: 6068</H1>
+    <B>Jacob Farber</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Uploader%20Broken%21%20%3E%20Re%3A%20%5BCommits%5D%20svn%20commit%3A%206068&In-Reply-To=%3Cd77b7f380811200857l6b4b2787s82ef0faaec9d6c41%40mail.gmail.com%3E"
+       TITLE="Uploader Broken! &gt; Re: [Commits] svn commit: 6068">jacob.farber at gmail.com
+       </A><BR>
+    <I>Thu Nov 20 16:57:37 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="003115.html">Selector speed (was Re: Uploader Broken! &gt; Re: [Commits] svn commit:	6068)
+</A></li>
+        <LI>Next message: <A HREF="003118.html">Uploader Broken! &gt; Re: [Commits] svn commit: 6068
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3117">[ date ]</a>
+              <a href="thread.html#3117">[ thread ]</a>
+              <a href="subject.html#3117">[ subject ]</a>
+              <a href="author.html#3117">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>By not using TR, your allowing more flexible markup scenarios.
+Perhaps to prevent slowing things dow, we scope it to the queue or something
+more constrained - I would highly recommend not hard baking selector types
+that cant be overridden.....i hope im not missing something.
+
+Jacob
+
+
+
+
+On Wed, Nov 19, 2008 at 2:22 PM, Eli Cochran &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">eli at media.berkeley.edu</A>&gt; wrote:
+
+&gt;<i> Apologies for the cryptic message earlier, I was in a bit of panic
+</I>&gt;<i> over my check-in of broken code.
+</I>&gt;<i>
+</I>&gt;<i> The broken-ness was just a garden variety typo.
+</I>&gt;<i>
+</I>&gt;<i> However, the slowness was because we rephrased our selector for
+</I>&gt;<i> fileRows from &quot;tr:not(#queue-row-tmplt)&quot; to &quot;:not(#queue-row-tmplt)&quot;.
+</I>&gt;<i>
+</I>&gt;<i> tr:not(#queue-row-tmplt) means &quot;all *row elements* that do not have an
+</I>&gt;<i> id of &quot;queue-row-tmplt&quot;.
+</I>&gt;<i>
+</I>&gt;<i> while
+</I>&gt;<i>
+</I>&gt;<i> :not(#queue-row-tmplt) means *any and all* elements that do not have
+</I>&gt;<i> an id of &quot;queue-row-tmplt&quot;.
+</I>&gt;<i>
+</I>&gt;<i> so while the former forced jQuery to inspect every row element and
+</I>&gt;<i> return all but one of those rows, the latter selector forced jQuery to
+</I>&gt;<i> inspect each and every element in the container and return all but one
+</I>&gt;<i> of those.
+</I>&gt;<i>
+</I>&gt;<i> It's really quite surprising that all it did was slow down.
+</I>&gt;<i>
+</I>&gt;<i> - Eli
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> On Nov 19, 2008, at 12:06 PM, Eli Cochran wrote:
+</I>&gt;<i>
+</I>&gt;<i> &gt; Hi,
+</I>&gt;<i> &gt; Somewhere between bringing in some code and refactoring some code
+</I>&gt;<i> &gt; something got seriously broken. The FileQueueView tests are broken,
+</I>&gt;<i> &gt; the file progress is broken, and adding files to the Uploader has
+</I>&gt;<i> &gt; gotten significantly slower.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; I have a lead on all these problems and will add fixes after a lunch
+</I>&gt;<i> &gt; meeting. And I will also follow up with a longer email about why
+</I>&gt;<i> &gt; things slowed down as it is an interesting lesson in DOM parsing.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; - Eli
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; On Nov 19, 2008, at 11:22 AM, Subversion Database Process wrote:
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt;&gt; ------------------------------------------------------------------------
+</I>&gt;<i> &gt;&gt; r6068 | <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">eli at media.berkeley.edu</A> | 2008-11-19 14:22:11 -0500 (Wed, 19
+</I>&gt;<i> &gt;&gt; Nov 2008) | 1 line
+</I>&gt;<i> &gt;&gt; Changed paths:
+</I>&gt;<i> &gt;&gt;  M /fluid/components/trunk/src/webapp/fluid-components/js/fluid/
+</I>&gt;<i> &gt;&gt; uploader2/FileQueueView.js
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; FLUID-1671: Clean and refactoring of code
+</I>&gt;<i> &gt;&gt; ------------------------------------------------------------------------
+</I>&gt;<i> &gt;&gt; _______________________________________________________
+</I>&gt;<i> &gt;&gt; Commits mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">Commits at fluidproject.org</A>
+</I>&gt;<i> &gt;&gt; To unsubscribe, change settings or access archives,
+</I>&gt;<i> &gt;&gt; see <A HREF="http://fluidproject.org/mailman/listinfo/commits">http://fluidproject.org/mailman/listinfo/commits</A>
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; . . . . . . . . . . .  .  .   .    .      .         .              .
+</I>&gt;<i>                 .
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; Eli Cochran
+</I>&gt;<i> &gt; user interaction developer
+</I>&gt;<i> &gt; ETS, UC Berkeley
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt;
+</I>&gt;<i>
+</I>&gt;<i> . . . . . . . . . . .  .  .   .    .      .         .              .
+</I>&gt;<i>               .
+</I>&gt;<i>
+</I>&gt;<i> Eli Cochran
+</I>&gt;<i> user interaction developer
+</I>&gt;<i> ETS, UC Berkeley
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>
+
+
+-- 
+Jacob Farber
+University of Toronto - ATRC
+Tel: (416) 946-3002
+www.fluidproject.org
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20081120/7d052f46/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20081120/7d052f46/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="003115.html">Selector speed (was Re: Uploader Broken! &gt; Re: [Commits] svn commit:	6068)
+</A></li>
+	<LI>Next message: <A HREF="003118.html">Uploader Broken! &gt; Re: [Commits] svn commit: 6068
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3117">[ date ]</a>
+              <a href="thread.html#3117">[ thread ]</a>
+              <a href="subject.html#3117">[ subject ]</a>
+              <a href="author.html#3117">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

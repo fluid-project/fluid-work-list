@@ -1,0 +1,195 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Suggestions regarding Image Editor Keyboard Accessibility
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Suggestions%20regarding%20Image%20Editor%20Keyboard%20Accessibility&In-Reply-To=%3CCACq11Jy8%3Dw4fBm3DFMV-Vy%3DROi_MUQ3L5ueN8wDjXb%2BbXX9qTA%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008091.html">
+   <LINK REL="Next"  HREF="008095.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Suggestions regarding Image Editor Keyboard Accessibility</H1>
+    <B>Jonathan Hung</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Suggestions%20regarding%20Image%20Editor%20Keyboard%20Accessibility&In-Reply-To=%3CCACq11Jy8%3Dw4fBm3DFMV-Vy%3DROi_MUQ3L5ueN8wDjXb%2BbXX9qTA%40mail.gmail.com%3E"
+       TITLE="Suggestions regarding Image Editor Keyboard Accessibility">jhung at ocad.ca
+       </A><BR>
+    <I>Thu Aug 11 14:48:50 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008091.html">Suggestions regarding Image Editor Keyboard Accessibility
+</A></li>
+        <LI>Next message: <A HREF="008095.html">Suggestions regarding Image Editor Keyboard Accessibility
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8094">[ date ]</a>
+              <a href="thread.html#8094">[ thread ]</a>
+              <a href="subject.html#8094">[ subject ]</a>
+              <a href="author.html#8094">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Pulkit,
+
+I had an opportunity to play around with the Image Editor on a local server
+and it looks really great! Good work.
+
+Traditionally in a webpage / portal design the follow keyboard navigation
+works well. I'm providing this here as background information on a
+traditional interaction:
+- Tab key changes focus between top-level items
+- Shift+Tab would put focus to the previous top-level focusable item
+- Enter key changes focus to the first focusable item inside the currently
+focused object
+- Once inside a 2nd level object, arrow keys are used to move between items.
+
+Joseph Scheuhammer has had some experience implementing this, perhaps he can
+provide some insight. I've CC'ed him on this email.
+
+For the Image Editor, keyboard access similar to the Fluid Infusion Image
+Reorderer may work nicely (
+<A HREF="http://build.fluidproject.org/infusion/demos/reorderer/imageReorderer/html/imageReorderer.html">http://build.fluidproject.org/infusion/demos/reorderer/imageReorderer/html/imageReorderer.html</A>).
+You will want to resize the Image Reorderer window so the images are
+arranged 3x2 grid to see how this may work.
+
+Essentially:
+- Tab key moves focus around top level items including the crop bounding
+box.
+- Enter key puts focus on the top-left drag handle
+- Arrow key moves focus between drag handles (up and down keys puts focus on
+the drag handle immediately below the current selected handle).
+- While holding CTRL, pressing an Arrow key would begin a &quot;drag&quot; action.
+- Releasing CTRL will conclude a drag action.
+- Similarly, if focus is on the crop bounding box (not on a handle), holding
+CTRL+arrow keys will move the crop bounding box around the canvas. Although,
+I can see this particular interaction not requiring the CTRL modifier - but
+I think it's good to keep the keyboard interactions for &quot;moving something&quot;
+consistent.
+
+
+An alternative to the CTRL+Arrow key interaction is to use the Enter key as
+a move mode &quot;on and off&quot; when a drag handle is selected:
+- Tab key moves focus around top level items including the crop bounding
+box.
+- Enter key puts focus on the top-left drag handle
+- Arrow key moves focus between drag handles (up and down keys puts focus on
+the drag handle immediately below the current selected handle).
+- Pressing Enter key while a drag handle is selected puts the drag handle in
+&quot;move mode&quot;.
+- Pressing an Arrow key would move the drag handle.
+- Pressing Enter key again would conclude &quot;move mode&quot; and the originally
+selected handle remains selected.
+- Similarly, if focus is on the crop bounding box (not on a handle), Enter
+key will move the crop bounding box in and out of move mode.
+
+This alternative interaction may actually be desirable because it doesn't
+require the user to hold down two keys simultaneously - thus reducing motor
+skill requirement and overall user error.
+
+As a side note, ESC key should be used cautiously because it's already
+pretty overloaded - the browser uses this, as well as several assistive
+technologies use it (i.e. some screen readers use it to stop voice
+playback).
+
+
+Anyone else have any thoughts? Anyone care to refine these keyboard
+interactions?
+
+- Jon.
+
+---
+Jonathan Hung / <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jhung at ocad.ca</A> &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">jhung.utoronto at gmail.com</A>&gt;
+IDRC - Interaction Designer / Researcher
+Tel: (416) 977-6000 x3959
+Fax: (416) 977-9844
+
+
+
+On Thu, Aug 11, 2011 at 5:31 AM, Pulkit Goyal &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">pulkit110 at gmail.com</A>&gt; wrote:
+
+&gt;<i> Hi everybody,
+</I>&gt;<i>
+</I>&gt;<i> I have implemented the key board accessibility feature for the CropperUI
+</I>&gt;<i> component. For now, it works as follows:
+</I>&gt;<i>
+</I>&gt;<i> When the user starts cropping, he is presented with a bounding box inside
+</I>&gt;<i> the canvas. The canvas is tabbable. The user can use tab to select the
+</I>&gt;<i> canvas and then activate it. After activation, the user can use the tab key
+</I>&gt;<i> to switch between different resize handles of the bounding box and then
+</I>&gt;<i> resize them using the keyboard arrow keys. The following screen shots should
+</I>&gt;<i> make it more clear:
+</I>&gt;<i>
+</I>&gt;<i> [image: image.png]
+</I>&gt;<i> [image: image.png]
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> The question that arises here is, since the tab key is used for switching
+</I>&gt;<i> between the selection handles (after the canvas is activated), the user
+</I>&gt;<i> can't tab to other components on the screen using keyboard. I haven't been
+</I>&gt;<i> able to decide on which solution would the best for this? Would it be better
+</I>&gt;<i> to have some other key to switch between the selection handles? Or is it
+</I>&gt;<i> better to have a special key (e.g. escape) to shift the focus out of canvas
+</I>&gt;<i> and switch back to original keyboard handlers?
+</I>&gt;<i>
+</I>&gt;<i> I look forward to hearing suggestions about the keyboard accessibility. I
+</I>&gt;<i> am open to hearing new ideas about additional keyboard shortcuts as well.
+</I>&gt;<i>
+</I>&gt;<i> Thanks.
+</I>&gt;<i>
+</I>&gt;<i>  --
+</I>&gt;<i> Regards
+</I>&gt;<i> Pulkit
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20110811/f3f1435a/attachment-0001.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20110811/f3f1435a/attachment-0001.html</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: image.png
+Type: image/png
+Size: 538130 bytes
+Desc: not available
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20110811/f3f1435a/attachment-0002.png">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20110811/f3f1435a/attachment-0002.png</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: image.png
+Type: image/png
+Size: 843892 bytes
+Desc: not available
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20110811/f3f1435a/attachment-0003.png">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20110811/f3f1435a/attachment-0003.png</A>&gt;
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008091.html">Suggestions regarding Image Editor Keyboard Accessibility
+</A></li>
+	<LI>Next message: <A HREF="008095.html">Suggestions regarding Image Editor Keyboard Accessibility
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8094">[ date ]</a>
+              <a href="thread.html#8094">[ thread ]</a>
+              <a href="subject.html#8094">[ subject ]</a>
+              <a href="author.html#8094">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

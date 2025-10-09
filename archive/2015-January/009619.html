@@ -1,0 +1,157 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> A &quot;good function&quot;
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20A%20%22good%20function%22&In-Reply-To=%3C54AEA636.9070701%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   
+   <LINK REL="Next"  HREF="009620.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>A &quot;good function&quot;</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20A%20%22good%20function%22&In-Reply-To=%3C54AEA636.9070701%40colorado.edu%3E"
+       TITLE="A &quot;good function&quot;">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Thu Jan  8 10:45:58 EST 2015</I>
+    <P><UL>
+        
+        <LI>Next message: <A HREF="009620.html">A &quot;good function&quot;
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9619">[ date ]</a>
+              <a href="thread.html#9619">[ thread ]</a>
+              <a href="subject.html#9619">[ subject ]</a>
+              <a href="author.html#9619">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>A &quot;good function&quot; is
+
+i) A pure function, one without side-effects whose return value depends only on its arguments
+ii) One which is available at a stable public name in a global namespace
+iii) One which performs work only linearly proportional to the size of its arguments (considered as structures)
+
+
+The first criterion has long been of recognised importance to Computer Science - 
+<A HREF="https://en.wikipedia.org/wiki/Pure_function">https://en.wikipedia.org/wiki/Pure_function</A> . The second criterion has been increasingly recognised by us in 
+Fluid, especially in our more mature work after, say, mid-2009. The third criterion is only more recently 
+becoming recognised in its value an implications.
+
+The prime goal of all our work is transparency - primarily, transparency of the systems that we create from 
+the point of view of our integrators, users, and the tools that they use (including any UI of the resulting 
+system itself) - without transparency, we can't deliver on accessibility, which requires all the behaviour 
+of the system to be at the user's disposal. Criterion iii) is specifically a reaction against the very 
+popular notion of a &quot;computationally complete&quot; or &quot;Turing-complete&quot; language or system. By definition, such 
+a system can &quot;compute any computable function&quot; and therefore also by definition one that is as least 
+transparent as possible. A system which can &quot;compute any computable function&quot; could indeed do absolutely 
+anything - including consuming unbounded resources of time and space, as well as possibly never terminating. 
+These are &quot;classically undesirable&quot; features of any user system - but together with these undesirable 
+properties come other, analogous problems of the kind we are more interested in in our communities: a system 
+based on this kind of code is hard to analyse, hard to transform and adapt for other purposes, and hard to 
+author by non-specialists. I think it's only more recently becoming clear that attacking such problems from 
+the angle of strict bounds on complexity (and thus on coding styles) is a productive way of finding our way 
+to meeting these more precarious and indefinable values through relatively tractable and hard-edged, 
+measurable properties.
+
+This issue came up since I was recently talking over with Colin a &quot;transforming function&quot; I had written for 
+our OAuth-secured flow manager's test fixtures, named &quot;gpii.test.cloudBased.oauth2.buildDisruptedFixture&quot; 
+and currently housed at 
+<A HREF="https://github.com/simonbates/universal/blob/GPII-17/gpii/node_modules/testing/src/CloudBasedOAuth2.js#L343">https://github.com/simonbates/universal/blob/GPII-17/gpii/node_modules/testing/src/CloudBasedOAuth2.js#L343</A> 
+in Simon's branch of GPII universal.
+
+There are a few things about this function which are rather clunky and undesirable - although it does at 
+least embody a model that &quot;Infusion IoC is a JSON dialect which has JavaScript as its metalanguage&quot;, 
+implying that we at least *have* a metalanguage, and it is a commonly-understood and widely used one - as 
+opposed to other environments which either have no metalanguage or have an ad hoc one written in an 
+unintelligible dialect such as &quot;aspects&quot;. Eliminating those kinds of systems leaves only LISP in the same 
+camp as us, which astonishingly succeeded in being a language which almost precisely coincided with its own 
+metalanguage.
+
+Why do we need a metalanguage of this or any kind? It is because this is the language that our authoring 
+tools will one day be written in. But for the time being, if we left the issue by saying that &quot;our 
+metalanguage is JavaScript&quot;, it could be argued that we've made our problem substantially worse - 
+JavaScript, being Turing-complete is itself very hard to author effectively and transparently. So I was left 
+pondering, &quot;What is that, if anything, that is actually 'good' about functions such as 
+'gpii.test.cloudBased.oauth2.buildDisruptedFixture'&quot;, and could initially only come up with points i) and 
+ii) above which didn't seem terribly promising.
+
+However, putting condition iii) into the mix does seem to leave us somewhat further along. For a start, 
+there are vastly fewer functions that satisfy condition iii), and there are also vastly fewer language 
+features and coding styles which are permissible in them. They are able to use all the basic operators of 
+JavaScript (member access, arithmetic/logic operations, etc.) as well as one of the control flow elements - 
+if/then/else. However, they must obey strong restrictions in order to be &quot;obviously provable&quot; from a static 
+analysis that they meet condition iii) -
+
+a) Any looping primitives must be &quot;structural&quot; - that is, take the form of a fluid.each or fluid.transform 
+call applied to their direct arguments in order to be obviously &quot;non-work-magnifying&quot; - that is, not doing 
+work which grows faster than the size of their arguments - this is referred to as the use of &quot;structural 
+recursion&quot; <A HREF="https://en.wikipedia.org/wiki/Recursion_(computer_science">https://en.wikipedia.org/wiki/Recursion_(computer_science</A>)#Structural_versus_generative_recursion 
+(as opposed to &quot;generative recursion&quot;)
+b) Any functions that they call must also obey the same restrictions i) through iii)
+
+It is sort of promising that the space of these &quot;good functions&quot; appear to be algebraically closed in this 
+way - that is, a &quot;good function&quot; which obeys these stylistic restrictions and only calls other &quot;good 
+functions&quot; is itself provably &quot;good&quot; - this suggests that we are identifying something potentially stable 
+and meaningful.
+
+Notes:
+
+A) Note that the &quot;cost criterion&quot; in iii) could be relaxed slightly (or sometimes) to permit functions of 
+O(n log n) in input size, which would gain us access to elementary sorting and searching algorithms. But the 
+original form of the criterion is the one which could most straightforwardly be checked by authoring tools, 
+allowing the location of &quot;good&quot; and &quot;non-good&quot; functions of various levels of quality to be immediately 
+identified.
+
+B) Note that criterion i) especially in JavaScript should be clarified to read &quot;and one that does not modify 
+the structures passed as its arguments&quot;
+
+c) None of this discussion directly touches the issue of how we *do* handle mutable state when we meet it, 
+which is a separate though linked discussion - the link being our model transformation system -
+
+Model transformations:
+
+The classic embodiment of &quot;good functions&quot; are the transform functions attached to our model transformation 
+framework documented at <A HREF="http://wiki.gpii.net/index.php/Architecture_-_Available_transformation_functions">http://wiki.gpii.net/index.php/Architecture_-_Available_transformation_functions</A> - 
+these functions are all classically &quot;good&quot; but unfortunately our system is still far too primitive to allow 
+functions like &quot;gpii.test.cloudBased.oauth2.buildDisruptedFixture&quot; to be encoded in it - as well as the 
+resulting structure being quite verbose and hard to read/author with our current encoding. Eventually our 
+transforms should be powerful and usable enough to be the &quot;expression of choice&quot; for essentially all &quot;good 
+functions&quot; such as this one. However, it is helpful to identify the way in which this function and others 
+might be &quot;on the way to becoming good&quot; ... as well as starting to shrink the language space in which our 
+&quot;metalanguage&quot; is to be expressed.
+
+Cheers,
+Antranig
+
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	
+	<LI>Next message: <A HREF="009620.html">A &quot;good function&quot;
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9619">[ date ]</a>
+              <a href="thread.html#9619">[ thread ]</a>
+              <a href="subject.html#9619">[ subject ]</a>
+              <a href="author.html#9619">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

@@ -1,0 +1,207 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> FLUID-4353 branch work
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-4353%20branch%20work&In-Reply-To=%3C4E2FC1F9.30105%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008069.html">
+   <LINK REL="Next"  HREF="008066.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>FLUID-4353 branch work</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-4353%20branch%20work&In-Reply-To=%3C4E2FC1F9.30105%40colorado.edu%3E"
+       TITLE="FLUID-4353 branch work">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Wed Jul 27 07:44:57 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008069.html">fluid.stringTemplate and multiple replacement
+</A></li>
+        <LI>Next message: <A HREF="008066.html">!important is in the project repo - new dev process
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8065">[ date ]</a>
+              <a href="thread.html#8065">[ thread ]</a>
+              <a href="subject.html#8065">[ subject ]</a>
+              <a href="author.html#8065">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Cindy - I have had a look over the &quot;options munging&quot; branch and things are certainly going the right way. 
+It looks like you are partway through unifying the (more complex) munging operation for the Fat Panel 
+configuration with the (simpler) one you have written which goes in UIOptions, used in FullPreview and 
+NoPreview - so do continue with that today. Some suggestions to tidy up the work:
+
+i) What do people think of having a general namespacing sweep for UIOptions? Lots of things are irregularly 
+dumped into the top-level fluid.* namespace but it might be clearer to reorganise things under 
+fluid.uiOptions - and so for example
+
+fluid.fatPanelUIOptions -&gt; fluid.uiOptions.fatPanel
+fluid.renderIframe -&gt; fluid.uiOptions.renderIframe
+fluid.uiOptionsBridge -&gt; fluid.uiOptions.bridge
+fluid.fullNoPreviewUIOptions -&gt; fluid.uiOptions.fullNoPreview
+etc.
+
+ii) Make a new &quot;grade&quot; to account for the commonality between fluid.uiOptions.fullNoPreview and 
+fluid.uiOptions.fullPreview - perhaps called something like
+
+fluid.defaults(&quot;fluid.uiOptions.inline&quot;, {
+     gradeNames: [&quot;fluid.viewComponent&quot;],
+         components: {
+             uiOptionsLoader: {
+                 type: &quot;fluid.uiOptions.loader&quot;,
+                 //  container: &quot;{fullPreviewUIOptions}.container&quot; // treat this specially - see below
+             },
+             templateLoader: {
+                 priority: &quot;first&quot;,
+                 type: &quot;fluid.uiOptions.templateLoader&quot;
+             }
+         }
+     });
+
+Then you can just write
+fluid.defaults(&quot;fluid.uiOptions.fullPreview&quot;, {
+     gradeNames: [&quot;fluid.uiOptions.inline&quot;]
+); etc.
+
+iii) Put the configuration for the munger into a declarative structure in the defaults for the component. I 
+suggest something like this, in the component's defaults:
+
+
+fluid.defaults(&quot;fluid.uiOptions.inline&quot;, {
+....
+all the standard material
+....
+     uiOptionsTransform: {
+         transformer: &quot;fluid.uiOptions.mapOptions&quot;,
+         config: {
+                 &quot;*.templateLoader&quot;:                                 &quot;templateLoader&quot;,
+                 &quot;*.uiOptionsLoader.container&quot;:                       &quot;container&quot;, // special, see below
+                 &quot;*.uiOptionsLoader.*.uiOptions&quot;:                     &quot;uiOptions&quot;,
+                 &quot;*.uiOptionsLoader.*.uiOptions.*.textControls&quot;:       &quot;textControls&quot;,
+                 &quot;*.uiOptionsLoader.*.uiOptions.*.layoutControls&quot;:     &quot;layoutControls&quot;,
+                 &quot;*.uiOptionsLoader.*.uiOptions.*.linksControls&quot;:      &quot;linksControls&quot;,
+                 &quot;*.uiOptionsLoader.*.uiOptions.*.preview&quot;:            &quot;preview&quot;,
+                 &quot;*.uiOptionsLoader.*.uiOptions.*.settingStore&quot;:       &quot;settingStore&quot;,
+                 &quot;*.uiOptionsLoader.*.uiOptions.*.preview.*.enhancer&quot;: &quot;previewEnhancer&quot;
+             }
+         }
+     });
+
+Note the abbreviated &quot;*&quot; notation for the noisy paths, you might like to choose a different character or 
+convention but it is much less error-prone and more readable to condense the repeated stuff this way since 
+it is perfectly easy for fluid.uiOptions.mapOptions to work out the path. e.g. 
+&quot;*.uiOptionsLoader.*.uiOptions&quot; can expand using a utility named fluid.uiOptions.expandShortPath to 
+&quot;components.uiOptionsLoader.options.components.uiOptions&quot;
+
+Note I have written these backwards from the way you might first choose, i.e. as &quot;destinationPath&quot;: 
+&quot;sourcePath&quot; - this is for reasons that might be clearer later
+
+iv) fluid.uiOptions.mapOptions then has the following signature and suggested sketch implementation:
+
+fluid.uiOptions.mapOptions(options, config) {
+     var applier = fluid.makeChangeApplier(options);
+     fluid.each(config, function(source, dest) {
+         dest = fluid.uiOptions.expandShortPath(dest); // to expand the .*. type paths
+         var value = fluid.get(options, source);
+         applier.requestChange(dest, value, &quot;ADD&quot;);
+         applier.requestChange(source, value, &quot;DELETE&quot;);
+         }
+     );
+}
+
+Continue with manual wrappers for now - manually fish out the defaults by just calling 
+fluid.defaults(&quot;fluid.uiOptions.fullPreview&quot;).uiOptionsTransform etc., and stick &quot;container&quot; into the 
+options structure in the wrapper to make that piece of chewing work.
+
+Suggestion:
+
+     fluid.uiOptions.fullPreview = function (container, options) {
+         var mapping = fluid.defaults(&quot;fluid.uiOptions.fullPreview&quot;).uiOptionsTransform;
+         options.container = container;
+         var mappedOptions = fluid.uiOptions.mapOptions(options, mapping);
+         var that = fluid.initView(&quot;fluid.uiOptions.fullPreview&quot;, container, mappedOptions);
+         fluid.initDependents(that);
+         return that;
+     };
+
+
+
+EXPERIMENTAL STEP:
+[[v) If you are REALLY LUCKY, then all the wrapper functions can just go away magically by renaming 
+&quot;uiOptionsTransform&quot; to &quot;transformOptions&quot;, since this is exactly the configuration expected by the &quot;options 
+chewing code&quot; already written for the uploader in the 1.3.1 framework release. If you are not REALLY LUCKY 
+and something strange and uncorrectable goes wrong (probably to do with the container), then you can just 
+carry on with the manual wrapper functions.
+]]
+
+vi) Some final wrinkles -
+
+So, the fatPanel version looks like it could be driven by a config something like this:
+
+     config: {
+         &quot;*.uiOptionsBridge.options.uiOptionsOptions&quot;: &quot;uiOptions&quot;,
+         &quot;*.uiOptionsBridge.options.uiOptionsOptions.*.textControls&quot;: &quot;textControls&quot;,
+         &quot;*.uiEnhancer&quot;: &quot;previewEnhancer&quot;,  etc.
+
+the wrinkle here is getting the (possibly two) uiEnhancers straight ... although looking at the code quickly 
+by eye I don't seem to actually find the 2nd one, they all seem to be injected from this one at top level?
+
+vii) We should be able to get rid of the demands blocks at the head of FullNoPreviewUIOptions.js dealing 
+with the template paths by just adding more configuration into these files - the one in the middle can be 
+left as the remaining &quot;blot on the landscape&quot; - although I see no reason why we couldn't just deal with this 
+by means of GRADES and a slight extension to mapOptions - here is a proposed IDEAL TOTAL contents of 
+FullPreviewUIOptions.js (we don't need to get all the way there for the release):
+
+
+
+fluid.defaults(&quot;fluid.uiOptions.fullPreview&quot;, {
+     gradeNames: [&quot;fluid.uiOptions.inline&quot;],
+     transformOptions: {
+         config: {
+             &quot;templates.uiOptions&quot;, &quot;%prefixFullNoPreviewUIOptions.html&quot;, // need to recognise literal value
+             &quot;*.templateLoader.*.templatePrefix.*&quot;: &quot;prefix&quot;, // This one could just go in the shared grade
+             &quot;*.uiOptionsLoader.container&quot;: &quot;container&quot;, // similarly
+             &quot;*.uiOptionsLoader.*.uiOptions.*.preview&quot;: {
+                 type: &quot;fluid.emptySubcomponent&quot;
+             }
+         }
+     }
+);
+
+It could be as little as that! We'll do this properly in 1.5.
+
+</PRE>
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008069.html">fluid.stringTemplate and multiple replacement
+</A></li>
+	<LI>Next message: <A HREF="008066.html">!important is in the project repo - new dev process
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8065">[ date ]</a>
+              <a href="thread.html#8065">[ thread ]</a>
+              <a href="subject.html#8065">[ subject ]</a>
+              <a href="author.html#8065">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

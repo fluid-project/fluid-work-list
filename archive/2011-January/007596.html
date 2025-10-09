@@ -1,0 +1,194 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> SVN-Git migration plan
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20SVN-Git%20migration%20plan&In-Reply-To=%3Cifipxrbcdcql5t1m7jpxt8un.1296422452345%40email.android.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007595.html">
+   <LINK REL="Next"  HREF="007597.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>SVN-Git migration plan</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20SVN-Git%20migration%20plan&In-Reply-To=%3Cifipxrbcdcql5t1m7jpxt8un.1296422452345%40email.android.com%3E"
+       TITLE="SVN-Git migration plan">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Sun Jan 30 21:20:52 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007595.html">SVN-Git migration plan
+</A></li>
+        <LI>Next message: <A HREF="007597.html">SVN-Git migration plan
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7596">[ date ]</a>
+              <a href="thread.html#7596">[ thread ]</a>
+              <a href="subject.html#7596">[ subject ]</a>
+              <a href="author.html#7596">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Thanks for all this careful analysis and presentation of alternatives, Jamon. To me, option 2 sounds fine. An important part of our responsibility in keeping a source history is keeping track of IP - however, empty revisions could could carry no IP. I think it is important to get our work into git as soon as is practicable and option 2 seems the fastest approach which will yield an acceptable result.
+One issue might be that we have some implementation which depended on the existence of a particular empty directory, and that a git checkout of this history would produce a non-working image. I believe there has only ever been one instance of this issue, in the mid-period of Engage... but as I understand it, none of the other options would help with this in any case, since empty directories cannot be represented in git.
+That's my opinion - Colin, what are your thoughts?
+
+
+Jamon Camisso &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">jamonation at gmail.com</A>&gt; wrote:
+
+&gt;<i>On 1/25/2011 4:07 PM, Jamon Camisso wrote:
+</I>&gt;&gt;<i> For anyone who is interested, here is a list of all relevant directories
+</I>&gt;&gt;<i> from SVN, including those that were deleted at some point in the past.
+</I>&gt;&gt;<i> The plan is to map what Colin has outlined below to directories in this
+</I>&gt;&gt;<i> file, and then to convert each to a tag, branch, or master branch
+</I>&gt;&gt;<i> depending on where it needs to live in Git.
+</I>&gt;<i>
+</I>&gt;<i>Responding to myself here, and would like to hear from people about the 
+</I>&gt;<i>following:
+</I>&gt;<i>
+</I>&gt;<i>Justin and I have been working on importing SVN into Git this week, with 
+</I>&gt;<i>a fair amount of success. We managed to cut infusion down to about 
+</I>&gt;<i>22-24mb by removing extraneous psd files from the repository.
+</I>&gt;<i>
+</I>&gt;<i>However, in shuffling repositories and branches around, we have 
+</I>&gt;<i>discovered that the tool being used svn-all-fast-export[1][2] does not 
+</I>&gt;<i>incorporate SVN commits to empty directories into the git repository. 
+</I>&gt;<i>This behaviour is by design - both Git and Mercurial explicitly do not 
+</I>&gt;<i>support tracking directories.
+</I>&gt;<i>
+</I>&gt;<i>This feature (or bug depending on which side of the fence is most 
+</I>&gt;<i>attractive or comfortable) means that where historical changes to SVN 
+</I>&gt;<i>like the move from /utoronto/fluid to /fluid occurred, the particular 
+</I>&gt;<i>commit tracking that change is not present in Git.
+</I>&gt;<i>
+</I>&gt;<i>One of goals during this migration to Git is to preserve as much history 
+</I>&gt;<i>in the various repositories that are being forked as possible. This 
+</I>&gt;<i>attempt at maintaining the historical integrity of Fluid's source code 
+</I>&gt;<i>repositories will ensure that future members or external participants in 
+</I>&gt;<i>the Fluid community will have access to relevant information about the 
+</I>&gt;<i>historical development of various projects.
+</I>&gt;<i>
+</I>&gt;<i>With all that in mind, Justin and I can think of a few options that are 
+</I>&gt;<i>or will be more or less palatable to those who have read this far:
+</I>&gt;<i>
+</I>&gt;<i>Option 1) Stick with SVN. Unlikely. This choice would not be in keeping 
+</I>&gt;<i>with the distributed collaborative nature of Fluid. As such it would be 
+</I>&gt;<i>a very unsavory outcome.
+</I>&gt;<i>
+</I>&gt;<i>Option 2) Use svn-all-fast-export as it currently runs, with the proviso 
+</I>&gt;<i>that any SVN commit of an empty directory or directories will be elided 
+</I>&gt;<i>from the history of the repository. This option is semi-palatable in 
+</I>&gt;<i>that the final repositories would look and behave exactly as if they 
+</I>&gt;<i>were created in Git in the first place.
+</I>&gt;<i>
+</I>&gt;<i>Option 3) Convert repositories using svn-all-fast-export and run &quot;git 
+</I>&gt;<i>commit --append&quot; on each commit in question. Said commits can be found 
+</I>&gt;<i>using the output of the svn-all-fast-export tool with full rule 
+</I>&gt;<i>debugging output enabled and piped to a log file or extracted directly 
+</I>&gt;<i>using grep:
+</I>&gt;<i>
+</I>&gt;<i>grep -E &quot;Exporting revision ([0-9]{4,5})?{4,5}(.*)nothing to do&quot; import.log
+</I>&gt;<i>
+</I>&gt;<i>That output (of 4286 commits) could then be matched to specific commits 
+</I>&gt;<i>that solely affected A/D changes to directories in SVN. For example, 
+</I>&gt;<i>r4124-4126 is one such series of commits.
+</I>&gt;<i>
+</I>&gt;<i>Whereas each Git commit would initially look like the following:
+</I>&gt;<i>
+</I>&gt;<i>commit ec2571d0833cbd72fa42d471ba2acdbe9ece71dd
+</I>&gt;<i>Author: Joseph Scheuhammer &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">jscheuhammer at ocad.ca</A>&gt;
+</I>&gt;<i>Date:   Fri May 18 15:56:36 2007 +0000
+</I>&gt;<i>
+</I>&gt;<i>     Initial Fluid branch of Berkeley's Gallery Tool
+</I>&gt;<i>
+</I>&gt;<i>     svn path=/utoronto/fluid/gallery/; revision=4126
+</I>&gt;<i>
+</I>&gt;<i>The affected commits can then be edited to look like this:
+</I>&gt;<i>
+</I>&gt;<i>     svn path=/utoronto/fluid/gallery/; revision=4124,4125,4126
+</I>&gt;<i>     Extra comment here pointing to Wiki, or SVN, or a file in Git
+</I>&gt;<i>     outlining changes to the repository
+</I>&gt;<i>
+</I>&gt;<i>Option 4) Hack on svn-all-fast-export to make it do something with 
+</I>&gt;<i>directory modifications. This option would likely take a fair amount of 
+</I>&gt;<i>time and work to get it working just right, and is not in keeping with 
+</I>&gt;<i>the fundamental design of Git.
+</I>&gt;<i>
+</I>&gt;<i>Option 5) Use a different tool altogether, like git-svn, or the original 
+</I>&gt;<i>svn2git tool. These tools are not nearly as sophisticated as 
+</I>&gt;<i>svn-all-fast-export in that they are a) incredibly slow and b) unable to 
+</I>&gt;<i>track changes to a file's location between directories historically 
+</I>&gt;<i>deleted directories the same way that svn-all-fast-export does.
+</I>&gt;<i>
+</I>&gt;<i>My first preference would be Option 3. However, successfully mapping 
+</I>&gt;<i>commits of empty directories to preceding commits depends on how much 
+</I>&gt;<i>information can be extracted and correlated programmatically. If there 
+</I>&gt;<i>is too much manual work required then my other preference would be Option 2.
+</I>&gt;<i>
+</I>&gt;<i>Option 2 is viable and would be the fastest of the two. This optiont 
+</I>&gt;<i>akes into account the fact that SVN will still be online. I would 
+</I>&gt;<i>imagine that anyone who is interested enough in who created an empty 
+</I>&gt;<i>directory would probably be willing to do the work of quickly doing and 
+</I>&gt;<i>svn log -r0001 on the repository and extracting the information that way.
+</I>&gt;<i>
+</I>&gt;<i>The fact that not all information is being imported from SVN to Git 
+</I>&gt;<i>(Photoshop psd files for example) makes option 2 that much more 
+</I>&gt;<i>compelling in that it would take very little time to freeze SVN and just 
+</I>&gt;<i>do the conversion.
+</I>&gt;<i>
+</I>&gt;<i>In the end options 2 and 3 both preserve information about empty 
+</I>&gt;<i>directories, albeit in two different locations. Whereas the former 
+</I>&gt;<i>retains an intact record in SVN, the latter entails taking small 
+</I>&gt;<i>liberties with the historical record in Git. However, in both cases, the 
+</I>&gt;<i>fact that committer X created directory Y will still be easily gleaned 
+</I>&gt;<i>from some easily found and well documented location for those who are 
+</I>&gt;<i>interested in such information.
+</I>&gt;<i>
+</I>&gt;<i>tl;dr there is no easy way to import empty directories into Git. Option 
+</I>&gt;<i>2 is less disruptive and faster, while leaving information in multiple 
+</I>&gt;<i>locations. Option 3 will require some small amount of historical 
+</I>&gt;<i>revisionism, while retaining what history and files are deemed important 
+</I>&gt;<i>in one repository format.
+</I>&gt;<i>
+</I>&gt;<i>Feedback is welcome at this point. I imagine Colin and Antranig will be 
+</I>&gt;<i>especially interested in sharing their thoughts.
+</I>&gt;<i>
+</I>&gt;<i>Regards, Jamon
+</I>&gt;<i>
+</I>&gt;<i>[1] <A HREF="http://packages.debian.org/testing/main/svn-all-fast-export">http://packages.debian.org/testing/main/svn-all-fast-export</A>
+</I>&gt;<i>[2] svn-all-fast-export has been forked and named svn2git, the confusing 
+</I>&gt;<i>part being that there is a Ruby project that precedes the fork with the 
+</I>&gt;<i>same name..)
+</I>&gt;<i>_______________________________________________________
+</I>&gt;<i>fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i>To unsubscribe, change settings or access archives,
+</I>&gt;<i>see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I></PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007595.html">SVN-Git migration plan
+</A></li>
+	<LI>Next message: <A HREF="007597.html">SVN-Git migration plan
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7596">[ date ]</a>
+              <a href="thread.html#7596">[ thread ]</a>
+              <a href="subject.html#7596">[ subject ]</a>
+              <a href="author.html#7596">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

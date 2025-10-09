@@ -1,0 +1,155 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> A css discussion...
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20A%20css%20discussion...&In-Reply-To=%3Cop.ue56y1r9ueiflo%40jacob-3773405e4%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002377.html">
+   <LINK REL="Next"  HREF="002380.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>A css discussion...</H1>
+    <B>Jacob Farber</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20A%20css%20discussion...&In-Reply-To=%3Cop.ue56y1r9ueiflo%40jacob-3773405e4%3E"
+       TITLE="A css discussion...">jacob.farber at utoronto.ca
+       </A><BR>
+    <I>Thu Jul 31 18:58:03 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002377.html">A css discussion...
+</A></li>
+        <LI>Next message: <A HREF="002380.html">A css discussion...
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2378">[ date ]</a>
+              <a href="thread.html#2378">[ thread ]</a>
+              <a href="subject.html#2378">[ subject ]</a>
+              <a href="author.html#2378">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>This is exactly what Eli and I are attempting to solve.
+Placement and physical organization of the files and they're respective  
+content still needs to be fleshed out a fair bit. One way is to break it  
+down by function (so for each component would have its own CSS file,  
+and/or share a common css file for global state declarations, and within  
+each components file there would be a breakdown of presentation, states,  
+etc).
+
+Im trying to quite my habit of underscorism, but group therapy takes a bit  
+of time...
+
+
+On Thu, 31 Jul 2008 14:47:35 -0400, Antranig Basman  
+&lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">antranig at caret.cam.ac.uk</A>&gt; wrote:
+
+&gt;<i> Yes, I think that sounds like a good strategy, although I'm sure
+</I>&gt;<i> you will find that Colin despises your underscorism :)
+</I>&gt;<i> A further issue is where physically to package &quot;built-in&quot; CSS
+</I>&gt;<i> styles and what convention to establish for finding these things -
+</I>&gt;<i> perhaps the &quot;Fluid Loader&quot; that I have drafting up might help with
+</I>&gt;<i> this.
+</I>&gt;<i> As I questioned on the channel a few days ago where to put things
+</I>&gt;<i> like the default CSS file for the tiny little &quot;Undo&quot; visual
+</I>&gt;<i> state that appears when you change a field.
+</I>&gt;<i>
+</I>&gt;<i> For example, this now consists of the words
+</I>&gt;<i>
+</I>&gt;<i> .fluid-undo {
+</I>&gt;<i>   font-size: smaller;
+</I>&gt;<i> }
+</I>&gt;<i>
+</I>&gt;<i> which violates all kinds of criteria on sensible naming and
+</I>&gt;<i> packaging.
+</I>&gt;<i>
+</I>&gt;<i> Cheers,
+</I>&gt;<i> A.
+</I>&gt;<i>
+</I>&gt;<i> Jacob Farber wrote:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Hello,
+</I>&gt;&gt;<i> Eli and I are working on a system to neatly package our components into
+</I>&gt;&gt;<i> more approachable examples of what they can do. In doing so, the
+</I>&gt;&gt;<i> discussion led to a technique I wanted to toss around:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> The ideas was about separating CSS selectors and CSS as other functions.
+</I>&gt;&gt;<i> What we do now is something like this-
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> &lt;div class=&quot;mySelector-disabled&quot;&gt;&lt;/div&gt;
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> which represents a lot information.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Sometimes we prefix the class with &quot;mySelector&quot; and save that as a
+</I>&gt;&gt;<i> selector, we attach a suffix like &quot;disabled&quot; to represent a state for  
+</I>&gt;&gt;<i> the
+</I>&gt;&gt;<i> element, or maybe we even bake the state into the javascript that spits
+</I>&gt;&gt;<i> out visual effects like $(&quot;div.mySelector&quot;).css(&quot;display&quot;,&quot;none&quot;).
+</I>&gt;&gt;<i> More so, we overload this element with css stylings through either that
+</I>&gt;&gt;<i> class name and/or css3 selector patterns (which are fragile).
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> What about a more semantic and recycleable approach, where you divide
+</I>&gt;&gt;<i> class names into roles (Selector, State, Presentation)?
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> &lt;div class=&quot;mySelector state_disabled theme_redAndBlue&quot;&gt;&lt;/div&gt;
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Here, by default we can offer a semantic class name as a selector, or
+</I>&gt;&gt;<i> allow the implementor to override it with another pattern (maybe no  
+</I>&gt;&gt;<i> class
+</I>&gt;&gt;<i> name at all), without any negative effects on presentation or state.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> We can offload the presentation into an easy to read canned css group or
+</I>&gt;&gt;<i> file where a designer can easily modify it or erase its properties
+</I>&gt;&gt;<i> entirely.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> we can also offload the elemetns state into a more semantic and  
+</I>&gt;&gt;<i> re-usable
+</I>&gt;&gt;<i> class name, which will be easier to maintain and reduce the amount of  
+</I>&gt;&gt;<i> code
+</I>&gt;&gt;<i> required to achieve certain effects (state_focus/blur,
+</I>&gt;&gt;<i> state_disabled/enabled, state_valid/invalid, etc)
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> The idea is we've put a lot of brainpower into making our JS less  
+</I>&gt;&gt;<i> fragile
+</I>&gt;&gt;<i> and prone to breakage, but I think CSS needs the same TLC.
+</I>&gt;&gt;<i> Any thoughts?
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> --
+</I>&gt;&gt;<i> Jacob Farber
+</I>&gt;&gt;<i> _______________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list
+</I>&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+
+
+-- 
+Jacob Farber
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002377.html">A css discussion...
+</A></li>
+	<LI>Next message: <A HREF="002380.html">A css discussion...
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2378">[ date ]</a>
+              <a href="thread.html#2378">[ thread ]</a>
+              <a href="subject.html#2378">[ subject ]</a>
+              <a href="author.html#2378">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

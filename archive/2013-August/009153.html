@@ -1,0 +1,98 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Former comment on FLUID-4907 branch
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Former%20comment%20on%20FLUID-4907%20branch&In-Reply-To=%3C5202B24D.4010609%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009150.html">
+   <LINK REL="Next"  HREF="009154.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Former comment on FLUID-4907 branch</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Former%20comment%20on%20FLUID-4907%20branch&In-Reply-To=%3C5202B24D.4010609%40colorado.edu%3E"
+       TITLE="Former comment on FLUID-4907 branch">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Wed Aug  7 16:47:09 EDT 2013</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009150.html">Re: How to specify container element for textSlze/lineHeight enactors?
+</A></li>
+        <LI>Next message: <A HREF="009154.html">Discovery Tool: Updated on development
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9153">[ date ]</a>
+              <a href="thread.html#9153">[ thread ]</a>
+              <a href="subject.html#9153">[ subject ]</a>
+              <a href="author.html#9153">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi cindyli - given our lack of logs, I'm resurrecting my comment about 
+this branch in the channel just now. It was a comment on a former line 
+84 of Builder.js which has now become outdated. Broadly similar material 
+now seems to be in place around line 94 -
+Cheers,
+Antranig
+
+  src/components/uiOptions/js/Builder.js outdated diff
+  @@ -0,0 +1,150 @@
+  +
+  +    fluid.defaults(&quot;fluid.uiOptions.assembler.uie&quot;, {
+  +        gradeNames: [&quot;autoInit&quot;, &quot;fluid.viewComponent&quot;, 
+&quot;fluid.originalEnhancerOptions&quot;],
+  +        components: {
+  +            store: {
+  +                type: &quot;fluid.globalSettingsStore&quot;
+  +            },
+  +            enhancer: {
+  +                type: &quot;fluid.uiEnhancer&quot;,
+  +                container: &quot;body&quot;,
+  +                options: {
+  +                    gradeNames: 
+[&quot;{fluid.uiOptions.assembler.uie}.options.componentGrades.enactors&quot;, 
+&quot;{fluid.uiOptions.assembler.uie}.options.componentGrades.rootModel&quot;],
+  +                    listeners: {
+  +                        onCreate: {
+  +                            listener: &quot;fluid.set&quot;,
+  +                            args: [fluid.staticEnvironment, 
+&quot;uiEnhancer&quot;, &quot;{that}&quot;]
+
+  amb26 repo collab 5 days ago
+This action now occurs in two places - firstly in the &quot;pageEnhancer&quot; 
+component, and now in this &quot;assembler&quot; - we need to ensure that it 
+occurs in just one place, and somewhere where the user can easily access 
+it. Can we rewrite the pageEnhancer in terms of this &quot;assembler&quot;? It 
+seems all that is required is a more flexible binding to the 
+&quot;gradeNames&quot; option on line 80
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009150.html">Re: How to specify container element for textSlze/lineHeight enactors?
+</A></li>
+	<LI>Next message: <A HREF="009154.html">Discovery Tool: Updated on development
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9153">[ date ]</a>
+              <a href="thread.html#9153">[ thread ]</a>
+              <a href="subject.html#9153">[ subject ]</a>
+              <a href="author.html#9153">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

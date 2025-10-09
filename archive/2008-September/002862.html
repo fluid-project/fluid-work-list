@@ -1,0 +1,153 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Reorderer in Sakai announcements
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Reorderer%20in%20Sakai%20announcements&In-Reply-To=%3CC5065B68.F969%25gsilver%40umich.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002861.html">
+   <LINK REL="Next"  HREF="002864.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Reorderer in Sakai announcements</H1>
+    <B>Gonzalo Silverio</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Reorderer%20in%20Sakai%20announcements&In-Reply-To=%3CC5065B68.F969%25gsilver%40umich.edu%3E"
+       TITLE="Reorderer in Sakai announcements">gsilver at umich.edu
+       </A><BR>
+    <I>Mon Sep 29 14:16:08 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002861.html">Reorderer in Sakai announcements
+</A></li>
+        <LI>Next message: <A HREF="002864.html">Reorderer in Sakai announcements
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2862">[ date ]</a>
+              <a href="thread.html#2862">[ thread ]</a>
+              <a href="subject.html#2862">[ subject ]</a>
+              <a href="author.html#2862">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>I'd be glad to and will do so - but I was not sure where the issue was, on
+the component or on the implementation - did not want to raise a false
+issue.
+
+    -Gonzalo
+
+
+On 9/29/08 10:10 AM, &quot;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">justin.obara at utoronto.ca</A>&quot; &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">justin.obara at utoronto.ca</A>&gt;
+wrote:
+
+&gt;<i> Hi Gonzalo,
+</I>&gt;<i> 
+</I>&gt;<i> Would you be able to file the bugs you found in jira? If not please
+</I>&gt;<i> let me know and I'll try to do it.
+</I>&gt;<i> 
+</I>&gt;<i> I'm not sure if the reorderer has ever been used on tables before, at
+</I>&gt;<i> least I haven't seen it.
+</I>&gt;<i> 
+</I>&gt;<i> Thanks
+</I>&gt;<i> Justin
+</I>&gt;<i> 
+</I>&gt;<i> Quoting Gonzalo Silverio &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">gsilver at umich.edu</A>&gt;:
+</I>&gt;<i> 
+</I>&gt;&gt;<i> Hi,
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> We have been working on integrating the reorderer in the Sakai announcements
+</I>&gt;&gt;<i> list as a test. Here are some preliminary observations, some caveats, and a
+</I>&gt;&gt;<i> request for assistance.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> On the skinning side the selector order that worked best to avoid conflicts
+</I>&gt;&gt;<i> with external (implementor) styles and internal (reorderer) styles was the
+</I>&gt;&gt;<i> following:
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> .orderable-default
+</I>&gt;&gt;<i> .orderable-hover
+</I>&gt;&gt;<i> .orderable-dragging
+</I>&gt;&gt;<i> .orderable-selected
+</I>&gt;&gt;<i> .orderable-avatar
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> The only !important override was used in the &quot;.orderable-avatar&quot; selector,
+</I>&gt;&gt;<i> to override the &quot;.orderable-hover&quot; in cases where both were addressing the
+</I>&gt;&gt;<i> same attribute, since both are applied to the same element/state.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Since &quot;.ui-draggable&quot; and &quot;.ui-droppable&quot; seem to be applied to all states,
+</I>&gt;&gt;<i> they were less useful for distinguishing between states. Is this true?
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Oddities
+</I>&gt;&gt;<i> --------
+</I>&gt;&gt;<i> The Sakai announcements list is a table, with up to seven columns, each row
+</I>&gt;&gt;<i> having a set of links and a checkbox input, at least when the site owner is
+</I>&gt;&gt;<i> viewing it. I applied the &quot;uniqueprefix.orderableX&quot; to the &lt;tr/&gt;
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> - Win/Internet Explorer 6 -
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> 1) Checkboxes are unchecked after a drag
+</I>&gt;&gt;<i> 2) It is virtually impossible to &quot;paint&quot; &quot;.orderable-drop-marker&quot; - the
+</I>&gt;&gt;<i> table rows separate to the specified height as the avatar enters the area,
+</I>&gt;&gt;<i> but that is it, no background, borders, etc. are rendered.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> - All OS/Firefox 2/3 -
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> A dropped row will sometimes drop as if the allowable droppable target was
+</I>&gt;&gt;<i> the first cell of the standard row. Adding anything to all rows that
+</I>&gt;&gt;<i> explicitly gives it a block character (like &quot;display:block, display:table&quot;)
+</I>&gt;&gt;<i> fixes this - but it makes a hash of the table layout.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> You can see the above at:
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Bare bones, shows Firefox problem:
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i>     <A HREF="http://www.umich.edu/~gsilver/reorderer/index2.html">http://www.umich.edu/~gsilver/reorderer/index2.html</A>
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Some attempt at styling, &quot;display:table&quot; applied to rows (I know, I know):
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i>     <A HREF="http://www.umich.edu/~gsilver/reorderer">http://www.umich.edu/~gsilver/reorderer</A>
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Any thoughts? Has the reorderer been used with a table before? I think some
+</I>&gt;&gt;<i> of the issues listed may be due to that perhaps?
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Many thanks.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i>     -Gonzalo
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> _______________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list
+</I>&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002861.html">Reorderer in Sakai announcements
+</A></li>
+	<LI>Next message: <A HREF="002864.html">Reorderer in Sakai announcements
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2862">[ date ]</a>
+              <a href="thread.html#2862">[ thread ]</a>
+              <a href="subject.html#2862">[ subject ]</a>
+              <a href="author.html#2862">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

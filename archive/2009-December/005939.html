@@ -1,0 +1,158 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Wrapping around in ListReorderer
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Wrapping%20around%20in%20ListReorderer&In-Reply-To=%3Cbb7b4f790912111221o2a896757k4cd8e773c28e59ef%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005869.html">
+   <LINK REL="Next"  HREF="005870.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Wrapping around in ListReorderer</H1>
+    <B>Armin Krauss</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Wrapping%20around%20in%20ListReorderer&In-Reply-To=%3Cbb7b4f790912111221o2a896757k4cd8e773c28e59ef%40mail.gmail.com%3E"
+       TITLE="Wrapping around in ListReorderer">mackrauss at googlemail.com
+       </A><BR>
+    <I>Fri Dec 11 20:21:03 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005869.html">Wrapping around in ListReorderer
+</A></li>
+        <LI>Next message: <A HREF="005870.html">php on titan
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5939">[ date ]</a>
+              <a href="thread.html#5939">[ thread ]</a>
+              <a href="subject.html#5939">[ subject ]</a>
+              <a href="author.html#5939">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Antranig,
+
+I worked with your description on the code and it really helped me to better
+understand what is
+going on. I created a patch that allows to turn off the wrapping for the
+listReorderer by setting
+wrapDuringMove:   false
+in the defaults.
+
+It also works for the Grid and Image Reorderer. There it prevents wrapping
+around if you use the
+left/right arrow keys.
+
+However, I am not sure if the Grid and Image Reorderer are what we want to
+have. My biggest problem
+is that the Layout Reorderer example does not work correctly any more. No
+wrapping if I move up/down
+in a column. I can not see how I turned that off.
+
+Would be great if you could give me feedback on the patch.
+
+Armin
+
+
+
+On Thu, Dec 3, 2009 at 23:20, Antranig Basman
+&lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">Antranig.Basman at colorado.edu</A>&gt;wrote:
+
+&gt;<i> Hi there Armin - the LayoutHandlers within the Reorderer are now
+</I>&gt;<i> parameterised with &quot;parallel&quot; and &quot;perpendicular&quot; &quot;strategies&quot; (if Colin has
+</I>&gt;<i> had even a thimbleful of wine this evening he is going to come after me now
+</I>&gt;<i> :)  which are used to compute the results of keyboard and other navigation.
+</I>&gt;<i> These directions are assessed relative to the &quot;dominant&quot; orientation
+</I>&gt;<i> configured into the LayoutHandler (horizontal, vertical). Around line 576
+</I>&gt;<i> these are mapped onto methods of the corresponding name in GeometricManager
+</I>&gt;<i> - the one of greatest interest to you is &quot;that.logicalFrom&quot; defined at line
+</I>&gt;<i> 464. In order to configure non-wrapped navigation, the best method would be
+</I>&gt;<i> to add an extra argument to &quot;getRelativeElement&quot; above it to defeat wrapping
+</I>&gt;<i> and then define a new GeometricManager strategy and label to go with it. The
+</I>&gt;<i> best naming would probably be to rename the existing &quot;logicalFrom&quot; to
+</I>&gt;<i> &quot;logicalWrapFrom&quot; by analogy to &quot;lockedWrapFrom&quot; below it, and call your new
+</I>&gt;<i> strategy &quot;logicalFrom&quot;. This is fine since these methods have never been
+</I>&gt;<i> advertised as part of a public API...
+</I>&gt;<i>
+</I>&gt;<i> Sorry for the slight obscurity of implementation but it at least means that
+</I>&gt;<i> this work you are doing now has a clear place to take in an existing
+</I>&gt;<i> infrastructure of named parameterisation :P
+</I>&gt;<i>
+</I>&gt;<i> Do ask more if there are any further obscure points -
+</I>&gt;<i> Cheers,
+</I>&gt;<i> A.
+</I>&gt;<i>
+</I>&gt;<i> Armin Krauss wrote:
+</I>&gt;<i>
+</I>&gt;&gt;<i> Hi everyone,
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> I am intending to work on this JIRA
+</I>&gt;&gt;<i> <A HREF="http://issues.fluidproject.org/browse/FLUID-3391">http://issues.fluidproject.org/browse/FLUID-3391</A>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> The idea is to make the wrapping around in the list reorderer configurable
+</I>&gt;&gt;<i> since it might
+</I>&gt;&gt;<i> confuse some users (especially blind user might find it challenging to
+</I>&gt;&gt;<i> move an item in a
+</I>&gt;&gt;<i> list with no end).
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> I tried to understand how it is done but I am lost. I did some diffs of
+</I>&gt;&gt;<i> old code that fixed
+</I>&gt;&gt;<i> JIRA <A HREF="http://issues.fluidproject.org/browse/FLUID-1491">http://issues.fluidproject.org/browse/FLUID-1491</A>
+</I>&gt;&gt;<i> which fixes the wrapping issue.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> There are not much comments in the code explaining what is going on and I
+</I>&gt;&gt;<i> would be
+</I>&gt;&gt;<i> happy for any help that points me in the right direction.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> I will be in tomorrow morning to work on this for 2 or 3 hours.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Thanks for any hint.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Armin
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> ------------------------------------------------------------------------
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> _______________________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20091211/0a3bbdd0/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20091211/0a3bbdd0/attachment.html</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: wrapping_reorderer_js.patch
+Type: application/octet-stream
+Size: 10624 bytes
+Desc: not available
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20091211/0a3bbdd0/attachment.obj">http://fluidproject.org/pipermail/fluid-work/attachments/20091211/0a3bbdd0/attachment.obj</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005869.html">Wrapping around in ListReorderer
+</A></li>
+	<LI>Next message: <A HREF="005870.html">php on titan
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5939">[ date ]</a>
+              <a href="thread.html#5939">[ thread ]</a>
+              <a href="subject.html#5939">[ subject ]</a>
+              <a href="author.html#5939">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

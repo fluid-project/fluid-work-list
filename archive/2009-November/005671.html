@@ -1,0 +1,143 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> CSpace help: Passing a ChangeApplier to a decorator
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20CSpace%20help%3A%20Passing%20a%20ChangeApplier%20to%20a%20decorator&In-Reply-To=%3C4AF905CE.9040307%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005667.html">
+   <LINK REL="Next"  HREF="005675.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>CSpace help: Passing a ChangeApplier to a decorator</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20CSpace%20help%3A%20Passing%20a%20ChangeApplier%20to%20a%20decorator&In-Reply-To=%3C4AF905CE.9040307%40colorado.edu%3E"
+       TITLE="CSpace help: Passing a ChangeApplier to a decorator">Antranig.Basman at colorado.edu
+       </A><BR>
+    <I>Tue Nov 10 06:18:54 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005667.html">CSpace help: Passing a ChangeApplier to a decorator
+</A></li>
+        <LI>Next message: <A HREF="005675.html">CSpace help: Passing a ChangeApplier to a decorator
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5671">[ date ]</a>
+              <a href="thread.html#5671">[ thread ]</a>
+              <a href="subject.html#5671">[ subject ]</a>
+              <a href="author.html#5671">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi - as it stands, this is a slightly subtle kind of issue relating to
+&quot;modelability&quot; of which our current distillation is here:
+<A HREF="http://wiki.fluidproject.org/display/fluid/Framework+Concepts#FrameworkConcepts-ModelObjects">http://wiki.fluidproject.org/display/fluid/Framework+Concepts#FrameworkConcepts-ModelObjects</A>
+
+The key point is that anything supplied as &quot;options&quot; should in general
+&quot;satisfy the contract of a model&quot; (even if its purpose is not to be a
+&quot;model&quot; in the strict sense). That is, applying a straightforward
+cloning operation should not destroy the function (meaning) of the
+options tree. In this case, supplying an &quot;applier&quot; as an option
+is only somewhat sound - looking at the implementation, a ChangeApplier
+actually closes over its supplied model, so it is always safely
+referring to the same object reference for the model. However, the
+ChangeApplier advertises a &quot;public model&quot; which is the only data
+member attached to its public &quot;that&quot;. This instance of the model starts
+out identical to the closed-over model, but can quite easily diverge -
+and actually will be corrupted if the applier passes through the process
+of options merging (or, as we might like to say, 'proceeds to the
+sacred Rascooarno').
+So, it is a slightly arguable issue whether an applier &quot;satisfies the
+contract of a model&quot;. Because of its design, it is impossible for its
+internal structure to be disordered so it stops functioning properly - 
+however, it is possible for any clients relying on the value of its 
+public model to be confused by seeing a corrupt one put there.
+
+So, in case you are interested in the value of the model associated with
+the applier, I suggest you transmit it through other means. One which is
+provided by the framework is as part of the &quot;fossil bolus&quot; which is
+attached to the root of the DOM tree after the rendering process. If you
+look at the implementation of fluid.applyChange, you can see that it can
+be located as follows:
+var root = fluid.findData(node, fluid.BINDING_ROOT_KEY);
+and the model bound during the rendering process will be available as
+root.data.
+
+The fluid.findData scheme has been known for a long time to not be the
+correct method of storing models and appliers in a location where they
+can be retrieved - but we have not yet implemented a better scheme which
+would probably supply a more orderly method of retrieving particular
+component instances from the DOM. What probably needs to happen is
+assigning each component instance a unique id, which appears both on
+its &quot;that&quot; as well as being used as a key to a jQuery.data block.
+
+I hope this refers to the problem you were facing, please ask again if
+I missed the point :)
+
+Cheers,
+A.
+
+
+Anastasia Cheetham wrote:
+&gt;<i> 
+</I>&gt;<i> Hi, Antranig, thanks for your help with this.
+</I>&gt;<i> 
+</I>&gt;<i> The code we were asking you about is in the CollectionSpace repository:
+</I>&gt;<i> <A HREF="https://source.collectionspace.org/collection-space/src/ui/trunk/">https://source.collectionspace.org/collection-space/src/ui/trunk/</A>
+</I>&gt;<i> 
+</I>&gt;<i> The UI in question is basically a big form with a lot of input fields. 
+</I>&gt;<i> We want to decorate one of the input fields with a small component that 
+</I>&gt;<i> presents the user with a choice of number patterns. Their choice will 
+</I>&gt;<i> cause the associated input field to be populated with a new value.
+</I>&gt;<i> 
+</I>&gt;<i> The files in question are in src/main/webapp/js, and are:
+</I>&gt;<i> 
+</I>&gt;<i> DataEntry.js:
+</I>&gt;<i> The main component on the page, and the one with the model we wish to 
+</I>&gt;<i> update. It uses a ChangeApplier.
+</I>&gt;<i> 
+</I>&gt;<i> NumberPatternChooser.js:
+</I>&gt;<i> The small component we're using to decorate one of the &lt;input&gt; fields on 
+</I>&gt;<i> the main page. We want this NumberPatternChooser to update the 
+</I>&gt;<i> DataEntry's model based on the number pattern that the user chooses.
+</I>&gt;<i> 
+</I>&gt;<i> Renderer.js:
+</I>&gt;<i> A wrapper for fluid renderer related stuff. This file is where we build 
+</I>&gt;<i> the component tree, and pass the ChangeApplier to the decorator by 
+</I>&gt;<i> adding it to the options. Now we understand that this is not the way to 
+</I>&gt;<i> do it, but we're not sure what is the appropriate way.
+</I>&gt;<i> 
+</I>&gt;<i> The code is all still a bit sketchy, so don't be surprised if some 
+</I>&gt;<i> things look a bit odd.
+</I>&gt;<i> 
+</I>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005667.html">CSpace help: Passing a ChangeApplier to a decorator
+</A></li>
+	<LI>Next message: <A HREF="005675.html">CSpace help: Passing a ChangeApplier to a decorator
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5671">[ date ]</a>
+              <a href="thread.html#5671">[ thread ]</a>
+              <a href="subject.html#5671">[ subject ]</a>
+              <a href="author.html#5671">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

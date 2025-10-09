@@ -1,0 +1,143 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> JIRA cloning and issue templates
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20JIRA%20cloning%20and%20issue%20templates&In-Reply-To=%3C3F09EE62-4F8A-4A65-886D-6BC2368C6FDF%40berkeley.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002598.html">
+   <LINK REL="Next"  HREF="002606.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>JIRA cloning and issue templates</H1>
+    <B>Allison Bloodworth</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20JIRA%20cloning%20and%20issue%20templates&In-Reply-To=%3C3F09EE62-4F8A-4A65-886D-6BC2368C6FDF%40berkeley.edu%3E"
+       TITLE="JIRA cloning and issue templates">abloodworth at berkeley.edu
+       </A><BR>
+    <I>Wed Sep  3 22:31:19 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002598.html">JIRA cloning and issue templates
+</A></li>
+        <LI>Next message: <A HREF="002606.html">JIRA cloning and issue templates
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2605">[ date ]</a>
+              <a href="thread.html#2605">[ thread ]</a>
+              <a href="subject.html#2605">[ subject ]</a>
+              <a href="author.html#2605">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Thanks so much for looking into this Gary! The subtasks issue isn't a  
+big deal for us with the Design Framework tasks as (at least  
+currently) there are no subtasks. However, it seems to me that  
+exploring #2 could save us a LOT of time. If we could just run a  
+script to create all the design tasks we'd need for a component it  
+would help a lot.
+
+I'm sure we'll get faster as time goes on, but Daphne and I probably  
+took over an hour to enter all our tasks for Inline Edit and last  
+night it probably took me an *at least* an hour to enter all the  
+dependencies on them. In the end I found the only way to look at both  
+the Design Framework example tasks AND the Inline Edit tasks was to  
+have two browsers open because it appears shared cookies between tabs  
+will mess up your filters if you're using more than one. There are  
+also TONS of opportunities for error with this copying process (and  
+when you do screw up and make an error it takes even longer).
+
+Should we enter a JIRA task for exploring the creation of a script to  
+create our tasks and dependencies? At a quick glance, there are a  
+couple examples on the Jelly reference from Gary (<A HREF="http://www.atlassian.com/software/jira/docs/latest/jelly.html">http://www.atlassian.com/software/jira/docs/latest/jelly.html</A> 
+) that I think may apply to what we are doing:
+
+Create and assign issue
+
+&lt;JiraJelly xmlns:jira=&quot;jelly:com.atlassian.jira.jelly.JiraTagLib&quot;&gt;
+   &lt;jira:CreateIssue project-key=&quot;TST&quot; summary=&quot;My Issue summary&quot;  
+issueKeyVar=&quot;keyvar&quot;/&gt;
+   &lt;jira:AssignIssue key=&quot;${keyvar}&quot; assignee=&quot;testuser&quot;/&gt;
+&lt;/JiraJelly&gt;
+
+Create Issue and Comment
+
+&lt;JiraJelly xmlns:jira=&quot;jelly:com.atlassian.jira.jelly.JiraTagLib&quot;&gt;
+   &lt;jira:CreateIssue project-key=&quot;TP&quot; issueType=&quot;Bug&quot; summary=&quot;Issue  
+summary&quot; issueKeyVar=&quot;key&quot;/&gt;
+   &lt;jira:AddComment issue-key=&quot;${key}&quot; comment=&quot;A comment on ${key}&quot;/&gt;
+&lt;/JiraJelly&gt;
+
+Cheers,
+Allison
+
+On Sep 3, 2008, at 9:24 AM, Gary Thompson wrote:
+
+&gt;<i> All,
+</I>&gt;<i>
+</I>&gt;<i> I did some research on cloning JIRA issues with subtasks and the
+</I>&gt;<i> possibility of setting up a &quot;template&quot; of JIRA issues corresponding to
+</I>&gt;<i> the newly documented Fluid project process.  Here's what I found:
+</I>&gt;<i>
+</I>&gt;<i> 1. Cloned JIRA issues can now also clone subtasks.  The newer  
+</I>&gt;<i> version of
+</I>&gt;<i> JIRA includes this functionality.  Now when cloning an issue, there  
+</I>&gt;<i> is a
+</I>&gt;<i> checkbox for cloning subtasks of the issue.  The checkbox is checked  
+</I>&gt;<i> by
+</I>&gt;<i> default.  The cloned issue must have subtasks for this function to do
+</I>&gt;<i> anything.
+</I>&gt;<i> Reference: <A HREF="http://jira.atlassian.com/browse/JRA-3742">http://jira.atlassian.com/browse/JRA-3742</A>
+</I>&gt;<i>
+</I>&gt;<i> 2. JIRA can be scripted with a scripting language called Jelly.  By
+</I>&gt;<i> writing and running a Jelly script, it appears possible to automate  
+</I>&gt;<i> the
+</I>&gt;<i> administrative process of creating/cloning the JIRA tasks that map to
+</I>&gt;<i> the Fluid process for each component.
+</I>&gt;<i> Reference: <A HREF="http://jira.atlassian.com/browse/JRA-4029">http://jira.atlassian.com/browse/JRA-4029</A>
+</I>&gt;<i> Reference: <A HREF="http://www.atlassian.com/software/jira/docs/latest/jelly.html">http://www.atlassian.com/software/jira/docs/latest/jelly.html</A>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> Gary
+</I>&gt;<i> _______________________________________________
+</I>&gt;<i> fluid-work mailing list
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+Allison Bloodworth
+Senior User Interaction Designer
+Educational Technology Services
+University of California, Berkeley
+(415) 377-8243
+<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">abloodworth at berkeley.edu</A>
+
+
+
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002598.html">JIRA cloning and issue templates
+</A></li>
+	<LI>Next message: <A HREF="002606.html">JIRA cloning and issue templates
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2605">[ date ]</a>
+              <a href="thread.html#2605">[ thread ]</a>
+              <a href="subject.html#2605">[ subject ]</a>
+              <a href="author.html#2605">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

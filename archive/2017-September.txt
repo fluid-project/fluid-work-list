@@ -1,0 +1,1644 @@
+From antranig.basman at colorado.edu  Mon Sep  4 00:22:27 2017
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Mon, 4 Sep 2017 01:22:27 +0100
+Subject: Additional Infusion questions
+In-Reply-To: <CA+u4Jaxf8oUiPJF6eCc7LSpA6wAr-c5nk9=B+xDaY7pS0dHA=g@mail.gmail.com>
+References: <CA+u4JazLu+H4mnQ68SSCnJ7W6+vnOBSrGB38yMot75yLJ86r4Q@mail.gmail.com>
+ <ee2b8243-3fbf-bbf2-bbeb-daa471bac7ca@colorado.edu>
+ <CA+u4Jaxf8oUiPJF6eCc7LSpA6wAr-c5nk9=B+xDaY7pS0dHA=g@mail.gmail.com>
+Message-ID: <48741a1a-7858-0436-1a78-5bcf618865b0@colorado.edu>
+
+Cheers Danail - yes there is indeed the forceCache option but this only really deals with part of the 
+problem caused by I/O being scattered around the design. I appreciate that you are seeking a neater design 
+where the I/O that a widget demands is located together with it in a self-contained way - but as well as 
+this not being assisted by the current framework, it lays you open to the problems of i) the layout possibly 
+jumping as each template fetch concludes, ii) needing to make extra effort to ensure that markup is not 
+appended to the document out of order, iii) surplus components around the design (the current framework is 
+not very optimised and there is a cost that might well lead to perceptible rendering delays if you construct 
+one extra component per widget).
+Given i) and ii) will require you to design an interlock that prevents rendering before all I/O has 
+completed, you may as well make this a structural part of your design and follow the pattern of pushing all 
+I/O to the top of the tree. Given this iteration of the UI is relatively unambitious with a fixed repertoire 
+of perhaps 6 or 7 different widgets, this isn't going to represent a painful dependency burden.
+
+More tomorrow!
+
+Antranig
+
+On 01/09/2017 15:20, Danail Dimitrov wrote:
+> Thank you for the incredibly detailed response Antranig! It was very helpful!
+> 
+> As a side note, we found that the templates are cached when loaded, so they are fetched only once (there is 
+> an `forceCache` (that is passed as `cache` options to the `Ajax` request) option which seems to be `true` by 
+> default - https://github.com/fluid-project/infusion/blob/master/src/framework/core/js/ResourceLoader.js#L61 
+> ). Does this solve the concern about multiple fetching of the same template?
+> *
+> *
+> Best regards,
+> Danail
+> 
+
+From aharnum at ocadu.ca  Tue Sep  5 17:30:14 2017
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Tue, 5 Sep 2017 17:30:14 +0000
+Subject: Upgrade normalize.css in Infusion
+In-Reply-To: <CAG0oyYLuMxJq0Um5HHA8U225k6UEm_MSqR=YO4cHkXKWvNjLeg@mail.gmail.com>
+References: <YTXPR0101MB168028A506E3CAAAC4B4E954D49C0@YTXPR0101MB1680.CANPRD01.PROD.OUTLOOK.COM>
+ <CAG0oyYLuMxJq0Um5HHA8U225k6UEm_MSqR=YO4cHkXKWvNjLeg@mail.gmail.com>
+Message-ID: <D5D456D3.24AD5%aharnum@ocadu.ca>
+
++1 ? given Normalize's purpose, I'd say it should always be kept up to date if it forms part of Infusion.
+
+From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca<mailto:fluid-work-bounces at lists.idrc.ocad.ca>> on behalf of Justin Obara <obara.justin at gmail.com<mailto:obara.justin at gmail.com>>
+Date: Thursday, August 31, 2017 at 8:25 AM
+To: Fluid Work <fluid-work at fluidproject.org<mailto:fluid-work at fluidproject.org>>, "Hung, Jonathan" <jhung at ocadu.ca<mailto:jhung at ocadu.ca>>
+Subject: Re: Upgrade normalize.css in Infusion
+
+For those interested, there is a change log<https://github.com/necolas/normalize.css/blob/master/CHANGELOG.md> for normalize. It?s probably worth trying to upgrade to get the latest version in Infusion.
+
+Thanks
+Justin
+
+
+
+On August 30, 2017 at 3:48:58 PM, Hung, Jonathan (jhung at ocadu.ca<mailto:jhung at ocadu.ca>) wrote:
+
+In a recent update to the Floe website, we are using a <details><summary> block for the figure caption (reference this entry on MDN<https://developer.mozilla.org/en/docs/Web/HTML/Element/details> for details on <details>). This will allow a user to expand the caption to see additional information, while keeping it all accessible.
+
+
+It would appear that the version of normalize that comes with Infusion does not support Firefox's list-item implementation of the summary element. This github issue<https://github.com/necolas/normalize.css/issues/640> explains the exact same scenario we are encountering on the Floe site.
+
+
+To see this issue in action, visit this page<http://floeproject.org/news/2017-08-30-self-assessment-toolkit.html> on the Floe site. Notice how the expander triangle visually appears in Webkit browsers, but not in Firefox. We can fix this issue on the website by using a different version of normalize.css.
+
+
+Should Infusion upgrade its version of normalize? Infusion has normalize 4.1.1<https://github.com/fluid-project/infusion/blob/master/src/lib/normalize/css/normalize.css>, and the current version is 7.0.0<https://github.com/necolas/normalize.css>.
+
+
+- Jon.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.inclusivedesign.ca/pipermail/fluid-work/attachments/20170905/4fe2a1f6/attachment.html>
+
+From obara.justin at gmail.com  Tue Sep  5 18:01:11 2017
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 5 Sep 2017 14:01:11 -0400
+Subject: Community Meeting ( September 6 ): Limits of design
+Message-ID: <CAG0oyYLkUacpxmnJu_shfnBnB0m6SA7a6frKscwhBJ6Vk2JkJA@mail.gmail.com>
+
+At this week?s Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> (
+September 6, 2017 ) Peter Fuzesi will be visiting the IDRC and leading a
+community meeting on "Limits of design".
+
+Description:
+
+I am a doctoral student at Lancaster University, supervised by Professors
+Lucy Suchman and Carol Thomas. My doctoral research project (Working title:
+>From designing for different users to economies of difference) stands at
+the intersection of Disability Studies and Science Technology and Society
+(STS). I am interested in how corporeal and technological norms and
+standards are co-articulated and circulate in bodies, devices and figures
+such as that of the user.
+
+My presentation is based on an ethnographic study on how users are
+configured
+within the UK's public healthcare system, and looks at a specialized
+Service Centre that delivers Environmental Control and Augmentative
+Alternative Communication Systems for ?Clients with Complex Needs?. The
+site is peculiar insofar as every individual user is delivered a
+personalized system, which aims to take into account the user's wider
+social, cultural and material environment and its changes. To meet these
+diverse and changing needs and to retain a flexibility to re-design
+systems, the Service Centre functions as a site for not only designing,
+maintaining but also (literally) delivering and commissioning technologies.
+By doing so, the work practices of those working at the Centre also augment
+and reconfigure market relations and infrastructures, and redraw the
+established boundaries between development/design and use/consumption.
+
+Although arguably the professionals in the Service Centre grapple with
+design problems, the language and discipline of design remains absent and
+the development of novel technological
+devices is not seen as a primary concern. It is more fitting to describe
+professional practices at the Centre as the artful integration (Suchman,
+1999) of existing technologies into an arrangement that works for the user
+in a given material and social environment. Although this iterative process
+of constant negotiation between the developer and individual results in
+several inventive solutions there are serious limitations to generalize
+these highly situated arrangements, specifically relevant for only one
+individual. This raises questions about the ways design and its products
+can be evaluated, and the ways standards, regimes of evidence and
+market success
+and failure frame our understanding of technology design and use. In sum,
+approaching and problematizing this site enables a critical reflection on
+the normative implications of concepts such as user, product/project,
+design and technology in relation to liberal individualism, mass production
+and commodity exchange.
+
+
+
+Time:
+
+2:30 - 4:00pm ET
+
+
+Location:
+
+Locally: IDRC Office <http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup
+<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo
+video conference
+
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.inclusivedesign.ca/pipermail/fluid-work/attachments/20170905/bbe6f6cb/attachment.html>
+
+From tony at raisingthefloor.org  Wed Sep  6 12:38:29 2017
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Wed, 6 Sep 2017 14:38:29 +0200
+Subject: CouchDB - managing design documents?
+In-Reply-To: <F346A697-FE0D-4B37-BDE7-D204F611397F@ocadu.ca>
+References: <D5C457F8.23631%aharnum@ocadu.ca>
+ <CAE9TW9DomeKHK9k+Fn726DCCewF7JMT08JXDKGTSDTJ8M-7c5w@mail.gmail.com>
+ <27413DB2-1635-4F6E-88CA-A7B0D31A4F9B@ocadu.ca>
+ <YTXPR0101MB127811036ECBB85AE7FBE7EFB89E0@YTXPR0101MB1278.CANPRD01.PROD.OUTLOOK.COM>
+ <CAE9TW9BmEtQoSL=sidKDtHYmKJZv7_oC0YAUYOo5O8iqB0_m4w@mail.gmail.com>
+ <CAE9TW9DwL5QKRMvwE+dCWQdbqXL0hT=-9zBxkq4ZyEQA9gFO8A@mail.gmail.com>
+ <F346A697-FE0D-4B37-BDE7-D204F611397F@ocadu.ca>
+Message-ID: <CAE9TW9CXYqetDTtvvNfjje8HVZ+73GfKEWwUMVmdM4DaFCiGCA@mail.gmail.com>
+
+Hi, All.
+
+Thanks for your patience.  Monday, September 11th is the only day everyone
+was available.  As everyone could make all three slots, I picked
+16:00-17:00 CET.  I sent an invite to everyone who responded to the poll,
+you can also see the meeting on the GPII Public Collaboration Calendar.
+
+Cheers,
+
+
+Tony
+
+On Thu, Aug 31, 2017 at 8:40 PM, Harnum, Alan <aharnum at ocadu.ca> wrote:
+
+> Thanks Tony ? looking forward to talking about this.
+>
+>
+>
+> Gregor & I have been continuing work on an Infusion component for managing
+> design documents (and a few other basic Couch config functions), since we
+> have need of it for a current project: https://issues.fluidproject.
+> org/browse/SJRK-6
+>
+>
+>
+> While I wouldn?t consider this close to final form, the example hopefully
+> gets the intent across: https://github.com/waharnum/
+> couch-config/blob/master/examples/js/couchConfigBasic.js
+>
+>
+>
+> I think JSON schema could be additionally powerful if we can find an
+> approach to use them within the context of the validate_doc_update function
+> of a design document. I think this would be possible using the require
+> feature available in Couch: http://docs.couchdb.org/en/2.
+> 0.0/query-server/javascript.html#require
+>
+>
+>
+> I could see a version of an Infusion-based CouchDB config component that
+> did something like the following:
+>
+>
+>
+> 1)       Managed a set of JSON schema
+>
+> 2)       Loaded those schema to Couch
+>
+> 3)       Generated validate_doc_update functions appropriately based on
+> those schema
+>
+>
+>
+> A common convention in Couch seems to be the use of a ?type? field on
+> documents that should be subject to validation, in order to access a
+> particular set of validation rules. The ?type? field in this scenario could
+> be the JSON schema reference or similar.
+>
+>
+>
+> *From: *Tony Atkins <tony at raisingthefloor.org>
+> *Date: *Wednesday, August 30, 2017 at 12:45 PM
+> *To: *"Bates, Simon" <sbates at ocadu.ca>
+> *Cc: *"Harnum, Alan" <aharnum at ocadu.ca>, Fluid Work <
+> fluid-work at fluidproject.org>
+>
+> *Subject: *Re: CouchDB - managing design documents?
+>
+>
+>
+> Hi, All.
+>
+>
+>
+> Monday the 11th looks like the only day that works for everyone.  I am
+> waiting to chat with Colin on his return before picking the time slot.
+> Please hold 15:00-17:30 CET on that date for now, I will get back with the
+> final time on the 4th.
+>
+>
+>
+> Cheers,
+>
+>
+>
+>
+>
+> Tony
+>
+>
+>
+> On Tue, Aug 29, 2017 at 11:14 AM, Tony Atkins <tony at raisingthefloor.org>
+> wrote:
+>
+> Hi, Simon:
+>
+>
+>
+> That's a fair point, at a minimum we should be aware of the need and see
+> what if any ground work we can take care of in working on managing design
+> documents.
+>
+>
+>
+> As far as I know we do not currently have a general solution to managing
+> data migrations.  In the rare cases when I've needed to restructure, I've
+> used a bulk read, transform, and bulk update, but obviously that's only a
+> very temporary solution.
+>
+>
+>
+> At the risk of entangling this conversation with another fairly big topic,
+> one idea that comes to mind is using versioned JSON schemas and some
+> convention of indicating what schema is used for a particular record (for
+> example, a URI pointing to the schema).  That would let us:
+>
+>    1. Detect existing corrupt or incomplete records.
+>    2. Limit a migration to a particular type and/or version of a record.
+>    3. Verify that the results of the migration are themselves valid.
+>    4. Determine which records have already been migrated, and which have
+>    not.
+>
+> Anyway, we should bring up the topic in the architecture meeting and set
+> up an initial meeting in the next week or so.  With that in mind, I have
+> created a Doodle Poll:
+>
+>
+>
+> https://doodle.com/poll/snpxb4f496g289pk
+>
+>
+>
+> Cheers,
+>
+>
+>
+>
+>
+> Tony
+>
+>
+>
+> On Mon, Aug 28, 2017 at 5:31 PM, Bates, Simon <sbates at ocadu.ca> wrote:
+>
+> To broaden this topic slightly, I'm thinking that some form of data
+> migration automation would also be important to have, in addition to
+> updating design documents. For example, if a document structure is
+> modified, we would want to have an automated way of updating existing data
+> to the new structure.
+>
+> Do we have anything currently existing to manage data migration and
+> document structure evolution? If not, I'm thinking it would be worth
+> including the topic in discussions on managing design documents.
+>
+> Simon
+>
+> ________________________________________
+> From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> on behalf of
+> Harnum, Alan <aharnum at ocadu.ca>
+> Sent: August 28, 2017 11:19:59 AM
+> To: Tony Atkins
+> Cc: Fluid Work
+> Subject: Re: CouchDB - managing design documents?
+>
+> Hi Tony,
+>
+> Thanks for the replies ? we?ve also been looking at the various Couchapp
+> implementations, but have been hesitant both for what you cite below (large
+> additional stack of dependencies) and this part of the current CouchDB
+> docs: http://docs.couchdb.org/en/2.1.0/ddocs/, which discourages the
+> previously-promoted ?CouchApps? paradigm that the various CouchApp tools
+> are designed to use. My sense is that the various Couchapp projects are not
+> under terribly active development in light of this change in CouchDB?s
+> latest documentation.
+>
+> I?d also be an advocate of a Fluid component for capturing views and
+> perhaps other configuration aspects of an Infusion application that intends
+> to make use of CouchDB - I actually did some experimentation in this
+> direction last Friday, which I?ve now cleaned up a bit and added some
+> documentation: https://github.com/waharnum/couch-config
+>
+> In my ideal world I think I?d be able to write a CouchDB configuration for
+> an application in pure Infusion rather than pushing JSON around with curl
+> or other tools.
+>
+> From: Tony Atkins <tony at raisingthefloor.org>
+> Date: Monday, August 28, 2017 at 7:32 AM
+> To: "Harnum, Alan" <aharnum at ocadu.ca>
+> Cc: Fluid Work <fluid-work at fluidproject.org>
+> Subject: Re: CouchDB - managing design documents?
+>
+> Hi, Alan:
+>
+> Thanks again for starting yet another interesting and important
+> discussion.  I've had to do a lot of this in my own work, and have
+> alternated between:
+>
+>   1.  Storing the design documents as raw JSON (mainly for testing).  This
+> is similar to the approach used in the example you shared.
+>   2.  Writing design documents using couchapp<https://github.com/
+> couchapp/couchapp>.
+> The first approach seems easy enough, but is a bit tedious on a few fronts:
+>
+>   1.  It's difficult to write even moderately complex functions as escaped
+> strings.
+>   2.  Replacing an existing design document is a bit tedious, as it
+> involves either looking up the current document's _rev or DELETEing and
+> then POSTing the replacement.
+>   3.  Although it's possible to require libraries from a design document<
+> http://docs.couchdb.org/en/2.0.0/query-server/javascript.html#require>,
+> this is pretty hard to manage using raw JSON files.
+> Couchapp makes each of these easier:
+>
+>   1.  You just save your functions to a file, which you can run through
+> our standard linting and more easily check for syntax errors.  You can even
+> write unit tests against the functions you plan to use in your design
+> documents.  This is especially helpful when developing reduce functions,
+> which can be a bear to troubleshoot with CouchDB or PouchDB.
+>   2.  Although it's trivial, couchapp makes it very easy to update design
+> docs repeatedly.
+>   3.  Couchapp makes it easier to bundle dependencies as part of your
+> design document (basically by deploying them to a "lib" or similar
+> directory within a design document's directory).
+> That being said, couchapp is something I have only relied on reluctantly.
+> I don't use it in tests, for example, as it seems a bit much to me to
+> introduce a whole stack of dependencies (python, required libraries) just
+> to solve what's a fairly simple use case.  Antranig and I have previously
+> talked about building a Fluid component to assist with creating design
+> documents, and it seems like a good time to broaden and refresh that
+> discussion.
+>
+> Regardless of whomever else is interested, I would be very happy to work
+> together with you (and I'm assuming Antranig) on a ticket outlining the use
+> cases in more detail.  Depending on the scope of what we agree is needed, I
+> might end up simply building it the next time I need to work on a batch of
+> design documents.  I'd also be very happy to help review something someone
+> else builds and test that in my own work.
+>
+> Cheers,
+>
+>
+> Tony
+>
+> On Thu, Aug 24, 2017 at 4:16 PM, Harnum, Alan <aharnum at ocadu.ca<mailto:
+> aharnum at ocadu.ca>> wrote:
+> Hi all,
+>
+> We (Greg Moss & myself) are curious to know the opinions of others who've
+> worked with it (especially in the context of Infusion / Kettle) about how
+> to best manage design documents when using CouchDB as part of an
+> application.
+>
+> Specifically, what approaches have worked for externalizing design
+> document code, ensuring the database has the latest design document code,
+> etc?
+>
+> I know one example of doing this is in gpii-oauth2-datastore, which is a
+> JSON externalization of the views that is imported to the DB as part of
+> application provisioning, described at: https://github.com/GPII/
+> universal/tree/master/gpii/node_modules/gpii-oauth2/gpii-
+> oauth2-datastore/dbViews
+>
+> I am wondering if people have seen or considered other approaches.
+>
+> My own feeling is that it would be useful to be able to model an expected
+> CouchDB database design document as an Infusion component, with the
+> component taking responsibility for ensuring a set of view functions are
+> present in the specified DB, but I don't feel a great certainty about this.
+>
+> Curious as to the thoughts of others!
+>
+> Alan
+>
+> ALAN HARNUM
+> SENIOR INCLUSIVE DEVELOPER
+> INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+>
+> E aharnum at ocadu.ca<mailto://aharnum at ocadu.ca>
+>
+> OCAD UNIVERSITY
+> 100 McCaul Street, Toronto, Canada, M5T 1W1
+> www.ocadu.ca<http://ocadu.ca/>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:
+> fluid-work at lists.idrc.ocad.ca>
+>
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+>
+>
+>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.inclusivedesign.ca/pipermail/fluid-work/attachments/20170906/231e0816/attachment.html>
+
+From gtirloni at ocadu.ca  Fri Sep  8 14:14:57 2017
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Fri, 8 Sep 2017 14:14:57 +0000
+Subject: GitHub - Restricting third-party application access
+Message-ID: <YTOPR0101MB128964B774CAC6E79C7B318DA6950@YTOPR0101MB1289.CANPRD01.PROD.OUTLOOK.COM>
+
+Hello,
+
+  Whenever I try to use some application that is integrated with GitHub, it asks for authorization to use my account.
+
+  However, not only it's granted access to my account, it's also granted access to all organizations I belong to.
+
+  This is a bit scary because, if I'm testing some unknown app, I don't want it with full admin or write access to GPII or the fluid-project organizations.
+
+  The way to ensure our most important organizations aren't automatically authorized is to enable "Third-party application access" restrictions on them. Once this is enabled, users have to be explicit and request access to that organization separately.
+
+  * To enable this, go to the organization > Settings > Third-party access > Enable restrictions
+
+  I'd like to suggest we enable this. It'll make things safer for our main project and let users experiment with 3rd-party apps without worrying too much.
+
+Regards,
+Giovanni
+
+From steve at opendirective.com  Sat Sep  9 06:12:18 2017
+From: steve at opendirective.com (Steve Lee)
+Date: Sat, 9 Sep 2017 07:12:18 +0100
+Subject: [Architecture] GitHub - Restricting third-party application access
+In-Reply-To: <YTOPR0101MB128964B774CAC6E79C7B318DA6950@YTOPR0101MB1289.CANPRD01.PROD.OUTLOOK.COM>
+References: <YTOPR0101MB128964B774CAC6E79C7B318DA6950@YTOPR0101MB1289.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <CAEsWMvRY0_TPPRBWnJg0YOos+Xuzh=+UD3rzvBJgtkuk+MYWxw@mail.gmail.com>
+
+Thanks Giovanni - that's a generally useful tip too!
+Steve Lee
+OpenDirective http://opendirective.com
+
+
+On 8 September 2017 at 15:14, Tirloni, Giovanni <gtirloni at ocadu.ca> wrote:
+> Hello,
+>
+>   Whenever I try to use some application that is integrated with GitHub, it asks for authorization to use my account.
+>
+>   However, not only it's granted access to my account, it's also granted access to all organizations I belong to.
+>
+>   This is a bit scary because, if I'm testing some unknown app, I don't want it with full admin or write access to GPII or the fluid-project organizations.
+>
+>   The way to ensure our most important organizations aren't automatically authorized is to enable "Third-party application access" restrictions on them. Once this is enabled, users have to be explicit and request access to that organization separately.
+>
+>   * To enable this, go to the organization > Settings > Third-party access > Enable restrictions
+>
+>   I'd like to suggest we enable this. It'll make things safer for our main project and let users experiment with 3rd-party apps without worrying too much.
+>
+> Regards,
+> Giovanni
+> _______________________________________________
+> Architecture mailing list
+> Architecture at lists.inclusivedesign.ca
+> https://lists.inclusivedesign.ca/mailman/listinfo/architecture
+
+From obara.justin at gmail.com  Mon Sep 11 14:21:03 2017
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 11 Sep 2017 10:21:03 -0400
+Subject: [Architecture] GitHub - Restricting third-party application access
+In-Reply-To: <YTOPR0101MB128964B774CAC6E79C7B318DA6950@YTOPR0101MB1289.CANPRD01.PROD.OUTLOOK.COM>
+References: <YTOPR0101MB128964B774CAC6E79C7B318DA6950@YTOPR0101MB1289.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <CAG0oyYLbKVHEagk5pH2UkPiP8aseTN5M5-RfzLap=O+JmQawvg@mail.gmail.com>
+
+Hi Gio,
+
+I?ve updated fluid-project per your request. fluid-lab seems to already
+have restrictions enabled, probably because it was created recently.
+
+( See discussion in fluid-work IRC channel,
+https://botbot.me/freenode/fluid-work/2017-09-11/?msg=90950577&page=1 ).
+
+Thanks
+Justin
+
+
+On September 8, 2017 at 10:15:17 AM, Tirloni, Giovanni (gtirloni at ocadu.ca)
+wrote:
+
+Hello,
+
+Whenever I try to use some application that is integrated with GitHub, it
+asks for authorization to use my account.
+
+However, not only it's granted access to my account, it's also granted
+access to all organizations I belong to.
+
+This is a bit scary because, if I'm testing some unknown app, I don't want
+it with full admin or write access to GPII or the fluid-project
+organizations.
+
+The way to ensure our most important organizations aren't automatically
+authorized is to enable "Third-party application access" restrictions on
+them. Once this is enabled, users have to be explicit and request access to
+that organization separately.
+
+* To enable this, go to the organization > Settings > Third-party access >
+Enable restrictions
+
+I'd like to suggest we enable this. It'll make things safer for our main
+project and let users experiment with 3rd-party apps without worrying too
+much.
+
+Regards,
+Giovanni
+_______________________________________________
+Architecture mailing list
+Architecture at lists.inclusivedesign.ca
+https://lists.inclusivedesign.ca/mailman/listinfo/architecture
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.inclusivedesign.ca/pipermail/fluid-work/attachments/20170911/dd8f7cc6/attachment.html>
+
+From javi at raisingthefloor.org  Mon Sep 11 15:38:44 2017
+From: javi at raisingthefloor.org (Javier Hernandez)
+Date: Mon, 11 Sep 2017 17:38:44 +0200
+Subject: [Architecture] GitHub - Restricting third-party application access
+In-Reply-To: <CAG0oyYLbKVHEagk5pH2UkPiP8aseTN5M5-RfzLap=O+JmQawvg@mail.gmail.com>
+References: <YTOPR0101MB128964B774CAC6E79C7B318DA6950@YTOPR0101MB1289.CANPRD01.PROD.OUTLOOK.COM>
+ <CAG0oyYLbKVHEagk5pH2UkPiP8aseTN5M5-RfzLap=O+JmQawvg@mail.gmail.com>
+Message-ID: <CAJGhMz1F+BxgKtUZhdA2HJHxHGybWHqWMx1TigXpByiJueka6w@mail.gmail.com>
+
+Hey there,
+
+by following Gio's recommendation, I've just enabled the "Third-party
+application access" restrictions in the GPII organization.
+
+As a heads up, this change has immediately blocked all unapproved
+applications and *disabled SSH keys created before February 2014*.
+
+This means that if your SSH key was added before February 2014, you have to
+approve that key in order to restore git access to the GPII organization.
+You will notice this when trying to push to any repository from the GPII
+organization, you will see a message like this:
+
+*ERROR: Sorry, but @GPII has blocked access to SSH keys created by some
+third-party applications. Your key was created before GitHub tracked keys
+created by applications, so we need your help.*
+
+*If you personally created this key, you can approve it at:*
+
+*  https://github.com/settings/ssh/audit/xxxxxxx/policy
+<https://github.com/settings/ssh/audit/xxxxxxx/policy>*
+
+*Otherwise, please upload a new key:*
+
+*  https://github.com/settings/keys <https://github.com/settings/keys>*
+
+*Fingerprint: xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx*
+
+*[EPOLICYKEYAGE]*
+
+*fatal: Could not read from remote repository.*
+
+*Please make sure you have the correct access rights*
+*and the repository exists.*
+
+I assume that this applies to fluid-project as well. Fixing this is as
+simple as browsing to *https://github.com/settings/ssh/audit/xxxxxxx/policy
+<https://github.com/settings/ssh/audit/xxxxxxx/policy> *and approve your
+key as suggested in the error message.
+
+Let us know if you find any other abnormal behavior that can be caused by
+this change.
+
+Best regards,
+Javi
+
+On Mon, Sep 11, 2017 at 4:21 PM, Justin Obara <obara.justin at gmail.com>
+wrote:
+
+> Hi Gio,
+>
+> I?ve updated fluid-project per your request. fluid-lab seems to already
+> have restrictions enabled, probably because it was created recently.
+>
+> ( See discussion in fluid-work IRC channel, https://botbot.me/
+> freenode/fluid-work/2017-09-11/?msg=90950577&page=1 ).
+>
+> Thanks
+> Justin
+>
+>
+> On September 8, 2017 at 10:15:17 AM, Tirloni, Giovanni (gtirloni at ocadu.ca)
+> wrote:
+>
+> Hello,
+>
+> Whenever I try to use some application that is integrated with GitHub, it
+> asks for authorization to use my account.
+>
+> However, not only it's granted access to my account, it's also granted
+> access to all organizations I belong to.
+>
+> This is a bit scary because, if I'm testing some unknown app, I don't want
+> it with full admin or write access to GPII or the fluid-project
+> organizations.
+>
+> The way to ensure our most important organizations aren't automatically
+> authorized is to enable "Third-party application access" restrictions on
+> them. Once this is enabled, users have to be explicit and request access to
+> that organization separately.
+>
+> * To enable this, go to the organization > Settings > Third-party access >
+> Enable restrictions
+>
+> I'd like to suggest we enable this. It'll make things safer for our main
+> project and let users experiment with 3rd-party apps without worrying too
+> much.
+>
+> Regards,
+> Giovanni
+> _______________________________________________
+> Architecture mailing list
+> Architecture at lists.inclusivedesign.ca
+> https://lists.inclusivedesign.ca/mailman/listinfo/architecture
+>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.inclusivedesign.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.inclusivedesign.ca/mailman/listinfo/fluid-work
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.inclusivedesign.ca/pipermail/fluid-work/attachments/20170911/fbd50653/attachment.html>
+
+From obara.justin at gmail.com  Mon Sep 11 15:51:05 2017
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 11 Sep 2017 11:51:05 -0400
+Subject: [Architecture] GitHub - Restricting third-party application access
+In-Reply-To: <CAJGhMz1F+BxgKtUZhdA2HJHxHGybWHqWMx1TigXpByiJueka6w@mail.gmail.com>
+References: <YTOPR0101MB128964B774CAC6E79C7B318DA6950@YTOPR0101MB1289.CANPRD01.PROD.OUTLOOK.COM>
+ <CAG0oyYLbKVHEagk5pH2UkPiP8aseTN5M5-RfzLap=O+JmQawvg@mail.gmail.com>
+ <CAJGhMz1F+BxgKtUZhdA2HJHxHGybWHqWMx1TigXpByiJueka6w@mail.gmail.com>
+Message-ID: <CAG0oyYKQRnKOp+xDN9ZPP3YzMdz5Rjp5=42HJxKgJWRSV_cJ5g@mail.gmail.com>
+
+Thanks Javi,
+
+We?ll likely have a similar situation for any fluid-project repo. Please
+follow Javi?s steps below if you encounter the issue there.
+
+Thanks
+Justin
+
+
+On September 11, 2017 at 11:38:46 AM, Javier Hernandez (
+javi at raisingthefloor.org) wrote:
+
+Hey there,
+
+by following Gio's recommendation, I've just enabled the "Third-party
+application access" restrictions in the GPII organization.
+
+As a heads up, this change has immediately blocked all unapproved
+applications and *disabled SSH keys created before February 2014*.
+
+This means that if your SSH key was added before February 2014, you have to
+approve that key in order to restore git access to the GPII organization.
+You will notice this when trying to push to any repository from the GPII
+organization, you will see a message like this:
+
+*ERROR: Sorry, but @GPII has blocked access to SSH keys created by some
+third-party applications. Your key was created before GitHub tracked keys
+created by applications, so we need your help.*
+
+*If you personally created this key, you can approve it at:*
+
+*  https://github.com/settings/ssh/audit/xxxxxxx/policy
+<https://github.com/settings/ssh/audit/xxxxxxx/policy>*
+
+*Otherwise, please upload a new key:*
+
+*  https://github.com/settings/keys <https://github.com/settings/keys>*
+
+*Fingerprint: xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx*
+
+*[EPOLICYKEYAGE]*
+
+*fatal: Could not read from remote repository.*
+
+*Please make sure you have the correct access rights*
+*and the repository exists.*
+
+I assume that this applies to fluid-project as well. Fixing this is as
+simple as browsing to *https://github.com/settings/ssh/audit/xxxxxxx/policy
+<https://github.com/settings/ssh/audit/xxxxxxx/policy> *and approve your
+key as suggested in the error message.
+
+Let us know if you find any other abnormal behavior that can be caused by
+this change.
+
+Best regards,
+Javi
+
+On Mon, Sep 11, 2017 at 4:21 PM, Justin Obara <obara.justin at gmail.com>
+wrote:
+
+> Hi Gio,
+>
+> I?ve updated fluid-project per your request. fluid-lab seems to already
+> have restrictions enabled, probably because it was created recently.
+>
+> ( See discussion in fluid-work IRC channel, https://botbot.me/
+> freenode/fluid-work/2017-09-11/?msg=90950577&page=1 ).
+>
+> Thanks
+> Justin
+>
+>
+> On September 8, 2017 at 10:15:17 AM, Tirloni, Giovanni (gtirloni at ocadu.ca)
+> wrote:
+>
+> Hello,
+>
+> Whenever I try to use some application that is integrated with GitHub, it
+> asks for authorization to use my account.
+>
+> However, not only it's granted access to my account, it's also granted
+> access to all organizations I belong to.
+>
+> This is a bit scary because, if I'm testing some unknown app, I don't want
+> it with full admin or write access to GPII or the fluid-project
+> organizations.
+>
+> The way to ensure our most important organizations aren't automatically
+> authorized is to enable "Third-party application access" restrictions on
+> them. Once this is enabled, users have to be explicit and request access to
+> that organization separately.
+>
+> * To enable this, go to the organization > Settings > Third-party access >
+> Enable restrictions
+>
+> I'd like to suggest we enable this. It'll make things safer for our main
+> project and let users experiment with 3rd-party apps without worrying too
+> much.
+>
+> Regards,
+> Giovanni
+> _______________________________________________
+> Architecture mailing list
+> Architecture at lists.inclusivedesign.ca
+> https://lists.inclusivedesign.ca/mailman/listinfo/architecture
+>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.inclusivedesign.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.inclusivedesign.ca/mailman/listinfo/fluid-work
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.inclusivedesign.ca/pipermail/fluid-work/attachments/20170911/b5991877/attachment.html>
+
+From jhung at ocadu.ca  Mon Sep 11 18:52:24 2017
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 11 Sep 2017 18:52:24 +0000
+Subject: Community Design Crit - Sep 12 Storytelling Tool
+Message-ID: <YTXPR0101MB168017EE878E0596B562A714D4680@YTXPR0101MB1680.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+
+For the design crit Sep 12, we will be continuing our discussion on the Storytelling tool for the Social Justice Repair Kit (or "SJRK").
+
+Related links:
+
+  *   SJRK Web Storytelling Tools<https://wiki.fluidproject.org/display/fluid/SJRK+Web+Storytelling+Tools>
+  *   Storytelling Tools and Examples<https://wiki.fluidproject.org/display/fluid/Storytelling+and+Story-gathering+Resources%2C+Tools+and+Examples>
+
+
+The meeting will be from 10:00am to 11:00am ET on Sep 12 and will be hosted in the Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto, and online in the Fluid-Standup Vidyo room.
+
+To join the conversation online, please download and install the Vidyo app<https://conf.inclusivedesign.ca/> on your computer or portable device first. Then join the Vidyo conference in the fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> room.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+- Jon.
+
+
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.inclusivedesign.ca/pipermail/fluid-work/attachments/20170911/b6eefa0a/attachment.html>
+
+From obara.justin at gmail.com  Wed Sep 13 13:34:39 2017
+From: obara.justin at gmail.com (Justin Obara)
+Date: Wed, 13 Sep 2017 06:34:39 -0700
+Subject: Community Meeting ( September 13 ): Discussion on approaching
+ learning differences from an inclusive perspective
+Message-ID: <CAG0oyYJ-QNMp80WtqRf_oi9m7hwmZUmfkp11aWSBc21ck2Y9AA@mail.gmail.com>
+
+At today?s Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> (
+September 13, 2017 ) we will be discussing how to approach learning
+differences from an inclusive perspective, and incorporate the findings in
+our current resources (ILDH <https://handbook.floeproject.org/> and Inclusive
+Design Guide <https://guide.inclusivedesign.ca/>).
+
+We will be referring to the following documents during our meeting:
+
+Fluid Wiki Page:
+https://wiki.fluidproject.org/pages/viewpage.action?pageId=144474609
+
+Google Document:
+https://docs.google.com/document/d/1nbKfPKI5JuOTgrl-CHfRwZ7c4Oz028mK2memM5zD1sA/edit?usp=sharing
+
+Time:
+
+2:30 - 4:00pm ET
+
+
+Location:
+
+Locally: IDRC Office <http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup
+<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo
+video conference
+
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.inclusivedesign.ca/pipermail/fluid-work/attachments/20170913/5d948897/attachment.html>
+
+From tony at raisingthefloor.org  Thu Sep 14 08:15:31 2017
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Thu, 14 Sep 2017 10:15:31 +0200
+Subject: Article on personalisable interfaces...
+Message-ID: <CAE9TW9AD1G=7QBLpdHYLo=t=XE83eKsK7FCm6YFZb2rtJ_wjog@mail.gmail.com>
+
+Hi, All:
+
+This article from the Paciello group came up in my feed recently:
+
+https://developer.paciellogroup.com/blog/2017/09/the-promise-of-personalised-interfaces/
+
+They specifically mention the GPII, but also discuss the SUPPLE project
+<http://www.eecs.harvard.edu/~kgajos/research/supple/>.  There's a video
+produced by the SUPPLE team <https://www.youtube.com/watch?v=B63whNtp4qc> that
+demonstrates measuring speed and accuracy of using a pointing device for
+two users with very different needs, and then shows how the system
+generates two different interfaces that can be used to input the same data.
+
+Although the SUPPLE project doesn't seem to have much we can directly
+reuse, we can certainly use their ideas to inform our discussions regarding
+generating UIs from JSON schemas.  We have previously discussed how
+breaking down "what can be entered" into declarative form gives us the
+ability to create one mechanism to edit a range of arbitrary (in our case)
+settings.
+
+It may already have been obvious to everyone else, but this article
+reminded me that describing "what needs to be entered" separately from "how
+it's entered" also gives us the option to generate multiple interfaces
+tailored to individual user's needs.
+
+Cheers,
+
+
+Tony
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.inclusivedesign.ca/pipermail/fluid-work/attachments/20170914/37e83fe9/attachment.html>
+
+From aharnum at ocadu.ca  Fri Sep 15 21:01:07 2017
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Fri, 15 Sep 2017 21:01:07 +0000
+Subject: Prefs Framework / User Interface Options - Quick Multilingual Demo,
+ Including right-to-left script
+Message-ID: <6B1797A3-E977-4A95-9FB2-400EA9AC5EC9@ocadu.ca>
+
+Hi all,
+
+Some late Friday afternoon work brought on by a conversation with Sepideh (who did the Farsi translations) that may be of interest: http://rawgit.com/waharnum/uio-multilingual/master/demos/index.html
+
+Original conversation: https://botbot.me/freenode/fluid-design/2017-09-15/?msg=91155778&page=1
+
+Repo: https://github.com/waharnum/uio-multilingual
+
+I put some notes in the repo?s README while they were hot in my head.
+
+We get asked about translations of UIO (usually to French) not infrequently and the documentation on how to localize is a bit sparse, so I thought a working demo would be useful both generally and for some of the upcoming Social Justice Repair Kit work.
+
+Hopefully of interest to some!
+
+Alan
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.inclusivedesign.ca/pipermail/fluid-work/attachments/20170915/66e057e0/attachment.html>
+
+From gmoss at ocadu.ca  Fri Sep 15 22:34:40 2017
+From: gmoss at ocadu.ca (Moss, Gregor)
+Date: Fri, 15 Sep 2017 22:34:40 +0000
+Subject: Prefs Framework / User Interface Options - Quick Multilingual
+ Demo, Including right-to-left script
+In-Reply-To: <6B1797A3-E977-4A95-9FB2-400EA9AC5EC9@ocadu.ca>
+References: <6B1797A3-E977-4A95-9FB2-400EA9AC5EC9@ocadu.ca>
+Message-ID: <YQBPR01MB01959C1A3ED3198014606E63CF6C0@YQBPR01MB0195.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi Alan,
+
+That?s awesome, and great work on Sepideh?s part as well! At your request, I?ve whipped up my best French translation of the messages. They may warrant review by someone more fluent than myself, but they?ll definitely do the trick.
+
+I?ve added a pull request: https://github.com/waharnum/uio-multilingual/pull/1
+
+Cheers and have a great weekend,
+Gregor
+
+From: fluid-work [mailto:fluid-work-bounces at lists.inclusivedesign.ca] On Behalf Of Harnum, Alan
+Sent: September 15, 2017 17:01
+To: Fluid Work <fluid-work at fluidproject.org>
+Subject: Prefs Framework / User Interface Options - Quick Multilingual Demo, Including right-to-left script
+
+Hi all,
+
+Some late Friday afternoon work brought on by a conversation with Sepideh (who did the Farsi translations) that may be of interest: http://rawgit.com/waharnum/uio-multilingual/master/demos/index.html
+
+Original conversation: https://botbot.me/freenode/fluid-design/2017-09-15/?msg=91155778&page=1
+
+Repo: https://github.com/waharnum/uio-multilingual
+
+I put some notes in the repo?s README while they were hot in my head.
+
+We get asked about translations of UIO (usually to French) not infrequently and the documentation on how to localize is a bit sparse, so I thought a working demo would be useful both generally and for some of the upcoming Social Justice Repair Kit work.
+
+Hopefully of interest to some!
+
+Alan
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.inclusivedesign.ca/pipermail/fluid-work/attachments/20170915/37f21fb4/attachment.html>
+
+From obara.justin at gmail.com  Mon Sep 18 13:00:02 2017
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 18 Sep 2017 09:00:02 -0400
+Subject: Community Meeting ( Sept 20 ): Inclusion and Innovation Training for
+ Sports and Recreation
+Message-ID: <CAG0oyY+rTLZNj1FiCH107BURoa9YH9rT7XVu8GLVvBjxCz7bDQ@mail.gmail.com>
+
+At this week?s Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> (
+September 20, 2017 ) Ather will be talking about the Ontario Plays, Ontario
+150 Community Partnership Fund Project, Inclusion and Innovation Training
+for Sports and Recreation
+
+Description:
+
+The purpose of the presentation to the Inclusive Design Community is to:
+? Provide project background including methodologies used
+? Progress to date
+? Challenges and opportunities
+? Seek input into the training guide (Facilitators? Guide)
+
+
+See attached word doc for more details.
+
+Time:
+
+2:30 - 4:00pm ET
+
+
+Location:
+
+Locally: IDRC Office <http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup
+<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo
+video conference
+
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.inclusivedesign.ca/pipermail/fluid-work/attachments/20170918/4a931a1f/attachment.html>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: September 20, 2017 Presentation .docx
+Type: application/octet-stream
+Size: 110389 bytes
+Desc: not available
+URL: <http://lists.inclusivedesign.ca/pipermail/fluid-work/attachments/20170918/4a931a1f/attachment.obj>
+
+From obara.justin at gmail.com  Mon Sep 18 16:07:04 2017
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 18 Sep 2017 09:07:04 -0700
+Subject: Prefs Framework / User Interface Options - Quick Multilingual
+ Demo, Including right-to-left script
+In-Reply-To: <6B1797A3-E977-4A95-9FB2-400EA9AC5EC9@ocadu.ca>
+References: <6B1797A3-E977-4A95-9FB2-400EA9AC5EC9@ocadu.ca>
+Message-ID: <CAG0oyYL1wS-nS2ZvSbUb4MFyH8FXr-GHDG4WGSDjpr77uWxoUQ@mail.gmail.com>
+
+Thanks Alan, Sepideh and Gregor,
+
+This is looking really good. It would be great to have this as a demo or
+example in infusion.
+
+Thanks
+Justin
+
+
+On September 15, 2017 at 5:01:26 PM, Harnum, Alan (aharnum at ocadu.ca) wrote:
+
+Hi all,
+
+
+
+Some late Friday afternoon work brought on by a conversation with Sepideh
+(who did the Farsi translations) that may be of interest:
+http://rawgit.com/waharnum/uio-multilingual/master/demos/index.html
+
+
+
+Original conversation:
+https://botbot.me/freenode/fluid-design/2017-09-15/?msg=91155778&page=1
+
+
+
+Repo: https://github.com/waharnum/uio-multilingual
+
+
+
+I put some notes in the repo?s README while they were hot in my head.
+
+
+
+We get asked about translations of UIO (usually to French) not infrequently
+and the documentation on how to localize is a bit sparse, so I thought a
+working demo would be useful both generally and for some of the upcoming
+Social Justice Repair Kit work.
+
+
+
+Hopefully of interest to some!
+
+
+
+Alan
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.inclusivedesign.ca
+To unsubscribe, change settings or access archives,
+see https://lists.inclusivedesign.ca/mailman/listinfo/fluid-work
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.inclusivedesign.ca/pipermail/fluid-work/attachments/20170918/29abd92c/attachment.html>
+
+From jhung at ocadu.ca  Mon Sep 18 18:37:52 2017
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 18 Sep 2017 18:37:52 +0000
+Subject: Community Design Crit - Sep 19 PhET Keyboard Help Dialog
+Message-ID: <YTXPR0101MB1680D4EDCEF73D1BCC745F59D4630@YTXPR0101MB1680.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+
+For the design crit on Sep 19, Taliesin will be sharing the keyboard help dialog in PhET simulations. In particular there are design questions around access, non-visual presentation.
+
+This Google doc "Keyboard Dialog Design"<https://docs.google.com/document/d/1QOcU0l5AcbEwqFa1kGe1wNeIfnh4PoMTTJdoJWU7G0s/edit?usp=sharing> contains links to relevant examples as well as the design issues to be addressed.
+
+The meeting will be from 10:00am to 11:00am ET on Sep 12 and will be hosted in the Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto, and online in the Fluid-Standup Vidyo room.
+
+To join the conversation online, please download and install the Vidyo app<https://conf.inclusivedesign.ca/> on your computer or portable device first. Then join the Vidyo conference in the fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> room.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+- Jon.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.inclusivedesign.ca/pipermail/fluid-work/attachments/20170918/4e9043d6/attachment.html>
+
+From aharnum at ocadu.ca  Tue Sep 19 13:58:43 2017
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Tue, 19 Sep 2017 13:58:43 +0000
+Subject: Prefs Framework / User Interface Options - Quick Multilingual
+ Demo, Including right-to-left script
+In-Reply-To: <CAG0oyYL1wS-nS2ZvSbUb4MFyH8FXr-GHDG4WGSDjpr77uWxoUQ@mail.gmail.com>
+References: <6B1797A3-E977-4A95-9FB2-400EA9AC5EC9@ocadu.ca>
+ <CAG0oyYL1wS-nS2ZvSbUb4MFyH8FXr-GHDG4WGSDjpr77uWxoUQ@mail.gmail.com>
+Message-ID: <D5E59486.27F32%aharnum@ocadu.ca>
+
+If it makes sense that this end up a demo or example in Infusion (I agree it does), we should consider whether it makes sense for some functionality to be in the core of UIO / Preferences Framework, or in Infusion itself, that is currently expressed in the demo.
+
+I'd specifically point to what is done in this component to apply appropriate multilingual attributes (language and text direction) to component markup: https://github.com/waharnum/uio-multilingual/blob/master/demos/src/js/UIOMultilingualDemo.js ? along with the use of the message bundles (which I think have some issues in the documentation), I found this to be the most important addition for allowing styling overrides based on text direction and language.
+
+I've created two JIRAs based on this work:
+- https://issues.fluidproject.org/browse/FLUID-6197 (on documentation issues I encountered)
+- https://issues.fluidproject.org/browse/FLUID-6198 (on migrating this to the examples)
+
+I think the planning meeting today will be a good opportunity to discuss taking this work further.
+
+From: Justin Obara <obara.justin at gmail.com<mailto:obara.justin at gmail.com>>
+Date: Monday, September 18, 2017 at 12:07 PM
+To: Alan Harnum <aharnum at ocadu.ca<mailto:aharnum at ocadu.ca>>
+Cc: Fluid Work <fluid-work at fluidproject.org<mailto:fluid-work at fluidproject.org>>
+Subject: Re: Prefs Framework / User Interface Options - Quick Multilingual Demo, Including right-to-left script
+
+Thanks Alan, Sepideh and Gregor,
+
+This is looking really good. It would be great to have this as a demo or example in infusion.
+
+Thanks
+Justin
+
+
+
+On September 15, 2017 at 5:01:26 PM, Harnum, Alan (aharnum at ocadu.ca<mailto:aharnum at ocadu.ca>) wrote:
+Hi all,
+
+Some late Friday afternoon work brought on by a conversation with Sepideh (who did the Farsi translations) that may be of interest: http://rawgit.com/waharnum/uio-multilingual/master/demos/index.html
+
+Original conversation: https://botbot.me/freenode/fluid-design/2017-09-15/?msg=91155778&page=1
+
+Repo: https://github.com/waharnum/uio-multilingual
+
+I put some notes in the repo?s README while they were hot in my head.
+
+We get asked about translations of UIO (usually to French) not infrequently and the documentation on how to localize is a bit sparse, so I thought a working demo would be useful both generally and for some of the upcoming Social Justice Repair Kit work.
+
+Hopefully of interest to some!
+
+Alan
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.inclusivedesign.ca<mailto:fluid-work at lists.inclusivedesign.ca>
+To unsubscribe, change settings or access archives,
+see https://lists.inclusivedesign.ca/mailman/listinfo/fluid-work
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.inclusivedesign.ca/pipermail/fluid-work/attachments/20170919/521e5698/attachment.html>
+
+From tony at raisingthefloor.org  Tue Sep 19 16:47:09 2017
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Tue, 19 Sep 2017 18:47:09 +0200
+Subject: Alternatives to the "marked" markdown renderer...
+Message-ID: <CAE9TW9CEkTLPMr=VC58Rru+m0GoAD_iuDp3aaRiRpfMxmbw2rQ@mail.gmail.com>
+
+Hi, All:
+
+[I posted this earlier, crossposting as suggested by Justin to include a
+wider audience.]
+
+As you may remember from previous discussions regarding Snyk
+<http://snyk.io/>, the largest source of vulnerabilities in the work I
+maintain is the "marked <https://github.com/chjj/marked>" library, which is
+also used in the Docpad Infusion docs site.   After waiting months for a
+"marked" release that includes the fix for a previous vulnerability, I
+discovered this week that even more vulnerabilities have been reported
+since I last looked.
+
+It seemed like a good time to look around for replacements, I did so and
+wrote up a technology evaluation on the wiki:
+
+http://wiki.gpii.net/w/Technology_Evaluation_-_Rendering_Markdown
+
+Please take a moment to review, especially those of you who regularly
+contribute to the Infusion Docpad docs.  I would like to confirm that the
+list of candidates and requirements is reasonable, and to get feedback on
+my conclusion, which is that "markdown-it" and the associated Docpad plugin
+are our best candidates to replace "marked" at the moment.
+
+Although I will also mention this in the architecture meeting tomorrow and
+ask for feedback there, feedback in the next day or so would be much
+appreciated.  Unless there are strong objections coming out of tomorrow's
+meeting, I plan to work on replacing "marked" in gpii-handlebars by the end
+of the week.
+
+Cheers,
+
+
+Tony
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.inclusivedesign.ca/pipermail/fluid-work/attachments/20170919/a7e3406e/attachment.html>
+
+From obara.justin at gmail.com  Tue Sep 19 18:49:00 2017
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 19 Sep 2017 11:49:00 -0700
+Subject: Community Meeting ( Sept 20 ): Inclusion and Innovation Training
+ for Sports and Recreation
+In-Reply-To: <CAG0oyY+rTLZNj1FiCH107BURoa9YH9rT7XVu8GLVvBjxCz7bDQ@mail.gmail.com>
+References: <CAG0oyY+rTLZNj1FiCH107BURoa9YH9rT7XVu8GLVvBjxCz7bDQ@mail.gmail.com>
+Message-ID: <CAG0oyYLvjfmaYvhgeOwfGBqPvBLOtVKRMhKKfCUWYQ5OhJd_hw@mail.gmail.com>
+
+Change of time for tomorrows meeting. It will now be 1:30 - 2:30pm ET.
+
+Thanks
+Justin
+
+On September 18, 2017 at 9:00:02 AM, Justin Obara (obara.justin at gmail.com)
+wrote:
+
+
+
+At this week?s Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> (
+September 20, 2017 ) Ather will be talking about the Ontario Plays, Ontario
+150 Community Partnership Fund Project, Inclusion and Innovation Training
+for Sports and Recreation
+
+Description:
+
+The purpose of the presentation to the Inclusive Design Community is to:
+? Provide project background including methodologies used
+? Progress to date
+? Challenges and opportunities
+? Seek input into the training guide (Facilitators? Guide)
+
+
+See attached word doc for more details.
+
+Time:
+
+2:30 - 4:00pm ET
+
+
+Location:
+
+Locally: IDRC Office <http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup
+<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo
+video conference
+
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.inclusivedesign.ca/pipermail/fluid-work/attachments/20170919/559ef449/attachment.html>
+
+From aharnum at ocadu.ca  Fri Sep 22 14:24:31 2017
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Fri, 22 Sep 2017 14:24:31 +0000
+Subject: Article on personalisable interfaces...
+In-Reply-To: <CAE9TW9AD1G=7QBLpdHYLo=t=XE83eKsK7FCm6YFZb2rtJ_wjog@mail.gmail.com>
+References: <CAE9TW9AD1G=7QBLpdHYLo=t=XE83eKsK7FCm6YFZb2rtJ_wjog@mail.gmail.com>
+Message-ID: <D5EA9500.2934F%aharnum@ocadu.ca>
+
+A late comment on this one- I am curious about the discussions regarding "generating Uis from JSON schemas" but couldn't find details looking through mailing lists / wikis, are those taking place as part of the GPII Architecture meetings?
+
+From: fluid-work <fluid-work-bounces at lists.inclusivedesign.ca<mailto:fluid-work-bounces at lists.inclusivedesign.ca>> on behalf of Tony Atkins <tony at raisingthefloor.org<mailto:tony at raisingthefloor.org>>
+Date: Thursday, September 14, 2017 at 4:15 AM
+To: Fluid Work <fluid-work at fluidproject.org<mailto:fluid-work at fluidproject.org>>
+Subject: Article on personalisable interfaces...
+
+Hi, All:
+
+This article from the Paciello group came up in my feed recently:
+
+https://developer.paciellogroup.com/blog/2017/09/the-promise-of-personalised-interfaces/
+
+They specifically mention the GPII, but also discuss the SUPPLE project<http://www.eecs.harvard.edu/~kgajos/research/supple/>.  There's a video produced by the SUPPLE team<https://www.youtube.com/watch?v=B63whNtp4qc> that demonstrates measuring speed and accuracy of using a pointing device for two users with very different needs, and then shows how the system generates two different interfaces that can be used to input the same data.
+
+Although the SUPPLE project doesn't seem to have much we can directly reuse, we can certainly use their ideas to inform our discussions regarding generating UIs from JSON schemas.  We have previously discussed how breaking down "what can be entered" into declarative form gives us the ability to create one mechanism to edit a range of arbitrary (in our case) settings.
+
+It may already have been obvious to everyone else, but this article reminded me that describing "what needs to be entered" separately from "how it's entered" also gives us the option to generate multiple interfaces tailored to individual user's needs.
+
+Cheers,
+
+
+Tony
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170922/bf596ce9/attachment.html>
+
+From tony at raisingthefloor.org  Fri Sep 22 17:03:59 2017
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Fri, 22 Sep 2017 19:03:59 +0200
+Subject: Article on personalisable interfaces...
+In-Reply-To: <D5EA9500.2934F%aharnum@ocadu.ca>
+References: <CAE9TW9AD1G=7QBLpdHYLo=t=XE83eKsK7FCm6YFZb2rtJ_wjog@mail.gmail.com>
+ <D5EA9500.2934F%aharnum@ocadu.ca>
+Message-ID: <CAE9TW9CA-5knK_HcoDECtqAW+Q--Mn+iA7f+d+Wj2ow9Z8k8KQ@mail.gmail.com>
+
+Hi, Alan.
+
+There was a lot of discussion when Steve Githens was working on the
+DevPMT.  UI generation was very relevant to his work.  We discussed it in
+several "PCP API" meetings.  I posted lots to the architecture list in May
+and June:
+
+http://lists.gpii.net/pipermail/architecture/2017-June/004569.html
+http://lists.gpii.net/pipermail/architecture/2017-May/004556.html
+http://lists.gpii.net/pipermail/architecture/2017-May/004563.html
+http://lists.gpii.net/pipermail/architecture/2017-May/004566.html
+
+I also wrote about UI and JSON Schema validation in general at length to
+help with the PCP API discussions:
+
+http://the-t-in-rtf.github.io/drafts/infusion-and-json-schema.html
+
+I will certainly copy the wider group on additional notes, especially
+regarding this topic.
+
+Cheers,
+
+
+Tony
+
+On 22 September 2017 at 16:24, Harnum, Alan <aharnum at ocadu.ca> wrote:
+
+> A late comment on this one- I am curious about the discussions regarding
+> "generating Uis from JSON schemas" but couldn't find details looking
+> through mailing lists / wikis, are those taking place as part of the GPII
+> Architecture meetings?
+>
+> From: fluid-work <fluid-work-bounces at lists.inclusivedesign.ca> on behalf
+> of Tony Atkins <tony at raisingthefloor.org>
+> Date: Thursday, September 14, 2017 at 4:15 AM
+> To: Fluid Work <fluid-work at fluidproject.org>
+> Subject: Article on personalisable interfaces...
+>
+> Hi, All:
+>
+> This article from the Paciello group came up in my feed recently:
+>
+> https://developer.paciellogroup.com/blog/2017/09/the-promise-of-
+> personalised-interfaces/
+>
+> They specifically mention the GPII, but also discuss the SUPPLE project
+> <http://www.eecs.harvard.edu/~kgajos/research/supple/>.  There's a video
+> produced by the SUPPLE team <https://www.youtube.com/watch?v=B63whNtp4qc> that
+> demonstrates measuring speed and accuracy of using a pointing device for
+> two users with very different needs, and then shows how the system
+> generates two different interfaces that can be used to input the same data.
+>
+> Although the SUPPLE project doesn't seem to have much we can directly
+> reuse, we can certainly use their ideas to inform our discussions
+> regarding generating UIs from JSON schemas.  We have previously discussed
+> how breaking down "what can be entered" into declarative form gives us the
+> ability to create one mechanism to edit a range of arbitrary (in our case)
+> settings.
+>
+> It may already have been obvious to everyone else, but this article
+> reminded me that describing "what needs to be entered" separately from
+> "how it's entered" also gives us the option to generate multiple interfaces
+> tailored to individual user's needs.
+>
+> Cheers,
+>
+>
+> Tony
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170922/d1fab218/attachment.html>
+
+From sshahi at ocadu.ca  Mon Sep 25 16:25:39 2017
+From: sshahi at ocadu.ca (Shahi, Sepideh)
+Date: Mon, 25 Sep 2017 16:25:39 +0000
+Subject: Community Design Crit - Sep 26 Cancelled
+Message-ID: <5727AF40-AE10-495B-B1E0-B0D39C27984F@ocadu.ca>
+
+Hi everyone,
+
+There will not be a design crit on September 26.
+
+However, we will be meeting in the Collaboration room at 2:30 PM (EST) at 205 Richmond Street West (IDRC offices) in Toronto, and online in the Fluid-Standup Vidyo room to talk about Inclusive Design Guide<https://guide.inclusivedesign.ca/> and innovative design strategies, particularly co-design<https://guide.inclusivedesign.ca/practices/PracticeCoDesign.html>.
+
+To join the conversation online, please download and install the Vidyo app<https://conf.inclusivedesign.ca/> on your computer or portable device first. Then join the Vidyo conference in the fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI><https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> room.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks.
+
+SEPIDEH SHAHI
+
+INCLUSIVE DESIGNER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+T: 416 977 6000 x3951
+E: sshahi at ocadu.ca<mailto:sshahi at ocadu.ca>
+
+www.ocadu.ca<http://www.ocadu.ca/>
+www.idrc.ocad.ca<http://www.idrc.ocad.ca/>
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170925/e9f5bec0/attachment.html>
+
+From obara.justin at gmail.com  Wed Sep 27 14:15:05 2017
+From: obara.justin at gmail.com (Justin Obara)
+Date: Wed, 27 Sep 2017 10:15:05 -0400
+Subject: Community Meeting ( September 27 ): Discussion about accessibility of
+ complex interactive content
+Message-ID: <CAG0oyYJNgX-u-h7Gc3hi9in=91oYmORpeq9ns=zeB9QZvvx35w@mail.gmail.com>
+
+At today?s Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> (
+September 27, 2017 ) Alex Dunaevsky will be dropping by and engaging in a
+discussion with us about making complex interactive content accessible.
+
+Please see https://www.linkedin.com/pulse/sample-work-alex-dunaevsky/ for a
+list of Alex?s sample work.
+
+Time:
+
+2:30 - 4:00pm ET
+
+
+Location:
+
+Locally: IDRC Office <http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup
+<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo
+video conference
+
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170927/447b2f5d/attachment.html>
+
+From eguerrero at ocadu.ca  Wed Sep 27 22:00:16 2017
+From: eguerrero at ocadu.ca (Guerrero, Eloisa)
+Date: Wed, 27 Sep 2017 22:00:16 +0000
+Subject: Hacktoberfest
+Message-ID: <A8A7D9C9-5A59-444C-AB74-1DA40826BA73@ocadu.ca>
+
+Hi everyone,
+
+Hacktoberfest is coming up in (obviously) October, and I was wondering what you think about getting our Fluid projects involved via Github? (Also possibly comes with free swaggy shirts?)
+
+https://hacktoberfest.digitalocean.com
+
+Eloisa
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170927/930a7f70/attachment.html>
+
+From obara.justin at gmail.com  Thu Sep 28 13:27:58 2017
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 28 Sep 2017 06:27:58 -0700
+Subject: Hacktoberfest
+In-Reply-To: <A8A7D9C9-5A59-444C-AB74-1DA40826BA73@ocadu.ca>
+References: <A8A7D9C9-5A59-444C-AB74-1DA40826BA73@ocadu.ca>
+Message-ID: <CAG0oyY+ATRJcVAyYgOa=M=M4cHSrfgw6vV3s_Tw88LQyxaZyfw@mail.gmail.com>
+
+Hi Eloisa,
+
+Thanks for sharing. I think it?s great to get more people involved in our
+projects and open source in general. I?m not sure how well we?ll be able to
+advertise our project through their site though, as we do not use github
+issues. Do you know if there is another way to link in our repo and
+introductory issues for people to work on?
+
+Also, it seems that as long as you sign up on the hacktoberfest page, you
+can qualify for the event. That includes work on our projects, even if we
+don?t explicitly advertise as being part of it. With that said, anyone
+needing some extra incentive to improve our projects, please sign up :)
+
+Thanks
+Justin
+
+
+On September 27, 2017 at 6:00:40 PM, Guerrero, Eloisa (eguerrero at ocadu.ca)
+wrote:
+
+Hi everyone,
+
+Hacktoberfest is coming up in (obviously) October, and I was wondering what
+you think about getting our Fluid projects involved via Github? (Also
+possibly comes with free swaggy shirts?)
+
+https://hacktoberfest.digitalocean.com
+
+Eloisa
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+To unsubscribe, change settings or access archives,
+see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170928/47010cf5/attachment.html>
+
+From obara.justin at gmail.com  Thu Sep 28 13:51:03 2017
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 28 Sep 2017 06:51:03 -0700
+Subject: contributor guidelines, CLAs and attribution
+Message-ID: <CAG0oyYL36okk6p+H02B812K_c=jUCKQpGF-LrOfjS_AOON3x+A@mail.gmail.com>
+
+Hi Colin and Simon,
+
+After reading over the hacktoberfest event, it got me thinking about our
+need to add the contributor guidelines to the repo. We have a JIRA for this
+(FLUID-5959 <https://issues.fluidproject.org/browse/FLUID-5959>). However,
+I?ve been holding off on adding this till we updated our process for CLAs
+and contributor attribution (see: FLUID-6106
+<https://issues.fluidproject.org/browse/FLUID-6106>). I wonder if there has
+been any progress on that front and, if not, if there is something I and/or
+others in the community could do to assist with it? Also, if you feel that
+the process for updating our use of CLAs and contributor attribution will
+take a while, I could look at adding the contributor guide to the repo
+first and we can update it later.
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170928/0d29243d/attachment.html>
+
+From cclark at ocadu.ca  Thu Sep 28 19:59:15 2017
+From: cclark at ocadu.ca (Clark, Colin)
+Date: Thu, 28 Sep 2017 19:59:15 +0000
+Subject: contributor guidelines, CLAs and attribution
+In-Reply-To: <CAG0oyYL36okk6p+H02B812K_c=jUCKQpGF-LrOfjS_AOON3x+A@mail.gmail.com>
+References: <CAG0oyYL36okk6p+H02B812K_c=jUCKQpGF-LrOfjS_AOON3x+A@mail.gmail.com>
+Message-ID: <592F5F1D-1A12-4029-9D49-C9D1D5A33904@ocadu.ca>
+
+Hi Justin,
+
+Just a summary from our discussion in the channel: I think it makes sense to decouple the issue of changing our approach to CLAs from the more general issue of publishing our contributor guidelines. Why not publish guidelines now, reflective of our current process, and then we can change them when we're clear on how we want to handle CLAs in the future?
+
+Thanks,
+
+Colin
+
+---
+Colin Clark
+Lead Software Architect,
+Inclusive Design Research Centre, OCAD University
+http://inclusivedesign.ca
+
+On Sep 28, 2017, at 9:51 AM, Justin Obara <obara.justin at gmail.com<mailto:obara.justin at gmail.com>> wrote:
+
+
+Hi Colin and Simon,
+
+After reading over the hacktoberfest event, it got me thinking about our need to add the contributor guidelines to the repo. We have a JIRA for this (FLUID-5959<https://issues.fluidproject.org/browse/FLUID-5959>). However, I?ve been holding off on adding this till we updated our process for CLAs and contributor attribution (see: FLUID-6106<https://issues.fluidproject.org/browse/FLUID-6106>). I wonder if there has been any progress on that front and, if not, if there is something I and/or others in the community could do to assist with it? Also, if you feel that the process for updating our use of CLAs and contributor attribution will take a while, I could look at adding the contributor guide to the repo first and we can update it later.
+
+Thanks
+Justin
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170928/610ae7c4/attachment.html>
+

@@ -1,0 +1,110 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> (mediaElement &amp; captionator) in videoPlayer
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%28mediaElement%20%26%20captionator%29%20in%20videoPlayer&In-Reply-To=%3CC8852582-A4F9-415B-BC7B-B2D453A56A0D%40ocadu.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008324.html">
+   <LINK REL="Next"  HREF="008328.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>(mediaElement &amp; captionator) in videoPlayer</H1>
+    <B>Novak, Alexey</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%28mediaElement%20%26%20captionator%29%20in%20videoPlayer&In-Reply-To=%3CC8852582-A4F9-415B-BC7B-B2D453A56A0D%40ocadu.ca%3E"
+       TITLE="(mediaElement &amp; captionator) in videoPlayer">anovak at ocadu.ca
+       </A><BR>
+    <I>Wed Jan 25 14:20:14 UTC 2012</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008324.html">Code Review of Video Player
+</A></li>
+        <LI>Next message: <A HREF="008328.html">(mediaElement &amp; captionator) in videoPlayer
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8325">[ date ]</a>
+              <a href="thread.html#8325">[ thread ]</a>
+              <a href="subject.html#8325">[ subject ]</a>
+              <a href="author.html#8325">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi all,
+
+I managed to do some working prototypes of integrating MediaElement and Captionator into a videoPlayer.
+There were couple of discussions about using mediaPlayer for playing videos in browsers which do not support HTML5 as well as using Captionator for displaying subtitles/captions/tracks inside of a videoPlayer instead of built-in caption component.
+
+I made a simple diagram which is supposed to show which components are going to be used and when:
+
+[cid:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">F50FC72D-D666-4292-B61C-684C81AF5E06 at idrc.ocad.ca</A>]
+
+Browsers used during my testing:
+IE 9.0.8112
+IE 8.0.6001
+Firefox 9.0.1/6.0.2
+Chrome 16.0.912.75
+Safari 5.1.2
+Opera 11.61
+
+My working code is were far from a good one but I just wanted to make it work to see that using of those elements is feasible in videoPlayer component. The next step would be incorporate those elements into our videoPlayer properly as well as to make use of them through fusion component way. I might ask Cindy to give me a hand with this task since I am still in a process of learning Fusion framework.
+
+Few notes:
+
+  *   It seems like we are going to use mediaElement only in a case of old IE versions OR maybe some old versions of Safari, Opera ?
+  *   Also, I have not included different file versions into this simple diagram since during the test was using only with .mp4 file. Not sure what file formats we are going to support and how far would we would go in order to support them. Just in case, a matrix of supported formats by mediaElement could be a point of interest for us: <A HREF="http://mediaelementjs.com/">http://mediaelementjs.com/</A> , take a look into Browser and Device support section.
+  *   It looks like Captionator is using WebVTT formats so we might need to do some extra work if we want to parse JSON files as captions in videoPlayer.
+  *   It looks like mediaElement is using SRT formats for its captions. But SRT files are usually very close in format to WebVTT so it would be interesting to see if mediaElement can play VTT files instead of SRT.
+  *   Captionator will block any click event on the videoPlayer since it is been rendered as a DIV element on top of a HTML5 video component capturing any click events. I will try to find the way to ask a question about passing a click event through on a bug tracker if there is one OR will ask creators of Captionator directly.
+
+Just a question out of curiosity: what is the main strength of our player in comparison to someone who would pick mediaElement with all its features and strength combined with captionator?
+It seems as if you combine those 2 you can get a pretty powerful video player.
+
+
+Please feel free to make any comments or suggestions.
+
+Thanks,
+Alex
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120125/68db73b1/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120125/68db73b1/attachment.html</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: vp_diagram.png
+Type: image/png
+Size: 61926 bytes
+Desc: vp_diagram.png
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120125/68db73b1/attachment.png">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120125/68db73b1/attachment.png</A>&gt;
+</PRE>
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008324.html">Code Review of Video Player
+</A></li>
+	<LI>Next message: <A HREF="008328.html">(mediaElement &amp; captionator) in videoPlayer
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8325">[ date ]</a>
+              <a href="thread.html#8325">[ thread ]</a>
+              <a href="subject.html#8325">[ subject ]</a>
+              <a href="author.html#8325">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

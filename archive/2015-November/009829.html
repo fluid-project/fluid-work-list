@@ -1,0 +1,177 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Uglify modifies code in minified builds
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Uglify%20modifies%20code%20in%20minified%20builds&In-Reply-To=%3CD0215286-C73F-4F96-A371-C3C865F85B07%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009826.html">
+   <LINK REL="Next"  HREF="009827.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Uglify modifies code in minified builds</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Uglify%20modifies%20code%20in%20minified%20builds&In-Reply-To=%3CD0215286-C73F-4F96-A371-C3C865F85B07%40gmail.com%3E"
+       TITLE="Uglify modifies code in minified builds">colinbdclark at gmail.com
+       </A><BR>
+    <I>Wed Nov 25 17:57:16 UTC 2015</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009826.html">Uglify modifies code in minified builds
+</A></li>
+        <LI>Next message: <A HREF="009827.html">Uglify modifies code in minified builds
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9829">[ date ]</a>
+              <a href="thread.html#9829">[ thread ]</a>
+              <a href="subject.html#9829">[ subject ]</a>
+              <a href="author.html#9829">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi all,
+
+Infusion's build system has always been somewhat idiosyncratic (also ahead of its time, offering developers the ability to freely compose any Infusion module they want into a build), particularly in the way it packages and produces build artifacts in an either/or fashion. I think it needs to be updated.
+
+We should define a set of &quot;base profiles&quot; of Infusion (such as a &quot;framework only&quot; build) and publish them as part of our npm module (using the &quot;prepublish&quot; script hook). Bower is now essentially a dead project and npm has emerged as a viable way of managing client-side dependencies. Both minified and non-minified versions of these builds should be created every time we publish our module.
+
+I don't agree with Michelle that we should disable Uglify's more aggressive compression options unless they produce erroneous code. Obviously, we shouldn't be using Uglify's &quot;unsafe&quot; options, but other optimizations are worth maintaining. While it's undoubtedly a subject of significant debate, I for one still think that minimizing script size is a worthwhile endeavour. If it's easy to do and doesn't affect  source code (as opposed to built file) readability, every kilobyte saved is worthwhile.
+
+Minified code is for production, not for debugging during development. If we need to pursue a means for more easily toggling between builds, such as a daily build Node.js app that can serve up either version of our static resources, perhaps it is worth doing so. Or perhaps simply not linking against minified builds on the daily build server, but only on production sites.
+
+Colin
+
+
+&gt;<i> On Nov 25, 2015, at 12:11 PM, Justin Obara &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">obara.justin at gmail.com</A>&gt; wrote:
+</I>&gt;<i> 
+</I>&gt;<i> Currently the build process is either minified or source, and it looks like the minified version is the one being used for the build site. It could be an option to change the build process to produce both a minified and source version, and to host both of these on the daily build site.
+</I>&gt;<i> 
+</I>&gt;<i> On November 25, 2015 at 11:33:09 AM, Tirloni, Giovanni (<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">gtirloni at ocadu.ca</A> &lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">gtirloni at ocadu.ca</A>&gt;) wrote:
+</I>&gt;<i> 
+</I>&gt;&gt;<i> Changing those options seem to be trying to make the uglified code  
+</I>&gt;&gt;<i> closer to the original version for understandability purposes. 
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> I wonder if it's not better to always use the non-uglified code when  
+</I>&gt;&gt;<i> debugging and only switch focus to the uglified version if the issue  
+</I>&gt;&gt;<i> can't be reproduced with the original code (which would point to a issue  
+</I>&gt;&gt;<i> with the uglifier). Are we producing non-uglified code during the build  
+</I>&gt;&gt;<i> process? 
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Regarding file size, the difference is so small I'm sure it'll be made  
+</I>&gt;&gt;<i> irrelevant by server-side compression before it arrives at the client. A  
+</I>&gt;&gt;<i> worse problem is websites that load Infusion multiple times, but I guess  
+</I>&gt;&gt;<i> that is not in scope here. 
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> On 11/25/2015 02:16 PM, Justin Obara wrote: 
+</I>&gt;&gt;<i> &gt; 
+</I>&gt;&gt;<i> &gt; 
+</I>&gt;&gt;<i> &gt; I was code reviewing FLUID-5759 
+</I>&gt;&gt;<i> &gt; &lt;<A HREF="https://github.com/fluid-project/infusion/pull/655">https://github.com/fluid-project/infusion/pull/655</A> &lt;<A HREF="https://github.com/fluid-project/infusion/pull/655">https://github.com/fluid-project/infusion/pull/655</A>&gt;&gt; this morning and 
+</I>&gt;&gt;<i> &gt; was looking into the change that was made. I was trying to step through 
+</I>&gt;&gt;<i> &gt; the debugger to compare the change against what had previously been in 
+</I>&gt;&gt;<i> &gt; the codebase. I went to the build site 
+</I>&gt;&gt;<i> &gt; &lt;<A HREF="http://build.fluidproject.org">http://build.fluidproject.org</A> &lt;<A HREF="http://build.fluidproject.org/">http://build.fluidproject.org/</A>&gt;&gt; to step through the tests. First off the 
+</I>&gt;&gt;<i> &gt; code for Infusion is all minified; however, Safari does a decent job of 
+</I>&gt;&gt;<i> &gt; separating the code to make it readable. Unfortunately I still could not 
+</I>&gt;&gt;<i> &gt; find the part of the code I was looking for. 
+</I>&gt;&gt;<i> &gt; 
+</I>&gt;&gt;<i> &gt; After more digging I found the line I wanted but noticed that the code 
+</I>&gt;&gt;<i> &gt; was actually different. I checked through the repository and confirmed 
+</I>&gt;&gt;<i> &gt; that it was not an issue with the code being out of sync. After running 
+</I>&gt;&gt;<i> &gt; some local builds it seems that the reason is the compression being done 
+</I>&gt;&gt;<i> &gt; by Uglify &lt;<A HREF="https://github.com/gruntjs/grunt-contrib-uglify">https://github.com/gruntjs/grunt-contrib-uglify</A> &lt;<A HREF="https://github.com/gruntjs/grunt-contrib-uglify">https://github.com/gruntjs/grunt-contrib-uglify</A>&gt;&gt;. It seems 
+</I>&gt;&gt;<i> &gt; that be default most of the compression options 
+</I>&gt;&gt;<i> &gt; &lt;<A HREF="https://github.com/mishoo/UglifyJS2#compressor-options">https://github.com/mishoo/UglifyJS2#compressor-options</A> &lt;<A HREF="https://github.com/mishoo/UglifyJS2#compressor-options">https://github.com/mishoo/UglifyJS2#compressor-options</A>&gt;&gt; are enabled. 
+</I>&gt;&gt;<i> &gt; 
+</I>&gt;&gt;<i> &gt; Example of the change: 
+</I>&gt;&gt;<i> &gt; 
+</I>&gt;&gt;<i> &gt; In source: 
+</I>&gt;&gt;<i> &gt; if (!fluid.isPrimitive(thisCompositeOptions.panels)) { 
+</I>&gt;&gt;<i> &gt; fluid.each(thisCompositeOptions.panels, function 
+</I>&gt;&gt;<i> &gt; (subpanelArray, pref) { 
+</I>&gt;&gt;<i> &gt; subPanelList = subPanelList.concat(subpanelArray); 
+</I>&gt;&gt;<i> &gt; if (pref !== &quot;always&quot;) { 
+</I>&gt;&gt;<i> &gt; fluid.each(subpanelArray, function (onePanel) { 
+</I>&gt;&gt;<i> &gt; fluid.set(subPanelRenderOn, onePanel, pref); 
+</I>&gt;&gt;<i> &gt; }); 
+</I>&gt;&gt;<i> &gt; } 
+</I>&gt;&gt;<i> &gt; }); 
+</I>&gt;&gt;<i> &gt; } else { 
+</I>&gt;&gt;<i> &gt; subPanelList = thisCompositeOptions.panels; 
+</I>&gt;&gt;<i> &gt; } 
+</I>&gt;&gt;<i> &gt; 
+</I>&gt;&gt;<i> &gt; In minified: 
+</I>&gt;&gt;<i> &gt; 
+</I>&gt;&gt;<i> &gt; fluid.isPrimitive(thisCompositeOptions.panels)?subPanelList=thisCompositeOptions.panels:fluid.each(thisCompositeOptions.panels,function(subpanelArray,pref){subPanelList=subPanelList.concat(subpanelArray),&quot;always&quot;!==pref&amp;&amp;fluid.each(subpanelArray,function(onePanel){fluid.set(subPanelRenderOn,onePanel,pref)})}) 
+</I>&gt;&gt;<i> &gt; 
+</I>&gt;&gt;<i> &gt; 
+</I>&gt;&gt;<i> &gt; So far it doesn&#8217;t seem to have caused any issues, and they do disable 
+</I>&gt;&gt;<i> &gt; &#8220;unsafe&#8221; compression options by default. In theory it should be safe to 
+</I>&gt;&gt;<i> &gt; leave these on. However, it will mean we have a difference in code 
+</I>&gt;&gt;<i> &gt; between the minified and source versions. Which, in the least, will make 
+</I>&gt;&gt;<i> &gt; tracking down code between the two more difficult. 
+</I>&gt;&gt;<i> &gt; 
+</I>&gt;&gt;<i> &gt; What are you thoughts, should we keep the full compression or use 
+</I>&gt;&gt;<i> &gt; smaller subset? 
+</I>&gt;&gt;<i> &gt; 
+</I>&gt;&gt;<i> &gt; infusion-all.js with full default compression options is 831KB 
+</I>&gt;&gt;<i> &gt; 
+</I>&gt;&gt;<i> &gt; infusion-all.js with the following options disabled, is 844KB 
+</I>&gt;&gt;<i> &gt; 
+</I>&gt;&gt;<i> &gt; compress: { 
+</I>&gt;&gt;<i> &gt; sequences: false, 
+</I>&gt;&gt;<i> &gt; dead_code: false, 
+</I>&gt;&gt;<i> &gt; conditionals: false, 
+</I>&gt;&gt;<i> &gt; booleans: false, 
+</I>&gt;&gt;<i> &gt; unused: false, 
+</I>&gt;&gt;<i> &gt; if_return: false, 
+</I>&gt;&gt;<i> &gt; join_vars: false, 
+</I>&gt;&gt;<i> &gt; drop_console: false 
+</I>&gt;&gt;<i> &gt; } 
+</I>&gt;&gt;<i> &gt; 
+</I>&gt;&gt;<i> &gt; Thanks 
+</I>&gt;&gt;<i> &gt; Justin 
+</I>&gt;&gt;<i> _______________________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A> &lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&gt;
+</I>&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A> &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>&gt;_______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A> &lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&gt;
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A> &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>&gt;
+</I>-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20151125/68a124df/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20151125/68a124df/attachment.html</A>&gt;
+</PRE>
+
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009826.html">Uglify modifies code in minified builds
+</A></li>
+	<LI>Next message: <A HREF="009827.html">Uglify modifies code in minified builds
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9829">[ date ]</a>
+              <a href="thread.html#9829">[ thread ]</a>
+              <a href="subject.html#9829">[ subject ]</a>
+              <a href="author.html#9829">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

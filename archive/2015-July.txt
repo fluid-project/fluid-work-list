@@ -1,0 +1,2320 @@
+From gtirloni at ocadu.ca  Thu Jul  2 20:44:21 2015
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Fri, 3 Jul 2015 00:44:21 +0000
+Subject: Memory consumption issue
+Message-ID: <1435884285.1786157.314051897.171E6AD2@webmail.messagingengine.com>
+
+Hello,
+
+ While running load tests on the preferences server (for benchmark and
+ capacity planning purposes), the memory consumption of the node
+ processes started to climb very quickly. To work around it and keep the
+ tests going, we were restarting the processes when they reached
+ 100-200MB (which coincided with CPU usage nearing 85-95%). At some
+ point the monitoring script was restarting processes every 10 seconds
+ and it did not seem worth it anymore. This was done using the latest
+ code from gpii/universal (2015-07-01), the dependencies specified in
+ the package.json file and node 0.10.36.
+
+ I deployed the same code on my desktop, primed the CouchDB database
+ with the testData and tried to reproduce the issue with a simple test
+ (curl http://localhost:8081/preferences/elaine). I ran a few tests,
+ varying the wait time between the requests to increase the pressure, as
+ shown below. You can see in the graph a few 30-second plateaus between
+ tests. I then left the preferences server sitting idle for 6 minutes,
+ and the memory usage stayed flat at around 700MB, there were no
+ connections active at that time. The attached file contains the CSV
+ data (in KB) and the generated chart. 
+
+19:55:30 - 19:56:30 - wait 500ms
+19:57:00 - 19:58:00 - wait 250ms
+19:58:30 - 19:59:30 - wait 100ms
+20:00:00 - 20:01:00 - wait  50ms
+20:01:30 - 20:02:30 - wait  25ms
+20:03:00 - 20:05:00 - wait  10ms
+20:05:00 - 20:11:00 - no activity
+
+ I tried my hand at tracing/profiling the code but unfortunately I'm
+ closer to a JS newbie than an expert and I couldn't discover anything
+ Earth shattering. I did notice the number of  array/string/closure
+ objects accounted for most of the memory used. I also collected heap
+ snapshots using the 'heapdump' library (three samples available here:
+ http://1drv.ms/1f6Rmfp)
+
+Regards,
+Giovanni
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: prefs_memory.png
+Type: image/png
+Size: 15293 bytes
+Desc: prefs_memory.png
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150703/dd4b34ad/attachment.png>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: node_gpii_memory.csv
+Type: text/csv
+Size: 25057 bytes
+Desc: node_gpii_memory.csv
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150703/dd4b34ad/attachment.csv>
+
+From antranig.basman at colorado.edu  Fri Jul  3 05:40:53 2015
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Fri, 03 Jul 2015 11:40:53 +0200
+Subject: Memory consumption issue
+In-Reply-To: <1435884285.1786157.314051897.171E6AD2@webmail.messagingengine.com>
+References: <1435884285.1786157.314051897.171E6AD2@webmail.messagingengine.com>
+Message-ID: <559658A5.9000606@colorado.edu>
+
+Thanks for the investigation, Giovanni. This is very useful data. We're 
+currently in the middle of upgrading all the base libraries for the 
+GPII, before which it isn't worth doing much profiling work. We expect 
+the memory leakage issues to ease off a bit, and the resulting 
+simplification of the code should make it easier to hunt down the 
+remaining leak issues later in the year.
+
+Cheers,
+
+Antranig.
+
+On 03/07/2015 02:44, Tirloni, Giovanni wrote:
+> Hello,
+>
+>   While running load tests on the preferences server (for benchmark and
+>   capacity planning purposes), the memory consumption of the node
+>   processes started to climb very quickly. To work around it and keep the
+>   tests going, we were restarting the processes when they reached
+>   100-200MB (which coincided with CPU usage nearing 85-95%). At some
+>   point the monitoring script was restarting processes every 10 seconds
+>   and it did not seem worth it anymore. This was done using the latest
+>   code from gpii/universal (2015-07-01), the dependencies specified in
+>   the package.json file and node 0.10.36.
+>
+>   I deployed the same code on my desktop, primed the CouchDB database
+>   with the testData and tried to reproduce the issue with a simple test
+>   (curl http://localhost:8081/preferences/elaine). I ran a few tests,
+>   varying the wait time between the requests to increase the pressure, as
+>   shown below. You can see in the graph a few 30-second plateaus between
+>   tests. I then left the preferences server sitting idle for 6 minutes,
+>   and the memory usage stayed flat at around 700MB, there were no
+>   connections active at that time. The attached file contains the CSV
+>   data (in KB) and the generated chart.
+>
+> 19:55:30 - 19:56:30 - wait 500ms
+> 19:57:00 - 19:58:00 - wait 250ms
+> 19:58:30 - 19:59:30 - wait 100ms
+> 20:00:00 - 20:01:00 - wait  50ms
+> 20:01:30 - 20:02:30 - wait  25ms
+> 20:03:00 - 20:05:00 - wait  10ms
+> 20:05:00 - 20:11:00 - no activity
+>
+>   I tried my hand at tracing/profiling the code but unfortunately I'm
+>   closer to a JS newbie than an expert and I couldn't discover anything
+>   Earth shattering. I did notice the number of  array/string/closure
+>   objects accounted for most of the memory used. I also collected heap
+>   snapshots using the 'heapdump' library (three samples available here:
+>   http://1drv.ms/1f6Rmfp)
+>
+> Regards,
+> Giovanni
+>
+>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocadu.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+
+
+From colinbdclark at gmail.com  Fri Jul  3 06:15:50 2015
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Fri, 3 Jul 2015 12:15:50 +0200
+Subject: Memory consumption issue
+In-Reply-To: <559658A5.9000606@colorado.edu>
+References: <1435884285.1786157.314051897.171E6AD2@webmail.messagingengine.com>
+	<559658A5.9000606@colorado.edu>
+Message-ID: <F6BF05BC-1C8A-45C8-87FE-991B4D860CCD@gmail.com>
+
+Hey Giovanni and Antranig,
+
+Just to clarify, gathering the numbers is still hugely valuable and worth doing in the short term so that we can make general comparisons with the much less complex and less feature-rich version of the Preferences Server we last tested several years ago. Keep going!
+
+In the medium term, I'm midway through reviewing Antranig's big pull request with major improvements in memory management and invoker performance. He's already in the midst of upgrading the GPII's base infrastructure (Kettle) to this version of the framework. From there, we'll need to find a safe time to upgrade all the GPII realtime framework components.
+
+Once that's all done, we'll do another round of testing and start to address targeted issues. So it will help a lot, Giovanni, if you're able to automate the process so that other developers such as Antranig can also run the performance tests when they're squashing these kinds of bugs.
+
+Seem reasonable?
+
+Colin
+
+
+> On Jul 3, 2015, at 11:40 AM, Antranig Basman <antranig.basman at colorado.edu> wrote:
+> 
+> Thanks for the investigation, Giovanni. This is very useful data. We're currently in the middle of upgrading all the base libraries for the GPII, before which it isn't worth doing much profiling work. We expect the memory leakage issues to ease off a bit, and the resulting simplification of the code should make it easier to hunt down the remaining leak issues later in the year.
+> 
+> Cheers,
+> 
+> Antranig.
+> 
+> On 03/07/2015 02:44, Tirloni, Giovanni wrote:
+>> Hello,
+>> 
+>>  While running load tests on the preferences server (for benchmark and
+>>  capacity planning purposes), the memory consumption of the node
+>>  processes started to climb very quickly. To work around it and keep the
+>>  tests going, we were restarting the processes when they reached
+>>  100-200MB (which coincided with CPU usage nearing 85-95%). At some
+>>  point the monitoring script was restarting processes every 10 seconds
+>>  and it did not seem worth it anymore. This was done using the latest
+>>  code from gpii/universal (2015-07-01), the dependencies specified in
+>>  the package.json file and node 0.10.36.
+>> 
+>>  I deployed the same code on my desktop, primed the CouchDB database
+>>  with the testData and tried to reproduce the issue with a simple test
+>>  (curl http://localhost:8081/preferences/elaine). I ran a few tests,
+>>  varying the wait time between the requests to increase the pressure, as
+>>  shown below. You can see in the graph a few 30-second plateaus between
+>>  tests. I then left the preferences server sitting idle for 6 minutes,
+>>  and the memory usage stayed flat at around 700MB, there were no
+>>  connections active at that time. The attached file contains the CSV
+>>  data (in KB) and the generated chart.
+>> 
+>> 19:55:30 - 19:56:30 - wait 500ms
+>> 19:57:00 - 19:58:00 - wait 250ms
+>> 19:58:30 - 19:59:30 - wait 100ms
+>> 20:00:00 - 20:01:00 - wait  50ms
+>> 20:01:30 - 20:02:30 - wait  25ms
+>> 20:03:00 - 20:05:00 - wait  10ms
+>> 20:05:00 - 20:11:00 - no activity
+>> 
+>>  I tried my hand at tracing/profiling the code but unfortunately I'm
+>>  closer to a JS newbie than an expert and I couldn't discover anything
+>>  Earth shattering. I did notice the number of  array/string/closure
+>>  objects accounted for most of the memory used. I also collected heap
+>>  snapshots using the 'heapdump' library (three samples available here:
+>>  http://1drv.ms/1f6Rmfp)
+>> 
+>> Regards,
+>> Giovanni
+>> 
+>> 
+>> 
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocadu.ca
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>> 
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocadu.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From jhung at ocadu.ca  Wed Jul 15 08:50:44 2015
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Wed, 15 Jul 2015 08:50:44 -0400
+Subject: Feedback please - what should the new documentation platform be
+	called?
+Message-ID: <CAM7qu_HOB-oEaA_jZ6w0pARajB4eJV3P_FOznpTKVZ-r5c+jsw@mail.gmail.com>
+
+Hi everyone,
+
+A few weeks ago I started a discussion about making some changes to how we
+host and build documentation websites, and there was consensus to go ahead
+with building a more re-usable source base to create these new sites.
+
+Simon Bates and I paired to refactor the code from the current Infusion
+Documentation website into two repositories.
+
+Repository #1: Helpers
+Contains Javascript libraries (i.e. Infusion), CSS framework (i.e.
+Foundation), and helper functions used by Docpad templating.
+
+Repository #2: Starting Content
+Contains placeholder content, templates, fonts, styles, and navigation that
+can be customized into a new site. Also contains Docpad configuration
+details.
+
+
+At this time, we're not sure how to label these repositories in Github.
+Here are some of the challenges in coming up with a suitable name for both:
+
+1. These repositories are not project specific. They are intended to be
+used by a broad number of projects (Fluid, Floe, etc.)
+
+2. These two repositories are related. In fact Repository #2 depends on
+Repository #1 in order to function.
+
+
+
+Any suggestions as to what we should call these repositories?
+
+
+Thanks,
+
+- Jon.
+
+
+-- 
+
+*JONATHAN HUNG*
+
+INCLUSIVE DESIGNER, IDRC
+
+
+
+*T:* 416 977 6000 x3951
+
+*F:* 416 977 9844
+
+*E:* jhung at ocadu.ca
+
+
+
+*OCAD UNIVERSITY*
+
+Inclusive Design Research Centre
+
+205 Richmond Street W, Toronto, ON, M5V 1V3
+
+
+
+www.ocadu.ca
+
+www.idrc.ocad.ca
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150715/d80d4d18/attachment.html>
+
+From acheetham at ocadu.ca  Wed Jul 15 09:24:04 2015
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Wed, 15 Jul 2015 13:24:04 +0000
+Subject: Feedback please - what should the new documentation platform be
+	called?
+In-Reply-To: <CAM7qu_HOB-oEaA_jZ6w0pARajB4eJV3P_FOznpTKVZ-r5c+jsw@mail.gmail.com>
+References: <CAM7qu_HOB-oEaA_jZ6w0pARajB4eJV3P_FOznpTKVZ-r5c+jsw@mail.gmail.com>
+Message-ID: <BB3F1B15-62ED-42AE-BFB6-0EB4D1AB0FC0@ocadu.ca>
+
+
+Jon and Simon, it?s great to see this work happening ? thanks for getting it going! It?s going to make managing our multiple sites easier.
+
+A couple of questions, to help clarify my brainstorming on names:
+
+On Jul 15, 2015, at 8:50 AM, Jonathan Hung <jhung at ocadu.ca<mailto:jhung at ocadu.ca>> wrote:
+
+two repositories.
+
+Repository #1: Helpers
+Repository #2: Starting Content
+
+Repository #2 depends on Repository #1 in order to function.
+
+What is the reasoning behind two repositories, and not just one? Is there a use case for a site using only #1, and not #2?
+
+--
+Anastasia Cheetham ? acheetham at ocadu.ca<mailto:acheetham at ocadu.ca>
+Inclusive Design Research Centre
+Inclusive Design Institute
+OCAD University
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150715/3d90a48c/attachment.html>
+
+From jhung at ocadu.ca  Wed Jul 15 11:00:45 2015
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Wed, 15 Jul 2015 11:00:45 -0400
+Subject: Feedback please - what should the new documentation platform be
+	called?
+In-Reply-To: <BB3F1B15-62ED-42AE-BFB6-0EB4D1AB0FC0@ocadu.ca>
+References: <CAM7qu_HOB-oEaA_jZ6w0pARajB4eJV3P_FOznpTKVZ-r5c+jsw@mail.gmail.com>
+	<BB3F1B15-62ED-42AE-BFB6-0EB4D1AB0FC0@ocadu.ca>
+Message-ID: <CAM7qu_FovRhvwwWo+xaK9pjG-_GZrC2wi4r53twi1zZ1c3+pVg@mail.gmail.com>
+
+One reason to have two repositories is to separate "the stuff a user would
+customize" from the rest.
+
+Also, by setting it up as two repositories, we use Node.js to get
+Repository #1. So when a developer works from a clone of Repository #2, all
+the dependencies are contained within the node_modules directory. It just
+makes the distinction a little more explicit and works more like a "themes
++ plugins" style of web development.
+
+Not sure if that helps. Perhaps Simon can elaborate more?
+
+- Jon.
+
+On Wed, Jul 15, 2015 at 9:24 AM, Cheetham, Anastasia <acheetham at ocadu.ca>
+wrote:
+
+>
+>  Jon and Simon, it?s great to see this work happening ? thanks for getting
+> it going! It?s going to make managing our multiple sites easier.
+>
+>  A couple of questions, to help clarify my brainstorming on names:
+>
+>  On Jul 15, 2015, at 8:50 AM, Jonathan Hung <jhung at ocadu.ca> wrote:
+>
+>  two repositories.
+>
+>  Repository #1: Helpers
+>  Repository #2: Starting Content
+>
+>
+>   Repository #2 depends on Repository #1 in order to function.
+>
+>
+>  What is the reasoning behind two repositories, and not just one? Is
+> there a use case for a site using only #1, and not #2?
+>
+>     --
+> Anastasia Cheetham ? acheetham at ocadu.ca
+> Inclusive Design Research Centre
+> Inclusive Design Institute
+> OCAD University
+>
+>
+
+
+-- 
+
+*JONATHAN HUNG*
+
+INCLUSIVE DESIGNER, IDRC
+
+
+
+*T:* 416 977 6000 x3951
+
+*F:* 416 977 9844
+
+*E:* jhung at ocadu.ca
+
+
+
+*OCAD UNIVERSITY*
+
+Inclusive Design Research Centre
+
+205 Richmond Street W, Toronto, ON, M5V 1V3
+
+
+
+www.ocadu.ca
+
+www.idrc.ocad.ca
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150715/a30e57eb/attachment.html>
+
+From acheetham at ocadu.ca  Wed Jul 15 11:19:45 2015
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Wed, 15 Jul 2015 15:19:45 +0000
+Subject: Feedback please - what should the new documentation platform be
+	called?
+In-Reply-To: <CAM7qu_FovRhvwwWo+xaK9pjG-_GZrC2wi4r53twi1zZ1c3+pVg@mail.gmail.com>
+References: <CAM7qu_HOB-oEaA_jZ6w0pARajB4eJV3P_FOznpTKVZ-r5c+jsw@mail.gmail.com>
+	<BB3F1B15-62ED-42AE-BFB6-0EB4D1AB0FC0@ocadu.ca>
+	<CAM7qu_FovRhvwwWo+xaK9pjG-_GZrC2wi4r53twi1zZ1c3+pVg@mail.gmail.com>
+Message-ID: <88C00DB0-8325-4D53-973C-5DFE7247DB32@ocadu.ca>
+
+
+On Jul 15, 2015, at 11:00 AM, Jonathan Hung <jhung at ocadu.ca<mailto:jhung at ocadu.ca>> wrote:
+
+Not sure if that helps.
+
+Yes, it does, thanks.
+
+So when a developer works from a clone of Repository #2
+
+It would help me if you could briefly describe the basic workflow of using these two repositories for one of our websites, and how the content in Repo #2 would be customized. I had assumed that a website (e.g. the fluidproject site, or the infusion docs site, or a new site) would include (in some fashtion) the content in Repo #2 and override it with additional files, but your mention of cloning the repo makes me suspect I might be wrong. That sounds as though a website would be a clone of Repo #2 with the content directly modified.
+
+So how will it work?
+
+--
+Anastasia Cheetham ? acheetham at ocadu.ca<mailto:acheetham at ocadu.ca>
+Inclusive Design Research Centre
+Inclusive Design Institute
+OCAD University
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150715/9eecc8e2/attachment.html>
+
+From cli at ocadu.ca  Thu Jul 16 10:41:29 2015
+From: cli at ocadu.ca (Li, Cindy)
+Date: Thu, 16 Jul 2015 14:41:29 +0000
+Subject: Criteria for selecting an open source chart library
+Message-ID: <D8BB1BB2-ADEF-4037-AFFF-A830E2A52A4F@ocad.ca>
+
+Hi,
+
+Allan, Justin and I came up with this wiki page of the criteria for selecting a chart library:
+
+https://wiki.fluidproject.org/display/fluid/Open+Source+Chart+Library+Selection
+
+We?d like to hear your opinions and suggestions.
+
+Thanks
+
+Cindy
+
+From jhung at ocadu.ca  Thu Jul 16 11:28:09 2015
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Thu, 16 Jul 2015 11:28:09 -0400
+Subject: Feedback please - what should the new documentation platform be
+	called?
+In-Reply-To: <88C00DB0-8325-4D53-973C-5DFE7247DB32@ocadu.ca>
+References: <CAM7qu_HOB-oEaA_jZ6w0pARajB4eJV3P_FOznpTKVZ-r5c+jsw@mail.gmail.com>
+	<BB3F1B15-62ED-42AE-BFB6-0EB4D1AB0FC0@ocadu.ca>
+	<CAM7qu_FovRhvwwWo+xaK9pjG-_GZrC2wi4r53twi1zZ1c3+pVg@mail.gmail.com>
+	<88C00DB0-8325-4D53-973C-5DFE7247DB32@ocadu.ca>
+Message-ID: <CAM7qu_HDY5gRFCT4JsnFAiHzw+5BfqANWexcBEQHkgODXyhZww@mail.gmail.com>
+
+Anastasia,
+
+Cloning is the current method since we don't want the developer to work
+directly from the Repo #2. Since they're doing their own customizations, it
+shouldn't be a fork either. The basic workflow is:
+
+1. Clone the starting content (Repo #2)
+2. Use node to grab the helpers and dependencies (Repo #1, and other stuff
+in the package.json file)
+3. Customize by overriding, editing, etc.
+4. Commit changes to a new repository for their project
+
+I have a more detailed procedure documented in the README here:
+https://github.com/jhung/doc-base-start/blob/FLUID-5692/README.md
+
+Ideally we would probably want to use a Skeleton for Docpad (which
+basically does a copy of all the needed files), but we don't have time to
+investigate how we would do this properly.
+
+
+Looking at the words I'm using to describe these repositories, maybe:
+
+   - "documentation-skeleton" and "documentation-helpers"
+   - "fluid-documentation-core" and "fluid-documentation-helpers" (fluid
+   being the maintainers of the project)
+
+
+Thoughts?
+
+- Jon.
+
+On Wed, Jul 15, 2015 at 11:19 AM, Cheetham, Anastasia <acheetham at ocadu.ca>
+wrote:
+
+>
+>  On Jul 15, 2015, at 11:00 AM, Jonathan Hung <jhung at ocadu.ca> wrote:
+>
+>  Not sure if that helps.
+>
+>
+>  Yes, it does, thanks.
+>
+>  So when a developer works from a clone of Repository #2
+>
+>
+>  It would help me if you could briefly describe the basic workflow of
+> using these two repositories for one of our websites, and how the content
+> in Repo #2 would be customized. I had assumed that a website (e.g. the
+> fluidproject site, or the infusion docs site, or a new site) would
+> *include* (in some fashtion) the content in Repo #2 and *override* it
+> with additional files, but your mention of cloning the repo makes me
+> suspect I might be wrong. That sounds as though a website would be a clone
+> of Repo #2 with the content directly modified.
+>
+>  So how will it work?
+>
+>    --
+> Anastasia Cheetham ? acheetham at ocadu.ca
+> Inclusive Design Research Centre
+> Inclusive Design Institute
+> OCAD University
+>
+>
+
+
+-- 
+
+*JONATHAN HUNG*
+
+INCLUSIVE DESIGNER, IDRC
+
+
+
+*T:* 416 977 6000 x3951
+
+*F:* 416 977 9844
+
+*E:* jhung at ocadu.ca
+
+
+
+*OCAD UNIVERSITY*
+
+Inclusive Design Research Centre
+
+205 Richmond Street W, Toronto, ON, M5V 1V3
+
+
+
+www.ocadu.ca
+
+www.idrc.ocad.ca
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150716/9c96c9ad/attachment.html>
+
+From cli at ocadu.ca  Thu Jul 16 12:02:24 2015
+From: cli at ocadu.ca (Li, Cindy)
+Date: Thu, 16 Jul 2015 16:02:24 +0000
+Subject: Feedback please - what should the new documentation platform be
+	called?
+In-Reply-To: <CAM7qu_HDY5gRFCT4JsnFAiHzw+5BfqANWexcBEQHkgODXyhZww@mail.gmail.com>
+References: <CAM7qu_HOB-oEaA_jZ6w0pARajB4eJV3P_FOznpTKVZ-r5c+jsw@mail.gmail.com>
+	<BB3F1B15-62ED-42AE-BFB6-0EB4D1AB0FC0@ocadu.ca>
+	<CAM7qu_FovRhvwwWo+xaK9pjG-_GZrC2wi4r53twi1zZ1c3+pVg@mail.gmail.com>
+	<88C00DB0-8325-4D53-973C-5DFE7247DB32@ocadu.ca>
+	<CAM7qu_HDY5gRFCT4JsnFAiHzw+5BfqANWexcBEQHkgODXyhZww@mail.gmail.com>
+Message-ID: <F2589CBF-A322-4482-A1F6-A218CB9AA425@ocad.ca>
+
+Hi Jon,
+
+Another thing that needs to be documented for the content repo (#2) is, the selector ?#doc-basec-topics? defined in default.html.handlebars (https://github.com/jhung/doc-base-start/blob/FLUID-5692/src/layouts/default.html.handlebars#L90) should match up with what gets passed into the js component, line 116 in the same file, so clicking the ?topics" link can show/hide the side bar.
+
+Cindy
+
+On Jul 16, 2015, at 11:28 AM, Jonathan Hung <jhung at ocadu.ca<mailto:jhung at ocadu.ca>> wrote:
+
+Anastasia,
+
+Cloning is the current method since we don't want the developer to work directly from the Repo #2. Since they're doing their own customizations, it shouldn't be a fork either. The basic workflow is:
+
+1. Clone the starting content (Repo #2)
+2. Use node to grab the helpers and dependencies (Repo #1, and other stuff in the package.json file)
+3. Customize by overriding, editing, etc.
+4. Commit changes to a new repository for their project
+
+I have a more detailed procedure documented in the README here: https://github.com/jhung/doc-base-start/blob/FLUID-5692/README.md
+
+Ideally we would probably want to use a Skeleton for Docpad (which basically does a copy of all the needed files), but we don't have time to investigate how we would do this properly.
+
+
+Looking at the words I'm using to describe these repositories, maybe:
+
+  *   "documentation-skeleton" and "documentation-helpers"
+  *   "fluid-documentation-core" and "fluid-documentation-helpers" (fluid being the maintainers of the project)
+
+Thoughts?
+
+- Jon.
+
+On Wed, Jul 15, 2015 at 11:19 AM, Cheetham, Anastasia <acheetham at ocadu.ca<mailto:acheetham at ocadu.ca>> wrote:
+
+On Jul 15, 2015, at 11:00 AM, Jonathan Hung <jhung at ocadu.ca<mailto:jhung at ocadu.ca>> wrote:
+
+Not sure if that helps.
+
+Yes, it does, thanks.
+
+So when a developer works from a clone of Repository #2
+
+It would help me if you could briefly describe the basic workflow of using these two repositories for one of our websites, and how the content in Repo #2 would be customized. I had assumed that a website (e.g. the fluidproject site, or the infusion docs site, or a new site) would include (in some fashtion) the content in Repo #2 and override it with additional files, but your mention of cloning the repo makes me suspect I might be wrong. That sounds as though a website would be a clone of Repo #2 with the content directly modified.
+
+So how will it work?
+
+--
+Anastasia Cheetham ? acheetham at ocadu.ca<mailto:acheetham at ocadu.ca>
+Inclusive Design Research Centre
+Inclusive Design Institute
+OCAD University
+
+
+
+
+--
+
+JONATHAN HUNG
+
+INCLUSIVE DESIGNER, IDRC
+
+T: 416 977 6000 x3951
+F: 416 977 9844
+E: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+
+OCAD UNIVERSITY
+Inclusive Design Research Centre
+205 Richmond Street W, Toronto, ON, M5V 1V3
+
+www.ocadu.ca<http://www.ocadu.ca/>
+www.idrc.ocad.ca<http://www.idrc.ocad.ca/>
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocadu.ca<mailto:fluid-work at lists.idrc.ocadu.ca>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150716/fa6f0f39/attachment.html>
+
+From jhung at ocadu.ca  Thu Jul 16 13:47:58 2015
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Thu, 16 Jul 2015 13:47:58 -0400
+Subject: Feedback please - what should the new documentation platform be
+	called?
+In-Reply-To: <F2589CBF-A322-4482-A1F6-A218CB9AA425@ocad.ca>
+References: <CAM7qu_HOB-oEaA_jZ6w0pARajB4eJV3P_FOznpTKVZ-r5c+jsw@mail.gmail.com>
+	<BB3F1B15-62ED-42AE-BFB6-0EB4D1AB0FC0@ocadu.ca>
+	<CAM7qu_FovRhvwwWo+xaK9pjG-_GZrC2wi4r53twi1zZ1c3+pVg@mail.gmail.com>
+	<88C00DB0-8325-4D53-973C-5DFE7247DB32@ocadu.ca>
+	<CAM7qu_HDY5gRFCT4JsnFAiHzw+5BfqANWexcBEQHkgODXyhZww@mail.gmail.com>
+	<F2589CBF-A322-4482-A1F6-A218CB9AA425@ocad.ca>
+Message-ID: <CAM7qu_GHXvrfuoxLksihCN5wvzBK3-CGMmCB7SJ1+V0MwEuOaw@mail.gmail.com>
+
+Good point Cindy. I'll make sure to add that.
+
+On Thu, Jul 16, 2015 at 12:02 PM, Li, Cindy <cli at ocadu.ca> wrote:
+
+>  Hi Jon,
+>
+>  Another thing that needs to be documented for the content repo (#2) is,
+> the selector ?#doc-basec-topics? defined in default.html.handlebars (
+> https://github.com/jhung/doc-base-start/blob/FLUID-5692/src/layouts/default.html.handlebars#L90)
+> should match up with what gets passed into the js component, line 116 in
+> the same file, so clicking the ?topics" link can show/hide the side bar.
+>
+>  Cindy
+>
+>  On Jul 16, 2015, at 11:28 AM, Jonathan Hung <jhung at ocadu.ca> wrote:
+>
+>  Anastasia,
+>
+>  Cloning is the current method since we don't want the developer to work
+> directly from the Repo #2. Since they're doing their own customizations, it
+> shouldn't be a fork either. The basic workflow is:
+>
+>  1. Clone the starting content (Repo #2)
+> 2. Use node to grab the helpers and dependencies (Repo #1, and other stuff
+> in the package.json file)
+> 3. Customize by overriding, editing, etc.
+> 4. Commit changes to a new repository for their project
+>
+>  I have a more detailed procedure documented in the README here:
+> https://github.com/jhung/doc-base-start/blob/FLUID-5692/README.md
+>
+>  Ideally we would probably want to use a Skeleton for Docpad (which
+> basically does a copy of all the needed files), but we don't have time to
+> investigate how we would do this properly.
+>
+>
+>  Looking at the words I'm using to describe these repositories, maybe:
+>
+>    - "documentation-skeleton" and "documentation-helpers"
+>    - "fluid-documentation-core" and "fluid-documentation-helpers" (fluid
+>    being the maintainers of the project)
+>
+>
+> Thoughts?
+>
+>  - Jon.
+>
+> On Wed, Jul 15, 2015 at 11:19 AM, Cheetham, Anastasia <acheetham at ocadu.ca>
+> wrote:
+>
+>>
+>>  On Jul 15, 2015, at 11:00 AM, Jonathan Hung <jhung at ocadu.ca> wrote:
+>>
+>>  Not sure if that helps.
+>>
+>>
+>>  Yes, it does, thanks.
+>>
+>>  So when a developer works from a clone of Repository #2
+>>
+>>
+>>  It would help me if you could briefly describe the basic workflow of
+>> using these two repositories for one of our websites, and how the content
+>> in Repo #2 would be customized. I had assumed that a website (e.g. the
+>> fluidproject site, or the infusion docs site, or a new site) would
+>> *include* (in some fashtion) the content in Repo #2 and *override* it
+>> with additional files, but your mention of cloning the repo makes me
+>> suspect I might be wrong. That sounds as though a website would be a clone
+>> of Repo #2 with the content directly modified.
+>>
+>>  So how will it work?
+>>
+>>   --
+>> Anastasia Cheetham ? acheetham at ocadu.ca
+>> Inclusive Design Research Centre
+>> Inclusive Design Institute
+>> OCAD University
+>>
+>>
+>
+>
+>  --
+>
+> *JONATHAN HUNG*
+>  INCLUSIVE DESIGNER, IDRC
+>
+>   *T:* 416 977 6000 x3951
+>   *F:* 416 977 9844
+>   *E:* jhung at ocadu.ca
+>
+>   *OCAD UNIVERSITY*
+>   Inclusive Design Research Centre
+>   205 Richmond Street W, Toronto, ON, M5V 1V3
+>
+>   www.ocadu.ca
+>   www.idrc.ocad.ca
+>   _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocadu.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+>
+>
+
+
+-- 
+
+*JONATHAN HUNG*
+
+INCLUSIVE DESIGNER, IDRC
+
+
+
+*T:* 416 977 6000 x3951
+
+*F:* 416 977 9844
+
+*E:* jhung at ocadu.ca
+
+
+
+*OCAD UNIVERSITY*
+
+Inclusive Design Research Centre
+
+205 Richmond Street W, Toronto, ON, M5V 1V3
+
+
+
+www.ocadu.ca
+
+www.idrc.ocad.ca
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150716/a637b559/attachment.html>
+
+From acheetham at ocadu.ca  Thu Jul 16 15:32:06 2015
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Thu, 16 Jul 2015 19:32:06 +0000
+Subject: Feedback please - what should the new documentation platform be
+	called?
+In-Reply-To: <CAM7qu_HDY5gRFCT4JsnFAiHzw+5BfqANWexcBEQHkgODXyhZww@mail.gmail.com>
+References: <CAM7qu_HOB-oEaA_jZ6w0pARajB4eJV3P_FOznpTKVZ-r5c+jsw@mail.gmail.com>
+	<BB3F1B15-62ED-42AE-BFB6-0EB4D1AB0FC0@ocadu.ca>
+	<CAM7qu_FovRhvwwWo+xaK9pjG-_GZrC2wi4r53twi1zZ1c3+pVg@mail.gmail.com>
+	<88C00DB0-8325-4D53-973C-5DFE7247DB32@ocadu.ca>
+	<CAM7qu_HDY5gRFCT4JsnFAiHzw+5BfqANWexcBEQHkgODXyhZww@mail.gmail.com>
+Message-ID: <59D9DCEB-4737-48D7-89DB-CF568EDFB578@ocadu.ca>
+
+
+On Jul 16, 2015, at 11:28 AM, Jonathan Hung <jhung at ocadu.ca<mailto:jhung at ocadu.ca>> wrote:
+
+Looking at the words I'm using to describe these repositories, maybe:
+
+  *   "documentation-skeleton" and "documentation-helpers"
+  *   "fluid-documentation-core" and "fluid-documentation-helpers" (fluid being the maintainers of the project)
+
+Here are my impressions; take them for what they?re worth :-)
+
+I?m not liking the ?fluid-? prefix; the repositories will be part of fluid-project, which is probably sufficient. We don?t have the prefix on any other repositories?
+
+I also find ?documentation-? a bit long. Could we go with ?docs-? ?
+
+
+
+?skeleton" seems ok (especially if this is similar to something that docpad calls skeleton); another word that comes to mind is ?template?
+
+?helpers? sounds a bit flouncy to me. It could the perceived to be optional. ?base? sounds more required, more foundational.
+
+--
+Anastasia Cheetham ? acheetham at ocadu.ca<mailto:acheetham at ocadu.ca>
+Inclusive Design Research Centre
+Inclusive Design Institute
+OCAD University
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150716/c8a3127e/attachment.html>
+
+From obara.justin at gmail.com  Mon Jul 20 12:26:44 2015
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 20 Jul 2015 12:26:44 -0400
+Subject: Community Meeting - July 22
+Message-ID: <etPan.55ad2145.5221afbd.14b@JO.local>
+
+
+
+At this weeks community meeting we?ll be participating in a Mapathon to rate local businesses, on?AXS MAP, for their accessibility. We?ll still be meeting in person at 205 Richmond, but we?ll be heading outdoors after a short training session. You are welcome to join the training session remotely and rate locations on your own, if you can?t make it in.
+
+
+https://wiki.fluidproject.org/display/fluid/Community+workshops
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150720/60207250/attachment.html>
+
+From jhung at ocadu.ca  Mon Jul 20 13:14:24 2015
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Mon, 20 Jul 2015 13:14:24 -0400
+Subject: Feedback please - what should the new documentation platform be
+	called?
+In-Reply-To: <59D9DCEB-4737-48D7-89DB-CF568EDFB578@ocadu.ca>
+References: <CAM7qu_HOB-oEaA_jZ6w0pARajB4eJV3P_FOznpTKVZ-r5c+jsw@mail.gmail.com>
+	<BB3F1B15-62ED-42AE-BFB6-0EB4D1AB0FC0@ocadu.ca>
+	<CAM7qu_FovRhvwwWo+xaK9pjG-_GZrC2wi4r53twi1zZ1c3+pVg@mail.gmail.com>
+	<88C00DB0-8325-4D53-973C-5DFE7247DB32@ocadu.ca>
+	<CAM7qu_HDY5gRFCT4JsnFAiHzw+5BfqANWexcBEQHkgODXyhZww@mail.gmail.com>
+	<59D9DCEB-4737-48D7-89DB-CF568EDFB578@ocadu.ca>
+Message-ID: <CAM7qu_GMuih_n4Wc+qK7m+EdxNXPcsXTFyz9R+eha-NuMFDxJQ@mail.gmail.com>
+
+I'm afraid that "docs-base" could be mis-interpreted as "something to build
+on top of" which isn't the case.
+
+How about: "docs-template" and "docs-core"?
+
+
+On Thu, Jul 16, 2015 at 3:32 PM, Cheetham, Anastasia <acheetham at ocadu.ca>
+wrote:
+
+>
+>  On Jul 16, 2015, at 11:28 AM, Jonathan Hung <jhung at ocadu.ca> wrote:
+>
+>  Looking at the words I'm using to describe these repositories, maybe:
+>
+>    - "documentation-skeleton" and "documentation-helpers"
+>    - "fluid-documentation-core" and "fluid-documentation-helpers" (fluid
+>    being the maintainers of the project)
+>
+>   Here are my impressions; take them for what they?re worth :-)
+>
+>  I?m not liking the ?fluid-? prefix; the repositories will be part of
+> fluid-project, which is probably sufficient. We don?t have the prefix on
+> any other repositories?
+>
+>  I also find ?documentation-? a bit long. Could we go with ?docs-? ?
+>
+>
+>
+>  ?skeleton" seems ok (especially if this is similar to something that
+> docpad calls skeleton); another word that comes to mind is ?template?
+>
+>  ?helpers? sounds a bit flouncy to me. It could the perceived to be
+> optional. ?base? sounds more required, more foundational.
+>
+>    --
+> Anastasia Cheetham ? acheetham at ocadu.ca
+> Inclusive Design Research Centre
+> Inclusive Design Institute
+> OCAD University
+>
+>
+
+
+-- 
+
+*JONATHAN HUNG*
+
+INCLUSIVE DESIGNER, IDRC
+
+
+
+*T:* 416 977 6000 x3951
+
+*F:* 416 977 9844
+
+*E:* jhung at ocadu.ca
+
+
+
+*OCAD UNIVERSITY*
+
+Inclusive Design Research Centre
+
+205 Richmond Street W, Toronto, ON, M5V 1V3
+
+
+
+www.ocadu.ca
+
+www.idrc.ocad.ca
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150720/22f732e2/attachment.html>
+
+From acheetham at ocadu.ca  Mon Jul 20 14:49:03 2015
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Mon, 20 Jul 2015 18:49:03 +0000
+Subject: Feedback please - what should the new documentation platform be
+	called?
+In-Reply-To: <CAM7qu_GMuih_n4Wc+qK7m+EdxNXPcsXTFyz9R+eha-NuMFDxJQ@mail.gmail.com>
+References: <CAM7qu_HOB-oEaA_jZ6w0pARajB4eJV3P_FOznpTKVZ-r5c+jsw@mail.gmail.com>
+	<BB3F1B15-62ED-42AE-BFB6-0EB4D1AB0FC0@ocadu.ca>
+	<CAM7qu_FovRhvwwWo+xaK9pjG-_GZrC2wi4r53twi1zZ1c3+pVg@mail.gmail.com>
+	<88C00DB0-8325-4D53-973C-5DFE7247DB32@ocadu.ca>
+	<CAM7qu_HDY5gRFCT4JsnFAiHzw+5BfqANWexcBEQHkgODXyhZww@mail.gmail.com>
+	<59D9DCEB-4737-48D7-89DB-CF568EDFB578@ocadu.ca>
+	<CAM7qu_GMuih_n4Wc+qK7m+EdxNXPcsXTFyz9R+eha-NuMFDxJQ@mail.gmail.com>
+Message-ID: <F0528121-106F-428F-86E2-48627F0F80DB@ocadu.ca>
+
+
+On Jul 20, 2015, at 1:14 PM, Jonathan Hung <jhung at ocadu.ca<mailto:jhung at ocadu.ca>> wrote:
+
+How about: "docs-template" and "docs-core??
+
+I like that, it works for me.
+
+
+--
+Anastasia Cheetham ? acheetham at ocadu.ca<mailto:acheetham at ocadu.ca>
+Inclusive Design Research Centre
+Inclusive Design Institute
+OCAD University
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150720/5115b4d7/attachment.html>
+
+From agill at ocadu.ca  Mon Jul 20 14:50:49 2015
+From: agill at ocadu.ca (Gill, Avtar)
+Date: Mon, 20 Jul 2015 18:50:49 +0000
+Subject: Feedback please - what should the new documentation platform be
+	called?
+In-Reply-To: <CAM7qu_GMuih_n4Wc+qK7m+EdxNXPcsXTFyz9R+eha-NuMFDxJQ@mail.gmail.com>
+References: <CAM7qu_HOB-oEaA_jZ6w0pARajB4eJV3P_FOznpTKVZ-r5c+jsw@mail.gmail.com>
+	<BB3F1B15-62ED-42AE-BFB6-0EB4D1AB0FC0@ocadu.ca>
+	<CAM7qu_FovRhvwwWo+xaK9pjG-_GZrC2wi4r53twi1zZ1c3+pVg@mail.gmail.com>
+	<88C00DB0-8325-4D53-973C-5DFE7247DB32@ocadu.ca>
+	<CAM7qu_HDY5gRFCT4JsnFAiHzw+5BfqANWexcBEQHkgODXyhZww@mail.gmail.com>
+	<59D9DCEB-4737-48D7-89DB-CF568EDFB578@ocadu.ca>
+	<CAM7qu_GMuih_n4Wc+qK7m+EdxNXPcsXTFyz9R+eha-NuMFDxJQ@mail.gmail.com>
+Message-ID: <87k2tu7izo.fsf@sopro.localdomain>
+
+> I'm afraid that "docs-base" could be mis-interpreted as "something to build
+> on top of" which isn't the case.
+
+Agreed. I feel "docs-core" is similar in that aspect. 
+
+"docs-template" seems like a good candidate.
+
+Avtar
+
+Jonathan Hung writes:
+
+> I'm afraid that "docs-base" could be mis-interpreted as "something to build
+> on top of" which isn't the case.
+>
+> How about: "docs-template" and "docs-core"?
+>
+>
+> On Thu, Jul 16, 2015 at 3:32 PM, Cheetham, Anastasia <acheetham at ocadu.ca>
+> wrote:
+>
+>>
+>>  On Jul 16, 2015, at 11:28 AM, Jonathan Hung <jhung at ocadu.ca> wrote:
+>>
+>>  Looking at the words I'm using to describe these repositories, maybe:
+>>
+>>    - "documentation-skeleton" and "documentation-helpers"
+>>    - "fluid-documentation-core" and "fluid-documentation-helpers" (fluid
+>>    being the maintainers of the project)
+>>
+>>   Here are my impressions; take them for what they?re worth :-)
+>>
+>>  I?m not liking the ?fluid-? prefix; the repositories will be part of
+>> fluid-project, which is probably sufficient. We don?t have the prefix on
+>> any other repositories?
+>>
+>>  I also find ?documentation-? a bit long. Could we go with ?docs-? ?
+>>
+>>
+>>
+>>  ?skeleton" seems ok (especially if this is similar to something that
+>> docpad calls skeleton); another word that comes to mind is ?template?
+>>
+>>  ?helpers? sounds a bit flouncy to me. It could the perceived to be
+>> optional. ?base? sounds more required, more foundational.
+>>
+>>    --
+>> Anastasia Cheetham ? acheetham at ocadu.ca
+>> Inclusive Design Research Centre
+>> Inclusive Design Institute
+>> OCAD University
+>>
+>>
+
+From jhung at ocadu.ca  Mon Jul 20 15:44:30 2015
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Mon, 20 Jul 2015 15:44:30 -0400
+Subject: Floe Inclusive Learning Design Handbook - upcoming content freeze
+Message-ID: <CAM7qu_HqsH_KTy-v6j4xpBY110=NjkL4koO1h2JT5z2AGXJXJg@mail.gmail.com>
+
+Hi everyone,
+
+With the documentation platform nearing production worthiness, we will need
+to freeze the content on the Inclusive Learning Design Handbook (
+http://handbook.floeproject.org) so we can migrate the contents from
+MediaWiki into our new site.
+
+The content freeze will happen Wednesday morning Eastern time (July 22). If
+you are working on any documents in the current ILDH, please have your work
+saved to your local machine while the migration happens.
+
+Once the freeze is in place, you will be able to continue accessing the
+handbook.floeproject.org website, but will not be able to add any new
+content until the new site is running.
+
+I anticipate the content freeze to be in place for at least 2 days to
+complete this work (which includes content migration and hosting changes).
+
+Please let me know if there are any questions or comments.
+
+Thanks!
+
+- Jon.
+
+-- 
+
+*JONATHAN HUNG*
+
+INCLUSIVE DESIGNER, IDRC
+
+
+
+*T:* 416 977 6000 x3951
+
+*F:* 416 977 9844
+
+*E:* jhung at ocadu.ca
+
+
+
+*OCAD UNIVERSITY*
+
+Inclusive Design Research Centre
+
+205 Richmond Street W, Toronto, ON, M5V 1V3
+
+
+
+www.ocadu.ca
+
+www.idrc.ocad.ca
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150720/89bac27f/attachment.html>
+
+From colinbdclark at gmail.com  Wed Jul 22 15:40:17 2015
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Wed, 22 Jul 2015 15:40:17 -0400
+Subject: Feedback please - what should the new documentation platform be
+	called?
+In-Reply-To: <CAM7qu_GMuih_n4Wc+qK7m+EdxNXPcsXTFyz9R+eha-NuMFDxJQ@mail.gmail.com>
+References: <CAM7qu_HOB-oEaA_jZ6w0pARajB4eJV3P_FOznpTKVZ-r5c+jsw@mail.gmail.com>
+	<BB3F1B15-62ED-42AE-BFB6-0EB4D1AB0FC0@ocadu.ca>
+	<CAM7qu_FovRhvwwWo+xaK9pjG-_GZrC2wi4r53twi1zZ1c3+pVg@mail.gmail.com>
+	<88C00DB0-8325-4D53-973C-5DFE7247DB32@ocadu.ca>
+	<CAM7qu_HDY5gRFCT4JsnFAiHzw+5BfqANWexcBEQHkgODXyhZww@mail.gmail.com>
+	<59D9DCEB-4737-48D7-89DB-CF568EDFB578@ocadu.ca>
+	<CAM7qu_GMuih_n4Wc+qK7m+EdxNXPcsXTFyz9R+eha-NuMFDxJQ@mail.gmail.com>
+Message-ID: <B9E51D01-2969-4D81-BF81-1FA9BA3DE55C@gmail.com>
+
+Hi Jonathan,
+
+I think docs-core and docs-template seem like reasonable names. I have one question, though, about how the docs-template will be used in practice.
+
+So, let's say I'm going to use this new reusable Fluidic DocPad infrastructure to create a new documentation site, say for Flocking. You mentioned that I should clone the docs-template repository, and then start customizing it for my site. And then I should "push the changes to a new repository."
+
+What's the typical workflow for taking a git repository, making changes to it, and then committing it all to another repository entirely? Fork-clone-edit? Or something else? Would a user of the docs-template repo want all your history mixed in with theirs? Walk me through the scenario a bit so I understand it fully.
+
+Thanks,
+
+Colin
+
+
+> On Jul 20, 2015, at 1:14 PM, Jonathan Hung <jhung at ocadu.ca> wrote:
+> 
+> I'm afraid that "docs-base" could be mis-interpreted as "something to build on top of" which isn't the case. 
+> 
+> How about: "docs-template" and "docs-core"?
+> 
+> 
+> On Thu, Jul 16, 2015 at 3:32 PM, Cheetham, Anastasia <acheetham at ocadu.ca <mailto:acheetham at ocadu.ca>> wrote:
+> 
+> On Jul 16, 2015, at 11:28 AM, Jonathan Hung <jhung at ocadu.ca <mailto:jhung at ocadu.ca>> wrote:
+> 
+>> Looking at the words I'm using to describe these repositories, maybe: 
+>> "documentation-skeleton" and "documentation-helpers"
+>> "fluid-documentation-core" and "fluid-documentation-helpers" (fluid being the maintainers of the project)
+> 
+> Here are my impressions; take them for what they?re worth :-)
+> 
+> I?m not liking the ?fluid-? prefix; the repositories will be part of fluid-project, which is probably sufficient. We don?t have the prefix on any other repositories?
+> 
+> I also find ?documentation-? a bit long. Could we go with ?docs-? ?
+> 
+> 
+> 
+> ?skeleton" seems ok (especially if this is similar to something that docpad calls skeleton); another word that comes to mind is ?template?
+> 
+> ?helpers? sounds a bit flouncy to me. It could the perceived to be optional. ?base? sounds more required, more foundational. 
+> 
+> -- 
+> Anastasia Cheetham ? acheetham at ocadu.ca <mailto:acheetham at ocadu.ca>
+> Inclusive Design Research Centre
+> Inclusive Design Institute
+> OCAD University
+> 
+> 
+> 
+> 
+> -- 
+> JONATHAN HUNG
+> 
+> INCLUSIVE DESIGNER, IDRC
+>  
+> T: 416 977 6000 x3951 <>
+> F: 416 977 9844 <>
+> E: jhung at ocadu.ca <mailto:jhung at ocadu.ca>
+>  
+> OCAD UNIVERSITY
+> Inclusive Design Research Centre
+> 205 Richmond Street W, Toronto, ON, M5V 1V3
+>  
+> www.ocadu.ca <http://www.ocadu.ca/>
+> www.idrc.ocad.ca <http://www.idrc.ocad.ca/>_______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocadu.ca <mailto:fluid-work at lists.idrc.ocadu.ca>
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work <http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150722/43e46b52/attachment.html>
+
+From jhung at ocadu.ca  Thu Jul 23 11:20:23 2015
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Thu, 23 Jul 2015 11:20:23 -0400
+Subject: Freeze in Effect - Floe Inclusive Learning Design Handbook
+Message-ID: <CAM7qu_HttojXi2z2aPN+y639fSSvG7XFLn4Q_P+wvUZ9caz--Q@mail.gmail.com>
+
+Hi all.
+
+A content freeze is now in effect for the Inclusive Learning Design
+Handbook (http://handbook.floeproject.org/).
+
+I ask that you to kindly not modify the content on the site while this
+freeze is in effect.
+
+I will send another email once the migration process has been completed.
+
+Please email me any questions.
+
+Thanks!
+
+- Jon.
+
+---------- Forwarded message ----------
+From: Jonathan Hung <jhung at ocadu.ca>
+Date: Mon, Jul 20, 2015 at 3:44 PM
+Subject: Floe Inclusive Learning Design Handbook - upcoming content freeze
+To: Fluid Work <fluid-work at fluidproject.org>
+
+
+Hi everyone,
+
+With the documentation platform nearing production worthiness, we will need
+to freeze the content on the Inclusive Learning Design Handbook (
+http://handbook.floeproject.org) so we can migrate the contents from
+MediaWiki into our new site.
+
+The content freeze will happen Wednesday morning Eastern time (July 22). If
+you are working on any documents in the current ILDH, please have your work
+saved to your local machine while the migration happens.
+
+Once the freeze is in place, you will be able to continue accessing the
+handbook.floeproject.org website, but will not be able to add any new
+content until the new site is running.
+
+I anticipate the content freeze to be in place for at least 2 days to
+complete this work (which includes content migration and hosting changes).
+
+Please let me know if there are any questions or comments.
+
+Thanks!
+
+- Jon.
+
+-- 
+
+*JONATHAN HUNG*
+
+INCLUSIVE DESIGNER, IDRC
+
+
+
+*T:* 416 977 6000 x3951
+
+*F:* 416 977 9844
+
+*E:* jhung at ocadu.ca
+
+
+
+*OCAD UNIVERSITY*
+
+Inclusive Design Research Centre
+
+205 Richmond Street W, Toronto, ON, M5V 1V3
+
+
+
+www.ocadu.ca
+
+www.idrc.ocad.ca
+
+
+
+-- 
+
+*JONATHAN HUNG*
+
+INCLUSIVE DESIGNER, IDRC
+
+
+
+*T:* 416 977 6000 x3951
+
+*F:* 416 977 9844
+
+*E:* jhung at ocadu.ca
+
+
+
+*OCAD UNIVERSITY*
+
+Inclusive Design Research Centre
+
+205 Richmond Street W, Toronto, ON, M5V 1V3
+
+
+
+www.ocadu.ca
+
+www.idrc.ocad.ca
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150723/ffee3cf8/attachment.html>
+
+From jhung at ocadu.ca  Thu Jul 23 11:40:45 2015
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Thu, 23 Jul 2015 11:40:45 -0400
+Subject: Feedback please - what should the new documentation platform be
+	called?
+In-Reply-To: <B9E51D01-2969-4D81-BF81-1FA9BA3DE55C@gmail.com>
+References: <CAM7qu_HOB-oEaA_jZ6w0pARajB4eJV3P_FOznpTKVZ-r5c+jsw@mail.gmail.com>
+	<BB3F1B15-62ED-42AE-BFB6-0EB4D1AB0FC0@ocadu.ca>
+	<CAM7qu_FovRhvwwWo+xaK9pjG-_GZrC2wi4r53twi1zZ1c3+pVg@mail.gmail.com>
+	<88C00DB0-8325-4D53-973C-5DFE7247DB32@ocadu.ca>
+	<CAM7qu_HDY5gRFCT4JsnFAiHzw+5BfqANWexcBEQHkgODXyhZww@mail.gmail.com>
+	<59D9DCEB-4737-48D7-89DB-CF568EDFB578@ocadu.ca>
+	<CAM7qu_GMuih_n4Wc+qK7m+EdxNXPcsXTFyz9R+eha-NuMFDxJQ@mail.gmail.com>
+	<B9E51D01-2969-4D81-BF81-1FA9BA3DE55C@gmail.com>
+Message-ID: <CAM7qu_H=CwQOM_i9KVuu-bPsdxgvi_NiKkkDHwDoJY_Xus_ZjA@mail.gmail.com>
+
+Good question Colin.
+Yes, the basic workflow is Fork-clone-edit.
+
+Here's the process currently:
+
+1. Fork then clone the docs-template repository. Run npm install to get the
+dependencies.
+2. Do your edits to the clone.
+3. Add a new remote for your new site / repository (or rename the existing
+origin and add a new origin)
+4. Push your changes to your new repo.
+
+If updates are made to docs-template while you're working on the clone, you
+can get the updates using git.
+
+This would mean you get all the revision history of docs-template mixed in
+with your work. Which is not unexpected when working in this way.
+
+If you prefer not to get all the file history, you'd just download a zip
+copy of docs-template from github, but this makes getting updates more
+difficult.
+
+In the future we would like to investigate Docpad's skeleton function which
+may make setting up the initial environment a bit easier. In this case, I'm
+not sure how updates are retrieved. We'd have to look into this some more.
+
+Does this workflow make sense? There is room for changes and improvement in
+the future - we'll have to be sure to file jiras so we won't forget.
+
+Thanks for your input on the naming.
+
+- Jon.
+
+
+On Wed, Jul 22, 2015 at 3:40 PM, Colin Clark <colinbdclark at gmail.com> wrote:
+
+> Hi Jonathan,
+>
+> I think docs-core and docs-template seem like reasonable names. I have one
+> question, though, about how the docs-template will be used in practice.
+>
+> So, let's say I'm going to use this new reusable Fluidic DocPad
+> infrastructure to create a new documentation site, say for Flocking. You
+> mentioned that I should clone the docs-template repository, and then start
+> customizing it for my site. And then I should "push the changes to a new
+> repository."
+>
+> What's the typical workflow for taking a git repository, making changes to
+> it, and then committing it all to another repository entirely?
+> Fork-clone-edit? Or something else? Would a user of the docs-template repo
+> want all your history mixed in with theirs? Walk me through the scenario a
+> bit so I understand it fully.
+>
+> Thanks,
+>
+> Colin
+>
+>
+> On Jul 20, 2015, at 1:14 PM, Jonathan Hung <jhung at ocadu.ca> wrote:
+>
+> I'm afraid that "docs-base" could be mis-interpreted as "something to
+> build on top of" which isn't the case.
+>
+> How about: "docs-template" and "docs-core"?
+>
+>
+> On Thu, Jul 16, 2015 at 3:32 PM, Cheetham, Anastasia <acheetham at ocadu.ca>
+> wrote:
+>
+>>
+>> On Jul 16, 2015, at 11:28 AM, Jonathan Hung <jhung at ocadu.ca> wrote:
+>>
+>> Looking at the words I'm using to describe these repositories, maybe:
+>>
+>>    - "documentation-skeleton" and "documentation-helpers"
+>>    - "fluid-documentation-core" and "fluid-documentation-helpers" (fluid
+>>    being the maintainers of the project)
+>>
+>> Here are my impressions; take them for what they?re worth :-)
+>>
+>> I?m not liking the ?fluid-? prefix; the repositories will be part of
+>> fluid-project, which is probably sufficient. We don?t have the prefix on
+>> any other repositories?
+>>
+>> I also find ?documentation-? a bit long. Could we go with ?docs-? ?
+>>
+>>
+>>
+>> ?skeleton" seems ok (especially if this is similar to something that
+>> docpad calls skeleton); another word that comes to mind is ?template?
+>>
+>> ?helpers? sounds a bit flouncy to me. It could the perceived to be
+>> optional. ?base? sounds more required, more foundational.
+>>
+>> --
+>> Anastasia Cheetham ? acheetham at ocadu.ca
+>> Inclusive Design Research Centre
+>> Inclusive Design Institute
+>> OCAD University
+>>
+>>
+>
+>
+> --
+>
+> *JONATHAN HUNG*
+> INCLUSIVE DESIGNER, IDRC
+>
+> *T:* 416 977 6000 x3951
+> *F:* 416 977 9844
+> *E:* jhung at ocadu.ca
+>
+> *OCAD UNIVERSITY*
+> Inclusive Design Research Centre
+> 205 Richmond Street W, Toronto, ON, M5V 1V3
+>
+> www.ocadu.ca
+> www.idrc.ocad.ca
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocadu.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+>
+>
+
+
+-- 
+
+*JONATHAN HUNG*
+
+INCLUSIVE DESIGNER, IDRC
+
+
+
+*T:* 416 977 6000 x3951
+
+*F:* 416 977 9844
+
+*E:* jhung at ocadu.ca
+
+
+
+*OCAD UNIVERSITY*
+
+Inclusive Design Research Centre
+
+205 Richmond Street W, Toronto, ON, M5V 1V3
+
+
+
+www.ocadu.ca
+
+www.idrc.ocad.ca
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150723/1505d1f7/attachment.html>
+
+From acheetham at ocadu.ca  Thu Jul 23 12:19:08 2015
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Thu, 23 Jul 2015 16:19:08 +0000
+Subject: Feedback please - what should the new documentation platform be
+	called?
+In-Reply-To: <CAM7qu_H=CwQOM_i9KVuu-bPsdxgvi_NiKkkDHwDoJY_Xus_ZjA@mail.gmail.com>
+References: <CAM7qu_HOB-oEaA_jZ6w0pARajB4eJV3P_FOznpTKVZ-r5c+jsw@mail.gmail.com>
+	<BB3F1B15-62ED-42AE-BFB6-0EB4D1AB0FC0@ocadu.ca>
+	<CAM7qu_FovRhvwwWo+xaK9pjG-_GZrC2wi4r53twi1zZ1c3+pVg@mail.gmail.com>
+	<88C00DB0-8325-4D53-973C-5DFE7247DB32@ocadu.ca>
+	<CAM7qu_HDY5gRFCT4JsnFAiHzw+5BfqANWexcBEQHkgODXyhZww@mail.gmail.com>
+	<59D9DCEB-4737-48D7-89DB-CF568EDFB578@ocadu.ca>
+	<CAM7qu_GMuih_n4Wc+qK7m+EdxNXPcsXTFyz9R+eha-NuMFDxJQ@mail.gmail.com>
+	<B9E51D01-2969-4D81-BF81-1FA9BA3DE55C@gmail.com>
+	<CAM7qu_H=CwQOM_i9KVuu-bPsdxgvi_NiKkkDHwDoJY_Xus_ZjA@mail.gmail.com>
+Message-ID: <47B0C3C4-229E-41C0-B22B-9EF882C50425@ocadu.ca>
+
+
+On Jul 23, 2015, at 11:40 AM, Jonathan Hung <jhung at ocadu.ca<mailto:jhung at ocadu.ca>> wrote:
+
+1. Fork then clone the docs-template repository. Run npm install to get the dependencies.
+2. Do your edits to the clone.
+3. Add a new remote for your new site / repository (or rename the existing origin and add a new origin)
+4. Push your changes to your new repo.
+
+How would this work for fluid-project based websites?
+
+Let?s say we want to create a brand-new docs site for a fluid project ? say, for the Video Player. We?re starting with https://github.com/fluid-project/docs-template, and we want to end up with https://github.com/fluid-project/video-player-docs.
+
+What would the workflow be then? Who would fork what to where?
+
+--
+Anastasia Cheetham ? acheetham at ocadu.ca<mailto:acheetham at ocadu.ca>
+Inclusive Design Research Centre
+Inclusive Design Institute
+OCAD University
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150723/2e12740b/attachment.html>
+
+From jhung at ocadu.ca  Fri Jul 24 11:50:46 2015
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Fri, 24 Jul 2015 11:50:46 -0400
+Subject: Feedback please - what should the new documentation platform be
+	called?
+In-Reply-To: <47B0C3C4-229E-41C0-B22B-9EF882C50425@ocadu.ca>
+References: <CAM7qu_HOB-oEaA_jZ6w0pARajB4eJV3P_FOznpTKVZ-r5c+jsw@mail.gmail.com>
+	<BB3F1B15-62ED-42AE-BFB6-0EB4D1AB0FC0@ocadu.ca>
+	<CAM7qu_FovRhvwwWo+xaK9pjG-_GZrC2wi4r53twi1zZ1c3+pVg@mail.gmail.com>
+	<88C00DB0-8325-4D53-973C-5DFE7247DB32@ocadu.ca>
+	<CAM7qu_HDY5gRFCT4JsnFAiHzw+5BfqANWexcBEQHkgODXyhZww@mail.gmail.com>
+	<59D9DCEB-4737-48D7-89DB-CF568EDFB578@ocadu.ca>
+	<CAM7qu_GMuih_n4Wc+qK7m+EdxNXPcsXTFyz9R+eha-NuMFDxJQ@mail.gmail.com>
+	<B9E51D01-2969-4D81-BF81-1FA9BA3DE55C@gmail.com>
+	<CAM7qu_H=CwQOM_i9KVuu-bPsdxgvi_NiKkkDHwDoJY_Xus_ZjA@mail.gmail.com>
+	<47B0C3C4-229E-41C0-B22B-9EF882C50425@ocadu.ca>
+Message-ID: <CAM7qu_En7T5O14r7zHtcSK8Uc04peQMmKb144t6gtvr1qD6p_A@mail.gmail.com>
+
+The workflow would be:
+
+
+   1. Create a new repository on github. i.e. docs-video-player
+
+   2. Fork docs-template so now you have docs-template and
+   docs-video-player on github.
+
+   3. Clone docs-template locally into the directory you will be working
+   from  i.e. clone into ./docs-video-player
+
+   4. From within docs-video-player rename origin to something else. i.e.
+   git remote rename origin docs-template
+
+   5. Add the new remote you want to push to as the new origin i.e. git
+   remote add origin https://www.github.com/~acheetham/docs-video-player/
+
+   6. Now grab your node dependencies, make your changes, add content,
+   styling etc.
+
+   7. When ready commit your changes to your repository
+
+
+I've documented this workflow in the readme for docs-template so hopefully
+it'll serve as a guide.
+
+This make sense Anastasia?
+
+- Jon.
+
+On Thu, Jul 23, 2015 at 12:19 PM, Cheetham, Anastasia <acheetham at ocadu.ca>
+wrote:
+
+>
+>  On Jul 23, 2015, at 11:40 AM, Jonathan Hung <jhung at ocadu.ca> wrote:
+>
+>  1. Fork then clone the docs-template repository. Run npm install to get
+> the dependencies.
+>  2. Do your edits to the clone.
+>  3. Add a new remote for your new site / repository (or rename the
+> existing origin and add a new origin)
+> 4. Push your changes to your new repo.
+>
+>
+>  How would this work for fluid-project based websites?
+>
+>  Let?s say we want to create a brand-new docs site for a fluid project ?
+> say, for the Video Player. We?re starting with
+> https://github.com/fluid-project/docs-template, and we want to end up
+> with https://github.com/fluid-project/video-player-docs.
+>
+>  What would the workflow be then? Who would fork what to where?
+>
+>     --
+> Anastasia Cheetham ? acheetham at ocadu.ca
+> Inclusive Design Research Centre
+> Inclusive Design Institute
+> OCAD University
+>
+>
+
+
+-- 
+
+*JONATHAN HUNG*
+
+INCLUSIVE DESIGNER, IDRC
+
+
+
+*T:* 416 977 6000 x3951
+
+*F:* 416 977 9844
+
+*E:* jhung at ocadu.ca
+
+
+
+*OCAD UNIVERSITY*
+
+Inclusive Design Research Centre
+
+205 Richmond Street W, Toronto, ON, M5V 1V3
+
+
+
+www.ocadu.ca
+
+www.idrc.ocad.ca
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150724/de89bc49/attachment.html>
+
+From acheetham at ocadu.ca  Fri Jul 24 12:24:41 2015
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Fri, 24 Jul 2015 16:24:41 +0000
+Subject: Feedback please - what should the new documentation platform be
+	called?
+In-Reply-To: <CAM7qu_En7T5O14r7zHtcSK8Uc04peQMmKb144t6gtvr1qD6p_A@mail.gmail.com>
+References: <CAM7qu_HOB-oEaA_jZ6w0pARajB4eJV3P_FOznpTKVZ-r5c+jsw@mail.gmail.com>
+	<BB3F1B15-62ED-42AE-BFB6-0EB4D1AB0FC0@ocadu.ca>
+	<CAM7qu_FovRhvwwWo+xaK9pjG-_GZrC2wi4r53twi1zZ1c3+pVg@mail.gmail.com>
+	<88C00DB0-8325-4D53-973C-5DFE7247DB32@ocadu.ca>
+	<CAM7qu_HDY5gRFCT4JsnFAiHzw+5BfqANWexcBEQHkgODXyhZww@mail.gmail.com>
+	<59D9DCEB-4737-48D7-89DB-CF568EDFB578@ocadu.ca>
+	<CAM7qu_GMuih_n4Wc+qK7m+EdxNXPcsXTFyz9R+eha-NuMFDxJQ@mail.gmail.com>
+	<B9E51D01-2969-4D81-BF81-1FA9BA3DE55C@gmail.com>
+	<CAM7qu_H=CwQOM_i9KVuu-bPsdxgvi_NiKkkDHwDoJY_Xus_ZjA@mail.gmail.com>
+	<47B0C3C4-229E-41C0-B22B-9EF882C50425@ocadu.ca>
+	<CAM7qu_En7T5O14r7zHtcSK8Uc04peQMmKb144t6gtvr1qD6p_A@mail.gmail.com>
+Message-ID: <6DBC15AF-1126-436D-80E9-E856ADD40380@ocadu.ca>
+
+
+On Jul 24, 2015, at 11:50 AM, Jonathan Hung <jhung at ocadu.ca<mailto:jhung at ocadu.ca>> wrote:
+
+This make sense Anastasia?
+
+I think so. I?ve filled this in using some more specific examples, based on my general workflow with IDRC projects. Let me know if I?m understanding correctly:
+
+  1.  Create a new repository on github. i.e. docs-video-player
+
+So I would do this in fluid-project, to create https://github.com/fluid-project/docs-video-player. It would be empty, to start. I would probably also fork this to my own repository, i.e. https://github.com/acheetham/docs-video-player, since that?s usually how I start to work with a fluid-project repository.
+
+  1.
+  2.  Fork docs-template so now you have docs-template and docs-video-player on github.
+
+So I would fork https://github.com/fluid-project/docs-template into https://github.com/acheetham/docs-template
+
+  1.
+  2.  Clone docs-template locally into the directory you will be working from  i.e. clone into ./docs-video-player
+
+I would clone https://github.com/acheetham/docs-template into docs-video-player on my laptop.
+
+Question: Could I skip step 2, and just clone https://github.com/fluid-project/docs-template directly?
+
+  1.
+  2.  From within docs-video-player rename origin to something else. i.e. git remote rename origin docs-template
+
+Ok
+
+  1.
+  2.  Add the new remote you want to push to as the new origin i.e. git remote add origin https://www.github.com/~acheetham/docs-video-player/
+
+Gotcha. I?d also set https://github.com/fluid-project/docs-video-player as my upstream.
+
+  1.
+  2.  Now grab your node dependencies, make your changes, add content, styling etc.
+
+  3.  When ready commit your changes to your repository
+
+I would push my branches to my origin (https://github.com/acheetham/docs-video-player) and issue pull requests against https://github.com/fluid-project/docs-video-player.
+
+Sound right? reasonable?
+
+--
+Anastasia Cheetham ? acheetham at ocadu.ca<mailto:acheetham at ocadu.ca>
+Inclusive Design Research Centre
+Inclusive Design Institute
+OCAD University
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150724/2ecf7e02/attachment.html>
+
+From jhung at ocadu.ca  Fri Jul 24 13:28:51 2015
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Fri, 24 Jul 2015 13:28:51 -0400
+Subject: Feedback please - what should the new documentation platform be
+	called?
+In-Reply-To: <6DBC15AF-1126-436D-80E9-E856ADD40380@ocadu.ca>
+References: <CAM7qu_HOB-oEaA_jZ6w0pARajB4eJV3P_FOznpTKVZ-r5c+jsw@mail.gmail.com>
+	<BB3F1B15-62ED-42AE-BFB6-0EB4D1AB0FC0@ocadu.ca>
+	<CAM7qu_FovRhvwwWo+xaK9pjG-_GZrC2wi4r53twi1zZ1c3+pVg@mail.gmail.com>
+	<88C00DB0-8325-4D53-973C-5DFE7247DB32@ocadu.ca>
+	<CAM7qu_HDY5gRFCT4JsnFAiHzw+5BfqANWexcBEQHkgODXyhZww@mail.gmail.com>
+	<59D9DCEB-4737-48D7-89DB-CF568EDFB578@ocadu.ca>
+	<CAM7qu_GMuih_n4Wc+qK7m+EdxNXPcsXTFyz9R+eha-NuMFDxJQ@mail.gmail.com>
+	<B9E51D01-2969-4D81-BF81-1FA9BA3DE55C@gmail.com>
+	<CAM7qu_H=CwQOM_i9KVuu-bPsdxgvi_NiKkkDHwDoJY_Xus_ZjA@mail.gmail.com>
+	<47B0C3C4-229E-41C0-B22B-9EF882C50425@ocadu.ca>
+	<CAM7qu_En7T5O14r7zHtcSK8Uc04peQMmKb144t6gtvr1qD6p_A@mail.gmail.com>
+	<6DBC15AF-1126-436D-80E9-E856ADD40380@ocadu.ca>
+Message-ID: <CAM7qu_FP6muqNvHKxKr8AjHpTmjiZiU9Nfcy-G6gjH3V0z=yqA@mail.gmail.com>
+
+Yes that is the workflow we would follow Anastasia.
+
+The step where you fork https://github.com/fluid-project/docs-template can
+be skipped and you can clone it directly. I'd still recommend forking since
+it mitigates any accidental commits or gh-pages deployments if a person did
+not have their repositories configured properly (docpad gh-pages plugin
+just deploys to origin by default).
+
+- Jon.
+
+On Fri, Jul 24, 2015 at 12:24 PM, Cheetham, Anastasia <acheetham at ocadu.ca>
+wrote:
+
+>
+>  On Jul 24, 2015, at 11:50 AM, Jonathan Hung <jhung at ocadu.ca> wrote:
+>
+>   This make sense Anastasia?
+>
+>
+>  I think so. I?ve filled this in using some more specific examples, based
+> on my general workflow with IDRC projects. Let me know if I?m understanding
+> correctly:
+>
+>
+>    1. Create a new repository on github. i.e. docs-video-player
+>
+>   So I would do this in fluid-project, to create
+> https://github.com/fluid-project/docs-video-player. It would be empty, to
+> start. I would probably also fork this to my own repository, i.e.
+> https://github.com/acheetham/docs-video-player, since that?s usually how
+> I start to work with a fluid-project repository.
+>
+>
+>    1.
+>    2. Fork docs-template so now you have docs-template and
+>    docs-video-player on github.
+>
+>   So I would fork https://github.com/fluid-project/docs-template into
+> https://github.com/acheetham/docs-template
+>
+>
+>    1.
+>    2. Clone docs-template locally into the directory you will be working
+>    from  i.e. clone into ./docs-video-player
+>
+>   I would clone https://github.com/acheetham/docs-template into
+> docs-video-player on my laptop.
+>
+>  Question: Could I skip step 2, and just clone
+> https://github.com/fluid-project/docs-template directly?
+>
+>
+>    1.
+>    2. From within docs-video-player rename origin to something else. i.e.
+>    git remote rename origin docs-template
+>
+>   Ok
+>
+>
+>    1.
+>    2. Add the new remote you want to push to as the new origin i.e. git
+>    remote add origin https://www.github.com/~acheetham/docs-video-player/
+>
+>   Gotcha. I?d also set https://github.com/fluid-project/docs-video-player
+> as my *upstream*.
+>
+>
+>    1.
+>    2. Now grab your node dependencies, make your changes, add content,
+>    styling etc.
+>
+>    3. When ready commit your changes to your repository
+>
+>   I would push my branches to my origin (
+> https://github.com/acheetham/docs-video-player) and issue pull requests
+> against https://github.com/fluid-project/docs-video-player.
+>
+>  Sound right? reasonable?
+>
+>     --
+> Anastasia Cheetham ? acheetham at ocadu.ca
+> Inclusive Design Research Centre
+> Inclusive Design Institute
+> OCAD University
+>
+>
+
+
+-- 
+
+*JONATHAN HUNG*
+
+INCLUSIVE DESIGNER, IDRC
+
+
+
+*T:* 416 977 6000 x3951
+
+*F:* 416 977 9844
+
+*E:* jhung at ocadu.ca
+
+
+
+*OCAD UNIVERSITY*
+
+Inclusive Design Research Centre
+
+205 Richmond Street W, Toronto, ON, M5V 1V3
+
+
+
+www.ocadu.ca
+
+www.idrc.ocad.ca
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150724/e3950233/attachment.html>
+
+From aharnum at ocadu.ca  Mon Jul 27 14:41:16 2015
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Mon, 27 Jul 2015 18:41:16 +0000
+Subject: Feedback invited - FLOE chart authoring tool chart library research
+	outcomes
+Message-ID: <90CD57F9-1D3D-4772-B0AD-D6BA975A7300@ocadu.ca>
+
+Hello everyone,
+
+Some of us spent last week researching potential approaches to creating accessible charts and graphs for the chart authoring tool. We have a proposed approach for going forward that we?d invite others to review:
+
+https://wiki.fluidproject.org/display/fluid/Open+Source+Chart+Library+Selection
+
+(the first half of the page is the research outcomes; the second half is an earlier capture of our criteria)
+
+Thanks,
+Alan
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150727/fd4c4a01/attachment.html>
+
+From obara.justin at gmail.com  Tue Jul 28 09:24:09 2015
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 28 Jul 2015 09:24:09 -0400
+Subject: Community Meeting - July 29
+Message-ID: <etPan.55b78279.3c994f49.145@JO.local>
+
+
+
+There has been a change for this weeks community meeting. Initially we were going to talk about Ansible, but this has been pushed back to August 26. In its place we?ll be doing testing on the upcoming redeployment of the?Inclusive Learning Design Handbook (ILDH).
+
+
+https://wiki.fluidproject.org/display/fluid/Community+workshops
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150728/ce04ab5e/attachment.html>
+
+From jhung at ocadu.ca  Wed Jul 29 09:02:07 2015
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Wed, 29 Jul 2015 09:02:07 -0400
+Subject: Community Meeting - July 29
+In-Reply-To: <etPan.55b78279.3c994f49.145@JO.local>
+References: <etPan.55b78279.3c994f49.145@JO.local>
+Message-ID: <CAM7qu_GsdWvdEXL16H9oCfDze3eYieMQ8QDgmnH4ENCHi0euqQ@mail.gmail.com>
+
+Hi everyone,
+
+Today we will be testing the new Inclusive Learning Design Handbook. The
+task is to go to the beta site and discover any bugs, typos, and anything
+that may make it look "broken".
+
+The URL to test is: http://jhung.github.io/docs-inclusive-learning/
+
+Please record notes and bugs in this Pirate Pad (no login required):
+http://piratepad.net/XyZPf60gF8
+
+Alternatively, you can report bugs and issues by replying to this email.
+
+Thanks and good bug hunting!
+
+- Jon.
+
+On Tue, Jul 28, 2015 at 9:24 AM, Justin Obara <obara.justin at gmail.com>
+wrote:
+
+>
+>
+> There has been a change for this weeks community meeting. Initially we
+> were going to talk about Ansible, but this has been pushed back to August
+> 26. In its place we?ll be doing testing on the upcoming redeployment of the Inclusive
+> Learning Design Handbook (ILDH)
+> <http://handbook.floeproject.org/index.php/Home>.
+>
+>
+> https://wiki.fluidproject.org/display/fluid/Community+workshops
+>
+> Thanks
+> Justin
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocadu.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+
+
+
+-- 
+
+*JONATHAN HUNG*
+
+INCLUSIVE DESIGNER, IDRC
+
+
+
+*T:* 416 977 6000 x3951
+
+*F:* 416 977 9844
+
+*E:* jhung at ocadu.ca
+
+
+
+*OCAD UNIVERSITY*
+
+Inclusive Design Research Centre
+
+205 Richmond Street W, Toronto, ON, M5V 1V3
+
+
+
+www.ocadu.ca
+
+www.idrc.ocad.ca
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150729/63f2c74c/attachment.html>
+
+From jrichards at ocadu.ca  Wed Jul 29 10:17:10 2015
+From: jrichards at ocadu.ca (Richards, Jan)
+Date: Wed, 29 Jul 2015 14:17:10 +0000
+Subject: Feedback invited - FLOE chart authoring tool chart library
+	research	outcomes
+In-Reply-To: <90CD57F9-1D3D-4772-B0AD-D6BA975A7300@ocadu.ca>
+References: <90CD57F9-1D3D-4772-B0AD-D6BA975A7300@ocadu.ca>
+Message-ID: <0B1EB1C972BCB740B522ACBCD5F48DEB01F5218DB7@ocadmail-maildb.ocad.ca>
+
+Hi Alan,
+
+Some thoughts on:
+https://wiki.fluidproject.org/display/fluid/Open+Source+Chart+Library+Selection
+
+Under "Accessibility criteria", so far you have:
+
+  *   Alternate representations
+  *   Navigating aspects of chart with keyboard only
+  *   Screen reader behaviour
+
+I might add:
+
+  *   Ability of the end user to choose alternative graphing methods (e.g. subbing a bar chart for a pie chart)
+  *   Ability of the end user to choose to display accessible data tables
+  *   Timing control (pause/play, step forward, step back, etc.) in the event that dynamic charting is used.
+
+Can I assume that UIOptions support (e.g. for end user control of contrast, text size, spacing, etc.) is a given?
+
+Also, has thought been given to adding sonfication in the future? (one approach: http://sonify.psych.gatech.edu/research/auditorygraphs/index.html)
+
+Cheers,
+Jan
+
+
+
+(MR) JAN RICHARDS
+PROJECT MANAGER
+INCLUSIVE DESIGN RESEARCH CENTRE (IDRC)
+OCAD UNIVERSITY
+
+T 416 977 6000 x3957
+F 416 977 9844
+E jrichards at ocadu.ca<mailto:jrichards at ocadu.ca?Subject=Re%3A%20AUWG%20Teleconference%20for%2017%20March%202014%20%28Boston%20time%20has%20changed%20-%20%20please%20re-check%20time%29&In-Reply-To=%3C0B1EB1C972BCB740B522ACBCD5F48DEB012E4B50AC%40ocadmail-maildb.ocad.ca%3E&References=%3C0B1EB1C972BCB740B522ACBCD5F48DEB012E4B50AC%40ocadmail-maildb.ocad.ca%3E>
+
+________________________________
+From: fluid-work-bounces at lists.idrc.ocadu.ca [fluid-work-bounces at lists.idrc.ocadu.ca] on behalf of Harnum, Alan [aharnum at ocadu.ca]
+Sent: July-27-15 2:41 PM
+To: fluid-work at fluidproject.org
+Subject: Feedback invited - FLOE chart authoring tool chart library research outcomes
+
+Hello everyone,
+
+Some of us spent last week researching potential approaches to creating accessible charts and graphs for the chart authoring tool. We have a proposed approach for going forward that we?d invite others to review:
+
+https://wiki.fluidproject.org/display/fluid/Open+Source+Chart+Library+Selection
+
+(the first half of the page is the research outcomes; the second half is an earlier capture of our criteria)
+
+Thanks,
+Alan
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150729/959ba742/attachment.html>
+
+From aharnum at ocadu.ca  Wed Jul 29 10:38:18 2015
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Wed, 29 Jul 2015 14:38:18 +0000
+Subject: Feedback invited - FLOE chart authoring tool chart library
+	research	outcomes
+In-Reply-To: <0B1EB1C972BCB740B522ACBCD5F48DEB01F5218DB7@ocadmail-maildb.ocad.ca>
+References: <90CD57F9-1D3D-4772-B0AD-D6BA975A7300@ocadu.ca>
+	<0B1EB1C972BCB740B522ACBCD5F48DEB01F5218DB7@ocadmail-maildb.ocad.ca>
+Message-ID: <2C287367-3501-4A0F-BBD7-8E0E26E35995@ocadu.ca>
+
+Hi Jan,
+
+Thanks for the feedback - comments in return:
+
+- I personally like the thought of end users being able to choose alternative graphing methods; something to consider when we?re designing and implementing the embed experience
+- I think accessible data tables are pretty much a given
+- sonification is a planned part of the authoring tool and incorporated into the current designs (https://www.dropbox.com/s/c7qfhpf13cw12ei/CA%20Tool%20%5BVersion%207%5D.pdf?dl=0)
+<https://www.dropbox.com/s/c7qfhpf13cw12ei/CA%20Tool%20%5BVersion%207%5D.pdf?dl=0>
+- there are also some interesting sonification sketches at https://wiki.fluidproject.org/display/fluid/Sonification+Sketches
+
+On Jul 29, 2015, at 10:17 AM, Richards, Jan <jrichards at ocadu.ca<mailto:jrichards at ocadu.ca>> wrote:
+
+Hi Alan,
+
+Some thoughts on:
+https://wiki.fluidproject.org/display/fluid/Open+Source+Chart+Library+Selection
+
+Under "Accessibility criteria", so far you have:
+
+  *   Alternate representations
+  *   Navigating aspects of chart with keyboard only
+  *   Screen reader behaviour
+
+I might add:
+
+  *   Ability of the end user to choose alternative graphing methods (e.g. subbing a bar chart for a pie chart)
+  *   Ability of the end user to choose to display accessible data tables
+  *   Timing control (pause/play, step forward, step back, etc.) in the event that dynamic charting is used.
+
+Can I assume that UIOptions support (e.g. for end user control of contrast, text size, spacing, etc.) is a given?
+
+Also, has thought been given to adding sonfication in the future? (one approach:http://sonify.psych.gatech.edu/research/auditorygraphs/index.html)
+
+Cheers,
+Jan
+
+
+
+(MR) JAN RICHARDS
+PROJECT MANAGER
+INCLUSIVE DESIGN RESEARCH CENTRE (IDRC)
+OCAD UNIVERSITY
+
+T 416 977 6000 x3957
+F 416 977 9844
+E jrichards at ocadu.ca<mailto:jrichards at ocadu.ca?Subject=Re%3A%20AUWG%20Teleconference%20for%2017%20March%202014%20%28Boston%20time%20has%20changed%20-%20%20please%20re-check%20time%29&In-Reply-To=%3C0B1EB1C972BCB740B522ACBCD5F48DEB012E4B50AC%40ocadmail-maildb.ocad.ca%3E&References=%3C0B1EB1C972BCB740B522ACBCD5F48DEB012E4B50AC%40ocadmail-maildb.ocad.ca%3E>
+
+________________________________
+From: fluid-work-bounces at lists.idrc.ocadu.ca<mailto:fluid-work-bounces at lists.idrc.ocadu.ca> [fluid-work-bounces at lists.idrc.ocadu.ca<mailto:fluid-work-bounces at lists.idrc.ocadu.ca>] on behalf of Harnum, Alan [aharnum at ocadu.ca<mailto:aharnum at ocadu.ca>]
+Sent: July-27-15 2:41 PM
+To: fluid-work at fluidproject.org<mailto:fluid-work at fluidproject.org>
+Subject: Feedback invited - FLOE chart authoring tool chart library research outcomes
+
+Hello everyone,
+
+Some of us spent last week researching potential approaches to creating accessible charts and graphs for the chart authoring tool. We have a proposed approach for going forward that we?d invite others to review:
+
+https://wiki.fluidproject.org/display/fluid/Open+Source+Chart+Library+Selection
+
+(the first half of the page is the research outcomes; the second half is an earlier capture of our criteria)
+
+Thanks,
+Alan
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150729/59ee3db8/attachment.html>
+
+From jhung at ocadu.ca  Wed Jul 29 16:07:26 2015
+From: jhung at ocadu.ca (Jonathan Hung)
+Date: Wed, 29 Jul 2015 16:07:26 -0400
+Subject: Community Meeting - July 29
+In-Reply-To: <CAM7qu_GsdWvdEXL16H9oCfDze3eYieMQ8QDgmnH4ENCHi0euqQ@mail.gmail.com>
+References: <etPan.55b78279.3c994f49.145@JO.local>
+	<CAM7qu_GsdWvdEXL16H9oCfDze3eYieMQ8QDgmnH4ENCHi0euqQ@mail.gmail.com>
+Message-ID: <CAM7qu_E+w4r1vNTeDFhDQEaaAQY8d55=HLrw_UE3Dg7giFHsaA@mail.gmail.com>
+
+Thanks to those who helped out with the testing today. Lots of good issues
+were uncovered.
+
+What's next?
+- I will sort through the notes and prioritize the issues that make the
+experience feel broken.
+- Once the priority issues are fixed, if the site feels serviceable we will
+move toward deployment.
+- Any remainder issues will be filed into Jiras for future work.
+
+Feel free to continue poking at the site and documenting bugs.
+
+Thanks!
+
+- Jon.
+
+On Wed, Jul 29, 2015 at 9:02 AM, Jonathan Hung <jhung at ocadu.ca> wrote:
+
+> Hi everyone,
+>
+> Today we will be testing the new Inclusive Learning Design Handbook. The
+> task is to go to the beta site and discover any bugs, typos, and anything
+> that may make it look "broken".
+>
+> The URL to test is: http://jhung.github.io/docs-inclusive-learning/
+>
+> Please record notes and bugs in this Pirate Pad (no login required):
+> http://piratepad.net/XyZPf60gF8
+>
+> Alternatively, you can report bugs and issues by replying to this email.
+>
+> Thanks and good bug hunting!
+>
+> - Jon.
+>
+> On Tue, Jul 28, 2015 at 9:24 AM, Justin Obara <obara.justin at gmail.com>
+> wrote:
+>
+>>
+>>
+>> There has been a change for this weeks community meeting. Initially we
+>> were going to talk about Ansible, but this has been pushed back to August
+>> 26. In its place we?ll be doing testing on the upcoming redeployment of the Inclusive
+>> Learning Design Handbook (ILDH)
+>> <http://handbook.floeproject.org/index.php/Home>.
+>>
+>>
+>> https://wiki.fluidproject.org/display/fluid/Community+workshops
+>>
+>> Thanks
+>> Justin
+>>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocadu.ca
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>
+>
+>
+>
+> --
+>
+> *JONATHAN HUNG*
+>
+> INCLUSIVE DESIGNER, IDRC
+>
+>
+>
+> *T:* 416 977 6000 x3951
+>
+> *F:* 416 977 9844
+>
+> *E:* jhung at ocadu.ca
+>
+>
+>
+> *OCAD UNIVERSITY*
+>
+> Inclusive Design Research Centre
+>
+> 205 Richmond Street W, Toronto, ON, M5V 1V3
+>
+>
+>
+> www.ocadu.ca
+>
+> www.idrc.ocad.ca
+>
+
+
+
+-- 
+
+*JONATHAN HUNG*
+
+INCLUSIVE DESIGNER, IDRC
+
+
+
+*T:* 416 977 6000 x3951
+
+*F:* 416 977 9844
+
+*E:* jhung at ocadu.ca
+
+
+
+*OCAD UNIVERSITY*
+
+Inclusive Design Research Centre
+
+205 Richmond Street W, Toronto, ON, M5V 1V3
+
+
+
+www.ocadu.ca
+
+www.idrc.ocad.ca
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150729/84ec571f/attachment.html>
+
+From obara.justin at gmail.com  Thu Jul 30 09:05:54 2015
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 30 Jul 2015 09:05:54 -0400
+Subject: Proposal to use maintainer instead of committer (commit access)
+Message-ID: <etPan.55ba2132.22e7f254.149@JO.local>
+
+
+
+I was reading through?GitHub?s blog post on git 2.5. The new git worktree seems interesting and could be useful for some circumstances. However, what really caught my eye was the diagram of the?triangular workflow?(Upstream, Origin, Local). We?ve been employing this workflow for our repos since switching over to git. However, we?ve maintained a legacy, from our SVN days, of referring to individuals who merge as committers and having commit access. We?ve known this was incorrect terminology, everyone using git technically has commit access, but we didn?t really have a clear concept of what to call it. From the diagram, it appears that a more suitable terminology is maintainer.
+
+I propose the following:
+
+	Renaming:
+committer -> maintainer
+commit access -> push access
+committers mailing ?list -> maintainers mailing list (not sure if this will be too much work, we could leave this one as is)
+
+	Updating Documentation as needed:
+
+https://wiki.fluidproject.org/display/fluid/Process+for+Granting+Commit+Access
+https://wiki.fluidproject.org/display/fluid/List+of+Current+Fluid+Committers
+		
+	Cleaning up the list of current committers/maintainers:
+		
+		Move inactive committers/maintainers to the emeritus status ( to reduce confusion for contributors looking for mentors )
+
+
+On the surface this may seem like a bike shed conversation about naming, but I feel that it is really more about using the correct terminology, reducing confusion, and continuing to use proper git idioms.
+
+
+Thanks
+Justin
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150730/ad7527f3/attachment.html>
+
+From dayotte at ocadu.ca  Fri Jul 31 11:29:26 2015
+From: dayotte at ocadu.ca (Ayotte, Dana)
+Date: Fri, 31 Jul 2015 15:29:26 +0000
+Subject: preference discovery and self-assessment
+References: <951077EB-708C-4241-91DC-2808C423DF8A@ocadu.ca>
+Message-ID: <6A753E88-9656-4E33-8292-0BC075FADDE0@ocadu.ca>
+
+Hi All,
+
+On the following wiki page you will find information and wireframes showing some early work putting preference discovery and exploration into the context of self-assessment in a learning environment. Much of our preference editing tool design work has focused on how to introduce users to the concept of setting preferences, and how to help them discover preferences that work best for them. In order for a learner to determine what is really working for them, an additional element of self-reflection can provide a way for them to define and determine their success on a one-size-fits-one basis.
+
+The wireframes shown on the following page provide a starting point for a way to incorporate self-reflection into the learning process, by encouraging the learner to consider what is working for them, and by helping them make a connection between preference setting and learning progress.
+
+https://wiki.fluidproject.org/display/fluid/%28Floe%29+Preference+Exploration+and+Self-Assessment<https://wiki.fluidproject.org/display/fluid/(Floe)+Preference+Exploration+and+Self-Assessment>
+
+Your feedback is welcome.
+
+Thanks,
+
+Dana
+
+<https://wiki.fluidproject.org/display/fluid/(Floe)+Preference+Exploration+and+Self-Assessment>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150731/209481cb/attachment.html>
+

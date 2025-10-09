@@ -1,0 +1,134 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Glorious merge of code coverage and testem configuration
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Glorious%20merge%20of%20code%20coverage%20and%20testem%20configuration&In-Reply-To=%3CCAG0oyYLqPwmN_S%3DByNb%3D0CZ%2BK2w%3D8wTsGOOHsk4WNvvBPBhEnw%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010594.html">
+   <LINK REL="Next"  HREF="010596.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Glorious merge of code coverage and testem configuration</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Glorious%20merge%20of%20code%20coverage%20and%20testem%20configuration&In-Reply-To=%3CCAG0oyYLqPwmN_S%3DByNb%3D0CZ%2BK2w%3D8wTsGOOHsk4WNvvBPBhEnw%40mail.gmail.com%3E"
+       TITLE="Glorious merge of code coverage and testem configuration">obara.justin at gmail.com
+       </A><BR>
+    <I>Wed Jan 17 16:31:58 UTC 2018</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010594.html">Glorious merge of code coverage and testem configuration
+</A></li>
+        <LI>Next message: <A HREF="010596.html">Glorious merge of code coverage and testem configuration
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10595">[ date ]</a>
+              <a href="thread.html#10595">[ thread ]</a>
+              <a href="subject.html#10595">[ subject ]</a>
+              <a href="author.html#10595">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Thanks so much Tony et al for adding this. It&#8217;s really helpful to be able
+to view the reports and see what are tests are actually covering.
+
+I&#8217;ve started using this for my most recent work and noticed that I was
+getting a lower branch coverage than expected. I spoke with Tony about this
+in the channel
+&lt;<A HREF="https://botbot.me/freenode/fluid-work/2018-01-17/?msg=95855860&amp;page=1">https://botbot.me/freenode/fluid-work/2018-01-17/?msg=95855860&amp;page=1</A>&gt; today.
+It seems this is because the
+
+var fluid_3_0_0 = fluid_3_0_0 || {};
+
+at the top of most of our files is treated as a branch because of the
+conditional for the default value.
+
+I think we should either add a test util for this that we plug into every
+test, or just instruct the code coverage to ignore it. If we go the ignore
+route, we could follow this method
+
+var fluid_3_0_0 = fluid_3_0_0 || /* istanbul ignore next: the presence of
+the fluid object can be inferred by the test running */ {};
+
+
+<A HREF="https://github.com/gotwarlost/istanbul/blob/master/ignoring-code-for-coverage.md#ignore-default-assignments">https://github.com/gotwarlost/istanbul/blob/master/ignoring-code-for-coverage.md#ignore-default-assignments</A>
+
+Thanks
+Justin
+
+
+On January 16, 2018 at 11:19:48 AM, Antranig Basman (
+<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">antranig.basman at colorado.edu</A>) wrote:
+
+I'm happy to report the merge of a major and significantly useful pull
+request
+<A HREF="https://github.com/fluid-project/infusion/pull/822">https://github.com/fluid-project/infusion/pull/822</A> from Tony Atkins which
+adds long-awaited and much needed
+code coverage and testem drivers to Infusion. As well as providing
+amalgamated coverage reports derived from
+both our browser and node-based tests, it provides an all-in-one testem
+driver that will execute all such
+tests in all available browsers and node.js.
+
+This will be invaluable to us in CI, and will shortly be a part of the
+automated builds run on each pull
+request. It will be important in future reviews to ensure that new work has
+good coverage, coverage of
+existing work does not degrade, and that we should work steadily to bring
+areas of old implementation up to
+reasonable standards of coverage (e.g. branch coverage of about 90%
+represents a reasonable baseline. For
+example we have interestingly poor coverage of jquery.keyboard-a11y.js via
+automated tests.
+
+The coverage reports are generated automatically by running &quot;npm test&quot; and
+can be accessed in the newly
+generated &quot;reports&quot; directory. Machine-readable summaries of the coverage
+are produced in &quot;coverage&quot;.
+
+Let us all join in congratulating ADTKINS on almost a year of steering this
+pull request to a successful
+conclusion. Similar work is in progress for GPII projects but looks like it
+will be blocked by moving those
+projects over to a &quot;monorepo&quot; structure.
+
+Cheers,
+
+Antranig
+_______________________________________________________
+fluid-work mailing list - <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>
+To unsubscribe, change settings or access archives,
+see <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180117/46a75e62/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180117/46a75e62/attachment.html</A>&gt;
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010594.html">Glorious merge of code coverage and testem configuration
+</A></li>
+	<LI>Next message: <A HREF="010596.html">Glorious merge of code coverage and testem configuration
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10595">[ date ]</a>
+              <a href="thread.html#10595">[ thread ]</a>
+              <a href="subject.html#10595">[ subject ]</a>
+              <a href="author.html#10595">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

@@ -1,0 +1,150 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Rendering radio buttons/checkboxes
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Rendering%20radio%20buttons/checkboxes&In-Reply-To=%3C20090209152224.x7kg1ecj4swck88c%40webmail.utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="003620.html">
+   <LINK REL="Next"  HREF="003613.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Rendering radio buttons/checkboxes</H1>
+    <B>a.cheetham at utoronto.ca</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Rendering%20radio%20buttons/checkboxes&In-Reply-To=%3C20090209152224.x7kg1ecj4swck88c%40webmail.utoronto.ca%3E"
+       TITLE="Rendering radio buttons/checkboxes">a.cheetham at utoronto.ca
+       </A><BR>
+    <I>Mon Feb  9 20:22:24 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="003620.html">fluid project website questions
+</A></li>
+        <LI>Next message: <A HREF="003613.html">Rendering radio buttons/checkboxes
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3611">[ date ]</a>
+              <a href="thread.html#3611">[ thread ]</a>
+              <a href="subject.html#3611">[ subject ]</a>
+              <a href="author.html#3611">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>
+Hi, Antranig,
+
+Michelle and I are not sure we're rendering radio buttons properly,  
+and we're hoping you can clarify.
+
+You can see an example of the way we're doing it in my component-types  
+test file, in .../test/manual/renderer/component-types.*, in the Radio  
+Buttons section (the id on the div is &quot;selection-test2&quot;):
+
+&lt;div id=&quot;selection-test2&quot;&gt;
+     &lt;div rsf:id=&quot;select-test2&quot;&gt;
+     &lt;/div&gt;
+     &lt;div rsf:id=&quot;select-test-row:&quot;&gt;
+         &lt;input rsf:id=&quot;select-test-option&quot; name=&quot;group1&quot;  
+id=&quot;select-test-radio&quot; type=&quot;radio&quot;/&gt;
+         &lt;label rsf:id=&quot;select-test-label&quot; for=&quot;select-test-radio&quot;&gt;
+             foofer
+         &lt;/label&gt;
+     &lt;/div&gt;
+&lt;/div&gt;
+
+
+There's a component tree hard-coded in the js file (we're avoiding the  
+question of programmatically generating a tree right now, just to help  
+in our understanding):
+
+     var selectionTree2 = {
+         children: [
+             {ID: &quot;select-test2&quot;,
+              selection: {value: &quot;bar&quot;},
+              optionlist: {value: [&quot;foo&quot;, &quot;bar&quot;, &quot;foo-bar&quot;]},
+              optionnames: {value: [&quot;Foo&quot;, &quot;Bar&quot;, &quot;Foo-Bar&quot;]}
+             },
+             {ID: &quot;select-test-row:&quot;,
+              children: [
+                 {ID: &quot;select-test-option&quot;,
+                  choiceindex:0,
+                  parentRelativeID: &quot;..::select-test2&quot;
+                 },
+                 {ID: &quot;select-test-label&quot;,
+                  choiceindex:0,
+                  parentRelativeID: &quot;..::select-test2&quot;
+                 }
+              ]
+             },
+             {ID: &quot;select-test-row:&quot;,
+              children: [
+                 {ID: &quot;select-test-option&quot;,
+                  choiceindex:1,
+                  parentRelativeID: &quot;..::select-test2&quot;
+                 },
+                 {ID: &quot;select-test-label&quot;,
+                  choiceindex:1,
+                  parentRelativeID: &quot;..::select-test2&quot;
+                 }
+              ]
+             },
+             {ID: &quot;select-test-row:&quot;,
+              children: [
+                 {ID: &quot;select-test-option&quot;,
+                  choiceindex:2,
+                  parentRelativeID: &quot;..::select-test2&quot;
+                 },
+                 {ID: &quot;select-test-label&quot;,
+                  choiceindex:2,
+                  parentRelativeID: &quot;..::select-test2&quot;
+                 }
+              ]
+             }
+         ]
+     };
+
+The call to the renderer is:
+
+var selectTemplate2 = fluid.selfRender($(&quot;#selection-test2&quot;),  
+selectionTree2, {debugMode: true});
+
+
+The question is about the need for the div with rsf:id=&quot;select-test2&quot;
+
+Are we correct that this div needs to be there? It seems odd, since it  
+doesn't result in any rendered output, but it doesn't work without it.  
+Is there something wrong with our tree?
+
+-- 
+Anastasia Cheetham                   <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">a.cheetham at utoronto.ca</A>
+Software Designer, Fluid Project
+Adaptive Technology Resource Centre / University of Toronto
+
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="003620.html">fluid project website questions
+</A></li>
+	<LI>Next message: <A HREF="003613.html">Rendering radio buttons/checkboxes
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3611">[ date ]</a>
+              <a href="thread.html#3611">[ thread ]</a>
+              <a href="subject.html#3611">[ subject ]</a>
+              <a href="author.html#3611">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

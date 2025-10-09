@@ -1,0 +1,190 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Current best practices for representing text edits in a screen reader?...
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Current%20best%20practices%20for%20representing%20text%20edits%20in%20a%20screen%0A%20reader%3F...&In-Reply-To=%3CCAE9TW9BJAMbhzuQR7cUtDq63NL%2BgLZ6qOAZ1QruE1E4%2Bwwd6yQ%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010525.html">
+   <LINK REL="Next"  HREF="010527.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Current best practices for representing text edits in a screen reader?...</H1>
+    <B>Tony Atkins</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Current%20best%20practices%20for%20representing%20text%20edits%20in%20a%20screen%0A%20reader%3F...&In-Reply-To=%3CCAE9TW9BJAMbhzuQR7cUtDq63NL%2BgLZ6qOAZ1QruE1E4%2Bwwd6yQ%40mail.gmail.com%3E"
+       TITLE="Current best practices for representing text edits in a screen reader?...">tony at raisingthefloor.org
+       </A><BR>
+    <I>Tue Oct 24 08:01:55 UTC 2017</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010525.html">Current best practices for representing text edits in a screen reader?...
+</A></li>
+        <LI>Next message: <A HREF="010527.html">Current best practices for representing text edits in a screen reader?...
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10526">[ date ]</a>
+              <a href="thread.html#10526">[ thread ]</a>
+              <a href="subject.html#10526">[ subject ]</a>
+              <a href="author.html#10526">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Thanks, Joseph.
+
+In this case, I'm presenting something like the &quot;diff&quot; view in GitHub,
+where unchanged content appears in white, additions in green, and deletions
+in red, all presented in order from the beginning to the end of the
+document.  All of the change events have already happened, and even if they
+hadn't, the key is that I want the changes to appear in context.  With my
+current mockup, for example, the sequence is as follows:
+
+   1. VO (VoiceOver) reads unchanged text within a paragraph without
+   interruptions.
+   2. VO stops reading when it reaches a &lt;del&gt; or &lt;ins&gt; tag.
+   3. I hit VO+right arrow to indicate that I want to continue reading.
+   The &quot;before&quot; content is announced, as in &quot;content added&quot;, and VO stops.
+   4. I hit VO+right arrow again, the contents of the &lt;del&gt; or &lt;ins&gt; are
+   read, and VO stops again.
+   5. I have to hit VO+right arrow to read the next portion of the document.
+
+This seems like way too many interruptions to make sense of the changes in
+context.  What I'd like is for the changes to be announced as the text is
+read, as in:
+
+This is the (content removed: first) (content added: second) version of
+&gt;<i> this sentence.
+</I>
+
+Thoughts?
+
+Cheers,
+
+
+Tony
+
+P. S. I really appreciate the links, that's really good information.  Do
+you know of any sites that make good use of that type of change events?
+I'd like to try them out with VoiceOver.
+
+P. P. S. UL is just short for Unified Listing.
+
+On 23 October 2017 at 22:05, Joseph Scheuhammer &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">clown at alum.mit.edu</A>&gt; wrote:
+
+&gt;<i> Hi Tony,
+</I>&gt;<i>
+</I>&gt;<i> I'm not sure this addresses your issues, since I don't know what UL is,
+</I>&gt;<i> but, FWIW...
+</I>&gt;<i>
+</I>&gt;<i> Perhaps using the live region ARIA attributes would help here.  But, you
+</I>&gt;<i> shouldn't have to as browsers are supposed to emit accessibility events for
+</I>&gt;<i> changes in document content:
+</I>&gt;<i> <A HREF="https://www.w3.org/TR/core-aam-1.1/#mapping_events_visibility">https://www.w3.org/TR/core-aam-1.1/#mapping_events_visibility</A>
+</I>&gt;<i>
+</I>&gt;<i> Unfortunately, there is no guarantee that browsers are emitting those
+</I>&gt;<i> events, nor, if they are, that ATs are listening for them.  Judicious use
+</I>&gt;<i> of aria-live and its associates should force the issue.
+</I>&gt;<i>
+</I>&gt;<i>    - aria-live:  <A HREF="https://www.w3.org/TR/wai-aria-1.1/#aria-live">https://www.w3.org/TR/wai-aria-1.1/#aria-live</A>
+</I>&gt;<i>    - aria-relevant: <A HREF="https://www.w3.org/TR/wai-aria-1.1/#aria-relevant">https://www.w3.org/TR/wai-aria-1.1/#aria-relevant</A>
+</I>&gt;<i>    - aria-atomic: <A HREF="https://www.w3.org/TR/wai-aria-1.1/#aria-atomic">https://www.w3.org/TR/wai-aria-1.1/#aria-atomic</A>
+</I>&gt;<i>    - aria-busy: <A HREF="https://www.w3.org/TR/wai-aria-1.1/#aria-busy">https://www.w3.org/TR/wai-aria-1.1/#aria-busy</A>
+</I>&gt;<i>
+</I>&gt;<i> Hope that helps.
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> On 2017-10-23 8:57 AM, Tony Atkins wrote:
+</I>&gt;<i>
+</I>&gt;<i> Hi, All:
+</I>&gt;<i>
+</I>&gt;<i> In recent work on the UL, I have been trying to represent revisions to a
+</I>&gt;<i> document in a way that also makes sense with a screen reader.
+</I>&gt;<i>
+</I>&gt;<i> I started by using *aria-label* attribute to add hints like &quot;this content
+</I>&gt;<i> was added&quot; and &quot;this content was removed&quot;.   At least with VoiceOver, this
+</I>&gt;<i> resulted in odd artefacts like announcing each change as a group containing
+</I>&gt;<i> two items.
+</I>&gt;<i>
+</I>&gt;<i> I moved on to trying to use the HTML &lt;ins&gt; and &lt;del&gt; elements to enclose
+</I>&gt;<i> insertions and deletions respectively.  This made no difference at all in
+</I>&gt;<i> the way VoiceOver read the content.
+</I>&gt;<i>
+</I>&gt;<i> I then updated this approach based on the strategy described here
+</I>&gt;<i> &lt;<A HREF="http://pauljadam.com/demos/css-line-through-del-ins-accessibility.html">http://pauljadam.com/demos/css-line-through-del-ins-accessibility.html</A>&gt; under
+</I>&gt;<i> &quot;CSS Generated Content + Visually Clipped Text&quot;, which is to add
+</I>&gt;<i> visually-clipped content before &lt;ins&gt; and &lt;del&gt; elements using something
+</I>&gt;<i> like the following HTML and CSS snippets:
+</I>&gt;<i>
+</I>&gt;<i> This string &lt;del&gt;is unchanged&lt;/del&gt; &lt;ins&gt;has been updated&lt;/ins&gt;.
+</I>&gt;<i>
+</I>&gt;<i> ins:before {
+</I>&gt;&gt;<i>     content: &quot;content added:&quot;;
+</I>&gt;&gt;<i>     position: absolute;
+</I>&gt;&gt;<i>     clip: rect(0 0 0 0);
+</I>&gt;&gt;<i> }
+</I>&gt;&gt;<i> del:before {
+</I>&gt;&gt;<i>     content: &quot;content removed:&quot;;
+</I>&gt;&gt;<i>     position: absolute;
+</I>&gt;&gt;<i>     clip: rect(0 0 0 0);
+</I>&gt;&gt;<i> }
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> In my limited testing with VoiceOver, this requires more effort on the
+</I>&gt;<i> user's part to move through the content, as the screen reader stops on each
+</I>&gt;<i> before as well as each element.  However, the text read aloud is clear and
+</I>&gt;<i> does not add odd &quot;group&quot; announcements like the &quot;labeled-by&quot; strategy.
+</I>&gt;<i>
+</I>&gt;<i> I was hoping to get some input from the wider group, as I know very many
+</I>&gt;<i> of you are quite knowledgeable in this area, and have experience with a
+</I>&gt;<i> wider range of screen readers as well.  Any ideas or pointers to previous
+</I>&gt;<i> work in this area would be appreciated.
+</I>&gt;<i>
+</I>&gt;<i> Thanks,
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> Tony
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> --
+</I>&gt;<i> ;;;;joseph.
+</I>&gt;<i>
+</I>&gt;<i> 'Call me hobophobic, but I don't think two vagrants should be allowed to marry.'
+</I>&gt;<i>                                - J. Tiedrich -
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20171024/21f2e6eb/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20171024/21f2e6eb/attachment.html</A>&gt;
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010525.html">Current best practices for representing text edits in a screen reader?...
+</A></li>
+	<LI>Next message: <A HREF="010527.html">Current best practices for representing text edits in a screen reader?...
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10526">[ date ]</a>
+              <a href="thread.html#10526">[ thread ]</a>
+              <a href="subject.html#10526">[ subject ]</a>
+              <a href="author.html#10526">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

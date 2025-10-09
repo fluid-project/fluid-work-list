@@ -1,0 +1,568 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Draft Uploader Design
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Draft%20Uploader%20Design&In-Reply-To=%3C852F7251-F230-47E0-9F5F-EAED34E50F83%40media.berkeley.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="001973.html">
+   <LINK REL="Next"  HREF="001889.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Draft Uploader Design</H1>
+    <B>Daphne Ogle</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Draft%20Uploader%20Design&In-Reply-To=%3C852F7251-F230-47E0-9F5F-EAED34E50F83%40media.berkeley.edu%3E"
+       TITLE="Draft Uploader Design">daphne at media.berkeley.edu
+       </A><BR>
+    <I>Thu May 22 17:22:33 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="001973.html">Draft Uploader Design
+</A></li>
+        <LI>Next message: <A HREF="001889.html">File uploader feedback.
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#1946">[ date ]</a>
+              <a href="thread.html#1946">[ thread ]</a>
+              <a href="subject.html#1946">[ subject ]</a>
+              <a href="author.html#1946">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Allison, Eli and I were just talking about this a bit more.  We didn't  
+come up with an agreed upon solution but I thought I'd try to share  
+the discussion here so others can weigh in.  Allison &amp; Eli please add  
+and/or correct anything that doesn't seem to represent our  
+conversation (it is my perspective of the conversation :) ).
+
+The main reason for having a cancel action is to allow the user to  
+stop what they are doing -- and perhaps start over at some later  
+time.  The scenario is,  I started an upload and either didn't realize  
+how much time it was going to take or I get interrupted in the middle  
+(we know this happens all the time for instructors from research) and  
+have to run out.  At that point I don't even want to have to think  
+about what actually got uploaded and what didn't.  I just want to say  
+&quot;forget it for now&quot; and I'll come back to it later and start over.
+
+A secondary reason is to allow the user to 'undo' an action they  
+didn't mean to take (uploading of 1 to all the files).  I
+
+We tossed around a couple ideas for how to support this use case  
+without having a cancel button:
+
+1)  Change the label of the button to be more explicit.  As Allison  
+points out it can get very wordy.  And even with clearer labeling the  
+user gets a mixed message since uploaded files have the big green  
+checkmark next to them.  The other concern is what Eli mentions below  
+-- we are dependent on the component implementor for how the cancel  
+actually works since it is a back end function.  If users *see* the  
+same uploader in various places they will expect it to work the same.   
+If it gets implemented differently in different contexts it would just  
+be plain cruel  to the user to have to figure out that it does  
+different things and different places.
+
+2)  Get rid of the cancel button but bring back a file status and a  
+remove column.  Initially we had both columns and in an attempt to  
+simplify we combined them (even with both columns we weren't allowing  
+the user to remove individual files so the remove button disappeared  
+for already uploaded files anyway).  We could bring the remove column  
+back and additionally add a 'remove all' and allow removal of uploaded  
+files.  That would allow the user to undo as much of the upload as  
+they need to (without going back to the applications context).   
+There's still the mixed message of the green checkmark but perhaps  
+having the remove right next to it would make it clearer that you  
+really can remove this file.
+
+3)  Just get rid of the cancel button and assume (hope) that the  
+implementors do the right thing and allow users to easily manipulate  
+(delete in this case) the set of uploaded files once they are back in  
+their app/original context.  In our user testing, the majority of  
+users said they would be too nervous to do anything while the uploader  
+is working and if they wanted to undo part or all of the upload they  
+would wait until it was done and delete it from their original  
+context.   This is great and would actually  be a fine way to handle  
+both use cases as long as the newly uploaded files are easy to get  
+to.  What if they already had many files in that context, then they  
+upload a new group of files which get interspersed throughout the  
+existing files?  The user needs a way to somehow filter all the files  
+down to the group they just uploaded.  The challenge here is that the  
+component doesn't handle this part of the workflow.   It will be left  
+to the implementor in their context.  We can suggest the need to have  
+this kind of filter in the design pattern and technical documentation  
+but will all implementors use these references?   Is that enough?
+
+4)  Justin brought up the idea of having 3 buttons.  Erin, Eli and I  
+also talked about this and decided it got a bit complicated requiring  
+the user to decide between 3 different buttons.  If the buttons are  
+clear though so the user doesn't have to really think about which one  
+want than I don't think it complicates things.  With this scenario we  
+are still left with the ambiguity of &quot;cancel&quot; and would probably  want  
+to come up with a more explicit button label.
+
+Okay -- way more than enough to think about.  I hope I haven't just  
+complicated things.  As Eli said this morning -- 2 buttons causing so  
+much trouble!
+
+-Daphne
+
+On May 21, 2008, at 8:51 PM, Eli Cochran wrote:
+
+&gt;<i> Allison,
+</I>&gt;<i> Thanks for the input. Just to make things more complicated, we're  
+</I>&gt;<i> hoping that back-end developers will implement a true Cancel, one  
+</I>&gt;<i> that actually deletes the uploaded files, but that'll have to be up  
+</I>&gt;<i> to the back-end developer. So in some cases the Cancel could be a  
+</I>&gt;<i> destructive Cancel and in others it could be a non-destructive Cancel.
+</I>&gt;<i>
+</I>&gt;<i> In the non-destructive case, I would actually prefer a &quot;Done&quot;  
+</I>&gt;<i> button, as I think that it's clearer that what's happening is that  
+</I>&gt;<i> the use is continuing with whatever files have already uploaded. I  
+</I>&gt;<i> think that it's worth testing.
+</I>&gt;<i>
+</I>&gt;<i> - Eli
+</I>&gt;<i>
+</I>&gt;<i> On May 21, 2008, at 6:30 PM, Allison Bloodworth wrote:
+</I>&gt;<i>
+</I>&gt;&gt;<i> Very nice job Erin, Daphne &amp; Eli! :) I have a couple small  
+</I>&gt;&gt;<i> suggestions.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> I find the &quot;Cancel&quot; button somewhat ambiguous if users have already  
+</I>&gt;&gt;<i> successfully uploaded some files. I think there has been some  
+</I>&gt;&gt;<i> discussion around this already, but I think it is important to let  
+</I>&gt;&gt;<i> users know what will happen to those already uploaded files if they  
+</I>&gt;&gt;<i> hit 'Cancel.' Perhaps upon hitting Cancel, the user could receive a  
+</I>&gt;&gt;<i> message stating which files have been successfully uploaded, and  
+</I>&gt;&gt;<i> that the upload of the remaining files was canceled? The checkmark  
+</I>&gt;&gt;<i> after the files have uploaded may help the user realize it, but I'm  
+</I>&gt;&gt;<i> not sure that less technically savvy users will understand this. I  
+</I>&gt;&gt;<i> don't think I'd feel sure without checking out the target folder of  
+</I>&gt;&gt;<i> the uploads the first time I used the uploader.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> In screen 3.1 I would also probably be a little afraid to even  
+</I>&gt;&gt;<i> press &quot;Cancel&quot; if I wanted to retain the already uploaded files,  
+</I>&gt;&gt;<i> but didn't want to upload any more. I can't think of a great way to  
+</I>&gt;&gt;<i> alleviate this problem, but perhaps re-naming the button in some  
+</I>&gt;&gt;<i> way, like &quot;Cancel uncompleted uploads&quot; (ugh, but that's really what  
+</I>&gt;&gt;<i> it is) or &quot;Cancel remaining uploads&quot; would help? (I know, it's  
+</I>&gt;&gt;<i> wordy...I can think more on this if that would be helpful...)
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Cheers,
+</I>&gt;&gt;<i> Allison
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> On May 21, 2008, at 9:53 AM, Erin Yu wrote:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> The initial design (version 1) is no longer on the page, because I
+</I>&gt;&gt;&gt;<i> didn't see a value in keeping it in there (and having a really long
+</I>&gt;&gt;&gt;<i> page).
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> The first  design you see on the page is the latest (version 3). If
+</I>&gt;&gt;&gt;<i> you scroll down, you'll see the previous design (version 2). Let  
+</I>&gt;&gt;&gt;<i> me go
+</I>&gt;&gt;&gt;<i> edit the titles to say &quot;New&quot; and &quot;Old&quot;. ;)
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> On 21-May-08, at 12:46 PM, Daphne Ogle wrote:
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> Nice job Erin!  I think button workflow we discussed yesterday  
+</I>&gt;&gt;&gt;&gt;<i> works
+</I>&gt;&gt;&gt;&gt;<i> well.
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> I got a little confused on the wiki page because it's actually the
+</I>&gt;&gt;&gt;&gt;<i> first set of designs that are current but the 2nd set says &quot;Revised
+</I>&gt;&gt;&gt;&gt;<i> Design (version 2)&quot;.  Should those just be archived at this point  
+</I>&gt;&gt;&gt;&gt;<i> --
+</I>&gt;&gt;&gt;&gt;<i> or retitled to show they are old?
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> -Daphne
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> On May 21, 2008, at 9:02 AM, Erin Yu wrote:
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;<i> Hi,
+</I>&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;<i> The updated design (and the keyboard interaction) can be found  
+</I>&gt;&gt;&gt;&gt;&gt;<i> here:
+</I>&gt;&gt;&gt;&gt;&gt;<i> <A HREF="http://wiki.fluidproject.org/display/fluid/Uploader+Design">http://wiki.fluidproject.org/display/fluid/Uploader+Design</A> 
+</I>&gt;&gt;&gt;&gt;&gt;<i> +Overview
+</I>&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;<i> If you have better icons, let me know. :)
+</I>&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;<i> Erin
+</I>&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;<i> On 20-May-08, at 1:05 PM, Eli Cochran wrote:
+</I>&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> Erin,
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> These designs are really coming along.
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> I'm sorry that we didn't get a chance to chat about this at the  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> end
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> of last week.
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> This last design tweak really got my brain whirring. To the point
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> where I had to map out for myself all the possible paths. So I  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> did
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> some quick use cases which I've included here. I don't know if  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> they
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> will help you but they really helped me.
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> I think your previous incarnation, the one just before this  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> one, was
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> closer. Pause and Cancel can not be combined. And Done and Upload
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> also need to be separate actions.
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> Here is my thinking:
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> Upload and Pause are the flip of each other. Which means that  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> they
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> could share the same button and flip between the two modes.  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> Cancel
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> and Done are distinct actions and therefor need to be separate
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> buttons. Cancel should probably always be available, while Done
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> should be available as soon any one file has been uploaded.
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> I considered that maybe Upload, Pause, and Done could share the  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> same
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> button, except then there would be no way to do a &quot;Done&quot; with  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> only a
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> partial upload in that case.
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> Three distinct actions/three distinct buttons:
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> Upload/Pause
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> 	starts and stops upload action
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> Cancel
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> 	cancels the whole transaction
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> 		[ideally with a back-end implementation that cleans up after
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> itself]
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> Done
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> 	dismisses the uploader after one or more uploads
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> Thanks,
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> Eli
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> &lt;Upload Use Cases.pdf&gt;
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> On May 16, 2008, at 2:54 PM, Erin Yu wrote:
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> Yeah, thanks, Aaron. I had thought about that, and you just
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> crystalized it for me (that Cancel as default won't work).
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> I only put the focus there, because Done is greyed out at that
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> point (while upload is still going). My other thought was to  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> make
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> the red button a Pause button rather than a Cancel button, and  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> have
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> it change to &quot;Continue upload&quot; when clicked. (Cancel feature is
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> still available at the top right &quot;X&quot;).
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> &lt;uploaderKeyboard07.png&gt;
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> This simplifies things, and we no longer need the &quot;mouse-over  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> the
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> progress bar&quot; pause.
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> On 16-May-08, at 5:38 PM, Aaron Zeckoski wrote:
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> Dialogs in operating systems that default to cancel so that I  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> can
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> accidently hit enter and cancel them are a huge  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> inconvenience. I
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> would
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> personally recommend against following a convention like that.
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> Nothing
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> is worse than thinking you have switched windows and hitting  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> enter
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> and
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> cancelling a long running process (upload/download/whatever).  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> If
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> you
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> are going to make something the &quot;enter key&quot; default while
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> uploading,
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> how about the pause which can at least be undone. It will
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> accomplish
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> the same goal (stop the upload) but not result in frustration  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> if
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> that
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> is not what the user wanted or they accidently hit enter twice
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> in a
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> row.
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> -AZ
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> On Fri, May 16, 2008 at 10:29 PM, Erin Yu &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">erin.yu at utoronto.ca</A>&gt;
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> wrote:
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> Thanks for bringing up a good point!
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> It would be nice to create a keyboard convention, so we can  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> apply
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> consistent
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> the keyboard interaction and visual feedback throughout our
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> components.
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> Here's an idea for the keyboard interaction. This is by no  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> means
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> perfect,
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> but would be a good starting point of our keyboard interaction
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> discussion
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> for the Uploader.
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> When the dialogue first opens (after the OS file system  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> window),
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> the focus
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> should be on the Upload button since this is the most likely  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> and
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> most
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> prominent action on this screen. Simply pressing Enter would
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> trigger the
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> upload.
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> You can traverse up using Shft + Tab to Add more
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> Shft + Tab will move the cursor further up and put the focus  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> on
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> the list of
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> files (the first item on the list will in focus by default).  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> The
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> Arrow
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> keys let you to go up and down the list, and pressing Tab at  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> any
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> point will
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> take the focus away from the list (and back on Add more).  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> Remove
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> being the
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> only option for each item, pressing Enter with a focus on an  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> item
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> would
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> remove it from the list.
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> When the files are uploading, the most likely action here  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> would
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> be to wait
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> for the upload to finish. But if you wish to cancel, the  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> cursor
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> will by
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> default be on Cancel, so you can just press Enter.
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> Shft + Tab to traverse up to pause
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> When done, this dialogue box will go away automatically  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> after one
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> second,
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> but the focus will be on Done (if you wanted to make it go  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> away
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> immediately).
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> Erin
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> On 16-May-08, at 10:17 AM, Eli Cochran wrote:
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> Anastasia,
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> I'm glad that you brought that up. Yesterday, as I was looking
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> over
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> the designs, I started to think about what keyboard  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> interaction
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> would
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> be for the mouseover pause button. Although I love the  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> design, I
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> worry
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> that it might be very hard to communicate that action both for
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> the
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> keyboard and for ARIA.
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> Usually when I look at a design, even a complex design like  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> this
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> one,
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> I can easy see the keyboard actions, but this one is worrying
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> me. I
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> don't want to lose the elegance of the design but we'll need  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> to
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> figure
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> this one out.
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> - ELi
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> On May 16, 2008, at 6:14 AM, Anastasia Cheetham wrote:
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> I've put the original design as well as the one revised in
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> response
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> to
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> Daphne and Eli's feedback on the wiki:
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> <A HREF="http://wiki.fluidproject.org/display/fluid/Multi-File+Uploader">http://wiki.fluidproject.org/display/fluid/Multi-File+Uploader</A>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> +Overview
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> Erin, these designs look great!
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> Seeing the mouse-over images made me think that we should  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> start
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> considering what the keyboard interaction will be for this
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> component.
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> It makes sense to me to start considering that as early as
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> possible.
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> So questions are:
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> - What keystrokes will be used to navigate to the various  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> regions
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> of
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> the interface?
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> - What keystrokes will be used to activate the various  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> actions?
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> - What will be the visual indications of the interesting  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> moments
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> associated with keyboard-based use of the component? (what  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> *are*
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> the
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> interesting moments?)
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> --
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> Anastasia Cheetham                   <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">a.cheetham at utoronto.ca</A>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> Software Designer, Fluid Project    <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> Adaptive Technology Resource Centre / University of Toronto
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> _______________________________________________
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> fluid-work mailing list
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> . . . . . . . . . . .  .  .   .    .      .         .              .
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>                .
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> Eli Cochran
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> user interaction developer
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> ETS, UC Berkeley
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> _______________________________________________
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> fluid-work mailing list
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> _______________________________________________
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> fluid-work mailing list
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> -- 
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> Aaron Zeckoski (<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">aaronz at vt.edu</A>)
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> Senior Research Engineer - CARET - Cambridge University
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> [<A HREF="http://bugs.sakaiproject.org/confluence/display/~aaronz/">http://bugs.sakaiproject.org/confluence/display/~aaronz/</A>]
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i> Sakai Fellow - [<A HREF="http://aaronz-sakai.blogspot.com/">http://aaronz-sakai.blogspot.com/</A>]
+</I>&gt;&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> . . . . . . . . . . .  .  .   .    .      .         .              .                     .
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> Eli Cochran
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> user interaction developer
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> ETS, UC Berkeley
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;<i> _______________________________________________
+</I>&gt;&gt;&gt;&gt;&gt;<i> fluid-work mailing list
+</I>&gt;&gt;&gt;&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;&gt;&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> Daphne Ogle
+</I>&gt;&gt;&gt;&gt;<i> Senior Interaction Designer
+</I>&gt;&gt;&gt;&gt;<i> University of California, Berkeley
+</I>&gt;&gt;&gt;&gt;<i> Educational Technology Services
+</I>&gt;&gt;&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">daphne at media.berkeley.edu</A>
+</I>&gt;&gt;&gt;&gt;<i> cell (510)847-0308
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> _______________________________________________
+</I>&gt;&gt;&gt;<i> fluid-work mailing list
+</I>&gt;&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Allison Bloodworth
+</I>&gt;&gt;<i> Senior User Interaction Designer
+</I>&gt;&gt;<i> Educational Technology Services
+</I>&gt;&gt;<i> University of California, Berkeley
+</I>&gt;&gt;<i> (415) 377-8243
+</I>&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">abloodworth at berkeley.edu</A>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> _______________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list
+</I>&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>&gt;<i> . . . . . . . . . . .  .  .   .    .      .         .              .                     .
+</I>&gt;<i>
+</I>&gt;<i> Eli Cochran
+</I>&gt;<i> user interaction developer
+</I>&gt;<i> ETS, UC Berkeley
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________
+</I>&gt;<i> fluid-work mailing list
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+Daphne Ogle
+Senior Interaction Designer
+University of California, Berkeley
+Educational Technology Services
+<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">daphne at media.berkeley.edu</A>
+cell (510)847-0308
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20080522/2dec50f7/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20080522/2dec50f7/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="001973.html">Draft Uploader Design
+</A></li>
+	<LI>Next message: <A HREF="001889.html">File uploader feedback.
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#1946">[ date ]</a>
+              <a href="thread.html#1946">[ thread ]</a>
+              <a href="subject.html#1946">[ subject ]</a>
+              <a href="author.html#1946">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

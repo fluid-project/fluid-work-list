@@ -1,0 +1,143 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> URLs in HTML fragments
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20URLs%20in%20HTML%20fragments&In-Reply-To=%3CD1A8CF44-1FBF-4911-A740-29278742AB81%40ocadu.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010329.html">
+   <LINK REL="Next"  HREF="010339.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>URLs in HTML fragments</H1>
+    <B>Clark, Colin</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20URLs%20in%20HTML%20fragments&In-Reply-To=%3CD1A8CF44-1FBF-4911-A740-29278742AB81%40ocadu.ca%3E"
+       TITLE="URLs in HTML fragments">cclark at ocadu.ca
+       </A><BR>
+    <I>Mon Mar 13 20:55:41 UTC 2017</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010329.html">URLs in HTML fragments
+</A></li>
+        <LI>Next message: <A HREF="010339.html">URLs in HTML fragments
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10337">[ date ]</a>
+              <a href="thread.html#10337">[ thread ]</a>
+              <a href="subject.html#10337">[ subject ]</a>
+              <a href="author.html#10337">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Justin,
+
+We had an interesting discussion on this in the fluid-tech IRC channel today about issues of SVG URLs, rendering, and icon fonts:
+
+<A HREF="https://botbot.me/freenode/fluid-tech/2017-03-13/?msg=82374792">https://botbot.me/freenode/fluid-tech/2017-03-13/?msg=82374792</A>
+
+I think the summary of the discussion is roughly this:
+
+* As counter-intuitive as it may seem, dealing with URL rewriting in this case, where we are server-agnostic, is complex. This is in part because SVG uses its own scheme for linking that doesn't seem to harmonize with things like the CSS url() directive very well
+* Even using some kind of rendering technology&#8212;either by repurposing Tony Atkins' Handlebars components, using plain old fluid.stringTemplate(), or using some of the fragments of work that has been done in the P4A Nexus Visualizer&#8212;would require us to have to write some custom logic for rebasing URLs
+* SVG icons still seem like they will be ideal someday, but given our current time frame, we are probably better off continuing to use font icons with some additional build tooling (e.g. Grunt plugins)
+* We should follow the advice in this article and make sure our icons use character codes above e600 in the Unicode PUA: <A HREF="https://benfrain.com/seriously-use-icon-fonts/">https://benfrain.com/seriously-use-icon-fonts/</A>
+
+So it sounds like our next step should be to research icon font build tools and see if there's one that will make the task of maintaining the contents of our font easier.
+
+Did I capture the discussion fully? What do you think of this approach?
+
+Colin
+
+---
+Colin Clark
+Lead Software Architect,
+Inclusive Design Research Centre, OCAD University
+<A HREF="http://inclusivedesign.ca">http://inclusivedesign.ca</A>
+
+&gt;<i> On Mar 9, 2017, at 12:22 PM, Justin Obara &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">obara.justin at gmail.com</A>&gt; wrote:
+</I>&gt;<i> 
+</I>&gt;<i> It&#8217;s not uncommon to load in an HTML template for use with an Infusion component. The preferences framework in particular will load in templates for the editor and each of the individual adjuster panels. Typically these fragments are simple markup, but while working on FLUID&#8211;6142 &lt;<A HREF="https://issues.fluidproject.org/browse/FLUID-6142">https://issues.fluidproject.org/browse/FLUID-6142</A>&gt;, which is about switching to SVG icons, I&#8217;ve run into a case where we will require URLs in the template.
+</I>&gt;<i> 
+</I>&gt;<i> For the SVG icons we&#8217;ve settled on an approach which includes a minimal &lt;svg&gt; element which just contains a &lt;use&gt; element to pull in an SVG fragment from a sprite sheet.
+</I>&gt;<i> 
+</I>&gt;<i> &lt;div&gt;
+</I>&gt;<i>     &lt;svg&gt;
+</I>&gt;<i>         &lt;use xlink:href=&quot;../icons.svg#fl-icon-contrast&quot; /&gt;
+</I>&gt;<i>     &lt;/svg&gt;
+</I>&gt;<i> &lt;/div&gt;
+</I>&gt;<i> This works well because we get the benefit of browser caching the SVGs, not having to include all of the SVG markup inline, and still having some ability to style the SVG icon for the contrast themes. 
+</I>&gt;<i> 
+</I>&gt;<i> However, the issue is that the URL used to reference the external SVG fragment is relative to the HTML document that the HTML fragment is inserted into. In UI Options, it will be the iframe containing the preference editor. In a full page version of the preferences framework, it will be the page itself. All that is to say that we don&#8217;t know for sure, ahead of time, what that relative path actually is. 
+</I>&gt;<i> 
+</I>&gt;<i> Below are a couple of solutions to the issue that I&#8217;ve thought of. Please let me know what you think and if there are other options as well. Also, note that this isn&#8217;t only an issue for SVG icons, but for any case where we might want to have a URL in the template.
+</I>&gt;<i> 
+</I>&gt;<i> Thanks Justin
+</I>&gt;<i> 
+</I>&gt;<i> Possible solutions
+</I>&gt;<i> 
+</I>&gt;<i> Modify Resource Fetching
+</I>&gt;<i> 
+</I>&gt;<i> The templates used by the Prefs Framework are pulled in using the fluid.resourceLoader &lt;<A HREF="https://github.com/fluid-project/infusion/blob/master/src/framework/core/js/ResourceLoader.js">https://github.com/fluid-project/infusion/blob/master/src/framework/core/js/ResourceLoader.js</A>&gt; which internally makes use of fluid.fetchResources &lt;<A HREF="https://github.com/fluid-project/infusion/blob/master/src/framework/core/js/FluidRequests.js#L48-L83">https://github.com/fluid-project/infusion/blob/master/src/framework/core/js/FluidRequests.js#L48-L83</A>&gt;. We could modify one or both of these to be able to perform some form of manipulation on the fetched content before it is injected into DOM. We&#8217;d likely need to be able to have tokens in the HTML fragment to identify the parts to be replaced.
+</I>&gt;<i> 
+</I>&gt;<i> Rebase URLs using DOM manipulation
+</I>&gt;<i> 
+</I>&gt;<i> Another option would be to have a component or grade responsible for rebasing the URLs after the content has been inserted into the DOM. This will potentially introduce some lag between the time the page loads and the icons are rendered. It will also be a performance hit.
+</I>&gt;<i> 
+</I>&gt;<i> Require the integrator to update URLs in the HTML Fragments
+</I>&gt;<i> 
+</I>&gt;<i> We could require that the integrator ensure all of the paths in the HTML fragments are correct for their particular use case. This seems unsatisfactory and may require ourselves to have multiple templates just for our manual tests and demos to all work.
+</I>&gt;<i> 
+</I>&gt;<i> Require that URLs are not in HTLM fragments
+</I>&gt;<i> 
+</I>&gt;<i> We could require that an HTML fragment not contain any URLs.
+</I>&gt;<i> 
+</I>&gt;<i> Options for SVG icons in this case would be:
+</I>&gt;<i> 
+</I>&gt;<i> don&#8217;t use SVG icons, continue with font icons
+</I>&gt;<i> use inline SVG for each icon
+</I>&gt;<i> continue to make use of the referenced SVG but embed the sprite sheet into the page ( something / someone would still be responsible for doing this and browser caching will be lost/diminished ).
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A> &lt;mailto:<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>&gt;
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A> &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>&gt;
+</I>-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170313/f99a646e/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170313/f99a646e/attachment.html</A>&gt;
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: smime.p7s
+Type: application/pkcs7-signature
+Size: 1347 bytes
+Desc: not available
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170313/f99a646e/attachment.p7s">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170313/f99a646e/attachment.p7s</A>&gt;
+</PRE>
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010329.html">URLs in HTML fragments
+</A></li>
+	<LI>Next message: <A HREF="010339.html">URLs in HTML fragments
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10337">[ date ]</a>
+              <a href="thread.html#10337">[ thread ]</a>
+              <a href="subject.html#10337">[ subject ]</a>
+              <a href="author.html#10337">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

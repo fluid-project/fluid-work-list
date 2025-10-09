@@ -1,0 +1,133 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Screen Reader testing: Inline Edit demo
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Screen%20Reader%20testing%3A%20Inline%20Edit%20demo&In-Reply-To=%3C7321FD65-FDF2-42F3-81DF-49450BA354D1%40ocad.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007311.html">
+   <LINK REL="Next"  HREF="007313.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Screen Reader testing: Inline Edit demo</H1>
+    <B>Cheetham, Anastasia</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Screen%20Reader%20testing%3A%20Inline%20Edit%20demo&In-Reply-To=%3C7321FD65-FDF2-42F3-81DF-49450BA354D1%40ocad.ca%3E"
+       TITLE="Screen Reader testing: Inline Edit demo">acheetham at ocad.ca
+       </A><BR>
+    <I>Fri Nov 12 22:37:53 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007311.html">Some useful design resources wrt to accessibility/inclusiveness	(personas, and design process)
+</A></li>
+        <LI>Next message: <A HREF="007313.html">Screen Reader testing: Inline Edit demo
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7312">[ date ]</a>
+              <a href="thread.html#7312">[ thread ]</a>
+              <a href="subject.html#7312">[ subject ]</a>
+              <a href="author.html#7312">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>
+I spent some time testing the Inline Edit demo with NVDA and Jaws 11, IE8 and FF. I'll summarize interesting finding here; I'll also try to find any relevant JIRAs and comment on them.
+
+Both browsers, independent of screen readers:
+
+The first time you edit the field (i.e. if there is not yet an undo button): If you use Tab to complete your edit, focus does not go the new undo button, it goes to the next field. I don't see a JIRA for this, but it seems wrong to me.
+
+Both screen readers, both browsers:
+
+I noticed what Jan noticed, which was that when focus lands on the edit field, you hear &quot;edit text button&quot; i.e. you don't hear the actual text in the edit field. However: This only happens when the component is first initialized. After you've edited the text at least once, further focus on the edit field says &quot;edit text &lt;text&gt; button&quot;
+
+Jaws
+====
+Behaviour with Virtual PC Cursor ON is odd enough that one must assume Inline Edit just doesn't work in this mode. If you actually want details of what happens, let me know.
+
+With Virtual PC Cursor OFF:
+
+When focus lands on the edit field:
+as described above, under &quot;Both screen readers, both browsers&quot;
+
+When you hit enter or space to edit:
+IE8: you hear &quot;edit &lt;text&gt; type un-text&quot; (?)
+FF: you hear &quot;edit text &lt;text&gt; button to activate press space bar&quot;
+
+When focus lands on an undo button:
+IE8: you hear &quot;button link &lt;url&gt;&quot; (where &lt;url&gt; is the *full* url with # at the end)
+FF: you hear &quot;Undo edit button; undo edit link&quot;
+
+When you active the undo button:
+IE8: you hear &quot;button link &lt;url&gt;&quot; (where &lt;url&gt; is the *full* url with # at the end)
+FF: you hear &quot;redo edit button; redo edit link&quot;
+
+NVDA
+====
+NOTE: In NVDA, when you enter the edit mode, NVDA automatically switches you from browse mode to focus mode (which changes what's spoken). When you exit edit mode, you are NOT automatically switched back to browse mode.
+
+When focus lands on the edit field:
+as described above, under &quot;Both screen readers, both browsers&quot;
+IE8: 
+browse mode: &quot;edit text &lt;text&gt; button&quot;
+focus mode: &quot;edit text &lt;text&gt; button &lt;url+#&gt; edit text &lt;text&gt;&quot;
+FF: 
+browse and focus mode: &quot;edit text &lt;text&gt; button&quot;
+
+When you hit enter or space to edit:
+IE8: 
+browse mode: &quot;read only edit &lt;text&gt;&quot;
+focus mode: &quot;Inline Edit Demo document edit &lt;text&gt;&quot;
+FF: 
+browse and focus mode: &quot;edit hm auto-complete &lt;tooltip&gt; &lt;text&gt;&quot; (?)
+
+When focus lands on an undo button:
+IE8:
+browse mode: &quot;undo edit graphic link button&quot; 
+focus mode: &quot;button link&quot;
+FF: 
+browse mode: &quot;undo edit link&quot;
+focus mode: &quot;Undo edit button; undo edit link&quot;
+
+When you active the undo button:
+IE8:
+browse mode: &quot;undo edit graphic link button&quot; 
+focus mode: &quot;button link&quot;
+FF: 
+browse mode: doesn't work, focus still on field  &lt;&lt;== !!
+focus mode: &quot;redo edit button; redo edit link&quot;
+
+--
+Anastasia Cheetham     Inclusive Design Research Centre
+<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">acheetham at ocad.ca</A>            Inclusive Design Institute
+                                        OCAD University
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007311.html">Some useful design resources wrt to accessibility/inclusiveness	(personas, and design process)
+</A></li>
+	<LI>Next message: <A HREF="007313.html">Screen Reader testing: Inline Edit demo
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7312">[ date ]</a>
+              <a href="thread.html#7312">[ thread ]</a>
+              <a href="subject.html#7312">[ subject ]</a>
+              <a href="author.html#7312">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

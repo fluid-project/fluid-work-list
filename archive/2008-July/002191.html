@@ -1,0 +1,124 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> WAI-ARIA and Fluid Inline Edit
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20WAI-ARIA%20and%20Fluid%20Inline%20Edit&In-Reply-To=%3C486BC728.7090903%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002190.html">
+   <LINK REL="Next"  HREF="002188.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>WAI-ARIA and Fluid Inline Edit</H1>
+    <B>Joseph Scheuhammer</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20WAI-ARIA%20and%20Fluid%20Inline%20Edit&In-Reply-To=%3C486BC728.7090903%40utoronto.ca%3E"
+       TITLE="WAI-ARIA and Fluid Inline Edit">clown at utoronto.ca
+       </A><BR>
+    <I>Wed Jul  2 18:21:28 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002190.html">WAI-ARIA and Fluid Inline Edit
+</A></li>
+        <LI>Next message: <A HREF="002188.html">What are your &quot;Current Needs&quot; on Fluid?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2191">[ date ]</a>
+              <a href="thread.html#2191">[ thread ]</a>
+              <a href="subject.html#2191">[ subject ]</a>
+              <a href="author.html#2191">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Jonathan wrote:
+
+&gt;<i> I think Joseph is doing some investigation into
+</I>&gt;<i> this.
+</I>I have had an email discussion with the dijit programmer who was 
+responsible for the aria in their inline edit box.  Here is a summary.
+
+&gt;<i> InlineEditbox was a challenge.  The current behavior is a little 
+</I>&gt;<i> unusual from an a11y perspective (and even from the perspective of a 
+</I>&gt;<i> sighted user) but it seems to work for ATs.
+</I>
+Initially, the @role is &quot;button&quot; and the rationale is that at this point 
+the widget is not a text box in terms of its behaviour.  It may well 
+look like one, but it is something that the user &quot;pushes&quot;, and behaves 
+like a button in that respect.  Users certainly cannot type any text 
+into it at this point.
+
+Aside:  to my mind, if this is a button at all, it is toggleable (is 
+that a word?), in that by pushing it, you temporarily switch it to 
+another state; an &quot;active&quot; state wherein the user can enter text.  The 
+aria spec does have a property for the button role named @aria-pressed 
+that can be true or false.  If this state is present, the button is a 
+toggle button and can be either &quot;pressed&quot; or &quot;not-presssed&quot;.  If the 
+@aria-pressed state is missing, it's simply a &quot;command button&quot;.  
+However, dijit's InlineEditbox does not use the @aria-pressed state.  
+End of aside.
+
+Continuing on with how dijit's InlineEditbox works:  when the button is 
+pressed, its display property is set to &quot;none&quot;, effectively making it 
+invisible even to a screen reader.  A structure is added to the dom that 
+includes a &lt;input type=&quot;text&quot;&gt; and that &lt;input&gt; is given focus.  Note 
+that &lt;input&gt; elements do not need a @role since their semantics is 
+determined by their @type attribute.  The screen reader communicates 
+that the widget is now a text field, and can respond to the user typing 
+into it.
+
+When the user hits return, the text they have typed is grabbed, the 
+structure that contains the &lt;input type=&quot;text&quot;&gt; is deleted from the dom, 
+and the widget whose @role is &quot;button&quot; has its display property set back 
+to normal, and its label is set to the text that the user typed.
+
+Even though I have misgivings with calling the widget a &quot;button&quot; in its 
+inactive state, it's intriguing that this set of operations actually 
+works with screen readers.  For that matter, it works with sighted 
+users, they not seeing what is actually going on under the hood.
+
+With respect to my misgivings, I think the problem lies with aria.  If I 
+were to describe dijit's InlineEditbox, I would do it this way:
+- it's a text field,
+- it can be toggled between two states, namely
+-- inactive, where its contents are readable but not changeable, and
+-- active, where its contents are readable and changeable.
+
+Research into the aria specs and best practices have led me to think 
+that aria cannot represent the situation as I've described it.  There is 
+a &quot;toggle&quot; property, but it is solely for buttons.  In particular, you 
+cannot toggle a text field.  There is an @aria-checked property that 
+might apply (and it's sort like a &quot;toggle&quot;), but more research is needed.
+
+-- 
+;;;;joseph
+
+'This is not war -- this is pest control!'
+      - &quot;Doomsday&quot;, Dalek Leader -
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002190.html">WAI-ARIA and Fluid Inline Edit
+</A></li>
+	<LI>Next message: <A HREF="002188.html">What are your &quot;Current Needs&quot; on Fluid?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2191">[ date ]</a>
+              <a href="thread.html#2191">[ thread ]</a>
+              <a href="subject.html#2191">[ subject ]</a>
+              <a href="author.html#2191">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

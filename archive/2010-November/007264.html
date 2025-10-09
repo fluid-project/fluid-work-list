@@ -1,0 +1,129 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> API changes in 1.3: Inline Edit
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20API%20changes%20in%201.3%3A%20Inline%20Edit&In-Reply-To=%3CF2C77FB59A1A4840A01EF5F59B1826E20A27D5E250%40ocadmail.ocad.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007262.html">
+   <LINK REL="Next"  HREF="007249.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>API changes in 1.3: Inline Edit</H1>
+    <B>Lam, Mike</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20API%20changes%20in%201.3%3A%20Inline%20Edit&In-Reply-To=%3CF2C77FB59A1A4840A01EF5F59B1826E20A27D5E250%40ocadmail.ocad.ca%3E"
+       TITLE="API changes in 1.3: Inline Edit">mlam at ocad.ca
+       </A><BR>
+    <I>Thu Nov  4 15:49:25 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007262.html">API changes in 1.3: Inline Edit
+</A></li>
+        <LI>Next message: <A HREF="007249.html">API changes in 1.3: Progress
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7264">[ date ]</a>
+              <a href="thread.html#7264">[ thread ]</a>
+              <a href="subject.html#7264">[ subject ]</a>
+              <a href="author.html#7264">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi everyone,
+
+I made a mistake in my previous email below.   Since the &quot;defaultDisplayModeRenderer&quot; needs to be made public, the rest of public functions need to remain public to maintain scope.
+
+Sorry for the mix up.
+
+Mike.
+
+________________________________________
+From: <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work-bounces at fluidproject.org</A> [<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work-bounces at fluidproject.org</A>] On Behalf Of Lam, Mike [<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">mlam at ocad.ca</A>]
+Sent: November 4, 2010 10:42 AM
+To: Justin Obara; Colin Clark
+Cc: Fluid Work
+Subject: RE: API changes in 1.3: Inline Edit
+
+These are the following functions moved into the public namespace:
+
+fluid.inlineEdit.setupEditField = function (editStyle, editField)
+fluid.inlineEdit.setupEditContainer = function (displayContainer, editField, editContainer)
+fluid.inlineEdit.defaultEditModeRenderer = function (that)
+fluid.inlineEdit.renderEditContainer = function (that, really)
+fluid.inlineEdit.setupInstructionText = function (instructionTextStyle, instructionText)
+fluid.inlineEdit.positionInstructionText = function (instructionText, editContainer, editField)
+fluid.inlineEdit.setupDisplayModeContainer = function (styles, displayModeWrapper)
+fluid.inlineEdit.setupDisplayView = function (that)
+fluid.inlineEdit.setupTextEditButton = function (that)
+fluid.inlineEdit.updateEditButtonAltText = function (textEditButtonImage, model, strings)
+fluid.inlineEdit.bindHoverHandlers = function (displayModeRenderer, invitationStyle)
+fluid.inlineEdit.bindHighlightHandler = function (element, displayModeRenderer, styles)
+fluid.inlineEdit.bindMouseHandlers = function (element, edit)
+fluid.inlineEdit.bindKeyboardHandlers = function (element, edit)
+fluid.inlineEdit.makeEditTriggerGuard = function (element, edit)
+fluid.inlineEdit.defaultDisplayModeRenderer = function (that)
+
+I don't think the following functions should be in the public namespace:
+
+fluid.inlineEdit.makeEditTriggerGuard = function (element, edit)
+fluid.inlineEdit.bindMouseHandlers = function (element, edit)
+fluid.inlineEdit.bindKeyboardHandlers = function (element, edit)
+
+The above are generic functions to toggle between the display and edit modes.  These function signatures take a generic html element that get keyboard and mouse events attached to them.   I believe it's the core of the component and I wouldn't want an integrator to change the functionality of this.
+
+Perhaps we could also remove the other binding functions from the public namespace by refactoring the function signatures to take in an array of styles which would give the user to have more control over the number of styles added to these events.
+
+The remaining functions could stay public as they create default HTML markup for the component and we would want the user to have the option to change the markup.
+
+Mike.
+
+________________________________________
+From: Justin Obara [<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">obara.justin at gmail.com</A>]
+Sent: November 4, 2010 9:47 AM
+To: Colin Clark
+Cc: Lam, Mike; Cheetham, Anastasia; Fluid Work
+Subject: Re: API changes in 1.3: Inline Edit
+
+In regards to the new public functions, I believe that most if not all of them are used as part of the render functions. This is to allow users who want to create their own render functions to not have to rewrite everything from scratch.
+
+I don't think we added any comments to those functions though, and we should go back and do this.
+
+- Justin
+On 2010-11-04, at 6:41 AM, Colin Clark wrote:
+
+&gt;<i> Can you enumerate the various functions you've moved into the public namespace, and elaborate on why you think they're &quot;things that aren't actually meant for public use?&quot; I'd encourage us to either stretch our assumptions about what might be fit for public usage, or--if these functions really aren't suitable for anyone to use--remove them from public view. The former is, of course, preferred.
+</I>
+_______________________________________________________
+fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+To unsubscribe, change settings or access archives,
+see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007262.html">API changes in 1.3: Inline Edit
+</A></li>
+	<LI>Next message: <A HREF="007249.html">API changes in 1.3: Progress
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7264">[ date ]</a>
+              <a href="thread.html#7264">[ thread ]</a>
+              <a href="subject.html#7264">[ subject ]</a>
+              <a href="author.html#7264">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

@@ -1,0 +1,129 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> [Infusion-users] Inline Select Component Questions
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BInfusion-users%5D%20Inline%20Select%20Component%20Questions&In-Reply-To=%3C7DFC5188-1A81-45ED-83C1-65EC52F8964D%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005588.html">
+   <LINK REL="Next"  HREF="005592.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>[Infusion-users] Inline Select Component Questions</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BInfusion-users%5D%20Inline%20Select%20Component%20Questions&In-Reply-To=%3C7DFC5188-1A81-45ED-83C1-65EC52F8964D%40gmail.com%3E"
+       TITLE="[Infusion-users] Inline Select Component Questions">colinbdclark at gmail.com
+       </A><BR>
+    <I>Sun Nov  1 22:24:55 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005588.html">Some DIA visitor evaluation documents
+</A></li>
+        <LI>Next message: <A HREF="005592.html">Inspiration:  Museums Trying to Increase Accessibility for Blind
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5589">[ date ]</a>
+              <a href="thread.html#5589">[ thread ]</a>
+              <a href="subject.html#5589">[ subject ]</a>
+              <a href="author.html#5589">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Jen,
+
+On 6-Oct-09, at 9:43 PM, Jen Bourey wrote:
+&gt;<i> The first questions I have are about the &quot;selectbox&quot; dependency:  It  
+</I>&gt;<i> looks like the jQuery selectbox plugin javascript file is in the  
+</I>&gt;<i> infusion checkout, but isn't added into the Fluid infusion file.  I  
+</I>&gt;<i> wasn't sure if it was supposed to be there or if it might be  
+</I>&gt;<i> included in the future.  More concerningly, when I did try to import  
+</I>&gt;<i> it into my page, I discovered that it doesn't cleanly namespace its  
+</I>&gt;<i> references to the jQuery variable.  As a result, it doesn't work in  
+</I>&gt;<i> a page which uses jQuery.noConflict(true) (like uPortal does).  Is  
+</I>&gt;<i> that an issue that's already documented?
+</I>&gt;<i>
+</I>&gt;<i> The other thing I'd noticed is that while the arrow keys  
+</I>&gt;<i> successfully move through the select list, typing a letter doesn't  
+</I>&gt;<i> seem to have an effect.  In a long list like an enumeration of state  
+</I>&gt;<i> or countries or something, I frequently find the default HTML select  
+</I>&gt;<i> element's behavior useful, and I think I'd miss that in a select  
+</I>&gt;<i> component.  (Yes, I sometimes think of myself as living in CCC).  Is  
+</I>&gt;<i> that something that might be added in the future?  I also found the  
+</I>&gt;<i> fact that the &quot;selected&quot; value sort of visually looks selected but  
+</I>&gt;<i> the arrow keys scroll down from the first item to be confusing.
+</I>
+We chatted about this in the IRC channel awhile back, but to tie up  
+loose ends, I thought I'd also respond to this thread.
+
+Good catch on these issues with the jQuery selectbox. One of the  
+challenges of using plugins from the wild edges of jQuery community is  
+that they can vary quite widely in terms of quality. Some of the  
+plugins we use are pretty amazing, others could use a bit more robust  
+implementation. I think the jQuery selectbox plugin falls in the  
+latter camp.
+
+Checking their website, there is a newer version of the plugin than  
+the one we are using:
+
+<A HREF="http://www.brainfault.com/jquery-plugins/jquery-selectbox-replacement/">http://www.brainfault.com/jquery-plugins/jquery-selectbox-replacement/</A>
+
+They advertise support for noConflicts() mode, but looking at the  
+source code it looks like no such support actually exists--they're  
+still always referring to the &quot;jQuery&quot; symbol. This should be  
+relatively easy to clean up and submit as a patch back to the  
+maintainer. Any volunteers? I've filed a bug about it:
+
+<A HREF="http://issues.fluidproject.org/browse/FLUID-3344">http://issues.fluidproject.org/browse/FLUID-3344</A>
+
+The 1.0 version of selectbox also seems to have some regressions,  
+breaking the keyboard arrow key navigation, which is problematic for  
+us. It also doesn't yet support the ability to type portions of a word  
+and have it be automatically selected. I completely agree with you  
+that it's an essential feature. I've filed a bug about it here:
+
+<A HREF="http://issues.fluidproject.org/browse/FLUID-3345">http://issues.fluidproject.org/browse/FLUID-3345</A>
+
+Given this issues, I think we're going to have either fix these bugs  
+or replace the selectbox plugin with something more robust before we  
+promote the Dropdown Inline Edit configuration to production status.  
+We'll take a look at this for the next release or two of Infusion.
+
+Thanks so much for the feedback!
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005588.html">Some DIA visitor evaluation documents
+</A></li>
+	<LI>Next message: <A HREF="005592.html">Inspiration:  Museums Trying to Increase Accessibility for Blind
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5589">[ date ]</a>
+              <a href="thread.html#5589">[ thread ]</a>
+              <a href="subject.html#5589">[ subject ]</a>
+              <a href="author.html#5589">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

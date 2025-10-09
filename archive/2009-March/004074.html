@@ -1,0 +1,183 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Image Reorderer protocol ready for review...
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Image%20Reorderer%20protocol%20ready%20for%20review...&In-Reply-To=%3CC5378CB3-2952-4BFA-8DD3-9FAF55614842%40berkeley.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="004072.html">
+   <LINK REL="Next"  HREF="004075.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Image Reorderer protocol ready for review...</H1>
+    <B>Allison Bloodworth</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Image%20Reorderer%20protocol%20ready%20for%20review...&In-Reply-To=%3CC5378CB3-2952-4BFA-8DD3-9FAF55614842%40berkeley.edu%3E"
+       TITLE="Image Reorderer protocol ready for review...">abloodworth at berkeley.edu
+       </A><BR>
+    <I>Thu Mar 26 00:54:24 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="004072.html">Image Reorderer protocol ready for review...
+</A></li>
+        <LI>Next message: <A HREF="004075.html">Image Reorderer protocol ready for review...
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4074">[ date ]</a>
+              <a href="thread.html#4074">[ thread ]</a>
+              <a href="subject.html#4074">[ subject ]</a>
+              <a href="author.html#4074">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Paul,
+
+I believe you've found a bug! The red drop target should always tell  
+users where the item will fall--when it doesn't that's definitely a  
+bug. In <A HREF="http://build.fluidproject.org/fluid/sample-code/reorderer/image-reorderer/image-reorderer.html">http://build.fluidproject.org/fluid/sample-code/reorderer/image-reorderer/image-reorderer.html</A> 
+, I verified that if I hold an image too far to the right *only when  
+moving it downwards* (just like you found) it doesn't drop where the  
+red drop target indicates it will.
+
+This seems like a pretty important bug -- is it something we should  
+try to fix before the release?
+
+Cheers,
+Allison
+
+On Mar 25, 2009, at 5:05 PM, Paul Zablosky wrote:
+
+&gt;<i> Hi Daphne,
+</I>&gt;<i>     I tried to perform the tasks in the Round 1 protocol, and I must  
+</I>&gt;<i> say I completely failed at task 2.  Well, not completely, but it  
+</I>&gt;<i> took me many minutes to figure out how to perform it reliably.  I'm  
+</I>&gt;<i> sure that no tester would have given me enough time.
+</I>&gt;<i>
+</I>&gt;<i> If I have the fruit images in two rows, it is really easy to move  
+</I>&gt;<i> any of the second row images to the centre of the first.  If there  
+</I>&gt;<i> are seven images in Row 1, I simply select any second row image and  
+</I>&gt;<i> place the target after Row 1, Image 3.  It doesn't matter how the  
+</I>&gt;<i> avatar is positioned -- if the target is to the right of Image 3, my  
+</I>&gt;<i> selection drops into the middle.  I also notice that the target is a  
+</I>&gt;<i> good indicator of which images the one being moved will fall  
+</I>&gt;<i> between.  That is, if the target is between the blackberry and  
+</I>&gt;<i> cherry, that's where the one I'm moving ends up -- between the  
+</I>&gt;<i> blackberry and the cherry.
+</I>&gt;<i>
+</I>&gt;<i> So far, so good.  My success at moving images from Row 2 to Row 1 is  
+</I>&gt;<i> so confidence-inspiring that I decide to move an image from Row 1  
+</I>&gt;<i> into Row 2. Should sort of work the same, shouldn't it?  (Now I know  
+</I>&gt;<i> that it won't  quite be the same, because I know that I'm really  
+</I>&gt;<i> operating on a one dimensional list, not a grid.  So things will  
+</I>&gt;<i> rearrange themselves to fill gaps, but I let my sense of having  
+</I>&gt;<i> learned something in the first trial carry over.)
+</I>&gt;<i>
+</I>&gt;<i> Now what happens? Well first of all, I find that the position of the  
+</I>&gt;<i> target causes rather different behaviour.  If  I place the avatar  
+</I>&gt;<i> over the image currently in the centre of Row 2, it doesn't seem to  
+</I>&gt;<i> matter which side of it the target is on.  The current centre image  
+</I>&gt;<i> moves to the left and the one I'm moving takes the centre position.   
+</I>&gt;<i> So, I sort of know how to get my image into the centre, but I'm  
+</I>&gt;<i> totally confused about how to get my image between two others.  The  
+</I>&gt;<i> &quot;between-ness&quot; rule I had inferred from the previous trial doesn't  
+</I>&gt;<i> work any more.
+</I>&gt;<i>
+</I>&gt;<i> So I experiment a bit an suddenly find that things aren't dropping  
+</I>&gt;<i> where I expect.  I'm totally confused until I notice that the  
+</I>&gt;<i> relative positions of the avatar and the target are important with  
+</I>&gt;<i> this kind of move (Row 1 to Row 2).  If the centre of the avatar is  
+</I>&gt;<i> a bit to the left of the target, the image ends up on the left side,  
+</I>&gt;<i> and if it's a little bit to the right, the image ends up on the  
+</I>&gt;<i> right side.  The rule I now infer is &quot;the image my avatar is  
+</I>&gt;<i> hovering over will scoot to the left, and my image will replace it  
+</I>&gt;<i> --  the position of the target doesn't really matter.  This is a lot  
+</I>&gt;<i> different from &quot;a gap will open up where the target is now, and my  
+</I>&gt;<i> image will go in between&quot;.
+</I>&gt;<i>
+</I>&gt;<i> So I end up with two rules:
+</I>&gt;<i> When I move things up, the position of the target tells me where  
+</I>&gt;<i> they will fall.
+</I>&gt;<i> When I move things down the position of the avatar tells me where  
+</I>&gt;<i> they will fall.
+</I>&gt;<i> I'd be embarrassed to tell you how long it took me to figure this  
+</I>&gt;<i> out.  I hope your test subjects are able to catch on a bit quicker  
+</I>&gt;<i> than me.
+</I>&gt;<i>
+</I>&gt;<i> One other thing I noticed which you may want to control for while  
+</I>&gt;<i> testing. If you resize the window so that the rows have an even  
+</I>&gt;<i> number of images, the &quot;middle&quot; is less well-defined than if you have  
+</I>&gt;<i> an odd number..
+</I>&gt;<i>
+</I>&gt;<i> Regards,
+</I>&gt;<i> Paul
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> Daphne Ogle wrote:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> <A HREF="http://wiki.fluidproject.org/display/fluid/Image+Reorderer+User+Testing+-+Round+1">http://wiki.fluidproject.org/display/fluid/Image+Reorderer+User+Testing+-+Round+1</A>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Any feedback would be greatly appreciated!
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Daphne Ogle
+</I>&gt;&gt;<i> Senior Interaction Designer
+</I>&gt;&gt;<i> University of California, Berkeley
+</I>&gt;&gt;<i> Educational Technology Services
+</I>&gt;&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">daphne at media.berkeley.edu</A>
+</I>&gt;&gt;<i> cell (510)847-0308
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> _______________________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+Allison Bloodworth
+Senior User Interaction Designer
+Educational Technology Services
+University of California, Berkeley
+(415) 377-8243
+<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">abloodworth at berkeley.edu</A>
+
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20090325/3be65bd1/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20090325/3be65bd1/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="004072.html">Image Reorderer protocol ready for review...
+</A></li>
+	<LI>Next message: <A HREF="004075.html">Image Reorderer protocol ready for review...
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4074">[ date ]</a>
+              <a href="thread.html#4074">[ thread ]</a>
+              <a href="subject.html#4074">[ subject ]</a>
+              <a href="author.html#4074">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

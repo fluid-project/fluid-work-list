@@ -1,0 +1,112 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Builder: going home update
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Builder%3A%20going%20home%20update&In-Reply-To=%3C474EB3EA-57F8-48D2-9F04-7762CD072CD2%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005435.html">
+   <LINK REL="Next"  HREF="005437.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Builder: going home update</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Builder%3A%20going%20home%20update&In-Reply-To=%3C474EB3EA-57F8-48D2-9F04-7762CD072CD2%40utoronto.ca%3E"
+       TITLE="Builder: going home update">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Tue Oct 13 22:42:59 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005435.html">JIRA about alternatives to Flash for Uploader
+</A></li>
+        <LI>Next message: <A HREF="005437.html">Builder: going home update
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5436">[ date ]</a>
+              <a href="thread.html#5436">[ thread ]</a>
+              <a href="subject.html#5436">[ subject ]</a>
+              <a href="author.html#5436">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Laurel,
+
+A quick update on where I'm at with the Builder before I leave for the  
+day:
+
+  * With a lot of work, I managed to get a working redeployment of  
+Builder up and running on our development web site: <A HREF="http://142.150.154.58/builder/">http://142.150.154.58/builder/</A> 
+. From what I can tell, we weren't performing valid QA tests against  
+the Builder the first time around, since the previous version of  
+Builder was a kind of hybrid of older and new code. For example, we  
+were using and building with an older version of Infusion.
+
+  * As far as I can tell, paths to files PHP files imported using  
+include_once() appear to be relative to the &quot;parent&quot; PHP script, in  
+our case the builder.php file that is deployed within the webserver  
+itself. I can't for the life of me figure out why this wasn't the case  
+with your previous deployment. We need to suss this one out.
+
+  * As a result of this, I had to modify PHP code to use absolute  
+paths (using your DISTANT_PATH variable). So the version we have  
+deployed on the server now is forked from the previously-frozen  
+version of Builder in the incubator. Once we track this issue down, we  
+can decide if we want to commit these changes or take a different  
+approach to pathing.
+
+Here's a quick list of next steps, off the top of my head:
+
+  * Figure out the pathing issue
+  * Reorganize the Builder's directory structure in SVN so that it  
+reflects the correct deployment structure
+  * Create &quot;profiles&quot; for config.php, one for local testing and one  
+for the deployment server (sans passwords)
+  * Separate the Builder from its dependence on the CMS website and  
+remove any cut and pasted template code, replacing it with an Ajax  
+approach.
+  * Write a script that automatically deploys the Builder, cleans the  
+cache and database, and other pre-release tasks.
+
+Once we get these done, we can submit the Builder for a new QA phase  
+and release it to the public, hopefully fairly quickly.
+
+Seem reasonable?
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005435.html">JIRA about alternatives to Flash for Uploader
+</A></li>
+	<LI>Next message: <A HREF="005437.html">Builder: going home update
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5436">[ date ]</a>
+              <a href="thread.html#5436">[ thread ]</a>
+              <a href="subject.html#5436">[ subject ]</a>
+              <a href="author.html#5436">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

@@ -1,0 +1,190 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Miserable Mono and the Paged Bonobo
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Miserable%20Mono%20and%20the%20Paged%20Bonobo&In-Reply-To=%3C345FD3C1-C981-4AE1-9BAD-2896A21C03CE%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="004490.html">
+   <LINK REL="Next"  HREF="004488.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Miserable Mono and the Paged Bonobo</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Miserable%20Mono%20and%20the%20Paged%20Bonobo&In-Reply-To=%3C345FD3C1-C981-4AE1-9BAD-2896A21C03CE%40utoronto.ca%3E"
+       TITLE="Miserable Mono and the Paged Bonobo">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Thu May 21 17:35:30 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="004490.html">Miserable Mono and the Paged Bonobo
+</A></li>
+        <LI>Next message: <A HREF="004488.html">Miserable Mono and the Paged Bonobo
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4486">[ date ]</a>
+              <a href="thread.html#4486">[ thread ]</a>
+              <a href="subject.html#4486">[ subject ]</a>
+              <a href="author.html#4486">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Steve,
+
+Wow, good questions. My thoughts:
+
+1. Having to modify someone else's code directly is A Bad Thing.
+2. Information hiding is only cool if hiding something makes life  
+easier for application developers.
+
+So, I totally agree that your knees should tremble at the thought of  
+having to stick your own code inside of files we ship with Infusion.  
+That's just terrible. Similarly, one of our primary goals with  
+Infusion has been to try to make the framework and components as  
+permeable as possible, without risking naming conflicts. In other  
+words, we really try to not hide useful stuff away.
+
+Unfortunately, there's nothing in JavaScript that will allow you to  
+crack open a closure's scope and access private variables. That's  
+probably a good thing. If it hasn't been exposed publicly, it's just  
+not there for you. So, I think you've found a bug. expandColumnDefs  
+contains code you find useful and want to reuse: it should be publicly  
+available.
+
+I can certainly file a bug about this specific issue for you. The  
+larger point is one for us all to remember as we're developing  
+components. If your code is even vaguely useful, share it with your  
+users by making it publicly available!
+
+Colin
+
+On 21-May-09, at 12:01 PM, Steven Githens wrote:
+
+&gt;<i> Hi Fluid,
+</I>&gt;<i>
+</I>&gt;<i> I've ran into this particular issue I'm about to describe a few  
+</I>&gt;<i> times now, and not being a real javascript programmer yet, I'm  
+</I>&gt;<i> wondering if someone can fill me in on a way to do this.
+</I>&gt;<i>
+</I>&gt;<i> The most recent time this has occurred has been just now while I was  
+</I>&gt;<i> working on the Pager.
+</I>&gt;<i>
+</I>&gt;<i> So, take for example the Pager, defined in Pager.js and using what  
+</I>&gt;<i> seems to be the standard fluid-crockfordlike way of defining things.
+</I>&gt;<i>
+</I>&gt;<i> (fluid ($, fluid) {
+</I>&gt;<i>
+</I>&gt;<i> function expandColumnDefs(filteredRow, opts) { ... };
+</I>&gt;<i>
+</I>&gt;<i> // other privately closured things
+</I>&gt;<i>
+</I>&gt;<i> fluid.pager.selfRender = function (overallThat, inOptions) {
+</I>&gt;<i>   // code
+</I>&gt;<i>   expandColumnDefs(row, opts);
+</I>&gt;<i>   // code
+</I>&gt;<i> };
+</I>&gt;<i>
+</I>&gt;<i> // other public fluid attached things
+</I>&gt;<i>
+</I>&gt;<i> })(jQuery, fluid_1_1);
+</I>&gt;<i>
+</I>&gt;<i> At this point I'm filling the persona of the application programmer,  
+</I>&gt;<i> (which is really what I am at this point),  consuming fluid widgets  
+</I>&gt;<i> and regurgitating them into my application for our hungry users.
+</I>&gt;<i>
+</I>&gt;<i> Now, I've ran into a situation where I want to fiddle around with a  
+</I>&gt;<i> different selfRender function for my pager.  Sure I can write a  
+</I>&gt;<i> render function no problem, but I want to write a first class  
+</I>&gt;<i> selfRender function that actually takes advantage of the pager,  
+</I>&gt;<i> model, and all it's functionality.
+</I>&gt;<i>
+</I>&gt;<i> So... how do I resuse all those private closured functions which are  
+</I>&gt;<i> necessary to really extend the pager?  Information hiding is cool  
+</I>&gt;<i> and trendy, but as the programmer I'm used to being able to get  
+</I>&gt;<i> access to it if I really want to and need to.  If you really need  
+</I>&gt;<i> something in Java that is private you can just use reflection[1] or  
+</I>&gt;<i> a real programming language like JRuby or Jython.  If you *really*  
+</I>&gt;<i> need something that is meant to be hidden in Python you can always  
+</I>&gt;<i> get it, even though you'll have to go through the objects internal  
+</I>&gt;<i> dictionary and look for the underscore(s)+unique integer that  
+</I>&gt;<i> obfuscates the entry.  But in reality, if you're actually extending  
+</I>&gt;<i> these things you can get to them no sweat.
+</I>&gt;<i>
+</I>&gt;<i> I haven't figured out how to do that yet with this object pattern.   
+</I>&gt;<i> I was thinking that maybe there would be part of the javascript  
+</I>&gt;<i> language, like a special builtin variable that would allow me to get  
+</I>&gt;<i> access to the closure so I could reuse those methods and data.
+</I>&gt;<i>
+</I>&gt;<i> It's problematic because if you are an end user using InfusionAll.js  
+</I>&gt;<i> you have to reconfigure you're whole tool chain to now include  
+</I>&gt;<i> individual files, or maybe you can just include Pager.js on top of  
+</I>&gt;<i> InfusionAll.js and it nicely just redefine the pager functions ( I  
+</I>&gt;<i> haven't tried that yet ).   But either way, it seems the only way to  
+</I>&gt;<i> extend the functionality of the Pager ( or any component ), is to  
+</I>&gt;<i> actually put your extensions in the same source file from the  
+</I>&gt;<i> framework.  My knees are kind of trembling at this idea.
+</I>&gt;<i>
+</I>&gt;<i> But hopefully I'm wrong and there is someway to access that stuff.   
+</I>&gt;<i> It's not just the pager, I've had this issue when I was using some  
+</I>&gt;<i> of the other components and framework parts.  I'm sure an immediate  
+</I>&gt;<i> response from a lot of people to this is... &quot;You shouldn't do it  
+</I>&gt;<i> that way!!&quot;, but it's still scary that the only way to extend  
+</I>&gt;<i> something, or prototype new functionality, or monkey patch anything  
+</I>&gt;<i> is to replace and edit the actual entire source file from the  
+</I>&gt;<i> framework.
+</I>&gt;<i>
+</I>&gt;<i>          - - -
+</I>&gt;<i>
+</I>&gt;<i> Other than that I'm having a lot of fun.  Adding a lot of Fluid  
+</I>&gt;<i> stuff to Asnn2, putting in my second Fluid pager on it right now.    
+</I>&gt;<i> Fluid.transform(obj,idx) is freaking awesome.
+</I>&gt;<i>
+</I>&gt;<i> Megacheers,
+</I>&gt;<i> Steve
+</I>&gt;<i>
+</I>&gt;<i> [1] Unless you set that JVM property or whatever that disables  
+</I>&gt;<i> private reflection
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="004490.html">Miserable Mono and the Paged Bonobo
+</A></li>
+	<LI>Next message: <A HREF="004488.html">Miserable Mono and the Paged Bonobo
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#4486">[ date ]</a>
+              <a href="thread.html#4486">[ thread ]</a>
+              <a href="subject.html#4486">[ subject ]</a>
+              <a href="author.html#4486">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

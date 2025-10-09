@@ -1,0 +1,132 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Feedback requested: improving Infusion's NPM package for end users in the short term
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Feedback%20requested%3A%20improving%20Infusion%27s%20NPM%20package%20for%20end%0A%20users%20in%20the%20short%20term&In-Reply-To=%3CCAG0oyYKA%3DdGZSBPF8xTLeC7c%3DCB%3DK3MzxepMg7-dJ7WKs8i8sg%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010065.html">
+   <LINK REL="Next"  HREF="010072.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Feedback requested: improving Infusion's NPM package for end users in the short term</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Feedback%20requested%3A%20improving%20Infusion%27s%20NPM%20package%20for%20end%0A%20users%20in%20the%20short%20term&In-Reply-To=%3CCAG0oyYKA%3DdGZSBPF8xTLeC7c%3DCB%3DK3MzxepMg7-dJ7WKs8i8sg%40mail.gmail.com%3E"
+       TITLE="Feedback requested: improving Infusion's NPM package for end users in the short term">obara.justin at gmail.com
+       </A><BR>
+    <I>Thu Aug 18 20:15:57 UTC 2016</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010065.html">Feedback requested: improving Infusion's NPM package  for end users in the short term
+</A></li>
+        <LI>Next message: <A HREF="010072.html">Feedback requested: improving Infusion's NPM package for end users in the short term
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10066">[ date ]</a>
+              <a href="thread.html#10066">[ thread ]</a>
+              <a href="subject.html#10066">[ subject ]</a>
+              <a href="author.html#10066">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>To add to Alan&#8217;s points, I&#8217;m linking in FLUID-5579 which was an issue filed
+a couple years ago covering a similar concern.
+
+<A HREF="https://issues.fluidproject.org/browse/FLUID-5579">https://issues.fluidproject.org/browse/FLUID-5579</A>
+
+Thanks
+Justin
+
+
+On August 18, 2016 at 10:54:12 AM, Harnum, Alan (<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">aharnum at ocadu.ca</A>) wrote:
+
+The essential issue is that as currently stands Infusion's build process
+and publication to NPM makes it less than friendly for use in automating
+build processes for front-end (in-browser) use.
+
+- PR comment that started this thread of conversation:
+<A HREF="https://github.com/fluid-project/myl3/pull/1#discussion_r75114980">https://github.com/fluid-project/myl3/pull/1#discussion_r75114980</A>
+- Relevant IRC chat start:
+<A HREF="https://botbot.me/freenode/fluid-work/2016-08-17/?msg=71467811&amp;page=1">https://botbot.me/freenode/fluid-work/2016-08-17/?msg=71467811&amp;page=1</A>
+
+The long-term remedy for this may be making Infusion work well with the
+current generation of front-end build tools like Browserify or web pack,
+but in the more immediate term, it was proposed to estimate the effort to
+produce a distribution structure like the following gist as part of the
+published NPM package:
+<A HREF="https://gist.github.com/waharnum/4d1f3845ce6b8dc7ed6d4c9dcd23f69e.">https://gist.github.com/waharnum/4d1f3845ce6b8dc7ed6d4c9dcd23f69e.</A>
+
+Many NPM libraries that can be used in-browser include a `/dist` directory
+or similar that contains a selection of suitable (concatenated / minified /
+etc) front-end artifacts. The proposed structure above tries to more easily
+accommodate two basic use cases:
+
+   - applications with in-browser Infusion as a dependency that only wish
+   to use the framework pieces (both with and without the jQuery dependency)
+   - applications with in-browser Infusion as a dependency that wish to
+   additionally use various interface components that include JS along with
+   HTML, images and CSS assets
+
+Per previous discussion in March (
+<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/2016-March/009894.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/2016-March/009894.html</A>), my
+various browser-based (non-node) projects with Infusion + 3rd party
+libraries as dependencies uses NPM + grunt only to manage the &quot;install&quot;
+process; Infusion itself is, for the reasons stated in the PR comment
+above, resistant to this approach, and continues to be checked in directly
+as a dependency. We'd like to address this, and it seems better to spend a
+little time doing so at the root of the issue than for me to do so via
+grunt in each of my projects.
+
+Comments are invited about the approach/goal described above &#8211; there is
+some discussion about trying to accomplish this for the Infusion 2.0
+release. Justin O &amp; I discussed &amp; think it might be possible to achieve it
+relatively quickly using existing build tools.
+
+*ALAN HARNUM*
+SENIOR INCLUSIVE DEVELOPER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+*E *<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">aharnum at ocadu.ca</A> &lt;//<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">aharnum at ocadu.ca</A>&gt;
+
+*OCAD UNIVERSITY*
+100 McCaul Street, Toronto, Canada, M5T 1W1
+www.ocadu.ca &lt;<A HREF="http://ocadu.ca/">http://ocadu.ca/</A>&gt;
+_______________________________________________________
+fluid-work mailing list - <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>
+To unsubscribe, change settings or access archives,
+see <A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160818/1cd84d1a/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20160818/1cd84d1a/attachment.html</A>&gt;
+</PRE>
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010065.html">Feedback requested: improving Infusion's NPM package  for end users in the short term
+</A></li>
+	<LI>Next message: <A HREF="010072.html">Feedback requested: improving Infusion's NPM package for end users in the short term
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10066">[ date ]</a>
+              <a href="thread.html#10066">[ thread ]</a>
+              <a href="subject.html#10066">[ subject ]</a>
+              <a href="author.html#10066">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

@@ -1,0 +1,166 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> UI Options and Transformation - possibly easier route
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20UI%20Options%20and%20Transformation%20-%20possibly%20easier%20route&In-Reply-To=%3CF2C77FB59A1A4840A01EF5F59B1826E20A3CB8FC95%40ocadmail.ocad.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   
+   <LINK REL="Next"  HREF="007905.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>UI Options and Transformation - possibly easier route</H1>
+    <B>Li, Cindy</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20UI%20Options%20and%20Transformation%20-%20possibly%20easier%20route&In-Reply-To=%3CF2C77FB59A1A4840A01EF5F59B1826E20A3CB8FC95%40ocadmail.ocad.ca%3E"
+       TITLE="UI Options and Transformation - possibly easier route">cli at ocad.ca
+       </A><BR>
+    <I>Mon May  2 13:15:20 UTC 2011</I>
+    <P><UL>
+        
+        <LI>Next message: <A HREF="007905.html">UI Options and Transformation - possibly easier route
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7904">[ date ]</a>
+              <a href="thread.html#7904">[ thread ]</a>
+              <a href="subject.html#7904">[ subject ]</a>
+              <a href="author.html#7904">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Yes, reorganizing UIEnhancer in the IoC way is very well in my plan for this week. I will get there once I get the tests for text slider and UIOption back to work, hopefully later today or tomorrow. The tests still need to be re-visited later on for properly testing the re-constructed sub-components and also the integration tests.
+
+Is the idea of &quot;progressiveChecker&quot; already in the framework? Can I go ahead with the idea of &quot;UIOptionsDecoder&quot; when I get there? Let me know if framework changes are required in front or a modified (or new) version of implementing this &quot;model transformation&quot; surfaces. :)
+
+Cindy
+________________________________________
+From: Antranig Basman [<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">antranig.basman at colorado.edu</A>]
+Sent: 30 April 2011 16:52
+To: Clayton H Lewis; Li, Cindy; Fluid Work
+Subject: UI Options and Transformation - possibly easier route
+
+Thinking about this overnight, I thought we might be able to take a slightly easier route at least for this
+particular case, and also one more similar to the one we currently take with the Uploader. Unfortunately, a
+common point between all strategies is reorganising the UIEnhancer so that it is IoC-driven, which is the
+&quot;other end&quot; of the task to the one I talked most about with Clayton yesterday, which was the &quot;model
+transformation&quot; end.
+
+The idea is to use what is currently called the &quot;progressiveChecker&quot; (which I think in the light of this new
+use case we should give a more generalised name, such as &quot;conditionalTypeFount&quot; :P) to produce an IoC &quot;type
+tag&quot; that will guide the instantiation of the TableOfContents subcomponent of the UIEnhancer.
+
+A good step i) would be to put an extra container component in between UIOptions preview and UIEnhancer,
+perhaps called &quot;UIOptionsDecoder&quot;. We would then ii) say something like
+
+fluid.defaults(&quot;fluid.uiOptions.decoder&quot;, {
+     components: {
+         checker: {
+             type: &quot;fluid.progressiveChecker&quot;,
+             options: {
+                 checks: [{
+                 feature: &quot;{uiOptions}.model.toc&quot;,
+                 contextName: &quot;fluid.uiOptions.tags.tableOfContents&quot;
+                 }
+                 ]
+              },
+          enhancer: {
+              type: &quot;fluid.uiEnhancer&quot;,
+              options: ..... other options here ....
+          }
+     }
+
+Then demands blocks would be issued against the enhancer, as follows:
+
+fluid.demands(&quot;fluid.tableOfContents&quot;, &quot;fluid.uiEnhancer&quot;, {
+     funcName: &quot;fluid.emptySubcomponent&quot;,
+     options: []
+     });
+This one &quot;resolves away&quot; the ToC component (which we would have to put in defaults under this solution) if
+the tag is not found
+
+fluid.demands(&quot;fluid.tableOfContents&quot;, [&quot;fluid.uiEnhancer&quot;, &quot;fluid.uiOptions.tags.tableOfContents&quot;], {
+     options: [ .... whatever options required here ....]
+     });
+If the tag is there, this demands block matches better than the previous one and would enable the ToC
+subcomponent.
+
+This would cut down on the complexity of modelTransformation a lot, although it is something we would
+probably have to have an answer for in time - this system could deal with sequences of boolean conditionals
+(using the &quot;optimality theory model&quot; :P) as it stands, and perhaps could be extended with a calculus of
+better &quot;type founts&quot; to deal with some other cases. In time we would probably unify the calculus in &quot;type
+founts&quot; with whatever we have in model transformation so they could use the same primitives - and extend the
+progressiveChecker etc. so it could spit out components with genuine amounts of configuration rather than
+just a single type tag as it does now.
+
+
+
+
+
+On 30/04/2011 00:43, Antranig Basman wrote:
+&gt;<i> Clayton is presenting on the Fluid IoC system and its capacity to enable dynamic adaptation to users'
+</I>&gt;<i> preferences next week in Vancouver at CHI - <A HREF="http://chi2011.org/">http://chi2011.org/</A> - so we had a session this evening looking
+</I>&gt;<i> at the UI Options code which is the place in our codebase where these ideas are closest to being embodied.
+</I>&gt;<i>
+</I>&gt;<i> We were looking to provide a use of Colin's early-stage &quot;ModelTransformation&quot; system which was put into
+</I>&gt;<i> sneak peek for 1.3 for the use case of transforming back-version Uploader options, applied to the case of
+</I>&gt;<i> automatically generating configuration suitable for driving the UIEnhancer, given the UI-driven model which
+</I>&gt;<i> is bound to the user's selection controls in UIOptions. Right now this pathway is hard-wired - we don't need
+</I>&gt;<i> to demonstrate anything particularly ambitious for the talk, but it looked like a relevant use-case for
+</I>&gt;<i> showing the whole process end to end was for transforming between the boolean field &quot;toc&quot; controlling the
+</I>&gt;<i> visibility of the Table of Contents generated for the page, and some IoC configuration for actually driving
+</I>&gt;<i> this in UIEnhancer.
+</I>&gt;<i>
+</I>&gt;<i> The plan was to substitute this at around line 537 of current UIOptions.js, where configuration for the
+</I>&gt;<i> UIEnhancer is generated - this would be written as an IoC &quot;deferredCall&quot; expander driving an instance of
+</I>&gt;<i> fluid.model.transformWithRules transformer from ModelTransformation, taking {uiOptions}.model as input and
+</I>&gt;<i> generating &quot;some suitable configuration&quot; - preferably in the form of a full subcomponent definition for the
+</I>&gt;<i> fluid.tableOfContents widget attached to the enhancer. Clayton would have to write a new &quot;condition
+</I>&gt;<i> expander&quot; rule (analogous with the renderer's condition expander) to plug into the transformer to make this
+</I>&gt;<i> transformation work. The ModelTransformation code is very provisional still, as is this slightly clunky
+</I>&gt;<i> workflow for IoC, but it would demonstrate the basic principles in action.
+</I>&gt;<i>
+</I>&gt;<i> When we got to the UIEnhancer code, we discovered that the TableOfContents subcomponent of the enhancer is
+</I>&gt;<i> actually not right now IoC-driven at all but still uses the original implementation of a steam-driven manual
+</I>&gt;<i> subcomponent whose instantiation is controlled by JS logic. So, I guessed that this might well be the very
+</I>&gt;<i> work which Cindy was thinking of doing this week in any case, so I wanted to get you two in touch so that
+</I>&gt;<i> the work of one could benefit the work of the other, and vice versa :)
+</I>&gt;<i>
+</I>&gt;<i> I think it would be great if the hard dependence between UIEnhancer and TableOfContents could be cut, and at
+</I>&gt;<i> the same time demonstrate the the principles of configuration-driven transformation in operation. This
+</I>&gt;<i> workflow is also crucial to the GPII work that we are taking on and will be demonstrating at Washington in
+</I>&gt;<i> July.
+</I>&gt;<i>
+</I>&gt;<i> I myself am also away presenting on IoC (!) this week in Portland at JSConf - <A HREF="http://2011.jsconf.us/">http://2011.jsconf.us/</A> - but
+</I>&gt;<i> will be in touch by mail and probably sometimes in messaging to help out, but I thought I would set out the
+</I>&gt;<i> plan and get you guys in touch to get the ball rolling. If it is too ambitious to get UIEnhancer refactored
+</I>&gt;<i> by the end of the week, Clayton will probably try to put together a standalone demonstration of &quot;some
+</I>&gt;<i> component&quot; containing the TOC widget whose configuration is derived by transformation.
+</I>
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	
+	<LI>Next message: <A HREF="007905.html">UI Options and Transformation - possibly easier route
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7904">[ date ]</a>
+              <a href="thread.html#7904">[ thread ]</a>
+              <a href="subject.html#7904">[ subject ]</a>
+              <a href="author.html#7904">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

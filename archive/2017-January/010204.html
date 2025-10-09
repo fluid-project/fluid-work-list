@@ -1,0 +1,105 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Warning against sourcing Infusion from git-based package references
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Warning%20against%20sourcing%20Infusion%20from%20git-based%20package%20references&In-Reply-To=%3C8b356779-f60f-0675-e4d6-3d91cb88ec86%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010252.html">
+   <LINK REL="Next"  HREF="010206.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Warning against sourcing Infusion from git-based package references</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Warning%20against%20sourcing%20Infusion%20from%20git-based%20package%20references&In-Reply-To=%3C8b356779-f60f-0675-e4d6-3d91cb88ec86%40colorado.edu%3E"
+       TITLE="Warning against sourcing Infusion from git-based package references">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Thu Jan  5 20:00:33 UTC 2017</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010252.html">Infusion dev numbering proposal
+</A></li>
+        <LI>Next message: <A HREF="010206.html">Warning against sourcing Infusion from git-based package references
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10204">[ date ]</a>
+              <a href="thread.html#10204">[ thread ]</a>
+              <a href="subject.html#10204">[ subject ]</a>
+              <a href="author.html#10204">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Just before Christmas, Tony Adtkins and I ran into a very unfortunate cache corruption issue which seems to 
+affect both yarn and npm, in the case where you are working with multiple versions of Infusion (or indeed, 
+one imagines, any project) throughout a tree which at some sites is sourced via npm module references and at 
+other sites is sourced via git URLs. It appears that our habit of storing the version number of a real 
+released package within the package.json held within git (at any time) raises the possibility of the package 
+manager's cache of the package contents becoming corrupt - including in a way not related directly to the 
+version or package which is conflicting. This is written up at <A HREF="https://issues.gpii.net/browse/GPII-2179">https://issues.gpii.net/browse/GPII-2179</A> and 
+some commentary is on a pull request for infusion-docs where the issue was first encountered:
+<A HREF="https://github.com/fluid-project/infusion-docs/pull/103#discussion_r92831132">https://github.com/fluid-project/infusion-docs/pull/103#discussion_r92831132</A>
+
+What we observed was that npm was capable of installing a version of Infusion *whose contents mismatched its 
+package version* - in fact, were those of an unrelated and old version of Infusion which had been referenced 
+via a git URL, a broken version which suffered from the problem described at 
+<A HREF="https://github.com/fluid-project/infusion/pull/577#issuecomment-255065212">https://github.com/fluid-project/infusion/pull/577#issuecomment-255065212</A> - this was referenced by some 
+nested project, and the contents of this Infusion ended up displacing those in npm's cache when it resolved 
+the top-level Infusion reference which was to a more recent, fixed version. In this case therefore 
+Infusion's &quot;self-deduping&quot; algorithm was useless since the contents of the highest resolvable Infusion in 
+the installed module tree were corrupt. Adtkins has confirmed that yarn is capable of generating this 
+problem as well.
+
+The take-home, executive summary is - do not reference Infusion via git repository references in 
+package.json. If there is an urgent fix that you need, please ask a core team member to roll you a dev 
+release which can be referenced via the npm registry - this is very quick and easy for them to do via the 
+fluid-publish module.
+
+Cheers,
+
+Antranig
+</PRE>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010252.html">Infusion dev numbering proposal
+</A></li>
+	<LI>Next message: <A HREF="010206.html">Warning against sourcing Infusion from git-based package references
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10204">[ date ]</a>
+              <a href="thread.html#10204">[ thread ]</a>
+              <a href="subject.html#10204">[ subject ]</a>
+              <a href="author.html#10204">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

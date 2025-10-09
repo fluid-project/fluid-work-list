@@ -1,0 +1,104 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Kettle: current browser environment doesn't send HTTP body
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Kettle%3A%20current%20browser%20environment%20doesn%27t%20send%20HTTP%20body&In-Reply-To=%3C4B212BF3.7010900%40asteasolutions.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005927.html">
+   <LINK REL="Next"  HREF="005910.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Kettle: current browser environment doesn't send HTTP body</H1>
+    <B>Svetoslav Nedkov</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Kettle%3A%20current%20browser%20environment%20doesn%27t%20send%20HTTP%20body&In-Reply-To=%3C4B212BF3.7010900%40asteasolutions.com%3E"
+       TITLE="Kettle: current browser environment doesn't send HTTP body">snedkov at asteasolutions.com
+       </A><BR>
+    <I>Thu Dec 10 17:12:19 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005927.html">[Decapod] Delete image, what should be selected after deletion?
+</A></li>
+        <LI>Next message: <A HREF="005910.html">builder bugs
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5908">[ date ]</a>
+              <a href="thread.html#5908">[ thread ]</a>
+              <a href="subject.html#5908">[ subject ]</a>
+              <a href="author.html#5908">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>
+Dear Kettle users,
+
+The last couple of days I investigated a problem consisting of payload 
+data not being sent when doing an ajax request through jQuery.
+Finally I came to  the reason for this as can be seen in this posting:
+
+<A HREF="http://old.nabble.com/env.js%27s-XMLHttpRequest-won%27t-add-message-content-to-outgoing-HTTP--POST--fix-included--td21679482s27240.html">http://old.nabble.com/env.js%27s-XMLHttpRequest-won%27t-add-message-content-to-outgoing-HTTP--POST--fix-included--td21679482s27240.html</A>
+
+The problem is that ajax calls through jQuery use the XMLHttpRequest 
+object which exists for all modern browser but is supplied by a third 
+party javascript for Rhino. This javascript called env.js in the version 
+we are using doesn't send any payload through the connection - it writes 
+out the HTTP headers and then jumps to read the response. The intention 
+behind such an implementation could be that XMLHttpRequest is supposed 
+to handle only GET requests, which don't have payload.
+
+I'm supplying a patch that fixes this problem and works for the example 
+I am running:
+
+<A HREF="http://issues.fluidproject.org/browse/ENGAGE-213">http://issues.fluidproject.org/browse/ENGAGE-213</A>
+
+We could also consider switching to a more recent version of env.js, but 
+as Antranig pointer there are too many files that need to be integrated 
+in Kettle to do so.
+There is also a single file especially for Rhino called env.rhino.js, 
+but when Rhino tries to compile it there is an exception stating that 
+the method bytecode is more than 64K long. There is a possibility to 
+turn compiling off and switching to interpretation mode, but I faced 
+some problems with undefined variables there. So further investigation 
+is needed if we decide to go this way. I have a guess that env.rhino.js 
+will be interpreted correctly if using the Rhino distribution included 
+in the env.js package, but we are using a later version and I'm sure 
+that this is for some reason.
+
+I'd like to hear your opinion on this one - should we keep our old 
+version of env.js or try to use the latest.
+
+
+Regards,
+
+Svetoslav
+
+
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005927.html">[Decapod] Delete image, what should be selected after deletion?
+</A></li>
+	<LI>Next message: <A HREF="005910.html">builder bugs
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5908">[ date ]</a>
+              <a href="thread.html#5908">[ thread ]</a>
+              <a href="subject.html#5908">[ subject ]</a>
+              <a href="author.html#5908">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

@@ -1,0 +1,111 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> What role and interaction for Code/Plain in demo portal?
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20What%20role%20and%20interaction%20for%20Code/Plain%20in%20demo%20portal%3F&In-Reply-To=%3C4FFD2378-A873-4172-8FDF-2319162E1A7D%40zufelt.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007194.html">
+   <LINK REL="Next"  HREF="007198.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>What role and interaction for Code/Plain in demo portal?</H1>
+    <B>E.J. Zufelt</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20What%20role%20and%20interaction%20for%20Code/Plain%20in%20demo%20portal%3F&In-Reply-To=%3C4FFD2378-A873-4172-8FDF-2319162E1A7D%40zufelt.ca%3E"
+       TITLE="What role and interaction for Code/Plain in demo portal?">everett at zufelt.ca
+       </A><BR>
+    <I>Fri Oct 22 19:47:40 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007194.html">What role and interaction for Code/Plain in demo portal?
+</A></li>
+        <LI>Next message: <A HREF="007198.html">What role and interaction for Code/Plain in demo portal?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7196">[ date ]</a>
+              <a href="thread.html#7196">[ thread ]</a>
+              <a href="subject.html#7196">[ subject ]</a>
+              <a href="author.html#7196">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>I would add to this that if there is a good reason for two views that there needs to be a good reason for using a non-native xhtml control.  That is to say that radio / checkbox is preferable to tabs / toggle button.  This way the semantics of xhtml can be used without the need to rely on ARIA.  That being said, if the application is already ARIA dependent then this is less of an issue.
+
+
+Everett Zufelt
+Accessibility Consultant &amp; Web Developer
+
+Web
+<A HREF="http://zufelt.ca">http://zufelt.ca</A>
+Phone (toll free U.S. &amp; Canada)
+1-877-ZUFELT-8 (1-877-983-3588)
+
+Follow me on Twitter
+<A HREF="http://twitter.com/ezufelt">http://twitter.com/ezufelt</A>
+View my LinkedIn Profile
+<A HREF="http://www.linkedin.com/in/ezufelt">http://www.linkedin.com/in/ezufelt</A>
+
+
+
+On 2010-10-22, at 3:34 PM, Joseph Scheuhammer wrote:
+
+&gt;<i> On 21/10/10 2:50 PM, Cheetham, Anastasia wrote:
+</I>&gt;&gt;<i> I'm trying to figure out what would be the proper ARIA role and keyboard interaction for these two options. Are they radio buttons? A toggle button? (Does ARIA even have a specific role for toggle buttons?) Are they tabs (within a tab)? just plain links that activate something?
+</I>&gt;<i> 
+</I>&gt;<i> *If* they are toggle buttons, there should be only one button.  The marked case here is &quot;coloured syntax&quot;, so the label on the button is along the lines of &quot;Coloured Syntax&quot;.  When pushed, the code is displayed with colour; when popped, without.  Also, it's important that the button really appear pushed in when toggled on.  Compare with a &quot;bold&quot; tool bar button in a word processor.
+</I>&gt;<i> 
+</I>&gt;<i> In terms of ARIA, there is no toggle button role.   Toggle buttons are achieved using the combination of a &quot;button&quot; role plus an &quot;aria-pressed&quot; state.  When aria-pressed is &quot;true&quot;, the button is pushed, or toggled on.  When aria-pressed is &quot;false&quot;, it's popped up.
+</I>&gt;<i> 
+</I>&gt;<i> Much the same effect is accomplished using a check box labelled &quot;Coloured Syntax&quot;.  Here, either use an &lt;input type=&quot;checkbox&quot;&gt;, or roll your own with a an ARIA &quot;checkbox&quot; role plus &quot;aria-checked&quot; attribute.
+</I>&gt;<i> 
+</I>&gt;<i> *If* they are radio buttons, then there are two of them within a radio group.  The group label should be along the lines of &quot;Coloured Syntax&quot;, with one radio button labelled &quot;on&quot;, and the other &quot;off&quot;.  Either use two &lt;input type=&quot;radio&quot;&gt; with the same &quot;name&quot; attribute, or an ARIA &quot;radio&quot;  role plus aria-checked, and a containing element with a &quot;radiogroup&quot; role.
+</I>&gt;<i> 
+</I>&gt;<i> *If* they are tabs, then the entire area should be rendered as a standard tabbed pane, much like the enclosing html/css/js tabbed panel.  And, yes, tabs within tabs is used in some circumstances.  There are ARIA roles, states, and properties for tabs, tablists, tabpanels, and so on, but that's beyond the scope of this email.  That is, I'll address that if you do go with a tabbed pane UI.
+</I>&gt;<i> 
+</I>&gt;<i> *But*, I'd rewind and start from the beginning:  what is this UI for?  Why are there two views, one &quot;plain text&quot; and another &quot;code view&quot; (coloured syntax)?  Put another way:  why isn't a single coloured view of the code sufficient?  The colours provide information much like a code editor, and, if the reader is colour blind, the spatial formatting is clean enough to make out what's going on.  Note that I'm not saying that there isn't a good reason for the two views.  It's just that it's not obvious to me.
+</I>&gt;<i> 
+</I>&gt;<i> Also, if it's decided that a single view suffices, then it might be that how it's presented (colour vs. black-and-white) is handled as a presentation option, as James is suggesting.
+</I>&gt;<i> 
+</I>&gt;<i> -- 
+</I>&gt;<i> ;;;;joseph
+</I>&gt;<i> 
+</I>&gt;<i> 'Clown control to Mao Tse Tung.'
+</I>&gt;<i> - D. Bowie (misheard lyric) -
+</I>&gt;<i> 
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20101022/6e45a680/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20101022/6e45a680/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007194.html">What role and interaction for Code/Plain in demo portal?
+</A></li>
+	<LI>Next message: <A HREF="007198.html">What role and interaction for Code/Plain in demo portal?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7196">[ date ]</a>
+              <a href="thread.html#7196">[ thread ]</a>
+              <a href="subject.html#7196">[ subject ]</a>
+              <a href="author.html#7196">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

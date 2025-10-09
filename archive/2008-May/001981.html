@@ -1,0 +1,171 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> templating without a templating framework
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20templating%20without%20a%20templating%20framework&In-Reply-To=%3C483D75C3.AE33D156%40caret.cam.ac.uk%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="001949.html">
+   <LINK REL="Next"  HREF="001980.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>templating without a templating framework</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20templating%20without%20a%20templating%20framework&In-Reply-To=%3C483D75C3.AE33D156%40caret.cam.ac.uk%3E"
+       TITLE="templating without a templating framework">antranig at caret.cam.ac.uk
+       </A><BR>
+    <I>Wed May 28 15:09:55 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="001949.html">templating without a templating framework
+</A></li>
+        <LI>Next message: <A HREF="001980.html">templating without a templating framework
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#1981">[ date ]</a>
+              <a href="thread.html#1981">[ thread ]</a>
+              <a href="subject.html#1981">[ subject ]</a>
+              <a href="author.html#1981">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>I think this is one of a large class of issues that we should
+avoid being prescriptive on.
+
+Personally I think in many cases there can be a lot said *against*
+requiring anything &quot;reusable&quot; to be dumped in a common place, 
+since this again raises all the old workflow issues about who
+controls this common place and how jurisdiction and changes
+are coordinated. 
+
+We need to plan to be flexible both for &quot;one-man-shops&quot; where
+a single mind is in control of all markup and the client, and
+larger environments where &quot;many hands are trying to make light
+work&quot;.
+
+Personally I think &quot;cloneable HTML in or near its destination&quot;
+is a perfectly good model and I use it all the time :P
+
+The workflow I imagine is that template rendering is essentially
+&quot;earlier&quot; than all other substantial DOM operations, and has
+the action of overwriting the &quot;cloneable row&quot; in the table - 
+after this point it will no longer cause a hazard to shipping.
+
+The return value from the &quot;template&quot; operation is a &quot;compiled
+template&quot; which can be used for further cloning/rendering,
+without requiring to make any further reference to the DOM.
+
+This the &quot;rendering&quot; process can be seen as a multi-step one,
+where at each step further &quot;fidelity&quot; is incrementally added
+to the DOM/markup - the initial &quot;template&quot; is valid for
+presentation, but may not be valid for live behaviours.
+
+
+
+Here is some further reasoning, with both pros and cons for
+&quot;placeholder rows:&quot;
+Con (against placeholders):
+  Keeps the DOM semantics clear, and avoids mixing infrastructural
+with presentation material.
+  Increases abstraction, and allows delivery of &quot;meta-components&quot;
+which are ready to be repurposed more flexibly.
+
+Pro (for placeholders):
+  Fights DOM fascism, in that it provides a clear indication
+of the DOM location where new rows are intended to be added.
+  Minimises file count, and increases comprehensibility and
+previewability of markup by increasing locality of reference
+for developers.
+
+
+I think the reasons on both sides are strong enough that we
+need to be able to facilitate both ways of working and 
+consider them &quot;first class&quot;. A lot depends on the &quot;social&quot;
+nature and purpose of the development in progress.
+
+Just to make this discussion even more complex, note that
+my workflow above separates the issue of &quot;placeholders&quot;
+from the issue of &quot;templates within target container&quot; by
+showing that the latter needn't imply the former.
+
+Cheers,
+A.
+
+
+
+Eli Cochran wrote:
+&gt;<i> 
+</I>&gt;<i> There are a few reasons that I was thinking of putting the HTML that
+</I>&gt;<i> you want to clone somewhere else and wrapped it's own, common, wrapper.
+</I>&gt;<i> 
+</I>&gt;<i> First the common wrapper...
+</I>&gt;<i> 
+</I>&gt;<i> I thought that it would be tidy if all Fluid components stuffed their
+</I>&gt;<i> templates in the same place.
+</I>&gt;<i> As well as being tidy, we would use a common CSS declaration to hide
+</I>&gt;<i> the templating code (and show the templating code when designing.)
+</I>&gt;<i> 
+</I>&gt;<i> The reason that I don't want to put the clone-able row inside the
+</I>&gt;<i> table is because it makes the code that parses the table more complex,
+</I>&gt;<i> as each parse needs to account for the placeholder row.
+</I>&gt;<i> 
+</I>&gt;<i> So for example to get the count of rows, instead of just being able to
+</I>&gt;<i> say:
+</I>&gt;<i> 
+</I>&gt;<i>         jQuery('tr',container).length
+</I>&gt;<i> 
+</I>&gt;<i> I have to say something like:
+</I>&gt;<i> 
+</I>&gt;<i>         jQuery('tr:not(&quot;.placeholder&quot;)',container).length
+</I>&gt;<i> 
+</I>&gt;<i> Not a lot of code, it's just that each time I reference my DOM I have
+</I>&gt;<i> to remember that I have this extra stuff inside my structure.
+</I>&gt;<i> 
+</I>&gt;<i> - Eli
+</I>&gt;<i> 
+</I>&gt;<i> On May 22, 2008, at 6:24 PM, Colin Clark wrote:
+</I>&gt;<i> 
+</I>&gt;<i> &gt;&gt; I think I'm sold on putting the  in the HTML. Should we wrap all
+</I>&gt;<i> &gt;&gt; our client-side templates in some agreed upon class name?
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; Hmm. Good question. What do you think the benefit of giving them a
+</I>&gt;<i> &gt; particular class name is? Why wrap them up in a separate element? Is
+</I>&gt;<i> &gt; it a documentation benefit? Or an easy way to hide them all on
+</I>&gt;<i> &gt; startup? Something else?
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; At first glance, it seems to me that the best place for this chunk
+</I>&gt;<i> &gt; of markup is in context of the table it is a part of. Were you
+</I>&gt;<i> &gt; thinking it would be in a separate section of the DOM? A shared
+</I>&gt;<i> &gt; class name might be helpful for documentation and styling purposes,
+</I>&gt;<i> &gt; though. I may be missing something here, so I'd love to hear more
+</I>&gt;<i> &gt; feedback.
+</I>&gt;<i>
+</I>
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="001949.html">templating without a templating framework
+</A></li>
+	<LI>Next message: <A HREF="001980.html">templating without a templating framework
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#1981">[ date ]</a>
+              <a href="thread.html#1981">[ thread ]</a>
+              <a href="subject.html#1981">[ subject ]</a>
+              <a href="author.html#1981">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

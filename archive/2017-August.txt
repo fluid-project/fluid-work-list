@@ -1,0 +1,2965 @@
+From tony at raisingthefloor.org  Tue Aug  1 07:51:45 2017
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Tue, 1 Aug 2017 09:51:45 +0200
+Subject: Yeoman generator for Infusion projects
+In-Reply-To: <D5A4AE06.20AAD%aharnum@ocadu.ca>
+References: <D5A4AE06.20AAD%aharnum@ocadu.ca>
+Message-ID: <CAE9TW9DhPfxAFYQi7k12PeBbVYMkHWi-G_-HtVZ1BA_irM8CmQ@mail.gmail.com>
+
+Hi, Alan.
+
+Fantastic effort, thanks for getting this started.  Can you talk for a bit
+about template inheritance, i.e. whether we can create a "core" template
+and then overlay a "client" and "node" template on that?  I'm really
+interested in helping create the "node" template, just want to get a rough
+idea of how we might do that without duplicating bits of boilerplate
+unnecessarily.
+
+Cheers,
+
+
+Tony
+
+On Mon, Jul 31, 2017 at 3:51 PM, Harnum, Alan <aharnum at ocadu.ca> wrote:
+
+> Shared for possible interest to the community, an initial stab at an
+> Infusion scaffolding generator for Yeoman (http://yeoman.io/): https://
+> github.com/waharnum/generator-infusion
+>
+> I rolled this after realizing how many steps I had to get a full proper
+> setup for developing a new project (linter configuration, initial file
+> structure, etc). Right now this is purely front end - if there is
+> community interest I can continue to put occasional development time into
+> this as I have spare cycles.
+>
+> *ALAN HARNUM*
+> SENIOR INCLUSIVE DEVELOPER
+> INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+>
+> *E *aharnum at ocadu.ca <//aharnum at ocadu.ca>
+>
+> *OCAD UNIVERSITY*
+> 100 McCaul Street, Toronto, Canada, M5T 1W1
+> www.ocadu.ca <http://ocadu.ca/>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170801/0f887f0e/attachment.html>
+
+From jhung at ocadu.ca  Tue Aug  1 13:03:44 2017
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Tue, 1 Aug 2017 13:03:44 +0000
+Subject: Community design crit - Aug 1 cancelled
+Message-ID: <YTXPR01MB0048BA1AC570B90E54E63734D4B30@YTXPR01MB0048.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+
+There is nothing scheduled for today's community design crit, so it has been cancelled.
+
+
+If anyone has any future topics, please let me know.
+
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+
+Thanks.
+
+
+- Jon.
+
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170801/d6b4e66f/attachment.html>
+
+From obara.justin at gmail.com  Tue Aug  1 13:07:44 2017
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 1 Aug 2017 09:07:44 -0400
+Subject: Community meetings on hiatus till Aug 23
+Message-ID: <CAG0oyYKbS3qSs4HMzuUnZoDwBhvOishM7tyh1rkF=60cyz59hg@mail.gmail.com>
+
+Hi  Everyone,
+
+Due to scheduling conflict with the room we typically use to host our
+community meetings, the community meetings will be on hiatus until Aug 23.
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170801/b20b8e08/attachment.html>
+
+From aharnum at ocadu.ca  Tue Aug  1 14:15:41 2017
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Tue, 1 Aug 2017 14:15:41 +0000
+Subject: Yeoman generator for Infusion projects
+In-Reply-To: <CAE9TW9DhPfxAFYQi7k12PeBbVYMkHWi-G_-HtVZ1BA_irM8CmQ@mail.gmail.com>
+References: <D5A4AE06.20AAD%aharnum@ocadu.ca>
+ <CAE9TW9DhPfxAFYQi7k12PeBbVYMkHWi-G_-HtVZ1BA_irM8CmQ@mail.gmail.com>
+Message-ID: <D5A5FFA1.20B8F%aharnum@ocadu.ca>
+
+Hi Tony,
+
+I'm still learning about how Yeoman does things, but I think these two pieces are relevant to your question:
+
+Composability (http://yeoman.io/authoring/composability.html) allows generators to run other generators. So we could conceive of a structure like the following:
+- generator-infusion
+-generator-infusion-client
+-generator-infusion-node
+-generator-infusion-kettle
+
+Sub-generators lets you have additional generators under one generator, to let you run commands like "yo infusion:client" and scaffold a client-side component or similar, a la "rails generate". It feels like Yeoman is de-emphasizing these features since its recent rewrite and encouraging a focus on composability / inheritance.
+
+AFAICT a "generator" is simply the Yeoman convention for packaging a set of template files and instructions for rendering them after taking input from the user, along with other actions like running npm install, etc. They don't conflict with each other unless they write files with the same name to the same location or similar, so it's perfectly safe to run multiple generators in the same directory when scaffolding ? I believe this is expected usage to enable the generation of boilerplate files based on input (instead of the cruder, slower "code generation" of copying and pasting files / file contents).
+
+I'll have a go at separating the current work into a "core" and a "client" generator to see how that goes, and will be in a better position to discuss composability / inheritance then.
+
+From: Tony Atkins <tony at raisingthefloor.org<mailto:tony at raisingthefloor.org>>
+Date: Tuesday, August 1, 2017 at 3:51 AM
+To: Alan Harnum <aharnum at ocadu.ca<mailto:aharnum at ocadu.ca>>
+Cc: Fluid Work <fluid-work at fluidproject.org<mailto:fluid-work at fluidproject.org>>
+Subject: Re: Yeoman generator for Infusion projects
+
+Hi, Alan.
+
+Fantastic effort, thanks for getting this started.  Can you talk for a bit about template inheritance, i.e. whether we can create a "core" template and then overlay a "client" and "node" template on that?  I'm really interested in helping create the "node" template, just want to get a rough idea of how we might do that without duplicating bits of boilerplate unnecessarily.
+
+Cheers,
+
+
+Tony
+
+On Mon, Jul 31, 2017 at 3:51 PM, Harnum, Alan <aharnum at ocadu.ca<mailto:aharnum at ocadu.ca>> wrote:
+Shared for possible interest to the community, an initial stab at an Infusion scaffolding generator for Yeoman (http://yeoman.io/): https://github.com/waharnum/generator-infusion
+
+I rolled this after realizing how many steps I had to get a full proper setup for developing a new project (linter configuration, initial file structure, etc). Right now this is purely front end - if there is community interest I can continue to put occasional development time into this as I have spare cycles.
+
+ALAN HARNUM
+SENIOR INCLUSIVE DEVELOPER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+E aharnum at ocadu.ca<mailto://aharnum at ocadu.ca>
+
+OCAD UNIVERSITY
+100 McCaul Street, Toronto, Canada, M5T 1W1
+www.ocadu.ca<http://ocadu.ca/>
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170801/324bfa4f/attachment.html>
+
+From l.dinukadesilva at gmail.com  Tue Aug  1 17:39:16 2017
+From: l.dinukadesilva at gmail.com (Dinuka Desilva)
+Date: Tue, 1 Aug 2017 23:09:16 +0530
+Subject: Yeoman generator for Infusion projects
+In-Reply-To: <D5A5FFA1.20B8F%aharnum@ocadu.ca>
+References: <D5A4AE06.20AAD%aharnum@ocadu.ca>
+ <CAE9TW9DhPfxAFYQi7k12PeBbVYMkHWi-G_-HtVZ1BA_irM8CmQ@mail.gmail.com>
+ <D5A5FFA1.20B8F%aharnum@ocadu.ca>
+Message-ID: <CAFqAMgv_7PJHEffmTDajDerjbGOCNF78gH1EMqJXDhB=_n5xYw@mail.gmail.com>
+
+Hi,
+
+Im really waiting to contribute to this. These days i'm also working on
+kind of a related work which is enabling yeoman generators accesible via a
+web browser. Hope you find it's intresting too.
+
+https://github.com/dinukadesilva/yeoman-server
+
+Regards,
+Dinuka
+
+On 1 Aug 2017 19:46, "Harnum, Alan" <aharnum at ocadu.ca> wrote:
+
+> Hi Tony,
+>
+> I'm still learning about how Yeoman does things, but I think these two
+> pieces are relevant to your question:
+>
+> *Composability* (http://yeoman.io/authoring/composability.html) allows
+> generators to run other generators. So we could conceive of a structure
+> like the following:
+> - generator-infusion
+> -generator-infusion-client
+> -generator-infusion-node
+> -generator-infusion-kettle
+>
+> *Sub-generators* lets you have additional generators under one generator,
+> to let you run commands like "yo infusion:client" and scaffold a
+> client-side component or similar, a la "rails generate". It feels like
+> Yeoman is de-emphasizing these features since its recent rewrite and
+> encouraging a focus on composability / inheritance.
+>
+> AFAICT a "generator" is simply the Yeoman convention for packaging a set
+> of template files and instructions for rendering them after taking input
+> from the user, along with other actions like running npm install, etc. They
+> don't conflict with each other unless they write files with the same name
+> to the same location or similar, so it's perfectly safe to run multiple
+> generators in the same directory when scaffolding ? I believe this is
+> expected usage to enable the generation of boilerplate files based on input
+> (instead of the cruder, slower "code generation" of copying and pasting
+> files / file contents).
+>
+> I'll have a go at separating the current work into a "core" and a "client"
+> generator to see how that goes, and will be in a better position to discuss
+> composability / inheritance then.
+>
+> From: Tony Atkins <tony at raisingthefloor.org>
+> Date: Tuesday, August 1, 2017 at 3:51 AM
+> To: Alan Harnum <aharnum at ocadu.ca>
+> Cc: Fluid Work <fluid-work at fluidproject.org>
+> Subject: Re: Yeoman generator for Infusion projects
+>
+> Hi, Alan.
+>
+> Fantastic effort, thanks for getting this started.  Can you talk for a bit
+> about template inheritance, i.e. whether we can create a "core" template
+> and then overlay a "client" and "node" template on that?  I'm really
+> interested in helping create the "node" template, just want to get a rough
+> idea of how we might do that without duplicating bits of boilerplate
+> unnecessarily.
+>
+> Cheers,
+>
+>
+> Tony
+>
+> On Mon, Jul 31, 2017 at 3:51 PM, Harnum, Alan <aharnum at ocadu.ca> wrote:
+>
+>> Shared for possible interest to the community, an initial stab at an
+>> Infusion scaffolding generator for Yeoman (http://yeoman.io/): https://g
+>> ithub.com/waharnum/generator-infusion
+>>
+>> I rolled this after realizing how many steps I had to get a full proper
+>> setup for developing a new project (linter configuration, initial file
+>> structure, etc). Right now this is purely front end - if there is
+>> community interest I can continue to put occasional development time into
+>> this as I have spare cycles.
+>>
+>> *ALAN HARNUM*
+>> SENIOR INCLUSIVE DEVELOPER
+>> INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+>>
+>> *E *aharnum at ocadu.ca <//aharnum at ocadu.ca>
+>>
+>> *OCAD UNIVERSITY*
+>> 100 McCaul Street, Toronto, Canada, M5T 1W1
+>> www.ocadu.ca <http://ocadu.ca/>
+>>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>
+>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170801/1f146181/attachment.html>
+
+From obara.justin at gmail.com  Wed Aug  2 20:09:42 2017
+From: obara.justin at gmail.com (Justin Obara)
+Date: Wed, 2 Aug 2017 16:09:42 -0400
+Subject: Community meetings on hiatus till Aug 30
+In-Reply-To: <CAG0oyYKbS3qSs4HMzuUnZoDwBhvOishM7tyh1rkF=60cyz59hg@mail.gmail.com>
+References: <CAG0oyYKbS3qSs4HMzuUnZoDwBhvOishM7tyh1rkF=60cyz59hg@mail.gmail.com>
+Message-ID: <CAG0oyYJj+WOPaRnLcFhwuyXDe_VYwP4eJu1Xjb30eKM6J+U3Vw@mail.gmail.com>
+
+Actually the room booking conflict is a little longer than expected. The
+Community meetings will recommence on Aug 30.
+
+Thanks
+Justin
+
+
+On August 1, 2017 at 9:07:44 AM, Justin Obara (obara.justin at gmail.com)
+wrote:
+
+
+Hi  Everyone,
+
+Due to scheduling conflict with the room we typically use to host our
+community meetings, the community meetings will be on hiatus until Aug 23.
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170802/0a12c69e/attachment.html>
+
+From jhung at ocadu.ca  Fri Aug  4 19:48:10 2017
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Fri, 4 Aug 2017 19:48:10 +0000
+Subject: Community Design Crit - August 8 Cancelled
+Message-ID: <YTXPR01MB00486A9721EE66F64B11B846D4B60@YTXPR01MB0048.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+
+There will not be a design crit on August 8.
+
+
+If anyone has any future topics, please let me know.
+
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+
+Thanks.
+
+
+- Jon.
+
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170804/c8e3ecce/attachment.html>
+
+From gtirloni at ocadu.ca  Mon Aug  7 14:12:10 2017
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Mon, 7 Aug 2017 14:12:10 +0000
+Subject: Planned outage: Security Updates - 2017-08-07 6pm EDT / 10pm UTC
+ (Today)
+Message-ID: <YQXPR01MB0296E16060C6CC720C1D2D01A6B50@YQXPR01MB0296.CANPRD01.PROD.OUTLOOK.COM>
+
+START: 2017-08-07 06:00PM EDT / 10:00PM UTC
+
+EXPECTED DURATION: 60 minutes
+
+REASON FOR OUTAGE: Apply various security updates
+
+AFFECTED SERVICES: All applications currently hosted at the IDRC
+datacenter will be unavailable, except Vidyo conferencing.
+
+CONTACT INFORMATION: Please join #fluid-work on irc.freenode.net or
+reply to this e-mail with any concerns.
+
+From gtirloni at ocadu.ca  Mon Aug  7 22:55:45 2017
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Mon, 7 Aug 2017 22:55:45 +0000
+Subject: Planned outage: Security Updates - 2017-08-07 6pm EDT / 10pm UTC
+ (Today) - Completed
+References: <YQXPR01MB0296E16060C6CC720C1D2D01A6B50@YQXPR01MB0296.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <YQXPR01MB0296167023703EF1FCF914DCA6B50@YQXPR01MB0296.CANPRD01.PROD.OUTLOOK.COM>
+
+Maintenance completed.
+
+
+On 08/07/2017 11:12 AM, Tirloni, Giovanni wrote:
+> START: 2017-08-07 06:00PM EDT / 10:00PM UTC
+> 
+> EXPECTED DURATION: 60 minutes
+> 
+> REASON FOR OUTAGE: Apply various security updates
+> 
+> AFFECTED SERVICES: All applications currently hosted at the IDRC
+> datacenter will be unavailable, except Vidyo conferencing.
+> 
+> CONTACT INFORMATION: Please join #fluid-work on irc.freenode.net or
+> reply to this e-mail with any concerns.
+> 
+
+From obara.justin at gmail.com  Tue Aug  8 11:57:16 2017
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 8 Aug 2017 07:57:16 -0400
+Subject: Subject: Community Meeting ( Aug 30 ): iDAPT tour
+Message-ID: <CAG0oyY+WJLm_o_Gy-zRVFUo8pOdKqOcd=bNWpqiyBkN6Ch244w@mail.gmail.com>
+
+For the next scheduled Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( *August
+30, 2017* ) we will be doing an offsite visit/tour of iDAPT
+<http://www.idapt.org>. Please let me know if you are interested in
+joining, as we will need to ensure that they have enough people scheduled
+to tour our group. Unfortunately because this is an offsite visit we will
+not be able to accommodate remote participants; however, anyone is welcome
+to come and join in person.
+
+Time:
+
+3:00 - 4:00pm ET
+
+
+Location:
+550 University Ave, Toronto. Innovations gallery on first floor
+
+(NOTE: We will also meet and walk over from the IDRC office around 2:30pm)
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170808/185b1c16/attachment.html>
+
+From aharnum at ocadu.ca  Tue Aug  8 15:36:24 2017
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Tue, 8 Aug 2017 15:36:24 +0000
+Subject: Yeoman generator for Infusion projects
+In-Reply-To: <D5A5FFA1.20B8F%aharnum@ocadu.ca>
+References: <D5A4AE06.20AAD%aharnum@ocadu.ca>
+ <CAE9TW9DhPfxAFYQi7k12PeBbVYMkHWi-G_-HtVZ1BA_irM8CmQ@mail.gmail.com>
+ <D5A5FFA1.20B8F%aharnum@ocadu.ca>
+Message-ID: <D5AF5156.2101D%aharnum@ocadu.ca>
+
+A quick update on this:
+
+  1.  I've modularized the generator into:
+     *   main generator that does the "core" setup (package creation + linter)
+     *   A "clientGrade" subgenerator for generating client-side grades and tests
+        *   An "all-tests" subgenerator for generating the client-side "all-tests" file
+
+I'd still consider this alpha-status work, but if others want to experiment with it by adding additional subgenerators, it is now in a better state to do so.
+
+From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca<mailto:fluid-work-bounces at lists.idrc.ocad.ca>> on behalf of Alan Harnum <aharnum at ocadu.ca<mailto:aharnum at ocadu.ca>>
+Date: Tuesday, August 1, 2017 at 10:15 AM
+To: Tony Atkins <tony at raisingthefloor.org<mailto:tony at raisingthefloor.org>>
+Cc: Fluid Work <fluid-work at fluidproject.org<mailto:fluid-work at fluidproject.org>>
+Subject: Re: Yeoman generator for Infusion projects
+
+Hi Tony,
+
+I'm still learning about how Yeoman does things, but I think these two pieces are relevant to your question:
+
+Composability (http://yeoman.io/authoring/composability.html) allows generators to run other generators. So we could conceive of a structure like the following:
+- generator-infusion
+-generator-infusion-client
+-generator-infusion-node
+-generator-infusion-kettle
+
+Sub-generators lets you have additional generators under one generator, to let you run commands like "yo infusion:client" and scaffold a client-side component or similar, a la "rails generate". It feels like Yeoman is de-emphasizing these features since its recent rewrite and encouraging a focus on composability / inheritance.
+
+AFAICT a "generator" is simply the Yeoman convention for packaging a set of template files and instructions for rendering them after taking input from the user, along with other actions like running npm install, etc. They don't conflict with each other unless they write files with the same name to the same location or similar, so it's perfectly safe to run multiple generators in the same directory when scaffolding ? I believe this is expected usage to enable the generation of boilerplate files based on input (instead of the cruder, slower "code generation" of copying and pasting files / file contents).
+
+I'll have a go at separating the current work into a "core" and a "client" generator to see how that goes, and will be in a better position to discuss composability / inheritance then.
+
+From: Tony Atkins <tony at raisingthefloor.org<mailto:tony at raisingthefloor.org>>
+Date: Tuesday, August 1, 2017 at 3:51 AM
+To: Alan Harnum <aharnum at ocadu.ca<mailto:aharnum at ocadu.ca>>
+Cc: Fluid Work <fluid-work at fluidproject.org<mailto:fluid-work at fluidproject.org>>
+Subject: Re: Yeoman generator for Infusion projects
+
+Hi, Alan.
+
+Fantastic effort, thanks for getting this started.  Can you talk for a bit about template inheritance, i.e. whether we can create a "core" template and then overlay a "client" and "node" template on that?  I'm really interested in helping create the "node" template, just want to get a rough idea of how we might do that without duplicating bits of boilerplate unnecessarily.
+
+Cheers,
+
+
+Tony
+
+On Mon, Jul 31, 2017 at 3:51 PM, Harnum, Alan <aharnum at ocadu.ca<mailto:aharnum at ocadu.ca>> wrote:
+Shared for possible interest to the community, an initial stab at an Infusion scaffolding generator for Yeoman (http://yeoman.io/): https://github.com/waharnum/generator-infusion
+
+I rolled this after realizing how many steps I had to get a full proper setup for developing a new project (linter configuration, initial file structure, etc). Right now this is purely front end - if there is community interest I can continue to put occasional development time into this as I have spare cycles.
+
+ALAN HARNUM
+SENIOR INCLUSIVE DEVELOPER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+E aharnum at ocadu.ca<mailto://aharnum at ocadu.ca>
+
+OCAD UNIVERSITY
+100 McCaul Street, Toronto, Canada, M5T 1W1
+www.ocadu.ca<http://ocadu.ca/>
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170808/c32699f8/attachment.html>
+
+From jhung at ocadu.ca  Thu Aug 10 19:17:53 2017
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Thu, 10 Aug 2017 19:17:53 +0000
+Subject: Community Design Crit - Aug 15 UI Options tutorial video brainstorming
+Message-ID: <YTXPR01MB004832F36D40863C45A63264D4880@YTXPR01MB0048.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+For the design crit Aug 15, Avtar and I would like to discuss the upcoming work on a UI Options tutorial video. In particular, we would like to discuss what topics should be covered in a "Introduction to UI Options" video.
+
+A wiki document called "Introduction to UI Options"<https://wiki.fluidproject.org/display/fluid/Introduction+to+UI+Options> has been started to collect some possible ideas.
+
+The meeting will be from 10:00am to 11:00am ET on Aug 15 and will be hosted in the Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto, and online in the Fluid-Standup Vidyo room.
+
+To join the conversation online, please download and install the Vidyo app<https://conf.inclusivedesign.ca/> on your computer or portable device first. Then join the Vidyo conference in the fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI><https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> room.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+- Jon.
+
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170810/c459303c/attachment.html>
+
+From aharnum at ocadu.ca  Fri Aug 11 16:03:11 2017
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Fri, 11 Aug 2017 16:03:11 +0000
+Subject: Stencila - reactive programming oriented office suite for researchers
+Message-ID: <D5B34D7E.212F4%aharnum@ocadu.ca>
+
+Sharing because this project's intent may be of interest to some, especially those with an interest in end-user development (and its most notable success, the spreadsheet): https://stenci.la/
+
+Heading towards a 1.0 in early 2018, with funding from the Sloan Foundation.
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170811/eeea0562/attachment.html>
+
+From eguerrero at ocadu.ca  Tue Aug 15 16:54:31 2017
+From: eguerrero at ocadu.ca (Guerrero, Eloisa)
+Date: Tue, 15 Aug 2017 16:54:31 +0000
+Subject: Standard workflow in maintaining and creating icon fonts
+Message-ID: <19F8E7F6-47FA-47D9-96B7-30C6746D5A5B@ocadu.ca>
+
+Hi everyone,
+
+Here?s the documentation for creating icon fonts? If you have any comments or suggestions, it would be greatly appreciated!
+
+https://wiki.fluidproject.org/display/fluid/Standard+workflow+in+maintaining+and+creating+icon+fonts
+
+Eloisa
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170815/e55a1ce0/attachment.html>
+
+From aharnum at ocadu.ca  Thu Aug 17 14:28:05 2017
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Thu, 17 Aug 2017 14:28:05 +0000
+Subject: Puppeteer - new headless Chrome library from Google
+Message-ID: <D5BB2033.21842%aharnum@ocadu.ca>
+
+Potentially of interest: https://github.com/GoogleChrome/puppeteer
+
+Especially of interest to some may be the keyboard API: https://github.com/GoogleChrome/puppeteer/blob/master/docs/api.md#class-keyboard
+
+"Keyboard provides an api for managing a virtual keyboard. The high level api is page.type, which takes raw characters and generates proper keydown, keypress/input, and keyup events on your page. For finer control, you can use keyboard.down, keyboard.up, and keyboard.sendCharacter to manually fire events as if they were generated from a real keyboard."
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170817/f62865e0/attachment.html>
+
+From obara.justin at gmail.com  Thu Aug 17 16:33:49 2017
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 17 Aug 2017 09:33:49 -0700
+Subject: Subject: Community Meeting ( Aug 30 ): iDAPT tour
+In-Reply-To: <CAG0oyY+WJLm_o_Gy-zRVFUo8pOdKqOcd=bNWpqiyBkN6Ch244w@mail.gmail.com>
+References: <CAG0oyY+WJLm_o_Gy-zRVFUo8pOdKqOcd=bNWpqiyBkN6Ch244w@mail.gmail.com>
+Message-ID: <CAG0oyYJP7a8sXQa9HyNd4nU40n58TL7wdSY8oiyzVVJ37nqJsw@mail.gmail.com>
+
+If you are interested in joining the iDAPT tour, please let me know.
+
+Thanks
+Justin
+
+
+On August 8, 2017 at 7:57:16 AM, Justin Obara (obara.justin at gmail.com)
+wrote:
+
+For the next scheduled Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( *August
+30, 2017* ) we will be doing an offsite visit/tour of iDAPT
+<http://www.idapt.org>. Please let me know if you are interested in
+joining, as we will need to ensure that they have enough people scheduled
+to tour our group. Unfortunately because this is an offsite visit we will
+not be able to accommodate remote participants; however, anyone is welcome
+to come and join in person.
+
+Time:
+
+3:00 - 4:00pm ET
+
+
+Location:
+550 University Ave, Toronto. Innovations gallery on first floor
+
+(NOTE: We will also meet and walk over from the IDRC office around 2:30pm)
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170817/2b55eb73/attachment.html>
+
+From jhung at ocadu.ca  Mon Aug 21 14:23:17 2017
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 21 Aug 2017 14:23:17 +0000
+Subject: Wordpress projects - Why the wp-a11y-theme uses Posts instead of Pages
+Message-ID: <YTXPR01MB00486F73DA69683FCFF43296D4870@YTXPR01MB0048.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+
+I was recently asked why the wp-11y-theme I've been working on<https://github.com/jhung/wp-a11y-theme/tree/foundation> (for Wordpress) uses Posts instead of Pages for displaying majority of the content. I thought I'd reproduce my reasoning here in the fluid-work list in case anyone would like to chime in.
+
+
+Essentially, Wordpress offers two ways of creating content - Pages and Posts. Pages are for static unchanging content which are written once and rarely modified. The classic example are "Contact" pages on a Wordpress site. Posts are for content that gets added periodically.  (For a description of the differences between Post and Pages, visit "Post vs. Page" article on Wordpress.com<https://en.support.wordpress.com/post-vs-page/>).
+
+The Wordpress sites the IDRC has been developing has content that appears static and rarely changed. So if we're following the Post vs. Page definition above, one would think to use Pages for the content, right? Yet, this isn't the approach I've taken with the wp-a11y theme. For an example, the BIG IDeA website<http://www.bigidea.one> has content that is mostly static but uses Posts instead of Pages for most of the content.
+
+
+The reasons for using Posts instead of Pages (for sites like BIG IDeA) is because:
+
+
+- Posts offer navigation from content to content more easily and automatically by Wordpress. This can be accomplished using Pages, but it will all have to be done manually by someone.
+
+
+- Posts can use categorization; Pages do not. Without this categorization, we won't  be able to have category landing pages for each section on the site, and managing and displaying groups of content is more challenging.
+
+
+- Wordpress offers more ways to generate navigation for Posts than for Pages.
+
+
+- Posts can be syndicated to RSS feeds, so if you make changes or add to posts, anyone using RSS will pick it up. Pages don't have this functionality.
+
+
+- Also I think Search Engine Optimization is done differently for Posts too, although I haven't done much research into this area.
+
+
+Other sites may want to use all Pages, which is fine if there's a justification for it, but for our application it will make things harder.
+
+
+Although we're using Posts for our projects, the visitor to the site doesn't see something "bloggy" - which is exactly what we want. We want something that looks like Pages, but has the functionality and flexibility of Posts.
+
+
+Someone (probably Socrates) once said "Just because you quack like a duck, and walk like a duck - it doesn't mean you have to stop being a chicken."  ?
+
+
+- Jon.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170821/0ec41d04/attachment.html>
+
+From jhung at ocadu.ca  Mon Aug 21 18:08:20 2017
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 21 Aug 2017 18:08:20 +0000
+Subject: Standard workflow in maintaining and creating icon fonts
+In-Reply-To: <19F8E7F6-47FA-47D9-96B7-30C6746D5A5B@ocadu.ca>
+References: <19F8E7F6-47FA-47D9-96B7-30C6746D5A5B@ocadu.ca>
+Message-ID: <YTXPR01MB00484D302EE495B281E0E69CD4870@YTXPR01MB0048.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi Eloisa,
+
+
+Thanks so much for doing this!
+
+
+I went through the guide and have some comments / thoughts.
+
+
+We like to share what we've learned with others, so it may be useful to approach the documentation from a couple perspectives:
+
+  1.  someone who isn't too familiar with Illustrator
+  2.  someone who isn't very technical (upon mention of "command prompt" and they've already hit the back button on their browser. :) )
+  3.  someone who is from outside the IDRC
+
+
+This means you may have to describe things in greater / simpler detail or link to resources that help. For example you may want to describe how to import an Action into AI, or maybe link to a resource that shows you how to import .AIA files.
+
+
+For the parts of the documentation where it is Would it be possible to generalize the instructions to have both general and IDRC specific instructions? Perhaps attach the AI and AIA file to the wiki page so those not at the IDRC can use that as an example.
+
+
+Regarding the grunt-webfont generation, it may be helpful to back up a little and say what the prerequisites are (i.e. Step 1. Install npm<https://docs.npmjs.com/getting-started/installing-node>, etc.).
+
+
+Also it's not immediately clear how grunt-webfont is installed without the fontforge engine. Their project documentation mentions an `engine` option, but doesn't explicitly give instructions. It may be useful to type out exactly what is required.
+
+
+As for the rest of the documentation, it would be useful to give pointers to other documentation on how to use icon fonts. i.e. maybe the icon font documentation on Fluid project<http://docs.fluidproject.org/infusion/development/tutorial-iconFonts/HowToCreateAndUseFontIcons.html> or elsewhere on the Wiki is useful?
+
+
+Incidentally, the existing icon font documentation on the Fluid Project should get updated / deprecated once this documentation get finalized.
+
+
+Let me know if you want me to clarify anything.
+
+
+Thanks Eloisa for going down this rabbit hole! ?
+
+
+
+- Jon.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+
+________________________________
+From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> on behalf of Guerrero, Eloisa <eguerrero at ocadu.ca>
+Sent: August 15, 2017 12:54:31 PM
+To: Fluid Work
+Subject: Standard workflow in maintaining and creating icon fonts
+
+Hi everyone,
+
+Here?s the documentation for creating icon fonts? If you have any comments or suggestions, it would be greatly appreciated!
+
+https://wiki.fluidproject.org/display/fluid/Standard+workflow+in+maintaining+and+creating+icon+fonts
+
+Eloisa
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170821/a0de1336/attachment.html>
+
+From obara.justin at gmail.com  Mon Aug 21 19:18:30 2017
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 21 Aug 2017 12:18:30 -0700
+Subject: Standard workflow in maintaining and creating icon fonts
+In-Reply-To: <YTXPR01MB00484D302EE495B281E0E69CD4870@YTXPR01MB0048.CANPRD01.PROD.OUTLOOK.COM>
+References: <19F8E7F6-47FA-47D9-96B7-30C6746D5A5B@ocadu.ca>
+ <YTXPR01MB00484D302EE495B281E0E69CD4870@YTXPR01MB0048.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <CAG0oyYKO5pZyWCNy0j8bfVj2+8uiO87G5nn5Fu7cKu7=h0RNCw@mail.gmail.com>
+
+In regards to attaching the AI and AIA files, I think you can just link to
+the resources in their current location. For example add a link from
+ownCloud.
+
+Jon, if we link from ownCloud, does the link stay up-to-date with the
+latest, or does it point to a specific version?
+
+Thanks
+Justin
+
+
+On August 21, 2017 at 2:09:04 PM, Hung, Jonathan (jhung at ocadu.ca) wrote:
+
+Hi Eloisa,
+
+
+Thanks so much for doing this!
+
+
+I went through the guide and have some comments / thoughts.
+
+
+We like to share what we've learned with others, so it may be useful to
+approach the documentation from a couple perspectives:
+
+   1. someone who isn't too familiar with Illustrator
+   2. someone who isn't very technical (upon mention of "command prompt"
+   and they've already hit the back button on their browser. :) )
+   3. someone who is from outside the IDRC
+
+
+This means you may have to describe things in greater / simpler detail or
+link to resources that help. For example you may want to describe how to
+import an Action into AI, or maybe link to a resource that shows you how to
+import .AIA files.
+
+
+For the parts of the documentation where it is Would it be possible to
+generalize the instructions to have both general and IDRC specific
+instructions? Perhaps attach the AI and AIA file to the wiki page so those
+not at the IDRC can use that as an example.
+
+
+Regarding the grunt-webfont generation, it may be helpful to back up a
+little and say what the prerequisites are (i.e. Step 1. Install npm
+<https://docs.npmjs.com/getting-started/installing-node>, etc.).
+
+
+Also it's not immediately clear how grunt-webfont is installed without the
+fontforge engine. Their project documentation mentions an `engine` option,
+but doesn't explicitly give instructions. It may be useful to type out
+exactly what is required.
+
+
+As for the rest of the documentation, it would be useful to give pointers
+to other documentation on how to use icon fonts. i.e. maybe the icon
+font documentation on Fluid project
+<http://docs.fluidproject.org/infusion/development/tutorial-iconFonts/HowToCreateAndUseFontIcons.html>
+or
+elsewhere on the Wiki is useful?
+
+
+Incidentally, the existing icon font documentation on the Fluid Project
+should get updated / deprecated once this documentation get finalized.
+
+
+Let me know if you want me to clarify anything.
+
+
+Thanks Eloisa for going down this rabbit hole! ?
+
+
+
+- Jon.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+------------------------------
+*From:* fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> on behalf of
+Guerrero, Eloisa <eguerrero at ocadu.ca>
+*Sent:* August 15, 2017 12:54:31 PM
+*To:* Fluid Work
+*Subject:* Standard workflow in maintaining and creating icon fonts
+
+Hi everyone,
+
+Here?s the documentation for creating icon fonts? If you have any comments
+or suggestions, it would be greatly appreciated!
+
+https://wiki.fluidproject.org/display/fluid/Standard+workflow+in+maintaining+and+creating+icon+fonts
+
+Eloisa
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170821/bd3fd9da/attachment.html>
+
+From jhung at ocadu.ca  Mon Aug 21 20:20:24 2017
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 21 Aug 2017 20:20:24 +0000
+Subject: Community Design Crit - Aug 22 Storytelling tool.
+Message-ID: <YTXPR01MB00481127D4572CAC0C2588CAD4870@YTXPR01MB0048.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+For the design crit Aug 22, Gregor and Dana will be going over the Storytelling tool for the Social Justice Repair Kit (or "SJRK"). This wiki document "SJRK Web Storytelling Tools<https://wiki.fluidproject.org/display/fluid/SJRK+Web+Storytelling+Tools>" describes the tool and it's ideas.
+
+The meeting will be from 10:00am to 11:00am ET on Aug 22 and will be hosted online in the Fluid-Standup Vidyo room. To join online, please download and install the Vidyo app<https://conf.inclusivedesign.ca/> on your computer or portable device first. Then join the Vidyo conference in the fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI><https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> room.
+
+Note: The Collaboration Room at 205 Richmond Street West will not be available for tis meeting.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+- Jon.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170821/e298db90/attachment.html>
+
+From jhung at ocadu.ca  Tue Aug 22 20:07:26 2017
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Tue, 22 Aug 2017 20:07:26 +0000
+Subject: Standard workflow in maintaining and creating icon fonts
+In-Reply-To: <CAG0oyYKO5pZyWCNy0j8bfVj2+8uiO87G5nn5Fu7cKu7=h0RNCw@mail.gmail.com>
+References: <19F8E7F6-47FA-47D9-96B7-30C6746D5A5B@ocadu.ca>
+ <YTXPR01MB00484D302EE495B281E0E69CD4870@YTXPR01MB0048.CANPRD01.PROD.OUTLOOK.COM>,
+ <CAG0oyYKO5pZyWCNy0j8bfVj2+8uiO87G5nn5Fu7cKu7=h0RNCw@mail.gmail.com>
+Message-ID: <YTXPR01MB00487778C4AC7A26CB883D12D4840@YTXPR01MB0048.CANPRD01.PROD.OUTLOOK.COM>
+
+I think it makes sense that we should have copies of the AI and AIA files attached on the wiki since this is already a common practice where the latest artifact is attached to wiki docs (given that it is a reasonable file size).
+
+
+Also by having copies on the wiki, it would provide some security against unintended modification, deletion / moving of the linked files in OwnCloud.
+
+
+However, this will create a maintenance task of making sure the Wiki doc is up to date with any meaningful modifications.
+
+
+As an aside, currently we don't have a good best practice for dealing with content in OwnCloud that is intended to be more permanent.
+
+
+To answer your question, shared links from OwnCloud also default to the latest version available.
+
+
+- Jon.
+
+
+________________________________
+From: Justin Obara <obara.justin at gmail.com>
+Sent: August 21, 2017 3:18 PM
+To: Fluid Work; Guerrero, Eloisa; Hung, Jonathan
+Subject: Re: Standard workflow in maintaining and creating icon fonts
+
+In regards to attaching the AI and AIA files, I think you can just link to the resources in their current location. For example add a link from ownCloud.
+
+Jon, if we link from ownCloud, does the link stay up-to-date with the latest, or does it point to a specific version?
+
+Thanks
+Justin
+
+
+
+On August 21, 2017 at 2:09:04 PM, Hung, Jonathan (jhung at ocadu.ca<mailto:jhung at ocadu.ca>) wrote:
+
+Hi Eloisa,
+
+
+Thanks so much for doing this!
+
+
+I went through the guide and have some comments / thoughts.
+
+
+We like to share what we've learned with others, so it may be useful to approach the documentation from a couple perspectives:
+
+  1.  someone who isn't too familiar with Illustrator
+  2.  someone who isn't very technical (upon mention of "command prompt" and they've already hit the back button on their browser. :) )
+  3.  someone who is from outside the IDRC
+
+
+This means you may have to describe things in greater / simpler detail or link to resources that help. For example you may want to describe how to import an Action into AI, or maybe link to a resource that shows you how to import .AIA files.
+
+
+For the parts of the documentation where it is Would it be possible to generalize the instructions to have both general and IDRC specific instructions? Perhaps attach the AI and AIA file to the wiki page so those not at the IDRC can use that as an example.
+
+
+Regarding the grunt-webfont generation, it may be helpful to back up a little and say what the prerequisites are (i.e. Step 1. Install npm<https://docs.npmjs.com/getting-started/installing-node>, etc.).
+
+
+Also it's not immediately clear how grunt-webfont is installed without the fontforge engine. Their project documentation mentions an `engine` option, but doesn't explicitly give instructions. It may be useful to type out exactly what is required.
+
+
+As for the rest of the documentation, it would be useful to give pointers to other documentation on how to use icon fonts. i.e. maybe the icon font documentation on Fluid project<http://docs.fluidproject.org/infusion/development/tutorial-iconFonts/HowToCreateAndUseFontIcons.html> or elsewhere on the Wiki is useful?
+
+
+Incidentally, the existing icon font documentation on the Fluid Project should get updated / deprecated once this documentation get finalized.
+
+
+Let me know if you want me to clarify anything.
+
+
+Thanks Eloisa for going down this rabbit hole! ?
+
+
+
+- Jon.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca<mailto:jhung at ocadu.ca>
+OCAD University
+Inclusive Design Research Centre
+
+________________________________
+From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca<mailto:fluid-work-bounces at lists.idrc.ocad.ca>> on behalf of Guerrero, Eloisa <eguerrero at ocadu.ca<mailto:eguerrero at ocadu.ca>>
+Sent: August 15, 2017 12:54:31 PM
+To: Fluid Work
+Subject: Standard workflow in maintaining and creating icon fonts
+
+Hi everyone,
+
+Here?s the documentation for creating icon fonts? If you have any comments or suggestions, it would be greatly appreciated!
+
+https://wiki.fluidproject.org/display/fluid/Standard+workflow+in+maintaining+and+creating+icon+fonts
+
+Eloisa
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170822/91543018/attachment.html>
+
+From jhung at ocadu.ca  Wed Aug 23 19:00:40 2017
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Wed, 23 Aug 2017 19:00:40 +0000
+Subject: Restructuring the Floe Project news index - opinions?
+Message-ID: <YTXPR01MB00480DB8F38FF9555630C909D4850@YTXPR01MB0048.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+
+Currently on the Floe Project website<http://www.floeproject.org>, the news index<http://floeproject.org/news/> page duplicates the contents of individual news articles.
+
+
+For example, the recent post about the Nexus Science lab appears both in its own page<http://floeproject.org/news/2017-07-19-inclusive-science-lab.html>, and in the news index<http://floeproject.org/news/>.
+
+
+I'm wondering what people think about changing the news index page to be a list of article titles (ordered by date) that link to the individual news articles? This will make it easier to author and maintain, reduce redundancy, and make the news index easier to navigate.
+
+
+Depending on the feedback, I can update FLOE-530<https://issues.fluidproject.org/browse/FLOE-530> to include restructuring the news index as well.
+
+
+Thoughts?
+
+
+- Jon.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170823/c9325ba7/attachment.html>
+
+From aharnum at ocadu.ca  Thu Aug 24 14:16:26 2017
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Thu, 24 Aug 2017 14:16:26 +0000
+Subject: CouchDB - managing design documents?
+Message-ID: <D5C457F8.23631%aharnum@ocadu.ca>
+
+Hi all,
+
+We (Greg Moss & myself) are curious to know the opinions of others who've worked with it (especially in the context of Infusion / Kettle) about how to best manage design documents when using CouchDB as part of an application.
+
+Specifically, what approaches have worked for externalizing design document code, ensuring the database has the latest design document code, etc?
+
+I know one example of doing this is in gpii-oauth2-datastore, which is a JSON externalization of the views that is imported to the DB as part of application provisioning, described at: https://github.com/GPII/universal/tree/master/gpii/node_modules/gpii-oauth2/gpii-oauth2-datastore/dbViews
+
+I am wondering if people have seen or considered other approaches.
+
+My own feeling is that it would be useful to be able to model an expected CouchDB database design document as an Infusion component, with the component taking responsibility for ensuring a set of view functions are present in the specified DB, but I don't feel a great certainty about this.
+
+Curious as to the thoughts of others!
+
+Alan
+
+ALAN HARNUM
+SENIOR INCLUSIVE DEVELOPER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+E aharnum at ocadu.ca<mailto://aharnum at ocadu.ca>
+
+OCAD UNIVERSITY
+100 McCaul Street, Toronto, Canada, M5T 1W1
+www.ocadu.ca<http://ocadu.ca/>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170824/067e580f/attachment.html>
+
+From obara.justin at gmail.com  Thu Aug 24 15:58:12 2017
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 24 Aug 2017 11:58:12 -0400
+Subject: Subject: Community Meeting ( Aug 30 ): iDAPT tour
+In-Reply-To: <CAG0oyYJP7a8sXQa9HyNd4nU40n58TL7wdSY8oiyzVVJ37nqJsw@mail.gmail.com>
+References: <CAG0oyY+WJLm_o_Gy-zRVFUo8pOdKqOcd=bNWpqiyBkN6Ch244w@mail.gmail.com>
+ <CAG0oyYJP7a8sXQa9HyNd4nU40n58TL7wdSY8oiyzVVJ37nqJsw@mail.gmail.com>
+Message-ID: <CAG0oyYL1Srpsdc8S2ogdxSp5DjVJu35zh81EHB_Dyu1LKBKe-Q@mail.gmail.com>
+
+Hello,
+
+If you are interested in joining the iDAPT tour and haven?t notified me,
+please make sure to do so no later than Monday Aug 28.
+
+Thanks
+Justin
+
+
+
+On August 17, 2017 at 12:33:49 PM, Justin Obara (obara.justin at gmail.com)
+wrote:
+
+If you are interested in joining the iDAPT tour, please let me know.
+
+Thanks
+Justin
+
+
+On August 8, 2017 at 7:57:16 AM, Justin Obara (obara.justin at gmail.com)
+wrote:
+
+For the next scheduled Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( *August
+30, 2017* ) we will be doing an offsite visit/tour of iDAPT
+<http://www.idapt.org>. Please let me know if you are interested in
+joining, as we will need to ensure that they have enough people scheduled
+to tour our group. Unfortunately because this is an offsite visit we will
+not be able to accommodate remote participants; however, anyone is welcome
+to come and join in person.
+
+Time:
+
+3:00 - 4:00pm ET
+
+
+Location:
+550 University Ave, Toronto. Innovations gallery on first floor
+
+(NOTE: We will also meet and walk over from the IDRC office around 2:30pm)
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170824/dfa9b5fb/attachment.html>
+
+From jmitchell at ocadu.ca  Thu Aug 24 20:33:44 2017
+From: jmitchell at ocadu.ca (Mitchell, Jess)
+Date: Thu, 24 Aug 2017 20:33:44 +0000
+Subject: Restructuring the Floe Project news index - opinions?
+In-Reply-To: <YTXPR01MB00480DB8F38FF9555630C909D4850@YTXPR01MB0048.CANPRD01.PROD.OUTLOOK.COM>
+References: <YTXPR01MB00480DB8F38FF9555630C909D4850@YTXPR01MB0048.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <08D723C3-03C7-43D6-92B2-B0945E43F1F4@ocadu.ca>
+
+I?ve been wondering why we didn?t do this ? yes, +1 to removing redundant posting!
+
+Jess
+
+
+~~~~~~~~~~~~~~~~~~~~~~
+Jess Mitchell
+(GMT - 4:00)
+Senior Manager, R&D + Design
+OCAD University, Toronto
+Inclusive Design Research Centre
+jmitchell at ocadu.ca
+skype: jesshmitchell
+http://idrc.ocad.ca/
+http://inclusivedesign.ca/
+http://fluidproject.org
+~~~~~~~~~~~~~~~~~~~~~~
+
+> On Aug 23, 2017, at 3:00 PM, Hung, Jonathan <jhung at ocadu.ca> wrote:
+> 
+> Hi everyone,
+> 
+> Currently on the Floe Project website, the news index page duplicates the contents of individual news articles.
+> 
+> For example, the recent post about the Nexus Science lab appears both in its own page, and in the news index.
+> 
+> I'm wondering what people think about changing the news index page to be a list of article titles (ordered by date) that link to the individual news articles? This will make it easier to author and maintain, reduce redundancy, and make the news index easier to navigate.
+> 
+> Depending on the feedback, I can update FLOE-530 to include restructuring the news index as well.
+> 
+> Thoughts?
+> 
+> - Jon.
+> 
+> ---
+> Jonathan Hung, Inclusive Designer
+> Email: jhung at ocadu.ca
+> OCAD University
+> Inclusive Design Research Centre
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From tony at raisingthefloor.org  Mon Aug 28 11:19:03 2017
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Mon, 28 Aug 2017 13:19:03 +0200
+Subject: Puppeteer - new headless Chrome library from Google
+In-Reply-To: <D5BB2033.21842%aharnum@ocadu.ca>
+References: <D5BB2033.21842%aharnum@ocadu.ca>
+Message-ID: <CAE9TW9B_oTz9Whs8JEi71hy0L8Z1aB5-YMT0qGS0U7DuH4Thqw@mail.gmail.com>
+
+Hi, Alan.
+
+Thanks for pointing this out.   The first and biggest question that has to
+be asked when considering something new, is "why should we use this?"
+
+First, why should we use this and not Testem/gpii-testem
+<https://github.com/GPII/gpii-testem>?  Testem already supports a range of
+browsers, and works for both unit tests and integration tests.  In my
+opinion, the answer is the same as the core use cases for gpii-webdriver
+<https://github.com/GPII/gpii-webdriver/>, namely cases in which we need to:
+
+   1. Test keyboard navigation or other complex combinations of keyboard
+   input that can't be tested using jQuery.simulate or other means.
+   2. Inject arbitrary code into a browser session to enable more complex
+   coordination between the client and server side.
+
+So, for those two use cases, can we use Puppeteer?  For Chrome, as far as I
+can see the answer is yes.  This is acceptable at the moment, as it's most
+important that we test with Chrome/Chromium, which is what we use in
+Electron, and what we write our browser plugin for.
+
+Speaking of which, testing the browser plugin is also a key concern.  In
+looking at the Puppeteer docs, I didn't see any way of installing a plugin
+as part of creating or configuring a new Browser instance.  Thankfully they
+do support controlling an existing compatible Chrome instance, which I
+assume is how we'd handle that.  As far as I know, we haven't tried loading
+an extension using gpii-webdriver yet, although there is a means of
+installing an extension
+<http://seleniumhq.github.io/selenium/docs/api/javascript/module/selenium-webdriver/chrome_exports_Options.html#addExtensions>
+already provided.
+
+So, should we use gpii-webdriver, or Puppeteer? In other words:
+
+   1. Does gpii-webdriver offer some unique value that lets us do things we
+   can't with Puppeteer?
+   2. Does Puppeteer offer some unique value that lets us do things we
+   can't with gpii-webdriver?
+   3. Which serves our needs better?
+
+The obvious answer to the first question is that gpii-webdriver is based on
+a standard that is not tied to a particular browser, and that multiple
+browsers are supported.  However, in practice only Chrome is viable at the
+moment, the Edge driver can't send keyboard input
+<https://docs.microsoft.com/en-us/microsoft-edge/webdriver-commands>, and
+the Firefox driver has problems consistently clicking elements
+<https://github.com/mozilla/geckodriver/issues/322>.   There have been
+anecdotal
+reports
+<https://github.com/mozilla/geckodriver/issues/322#issuecomment-324027413> that
+recent versions of Firefox/geckodriver have resolved the click issues,
+which I will investigate later this week.  My hope is that we will be able
+to use Firefox again in the near future.  Edge seems like a longer term
+prospect, but they do at least have a road map for adding support.
+
+For the second question, to me the main benefit seems to be that Puppeteer
+defaults to using "headless" mode, which I suspect will be much faster and
+less disruptive, particularly when running a large suite of tests.  This is
+in theory also possible with gpii-webdriver, I will have to look into that
+as well.    Alan (or anyone else), please comment if you know of other
+unique and useful things that Puppeteer can help us with.
+
+I think this would be a good one to discuss briefly at the next
+architecture meeting.  First, I think we should continue the discussion
+about what browsers we need to test, as I think the last time we discussed
+the topic it was not a long enough or balanced enough discussion (my
+apologies to Colin for both).  I'd also like to hear from those working on
+OS-level UI tests, just in case that work has progressed to the point where
+it offers additional means of testing multiple browsers.
+
+Cheers,
+
+
+Tony
+
+On Thu, Aug 17, 2017 at 4:28 PM, Harnum, Alan <aharnum at ocadu.ca> wrote:
+
+> Potentially of interest: https://github.com/GoogleChrome/puppeteer
+>
+> Especially of interest to some may be the keyboard API:
+> https://github.com/GoogleChrome/puppeteer/blob/master/docs/api.md#class-
+> keyboard
+>
+> "Keyboard provides an api for managing a virtual keyboard. The high level
+> api is page.type, which takes raw characters and generates proper keydown,
+> keypress/input, and keyup events on your page. For finer control, you can
+> use keyboard.down, keyboard.up, and keyboard.sendCharacter to manually fire
+> events as if they were generated from a real keyboard."
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170828/e09c570e/attachment.html>
+
+From tony at raisingthefloor.org  Mon Aug 28 11:32:23 2017
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Mon, 28 Aug 2017 13:32:23 +0200
+Subject: CouchDB - managing design documents?
+In-Reply-To: <D5C457F8.23631%aharnum@ocadu.ca>
+References: <D5C457F8.23631%aharnum@ocadu.ca>
+Message-ID: <CAE9TW9DomeKHK9k+Fn726DCCewF7JMT08JXDKGTSDTJ8M-7c5w@mail.gmail.com>
+
+Hi, Alan:
+
+Thanks again for starting yet another interesting and important
+discussion.  I've had to do a lot of this in my own work, and have
+alternated between:
+
+   1. Storing the design documents as raw JSON (mainly for testing).  This
+   is similar to the approach used in the example you shared.
+   2. Writing design documents using couchapp
+   <https://github.com/couchapp/couchapp>.
+
+The first approach seems easy enough, but is a bit tedious on a few fronts:
+
+   1. It's difficult to write even moderately complex functions as escaped
+   strings.
+   2. Replacing an existing design document is a bit tedious, as it
+   involves either looking up the current document's _rev or DELETEing and
+   then POSTing the replacement.
+   3. Although it's possible to require libraries from a design document
+   <http://docs.couchdb.org/en/2.0.0/query-server/javascript.html#require>,
+   this is pretty hard to manage using raw JSON files.
+
+Couchapp makes each of these easier:
+
+   1. You just save your functions to a file, which you can run through our
+   standard linting and more easily check for syntax errors.  You can even
+   write unit tests against the functions you plan to use in your design
+   documents.  This is especially helpful when developing reduce functions,
+   which can be a bear to troubleshoot with CouchDB or PouchDB.
+   2. Although it's trivial, couchapp makes it very easy to update design
+   docs repeatedly.
+   3. Couchapp makes it easier to bundle dependencies as part of your
+   design document (basically by deploying them to a "lib" or similar
+   directory within a design document's directory).
+
+That being said, couchapp is something I have only relied on reluctantly.
+I don't use it in tests, for example, as it seems a bit much to me to
+introduce a whole stack of dependencies (python, required libraries) just
+to solve what's a fairly simple use case.  Antranig and I have previously
+talked about building a Fluid component to assist with creating design
+documents, and it seems like a good time to broaden and refresh that
+discussion.
+
+Regardless of whomever else is interested, I would be very happy to work
+together with you (and I'm assuming Antranig) on a ticket outlining the use
+cases in more detail.  Depending on the scope of what we agree is needed, I
+might end up simply building it the next time I need to work on a batch of
+design documents.  I'd also be very happy to help review something someone
+else builds and test that in my own work.
+
+Cheers,
+
+
+Tony
+
+On Thu, Aug 24, 2017 at 4:16 PM, Harnum, Alan <aharnum at ocadu.ca> wrote:
+
+> Hi all,
+>
+> We (Greg Moss & myself) are curious to know the opinions of others who've
+> worked with it (especially in the context of Infusion / Kettle) about how
+> to best manage design documents when using CouchDB as part of an
+> application.
+>
+> Specifically, what approaches have worked for externalizing design
+> document code, ensuring the database has the latest design document code,
+> etc?
+>
+> I know one example of doing this is in gpii-oauth2-datastore, which is a
+> JSON externalization of the views that is imported to the DB as part of
+> application provisioning, described at: https://github.com/GPII/un
+> iversal/tree/master/gpii/node_modules/gpii-oauth2/gpii-oauth
+> 2-datastore/dbViews
+>
+> I am wondering if people have seen or considered other approaches.
+>
+> My own feeling is that it would be useful to be able to model an expected
+> CouchDB database design document as an Infusion component, with the
+> component taking responsibility for ensuring a set of view functions are
+> present in the specified DB, but I don't feel a great certainty about this.
+>
+> Curious as to the thoughts of others!
+>
+> Alan
+>
+> *ALAN HARNUM*
+> SENIOR INCLUSIVE DEVELOPER
+> INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+>
+> *E *aharnum at ocadu.ca <//aharnum at ocadu.ca>
+>
+> *OCAD UNIVERSITY*
+> 100 McCaul Street, Toronto, Canada, M5T 1W1
+> www.ocadu.ca <http://ocadu.ca/>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170828/13f32e25/attachment.html>
+
+From aharnum at ocadu.ca  Mon Aug 28 15:19:59 2017
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Mon, 28 Aug 2017 15:19:59 +0000
+Subject: CouchDB - managing design documents?
+In-Reply-To: <CAE9TW9DomeKHK9k+Fn726DCCewF7JMT08JXDKGTSDTJ8M-7c5w@mail.gmail.com>
+References: <D5C457F8.23631%aharnum@ocadu.ca>
+ <CAE9TW9DomeKHK9k+Fn726DCCewF7JMT08JXDKGTSDTJ8M-7c5w@mail.gmail.com>
+Message-ID: <27413DB2-1635-4F6E-88CA-A7B0D31A4F9B@ocadu.ca>
+
+Hi Tony,
+
+Thanks for the replies ? we?ve also been looking at the various Couchapp implementations, but have been hesitant both for what you cite below (large additional stack of dependencies) and this part of the current CouchDB docs: http://docs.couchdb.org/en/2.1.0/ddocs/, which discourages the previously-promoted ?CouchApps? paradigm that the various CouchApp tools are designed to use. My sense is that the various Couchapp projects are not under terribly active development in light of this change in CouchDB?s latest documentation.
+
+I?d also be an advocate of a Fluid component for capturing views and perhaps other configuration aspects of an Infusion application that intends to make use of CouchDB - I actually did some experimentation in this direction last Friday, which I?ve now cleaned up a bit and added some documentation: https://github.com/waharnum/couch-config
+
+In my ideal world I think I?d be able to write a CouchDB configuration for an application in pure Infusion rather than pushing JSON around with curl or other tools.
+
+From: Tony Atkins <tony at raisingthefloor.org>
+Date: Monday, August 28, 2017 at 7:32 AM
+To: "Harnum, Alan" <aharnum at ocadu.ca>
+Cc: Fluid Work <fluid-work at fluidproject.org>
+Subject: Re: CouchDB - managing design documents?
+
+Hi, Alan:
+
+Thanks again for starting yet another interesting and important discussion.  I've had to do a lot of this in my own work, and have alternated between:
+
+  1.  Storing the design documents as raw JSON (mainly for testing).  This is similar to the approach used in the example you shared.
+  2.  Writing design documents using couchapp<https://github.com/couchapp/couchapp>.
+The first approach seems easy enough, but is a bit tedious on a few fronts:
+
+  1.  It's difficult to write even moderately complex functions as escaped strings.
+  2.  Replacing an existing design document is a bit tedious, as it involves either looking up the current document's _rev or DELETEing and then POSTing the replacement.
+  3.  Although it's possible to require libraries from a design document<http://docs.couchdb.org/en/2.0.0/query-server/javascript.html#require>, this is pretty hard to manage using raw JSON files.
+Couchapp makes each of these easier:
+
+  1.  You just save your functions to a file, which you can run through our standard linting and more easily check for syntax errors.  You can even write unit tests against the functions you plan to use in your design documents.  This is especially helpful when developing reduce functions, which can be a bear to troubleshoot with CouchDB or PouchDB.
+  2.  Although it's trivial, couchapp makes it very easy to update design docs repeatedly.
+  3.  Couchapp makes it easier to bundle dependencies as part of your design document (basically by deploying them to a "lib" or similar directory within a design document's directory).
+That being said, couchapp is something I have only relied on reluctantly.  I don't use it in tests, for example, as it seems a bit much to me to introduce a whole stack of dependencies (python, required libraries) just to solve what's a fairly simple use case.  Antranig and I have previously talked about building a Fluid component to assist with creating design documents, and it seems like a good time to broaden and refresh that discussion.
+
+Regardless of whomever else is interested, I would be very happy to work together with you (and I'm assuming Antranig) on a ticket outlining the use cases in more detail.  Depending on the scope of what we agree is needed, I might end up simply building it the next time I need to work on a batch of design documents.  I'd also be very happy to help review something someone else builds and test that in my own work.
+
+Cheers,
+
+
+Tony
+
+On Thu, Aug 24, 2017 at 4:16 PM, Harnum, Alan <aharnum at ocadu.ca<mailto:aharnum at ocadu.ca>> wrote:
+Hi all,
+
+We (Greg Moss & myself) are curious to know the opinions of others who've worked with it (especially in the context of Infusion / Kettle) about how to best manage design documents when using CouchDB as part of an application.
+
+Specifically, what approaches have worked for externalizing design document code, ensuring the database has the latest design document code, etc?
+
+I know one example of doing this is in gpii-oauth2-datastore, which is a JSON externalization of the views that is imported to the DB as part of application provisioning, described at: https://github.com/GPII/universal/tree/master/gpii/node_modules/gpii-oauth2/gpii-oauth2-datastore/dbViews
+
+I am wondering if people have seen or considered other approaches.
+
+My own feeling is that it would be useful to be able to model an expected CouchDB database design document as an Infusion component, with the component taking responsibility for ensuring a set of view functions are present in the specified DB, but I don't feel a great certainty about this.
+
+Curious as to the thoughts of others!
+
+Alan
+
+ALAN HARNUM
+SENIOR INCLUSIVE DEVELOPER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+E aharnum at ocadu.ca<mailto://aharnum at ocadu.ca>
+
+OCAD UNIVERSITY
+100 McCaul Street, Toronto, Canada, M5T 1W1
+www.ocadu.ca<http://ocadu.ca/>
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170828/fce84c48/attachment.html>
+
+From sbates at ocadu.ca  Mon Aug 28 15:31:32 2017
+From: sbates at ocadu.ca (Bates, Simon)
+Date: Mon, 28 Aug 2017 15:31:32 +0000
+Subject: CouchDB - managing design documents?
+In-Reply-To: <27413DB2-1635-4F6E-88CA-A7B0D31A4F9B@ocadu.ca>
+References: <D5C457F8.23631%aharnum@ocadu.ca>
+ <CAE9TW9DomeKHK9k+Fn726DCCewF7JMT08JXDKGTSDTJ8M-7c5w@mail.gmail.com>,
+ <27413DB2-1635-4F6E-88CA-A7B0D31A4F9B@ocadu.ca>
+Message-ID: <YTXPR0101MB127811036ECBB85AE7FBE7EFB89E0@YTXPR0101MB1278.CANPRD01.PROD.OUTLOOK.COM>
+
+To broaden this topic slightly, I'm thinking that some form of data migration automation would also be important to have, in addition to updating design documents. For example, if a document structure is modified, we would want to have an automated way of updating existing data to the new structure.
+
+Do we have anything currently existing to manage data migration and document structure evolution? If not, I'm thinking it would be worth including the topic in discussions on managing design documents.
+
+Simon
+
+________________________________________
+From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> on behalf of Harnum, Alan <aharnum at ocadu.ca>
+Sent: August 28, 2017 11:19:59 AM
+To: Tony Atkins
+Cc: Fluid Work
+Subject: Re: CouchDB - managing design documents?
+
+Hi Tony,
+
+Thanks for the replies ? we?ve also been looking at the various Couchapp implementations, but have been hesitant both for what you cite below (large additional stack of dependencies) and this part of the current CouchDB docs: http://docs.couchdb.org/en/2.1.0/ddocs/, which discourages the previously-promoted ?CouchApps? paradigm that the various CouchApp tools are designed to use. My sense is that the various Couchapp projects are not under terribly active development in light of this change in CouchDB?s latest documentation.
+
+I?d also be an advocate of a Fluid component for capturing views and perhaps other configuration aspects of an Infusion application that intends to make use of CouchDB - I actually did some experimentation in this direction last Friday, which I?ve now cleaned up a bit and added some documentation: https://github.com/waharnum/couch-config
+
+In my ideal world I think I?d be able to write a CouchDB configuration for an application in pure Infusion rather than pushing JSON around with curl or other tools.
+
+From: Tony Atkins <tony at raisingthefloor.org>
+Date: Monday, August 28, 2017 at 7:32 AM
+To: "Harnum, Alan" <aharnum at ocadu.ca>
+Cc: Fluid Work <fluid-work at fluidproject.org>
+Subject: Re: CouchDB - managing design documents?
+
+Hi, Alan:
+
+Thanks again for starting yet another interesting and important discussion.  I've had to do a lot of this in my own work, and have alternated between:
+
+  1.  Storing the design documents as raw JSON (mainly for testing).  This is similar to the approach used in the example you shared.
+  2.  Writing design documents using couchapp<https://github.com/couchapp/couchapp>.
+The first approach seems easy enough, but is a bit tedious on a few fronts:
+
+  1.  It's difficult to write even moderately complex functions as escaped strings.
+  2.  Replacing an existing design document is a bit tedious, as it involves either looking up the current document's _rev or DELETEing and then POSTing the replacement.
+  3.  Although it's possible to require libraries from a design document<http://docs.couchdb.org/en/2.0.0/query-server/javascript.html#require>, this is pretty hard to manage using raw JSON files.
+Couchapp makes each of these easier:
+
+  1.  You just save your functions to a file, which you can run through our standard linting and more easily check for syntax errors.  You can even write unit tests against the functions you plan to use in your design documents.  This is especially helpful when developing reduce functions, which can be a bear to troubleshoot with CouchDB or PouchDB.
+  2.  Although it's trivial, couchapp makes it very easy to update design docs repeatedly.
+  3.  Couchapp makes it easier to bundle dependencies as part of your design document (basically by deploying them to a "lib" or similar directory within a design document's directory).
+That being said, couchapp is something I have only relied on reluctantly.  I don't use it in tests, for example, as it seems a bit much to me to introduce a whole stack of dependencies (python, required libraries) just to solve what's a fairly simple use case.  Antranig and I have previously talked about building a Fluid component to assist with creating design documents, and it seems like a good time to broaden and refresh that discussion.
+
+Regardless of whomever else is interested, I would be very happy to work together with you (and I'm assuming Antranig) on a ticket outlining the use cases in more detail.  Depending on the scope of what we agree is needed, I might end up simply building it the next time I need to work on a batch of design documents.  I'd also be very happy to help review something someone else builds and test that in my own work.
+
+Cheers,
+
+
+Tony
+
+On Thu, Aug 24, 2017 at 4:16 PM, Harnum, Alan <aharnum at ocadu.ca<mailto:aharnum at ocadu.ca>> wrote:
+Hi all,
+
+We (Greg Moss & myself) are curious to know the opinions of others who've worked with it (especially in the context of Infusion / Kettle) about how to best manage design documents when using CouchDB as part of an application.
+
+Specifically, what approaches have worked for externalizing design document code, ensuring the database has the latest design document code, etc?
+
+I know one example of doing this is in gpii-oauth2-datastore, which is a JSON externalization of the views that is imported to the DB as part of application provisioning, described at: https://github.com/GPII/universal/tree/master/gpii/node_modules/gpii-oauth2/gpii-oauth2-datastore/dbViews
+
+I am wondering if people have seen or considered other approaches.
+
+My own feeling is that it would be useful to be able to model an expected CouchDB database design document as an Infusion component, with the component taking responsibility for ensuring a set of view functions are present in the specified DB, but I don't feel a great certainty about this.
+
+Curious as to the thoughts of others!
+
+Alan
+
+ALAN HARNUM
+SENIOR INCLUSIVE DEVELOPER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+E aharnum at ocadu.ca<mailto://aharnum at ocadu.ca>
+
+OCAD UNIVERSITY
+100 McCaul Street, Toronto, Canada, M5T 1W1
+www.ocadu.ca<http://ocadu.ca/>
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From tony at raisingthefloor.org  Tue Aug 29 09:14:39 2017
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Tue, 29 Aug 2017 11:14:39 +0200
+Subject: CouchDB - managing design documents?
+In-Reply-To: <YTXPR0101MB127811036ECBB85AE7FBE7EFB89E0@YTXPR0101MB1278.CANPRD01.PROD.OUTLOOK.COM>
+References: <D5C457F8.23631%aharnum@ocadu.ca>
+ <CAE9TW9DomeKHK9k+Fn726DCCewF7JMT08JXDKGTSDTJ8M-7c5w@mail.gmail.com>
+ <27413DB2-1635-4F6E-88CA-A7B0D31A4F9B@ocadu.ca>
+ <YTXPR0101MB127811036ECBB85AE7FBE7EFB89E0@YTXPR0101MB1278.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <CAE9TW9BmEtQoSL=sidKDtHYmKJZv7_oC0YAUYOo5O8iqB0_m4w@mail.gmail.com>
+
+Hi, Simon:
+
+That's a fair point, at a minimum we should be aware of the need and see
+what if any ground work we can take care of in working on managing design
+documents.
+
+As far as I know we do not currently have a general solution to managing
+data migrations.  In the rare cases when I've needed to restructure, I've
+used a bulk read, transform, and bulk update, but obviously that's only a
+very temporary solution.
+
+At the risk of entangling this conversation with another fairly big topic,
+one idea that comes to mind is using versioned JSON schemas and some
+convention of indicating what schema is used for a particular record (for
+example, a URI pointing to the schema).  That would let us:
+
+   1. Detect existing corrupt or incomplete records.
+   2. Limit a migration to a particular type and/or version of a record.
+   3. Verify that the results of the migration are themselves valid.
+   4. Determine which records have already been migrated, and which have
+   not.
+
+Anyway, we should bring up the topic in the architecture meeting and set up
+an initial meeting in the next week or so.  With that in mind, I have
+created a Doodle Poll:
+
+https://doodle.com/poll/snpxb4f496g289pk
+
+Cheers,
+
+
+Tony
+
+On Mon, Aug 28, 2017 at 5:31 PM, Bates, Simon <sbates at ocadu.ca> wrote:
+
+> To broaden this topic slightly, I'm thinking that some form of data
+> migration automation would also be important to have, in addition to
+> updating design documents. For example, if a document structure is
+> modified, we would want to have an automated way of updating existing data
+> to the new structure.
+>
+> Do we have anything currently existing to manage data migration and
+> document structure evolution? If not, I'm thinking it would be worth
+> including the topic in discussions on managing design documents.
+>
+> Simon
+>
+> ________________________________________
+> From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> on behalf of
+> Harnum, Alan <aharnum at ocadu.ca>
+> Sent: August 28, 2017 11:19:59 AM
+> To: Tony Atkins
+> Cc: Fluid Work
+> Subject: Re: CouchDB - managing design documents?
+>
+> Hi Tony,
+>
+> Thanks for the replies ? we?ve also been looking at the various Couchapp
+> implementations, but have been hesitant both for what you cite below (large
+> additional stack of dependencies) and this part of the current CouchDB
+> docs: http://docs.couchdb.org/en/2.1.0/ddocs/, which discourages the
+> previously-promoted ?CouchApps? paradigm that the various CouchApp tools
+> are designed to use. My sense is that the various Couchapp projects are not
+> under terribly active development in light of this change in CouchDB?s
+> latest documentation.
+>
+> I?d also be an advocate of a Fluid component for capturing views and
+> perhaps other configuration aspects of an Infusion application that intends
+> to make use of CouchDB - I actually did some experimentation in this
+> direction last Friday, which I?ve now cleaned up a bit and added some
+> documentation: https://github.com/waharnum/couch-config
+>
+> In my ideal world I think I?d be able to write a CouchDB configuration for
+> an application in pure Infusion rather than pushing JSON around with curl
+> or other tools.
+>
+> From: Tony Atkins <tony at raisingthefloor.org>
+> Date: Monday, August 28, 2017 at 7:32 AM
+> To: "Harnum, Alan" <aharnum at ocadu.ca>
+> Cc: Fluid Work <fluid-work at fluidproject.org>
+> Subject: Re: CouchDB - managing design documents?
+>
+> Hi, Alan:
+>
+> Thanks again for starting yet another interesting and important
+> discussion.  I've had to do a lot of this in my own work, and have
+> alternated between:
+>
+>   1.  Storing the design documents as raw JSON (mainly for testing).  This
+> is similar to the approach used in the example you shared.
+>   2.  Writing design documents using couchapp<https://github.com/
+> couchapp/couchapp>.
+> The first approach seems easy enough, but is a bit tedious on a few fronts:
+>
+>   1.  It's difficult to write even moderately complex functions as escaped
+> strings.
+>   2.  Replacing an existing design document is a bit tedious, as it
+> involves either looking up the current document's _rev or DELETEing and
+> then POSTing the replacement.
+>   3.  Although it's possible to require libraries from a design document<
+> http://docs.couchdb.org/en/2.0.0/query-server/javascript.html#require>,
+> this is pretty hard to manage using raw JSON files.
+> Couchapp makes each of these easier:
+>
+>   1.  You just save your functions to a file, which you can run through
+> our standard linting and more easily check for syntax errors.  You can even
+> write unit tests against the functions you plan to use in your design
+> documents.  This is especially helpful when developing reduce functions,
+> which can be a bear to troubleshoot with CouchDB or PouchDB.
+>   2.  Although it's trivial, couchapp makes it very easy to update design
+> docs repeatedly.
+>   3.  Couchapp makes it easier to bundle dependencies as part of your
+> design document (basically by deploying them to a "lib" or similar
+> directory within a design document's directory).
+> That being said, couchapp is something I have only relied on reluctantly.
+> I don't use it in tests, for example, as it seems a bit much to me to
+> introduce a whole stack of dependencies (python, required libraries) just
+> to solve what's a fairly simple use case.  Antranig and I have previously
+> talked about building a Fluid component to assist with creating design
+> documents, and it seems like a good time to broaden and refresh that
+> discussion.
+>
+> Regardless of whomever else is interested, I would be very happy to work
+> together with you (and I'm assuming Antranig) on a ticket outlining the use
+> cases in more detail.  Depending on the scope of what we agree is needed, I
+> might end up simply building it the next time I need to work on a batch of
+> design documents.  I'd also be very happy to help review something someone
+> else builds and test that in my own work.
+>
+> Cheers,
+>
+>
+> Tony
+>
+> On Thu, Aug 24, 2017 at 4:16 PM, Harnum, Alan <aharnum at ocadu.ca<mailto:
+> aharnum at ocadu.ca>> wrote:
+> Hi all,
+>
+> We (Greg Moss & myself) are curious to know the opinions of others who've
+> worked with it (especially in the context of Infusion / Kettle) about how
+> to best manage design documents when using CouchDB as part of an
+> application.
+>
+> Specifically, what approaches have worked for externalizing design
+> document code, ensuring the database has the latest design document code,
+> etc?
+>
+> I know one example of doing this is in gpii-oauth2-datastore, which is a
+> JSON externalization of the views that is imported to the DB as part of
+> application provisioning, described at: https://github.com/GPII/
+> universal/tree/master/gpii/node_modules/gpii-oauth2/gpii-
+> oauth2-datastore/dbViews
+>
+> I am wondering if people have seen or considered other approaches.
+>
+> My own feeling is that it would be useful to be able to model an expected
+> CouchDB database design document as an Infusion component, with the
+> component taking responsibility for ensuring a set of view functions are
+> present in the specified DB, but I don't feel a great certainty about this.
+>
+> Curious as to the thoughts of others!
+>
+> Alan
+>
+> ALAN HARNUM
+> SENIOR INCLUSIVE DEVELOPER
+> INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+>
+> E aharnum at ocadu.ca<mailto://aharnum at ocadu.ca>
+>
+> OCAD UNIVERSITY
+> 100 McCaul Street, Toronto, Canada, M5T 1W1
+> www.ocadu.ca<http://ocadu.ca/>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:
+> fluid-work at lists.idrc.ocad.ca>
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170829/baf3619b/attachment.html>
+
+From georgi.todorov at asteasolutions.com  Tue Aug 29 14:07:21 2017
+From: georgi.todorov at asteasolutions.com (Georgi Todorov)
+Date: Tue, 29 Aug 2017 17:07:21 +0300
+Subject: Fwd: Infusion questions
+In-Reply-To: <CAMM6eE-9p=zspYYTUYzRhamwcZ2nz5kcPL-KEcAe8g1RSKvwrQ@mail.gmail.com>
+References: <CAMM6eE-9p=zspYYTUYzRhamwcZ2nz5kcPL-KEcAe8g1RSKvwrQ@mail.gmail.com>
+Message-ID: <CAMM6eE9EgEuT9D9a8FTr_uioDM_B1jdt19FMnwoiN4MHKh+dYA@mail.gmail.com>
+
+Hi everyone,
+
+As you know, we have currently focused on visual tasks until the changes to
+the PCP API are finalized. We were wondering what would be the best way (in
+terms of Infusion) to display the user?s settings in the PCP window. Below
+you can find the two approaches with which we experimented along with some
+questions about them. Please let us know which of them is better or if we
+should use something else. Any other comments or suggestions will also be
+greatly appreciated.
+
+Approach 1: Using rendererComponents and dynamic subcomponents
+
+Branch url: https://github.com/danailbd/gpii-app/tree/poc/
+dynamicSubcomponent
+
+HTML file url: https://github.com/danailbd/gpii-app/blob/poc/
+dynamicSubcomponent/src/html/settings.html
+
+JavaScript file url: https://github.com/danailbd/gpii-app/blob/poc/
+dynamicSubcomponent/src/settings.js
+
+Description: Our idea was to have a viewComponent (
+gpii.app.settings.mainWindow) which will have several dynamic
+subcomponents. Each of them will be a rendererComponent representing a
+single user setting. For reference, please refer to HTML and JavaScript
+files whose links are provided above.
+
+Problem: As you can see, there are 3 settings to be displayed (defined in
+the gpii.app.settings.controls component). However, only the last setting
+is shown to the user even though a total of 3 dynamic subcomponents are
+created and rendered. Do we need to place some additional markup or provide
+other options to the components? configurations?
+
+
+Approach 2: Using rendererComponent with a repeat expander
+
+Branch url: https://github.com/danailbd/gpii-app/tree/poc/repeatExpander
+
+HTML file url: https://github.com/danailbd/gpii-app/blob/poc/
+repeatExpander/src/html/settings.html
+
+JavaScript file url: https://github.com/danailbd/gpii-app/blob/poc/
+repeatExpander/src/settings.js
+
+Description: The idea here was to have a single rendererComponent which
+will use a fluid.renderer.repeat expander to generate the markup for all of
+the user?s settings.
+
+Problem: Nothing is shown in the browser window. Upon inspection of the DOM
+tree, one can see that the element whose class is flc-controlItem is not
+present at all. What else do we need to specify in the components?
+configurations or in the HTML in order for the expander to produce the
+expected results? Does using an expander make sense in this case as each
+individual setting can be a complicated unit which may require to have a
+separate Infusion component for itself?
+
+And one more thing - where can we post such questions (which include code
+snippets or links to code) in the future?
+
+Best regards,
+
+The Astea Team
+
+-- 
+*The information in this e-mail and any accompanying files is intended only 
+for the recipients named above. This message may contain CONFIDENTIAL 
+INFORMATION THAT IS LEGALLY PRIVILEGED. If you are not an intended 
+recipient, you may not download, copy, disseminate, distribute or use in 
+any way the information in this e-mail. Any of these actions can be a 
+criminal offense. If you have received this e-mail in error, please notify 
+Astea Solutions AD immediately by reply e-mail, and delete this e-mail and 
+any copies of it.*
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170829/e711e265/attachment.html>
+
+From antranig.basman at colorado.edu  Wed Aug 30 12:57:03 2017
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Wed, 30 Aug 2017 13:57:03 +0100
+Subject: Fwd: Infusion questions
+In-Reply-To: <CAMM6eE9EgEuT9D9a8FTr_uioDM_B1jdt19FMnwoiN4MHKh+dYA@mail.gmail.com>
+References: <CAMM6eE-9p=zspYYTUYzRhamwcZ2nz5kcPL-KEcAe8g1RSKvwrQ@mail.gmail.com>
+ <CAMM6eE9EgEuT9D9a8FTr_uioDM_B1jdt19FMnwoiN4MHKh+dYA@mail.gmail.com>
+Message-ID: <abc3df02-7cff-2ab7-d326-ae851672a1b5@colorado.edu>
+
+Thanks for these questions Georgi - we'll try to discuss this a bit further with Justin later today but here 
+are some answers to these specific questions.
+The Infusion renderer has been deprecated for a while, since it was designed some time ago in a rather 
+different technological environment and it has some significant limitations. However, there is still a fair 
+amount of use of it in the codebase, and it hasn't yet been replaced with a single preferred approach.
+
+In terms of your Approach 1, there are a couple of problems - firstly, the renderer does not naturally 
+recurse through child components when accumulating protoTrees - the renderer predates the Infusion component 
+system and expects the renderer prototree to be returned complete in a single pass. You can either do this 
+iteration yourself by querying your child components on startup (e.g. with fluid.queryIoCSelector) or by 
+distributing a listener down to your children which they all notify when they are created.
+Secondly, the renderer doesn't permit two components to share the same id - in this case "controlName". To 
+repeat a component it is necessary to emit an id with a colon, e.g. controlName:1 etc. which is something 
+that the repetition expander will do for you automatically.
+
+In terms of Approach 2, this is close to working - there are a few points which have slipped -
+i) the selectors which relate to repeating material need to be registered in "repeatingSelectors" in the 
+rendererComponent's options
+ii) there is a missing layer of quoting in the repeated component tree - it should read 
+"${{controlItemInfo}}" rather than just "${controlItemInfo}" (you could probably have written valuebinding 
+rather than value with just the one level of quoting, but I haven't tested this), and
+iii) the repeatID needs to match the selector name of "controlItem"
+iv) since you have no extra level of containment in your markup, the repeating tree needs to consist simply 
+of a leaf component (UIBound) itself, and so its key should be "value" rather than "controlId" -
+compare with the example in the docs at 
+http://docs.fluidproject.org/infusion/development/RendererComponentTreeExpanders.html
+
+Adjusting your component defaults to read as follows:
+
+     fluid.defaults("gpii.app.settings.controls", {
+         gradeNames: ["fluid.rendererComponent"],
+         model: {
+             controlItems: [
+                 "Setting One",
+                 "Setting Two",
+                 "Setting Three"
+             ]
+         },
+         selectors: {
+             controlItem: ".flc-controlItem"
+         },
+         repeatingSelectors: ["controlItem"],
+         protoTree: {
+             expander: {
+                 type: "fluid.renderer.repeat",
+                 repeatID: "controlItem",
+                 controlledBy: "controlItems",
+                 pathAs: "controlItemInfo",
+                 tree: {
+                     value: "${{controlItemInfo}}"
+                 }
+             }
+         },
+         renderOnInit: true
+     });
+
+will let it work.
+
+
+Although the renderer is pretty cumbersome to use, it might be helpful to be able to share code with the 
+"adjusters" already written as part of the preferences framework, as for example seen in "UIOptions" or the 
+browser plugin which Justin Obara is currently working on for the APCP, named "UIO+". So it might be worth 
+trying to make this approach work, together with the use of the template fetching scheme that we currently 
+use in UIO - let's talk further today.
+
+Cheers,
+
+Antranig
+
+On 29/08/2017 15:07, Georgi Todorov wrote:
+> Hi everyone,
+> 
+> 
+> As you know, we have currently focused on visual tasks until the changes to the PCP API are finalized. We 
+> were wondering what would be the best way (in terms of Infusion) to display the user?s settings in the PCP 
+> window. Below you can find the two approaches with which we experimented along with some questions about 
+> them. Please let us know which of them is better or if we should use something else. Any other comments or 
+> suggestions will also be greatly appreciated.
+> 
+> 
+> Approach 1: Using rendererComponents and dynamic subcomponents
+> 
+> Branch url: https://github.com/danailbd/gpii-app/tree/poc/dynamicSubcomponent 
+> <https://github.com/danailbd/gpii-app/tree/poc/dynamicSubcomponent>
+> 
+> HTML file url: https://github.com/danailbd/gpii-app/blob/poc/dynamicSubcomponent/src/html/settings.html 
+> <https://github.com/danailbd/gpii-app/blob/poc/dynamicSubcomponent/src/html/settings.html>
+> 
+> JavaScript file url: https://github.com/danailbd/gpii-app/blob/poc/dynamicSubcomponent/src/settings.js 
+> <https://github.com/danailbd/gpii-app/blob/poc/dynamicSubcomponent/src/settings.js>
+> 
+> Description: Our idea was to have a viewComponent(gpii.app.settings.mainWindow) which will have several 
+> dynamic subcomponents. Each of them will be a rendererComponentrepresenting a single user setting. For 
+> reference, please refer to HTML and JavaScript files whose links are provided above.
+> 
+> Problem: As you can see, there are 3 settings to be displayed (defined in the 
+> gpii.app.settings.controlscomponent). However, only the last setting is shown to the user even though a 
+> total of 3 dynamic subcomponents are created and rendered. Do we need to place some additional markup or 
+> provide other options to the components? configurations?
+> 
+> 
+> 
+> Approach 2: Using rendererComponent with a repeat expander
+> 
+> Branch url: https://github.com/danailbd/gpii-app/tree/poc/repeatExpander 
+> <https://github.com/danailbd/gpii-app/tree/poc/repeatExpander>
+> 
+> HTML file url: https://github.com/danailbd/gpii-app/blob/poc/repeatExpander/src/html/settings.html 
+> <https://github.com/danailbd/gpii-app/blob/poc/repeatExpander/src/html/settings.html>
+> 
+> JavaScript file url: https://github.com/danailbd/gpii-app/blob/poc/repeatExpander/src/settings.js 
+> <https://github.com/danailbd/gpii-app/blob/poc/repeatExpander/src/settings.js>
+> 
+> Description: The idea here was to have a single rendererComponentwhich will use a 
+> fluid.renderer.repeatexpander to generate the markup for all of the user?s settings.
+> 
+> Problem: Nothing is shown in the browser window. Upon inspection of the DOM tree, one can see that the 
+> element whose class is flc-controlItemis not present at all. What else do we need to specify in the 
+> components? configurations or in the HTML in order for the expander to produce the expected results? Does 
+> using an expander make sense in this case as each individual setting can be a complicated unit which may 
+> require to have a separate Infusion component for itself?
+> 
+> 
+> And one more thing - where can we post such questions (which include code snippets or links to code) in the 
+> future?
+> 
+> 
+> Best regards,
+> 
+> The Astea Team
+> 
+> 
+> 
+> /The information in this e-mail and any accompanying files is intended only for the recipients named above. 
+> This message may contain CONFIDENTIAL INFORMATION THAT IS LEGALLY PRIVILEGED. If you are not an intended 
+> recipient, you may not download, copy, disseminate, distribute or use in any way the information in this 
+> e-mail. Any of these actions can be a criminal offense. If you have received this e-mail in error, please 
+> notify *Astea Solutions AD*immediately by reply e-mail, and delete this e-mail and any copies of it./
+> 
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+> 
+
+
+From tony at raisingthefloor.org  Wed Aug 30 16:45:29 2017
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Wed, 30 Aug 2017 18:45:29 +0200
+Subject: CouchDB - managing design documents?
+In-Reply-To: <CAE9TW9BmEtQoSL=sidKDtHYmKJZv7_oC0YAUYOo5O8iqB0_m4w@mail.gmail.com>
+References: <D5C457F8.23631%aharnum@ocadu.ca>
+ <CAE9TW9DomeKHK9k+Fn726DCCewF7JMT08JXDKGTSDTJ8M-7c5w@mail.gmail.com>
+ <27413DB2-1635-4F6E-88CA-A7B0D31A4F9B@ocadu.ca>
+ <YTXPR0101MB127811036ECBB85AE7FBE7EFB89E0@YTXPR0101MB1278.CANPRD01.PROD.OUTLOOK.COM>
+ <CAE9TW9BmEtQoSL=sidKDtHYmKJZv7_oC0YAUYOo5O8iqB0_m4w@mail.gmail.com>
+Message-ID: <CAE9TW9DwL5QKRMvwE+dCWQdbqXL0hT=-9zBxkq4ZyEQA9gFO8A@mail.gmail.com>
+
+Hi, All.
+
+Monday the 11th looks like the only day that works for everyone.  I am
+waiting to chat with Colin on his return before picking the time slot.
+Please hold 15:00-17:30 CET on that date for now, I will get back with the
+final time on the 4th.
+
+Cheers,
+
+
+Tony
+
+On Tue, Aug 29, 2017 at 11:14 AM, Tony Atkins <tony at raisingthefloor.org>
+wrote:
+
+> Hi, Simon:
+>
+> That's a fair point, at a minimum we should be aware of the need and see
+> what if any ground work we can take care of in working on managing design
+> documents.
+>
+> As far as I know we do not currently have a general solution to managing
+> data migrations.  In the rare cases when I've needed to restructure, I've
+> used a bulk read, transform, and bulk update, but obviously that's only a
+> very temporary solution.
+>
+> At the risk of entangling this conversation with another fairly big topic,
+> one idea that comes to mind is using versioned JSON schemas and some
+> convention of indicating what schema is used for a particular record (for
+> example, a URI pointing to the schema).  That would let us:
+>
+>    1. Detect existing corrupt or incomplete records.
+>    2. Limit a migration to a particular type and/or version of a record.
+>    3. Verify that the results of the migration are themselves valid.
+>    4. Determine which records have already been migrated, and which have
+>    not.
+>
+> Anyway, we should bring up the topic in the architecture meeting and set
+> up an initial meeting in the next week or so.  With that in mind, I have
+> created a Doodle Poll:
+>
+> https://doodle.com/poll/snpxb4f496g289pk
+>
+> Cheers,
+>
+>
+> Tony
+>
+> On Mon, Aug 28, 2017 at 5:31 PM, Bates, Simon <sbates at ocadu.ca> wrote:
+>
+>> To broaden this topic slightly, I'm thinking that some form of data
+>> migration automation would also be important to have, in addition to
+>> updating design documents. For example, if a document structure is
+>> modified, we would want to have an automated way of updating existing data
+>> to the new structure.
+>>
+>> Do we have anything currently existing to manage data migration and
+>> document structure evolution? If not, I'm thinking it would be worth
+>> including the topic in discussions on managing design documents.
+>>
+>> Simon
+>>
+>> ________________________________________
+>> From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> on behalf of
+>> Harnum, Alan <aharnum at ocadu.ca>
+>> Sent: August 28, 2017 11:19:59 AM
+>> To: Tony Atkins
+>> Cc: Fluid Work
+>> Subject: Re: CouchDB - managing design documents?
+>>
+>> Hi Tony,
+>>
+>> Thanks for the replies ? we?ve also been looking at the various Couchapp
+>> implementations, but have been hesitant both for what you cite below (large
+>> additional stack of dependencies) and this part of the current CouchDB
+>> docs: http://docs.couchdb.org/en/2.1.0/ddocs/, which discourages the
+>> previously-promoted ?CouchApps? paradigm that the various CouchApp tools
+>> are designed to use. My sense is that the various Couchapp projects are not
+>> under terribly active development in light of this change in CouchDB?s
+>> latest documentation.
+>>
+>> I?d also be an advocate of a Fluid component for capturing views and
+>> perhaps other configuration aspects of an Infusion application that intends
+>> to make use of CouchDB - I actually did some experimentation in this
+>> direction last Friday, which I?ve now cleaned up a bit and added some
+>> documentation: https://github.com/waharnum/couch-config
+>>
+>> In my ideal world I think I?d be able to write a CouchDB configuration
+>> for an application in pure Infusion rather than pushing JSON around with
+>> curl or other tools.
+>>
+>> From: Tony Atkins <tony at raisingthefloor.org>
+>> Date: Monday, August 28, 2017 at 7:32 AM
+>> To: "Harnum, Alan" <aharnum at ocadu.ca>
+>> Cc: Fluid Work <fluid-work at fluidproject.org>
+>> Subject: Re: CouchDB - managing design documents?
+>>
+>> Hi, Alan:
+>>
+>> Thanks again for starting yet another interesting and important
+>> discussion.  I've had to do a lot of this in my own work, and have
+>> alternated between:
+>>
+>>   1.  Storing the design documents as raw JSON (mainly for testing).
+>> This is similar to the approach used in the example you shared.
+>>   2.  Writing design documents using couchapp<https://github.com/co
+>> uchapp/couchapp>.
+>> The first approach seems easy enough, but is a bit tedious on a few
+>> fronts:
+>>
+>>   1.  It's difficult to write even moderately complex functions as
+>> escaped strings.
+>>   2.  Replacing an existing design document is a bit tedious, as it
+>> involves either looking up the current document's _rev or DELETEing and
+>> then POSTing the replacement.
+>>   3.  Although it's possible to require libraries from a design document<
+>> http://docs.couchdb.org/en/2.0.0/query-server/javascript.html#require>,
+>> this is pretty hard to manage using raw JSON files.
+>> Couchapp makes each of these easier:
+>>
+>>   1.  You just save your functions to a file, which you can run through
+>> our standard linting and more easily check for syntax errors.  You can even
+>> write unit tests against the functions you plan to use in your design
+>> documents.  This is especially helpful when developing reduce functions,
+>> which can be a bear to troubleshoot with CouchDB or PouchDB.
+>>   2.  Although it's trivial, couchapp makes it very easy to update design
+>> docs repeatedly.
+>>   3.  Couchapp makes it easier to bundle dependencies as part of your
+>> design document (basically by deploying them to a "lib" or similar
+>> directory within a design document's directory).
+>> That being said, couchapp is something I have only relied on
+>> reluctantly.  I don't use it in tests, for example, as it seems a bit much
+>> to me to introduce a whole stack of dependencies (python, required
+>> libraries) just to solve what's a fairly simple use case.  Antranig and I
+>> have previously talked about building a Fluid component to assist with
+>> creating design documents, and it seems like a good time to broaden and
+>> refresh that discussion.
+>>
+>> Regardless of whomever else is interested, I would be very happy to work
+>> together with you (and I'm assuming Antranig) on a ticket outlining the use
+>> cases in more detail.  Depending on the scope of what we agree is needed, I
+>> might end up simply building it the next time I need to work on a batch of
+>> design documents.  I'd also be very happy to help review something someone
+>> else builds and test that in my own work.
+>>
+>> Cheers,
+>>
+>>
+>> Tony
+>>
+>> On Thu, Aug 24, 2017 at 4:16 PM, Harnum, Alan <aharnum at ocadu.ca<mailto:
+>> aharnum at ocadu.ca>> wrote:
+>> Hi all,
+>>
+>> We (Greg Moss & myself) are curious to know the opinions of others who've
+>> worked with it (especially in the context of Infusion / Kettle) about how
+>> to best manage design documents when using CouchDB as part of an
+>> application.
+>>
+>> Specifically, what approaches have worked for externalizing design
+>> document code, ensuring the database has the latest design document code,
+>> etc?
+>>
+>> I know one example of doing this is in gpii-oauth2-datastore, which is a
+>> JSON externalization of the views that is imported to the DB as part of
+>> application provisioning, described at: https://github.com/GPII/univer
+>> sal/tree/master/gpii/node_modules/gpii-oauth2/gpii-oauth
+>> 2-datastore/dbViews
+>>
+>> I am wondering if people have seen or considered other approaches.
+>>
+>> My own feeling is that it would be useful to be able to model an expected
+>> CouchDB database design document as an Infusion component, with the
+>> component taking responsibility for ensuring a set of view functions are
+>> present in the specified DB, but I don't feel a great certainty about this.
+>>
+>> Curious as to the thoughts of others!
+>>
+>> Alan
+>>
+>> ALAN HARNUM
+>> SENIOR INCLUSIVE DEVELOPER
+>> INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+>>
+>> E aharnum at ocadu.ca<mailto://aharnum at ocadu.ca>
+>>
+>> OCAD UNIVERSITY
+>> 100 McCaul Street, Toronto, Canada, M5T 1W1
+>> www.ocadu.ca<http://ocadu.ca/>
+>>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:
+>> fluid-work at lists.idrc.ocad.ca>
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>
+>>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170830/c920026c/attachment.html>
+
+From jhung at ocadu.ca  Wed Aug 30 19:47:58 2017
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Wed, 30 Aug 2017 19:47:58 +0000
+Subject: Upgrade normalize.css in Infusion
+Message-ID: <YTXPR0101MB168028A506E3CAAAC4B4E954D49C0@YTXPR0101MB1680.CANPRD01.PROD.OUTLOOK.COM>
+
+In a recent update to the Floe website, we are using a <details><summary> block for the figure caption (reference this entry on MDN<https://developer.mozilla.org/en/docs/Web/HTML/Element/details> for details on <details>). This will allow a user to expand the caption to see additional information, while keeping it all accessible.
+
+
+It would appear that the version of normalize that comes with Infusion does not support Firefox's list-item implementation of the summary element. This github issue<https://github.com/necolas/normalize.css/issues/640> explains the exact same scenario we are encountering on the Floe site.
+
+
+To see this issue in action, visit this page<http://floeproject.org/news/2017-08-30-self-assessment-toolkit.html> on the Floe site. Notice how the expander triangle visually appears in Webkit browsers, but not in Firefox. We can fix this issue on the website by using a different version of normalize.css.
+
+
+Should Infusion upgrade its version of normalize? Infusion has normalize 4.1.1<https://github.com/fluid-project/infusion/blob/master/src/lib/normalize/css/normalize.css>, and the current version is 7.0.0<https://github.com/necolas/normalize.css>.
+
+
+- Jon.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170830/589baea8/attachment.html>
+
+From obara.justin at gmail.com  Thu Aug 31 12:25:25 2017
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 31 Aug 2017 12:25:25 +0000
+Subject: Upgrade normalize.css in Infusion
+In-Reply-To: <YTXPR0101MB168028A506E3CAAAC4B4E954D49C0@YTXPR0101MB1680.CANPRD01.PROD.OUTLOOK.COM>
+References: <YTXPR0101MB168028A506E3CAAAC4B4E954D49C0@YTXPR0101MB1680.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <CAG0oyYLuMxJq0Um5HHA8U225k6UEm_MSqR=YO4cHkXKWvNjLeg@mail.gmail.com>
+
+For those interested, there is a change log
+<https://github.com/necolas/normalize.css/blob/master/CHANGELOG.md> for
+normalize. It?s probably worth trying to upgrade to get the latest version
+in Infusion.
+
+Thanks
+Justin
+
+
+On August 30, 2017 at 3:48:58 PM, Hung, Jonathan (jhung at ocadu.ca) wrote:
+
+In a recent update to the Floe website, we are using a <details><summary>
+block for the figure caption (reference this entry on MDN
+<https://developer.mozilla.org/en/docs/Web/HTML/Element/details> for
+details on <details>). This will allow a user to expand the caption to see
+additional information, while keeping it all accessible.
+
+
+It would appear that the version of normalize that comes with Infusion does
+not support Firefox's list-item implementation of the summary element. This
+github issue <https://github.com/necolas/normalize.css/issues/640> explains
+the exact same scenario we are encountering on the Floe site.
+
+
+To see this issue in action, visit this page
+<http://floeproject.org/news/2017-08-30-self-assessment-toolkit.html> on
+the Floe site. Notice how the expander triangle visually appears in Webkit
+browsers, but not in Firefox. We can fix this issue on the website by using
+a different version of normalize.css.
+
+
+Should Infusion upgrade its version of normalize? Infusion has normalize
+4.1.1
+<https://github.com/fluid-project/infusion/blob/master/src/lib/normalize/css/normalize.css>,
+and the current version is 7.0.0 <https://github.com/necolas/normalize.css>.
+
+
+- Jon.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170831/cec262b2/attachment.html>
+
+From jhung at ocadu.ca  Thu Aug 31 13:58:01 2017
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Thu, 31 Aug 2017 13:58:01 +0000
+Subject: Community Design Crit - Sep. 5 Storytelling Tool (pt. 2)
+Message-ID: <YQBPR0101MB1667D625C7F59BFAC03887C3D49D0@YQBPR0101MB1667.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+For the design crit Sep 5, we will be continuing our discussion on the Storytelling tool for the Social Justice Repair Kit (or "SJRK").
+
+Related links:
+
+  *   SJRK Web Storytelling Tools<https://wiki.fluidproject.org/display/fluid/SJRK+Web+Storytelling+Tools>
+  *   Storytelling Tools and Examples<https://wiki.fluidproject.org/display/fluid/Storytelling+and+Story-gathering+Resources%2C+Tools+and+Examples>
+
+The meeting will be from 10:00am to 11:00am ET on Sep 5 and will be hosted in the Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto, and online in the Fluid-Standup Vidyo room.
+
+To join the conversation online, please download and install the Vidyo app<https://conf.inclusivedesign.ca/> on your computer or portable device first. Then join the Vidyo conference in the fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI><https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> room.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+- Jon.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170831/4d34232c/attachment.html>
+
+From aharnum at ocadu.ca  Thu Aug 31 14:01:25 2017
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Thu, 31 Aug 2017 14:01:25 +0000
+Subject: Community Design Crit - Sep. 5 Storytelling Tool (pt. 2)
+In-Reply-To: <YQBPR0101MB1667D625C7F59BFAC03887C3D49D0@YQBPR0101MB1667.CANPRD01.PROD.OUTLOOK.COM>
+References: <YQBPR0101MB1667D625C7F59BFAC03887C3D49D0@YQBPR0101MB1667.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <E7C0F82F-9EE9-4240-8FF6-145CAD282EFF@ocadu.ca>
+
+Hi Jon,
+
+I think we?d decided to do this one on the 12th instead to give ourselves some more time to work on the designs, and avoid doing it right after the long weekend.
+
+See this email from Dana to the SJRK list: http://lists.idrc.ocadu.ca/pipermail/sojustrepairit/2017-August/000039.html
+
+From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> on behalf of "Hung, Jonathan" <jhung at ocadu.ca>
+Date: Thursday, August 31, 2017 at 9:58 AM
+To: Fluid Work <fluid-work at fluidproject.org>
+Subject: Community Design Crit - Sep. 5 Storytelling Tool (pt. 2)
+
+
+Hi everyone,
+
+For the design crit Sep 5, we will be continuing our discussion on the Storytelling tool for the Social Justice Repair Kit (or "SJRK").
+
+
+Related links:
+
+  *   SJRK Web Storytelling Tools<https://wiki.fluidproject.org/display/fluid/SJRK+Web+Storytelling+Tools>
+  *   Storytelling Tools and Examples<https://wiki.fluidproject.org/display/fluid/Storytelling+and+Story-gathering+Resources%2C+Tools+and+Examples>
+
+The meeting will be from 10:00am to 11:00am ET on Sep 5 and will be hosted in the Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto, and online in the Fluid-Standup Vidyo room.
+
+To join the conversation online, please download and install the Vidyo app<https://conf.inclusivedesign.ca/> on your computer or portable device first. Then join the Vidyo conference in the fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> room.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+- Jon.
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170831/ce75b474/attachment.html>
+
+From jhung at ocadu.ca  Thu Aug 31 14:04:56 2017
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Thu, 31 Aug 2017 14:04:56 +0000
+Subject: Community Design Crit - Sep. 5 Storytelling Tool (pt. 2)
+In-Reply-To: <E7C0F82F-9EE9-4240-8FF6-145CAD282EFF@ocadu.ca>
+References: <YQBPR0101MB1667D625C7F59BFAC03887C3D49D0@YQBPR0101MB1667.CANPRD01.PROD.OUTLOOK.COM>,
+ <E7C0F82F-9EE9-4240-8FF6-145CAD282EFF@ocadu.ca>
+Message-ID: <YQBPR0101MB1667726D0978BCFD04BCAD3CD49D0@YQBPR0101MB1667.CANPRD01.PROD.OUTLOOK.COM>
+
+Thanks for pointing that out Alan.
+
+
+If anyone has something they would like to discuss for Sep 5 let me know.
+
+
+- Jon.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+
+________________________________
+From: Harnum, Alan
+Sent: August 31, 2017 10:01:25 AM
+To: Hung, Jonathan; Fluid Work
+Cc: Ayotte, Dana
+Subject: Re: Community Design Crit - Sep. 5 Storytelling Tool (pt. 2)
+
+Hi Jon,
+
+I think we?d decided to do this one on the 12th instead to give ourselves some more time to work on the designs, and avoid doing it right after the long weekend.
+
+See this email from Dana to the SJRK list: http://lists.idrc.ocadu.ca/pipermail/sojustrepairit/2017-August/000039.html
+
+From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> on behalf of "Hung, Jonathan" <jhung at ocadu.ca>
+Date: Thursday, August 31, 2017 at 9:58 AM
+To: Fluid Work <fluid-work at fluidproject.org>
+Subject: Community Design Crit - Sep. 5 Storytelling Tool (pt. 2)
+
+
+Hi everyone,
+
+For the design crit Sep 5, we will be continuing our discussion on the Storytelling tool for the Social Justice Repair Kit (or "SJRK").
+
+
+Related links:
+
+  *   SJRK Web Storytelling Tools<https://wiki.fluidproject.org/display/fluid/SJRK+Web+Storytelling+Tools>
+  *   Storytelling Tools and Examples<https://wiki.fluidproject.org/display/fluid/Storytelling+and+Story-gathering+Resources%2C+Tools+and+Examples>
+
+The meeting will be from 10:00am to 11:00am ET on Sep 5 and will be hosted in the Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto, and online in the Fluid-Standup Vidyo room.
+
+To join the conversation online, please download and install the Vidyo app<https://conf.inclusivedesign.ca/> on your computer or portable device first. Then join the Vidyo conference in the fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> room.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+- Jon.
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170831/071d031f/attachment.html>
+
+From jhung at ocadu.ca  Thu Aug 31 15:01:05 2017
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Thu, 31 Aug 2017 15:01:05 +0000
+Subject: Community Design Crit - Sep. 5 Storytelling Tool (pt. 2)
+In-Reply-To: <YQBPR0101MB1667726D0978BCFD04BCAD3CD49D0@YQBPR0101MB1667.CANPRD01.PROD.OUTLOOK.COM>
+References: <YQBPR0101MB1667D625C7F59BFAC03887C3D49D0@YQBPR0101MB1667.CANPRD01.PROD.OUTLOOK.COM>,
+ <E7C0F82F-9EE9-4240-8FF6-145CAD282EFF@ocadu.ca>,
+ <YQBPR0101MB1667726D0978BCFD04BCAD3CD49D0@YQBPR0101MB1667.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <YQBPR0101MB16676ED3642F8B4788BD9697D49D0@YQBPR0101MB1667.CANPRD01.PROD.OUTLOOK.COM>
+
+A topic is now scheduled for September 5th... we will be talking about a new idea for content simplification for UI Options. There isn't any artifact at the moment aside from the current content simplification adjuster in the Preferences Framework demo<http://build.fluidproject.org/infusion/demos/prefsFramework/>.
+
+
+- Jon.
+
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+
+________________________________
+From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> on behalf of Hung, Jonathan <jhung at ocadu.ca>
+Sent: August 31, 2017 10:04:56 AM
+To: Harnum, Alan; Fluid Work
+Subject: Re: Community Design Crit - Sep. 5 Storytelling Tool (pt. 2)
+
+
+Thanks for pointing that out Alan.
+
+
+If anyone has something they would like to discuss for Sep 5 let me know.
+
+
+- Jon.
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+
+________________________________
+From: Harnum, Alan
+Sent: August 31, 2017 10:01:25 AM
+To: Hung, Jonathan; Fluid Work
+Cc: Ayotte, Dana
+Subject: Re: Community Design Crit - Sep. 5 Storytelling Tool (pt. 2)
+
+Hi Jon,
+
+I think we?d decided to do this one on the 12th instead to give ourselves some more time to work on the designs, and avoid doing it right after the long weekend.
+
+See this email from Dana to the SJRK list: http://lists.idrc.ocadu.ca/pipermail/sojustrepairit/2017-August/000039.html
+
+From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> on behalf of "Hung, Jonathan" <jhung at ocadu.ca>
+Date: Thursday, August 31, 2017 at 9:58 AM
+To: Fluid Work <fluid-work at fluidproject.org>
+Subject: Community Design Crit - Sep. 5 Storytelling Tool (pt. 2)
+
+
+Hi everyone,
+
+For the design crit Sep 5, we will be continuing our discussion on the Storytelling tool for the Social Justice Repair Kit (or "SJRK").
+
+
+Related links:
+
+  *   SJRK Web Storytelling Tools<https://wiki.fluidproject.org/display/fluid/SJRK+Web+Storytelling+Tools>
+  *   Storytelling Tools and Examples<https://wiki.fluidproject.org/display/fluid/Storytelling+and+Story-gathering+Resources%2C+Tools+and+Examples>
+
+The meeting will be from 10:00am to 11:00am ET on Sep 5 and will be hosted in the Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto, and online in the Fluid-Standup Vidyo room.
+
+To join the conversation online, please download and install the Vidyo app<https://conf.inclusivedesign.ca/> on your computer or portable device first. Then join the Vidyo conference in the fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> room.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+- Jon.
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170831/2624cf89/attachment.html>
+
+From dandimitrov at asteasolutions.com  Thu Aug 31 15:44:52 2017
+From: dandimitrov at asteasolutions.com (Danail Dimitrov)
+Date: Thu, 31 Aug 2017 18:44:52 +0300
+Subject: Additional Infusion questions
+Message-ID: <CA+u4JazLu+H4mnQ68SSCnJ7W6+vnOBSrGB38yMot75yLJ86r4Q@mail.gmail.com>
+
+*Hi everyone,As it was mentioned on the Architecture meeting yesterday,
+we've been engaged in adding multiple components, based on an array input
+with unknown length - a list of user settings' metadata. Every setting
+specifies which adjuster (widget) to be used for it. There are a few more
+questions we'd like to ask your opinion about in addition to what we
+discussed today.Firstly, as the PCP is not aware of the number and type of
+the adjusters (the same adjuster may appear multiple times) which are to be
+shown, a static approach seems to not be applicable for us. Having that in
+mind, we expect our components (adjusters) to have their own template
+(markup) which is to be injected with their initialization. Does this make
+sense?We'd also like to know what convention you follow for keeping such
+markups. When do you favor using inline definition like in
+https://github.com/amb26/fluid-authoring/blob/FLUID-4884/src/client/js/ComponentGraph.js#L43
+<https://github.com/amb26/fluid-authoring/blob/FLUID-4884/src/client/js/ComponentGraph.js#L43>versus
+using an external file?On a similar note, keeping related markup in an
+external file (an `.html` file) led to another question: What is the proper
+way of loading the markup and injecting it within a given container? We
+followed the example supplied here -
+http://docs.fluidproject.org/infusion/development/ResourceLoader.html#using-fluid-resourceloader
+<http://docs.fluidproject.org/infusion/development/ResourceLoader.html#using-fluid-resourceloader->
+- but we're not sure if this is the best way of accomplishing this. Here's
+a draft of our idea -
+https://github.com/danailbd/gpii-app/blob/widgets/drop_down/src/widgets.js#L13
+<https://github.com/danailbd/gpii-app/blob/widgets/drop_down/src/widgets.js#L13>
+. Are we on the right path?Any comments would be helpful!Best regards,The
+Astea Team*
+
+-- 
+*The information in this e-mail and any accompanying files is intended only 
+for the recipients named above. This message may contain CONFIDENTIAL 
+INFORMATION THAT IS LEGALLY PRIVILEGED. If you are not an intended 
+recipient, you may not download, copy, disseminate, distribute or use in 
+any way the information in this e-mail. Any of these actions can be a 
+criminal offense. If you have received this e-mail in error, please notify 
+Astea Solutions AD immediately by reply e-mail, and delete this e-mail and 
+any copies of it.*
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170831/f9d634e7/attachment.html>
+
+From aharnum at ocadu.ca  Thu Aug 31 18:40:22 2017
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Thu, 31 Aug 2017 18:40:22 +0000
+Subject: CouchDB - managing design documents?
+In-Reply-To: <CAE9TW9DwL5QKRMvwE+dCWQdbqXL0hT=-9zBxkq4ZyEQA9gFO8A@mail.gmail.com>
+References: <D5C457F8.23631%aharnum@ocadu.ca>
+ <CAE9TW9DomeKHK9k+Fn726DCCewF7JMT08JXDKGTSDTJ8M-7c5w@mail.gmail.com>
+ <27413DB2-1635-4F6E-88CA-A7B0D31A4F9B@ocadu.ca>
+ <YTXPR0101MB127811036ECBB85AE7FBE7EFB89E0@YTXPR0101MB1278.CANPRD01.PROD.OUTLOOK.COM>
+ <CAE9TW9BmEtQoSL=sidKDtHYmKJZv7_oC0YAUYOo5O8iqB0_m4w@mail.gmail.com>
+ <CAE9TW9DwL5QKRMvwE+dCWQdbqXL0hT=-9zBxkq4ZyEQA9gFO8A@mail.gmail.com>
+Message-ID: <F346A697-FE0D-4B37-BDE7-D204F611397F@ocadu.ca>
+
+Thanks Tony ? looking forward to talking about this.
+
+Gregor & I have been continuing work on an Infusion component for managing design documents (and a few other basic Couch config functions), since we have need of it for a current project: https://issues.fluidproject.org/browse/SJRK-6
+
+While I wouldn?t consider this close to final form, the example hopefully gets the intent across: https://github.com/waharnum/couch-config/blob/master/examples/js/couchConfigBasic.js
+
+I think JSON schema could be additionally powerful if we can find an approach to use them within the context of the validate_doc_update function of a design document. I think this would be possible using the require feature available in Couch: http://docs.couchdb.org/en/2.0.0/query-server/javascript.html#require
+
+I could see a version of an Infusion-based CouchDB config component that did something like the following:
+
+
+1)       Managed a set of JSON schema
+
+2)       Loaded those schema to Couch
+
+3)       Generated validate_doc_update functions appropriately based on those schema
+
+A common convention in Couch seems to be the use of a ?type? field on documents that should be subject to validation, in order to access a particular set of validation rules. The ?type? field in this scenario could be the JSON schema reference or similar.
+
+From: Tony Atkins <tony at raisingthefloor.org>
+Date: Wednesday, August 30, 2017 at 12:45 PM
+To: "Bates, Simon" <sbates at ocadu.ca>
+Cc: "Harnum, Alan" <aharnum at ocadu.ca>, Fluid Work <fluid-work at fluidproject.org>
+Subject: Re: CouchDB - managing design documents?
+
+Hi, All.
+
+Monday the 11th looks like the only day that works for everyone.  I am waiting to chat with Colin on his return before picking the time slot.  Please hold 15:00-17:30 CET on that date for now, I will get back with the final time on the 4th.
+
+Cheers,
+
+
+Tony
+
+On Tue, Aug 29, 2017 at 11:14 AM, Tony Atkins <tony at raisingthefloor.org<mailto:tony at raisingthefloor.org>> wrote:
+Hi, Simon:
+
+That's a fair point, at a minimum we should be aware of the need and see what if any ground work we can take care of in working on managing design documents.
+
+As far as I know we do not currently have a general solution to managing data migrations.  In the rare cases when I've needed to restructure, I've used a bulk read, transform, and bulk update, but obviously that's only a very temporary solution.
+
+At the risk of entangling this conversation with another fairly big topic, one idea that comes to mind is using versioned JSON schemas and some convention of indicating what schema is used for a particular record (for example, a URI pointing to the schema).  That would let us:
+
+  1.  Detect existing corrupt or incomplete records.
+  2.  Limit a migration to a particular type and/or version of a record.
+  3.  Verify that the results of the migration are themselves valid.
+  4.  Determine which records have already been migrated, and which have not.
+Anyway, we should bring up the topic in the architecture meeting and set up an initial meeting in the next week or so.  With that in mind, I have created a Doodle Poll:
+
+https://doodle.com/poll/snpxb4f496g289pk
+
+Cheers,
+
+
+Tony
+
+On Mon, Aug 28, 2017 at 5:31 PM, Bates, Simon <sbates at ocadu.ca<mailto:sbates at ocadu.ca>> wrote:
+To broaden this topic slightly, I'm thinking that some form of data migration automation would also be important to have, in addition to updating design documents. For example, if a document structure is modified, we would want to have an automated way of updating existing data to the new structure.
+
+Do we have anything currently existing to manage data migration and document structure evolution? If not, I'm thinking it would be worth including the topic in discussions on managing design documents.
+
+Simon
+
+________________________________________
+From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca<mailto:fluid-work-bounces at lists.idrc.ocad.ca>> on behalf of Harnum, Alan <aharnum at ocadu.ca<mailto:aharnum at ocadu.ca>>
+Sent: August 28, 2017 11:19:59 AM
+To: Tony Atkins
+Cc: Fluid Work
+Subject: Re: CouchDB - managing design documents?
+
+Hi Tony,
+
+Thanks for the replies ? we?ve also been looking at the various Couchapp implementations, but have been hesitant both for what you cite below (large additional stack of dependencies) and this part of the current CouchDB docs: http://docs.couchdb.org/en/2.1.0/ddocs/, which discourages the previously-promoted ?CouchApps? paradigm that the various CouchApp tools are designed to use. My sense is that the various Couchapp projects are not under terribly active development in light of this change in CouchDB?s latest documentation.
+
+I?d also be an advocate of a Fluid component for capturing views and perhaps other configuration aspects of an Infusion application that intends to make use of CouchDB - I actually did some experimentation in this direction last Friday, which I?ve now cleaned up a bit and added some documentation: https://github.com/waharnum/couch-config
+
+In my ideal world I think I?d be able to write a CouchDB configuration for an application in pure Infusion rather than pushing JSON around with curl or other tools.
+
+From: Tony Atkins <tony at raisingthefloor.org<mailto:tony at raisingthefloor.org>>
+Date: Monday, August 28, 2017 at 7:32 AM
+To: "Harnum, Alan" <aharnum at ocadu.ca<mailto:aharnum at ocadu.ca>>
+Cc: Fluid Work <fluid-work at fluidproject.org<mailto:fluid-work at fluidproject.org>>
+Subject: Re: CouchDB - managing design documents?
+
+Hi, Alan:
+
+Thanks again for starting yet another interesting and important discussion.  I've had to do a lot of this in my own work, and have alternated between:
+
+  1.  Storing the design documents as raw JSON (mainly for testing).  This is similar to the approach used in the example you shared.
+  2.  Writing design documents using couchapp<https://github.com/couchapp/couchapp>.
+The first approach seems easy enough, but is a bit tedious on a few fronts:
+
+  1.  It's difficult to write even moderately complex functions as escaped strings.
+  2.  Replacing an existing design document is a bit tedious, as it involves either looking up the current document's _rev or DELETEing and then POSTing the replacement.
+  3.  Although it's possible to require libraries from a design document<http://docs.couchdb.org/en/2.0.0/query-server/javascript.html#require>, this is pretty hard to manage using raw JSON files.
+Couchapp makes each of these easier:
+
+  1.  You just save your functions to a file, which you can run through our standard linting and more easily check for syntax errors.  You can even write unit tests against the functions you plan to use in your design documents.  This is especially helpful when developing reduce functions, which can be a bear to troubleshoot with CouchDB or PouchDB.
+  2.  Although it's trivial, couchapp makes it very easy to update design docs repeatedly.
+  3.  Couchapp makes it easier to bundle dependencies as part of your design document (basically by deploying them to a "lib" or similar directory within a design document's directory).
+That being said, couchapp is something I have only relied on reluctantly.  I don't use it in tests, for example, as it seems a bit much to me to introduce a whole stack of dependencies (python, required libraries) just to solve what's a fairly simple use case.  Antranig and I have previously talked about building a Fluid component to assist with creating design documents, and it seems like a good time to broaden and refresh that discussion.
+
+Regardless of whomever else is interested, I would be very happy to work together with you (and I'm assuming Antranig) on a ticket outlining the use cases in more detail.  Depending on the scope of what we agree is needed, I might end up simply building it the next time I need to work on a batch of design documents.  I'd also be very happy to help review something someone else builds and test that in my own work.
+
+Cheers,
+
+
+Tony
+
+On Thu, Aug 24, 2017 at 4:16 PM, Harnum, Alan <aharnum at ocadu.ca<mailto:aharnum at ocadu.ca><mailto:aharnum at ocadu.ca<mailto:aharnum at ocadu.ca>>> wrote:
+Hi all,
+
+We (Greg Moss & myself) are curious to know the opinions of others who've worked with it (especially in the context of Infusion / Kettle) about how to best manage design documents when using CouchDB as part of an application.
+
+Specifically, what approaches have worked for externalizing design document code, ensuring the database has the latest design document code, etc?
+
+I know one example of doing this is in gpii-oauth2-datastore, which is a JSON externalization of the views that is imported to the DB as part of application provisioning, described at: https://github.com/GPII/universal/tree/master/gpii/node_modules/gpii-oauth2/gpii-oauth2-datastore/dbViews
+
+I am wondering if people have seen or considered other approaches.
+
+My own feeling is that it would be useful to be able to model an expected CouchDB database design document as an Infusion component, with the component taking responsibility for ensuring a set of view functions are present in the specified DB, but I don't feel a great certainty about this.
+
+Curious as to the thoughts of others!
+
+Alan
+
+ALAN HARNUM
+SENIOR INCLUSIVE DEVELOPER
+INCLUSIVE DESIGN RESEARCH CENTRE, OCAD UNIVERSITY
+
+E aharnum at ocadu.ca<mailto:aharnum at ocadu.ca><mailto://aharnum at ocadu.ca<mailto:aharnum at ocadu.ca>>
+
+OCAD UNIVERSITY
+100 McCaul Street, Toronto, Canada, M5T 1W1
+www.ocadu.ca<http://www.ocadu.ca><http://ocadu.ca/>
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca><mailto:fluid-work at lists.idrc.ocad.ca<mailto:fluid-work at lists.idrc.ocad.ca>>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20170831/4ae0116c/attachment.html>
+
+From antranig.basman at colorado.edu  Thu Aug 31 23:01:54 2017
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Fri, 1 Sep 2017 00:01:54 +0100
+Subject: Additional Infusion questions
+In-Reply-To: <CA+u4JazLu+H4mnQ68SSCnJ7W6+vnOBSrGB38yMot75yLJ86r4Q@mail.gmail.com>
+References: <CA+u4JazLu+H4mnQ68SSCnJ7W6+vnOBSrGB38yMot75yLJ86r4Q@mail.gmail.com>
+Message-ID: <ee2b8243-3fbf-bbf2-bbeb-daa471bac7ca@colorado.edu>
+
+Cheers for these good questions, Danail.
+
+For the first question(s), we generally favour having markup in its own file when i) there are more than a 
+couple of tags involved, ii) the markup may be worked on by different teams with different skills, iii) 
+there seems to be some reuse potential for the markup/component at different sites in an application or an 
+overall architecture.
+
+Your approach in the code snippet you have pasted looks good. In practice, you will want to consolidate all 
+resource loading into a single component at the top of the component tree, in order to avoid multiple 
+fetches for the same template. Compare with the way that an Infusion "prefsEditor" is held within a tree 
+rooted at a "prefsEditorLoader":
+https://github.com/fluid-project/infusion/blob/master/src/framework/preferences/js/PrefsEditor.js#L31
+
+You will want to split up responsibility for loading from responsibility for injecting the markup - but this 
+will happen naturally as you build a larger design which renders multiple widgets.
+
+Other comments on the code -
+
+i) You have a race on lines 22 between the different listeners to the "onResourcesLoaded" event - the 
+ordering of JSON keys can't be depended on to be stable, and so the sequencing right now is just happening 
+by accident. You can add at line 24 an annotation
+
+priority: "before:render"
+
+to ensure that the sequence will always be as you want.
+
+ii) There's a problem with the model binding of the dropdown component. Although it would be nice if 
+expressions like "${{dropDown}.model.selection}" established the appropriate bi-directional linkage (there's 
+no reason why this couldn't be the case), in practice the renderer is too dim. Fully-qualified IoC 
+references like this as they appear in renderer trees are read-only. You'll instead need to write here, 
+"${selection}" - the renderer is only intelligent enough to set up synchronisation with a component's own 
+model. You can then get rid of the event binding at line 47 (as well as the onOptionChanged event) and 
+replace it with an implicit model relay between the component models - e.g. on line 47 you will instead write
+
+model: {
+     selection: "{dropDown}.model.selection"
+}
+http://docs.fluidproject.org/infusion/development/ModelRelay.html#implicit-model-relay-style
+
+You can then respond to any changes at the top-level model by writing the listener there - e.g.
+
+modelListeners: {
+     "": "{that}.events.doSomething"...
+}
+
+ii) a) expanding on what this will require in your full design - when "dropDownHolder" is some kind of 
+dynamic component, the model relay will itself have to be dynamic. There is some limited scope for direct 
+dynamism in a relay definition - for example, you can arrange for a single path segment element to be 
+interpolated by an IoC reference as in
+
+https://github.com/fluid-project/infusion/blob/master/tests/framework-tests/core/js/DataBindingTests.js#L872
+
+
+however, I imagine you will want more free-form dynamism than this since you will want to bind each widget's 
+update directly onto the root model holding the user's preference set. This is what these rather cumbersome 
+and hard-wired pieces of code in the preferences framework achieve here -
+
+https://github.com/fluid-project/infusion/blob/master/src/framework/preferences/js/Panels.js#L183
+and here
+https://github.com/fluid-project/infusion/blob/master/src/framework/preferences/js/Panels.js#L549
+horrible!
+
+but instead I recommend you use a more modern approach and synthesise the model relay options at the point 
+you generate the dynamic component. This implies that you will need to hide all the "static" configuration 
+for the holder component in its grade list, and write a definition like this:
+
+https://github.com/fluid-project/kettle/blob/master/lib/KettleRequest.js#L27
+
+This approach allows you total dynamic control over the dynamic component's options. In this case you would 
+arrange, e.g. that arguments.0 holds something like
+{
+     type: "gpii.app.widgets.dropDownHolder",
+     model: {
+         selection: "{rootModelHolder}.model.<any path you like here>"
+     }
+}
+
+You can see another example of this approach here:
+https://github.com/GPII/gpii-express/blob/master/src/js/handler.js#L192
+and here
+https://github.com/amb26/fluid-authoring/blob/FLUID-4884/src/client/js/ComponentGraph.js#L152
+
+it seems to arise quite regularly than a certain kind of Infusion application centres itself around a 
+certain "heart of dynamism" where a component of an essentially arbitrary type and configuration gets 
+constructed, and yours is clearly one of this kind.
+
+Good luck and I look forward to talking with you more about your design tomorrow. Unforunately I've burned 
+through all the time I might have used to work on the rendering sample for you, but it looks like you're 
+making progress in the right direction with your own sample already.
+
+Cheers,
+
+Antranig.
+
+
+On 31/08/2017 16:44, Danail Dimitrov wrote:
+> *
+> 
+> Hi everyone,
+> 
+> 
+> As it was mentioned on the Architecture meeting yesterday, we've been engaged in adding multiple components, 
+> based on an array input with unknown length - a list of user settings' metadata. Every setting specifies 
+> which adjuster (widget) to be used for it. There are a few more questions we'd like to ask your opinion 
+> about in addition to what we discussed today.
+> 
+> 
+> Firstly, as the PCP is not aware of the number and type of the adjusters (the same adjuster may appear 
+> multiple times) which are to be shown, a static approach seems to not be applicable for us. Having that in 
+> mind, we expect our components (adjusters) to have their own template (markup) which is to be injected with 
+> their initialization. Does this make sense?
+> 
+> 
+> We'd also like to know what convention you follow for keeping such markups. When do you favor using inline 
+> definition like in https://github.com/amb26/fluid-authoring/blob/FLUID-4884/src/client/js/ComponentGraph.js#L43
+> 
+> versus using an external file?
+> 
+> 
+> On a similar note, keeping related markup in an external file (an `.html` file) led to another question: 
+> What is the proper way of loading the markup and injecting it within a given container? We followed the 
+> example supplied here - 
+> http://docs.fluidproject.org/infusion/development/ResourceLoader.html#using-fluid-resourceloader 
+> <http://docs.fluidproject.org/infusion/development/ResourceLoader.html#using-fluid-resourceloader->- but 
+> we're not sure if this is the best way of accomplishing this. Here's a draft of our idea - 
+> https://github.com/danailbd/gpii-app/blob/widgets/drop_down/src/widgets.js#L13. Are we on the right path?
+> 
+> 
+> Any comments would be helpful!
+> 
+> 
+> Best regards,
+> 
+> The Astea Team
+> 
+> 
+> 
+> *
+> 
+> /The information in this e-mail and any accompanying files is intended only for the recipients named above. 
+> This message may contain CONFIDENTIAL INFORMATION THAT IS LEGALLY PRIVILEGED. If you are not an intended 
+> recipient, you may not download, copy, disseminate, distribute or use in any way the information in this 
+> e-mail. Any of these actions can be a criminal offense. If you have received this e-mail in error, please 
+> notify *Astea Solutions AD*immediately by reply e-mail, and delete this e-mail and any copies of it./
+> 
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+> 
+
+

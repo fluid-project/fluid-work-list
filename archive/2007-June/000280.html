@@ -1,0 +1,152 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Styles for drag-and-drop?
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Styles%20for%20drag-and-drop%3F&In-Reply-To=%3CA6324E49-FCFA-49B5-9E14-FC424CE5FFDB%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="000278.html">
+   <LINK REL="Next"  HREF="000282.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Styles for drag-and-drop?</H1>
+    <B>Anastasia Cheetham</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Styles%20for%20drag-and-drop%3F&In-Reply-To=%3CA6324E49-FCFA-49B5-9E14-FC424CE5FFDB%40utoronto.ca%3E"
+       TITLE="Styles for drag-and-drop?">a.cheetham at utoronto.ca
+       </A><BR>
+    <I>Fri Jun 29 13:36:04 UTC 2007</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="000278.html">Styles for drag-and-drop?
+</A></li>
+        <LI>Next message: <A HREF="000282.html">Styles for drag-and-drop?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#280">[ date ]</a>
+              <a href="thread.html#280">[ thread ]</a>
+              <a href="subject.html#280">[ subject ]</a>
+              <a href="author.html#280">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>
+On Jun 28, 2007, at 6:58 PM, Daphne Ogle wrote:
+
+&gt;&gt;<i> &gt; Should the appearance of a thumb change to our 'active' look when
+</I>&gt;&gt;<i> &gt; moused over, or should this only happen when clicked on?
+</I>&gt;&gt;<i> &gt;
+</I>&gt;&gt;<i> I believe this should be a click. This will be easy for  
+</I>&gt;&gt;<i> alternative input devices.
+</I>&gt;&gt;<i> If you are going to have multiple options like copy and move you  
+</I>&gt;&gt;<i> might
+</I>&gt;&gt;<i> consider a menu to selec the option.
+</I>&gt;<i> The appearance should only change to the &quot;active&quot; state when the  
+</I>&gt;<i> image is selected (so in this case &quot;clicked on&quot;).  The idea here is  
+</I>&gt;<i> that we are giving the users affordance to know they can do  
+</I>&gt;<i> something with the image so we only want to do that once they  
+</I>&gt;<i> really can do something with it.
+</I>
+What we have currently is this:
+
+- when the user mouses over a thumb, the border darkens
+- when the user actually clicks on the thumb, the border is dark, and  
+the background darkens (same visual appearance as when the users uses  
+arrow keys to select an image
+
+If you want to try this out, and see/feel for yourself the  
+experience, let me know, and I'll point you at a currently running  
+instance. It would be good to know if you think we should remove the  
+dark border on the mouse over.
+&gt;&gt;<i> &gt; While a thumb is being dragged, should a representation of it stay
+</I>&gt;&gt;<i> &gt; somehow where it was originally? If so, what should it look like?
+</I>&gt;&gt;<i> &gt; (Note: If nothing stays there, the space collapses and all of the
+</I>&gt;&gt;<i> &gt; subsequent images move.)
+</I>&gt;&gt;<i> &gt;
+</I>&gt;&gt;<i> The user may escape the move or copy and so it would be easier to  
+</I>&gt;&gt;<i> leave
+</I>&gt;&gt;<i> it there while you drag. It would be good to change the mouse pointer
+</I>&gt;&gt;<i> during th emove.
+</I>&gt;<i> I think the image should stay where it originally is until it is  
+</I>&gt;<i> dropped.  We may want to visually highlight the thumbnail in its  
+</I>&gt;<i> original location while it's being moved.
+</I>
+Ok, this isn't what currently happens. We'll have to look in to  
+changing that.
+
+&gt;<i> Then the moving thumbnail should be a &quot;ghost&quot;.  As, Rich points  
+</I>&gt;<i> out, if the user &quot;lets go&quot; (mouse release) of the thumbnail without  
+</I>&gt;<i> actually dropping it in a new location then it stays where it was.   
+</I>&gt;<i> Leaving the image in it's original location is feedback to that  
+</I>&gt;<i> affect.
+</I>
+Actually, the way the drag-and-drop works, if the imag is 'dropped'  
+into the spaces between the thumbs, it is treated as a move to the  
+end of the list. If it is dropped outside the frame, then it is ignored.
+
+&gt;&gt;<i> &gt; How should 'previewing' of the target location behave? Should a  
+</I>&gt;&gt;<i> ghost
+</I>&gt;&gt;<i> &gt; of the thumb be placed in the target location, or should it be a
+</I>&gt;&gt;<i> &gt; vertical bar, like iPhoto, or something else?
+</I>&gt;&gt;<i> &gt;
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Not sure what you mean by 'previewing.'
+</I>&gt;<i> I like the vertical bar like  in iPhoto.  That way, the &quot;ghost&quot;  
+</I>&gt;<i> itself is sort of on top of the group of thumbnails.  Trying to  
+</I>&gt;<i> show a visual distinction between the thumbnails and the &quot;ghost&quot;  
+</I>&gt;<i> being moved while showing it in it's new location is tricky.  The  
+</I>&gt;<i> vertical bar is distinct from the thumbnails so easy to see and I  
+</I>&gt;<i> think it gives the user appropriate feedback about where it will be  
+</I>&gt;<i> dropped.  I also think the images around the vertical bar will need  
+</I>&gt;<i> to &quot;separate&quot; a bit but just enough to see vertical bar so it can  
+</I>&gt;<i> be a fairly subtle change that isn't distracting to users.
+</I>
+Right now, we have a version of a vertical bar: a side border of the  
+image being dwelled on is highlighted in red, indicating that the  
+image will be dropped on that side. We know this is not ideal.
+
+
+You know Daphne, what would probably be good would be for you to sit  
+down with the current version and play with it, and log any  
+recommended changes in JIRA. Then we'd have a good record, and a  
+better venue for comments.
+
+-- 
+Anastasia Cheetham                   <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">a.cheetham at utoronto.ca</A>
+Software Designer, Fluid Project
+Adaptive Technology Resource Centre / University of Toronto
+
+        &quot;The universe is full of magical things
+         patiently waiting for our wits to grow sharper.&quot;
+                               -- Eden Phillpotts
+
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="000278.html">Styles for drag-and-drop?
+</A></li>
+	<LI>Next message: <A HREF="000282.html">Styles for drag-and-drop?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#280">[ date ]</a>
+              <a href="thread.html#280">[ thread ]</a>
+              <a href="subject.html#280">[ subject ]</a>
+              <a href="author.html#280">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

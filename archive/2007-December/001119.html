@@ -1,0 +1,255 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> [Design Patterns] pattern for marking changed items before save
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BDesign%20Patterns%5D%20pattern%20for%20marking%20changed%20items%20before%20save&In-Reply-To=%3C476150E2.60108%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="001106.html">
+   <LINK REL="Next"  HREF="001120.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>[Design Patterns] pattern for marking changed items before save</H1>
+    <B>Shaw-Han Liem</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BDesign%20Patterns%5D%20pattern%20for%20marking%20changed%20items%20before%20save&In-Reply-To=%3C476150E2.60108%40utoronto.ca%3E"
+       TITLE="[Design Patterns] pattern for marking changed items before save">shawhan.liem at utoronto.ca
+       </A><BR>
+    <I>Thu Dec 13 15:33:54 UTC 2007</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="001106.html">[Design Patterns] pattern for marking changed items before save
+</A></li>
+        <LI>Next message: <A HREF="001120.html">[Design Patterns] pattern for marking changed items before save
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#1119">[ date ]</a>
+              <a href="thread.html#1119">[ thread ]</a>
+              <a href="subject.html#1119">[ subject ]</a>
+              <a href="author.html#1119">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>
+Coming into this a bit late, but I thought I'd throw this into the mix 
+re: 'Confirming Unsaved Changes' with Javascript.
+
+The implementations I've seen use the unBeforeUnload() event to catch 
+browser closing, which as far as I know isn't actually part of the w3c 
+standard (did not work in Safari the last time I tried it). Has anyone 
+seen another way of doing this that plays nice across the target browsers?
+
+Shaw-Han
+
+
+Eli Cochran wrote:
+&gt;<i> Actually there are some nice ways to ask the user to save before 
+</I>&gt;<i> navigating away from a page. 
+</I>&gt;<i> 
+</I>&gt;<i> Before saying what you can do I should say that there will always be 
+</I>&gt;<i> actions that a user can take that will lose data on the page (close the 
+</I>&gt;<i> window, hit the back button, quit the app, etc). Browsers vary on which 
+</I>&gt;<i> of these things they try to /trap/ but for the most part they don't even 
+</I>&gt;<i> try.
+</I>&gt;<i> 
+</I>&gt;<i> But generally the technique is to set up a function that is called when 
+</I>&gt;<i> an elements data is changed and keeps track of what is /dirty/ on the 
+</I>&gt;<i> page (Yep, that's the common nomenclature). Then any action on the page 
+</I>&gt;<i> (link, unload event, etc.) which causes navigation checks in with the 
+</I>&gt;<i> function prior to doing the action, and informs the user of the state of 
+</I>&gt;<i> things and provides them with the opportunity to save or discard their 
+</I>&gt;<i> changes. 
+</I>&gt;<i> 
+</I>&gt;<i> I call this data-safe navigation. One of the components that we write 
+</I>&gt;<i> for Fluid should be a Javascript service that elements on the page, both 
+</I>&gt;<i> data and navigation elements, can use to manage data-safe navigation. 
+</I>&gt;<i> 
+</I>&gt;<i> Not fool-proof but something. 
+</I>&gt;<i> 
+</I>&gt;<i> - Eli 
+</I>&gt;<i> 
+</I>&gt;<i> On Dec 11, 2007, at 10:52 AM, Sean Keesler wrote:
+</I>&gt;<i> 
+</I>&gt;&gt;<i> Interesting...It seems that this pattern assumes that a user is savvy 
+</I>&gt;&gt;<i> enough to know that merely changing things on *this* page does not 
+</I>&gt;&gt;<i> commit them, but that the same assumption about *other* pages can&#8217;t be 
+</I>&gt;&gt;<i> made.
+</I>&gt;&gt;<i> I realize that there may be a greater potential for error if a user 
+</I>&gt;&gt;<i> forgets to save before leaving the entire page, but can the user be 
+</I>&gt;&gt;<i> prompted to save before navigating away from the entire page? (I&#8217;m 
+</I>&gt;&gt;<i> purposefully ignoring the backend state issues for the moment, 
+</I>&gt;&gt;<i> assuming that it COULD be worked out)
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> (Sorry, just really interested in how these sorts of decisions about 
+</I>&gt;&gt;<i> designs are made...other than observing lots of users&#8217; behavior).
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Sean
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> On 12/11/07 1:43 PM, &quot;Eli Cochran&quot; &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">eli at media.berkeley.edu</A> 
+</I>&gt;&gt;<i> &lt;mailto:<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">eli at media.berkeley.edu</A>&gt;&gt; wrote:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Sean, the pattern that you suggest is a particularly difficult one in 
+</I>&gt;&gt;&gt;<i> web applications since state is difficult to carry from page to page, 
+</I>&gt;&gt;&gt;<i> and if the user /forgets/ to save then data is lost since there isn't 
+</I>&gt;&gt;&gt;<i> a local copy. I'm not saying that's impossible just that both the 
+</I>&gt;&gt;&gt;<i> technical and user model are tricky. For example, Sakai handles the 
+</I>&gt;&gt;&gt;<i> back-end for this pretty well, but I suspect that most users are 
+</I>&gt;&gt;&gt;<i> clueless as to what tasks they've completed and what tasks they've 
+</I>&gt;&gt;&gt;<i> left in an unfinished but partly saved state. 
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> - Eli 
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> On Dec 11, 2007, at 10:29 AM, Sean Keesler wrote:
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i> If the task at hand is to &#8220;edit things that are related to each 
+</I>&gt;&gt;&gt;&gt;<i> other or think about your changes before committing them&#8221;, then I 
+</I>&gt;&gt;&gt;&gt;<i> would argue that you might want to be able to &#8220;edit things&#8221; across 
+</I>&gt;&gt;&gt;&gt;<i> *multiple pages of the document* and think about them before committing.
+</I>&gt;&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;&gt;<i>  However, it looks like this design requires the user to  &#8220;save&#8221; 
+</I>&gt;&gt;&gt;&gt;<i> changes on the current page before  they can edit anything on any 
+</I>&gt;&gt;&gt;&gt;<i> other page.
+</I>&gt;&gt;&gt;&gt;<i>  I like the general idea though.
+</I>&gt;&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;&gt;<i>  Sean
+</I>&gt;&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;&gt;<i>  On 12/11/07 1:08 PM, &quot;Barbara Glover&quot; &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">barbara.glover at utoronto.ca</A> 
+</I>&gt;&gt;&gt;&gt;<i> &lt;mailto:<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">barbara.glover at utoronto.ca</A>&gt;&gt; wrote:
+</I>&gt;&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;&gt;&gt;<i> Hi Eli
+</I>&gt;&gt;&gt;&gt;&gt;<i>  Thanks for sharing this.  It's quite interesting.  I like the idea 
+</I>&gt;&gt;&gt;&gt;&gt;<i> as well for times when you may want to think about something before 
+</I>&gt;&gt;&gt;&gt;&gt;<i> it's actually committed.  
+</I>&gt;&gt;&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;&gt;&gt;<i>  The little red triangle is an interesting cue marker as well.  And 
+</I>&gt;&gt;&gt;&gt;&gt;<i> this allows the person as they work on the data to keep track of 
+</I>&gt;&gt;&gt;&gt;&gt;<i> cells they've changed.  This approach might be especially good for 
+</I>&gt;&gt;&gt;&gt;&gt;<i> large data sets like shown here.
+</I>&gt;&gt;&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;&gt;&gt;<i>  One thing I found difficult was determining how to save.  It took 
+</I>&gt;&gt;&gt;&gt;&gt;<i> me some time to notice the Save icon in the upper left corner.  I 
+</I>&gt;&gt;&gt;&gt;&gt;<i> had been looking in the lower right.  
+</I>&gt;&gt;&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;&gt;&gt;<i>  I think this could be another inline edit &quot;pattern&quot;.
+</I>&gt;&gt;&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;&gt;&gt;<i>  Barbara
+</I>&gt;&gt;&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;&gt;&gt;<i>  On 10-Dec-07, at 12:15 PM, Eli Cochran wrote:
+</I>&gt;&gt;&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> I stumbled an interesting twist on inline editing. Most of the 
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> time that I encounter inline editing the pattern is to save the 
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> data immediately after it's edited. But this example marks each 
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> edited item and then the user has to explicitly /save/ the data. 
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> The design has a lot of problems but I like the idea of it, and I 
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> like the way that they mark the changed bits. 
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>  Double-click a cell to edit (like I said, there are /issues/). 
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>  <A HREF="http://creamarketing.net/jqgridview/demos/demo5/">http://creamarketing.net/jqgridview/demos/demo5/</A>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>  For complex data where you might want to edit things that are 
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> related to each other or think about your changes before 
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> committing them this is a great pattern.
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>  It brings up an interesting question though. Can you mix a /save 
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> on edit/ pattern (which is great for lightweight data) with 
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> this /edit and then explicitly save/ pattern and have it make sense?
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>  - Eli 
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>   
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>  . . . . . . . . . . .  .  .   .    .      .         .             
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>  .                     .
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i> Eli Cochran
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>  user interaction developer
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>  ETS, UC Berkeley
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>  _______________________________________________
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>  fluid-work mailing list
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>  <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A> &lt;mailto:<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>&gt;
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>  <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>   
+</I>&gt;&gt;&gt;&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;&gt;&gt;<i> ------------------------------------------------------------------------
+</I>&gt;&gt;&gt;&gt;&gt;<i> _______________________________________________
+</I>&gt;&gt;&gt;&gt;&gt;<i>  fluid-work mailing list
+</I>&gt;&gt;&gt;&gt;&gt;<i>  <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A> &lt;mailto:<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>&gt;
+</I>&gt;&gt;&gt;&gt;&gt;<i>  <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;&gt;&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;&gt;<i>     
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i>  
+</I>&gt;&gt;&gt;<i> . . . . . . . . . . .  .  .   .    .      .         .              .  
+</I>&gt;&gt;&gt;<i>                    .
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Eli Cochran
+</I>&gt;&gt;&gt;<i> user interaction developer
+</I>&gt;&gt;&gt;<i> ETS, UC Berkeley
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;<i> 
+</I>&gt;<i> . . . . . . . . . . .  .  .   .    .      .         .              .     
+</I>&gt;<i>                 .
+</I>&gt;<i> 
+</I>&gt;<i> Eli Cochran
+</I>&gt;<i> user interaction developer
+</I>&gt;<i> ETS, UC Berkeley
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> ------------------------------------------------------------------------
+</I>&gt;<i> 
+</I>&gt;<i> _______________________________________________
+</I>&gt;<i> fluid-work mailing list
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+-- 
+Shaw-Han Liem
+Adaptive Technology Resource Centre
+University of Toronto
+<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">shawhan.liem at utoronto.ca</A> / 416-946-0423
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="001106.html">[Design Patterns] pattern for marking changed items before save
+</A></li>
+	<LI>Next message: <A HREF="001120.html">[Design Patterns] pattern for marking changed items before save
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#1119">[ date ]</a>
+              <a href="thread.html#1119">[ thread ]</a>
+              <a href="subject.html#1119">[ subject ]</a>
+              <a href="author.html#1119">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

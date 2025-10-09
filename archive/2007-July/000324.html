@@ -1,0 +1,154 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Portal markup convergence
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Portal%20markup%20convergence&In-Reply-To=%3C46941AF9.6080303%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="000315.html">
+   <LINK REL="Next"  HREF="000316.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Portal markup convergence</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Portal%20markup%20convergence&In-Reply-To=%3C46941AF9.6080303%40utoronto.ca%3E"
+       TITLE="Portal markup convergence">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Tue Jul 10 23:49:13 UTC 2007</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="000315.html">Portal markup convergence
+</A></li>
+        <LI>Next message: <A HREF="000316.html">icons in action!
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#324">[ date ]</a>
+              <a href="thread.html#324">[ thread ]</a>
+              <a href="subject.html#324">[ subject ]</a>
+              <a href="author.html#324">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Antranig,
+
+A little slow to respond, sorry.
+
+Gonzalo's response clarifies a few of the questions I had when looking 
+at the markup you pointed out. Things are much clearer now. Thanks, Gonzalo!
+
+ From an accessibility perspective, there's nothing in this markup that 
+I find particularly troubling. In fact, I did an accessibility review of 
+the portal for the 2.3 release and found it was quite good!
+
+Perhaps some small future accessibility tweaks like adding tabindex=&quot;0&quot; 
+support to the menus will speed up keyboard access, and of course 
+squashing that last iFrame would be nice. ;) But other than that, it's 
+fine by me.
+
+Colin
+
+Gonzalo Silverio wrote:
+&gt;<i> Antranig,
+</I>&gt;<i> 
+</I>&gt;<i> Great stuff! Some answers:
+</I>&gt;<i> 
+</I>&gt;&gt;<i> i) Use of transparent gif as a holder for alt text - generally looks
+</I>&gt;&gt;<i> like this:
+</I>&gt;&gt;<i> &lt;a href=&quot;${toolPlacement.toolResetActionUrl}&quot;
+</I>&gt;&gt;<i> target=&quot;${toolPlacement.toolPlacementIDJS}&quot; title=&quot;$ 
+</I>&gt;&gt;<i> {rloader.sit_reset}&quot;&gt;
+</I>&gt;&gt;<i> &lt;img src=&quot;/library/image/transparent.gif&quot; alt=&quot;$ 
+</I>&gt;&gt;<i> {rloader.sit_reset}&quot; border=&quot;1&quot; /&gt;
+</I>&gt;&gt;<i> &lt;/a&gt;
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Sometimes the img border is 0 rather than 1.
+</I>&gt;&gt;<i> I'm guessing this is because we want the ability to keep the actual
+</I>&gt;&gt;<i> image in CSS and out of the portal markup? Or is there another reason?
+</I>&gt;<i> 
+</I>&gt;<i> That is the sole reason for all of the above. Transparent gif as a  
+</I>&gt;<i> anchor placeholder, CSS referenced background image for skinnability.
+</I>&gt;<i> 
+</I>&gt;&gt;<i> ii) Including some link text for a link within an extra &lt;span&gt;
+</I>&gt;&gt;<i> rather than directly in the element, e.g.:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> &lt;li class=&quot;selectedTab&quot;&gt;&lt;a href=&quot;#&quot;&gt;&lt;span&gt;${site.siteTitle}&lt;/span&gt;&lt;/ 
+</I>&gt;&gt;<i> a&gt;&lt;/li&gt;
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> One of these is specifically commented
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> ## note: keep all the tags in this block in the same line
+</I>&gt;&gt;<i> &lt;a href=&quot;${pwd.siteUrl}&quot; title=&quot;${pwd.siteTitle}&quot;&gt;&lt;span&gt;$ 
+</I>&gt;&gt;<i> {pwd.siteTitle}&lt;/span&gt;&lt;/a&gt;
+</I>&gt;<i> 
+</I>&gt;<i> Whitespace treatment is unpredictable - so we are omitting it from  
+</I>&gt;<i> the markup here and elsewhere where there may be a need for pixel  
+</I>&gt;<i> precision placement.
+</I>&gt;<i> 
+</I>&gt;&gt;<i> What happens if we leave the &lt;span&gt; out?
+</I>&gt;<i> 
+</I>&gt;<i> The span there is used as an optional canvas area - some skins that  
+</I>&gt;<i> do some complex things (like the Sliding Doors technique) need it...
+</I>&gt;<i> 
+</I>&gt;&gt;<i> A final issue - there are lots of hardcoded ids in the portal  
+</I>&gt;&gt;<i> markup, and
+</I>&gt;&gt;<i> it is not clear which ones are vital. I can see a fair set of them  
+</I>&gt;&gt;<i> being
+</I>&gt;&gt;<i> referenced in portal.css, but not all - e.g. headerMax, headerMin.  
+</I>&gt;&gt;<i> Is there
+</I>&gt;&gt;<i> a full list somewhere of which of these ids are &quot;official&quot; and need
+</I>&gt;&gt;<i> preserving? Just hoping to save some work for myself :)
+</I>&gt;<i> 
+</I>&gt;<i> Right - take a look at the sakai_skin.doc in <A HREF="https://">https://</A> 
+</I>&gt;<i> source.sakaiproject.org/svn/reference/trunk/docs/architecture/ 
+</I>&gt;<i> sakai_skin.doc - there are a couple Appendices that outline in  
+</I>&gt;<i> wireframe the thicket of nested id'd and classed blocks. Not all of  
+</I>&gt;<i> them are used by any one institution, they were all requested by a  
+</I>&gt;<i> working group back in 2.2.
+</I>&gt;<i> 
+</I>&gt;<i> Best,
+</I>&gt;<i> 
+</I>&gt;<i> 	-Gonzalo
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> _______________________________________________
+</I>&gt;<i> fluid-work mailing list
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+-- 
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="000315.html">Portal markup convergence
+</A></li>
+	<LI>Next message: <A HREF="000316.html">icons in action!
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#324">[ date ]</a>
+              <a href="thread.html#324">[ thread ]</a>
+              <a href="subject.html#324">[ subject ]</a>
+              <a href="author.html#324">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

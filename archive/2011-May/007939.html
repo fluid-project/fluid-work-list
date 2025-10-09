@@ -1,0 +1,183 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> JQuery 1.6.1 branch merged
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20JQuery%201.6.1%20branch%20merged&In-Reply-To=%3CB636C2EA-4643-46F6-8A83-400B8D60BFEC%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007935.html">
+   <LINK REL="Next"  HREF="007951.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>JQuery 1.6.1 branch merged</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20JQuery%201.6.1%20branch%20merged&In-Reply-To=%3CB636C2EA-4643-46F6-8A83-400B8D60BFEC%40gmail.com%3E"
+       TITLE="JQuery 1.6.1 branch merged">obara.justin at gmail.com
+       </A><BR>
+    <I>Tue May 17 13:08:57 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007935.html">JQuery 1.6.1 branch merged
+</A></li>
+        <LI>Next message: <A HREF="007951.html">Reminder: replace your Infusion fork's master!
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7939">[ date ]</a>
+              <a href="thread.html#7939">[ thread ]</a>
+              <a href="subject.html#7939">[ subject ]</a>
+              <a href="author.html#7939">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>This morning I performed some minor surgery on the master branch of our project repo. This was done to unflip the network graph and restore the correct lineage of our commits.
+
+There are two important things I'd like to mention regarding this. First and for most, what does this mean to you, and secondly what did I do to accomplish the unflipping.
+
+VERY IMPORTANT !!!!!!
+
+What does this mean to you?
+----------------------------------------
+
+Since I had to fix up the master branch, this means you will all have to kill your current master branch and recheck it out from the current upstream. Failure to do so will likely revert the branch back to it's erroneous state, or further confuse it, on pushing to the project repo.
+
+Let me know if you need any help with this. This MUST be done ASAP!!
+
+Steps to correct.
+
+git fetch upstream
+fetch the latest code from the upstream repo
+git checkout upstream/master
+checkout the local copy of the remote master
+git branch -D master
+delete your existing master branch
+git checkout -b master
+create a new master branch from the upstream/master
+in your github infusion fork, click the admin button and change the default repo to any branch other than master
+git push origin :master
+delete your old master branch from your github repo
+git push origin master:master
+push your new master branch to your github repo
+in your github infusion fork, click the admin button and change the default repo back to the master branch
+You should probably fix up any other branch that you merged master into or branched from master since FLUID-4113 was merged on Friday evening.
+you're all finished
+
+
+
+What I did to change master.
+---------------------------------------
+
+Basically I started over from before the merge and re-merged in all the commits since then.
+
+Here are the steps.
+
+checked out master
+created a FLUID-4113 branch
+reset to 8c90d8cf5217e7c2370d72c1f8aac0a4fa420059
+created a FLUID-4236 branch
+reset to 6bac52cc376f8efff8b2cd6d806593b8fb7ff03b
+created a FLUID-4197 branch
+reset to dc89dd6fd361a20de39bf6bb39a5017f9f3e12bd
+created a FLUID-4160 branch
+reset to 5efe283952bb01c2fe0463eb7ec56fcd4f73d239
+reset master to 275f559d96217e04bdc554dd6b0b0ed222fac016
+merge FLUID-4113 into master
+merge FLUID-4236 into master
+merge colinbdclark/FLUID-3886 into master
+merge FLUID-4197 into master
+merge FLUID-4160 into master
+deleted the old master branch from the project repo
+pushed the new master branch to the project repo
+
+Thanks
+Justin
+
+On 2011-05-16, at 9:51 AM, Justin Obara wrote:
+
+&gt;<i> Hello all, so just because it's fun to talk about flipped graphs, I'd thought I through my 2 cents in :)
+</I>&gt;<i> 
+</I>&gt;<i> Antranig, I think you should have been able to use the --no-ff flag. If I'm not mistaken all that says is to ensure that a merge commit occurs. If you don't use that flag a fast-forward may occur. I believe a fast-forward is just something that git does to progress the current branch forward to that of the merged branch, and has the effect of flipping the graph in some cases. 
+</I>&gt;<i> 
+</I>&gt;<i> I've spent a bit of time playing with it this morning to see if I could fix it at all. What I have so far done was to reset master back to before the merge occurred. Did a merge with the --no-ff flag. After this since there were a few commits, I just merged the existing upstream/master back into it.   I'm not sure if I'll be able to get it any cleaner than this and preserve all of the commit numbers as they are.  
+</I>&gt;<i> 
+</I>&gt;<i> Currently this is displayed in two branches in the graph below.
+</I>&gt;<i> 
+</I>&gt;<i> <A HREF="https://github.com/jobara/infusion_network_graph/network">https://github.com/jobara/infusion_network_graph/network</A>
+</I>&gt;<i> 
+</I>&gt;<i> I'm not entirely sure it's worth trying to fix, but we may want to, since there has been a number of commits since that branch had started. Let me know what you all think. 
+</I>&gt;<i> 
+</I>&gt;<i> Thanks
+</I>&gt;<i> Justin
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> On 2011-05-16, at 3:56 AM, Antranig Basman wrote:
+</I>&gt;<i> 
+</I>&gt;&gt;<i> On 15/05/2011 08:37, Michelle D'Souza wrote:
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> On 2011-05-13, at 7:43 PM, Antranig Basman wrote:
+</I>&gt;&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;&gt;<i> In news which I know will upset a FISH, I seem to have sadly managed to &quot;flip the line&quot; again with this merge,
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> Fish are not so easily upset as that.  :)
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;&gt;<i> git merge --log harriswong/FLUID-4113
+</I>&gt;&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> I believe that if you'd used the --no-ff flag then the line would have stayed the same.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> I think that wouldn't have worked this time... that prevents a fast-forward if one is going to occur, but since this was a genuine branch merge there is no way it could have been resolved with an FF in any case. I just made a manful attempt to flip the black line back again by creating a spurious branch from the past, but it didn't work since I couldn't create an FF for the &quot;out-of-time&quot; update since there had already been a merge in the way... I think we are stuck with the &quot;black line flipped&quot; for all time now, and with Colin's commit just now our &quot;synchronous history&quot; has already receded yet one further step back, becoming green rather than blue :P
+</I>&gt;&gt;<i> Also browsing our recent history with gitk shows a graph that appears utterly unrelated in topology to the one displayed by github... I think we will have to sadly accept that the choosing in priority of merge parents when doing layout is essentially arbitrary as we feared :(
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Sorry :(
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Boz
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> It's exciting to have the jquery upgrade in the project repo now - thanks everyone!
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> Michelle
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;&gt;<i> 
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> _______________________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i> 
+</I>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20110517/fcbc1160/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20110517/fcbc1160/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007935.html">JQuery 1.6.1 branch merged
+</A></li>
+	<LI>Next message: <A HREF="007951.html">Reminder: replace your Infusion fork's master!
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7939">[ date ]</a>
+              <a href="thread.html#7939">[ thread ]</a>
+              <a href="subject.html#7939">[ subject ]</a>
+              <a href="author.html#7939">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

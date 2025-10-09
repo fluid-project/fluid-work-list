@@ -1,0 +1,158 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> templating without a templating framework
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20templating%20without%20a%20templating%20framework&In-Reply-To=%3C5C810B2E-294A-42CC-8B01-2D834E7C63A2%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="001923.html">
+   <LINK REL="Next"  HREF="001949.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>templating without a templating framework</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20templating%20without%20a%20templating%20framework&In-Reply-To=%3C5C810B2E-294A-42CC-8B01-2D834E7C63A2%40utoronto.ca%3E"
+       TITLE="templating without a templating framework">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Fri May 23 01:24:28 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="001923.html">templating without a templating framework
+</A></li>
+        <LI>Next message: <A HREF="001949.html">templating without a templating framework
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#1948">[ date ]</a>
+              <a href="thread.html#1948">[ thread ]</a>
+              <a href="subject.html#1948">[ subject ]</a>
+              <a href="author.html#1948">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hey Eli,
+
+Great topic to bring to the list. Thanks! Comments inline...
+
+On 20-May-08, at 5:11 PM, Eli Cochran wrote:
+
+&gt;<i> I'm thinking about how I want to handle the lightweight templates  
+</I>&gt;<i> that we use in our components. I'm not speaking here about any heavy- 
+</I>&gt;<i> weight data-driven templating such as what is being done with sData  
+</I>&gt;<i> in Sakai. I think that there is place for that. But this is for the  
+</I>&gt;<i> little pieces of DOM that we need to instantiate as we do stuff.
+</I>
+As a quick side note, Antranig has been working on a very interesting  
+approach to unobtrusive templating on the client side. It's still  
+pretty early, but we hope to have more to share soon.
+
+Back to the point, you're right that this particular use case doesn't  
+require a full-blown template renderer. Plain old jQuery will do the  
+trick quite nicely.
+
+&gt;<i> Obviously this needs to be pulled out of the main code into  
+</I>&gt;<i> something easy to customize and replace.
+</I>
+I totally agree. Code like that can get pretty hairy to maintain or  
+customize, especially as more of it appears over time. Reminds me of  
+the old servlet days. :)
+
+In some cases there are performance benefits to doing it in code this  
+way and using innerHTML to inject rows in bulk. However, given the  
+nature of this component and the relatively small number of rows it  
+displays, I don't think sacrificing the simplicity of your code for  
+speed is necessary.
+
+&gt;<i> But should it be carried around in the DOM or should it be somewhere  
+</I>&gt;<i> in the JS code. Both are equally easy to code and maintain.
+</I>&gt;<i>
+</I>&gt;<i> JS code advantage: Everything is in one place. No extra HTML on the  
+</I>&gt;<i> page, and what will be on the page will only be instantiated if  
+</I>&gt;<i> needed.
+</I>&gt;<i>
+</I>&gt;<i> HTML/DOM advantage: Most of the time we need to have HTML on the  
+</I>&gt;<i> page anyway. Designers can easily see and manipulate the template.  
+</I>&gt;<i> The clone() function. [OK, if you don't know jQuery, that might be  
+</I>&gt;<i> lost on you]
+</I>
+I'm in favour of putting markup in the DOM. It's a very natural place  
+for it. :)
+
+As you say, having all the presentational aspects of a component in  
+one spot makes it really easy for anyone to make modifications to the  
+markup without having to crack open the JavaScript code at all.
+
+I imagine you'd have some hidden markup like this in the DOM when the  
+component is loaded from the server:
+
+&lt;tr id=&quot;fileRow&quot;&gt;
+   &lt;td class=&quot;fileName&quot; scope=&quot;row&quot;&gt;My file name&lt;/td&gt;
+   &lt;td class=&quot;fileSize&quot;&gt;12 Kb&lt;/td&gt;
+   &lt;td class=&quot;fileStatus&quot;&gt;Ready to Upload&lt;/td&gt;
+   &lt;td class=&quot;fileRemove&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;removeFileBtn&quot; / 
+ &gt;&lt;/td&gt;
+&lt;/tr&gt;
+
+And then in the component code, you'd have some simple, markup- 
+agnostic code like this:
+
+var fileRow = jQuery(&quot;#fileRow&quot;);
+var firstFileRow = fileRow.clone();
+firstFileRow.attr(&quot;id&quot;, file.id);
+jQuery(&quot;.fileName&quot;, firstFileRow).text(file.name);
+jQuery(&quot;.fileSize&quot;, firstFileRow).text(file.size);
+firstFileRow.show();
+
+Is this roughly what you were thinking, or am I missing a better  
+approach?
+
+&gt;<i> I think I'm sold on putting the  in the HTML. Should we wrap all our  
+</I>&gt;<i> client-side templates in some agreed upon class name?
+</I>
+
+Hmm. Good question. What do you think the benefit of giving them a  
+particular class name is? Why wrap them up in a separate element? Is  
+it a documentation benefit? Or an easy way to hide them all on  
+startup? Something else?
+
+At first glance, it seems to me that the best place for this chunk of  
+markup is in context of the table it is a part of. Were you thinking  
+it would be in a separate section of the DOM? A shared class name  
+might be helpful for documentation and styling purposes, though. I may  
+be missing something here, so I'd love to hear more feedback.
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="001923.html">templating without a templating framework
+</A></li>
+	<LI>Next message: <A HREF="001949.html">templating without a templating framework
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#1948">[ date ]</a>
+              <a href="thread.html#1948">[ thread ]</a>
+              <a href="subject.html#1948">[ subject ]</a>
+              <a href="author.html#1948">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

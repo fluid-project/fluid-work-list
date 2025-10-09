@@ -1,0 +1,186 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> linting our code
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20linting%20our%20code&In-Reply-To=%3C6E709652-E6A4-4AC7-B7DA-5F6E6B5939CE%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009311.html">
+   <LINK REL="Next"  HREF="009318.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>linting our code</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20linting%20our%20code&In-Reply-To=%3C6E709652-E6A4-4AC7-B7DA-5F6E6B5939CE%40gmail.com%3E"
+       TITLE="linting our code">obara.justin at gmail.com
+       </A><BR>
+    <I>Mon Mar 10 12:52:21 EDT 2014</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009311.html">linting our code
+</A></li>
+        <LI>Next message: <A HREF="009318.html">Floe Planning Meeting
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9314">[ date ]</a>
+              <a href="thread.html#9314">[ thread ]</a>
+              <a href="subject.html#9314">[ subject ]</a>
+              <a href="author.html#9314">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>I've filed a jira for implementing this change in Infusion.
+<A HREF="http://issues.fluidproject.org/browse/FLUID-5284">http://issues.fluidproject.org/browse/FLUID-5284</A>
+
+I'd like to come up with a specific set of options that we will use with jshint.
+<A HREF="http://jshint.com/docs/options/">http://jshint.com/docs/options/</A>
+
+I propose we use the following and replace our current use of  &quot;jslint:ok&quot; with &quot;jshint ignore&quot;
+
+{
+    // enforcing
+    &quot;bitwise&quot;: true,
+    &quot;camelcase&quot;: true, // new
+    &quot;curly&quot;: true, // new
+    &quot;eqeqeq&quot;: true, // new
+    &quot;es3&quot;: true, // new - may not be necessary
+    &quot;forin&quot;: true,
+    &quot;freeze&quot;: true, // new
+    &quot;immed&quot;: true, // new
+    &quot;indent&quot;: 4,
+    &quot;latedef&quot;: true // new
+    &quot;newcap&quot;: true,
+    &quot;noarg&quot;: true, // new
+    &quot;noempty&quot;: true, // new
+    &quot;nonbsp&quot;: true, // new
+    &quot;nonew&quot;: true, // new
+    &quot;plusplus&quot;: false, // new
+    &quot;quotmark&quot;: &quot;double&quot;, // new
+    &quot;undef&quot;: true,
+    &quot;unused&quot;: true, // new
+    &quot;strict&quot;: true, // new
+    &quot;trailing&quot;: true,
+    // maxparams, // not used
+    // maxdepth, // not used
+    // maxstatements, // not used
+    // maxcomplexity, // not used
+    // maxlen, // not used
+
+    // relaxing - false by default
+    &quot;asi&quot;: false, // new
+    &quot;boss&quot;: false // new
+    &quot;debug&quot;: false,
+    &quot;eqnull&quot;: false,
+    &quot;esnext&quot;: false,
+    &quot;evil&quot;: false, // new
+    &quot;expr&quot;: false, // new
+    &quot;funcscope&quot;: false, // new
+    &quot;gcl&quot;: false,
+    &quot;globalstrict&quot;: false,
+    &quot;iterator&quot;: false,
+    &quot;lastsemic&quot;: false,
+    &quot;laxbreak&quot;: false,
+    &quot;laxcomma&quot;: false,
+    &quot;loopfunc&quot;: false,
+    &quot;maxerr&quot;: 1000,
+    &quot;moz&quot;: false,
+    &quot;multistr&quot;: false,
+    &quot;notypeof&quot;: false,
+    &quot;proto&quot;: false,
+    &quot;scripturl&quot;: false,
+    &quot;smarttabs&quot;: false,
+    &quot;shadow&quot;: false,
+    &quot;sub&quot;: false,
+    &quot;supernew&quot;: false,
+    &quot;validthis&quot;: false,
+    &quot;noyield&quot;: false,
+
+    // environments - false by default
+    &quot;browser&quot;: true,
+    &quot;couch&quot;: false,
+    &quot;devel&quot;: false,
+    &quot;dojo&quot;: false,
+    &quot;jquery&quot;: true, // new
+    &quot;mootools&quot;: false,
+    &quot;node&quot;: false,
+    &quot;nonstandard&quot;: false,
+    &quot;phantom&quot;: false,
+    &quot;prototypejs&quot;: false,
+    &quot;rhino&quot;: false,
+    &quot;worker&quot;: true, // new
+    &quot;wsh&quot;: false,
+    &quot;yui&quot;: false
+}
+
+Thanks
+Justin
+
+
+On Mar 7, 2014, at 6:30 PM, Colin Clark &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">colinbdclark at gmail.com</A>&gt; wrote:
+
+&gt;<i> I think it&#8217;s a great idea. Let&#8217;s do it.
+</I>&gt;<i> 
+</I>&gt;<i> In case it is helpful, here are some links to how I&#8217;ve configured JSHint in Flocking, which is a close relative of Infusion in many ways:
+</I>&gt;<i> 
+</I>&gt;<i> I use a .jshintrc file that contains all the options that should be used when JSHinting the repository: 
+</I>&gt;<i> <A HREF="https://github.com/colinbdclark/Flocking/blob/master/.jshintrc">https://github.com/colinbdclark/Flocking/blob/master/.jshintrc</A>
+</I>&gt;<i> 
+</I>&gt;<i> I used the grunt-jshint plugin to set up a task for it so that I can lint everything by running &#8220;grunt jshint:&#8221; 
+</I>&gt;<i> <A HREF="https://github.com/colinbdclark/Flocking/blob/master/Gruntfile.js#L7-L12">https://github.com/colinbdclark/Flocking/blob/master/Gruntfile.js#L7-L12</A>
+</I>&gt;<i> 
+</I>&gt;<i> And I&#8217;m using the grunt-githook plugin to register a git pre commit hook that runs the linting every time I try to commit code: 
+</I>&gt;<i> <A HREF="https://github.com/colinbdclark/Flocking/blob/master/Gruntfile.js#L93-L97">https://github.com/colinbdclark/Flocking/blob/master/Gruntfile.js#L93-L97</A>
+</I>&gt;<i> 
+</I>&gt;<i> Colin
+</I>&gt;<i> 
+</I>&gt;<i> On Mar 7, 2014, at 1:00 PM, Justin Obara &lt;<A HREF="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">obara.justin at gmail.com</A>&gt; wrote:
+</I>&gt;<i> 
+</I>&gt;&gt;<i> For several years, we've been hosting a forked version of the <A HREF="http://jslint.com">http://jslint.com</A> at <A HREF="http://swarm.fluidproject.org/jslint/">http://swarm.fluidproject.org/jslint/</A> . We did this so that we could remove some of the more aggressive linting requirements while maintaining our high code quality standards. Recently our swarm server was taken down, and along went our forked version of JSLint. However, in the time since we put up our version of JSLint, JSHint has grown quite a bit and can even be run as a node module. Perhaps now is the time to make the switch to JSHint. 
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> If we do make the switch we'll need to update our lint comments in each JS file and should consider adding JSHint to our grunt build scripts.
+</I>&gt;&gt;<i> 
+</I>&gt;&gt;<i> Please let me know what you think. 
+</I>&gt;<i> 
+</I>
+</PRE>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009311.html">linting our code
+</A></li>
+	<LI>Next message: <A HREF="009318.html">Floe Planning Meeting
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9314">[ date ]</a>
+              <a href="thread.html#9314">[ thread ]</a>
+              <a href="subject.html#9314">[ subject ]</a>
+              <a href="author.html#9314">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

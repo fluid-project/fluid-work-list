@@ -1,0 +1,144 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Engage directory structure
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Engage%20directory%20structure&In-Reply-To=%3C1253655628.4ab9444c2233a%40mail.caret.cam.ac.uk%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005236.html">
+   <LINK REL="Next"  HREF="005240.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Engage directory structure</H1>
+    <B>antranig at caret.cam.ac.uk</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Engage%20directory%20structure&In-Reply-To=%3C1253655628.4ab9444c2233a%40mail.caret.cam.ac.uk%3E"
+       TITLE="Engage directory structure">antranig at caret.cam.ac.uk
+       </A><BR>
+    <I>Tue Sep 22 21:40:28 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005236.html">Engage directory structure
+</A></li>
+        <LI>Next message: <A HREF="005240.html">Engage directory structure
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5237">[ date ]</a>
+              <a href="thread.html#5237">[ thread ]</a>
+              <a href="subject.html#5237">[ subject ]</a>
+              <a href="author.html#5237">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi there - I think this looks reasonable, but I think it will be hard to make
+any firm decisions &quot;at 10,000 feet&quot; (without a plane!) without working
+through some of the fine-grained issues that this brings up. An important
+issue is what kind of separation we expect between the parts of kettle,
+for example, which are dependent on the Java infrastructure (or even worse,
+*are* the Java infrastructure) and those parts which are pure JS.
+Ominously, of course, this is the kind of issue that depends on us having
+stabilised some kind of reasonable IoC infrastructure, though that shouldn't
+prevent us making some kind of interim decision now.
+
+What would the &quot;lib&quot; directory contain? Infusion?
+And if we had a &quot;services&quot; webapp, what would go in it?
+We should bear in mind that if we are planning for this to coexist in a
+M2 build structure it needs to work sensibly with respect to &quot;WAR composition&quot;
+whereby a composite WAR image is build up, in effect, by simply unzipping
+all the WARs into a common directory and then zipping them up again.
+
+In &quot;the bad days&quot; this was a problem given that it meant that paths at
+development time would differ from those at deploy time - but this kind
+of slack can now be taken up by &quot;mounts&quot;. The problem we do have remaining
+is to make sure that somehow that the component WARs do not contain
+contents that collide. This can be awkward, especially since M2 often
+insists that they have some kind of web.xml file ...
+
+Quoting Yura Zenevich &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">yura.zenevich at gmail.com</A>&gt;:
+
+&gt;<i> I was just wondering what kettle directory would mean inside this structure.
+</I>&gt;<i> Would it include all kettle server infrastructure and all the javascript
+</I>&gt;<i> apps, or these two would be defined somehow separately?
+</I>&gt;<i>
+</I>&gt;<i> Regards,
+</I>&gt;<i>
+</I>&gt;<i> Yura
+</I>&gt;<i>
+</I>&gt;<i> On Sep 22, 2009 5:22 PM, &quot;Colin Clark&quot; &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">colinbdclark at gmail.com</A>&gt; wrote:
+</I>&gt;<i>
+</I>&gt;<i> Hi Michelle and everyone else,
+</I>&gt;<i>
+</I>&gt;<i> On 21-Sep-09, at 3:44 PM, Michelle D'Souza wrote:
+</I>&gt;<i>
+</I>&gt;<i>  Hi everyone,
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; As we approach the 0.1 release of Engage we need to decide on the directory
+</I>&gt;<i> &gt; structure of the engage trunk. Here is a suggestion which is based on the
+</I>&gt;<i> &gt; Infusion structure. Please comment and suggest alternatives. One question I
+</I>&gt;<i> &gt; have - should there be a services directory? What would go in there?
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; fluid
+</I>&gt;<i> &gt;        engage
+</I>&gt;<i> &gt;                trunk
+</I>&gt;<i> &gt;                        src
+</I>&gt;<i> &gt;                                webapp
+</I>&gt;<i> &gt;                                        components
+</I>&gt;<i> &gt;                                        demos
+</I>&gt;<i> &gt;                                        kettle
+</I>&gt;<i> &gt;                                        lib
+</I>&gt;<i> &gt;                                        tests
+</I>&gt;<i> &gt;
+</I>&gt;<i>
+</I>&gt;<i> How does this sit with the standard directory structure expected by Maven 2?
+</I>&gt;<i>
+</I>&gt;<i> I'd love to hear from Antranig and Yura about this proposed directory
+</I>&gt;<i> structure and if it will suit our needs.
+</I>&gt;<i>
+</I>&gt;<i> In the end, our goal is to make building Engage as simple as possible. Since
+</I>&gt;<i> it's currently based on Kettle's JVM-based approach, Maven is probably the
+</I>&gt;<i> way this will be built. If we need to add an Ant script for other
+</I>&gt;<i> build-related tasks, we can look at that, too.
+</I>&gt;<i>
+</I>&gt;<i> Colin
+</I>&gt;<i>
+</I>&gt;<i> ---
+</I>&gt;<i> Colin Clark
+</I>&gt;<i> Technical Lead, Fluid Project
+</I>&gt;<i> <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+</I>&gt;<i>
+</I>
+
+
+
+----------------------------------------------------------------
+This message was sent using IMP, the Internet Messaging Program.
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005236.html">Engage directory structure
+</A></li>
+	<LI>Next message: <A HREF="005240.html">Engage directory structure
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5237">[ date ]</a>
+              <a href="thread.html#5237">[ thread ]</a>
+              <a href="subject.html#5237">[ subject ]</a>
+              <a href="author.html#5237">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

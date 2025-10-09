@@ -1,0 +1,106 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Generalizing the File Uploader - Work Queue component
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Generalizing%20the%20File%20Uploader%20-%20Work%20Queue%20component&In-Reply-To=%3C7DA4A21C-8B8F-4FC5-9DF6-9988ABEBBD45%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="006029.html">
+   <LINK REL="Next"  HREF="006032.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Generalizing the File Uploader - Work Queue component</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Generalizing%20the%20File%20Uploader%20-%20Work%20Queue%20component&In-Reply-To=%3C7DA4A21C-8B8F-4FC5-9DF6-9988ABEBBD45%40gmail.com%3E"
+       TITLE="Generalizing the File Uploader - Work Queue component">colinbdclark at gmail.com
+       </A><BR>
+    <I>Tue Jan  5 18:25:04 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="006029.html">Generalizing the File Uploader - Work Queue component
+</A></li>
+        <LI>Next message: <A HREF="006032.html">Generalizing the File Uploader - Work Queue component
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6030">[ date ]</a>
+              <a href="thread.html#6030">[ thread ]</a>
+              <a href="subject.html#6030">[ subject ]</a>
+              <a href="author.html#6030">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Jonathan,
+
+On 5-Jan-10, at 12:53 PM, Jonathan Hung wrote:
+
+&gt;<i> In mocking up the interface, I realized it had many of the qualities  
+</I>&gt;<i> of a File Uploader:
+</I>&gt;<i> - a queue of items to be processed
+</I>&gt;<i> - a progress / status indication
+</I>&gt;<i> - add items to the queue
+</I>&gt;<i> - stop, cancel, delete work in a queue
+</I>&gt;<i>
+</I>&gt;<i> I'm wondering if it would be possible to use the Uploader to create  
+</I>&gt;<i> this interface for Decapod? I'm calling it a Work Queue pattern, but  
+</I>&gt;<i> maybe there's a better term.
+</I>
+The Uploader's progress and queuing features were specifically  
+factored out into separate components, with the intention of ensuring  
+that they're loosely coupled and reusable. I suspect there are a few  
+lingering file-specific concepts in FileQueueView that would need to  
+be refactored a bit in order to support job queues, but I think it  
+should be fairly straightforward.
+
+The real question, technically, is how we can receive progress  
+information from the server side. Last I heard, Thomas was unable to  
+provide any indication of the progress of a processing job. His  
+suggestion was for us to calculate progress based on the average time  
+to run for previous, similar jobs. Not something that I think is very  
+kind to the user, since any number of variables may cause a job to be  
+slower than the average.
+
+This job queue UI suggests that we'll need a specific notion of  
+queuing and scheduling on the server-side as well. It's not a feature  
+currently supported in the CherryPy server Thomas built for us, but  
+it's something we can certainly add. Not easy work, but it sounds  
+pretty useful.
+
+Thoughts?
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="006029.html">Generalizing the File Uploader - Work Queue component
+</A></li>
+	<LI>Next message: <A HREF="006032.html">Generalizing the File Uploader - Work Queue component
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6030">[ date ]</a>
+              <a href="thread.html#6030">[ thread ]</a>
+              <a href="subject.html#6030">[ subject ]</a>
+              <a href="author.html#6030">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

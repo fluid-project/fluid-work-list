@@ -1,0 +1,1764 @@
+From tony at raisingthefloor.org  Wed Mar 11 07:00:36 2015
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Wed, 11 Mar 2015 12:00:36 +0100
+Subject: Example of template string parsing in fluid (and a comment on
+	function docs)...
+Message-ID: <CAE9TW9AFb1tVZEG4RKfHBHBwjGxL7m4tXoujeALH0uCr5nFdhA@mail.gmail.com>
+
+Hi, All:
+
+Antranig and I have been discussing template handling in various client and
+server-side components.  Although there are many other requirements, there
+are two requirements I'd like to talk about:
+
+   1. Users should be able to change the location of one or more templates.
+   2. Users should not have to make an "all or nothing" choice, i.e. they
+   should be able to use the default location for some templates and override
+   others as needed.
+
+To support this level of flexibility, the location of individual templates
+needs to be specified as a full path.  Ideally, the repeating parts of
+these paths should be expressed as variables.
+
+I see from Cindy's recent work that there is an emerging pattern of
+expanding *%variable* references:
+
+https://github.com/cindyli/infusion/commit/033d9eadea896f43d640e5f386b2d8f59753ad75
+
+If you're anything like me, it will take a while to drill down to the base
+bits of infusion that make this possible.  I thought I would share a simple
+demonstration of *fluid.templateString* usage.  Here is demo code that
+wires in the existing *fluid.templateString* and *fluid.transform* functions
+to make a new expander that results in parsed content with variables
+interleaved:
+
+// Sample demonstration of fluid.stringTemplate to parse %variable
+>> references...
+>
+> "use strict";
+>
+> var fluid = fluid || require("infusion");
+>
+> var gpii  = fluid.registerNamespace("gpii");
+>
+>
+>> fluid.registerNamespace("gpii.sandbox.variables.base");
+>
+> fluid.defaults("gpii.sandbox.variables.base", {
+>
+>     gradeNames: ["autoInit", "fluid.eventedComponent"],
+>
+>     terms:      {
+>
+>         one: "base one",
+>
+>         two: "base two"
+>
+>     },
+>
+>     templates: {
+>
+>         one: "The term named 'one' is set to '%one'.",
+>
+>         two: "The term named 'two' is set to '%two'."
+>
+>     },
+>
+>     listeners: {
+>
+>         onCreate: [
+>
+>             {
+>
+>                 funcName: "gpii.sandbox.variables.base.logState",
+>
+>                 args:     ["{that}", {expander: {func:
+>> "{that}.parseTemplates"}}]
+>
+>             }
+>
+>         ]
+>
+>     },
+>
+>     invokers: {
+>
+>         parseTemplates: {
+>
+>             funcName: "fluid.transform",
+>
+>             args: ["{that}.options.templates","{that}.transformTemplate"]
+>
+>         },
+>
+>         transformTemplate: {
+>
+>             funcName: "fluid.stringTemplate",
+>
+>             args: ["{arguments}.0", "{that}.options.terms"]
+>
+>         }
+>
+>     }
+>
+> });
+>
+>
+>> gpii.sandbox.variables.base.logState = function (that, parsed) {
+>
+>     console.log("\nMy friends call me '" + that.nickName + "'...");
+>
+>     console.log("terms -> one: " + that.options.terms.one);
+>
+>     console.log("terms -> two: " + that.options.terms.two);
+>
+>     console.log("template one: " + that.options.templates.one);
+>
+>     console.log("template two: " + that.options.templates.two);
+>
+>     console.log("one, parsed : " + parsed.one);
+>
+>     console.log("two, parsed : " + parsed.two);
+>
+> };
+>
+>
+>> fluid.registerNamespace("gpii.sandbox.variables.child");
+>>
+> fluid.defaults("gpii.sandbox.variables.child", {
+>
+>     gradeNames: ["autoInit", "gpii.sandbox.variables.base"],
+>
+>     templates: {
+>
+>         one: "The term named one is set to '%one', also, I am a custom
+>> template."
+>
+>     },
+>
+>     terms:      {
+>
+>         two: "child two"
+>
+>     }
+>
+> });
+>
+>
+>> gpii.sandbox.variables.base({});
+>
+> gpii.sandbox.variables.child({});
+>
+>
+When run, this demo produces output like:
+
+My friends call me 'base'...
+>
+> terms -> one: base one
+>
+> terms -> two: base two
+>
+> template one: The term named 'one' is set to '%one'.
+>
+> template two: The term named 'two' is set to '%two'.
+>
+> one, parsed : The term named 'one' is set to 'base one'.
+>
+> two, parsed : The term named 'two' is set to 'base two'.
+>
+>
+>> My friends call me 'child'...
+>
+> terms -> one: base one
+>
+> terms -> two: child two
+>
+> template one: The term named one is set to '%one', also, I am a custom
+>> template.
+>
+> template two: The term named 'two' is set to '%two'.
+>
+> one, parsed : The term named one is set to 'base one', also, I am a custom
+>> template.
+>
+> two, parsed : The term named 'two' is set to 'child two'.
+>
+>
+Anyway, I hope that specific example is of interest to at least one other
+person.
+
+Since I learned about a handful of framework functions in my reading that
+would be of use in my work, I went through the docs to see what I might
+have missed in earlier reading.  It looks like the framework function
+documentation
+<http://wiki.fluidproject.org/display/Infusion14/Framework+API>has not yet
+been migrated from the wiki.  Since I plan to review these functions in
+more depth over the next few days, I would like to offer to migrate over
+what we have, and add documentation for at least the undocumented functions
+I already am aware of (such as *fluid.templateString*).
+
+ Before I do that, I want to make sure I'm targeting the right place.
+ This is the closest I could find in the GitHub documentation repo:
+https://github.com/fluid-project/infusion-docs/blob/master/src/documents/to-do/FrameworkAPI.md
+
+The placeholder content in that page points to a more general version of
+the API docs <http://wiki.fluidproject.org/display/docs/Framework+API>
+which does not include function documentation, but it still seems like the
+right place.  I would appreciate quick confirmation from the team before I
+start the pull request, as it will save time.
+
+Cheers,
+
+
+Tony
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150311/f117e4f3/attachment.html>
+
+From acheetham at ocadu.ca  Wed Mar 11 11:53:46 2015
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Wed, 11 Mar 2015 15:53:46 +0000
+Subject: Example of template string parsing in fluid (and a comment on
+	function docs)...
+In-Reply-To: <CAE9TW9AFb1tVZEG4RKfHBHBwjGxL7m4tXoujeALH0uCr5nFdhA@mail.gmail.com>
+References: <CAE9TW9AFb1tVZEG4RKfHBHBwjGxL7m4tXoujeALH0uCr5nFdhA@mail.gmail.com>
+Message-ID: <AAFB8DC4-715B-424C-B15D-3C1AA862DDBB@ocadu.ca>
+
+
+Tony, thanks for the offer of help with the documentation.
+
+The first link you referenced is actually for version 1.4 of the code, and so is not up-to-date. The ?more general? version is the more recent version, and it has been restructured a bit compared to the old version.
+
+You?re right that we haven?t yet migrated the Framework API docs to the github repository. We?re investigating the possibility of automatically generating these docs from comments in the source code, but until we finalize those plans, the creation of documentation for as-yet undocumented functions is certainly welcome, as would be the verification of existing documentation for framework functions.
+
+I suggest we create a top-level folder (i.e. inside the ?documents? folder) called FrameworkFunctions. We can create pages in there for functions such as fluid.templateString(). Sound good?
+
+
+On Mar 11, 2015, at 7:00 AM, Tony Atkins <tony at raisingthefloor.org<mailto:tony at raisingthefloor.org>> wrote:
+
+Since I learned about a handful of framework functions in my reading that would be of use in my work, I went through the docs to see what I might have missed in earlier reading.  It looks like the framework function documentation <http://wiki.fluidproject.org/display/Infusion14/Framework+API> has not yet been migrated from the wiki.  Since I plan to review these functions in more depth over the next few days, I would like to offer to migrate over what we have, and add documentation for at least the undocumented functions I already am aware of (such as fluid.templateString).
+
+ Before I do that, I want to make sure I'm targeting the right place.    This is the closest I could find in the GitHub documentation repo: https://github.com/fluid-project/infusion-docs/blob/master/src/documents/to-do/FrameworkAPI.md
+
+The placeholder content in that page points to a more general version of the API docs<http://wiki.fluidproject.org/display/docs/Framework+API> which does not include function documentation, but it still seems like the right place.  I would appreciate quick confirmation from the team before I start the pull request, as it will save time.
+
+--
+Anastasia Cheetham ? acheetham at ocadu.ca<mailto:acheetham at ocadu.ca>
+Inclusive Design Research Centre
+Inclusive Design Institute
+OCAD University
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150311/7c808743/attachment.html>
+
+From antranig.basman at colorado.edu  Wed Mar 11 13:01:23 2015
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Wed, 11 Mar 2015 17:01:23 +0000
+Subject: Example of template string parsing in fluid (and a comment on
+	function docs)...
+In-Reply-To: <CAE9TW9AFb1tVZEG4RKfHBHBwjGxL7m4tXoujeALH0uCr5nFdhA@mail.gmail.com>
+References: <CAE9TW9AFb1tVZEG4RKfHBHBwjGxL7m4tXoujeALH0uCr5nFdhA@mail.gmail.com>
+Message-ID: <550074E3.5000408@colorado.edu>
+
+Thanks for taking the time to write this up, ADTKINS - it will be very 
+helpful to other uses of the API. Do you think you might have time to 
+make a markdown pull request for a mini-tutorial with the contents of 
+the main section of this mail?
+
+We have a growing set of tutorials in our github docs such as this one -
+https://github.com/fluid-project/infusion-docs/blob/master/src/documents/tutorial-userInterfaceOptions/UserInterfaceOptions.md
+
+As for the Framework Function API - there has been work on producing an 
+automatically generated version of this from the code and doc comments 
+by a certain S. Githens - unfortunately the integration work for 
+publishing this along with our main docs site appears to have stalled. 
+Perhaps some of the OCAD team could chime in with an update of where 
+this work currently stands - I know that Steve has said he would be 
+happy to complete the work at his end if we can give him a summary of 
+what we need from him before we can make this work live.
+
+I'm not sure which repo the doc generator lives in, sgithens - has it 
+been checked in?
+
+Cheers,
+
+A
+
+
+On 11/03/2015 11:00, Tony Atkins wrote:
+> Hi, All:
+>
+> Antranig and I have been discussing template handling in various client
+> and server-side components.  Although there are many other requirements,
+> there are two requirements I'd like to talk about:
+>
+>  1. Users should be able to change the location of one or more templates.
+>  2. Users should not have to make an "all or nothing" choice, i.e. they
+>     should be able to use the default location for some templates and
+>     override others as needed.
+>
+> To support this level of flexibility, the location of individual
+> templates needs to be specified as a full path.  Ideally, the repeating
+> parts of these paths should be expressed as variables.
+>
+> I see from Cindy's recent work that there is an emerging pattern of
+> expanding /%variable/ references:
+>
+> https://github.com/cindyli/infusion/commit/033d9eadea896f43d640e5f386b2d8f59753ad75
+>
+> If you're anything like me, it will take a while to drill down to the
+> base bits of infusion that make this possible.  I thought I would share
+> a simple demonstration of /fluid.templateString/ usage.  Here is demo
+> code that wires in the existing /fluid.templateString/ and
+
+
+Nb - stringTemplate, not templateString
+
+> /fluid.transform/ functions to make a new expander that results in
+> parsed content with variables interleaved:
+>
+>         // Sample demonstration of fluid.stringTemplate to parse
+>         %variable references...
+>
+>         "use strict";
+>
+>         var fluid = fluid || require("infusion");
+>
+>         var gpii  = fluid.registerNamespace("gpii");
+>
+>
+>         fluid.registerNamespace("gpii.sandbox.variables.base");
+>
+>         fluid.defaults("gpii.sandbox.variables.base", {
+>
+>              gradeNames: ["autoInit", "fluid.eventedComponent"],
+>
+>              terms:      {
+>
+>                  one: "base one",
+>
+>                  two: "base two"
+>
+>              },
+>
+>              templates: {
+>
+>                  one: "The term named 'one' is set to '%one'.",
+>
+>                  two: "The term named 'two' is set to '%two'."
+>
+>              },
+>
+>              listeners: {
+>
+>                  onCreate: [
+>
+>                      {
+>
+>                          funcName: "gpii.sandbox.variables.base.logState",
+>
+>                          args:     ["{that}", {expander: {func:
+>         "{that}.parseTemplates"}}]
+>
+>                      }
+>
+>                  ]
+>
+>              },
+>
+>              invokers: {
+>
+>                  parseTemplates: {
+>
+>                      funcName: "fluid.transform",
+>
+>                      args:
+>         ["{that}.options.templates","{that}.transformTemplate"]
+>
+>                  },
+>
+>                  transformTemplate: {
+>
+>                      funcName: "fluid.stringTemplate",
+>
+>                      args: ["{arguments}.0", "{that}.options.terms"]
+>
+>                  }
+>
+>              }
+>
+>         });
+>
+>
+>         gpii.sandbox.variables.base.logState = function (that, parsed) {
+>
+>              console.log("\nMy friends call me '" + that.nickName + "'...");
+>
+>              console.log("terms -> one: " + that.options.terms.one);
+>
+>              console.log("terms -> two: " + that.options.terms.two);
+>
+>              console.log("template one: " + that.options.templates.one);
+>
+>              console.log("template two: " + that.options.templates.two);
+>
+>              console.log("one, parsed : " + parsed.one);
+>
+>              console.log("two, parsed : " + parsed.two);
+>
+>         };
+>
+>
+>         fluid.registerNamespace("gpii.sandbox.variables.child");
+>
+>         fluid.defaults("gpii.sandbox.variables.child", {
+>
+>              gradeNames: ["autoInit", "gpii.sandbox.variables.base"],
+>
+>              templates: {
+>
+>                  one: "The term named one is set to '%one', also, I am a
+>         custom template."
+>
+>              },
+>
+>              terms:      {
+>
+>                  two: "child two"
+>
+>              }
+>
+>         });
+>
+>
+>         gpii.sandbox.variables.base({});
+>
+>         gpii.sandbox.variables.child({});
+>
+>
+> When run, this demo produces output like:
+>
+>         My friends call me 'base'...
+>
+>         terms -> one: base one
+>
+>         terms -> two: base two
+>
+>         template one: The term named 'one' is set to '%one'.
+>
+>         template two: The term named 'two' is set to '%two'.
+>
+>         one, parsed : The term named 'one' is set to 'base one'.
+>
+>         two, parsed : The term named 'two' is set to 'base two'.
+>
+>
+>         My friends call me 'child'...
+>
+>         terms -> one: base one
+>
+>         terms -> two: child two
+>
+>         template one: The term named one is set to '%one', also, I am a
+>         custom template.
+>
+>         template two: The term named 'two' is set to '%two'.
+>
+>         one, parsed : The term named one is set to 'base one', also, I
+>         am a custom template.
+>
+>         two, parsed : The term named 'two' is set to 'child two'.
+>
+>
+> Anyway, I hope that specific example is of interest to at least one
+> other person.
+>
+> Since I learned about a handful of framework functions in my reading
+> that would be of use in my work, I went through the docs to see what I
+> might have missed in earlier reading.  It looks like the framework
+> function documentation
+> <http://wiki.fluidproject.org/display/Infusion14/Framework+API>has not
+> yet been migrated from the wiki.  Since I plan to review these functions
+> in more depth over the next few days, I would like to offer to migrate
+> over what we have, and add documentation for at least the undocumented
+> functions I already am aware of (such as /fluid.templateString/).
+>
+>   Before I do that, I want to make sure I'm targeting the right place.
+>   This is the closest I could find in the GitHub documentation repo:
+> https://github.com/fluid-project/infusion-docs/blob/master/src/documents/to-do/FrameworkAPI.md
+>
+> The placeholder content in that page points to a more general version of
+> the API docs <http://wiki.fluidproject.org/display/docs/Framework+API>
+> which does not include function documentation, but it still seems like
+> the right place.  I would appreciate quick confirmation from the team
+> before I start the pull request, as it will save time.
+>
+> Cheers,
+>
+>
+> Tony
+>
+>
+>
+>
+>
+
+
+From tony at raisingthefloor.org  Thu Mar 12 05:15:01 2015
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Thu, 12 Mar 2015 10:15:01 +0100
+Subject: Example of template string parsing in fluid (and a comment on
+	function docs)...
+In-Reply-To: <AAFB8DC4-715B-424C-B15D-3C1AA862DDBB@ocadu.ca>
+References: <CAE9TW9AFb1tVZEG4RKfHBHBwjGxL7m4tXoujeALH0uCr5nFdhA@mail.gmail.com>
+	<AAFB8DC4-715B-424C-B15D-3C1AA862DDBB@ocadu.ca>
+Message-ID: <CAE9TW9DWufjrjOenz_NEXqLauvtKovEMKPYxi7x_L=L196ZakQ@mail.gmail.com>
+
+Hi, Anastasia:
+
+Sounds good.  I have created a ticket here:
+
+http://issues.gpii.net/browse/GPII-1119
+
+I am working on the pull request at the moment.  I am limiting myself to
+clearly documented functions that are not already flagged for removal.
+ Where possible I will reuse content from the 1.4 docs.
+
+Cheers,
+
+
+Tony
+
+On Wed, Mar 11, 2015 at 4:53 PM, Cheetham, Anastasia <acheetham at ocadu.ca>
+wrote:
+
+>
+>  Tony, thanks for the offer of help with the documentation.
+>
+>  The first link you referenced is actually for version 1.4 of the code,
+> and so is not up-to-date. The ?more general? version is the more recent
+> version, and it has been restructured a bit compared to the old version.
+>
+>  You?re right that we haven?t yet migrated the Framework API docs to the
+> github repository. We?re investigating the possibility of automatically
+> generating these docs from comments in the source code, but until we
+> finalize those plans, the creation of documentation for as-yet undocumented
+> functions is certainly welcome, as would be the verification of existing
+> documentation for framework functions.
+>
+>  I suggest we create a top-level folder (i.e. inside the ?documents?
+> folder) called FrameworkFunctions. We can create pages in there for
+> functions such as fluid.templateString(). Sound good?
+>
+>
+>  On Mar 11, 2015, at 7:00 AM, Tony Atkins <tony at raisingthefloor.org>
+> wrote:
+>
+>  Since I learned about a handful of framework functions in my reading
+> that would be of use in my work, I went through the docs to see what I
+> might have missed in earlier reading.  It looks like the framework
+> function documentation
+> <http://wiki.fluidproject.org/display/Infusion14/Framework+API>has not
+> yet been migrated from the wiki.  Since I plan to review these functions in
+> more depth over the next few days, I would like to offer to migrate over
+> what we have, and add documentation for at least the undocumented functions
+> I already am aware of (such as *fluid.templateString*).
+>
+>   Before I do that, I want to make sure I'm targeting the right place.
+>  This is the closest I could find in the GitHub documentation repo:
+> https://github.com/fluid-project/infusion-docs/blob/master/src/documents/to-do/FrameworkAPI.md
+>
+>  The placeholder content in that page points to a more general version of
+> the API docs <http://wiki.fluidproject.org/display/docs/Framework+API>
+> which does not include function documentation, but it still seems like the
+> right place.  I would appreciate quick confirmation from the team before I
+> start the pull request, as it will save time.
+>
+>
+>    --
+> Anastasia Cheetham ? acheetham at ocadu.ca
+> Inclusive Design Research Centre
+> Inclusive Design Institute
+> OCAD University
+>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150312/6a60f22b/attachment.html>
+
+From tony at raisingthefloor.org  Thu Mar 12 05:21:27 2015
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Thu, 12 Mar 2015 10:21:27 +0100
+Subject: Example of template string parsing in fluid (and a comment on
+	function docs)...
+In-Reply-To: <550074E3.5000408@colorado.edu>
+References: <CAE9TW9AFb1tVZEG4RKfHBHBwjGxL7m4tXoujeALH0uCr5nFdhA@mail.gmail.com>
+	<550074E3.5000408@colorado.edu>
+Message-ID: <CAE9TW9CFwOTkRKMwEcxz2iknBNQBAo=7xzu6nf2o65H1bfXXVw@mail.gmail.com>
+
+Hi, Antranig:
+
+Certainly.  I generally set aside a little time each morning for things
+like this, and will put the tutorial on my calendar for early next week.
+
+Cheers,
+
+
+Tony
+
+On Wed, Mar 11, 2015 at 6:01 PM, Antranig Basman <
+antranig.basman at colorado.edu> wrote:
+
+> Thanks for taking the time to write this up, ADTKINS - it will be very
+> helpful to other uses of the API. Do you think you might have time to make
+> a markdown pull request for a mini-tutorial with the contents of the main
+> section of this mail?
+>
+> We have a growing set of tutorials in our github docs such as this one -
+> https://github.com/fluid-project/infusion-docs/blob/
+> master/src/documents/tutorial-userInterfaceOptions/UserInterfaceOptions.md
+>
+> As for the Framework Function API - there has been work on producing an
+> automatically generated version of this from the code and doc comments by a
+> certain S. Githens - unfortunately the integration work for publishing this
+> along with our main docs site appears to have stalled. Perhaps some of the
+> OCAD team could chime in with an update of where this work currently stands
+> - I know that Steve has said he would be happy to complete the work at his
+> end if we can give him a summary of what we need from him before we can
+> make this work live.
+>
+> I'm not sure which repo the doc generator lives in, sgithens - has it been
+> checked in?
+>
+> Cheers,
+>
+> A
+>
+>
+> On 11/03/2015 11:00, Tony Atkins wrote:
+>
+>> Hi, All:
+>>
+>> Antranig and I have been discussing template handling in various client
+>> and server-side components.  Although there are many other requirements,
+>> there are two requirements I'd like to talk about:
+>>
+>>  1. Users should be able to change the location of one or more templates.
+>>  2. Users should not have to make an "all or nothing" choice, i.e. they
+>>     should be able to use the default location for some templates and
+>>     override others as needed.
+>>
+>> To support this level of flexibility, the location of individual
+>> templates needs to be specified as a full path.  Ideally, the repeating
+>> parts of these paths should be expressed as variables.
+>>
+>> I see from Cindy's recent work that there is an emerging pattern of
+>> expanding /%variable/ references:
+>>
+>> https://github.com/cindyli/infusion/commit/033d9eadea896f43d640e5f386b2d8
+>> f59753ad75
+>>
+>> If you're anything like me, it will take a while to drill down to the
+>> base bits of infusion that make this possible.  I thought I would share
+>> a simple demonstration of /fluid.templateString/ usage.  Here is demo
+>> code that wires in the existing /fluid.templateString/ and
+>>
+>
+>
+> Nb - stringTemplate, not templateString
+>
+>  /fluid.transform/ functions to make a new expander that results in
+>>
+>> parsed content with variables interleaved:
+>>
+>>         // Sample demonstration of fluid.stringTemplate to parse
+>>         %variable references...
+>>
+>>         "use strict";
+>>
+>>         var fluid = fluid || require("infusion");
+>>
+>>         var gpii  = fluid.registerNamespace("gpii");
+>>
+>>
+>>         fluid.registerNamespace("gpii.sandbox.variables.base");
+>>
+>>         fluid.defaults("gpii.sandbox.variables.base", {
+>>
+>>              gradeNames: ["autoInit", "fluid.eventedComponent"],
+>>
+>>              terms:      {
+>>
+>>                  one: "base one",
+>>
+>>                  two: "base two"
+>>
+>>              },
+>>
+>>              templates: {
+>>
+>>                  one: "The term named 'one' is set to '%one'.",
+>>
+>>                  two: "The term named 'two' is set to '%two'."
+>>
+>>              },
+>>
+>>              listeners: {
+>>
+>>                  onCreate: [
+>>
+>>                      {
+>>
+>>                          funcName: "gpii.sandbox.variables.base.
+>> logState",
+>>
+>>                          args:     ["{that}", {expander: {func:
+>>         "{that}.parseTemplates"}}]
+>>
+>>                      }
+>>
+>>                  ]
+>>
+>>              },
+>>
+>>              invokers: {
+>>
+>>                  parseTemplates: {
+>>
+>>                      funcName: "fluid.transform",
+>>
+>>                      args:
+>>         ["{that}.options.templates","{that}.transformTemplate"]
+>>
+>>                  },
+>>
+>>                  transformTemplate: {
+>>
+>>                      funcName: "fluid.stringTemplate",
+>>
+>>                      args: ["{arguments}.0", "{that}.options.terms"]
+>>
+>>                  }
+>>
+>>              }
+>>
+>>         });
+>>
+>>
+>>         gpii.sandbox.variables.base.logState = function (that, parsed) {
+>>
+>>              console.log("\nMy friends call me '" + that.nickName +
+>> "'...");
+>>
+>>              console.log("terms -> one: " + that.options.terms.one);
+>>
+>>              console.log("terms -> two: " + that.options.terms.two);
+>>
+>>              console.log("template one: " + that.options.templates.one);
+>>
+>>              console.log("template two: " + that.options.templates.two);
+>>
+>>              console.log("one, parsed : " + parsed.one);
+>>
+>>              console.log("two, parsed : " + parsed.two);
+>>
+>>         };
+>>
+>>
+>>         fluid.registerNamespace("gpii.sandbox.variables.child");
+>>
+>>         fluid.defaults("gpii.sandbox.variables.child", {
+>>
+>>              gradeNames: ["autoInit", "gpii.sandbox.variables.base"],
+>>
+>>              templates: {
+>>
+>>                  one: "The term named one is set to '%one', also, I am a
+>>         custom template."
+>>
+>>              },
+>>
+>>              terms:      {
+>>
+>>                  two: "child two"
+>>
+>>              }
+>>
+>>         });
+>>
+>>
+>>         gpii.sandbox.variables.base({});
+>>
+>>         gpii.sandbox.variables.child({});
+>>
+>>
+>> When run, this demo produces output like:
+>>
+>>         My friends call me 'base'...
+>>
+>>         terms -> one: base one
+>>
+>>         terms -> two: base two
+>>
+>>         template one: The term named 'one' is set to '%one'.
+>>
+>>         template two: The term named 'two' is set to '%two'.
+>>
+>>         one, parsed : The term named 'one' is set to 'base one'.
+>>
+>>         two, parsed : The term named 'two' is set to 'base two'.
+>>
+>>
+>>         My friends call me 'child'...
+>>
+>>         terms -> one: base one
+>>
+>>         terms -> two: child two
+>>
+>>         template one: The term named one is set to '%one', also, I am a
+>>         custom template.
+>>
+>>         template two: The term named 'two' is set to '%two'.
+>>
+>>         one, parsed : The term named one is set to 'base one', also, I
+>>         am a custom template.
+>>
+>>         two, parsed : The term named 'two' is set to 'child two'.
+>>
+>>
+>> Anyway, I hope that specific example is of interest to at least one
+>> other person.
+>>
+>> Since I learned about a handful of framework functions in my reading
+>> that would be of use in my work, I went through the docs to see what I
+>> might have missed in earlier reading.  It looks like the framework
+>> function documentation
+>> <http://wiki.fluidproject.org/display/Infusion14/Framework+API>has not
+>> yet been migrated from the wiki.  Since I plan to review these functions
+>> in more depth over the next few days, I would like to offer to migrate
+>> over what we have, and add documentation for at least the undocumented
+>> functions I already am aware of (such as /fluid.templateString/).
+>>
+>>   Before I do that, I want to make sure I'm targeting the right place.
+>>   This is the closest I could find in the GitHub documentation repo:
+>> https://github.com/fluid-project/infusion-docs/blob/
+>> master/src/documents/to-do/FrameworkAPI.md
+>>
+>> The placeholder content in that page points to a more general version of
+>> the API docs <http://wiki.fluidproject.org/display/docs/Framework+API>
+>> which does not include function documentation, but it still seems like
+>> the right place.  I would appreciate quick confirmation from the team
+>> before I start the pull request, as it will save time.
+>>
+>> Cheers,
+>>
+>>
+>> Tony
+>>
+>>
+>>
+>>
+>>
+>>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150312/0bf50029/attachment.html>
+
+From tony at raisingthefloor.org  Thu Mar 12 05:27:52 2015
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Thu, 12 Mar 2015 10:27:52 +0100
+Subject: Example of template string parsing in fluid (and a comment on
+	function docs)...
+In-Reply-To: <CAE9TW9CFwOTkRKMwEcxz2iknBNQBAo=7xzu6nf2o65H1bfXXVw@mail.gmail.com>
+References: <CAE9TW9AFb1tVZEG4RKfHBHBwjGxL7m4tXoujeALH0uCr5nFdhA@mail.gmail.com>
+	<550074E3.5000408@colorado.edu>
+	<CAE9TW9CFwOTkRKMwEcxz2iknBNQBAo=7xzu6nf2o65H1bfXXVw@mail.gmail.com>
+Message-ID: <CAE9TW9Cp_wOGDBR34+Mqk9O95poSK8tZOWXNvJGc6sCdEnv6tg@mail.gmail.com>
+
+Hi, All:
+
+I have created a ticket for the tutorial here and will work on that next
+week:  http://issues.gpii.net/browse/GPII-1120
+
+Cheers,
+
+
+Tony
+
+On Thu, Mar 12, 2015 at 10:21 AM, Tony Atkins <tony at raisingthefloor.org>
+wrote:
+
+> Hi, Antranig:
+>
+> Certainly.  I generally set aside a little time each morning for things
+> like this, and will put the tutorial on my calendar for early next week.
+>
+> Cheers,
+>
+>
+> Tony
+>
+> On Wed, Mar 11, 2015 at 6:01 PM, Antranig Basman <
+> antranig.basman at colorado.edu> wrote:
+>
+>> Thanks for taking the time to write this up, ADTKINS - it will be very
+>> helpful to other uses of the API. Do you think you might have time to make
+>> a markdown pull request for a mini-tutorial with the contents of the main
+>> section of this mail?
+>>
+>> We have a growing set of tutorials in our github docs such as this one -
+>> https://github.com/fluid-project/infusion-docs/blob/
+>> master/src/documents/tutorial-userInterfaceOptions/
+>> UserInterfaceOptions.md
+>>
+>> As for the Framework Function API - there has been work on producing an
+>> automatically generated version of this from the code and doc comments by a
+>> certain S. Githens - unfortunately the integration work for publishing this
+>> along with our main docs site appears to have stalled. Perhaps some of the
+>> OCAD team could chime in with an update of where this work currently stands
+>> - I know that Steve has said he would be happy to complete the work at his
+>> end if we can give him a summary of what we need from him before we can
+>> make this work live.
+>>
+>> I'm not sure which repo the doc generator lives in, sgithens - has it
+>> been checked in?
+>>
+>> Cheers,
+>>
+>> A
+>>
+>>
+>> On 11/03/2015 11:00, Tony Atkins wrote:
+>>
+>>> Hi, All:
+>>>
+>>> Antranig and I have been discussing template handling in various client
+>>> and server-side components.  Although there are many other requirements,
+>>> there are two requirements I'd like to talk about:
+>>>
+>>>  1. Users should be able to change the location of one or more templates.
+>>>  2. Users should not have to make an "all or nothing" choice, i.e. they
+>>>     should be able to use the default location for some templates and
+>>>     override others as needed.
+>>>
+>>> To support this level of flexibility, the location of individual
+>>> templates needs to be specified as a full path.  Ideally, the repeating
+>>> parts of these paths should be expressed as variables.
+>>>
+>>> I see from Cindy's recent work that there is an emerging pattern of
+>>> expanding /%variable/ references:
+>>>
+>>> https://github.com/cindyli/infusion/commit/
+>>> 033d9eadea896f43d640e5f386b2d8f59753ad75
+>>>
+>>> If you're anything like me, it will take a while to drill down to the
+>>> base bits of infusion that make this possible.  I thought I would share
+>>> a simple demonstration of /fluid.templateString/ usage.  Here is demo
+>>> code that wires in the existing /fluid.templateString/ and
+>>>
+>>
+>>
+>> Nb - stringTemplate, not templateString
+>>
+>>  /fluid.transform/ functions to make a new expander that results in
+>>>
+>>> parsed content with variables interleaved:
+>>>
+>>>         // Sample demonstration of fluid.stringTemplate to parse
+>>>         %variable references...
+>>>
+>>>         "use strict";
+>>>
+>>>         var fluid = fluid || require("infusion");
+>>>
+>>>         var gpii  = fluid.registerNamespace("gpii");
+>>>
+>>>
+>>>         fluid.registerNamespace("gpii.sandbox.variables.base");
+>>>
+>>>         fluid.defaults("gpii.sandbox.variables.base", {
+>>>
+>>>              gradeNames: ["autoInit", "fluid.eventedComponent"],
+>>>
+>>>              terms:      {
+>>>
+>>>                  one: "base one",
+>>>
+>>>                  two: "base two"
+>>>
+>>>              },
+>>>
+>>>              templates: {
+>>>
+>>>                  one: "The term named 'one' is set to '%one'.",
+>>>
+>>>                  two: "The term named 'two' is set to '%two'."
+>>>
+>>>              },
+>>>
+>>>              listeners: {
+>>>
+>>>                  onCreate: [
+>>>
+>>>                      {
+>>>
+>>>                          funcName: "gpii.sandbox.variables.base.
+>>> logState",
+>>>
+>>>                          args:     ["{that}", {expander: {func:
+>>>         "{that}.parseTemplates"}}]
+>>>
+>>>                      }
+>>>
+>>>                  ]
+>>>
+>>>              },
+>>>
+>>>              invokers: {
+>>>
+>>>                  parseTemplates: {
+>>>
+>>>                      funcName: "fluid.transform",
+>>>
+>>>                      args:
+>>>         ["{that}.options.templates","{that}.transformTemplate"]
+>>>
+>>>                  },
+>>>
+>>>                  transformTemplate: {
+>>>
+>>>                      funcName: "fluid.stringTemplate",
+>>>
+>>>                      args: ["{arguments}.0", "{that}.options.terms"]
+>>>
+>>>                  }
+>>>
+>>>              }
+>>>
+>>>         });
+>>>
+>>>
+>>>         gpii.sandbox.variables.base.logState = function (that, parsed) {
+>>>
+>>>              console.log("\nMy friends call me '" + that.nickName +
+>>> "'...");
+>>>
+>>>              console.log("terms -> one: " + that.options.terms.one);
+>>>
+>>>              console.log("terms -> two: " + that.options.terms.two);
+>>>
+>>>              console.log("template one: " + that.options.templates.one);
+>>>
+>>>              console.log("template two: " + that.options.templates.two);
+>>>
+>>>              console.log("one, parsed : " + parsed.one);
+>>>
+>>>              console.log("two, parsed : " + parsed.two);
+>>>
+>>>         };
+>>>
+>>>
+>>>         fluid.registerNamespace("gpii.sandbox.variables.child");
+>>>
+>>>         fluid.defaults("gpii.sandbox.variables.child", {
+>>>
+>>>              gradeNames: ["autoInit", "gpii.sandbox.variables.base"],
+>>>
+>>>              templates: {
+>>>
+>>>                  one: "The term named one is set to '%one', also, I am a
+>>>         custom template."
+>>>
+>>>              },
+>>>
+>>>              terms:      {
+>>>
+>>>                  two: "child two"
+>>>
+>>>              }
+>>>
+>>>         });
+>>>
+>>>
+>>>         gpii.sandbox.variables.base({});
+>>>
+>>>         gpii.sandbox.variables.child({});
+>>>
+>>>
+>>> When run, this demo produces output like:
+>>>
+>>>         My friends call me 'base'...
+>>>
+>>>         terms -> one: base one
+>>>
+>>>         terms -> two: base two
+>>>
+>>>         template one: The term named 'one' is set to '%one'.
+>>>
+>>>         template two: The term named 'two' is set to '%two'.
+>>>
+>>>         one, parsed : The term named 'one' is set to 'base one'.
+>>>
+>>>         two, parsed : The term named 'two' is set to 'base two'.
+>>>
+>>>
+>>>         My friends call me 'child'...
+>>>
+>>>         terms -> one: base one
+>>>
+>>>         terms -> two: child two
+>>>
+>>>         template one: The term named one is set to '%one', also, I am a
+>>>         custom template.
+>>>
+>>>         template two: The term named 'two' is set to '%two'.
+>>>
+>>>         one, parsed : The term named one is set to 'base one', also, I
+>>>         am a custom template.
+>>>
+>>>         two, parsed : The term named 'two' is set to 'child two'.
+>>>
+>>>
+>>> Anyway, I hope that specific example is of interest to at least one
+>>> other person.
+>>>
+>>> Since I learned about a handful of framework functions in my reading
+>>> that would be of use in my work, I went through the docs to see what I
+>>> might have missed in earlier reading.  It looks like the framework
+>>> function documentation
+>>> <http://wiki.fluidproject.org/display/Infusion14/Framework+API>has not
+>>> yet been migrated from the wiki.  Since I plan to review these functions
+>>> in more depth over the next few days, I would like to offer to migrate
+>>> over what we have, and add documentation for at least the undocumented
+>>> functions I already am aware of (such as /fluid.templateString/).
+>>>
+>>>   Before I do that, I want to make sure I'm targeting the right place.
+>>>   This is the closest I could find in the GitHub documentation repo:
+>>> https://github.com/fluid-project/infusion-docs/blob/
+>>> master/src/documents/to-do/FrameworkAPI.md
+>>>
+>>> The placeholder content in that page points to a more general version of
+>>> the API docs <http://wiki.fluidproject.org/display/docs/Framework+API>
+>>> which does not include function documentation, but it still seems like
+>>> the right place.  I would appreciate quick confirmation from the team
+>>> before I start the pull request, as it will save time.
+>>>
+>>> Cheers,
+>>>
+>>>
+>>> Tony
+>>>
+>>>
+>>>
+>>>
+>>>
+>>>
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at fluidproject.org
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>
+>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150312/b3bd4aab/attachment.html>
+
+From tony at raisingthefloor.org  Thu Mar 12 07:03:54 2015
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Thu, 12 Mar 2015 12:03:54 +0100
+Subject: Example of template string parsing in fluid (and a comment on
+	function docs)...
+In-Reply-To: <CAE9TW9Cp_wOGDBR34+Mqk9O95poSK8tZOWXNvJGc6sCdEnv6tg@mail.gmail.com>
+References: <CAE9TW9AFb1tVZEG4RKfHBHBwjGxL7m4tXoujeALH0uCr5nFdhA@mail.gmail.com>
+	<550074E3.5000408@colorado.edu>
+	<CAE9TW9CFwOTkRKMwEcxz2iknBNQBAo=7xzu6nf2o65H1bfXXVw@mail.gmail.com>
+	<CAE9TW9Cp_wOGDBR34+Mqk9O95poSK8tZOWXNvJGc6sCdEnv6tg@mail.gmail.com>
+Message-ID: <CAE9TW9DGKFanHVRm2uCP_b7ZW7Knn00XX=RvzN+8McVFowpmbw@mail.gmail.com>
+
+Hi, All:
+
+The function documentation was a big thing to take on without help from
+Steve's tool.  I reviewed the code "by eye", and already see a lot of array
+manipulation functions that could easily replace things I've done using
+Underscore, et cetera.  Steve, if you could ping me about the doc
+extraction, I'd appreciate it.
+
+For today, I focused on the tutorial instead.  You can see the pull request
+here:  https://github.com/fluid-project/infusion-docs/pull/42
+
+Cheers,
+
+
+Tony
+
+On Thu, Mar 12, 2015 at 10:27 AM, Tony Atkins <tony at raisingthefloor.org>
+wrote:
+
+> Hi, All:
+>
+> I have created a ticket for the tutorial here and will work on that next
+> week:  http://issues.gpii.net/browse/GPII-1120
+>
+> Cheers,
+>
+>
+> Tony
+>
+> On Thu, Mar 12, 2015 at 10:21 AM, Tony Atkins <tony at raisingthefloor.org>
+> wrote:
+>
+>> Hi, Antranig:
+>>
+>> Certainly.  I generally set aside a little time each morning for things
+>> like this, and will put the tutorial on my calendar for early next week.
+>>
+>> Cheers,
+>>
+>>
+>> Tony
+>>
+>> On Wed, Mar 11, 2015 at 6:01 PM, Antranig Basman <
+>> antranig.basman at colorado.edu> wrote:
+>>
+>>> Thanks for taking the time to write this up, ADTKINS - it will be very
+>>> helpful to other uses of the API. Do you think you might have time to make
+>>> a markdown pull request for a mini-tutorial with the contents of the main
+>>> section of this mail?
+>>>
+>>> We have a growing set of tutorials in our github docs such as this one -
+>>> https://github.com/fluid-project/infusion-docs/blob/
+>>> master/src/documents/tutorial-userInterfaceOptions/
+>>> UserInterfaceOptions.md
+>>>
+>>> As for the Framework Function API - there has been work on producing an
+>>> automatically generated version of this from the code and doc comments by a
+>>> certain S. Githens - unfortunately the integration work for publishing this
+>>> along with our main docs site appears to have stalled. Perhaps some of the
+>>> OCAD team could chime in with an update of where this work currently stands
+>>> - I know that Steve has said he would be happy to complete the work at his
+>>> end if we can give him a summary of what we need from him before we can
+>>> make this work live.
+>>>
+>>> I'm not sure which repo the doc generator lives in, sgithens - has it
+>>> been checked in?
+>>>
+>>> Cheers,
+>>>
+>>> A
+>>>
+>>>
+>>> On 11/03/2015 11:00, Tony Atkins wrote:
+>>>
+>>>> Hi, All:
+>>>>
+>>>> Antranig and I have been discussing template handling in various client
+>>>> and server-side components.  Although there are many other requirements,
+>>>> there are two requirements I'd like to talk about:
+>>>>
+>>>>  1. Users should be able to change the location of one or more
+>>>> templates.
+>>>>  2. Users should not have to make an "all or nothing" choice, i.e. they
+>>>>     should be able to use the default location for some templates and
+>>>>     override others as needed.
+>>>>
+>>>> To support this level of flexibility, the location of individual
+>>>> templates needs to be specified as a full path.  Ideally, the repeating
+>>>> parts of these paths should be expressed as variables.
+>>>>
+>>>> I see from Cindy's recent work that there is an emerging pattern of
+>>>> expanding /%variable/ references:
+>>>>
+>>>> https://github.com/cindyli/infusion/commit/
+>>>> 033d9eadea896f43d640e5f386b2d8f59753ad75
+>>>>
+>>>> If you're anything like me, it will take a while to drill down to the
+>>>> base bits of infusion that make this possible.  I thought I would share
+>>>> a simple demonstration of /fluid.templateString/ usage.  Here is demo
+>>>> code that wires in the existing /fluid.templateString/ and
+>>>>
+>>>
+>>>
+>>> Nb - stringTemplate, not templateString
+>>>
+>>>  /fluid.transform/ functions to make a new expander that results in
+>>>>
+>>>> parsed content with variables interleaved:
+>>>>
+>>>>         // Sample demonstration of fluid.stringTemplate to parse
+>>>>         %variable references...
+>>>>
+>>>>         "use strict";
+>>>>
+>>>>         var fluid = fluid || require("infusion");
+>>>>
+>>>>         var gpii  = fluid.registerNamespace("gpii");
+>>>>
+>>>>
+>>>>         fluid.registerNamespace("gpii.sandbox.variables.base");
+>>>>
+>>>>         fluid.defaults("gpii.sandbox.variables.base", {
+>>>>
+>>>>              gradeNames: ["autoInit", "fluid.eventedComponent"],
+>>>>
+>>>>              terms:      {
+>>>>
+>>>>                  one: "base one",
+>>>>
+>>>>                  two: "base two"
+>>>>
+>>>>              },
+>>>>
+>>>>              templates: {
+>>>>
+>>>>                  one: "The term named 'one' is set to '%one'.",
+>>>>
+>>>>                  two: "The term named 'two' is set to '%two'."
+>>>>
+>>>>              },
+>>>>
+>>>>              listeners: {
+>>>>
+>>>>                  onCreate: [
+>>>>
+>>>>                      {
+>>>>
+>>>>                          funcName: "gpii.sandbox.variables.base.
+>>>> logState",
+>>>>
+>>>>                          args:     ["{that}", {expander: {func:
+>>>>         "{that}.parseTemplates"}}]
+>>>>
+>>>>                      }
+>>>>
+>>>>                  ]
+>>>>
+>>>>              },
+>>>>
+>>>>              invokers: {
+>>>>
+>>>>                  parseTemplates: {
+>>>>
+>>>>                      funcName: "fluid.transform",
+>>>>
+>>>>                      args:
+>>>>         ["{that}.options.templates","{that}.transformTemplate"]
+>>>>
+>>>>                  },
+>>>>
+>>>>                  transformTemplate: {
+>>>>
+>>>>                      funcName: "fluid.stringTemplate",
+>>>>
+>>>>                      args: ["{arguments}.0", "{that}.options.terms"]
+>>>>
+>>>>                  }
+>>>>
+>>>>              }
+>>>>
+>>>>         });
+>>>>
+>>>>
+>>>>         gpii.sandbox.variables.base.logState = function (that, parsed)
+>>>> {
+>>>>
+>>>>              console.log("\nMy friends call me '" + that.nickName +
+>>>> "'...");
+>>>>
+>>>>              console.log("terms -> one: " + that.options.terms.one);
+>>>>
+>>>>              console.log("terms -> two: " + that.options.terms.two);
+>>>>
+>>>>              console.log("template one: " + that.options.templates.one);
+>>>>
+>>>>              console.log("template two: " + that.options.templates.two);
+>>>>
+>>>>              console.log("one, parsed : " + parsed.one);
+>>>>
+>>>>              console.log("two, parsed : " + parsed.two);
+>>>>
+>>>>         };
+>>>>
+>>>>
+>>>>         fluid.registerNamespace("gpii.sandbox.variables.child");
+>>>>
+>>>>         fluid.defaults("gpii.sandbox.variables.child", {
+>>>>
+>>>>              gradeNames: ["autoInit", "gpii.sandbox.variables.base"],
+>>>>
+>>>>              templates: {
+>>>>
+>>>>                  one: "The term named one is set to '%one', also, I am a
+>>>>         custom template."
+>>>>
+>>>>              },
+>>>>
+>>>>              terms:      {
+>>>>
+>>>>                  two: "child two"
+>>>>
+>>>>              }
+>>>>
+>>>>         });
+>>>>
+>>>>
+>>>>         gpii.sandbox.variables.base({});
+>>>>
+>>>>         gpii.sandbox.variables.child({});
+>>>>
+>>>>
+>>>> When run, this demo produces output like:
+>>>>
+>>>>         My friends call me 'base'...
+>>>>
+>>>>         terms -> one: base one
+>>>>
+>>>>         terms -> two: base two
+>>>>
+>>>>         template one: The term named 'one' is set to '%one'.
+>>>>
+>>>>         template two: The term named 'two' is set to '%two'.
+>>>>
+>>>>         one, parsed : The term named 'one' is set to 'base one'.
+>>>>
+>>>>         two, parsed : The term named 'two' is set to 'base two'.
+>>>>
+>>>>
+>>>>         My friends call me 'child'...
+>>>>
+>>>>         terms -> one: base one
+>>>>
+>>>>         terms -> two: child two
+>>>>
+>>>>         template one: The term named one is set to '%one', also, I am a
+>>>>         custom template.
+>>>>
+>>>>         template two: The term named 'two' is set to '%two'.
+>>>>
+>>>>         one, parsed : The term named one is set to 'base one', also, I
+>>>>         am a custom template.
+>>>>
+>>>>         two, parsed : The term named 'two' is set to 'child two'.
+>>>>
+>>>>
+>>>> Anyway, I hope that specific example is of interest to at least one
+>>>> other person.
+>>>>
+>>>> Since I learned about a handful of framework functions in my reading
+>>>> that would be of use in my work, I went through the docs to see what I
+>>>> might have missed in earlier reading.  It looks like the framework
+>>>> function documentation
+>>>> <http://wiki.fluidproject.org/display/Infusion14/Framework+API>has not
+>>>> yet been migrated from the wiki.  Since I plan to review these functions
+>>>> in more depth over the next few days, I would like to offer to migrate
+>>>> over what we have, and add documentation for at least the undocumented
+>>>> functions I already am aware of (such as /fluid.templateString/).
+>>>>
+>>>>   Before I do that, I want to make sure I'm targeting the right place.
+>>>>   This is the closest I could find in the GitHub documentation repo:
+>>>> https://github.com/fluid-project/infusion-docs/blob/
+>>>> master/src/documents/to-do/FrameworkAPI.md
+>>>>
+>>>> The placeholder content in that page points to a more general version of
+>>>> the API docs <http://wiki.fluidproject.org/display/docs/Framework+API>
+>>>> which does not include function documentation, but it still seems like
+>>>> the right place.  I would appreciate quick confirmation from the team
+>>>> before I start the pull request, as it will save time.
+>>>>
+>>>> Cheers,
+>>>>
+>>>>
+>>>> Tony
+>>>>
+>>>>
+>>>>
+>>>>
+>>>>
+>>>>
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at fluidproject.org
+>>> To unsubscribe, change settings or access archives,
+>>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>>
+>>
+>>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150312/f83c3706/attachment.html>
+
+From tony at raisingthefloor.org  Tue Mar 17 10:53:37 2015
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Tue, 17 Mar 2015 15:53:37 +0100
+Subject: JIRA notifications can now be replied to via email...
+Message-ID: <CAE9TW9AZqbYK-yppe=v18zmb1467X0TARSEP-mZo2K3JU5Z3Sg@mail.gmail.com>
+
+Hi, All:
+
+Steve Lee recently reopened our discussion regarding how we handle email in
+our JIRA instance.  Previously, the "reply-to" address for all
+notifications was Kasper's personal address.
+
+I have now configured all projects on our JIRA instance to use a new email
+address which is monitored by JIRA.  Replies to notifications or shares of
+existing issues will result in a comment on the ticket.
+
+This should make it easier to involve people who have a limited
+understanding of JIRA, as they only need to reply to the email to
+participate.
+
+Please note, I have not changed anyone's notification preferences, so you
+will not receive any more or less notifications that before.  The only
+difference is that you can now reply to a notification and have a comment
+added to the original ticket.
+
+As part of this work, I have deprecated the previous email addressed used
+for issues with the Preference Terms Dictionary.  That mail box is now set
+to forward mail to the "real" address and will be decommissioned once it is
+verified inactive for a few weeks.
+
+Cheers,
+
+
+
+Tony
+
+P.S.  Special thanks to Giovanni for helping troubleshoot the problems with
+incoming mail.
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150317/8a4e30a3/attachment.html>
+
+From steve at opendirective.com  Tue Mar 17 11:11:13 2015
+From: steve at opendirective.com (Steve Lee)
+Date: Tue, 17 Mar 2015 15:11:13 +0000
+Subject: [Architecture] JIRA notifications can now be replied to via
+	email...
+In-Reply-To: <CAE9TW9AZqbYK-yppe=v18zmb1467X0TARSEP-mZo2K3JU5Z3Sg@mail.gmail.com>
+References: <CAE9TW9AZqbYK-yppe=v18zmb1467X0TARSEP-mZo2K3JU5Z3Sg@mail.gmail.com>
+Message-ID: <CAEsWMvS3+bqc4CJXf-dN2Gso0D+XxTf=jjtODS5Qm3v0KXnsAw@mail.gmail.com>
+
+Thanks Tony. That is really useful.
+
+Steve Lee
+OpenDirective http://opendirective.com
+
+
+On 17 March 2015 at 14:53, Tony Atkins <tony at raisingthefloor.org> wrote:
+> Hi, All:
+>
+> Steve Lee recently reopened our discussion regarding how we handle email in
+> our JIRA instance.  Previously, the "reply-to" address for all notifications
+> was Kasper's personal address.
+>
+> I have now configured all projects on our JIRA instance to use a new email
+> address which is monitored by JIRA.  Replies to notifications or shares of
+> existing issues will result in a comment on the ticket.
+>
+> This should make it easier to involve people who have a limited
+> understanding of JIRA, as they only need to reply to the email to
+> participate.
+>
+> Please note, I have not changed anyone's notification preferences, so you
+> will not receive any more or less notifications that before.  The only
+> difference is that you can now reply to a notification and have a comment
+> added to the original ticket.
+>
+> As part of this work, I have deprecated the previous email addressed used
+> for issues with the Preference Terms Dictionary.  That mail box is now set
+> to forward mail to the "real" address and will be decommissioned once it is
+> verified inactive for a few weeks.
+>
+> Cheers,
+>
+>
+>
+> Tony
+>
+> P.S.  Special thanks to Giovanni for helping troubleshoot the problems with
+> incoming mail.
+>
+> _______________________________________________
+> Architecture mailing list
+> Architecture at lists.gpii.net
+> http://lists.gpii.net/cgi-bin/mailman/listinfo/architecture
+>
+
+From gtirloni at ocadu.ca  Tue Mar 24 06:48:36 2015
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Tue, 24 Mar 2015 10:48:36 +0000
+Subject: IDRC Infrastructure maintenance notification - March 31 / April 1 -
+	9AM
+Message-ID: <1427194161.1775808.244473642.714982CB@webmail.messagingengine.com>
+
+Hi all,
+
+One of our vendors needs to upgrade equipment in the data centre next
+week (Tue-Wed), starting at 9AM. This activity will result in downtime
+for the following sites:
+
+www.idrc.ocad.ca
+timetrack.idrc.ocad.ca
+metadata.floeproject.org
+build.fluidproject.org
+wiki.fluidproject.org
+atutor.snow.idrc.ocad.ca
+mobile-accessibility.idrc.ocad.ca
+www.snow.idrc.ocad.ca
+deep.idrc.ocad.ca
+snowvids.idrc.ocad.ca
+clinic.idrc.ocad.ca
+ 
+ Changes to the Nebula cluster hardware and software will mean each site
+ could be offline anywhere between 20 minutes to an hour. Services get
+ provisioned in the cluster on servers that have the most spare
+ resources available at any given time. As a result most of these sites
+ are spread over several machines in a somewhat random fashion.
+ 
+ The vendor in question has requested that we schedule 4 hours of
+ downtime each day. This is mainly to establish a buffer, actual
+ downtime is expected to be shorter than that.
+
+ Please let us know if you have any questions or concerns.
+
+Regards,
+Giovanni
+
+From obara.justin at gmail.com  Wed Mar 25 12:10:26 2015
+From: obara.justin at gmail.com (Justin Obara)
+Date: Wed, 25 Mar 2015 12:10:26 -0400
+Subject: Community meeting topic change today
+Message-ID: <etPan.5512ddf2.3d1b58ba.11a@JO.local>
+
+
+There is a change in topic for today?s community meeting. Originally we were going to talk about?TTS in Infusion / Infusion-docs. However this will now be next week?s topic. Instead, today will be on?Sonification Brainstorming - Pie Charts.
+
+http://wiki.fluidproject.org/display/fluid/Community+workshops
+
+Sorry?about the late notice.
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20150325/fbdb03bc/attachment.html>
+
+From gtirloni at ocadu.ca  Tue Mar 31 10:39:54 2015
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Tue, 31 Mar 2015 14:39:54 +0000
+Subject: IDRC Infrastructure maintenance notification - March 31 / April
+	1 - 9AM
+In-Reply-To: <529038.4141414141456943304e305977664e4c73306c72624b524d4f305142414c4d37576b6d574874394a6f457050792b5831654655414141443857384d4141413d3d@popretr.messagingengine.com>
+References: <529038.4141414141456943304e305977664e4c73306c72624b524d4f305142414c4d37576b6d574874394a6f457050792b5831654655414141443857384d4141413d3d@popretr.messagingengine.com>
+	<1427194161.1775808.244473642.714982CB@webmail.messagingengine.com>
+Message-ID: <1427812860.637803.247578545.35E50397@webmail.messagingengine.com>
+
+Maintenance is in progress.
+
+On Tue, 24 Mar 2015 10:48 +0000, "Tirloni, Giovanni" <gtirloni at ocadu.ca>
+wrote:
+> Hi all,
+> 
+> One of our vendors needs to upgrade equipment in the data centre next
+> week (Tue-Wed), starting at 9AM. This activity will result in downtime
+> for the following sites:
+> 
+> www.idrc.ocad.ca
+> timetrack.idrc.ocad.ca
+> metadata.floeproject.org
+> build.fluidproject.org
+> wiki.fluidproject.org
+> atutor.snow.idrc.ocad.ca
+> mobile-accessibility.idrc.ocad.ca
+> www.snow.idrc.ocad.ca
+> deep.idrc.ocad.ca
+> snowvids.idrc.ocad.ca
+> clinic.idrc.ocad.ca
+>  
+>  Changes to the Nebula cluster hardware and software will mean each site
+>  could be offline anywhere between 20 minutes to an hour. Services get
+>  provisioned in the cluster on servers that have the most spare
+>  resources available at any given time. As a result most of these sites
+>  are spread over several machines in a somewhat random fashion.
+>  
+>  The vendor in question has requested that we schedule 4 hours of
+>  downtime each day. This is mainly to establish a buffer, actual
+>  downtime is expected to be shorter than that.
+> 
+>  Please let us know if you have any questions or concerns.
+> 
+> Regards,
+> Giovanni
+
+From gtirloni at ocadu.ca  Tue Mar 31 17:11:49 2015
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Tue, 31 Mar 2015 21:11:49 +0000
+Subject: IDRC Infrastructure maintenance notification - March 31 / April
+	1 - 9AM
+In-Reply-To: <1427812860.637803.247578545.35E50397@webmail.messagingengine.com>
+References: <529038.4141414141456943304e305977664e4c73306c72624b524d4f305142414c4d37576b6d574874394a6f457050792b5831654655414141443857384d4141413d3d@popretr.messagingengine.com>
+	<1427194161.1775808.244473642.714982CB@webmail.messagingengine.com>
+	<1427812860.637803.247578545.35E50397@webmail.messagingengine.com>
+Message-ID: <1427836376.1089276.247766893.0B40AC05@webmail.messagingengine.com>
+
+Hello,
+
+ Since 12PM we had no server outages anymore after some critical
+ components were upgraded. The maintenance was only fully completed by
+ 4PM when all the cluster controllers and remaining issues were fixed,
+ without impact to end users.
+
+ It looks like the maintenance window we had requested for tomorrow
+ (Wed) will not be needed anymore, unless we uncover any issues between
+ today and tomorrow. Please let us know in case you see anything wrong
+ with the websites and services listed below.
+
+ Thanks for your patience!
+
+Giovanni
+
+On Tue, 31 Mar 2015 10:41 -0400, Giovanni Tirloni <gtirloni at ocadu.ca>
+wrote:
+> Maintenance is in progress.
+> 
+> On Tue, 24 Mar 2015 10:48 +0000, "Tirloni, Giovanni" <gtirloni at ocadu.ca>
+> wrote:
+> > Hi all,
+> > 
+> > One of our vendors needs to upgrade equipment in the data centre next
+> > week (Tue-Wed), starting at 9AM. This activity will result in downtime
+> > for the following sites:
+> > 
+> > www.idrc.ocad.ca
+> > timetrack.idrc.ocad.ca
+> > metadata.floeproject.org
+> > build.fluidproject.org
+> > wiki.fluidproject.org
+> > atutor.snow.idrc.ocad.ca
+> > mobile-accessibility.idrc.ocad.ca
+> > www.snow.idrc.ocad.ca
+> > deep.idrc.ocad.ca
+> > snowvids.idrc.ocad.ca
+> > clinic.idrc.ocad.ca
+> >  
+> >  Changes to the Nebula cluster hardware and software will mean each site
+> >  could be offline anywhere between 20 minutes to an hour. Services get
+> >  provisioned in the cluster on servers that have the most spare
+> >  resources available at any given time. As a result most of these sites
+> >  are spread over several machines in a somewhat random fashion.
+> >  
+> >  The vendor in question has requested that we schedule 4 hours of
+> >  downtime each day. This is mainly to establish a buffer, actual
+> >  downtime is expected to be shorter than that.
+> > 
+> >  Please let us know if you have any questions or concerns.
+> > 
+> > Regards,
+> > Giovanni
+

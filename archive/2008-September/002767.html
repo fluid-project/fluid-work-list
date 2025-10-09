@@ -1,0 +1,102 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Framework heads up: Fluid.js refactoring
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Framework%20heads%20up%3A%20Fluid.js%20refactoring&In-Reply-To=%3C9DA8C20D-1318-4AA2-81FC-AC90FE61E224%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002772.html">
+   <LINK REL="Next"  HREF="002769.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Framework heads up: Fluid.js refactoring</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Framework%20heads%20up%3A%20Fluid.js%20refactoring&In-Reply-To=%3C9DA8C20D-1318-4AA2-81FC-AC90FE61E224%40utoronto.ca%3E"
+       TITLE="Framework heads up: Fluid.js refactoring">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Fri Sep 19 17:49:34 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002772.html">Toward developer-focussed Fluid awareness videos
+</A></li>
+        <LI>Next message: <A HREF="002769.html">0.5 Release Bug Parade
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2767">[ date ]</a>
+              <a href="thread.html#2767">[ thread ]</a>
+              <a href="subject.html#2767">[ subject ]</a>
+              <a href="author.html#2767">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi everyone,
+
+Just a heads up about some recent change happening in the framework.  
+I'm working on FLUID-1077, pruning our core dependencies down in  
+Fluid.js. Here are the details:
+
+<A HREF="http://issues.fluidproject.org/browse/FLUID-1077">http://issues.fluidproject.org/browse/FLUID-1077</A>
+
+One of the side-effects of this pruning and refactoring is that the  
+fluid namespace is now much flatter. I'll be removing the fluid.utils  
+namespace altogether, moving most of its functionality directly into  
+the core fluid object. My rationale here is that utility packages  
+often become a catch-all for various bits of functionality that should  
+be grouped or factored differently. If the utilities are essentially,  
+they should be available at the top level. Otherwise, they should be  
+encapsulated into a meaningful entity. Seem reasonable?
+
+Other highlights from this refactoring:
+
+* fluid.utils.derivePercentage() has been moved into the Uploader's  
+private namespace.
+* fluid.utils.debug() is now called fluid.log().
+* fluid.utils.findForm() and seekNodesById() have been moved into  
+Lightbox.js
+* fluid.utils.escapeSelector() has been removed entirely, since it's  
+now superceded by our use of jById and the component locate() function
+* fluid.initDecorators() was been generalized into  
+fluid.initSubcomponents() and removed
+* fluid.createObjectForName() has been removed in favour of  
+initSubComponents()
+* fluid.delegateAfter() has been removed in favour of the events system
+
+There's lots more to come, so I'll keep you up to date as the changes  
+roll in before code freeze. Feedback or questions are welcome.
+
+Colin
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002772.html">Toward developer-focussed Fluid awareness videos
+</A></li>
+	<LI>Next message: <A HREF="002769.html">0.5 Release Bug Parade
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2767">[ date ]</a>
+              <a href="thread.html#2767">[ thread ]</a>
+              <a href="subject.html#2767">[ subject ]</a>
+              <a href="author.html#2767">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

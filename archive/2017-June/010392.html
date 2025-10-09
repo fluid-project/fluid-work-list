@@ -1,0 +1,123 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> [Architecture] Headless mode coming for Chrome...
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20%5BArchitecture%5D%20Headless%20mode%20coming%20for%20Chrome...&In-Reply-To=%3CYQXPR01MB0296297AD79CF307A7219AD5A6CB0%40YQXPR01MB0296.CANPRD01.PROD.OUTLOOK.COM%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010391.html">
+   <LINK REL="Next"  HREF="010393.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>[Architecture] Headless mode coming for Chrome...</H1>
+    <B>Tirloni, Giovanni</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20%5BArchitecture%5D%20Headless%20mode%20coming%20for%20Chrome...&In-Reply-To=%3CYQXPR01MB0296297AD79CF307A7219AD5A6CB0%40YQXPR01MB0296.CANPRD01.PROD.OUTLOOK.COM%3E"
+       TITLE="[Architecture] Headless mode coming for Chrome...">gtirloni at ocadu.ca
+       </A><BR>
+    <I>Tue Jun  6 14:01:40 UTC 2017</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010391.html">Community Meeting ( June 07 ): accessible online courses and screenshot diagram book
+</A></li>
+        <LI>Next message: <A HREF="010393.html">Community Design Crit - June 13
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10392">[ date ]</a>
+              <a href="thread.html#10392">[ thread ]</a>
+              <a href="subject.html#10392">[ subject ]</a>
+              <a href="author.html#10392">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>On 07/11/2016 05:56 AM, Tony Atkins wrote:
+&gt;<i> To continue our ongoing discussions around browser testing, I wanted to point out the upcoming release of a &quot;headless&quot; mode for Chromium.
+</I>&gt;<i> <A HREF="https://bugs.chromium.org/p/chromium/issues/detail?id=546953">https://bugs.chromium.org/p/chromium/issues/detail?id=546953</A>
+</I>
+Hello,
+
+  I tested Chrome 59 and Firefox 55 Nightly in headless mode [0][1]. Everything worked fine with Chrome (all tests pass).
+
+  Firefox is not quite there yet (multiple failures in Infusion and OAuth2 fail in GPII/universal).
+
+  This should greatly simplify our CI setup, once it's ready (no need for Xorg/Xfvb, the browser could be in a container image).
+
+
+0 - <A HREF="https://bugzilla.mozilla.org/show_bug.cgi?id=1338004">https://bugzilla.mozilla.org/show_bug.cgi?id=1338004</A>
+1 - <A HREF="https://www.mozilla.org/en-US/firefox/channel/desktop/">https://www.mozilla.org/en-US/firefox/channel/desktop/</A>
+
+Regards,
+Giovanni
+
+
+
+#GPII/universal/tests/web/testem_qi.json:
+
+{
+     &quot;test_page&quot;: &quot;tests/web/html/all-tests.html&quot;,
+     &quot;reporter&quot;: &quot;tap&quot;,
+     &quot;report_file&quot;: &quot;report.tap&quot;,
+     &quot;browser_args&quot;: {
+        &quot;Chrome&quot;: [ &quot;--headless&quot;, &quot;--disable-gpu&quot;, &quot;--remote-debugging-port=9222&quot; ]
+     },
+     &quot;launchers&quot;: {
+         &quot;Firefox Nightly&quot;: {
+             &quot;command&quot;: &quot;/home/gtirloni/Downloads/firefox-nightly/firefox/firefox --headless &lt;url&gt;&quot;,
+             &quot;protocol&quot;: &quot;browser&quot;
+         }
+     }
+
+}
+
+# fluid-project/infusion/tests/testem.json
+
+{
+     &quot;test_page&quot;: &quot;tests/all-tests.html&quot;,
+     &quot;timeout&quot;: 300,
+     &quot;reporter&quot;: &quot;tap&quot;,
+     &quot;report_file&quot;: &quot;report.tap&quot;,
+     &quot;browser_args&quot;: {
+        &quot;Chrome&quot;: [ &quot;--headless&quot;, &quot;--disable-gpu&quot;, &quot;--remote-debugging-port=9222&quot; ]
+     },
+     &quot;launchers&quot;: {
+         &quot;Node Module Basic Packaging Tests&quot;: {
+             &quot;command&quot;: &quot;node tests/node-tests/basic-node-tests.js --tap&quot;,
+             &quot;protocol&quot;: &quot;tap&quot;
+         },
+         &quot;Firefox Nightly&quot;: {
+             &quot;command&quot;: &quot;/home/gtirloni/Downloads/firefox-nightly/firefox/firefox --headless &lt;url&gt;&quot;,
+             &quot;protocol&quot;: &quot;browser&quot;
+         }
+     }
+}
+
+
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010391.html">Community Meeting ( June 07 ): accessible online courses and screenshot diagram book
+</A></li>
+	<LI>Next message: <A HREF="010393.html">Community Design Crit - June 13
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10392">[ date ]</a>
+              <a href="thread.html#10392">[ thread ]</a>
+              <a href="subject.html#10392">[ subject ]</a>
+              <a href="author.html#10392">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

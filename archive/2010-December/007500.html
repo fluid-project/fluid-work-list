@@ -1,0 +1,123 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Renderer &amp; disabling XML escaping
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Renderer%20%26%20disabling%20XML%20escaping&In-Reply-To=%3C4D0F7F73.2070205%40doit.wisc.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007498.html">
+   <LINK REL="Next"  HREF="007501.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Renderer &amp; disabling XML escaping</H1>
+    <B>Eric Dalquist</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Renderer%20%26%20disabling%20XML%20escaping&In-Reply-To=%3C4D0F7F73.2070205%40doit.wisc.edu%3E"
+       TITLE="Renderer &amp; disabling XML escaping">eric.dalquist at doit.wisc.edu
+       </A><BR>
+    <I>Mon Dec 20 16:08:19 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007498.html">Renderer &amp; disabling XML escaping
+</A></li>
+        <LI>Next message: <A HREF="007501.html">The Fluid wiki is temporarily down
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7500">[ date ]</a>
+              <a href="thread.html#7500">[ thread ]</a>
+              <a href="subject.html#7500">[ subject ]</a>
+              <a href="author.html#7500">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Thanks for the tip, it worked perfectly. Now can I do the same thing for 
+a link?
+
+I have the following snippets:
+
+markup: &lt;div class=&quot;result_title&quot;&gt;&lt;a class=&quot;result_link&quot;&gt;&lt;/a&gt;&lt;/div&gt;
+cutpoint: {id: &quot;title&quot;, selector: &quot;.result_link&quot;},
+object tree: {ID: &quot;title&quot;, linktext: result.title, target: 
+result.unescapedUrl},
+
+Again the renderer is XML escaping the &quot;result.title&quot; value when I want 
+it to use the value as HTML directly. I tried the 'markup' trick and 
+while that places the markup in the &lt;a&gt; it ends up ignoring the target 
+and the href attribute is never set.
+
+-Eric
+
+On 12/18/10 1:23 AM, Antranig Basman wrote:
+&gt;<i> Hi Eric -
+</I>&gt;<i>
+</I>&gt;<i> Use the &quot;UIVerbatim&quot; component by attaching the material you want to 
+</I>&gt;<i> render to the member of the component named &quot;markup&quot; rather than the 
+</I>&gt;<i> one named &quot;value&quot; from UIBound (in Javascript we use &quot;duck typing&quot;).
+</I>&gt;<i>
+</I>&gt;<i> <A HREF="http://rsf.fluidproject.org/wiki/Wiki.jsp?page=PrimitiveComponents">http://rsf.fluidproject.org/wiki/Wiki.jsp?page=PrimitiveComponents</A>
+</I>&gt;<i>
+</I>&gt;<i> I would direct you to the relevant page on the Fluid wiki but it all 
+</I>&gt;<i> appears to be down at present. The naming and semantic of Fluid 
+</I>&gt;<i> renderer components are identical to those in RSF where they are 
+</I>&gt;<i> supported (some like UIInternalLink are currently not, since we are 
+</I>&gt;<i> yet to return to the server-side)
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> On 17/12/2010 22:35, Eric Dalquist wrote:
+</I>&gt;&gt;<i> I have some JSON data coming back that contains markup. I have the 
+</I>&gt;&gt;<i> Fluid Renderer generating output just
+</I>&gt;&gt;<i> fine but it appears to be XML escaping everything so instead of a 
+</I>&gt;&gt;<i> bold section of text showing I see
+</I>&gt;&gt;<i> &quot;&lt;b&gt;search term&lt;/b&gt;&quot;. How can I tell the renderer to not do XML 
+</I>&gt;&gt;<i> escaping on my input?
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Thanks,
+</I>&gt;&gt;<i> -Eric
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> _______________________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: smime.p7s
+Type: application/pkcs7-signature
+Size: 3397 bytes
+Desc: S/MIME Cryptographic Signature
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20101220/2488021f/attachment.bin">http://fluidproject.org/pipermail/fluid-work/attachments/20101220/2488021f/attachment.bin</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007498.html">Renderer &amp; disabling XML escaping
+</A></li>
+	<LI>Next message: <A HREF="007501.html">The Fluid wiki is temporarily down
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7500">[ date ]</a>
+              <a href="thread.html#7500">[ thread ]</a>
+              <a href="subject.html#7500">[ subject ]</a>
+              <a href="author.html#7500">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

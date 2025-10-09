@@ -1,0 +1,168 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Drag and drop in the Reorderer
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Drag%20and%20drop%20in%20the%20Reorderer&In-Reply-To=%3CE769503F-069F-49C0-9509-ED6DD31A7B4E%40media.berkeley.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="000680.html">
+   <LINK REL="Next"  HREF="000692.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Drag and drop in the Reorderer</H1>
+    <B>Eli Cochran</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Drag%20and%20drop%20in%20the%20Reorderer&In-Reply-To=%3CE769503F-069F-49C0-9509-ED6DD31A7B4E%40media.berkeley.edu%3E"
+       TITLE="Drag and drop in the Reorderer">eli at media.berkeley.edu
+       </A><BR>
+    <I>Fri Oct 12 22:06:58 UTC 2007</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="000680.html">Drag and drop in the Reorderer
+</A></li>
+        <LI>Next message: <A HREF="000692.html">Drag and drop in the Reorderer
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#684">[ date ]</a>
+              <a href="thread.html#684">[ thread ]</a>
+              <a href="subject.html#684">[ subject ]</a>
+              <a href="author.html#684">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>(Comments below are for the whole community and are not directed at  
+Michelle or Joseph, who are doing yeomen's work teasing out all these  
+issues.)
+
+I think that this calls into question the decision that we made at  
+the Summit to standardize on Dojo for our JS development. (And no,  
+I'm not gloating.)
+
+Are we saying that we're leaving the field open once again, or are we  
+still looking for the holy grail of JS frameworks?
+
+We're always going to find one framework that does X well while  
+another does Y well; while one has a great widget for W, another will  
+have an even better widget for Z. There is value in settling on a  
+single framework. One framework means one style of coding, one  
+learning curve, better interoperability,... Seems that the best thing  
+is to pick one framework because fits our needs the most closely, and  
+then fill in (within that framework) the functionality that is missing.
+
+But maybe I'm off-base here. Maybe, aside from some extra load time,  
+mixing and matching JS frameworks and widgets isn't such a bad thing.  
+Thoughts? (Do back-end developers get into the same issues when  
+picking between JSF and RSF?)
+
+Finally, I'm curious, why did you decide on the jQuery.UI version and  
+not the YUI version?
+
+- Eli (jQuery rocks!) Cochran
+
+On Oct 12, 2007, at 1:46 PM, Michelle D'Souza wrote:
+
+&gt;<i> Hi everyone,
+</I>&gt;<i>
+</I>&gt;<i> While attempting to upgrade to the 0.9 release of dojo, we  
+</I>&gt;<i> discovered that dojo's drag and drop in its current incarnation  
+</I>&gt;<i> will not work for the Reorderer. This is due to limitations in dojo  
+</I>&gt;<i> DnD's ability to handle certain types of markup - see the trac  
+</I>&gt;<i> ticket if you're interested: <A HREF="http://trac.dojotoolkit.org/ticket/4650.">http://trac.dojotoolkit.org/ticket/4650.</A>
+</I>&gt;<i>
+</I>&gt;<i> Anastasia, Joseph and I spent yesterday and today evaluating other  
+</I>&gt;<i> drag and drop solutions that we can use in place of dojo's. Here  
+</I>&gt;<i> are the criteria that we used for selecting a drag and drop solution:
+</I>&gt;<i>
+</I>&gt;<i> 1. No assumptions about DOM structure beyond
+</I>&gt;<i> 	- a known container describing the boundary of the Reorderer
+</I>&gt;<i> 	- identified orderables
+</I>&gt;<i>
+</I>&gt;<i> 2. Allows nested Reorderers
+</I>&gt;<i>
+</I>&gt;<i> 3. Allows arbitrary non-orderable elements and hierarchy
+</I>&gt;<i>
+</I>&gt;<i> 4. Not dependent on scanning for css classes
+</I>&gt;<i>
+</I>&gt;<i> 5. Name-spaced
+</I>&gt;<i>
+</I>&gt;<i> 6. Dojo compatible
+</I>&gt;<i>
+</I>&gt;<i> Nice to have:
+</I>&gt;<i>
+</I>&gt;<i> 1. Good documentation
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> We looked at YUI, Ext, Tool-man, Mochikit and JQuery.
+</I>&gt;<i>
+</I>&gt;<i> - YUI passes all the criteria, has good documentation and examples.  
+</I>&gt;<i> Actual DOM manipulation requires some hand rolled code. There is a  
+</I>&gt;<i> very good example that we could use as a starting point.
+</I>&gt;<i> Ext seems to be the same as YUI but with less documentation and  
+</I>&gt;<i> examples.
+</I>&gt;<i> - Tool-man only supports very simple cases of drag and drop.
+</I>&gt;<i> - Mochikit has a bug where it does not work with dojo. There is a  
+</I>&gt;<i> work around, but it didn't seem to help.
+</I>&gt;<i> - JQuery interface plugin is dependent on scanning for CSS classes  
+</I>&gt;<i> and doesn't seem to allow nested Reorderers.
+</I>&gt;<i> - JQuery EasyDrag and jqDnR plugins only support simple cases of  
+</I>&gt;<i> drag and drop.
+</I>&gt;<i> - JQuery UI passes all the criteria, has good documentation and  
+</I>&gt;<i> examples. Out of the box it seems to work well with the Reorderer.
+</I>&gt;<i>
+</I>&gt;<i> Based on this, we are going to move forward with using the JQuery  
+</I>&gt;<i> UI drag and drop for the Reorderer. Please let us know if you have  
+</I>&gt;<i> any concerns about this.
+</I>&gt;<i>
+</I>&gt;<i> Michelle
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> ------------------------------------------------------
+</I>&gt;<i> Michelle D'Souza
+</I>&gt;<i> Software Developer, Fluid Project
+</I>&gt;<i> Adaptive Technology Resource Centre
+</I>&gt;<i> University of Toronto
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________
+</I>&gt;<i> fluid-work mailing list
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+. . . . . . . . . . .  .  .   .    .      .         .              .     
+                  .
+
+Eli Cochran
+user interaction developer
+ETS, UC Berkeley
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20071012/599c5e15/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20071012/599c5e15/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="000680.html">Drag and drop in the Reorderer
+</A></li>
+	<LI>Next message: <A HREF="000692.html">Drag and drop in the Reorderer
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#684">[ date ]</a>
+              <a href="thread.html#684">[ thread ]</a>
+              <a href="subject.html#684">[ subject ]</a>
+              <a href="author.html#684">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

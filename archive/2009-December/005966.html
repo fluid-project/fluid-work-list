@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> FLUID-3399 request for preliminary review
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-3399%20request%20for%20preliminary%20review&In-Reply-To=%3C0119AF69-39F0-4880-B7F8-6E32773A6E1D%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005957.html">
+   <LINK REL="Next"  HREF="005967.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>FLUID-3399 request for preliminary review</H1>
+    <B>Colin Clark</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-3399%20request%20for%20preliminary%20review&In-Reply-To=%3C0119AF69-39F0-4880-B7F8-6E32773A6E1D%40utoronto.ca%3E"
+       TITLE="FLUID-3399 request for preliminary review">colin.clark at utoronto.ca
+       </A><BR>
+    <I>Tue Dec 15 17:13:43 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005957.html">Builder code review for FLUID-3427 and FLUID-3399 request for	preliminary review
+</A></li>
+        <LI>Next message: <A HREF="005967.html">FLUID-3399 request for preliminary review
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5966">[ date ]</a>
+              <a href="thread.html#5966">[ thread ]</a>
+              <a href="subject.html#5966">[ subject ]</a>
+              <a href="author.html#5966">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Laurel,
+
+I took a look at your preliminary primer code. Here are some comments:
+
+* I'm not sure you should parameterize all your Ajax request options  
+like you have. Here's a question to ask yourself when parameterizing  
+things: If someone were to change any of these options, would the code  
+still work? For example, changing the type of request from POST to  
+GET; wouldn't that just be wrong?
+
+* It might be a better idea to chain Ajax requests asynchronously,  
+rather than doing the requests synchronously in a loop. In some  
+browsers, synchronous requests will cause things to lock until  
+everything is done. To be more concrete, chaining Ajax requests will  
+involve calling the prime() function in the success callback of the  
+request.
+
+* You've certainly got the mechanics of making Ajax requests in place,  
+but I'll be interested to see how you'll do the bigger picture stuff-- 
+deciding on how to represent &quot;profiles&quot; of stuff to build, etc.
+
+* Your question about how to obtain the model: it seems to me that you  
+can make a request to the Builder itself to get a model of all the  
+available modules. Along with this, you'll probably want a separate  
+model--perhaps defined in the component's options--to specify the list  
+of &quot;profiles&quot; that will need to be built in order to prime the cache.
+
+Minor, nitpicky details:
+
+* The primer() function should probably be named as a verb: prime(),  
+maybe?
+* You need to run JSLint on this code: missing semicolons, whitespace  
+issues, a few details.
+* Real minor: consider consistent use of quotation marks--use &quot; or '  
+appropriately
+* You might want to name your button in the dom binder a bit more  
+clearly--maybe &quot;primeButton&quot; instead of &quot;initiatePrime,&quot; for example
+
+This is a good start, but I'm thinking that we probably won't have the  
+primer in place for the Builder 1.1.2 release. I think that's probably  
+fine for this release, it just means that we'll have to manually prime  
+the cache. Thoughts?
+
+Colin
+
+On 14-Dec-09, at 9:48 PM, Laurel Williams wrote:
+
+&gt;<i> Would really appreciate your eyes on <A HREF="http://issues.fluidproject.org/browse/FLUID-3399">http://issues.fluidproject.org/browse/FLUID-3399</A> 
+</I>&gt;<i> . I checked in further code today and it seems to work...just need  
+</I>&gt;<i> to figure out how to populate the model. But any comments on the  
+</I>&gt;<i> code and technique would be appreciated.
+</I>&gt;<i>
+</I>&gt;<i> Laurel
+</I>
+---
+Colin Clark
+Technical Lead, Fluid Project
+Adaptive Technology Resource Centre, University of Toronto
+<A HREF="http://fluidproject.org">http://fluidproject.org</A>
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005957.html">Builder code review for FLUID-3427 and FLUID-3399 request for	preliminary review
+</A></li>
+	<LI>Next message: <A HREF="005967.html">FLUID-3399 request for preliminary review
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5966">[ date ]</a>
+              <a href="thread.html#5966">[ thread ]</a>
+              <a href="subject.html#5966">[ subject ]</a>
+              <a href="author.html#5966">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

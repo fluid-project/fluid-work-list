@@ -1,0 +1,90 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Batched Pager
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Batched%20Pager&In-Reply-To=%3CED2748FB-05BC-48AF-8022-79419174673A%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="006946.html">
+   <LINK REL="Next"  HREF="006950.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Batched Pager</H1>
+    <B>Jennifer Bourey</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Batched%20Pager&In-Reply-To=%3CED2748FB-05BC-48AF-8022-79419174673A%40gmail.com%3E"
+       TITLE="Batched Pager">jennifer.bourey at gmail.com
+       </A><BR>
+    <I>Mon Aug 16 17:57:56 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="006946.html">Batched Pager
+</A></li>
+        <LI>Next message: <A HREF="006950.html">Revisiting Dialogs
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6948">[ date ]</a>
+              <a href="thread.html#6948">[ thread ]</a>
+              <a href="subject.html#6948">[ subject ]</a>
+              <a href="author.html#6948">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hey Antranig,
+
+Glad it looks like it has some potential for re-use :)
+
+Yes, you're right that the batched pager code doesn't really deal with asynchrony.  In typical use, we've paired the batched pager component with some sort of complex data-fetching subcomponent.  Typically the data component is initialized and fetches an initial data set prior to creating the pager component.  The data and data length functions generally are wired to call an internal method of the parent component or a public method of the subcomponent that reports on that already-collected data.  
+
+We use this setup in part because we typically want to add more complex handling like caching to the data-fetching operations.  For example, we generally keep all collected data around in-memory so that if a user pages forwards and then backwards the browser doesn't have to re-fetch data that was already collected.
+
+I'm not sure I know where the code is for our original, most well-developed use case for the batched pager.  There's a more basic implementation in the Jasig email preview portlet: <A HREF="https://source.jasig.org/portlets/email-preview/trunk/src/main/webapp/js/email-browser.js.">https://source.jasig.org/portlets/email-preview/trunk/src/main/webapp/js/email-browser.js.</A>  That portlet is in its infancy, so the implementation isn't especially sophisticated (and has some edge cases like not including logic to update the data length when new emails arrive between refreshes).  It looks like in this case we're using a synchronous request during the data refresh.
+
+In the UI, we typically display some sort of loading message until the component is fully loaded, and display the same message during refresh attempts.
+
+Happy to answer any more questions that come up. :)
+
+- Jen
+
+
+On Aug 14, 2010, at 11:34 PM, Antranig Basman wrote:
+
+&gt;<i> Hi there Jen - thanks for circulating your work on the &quot;batched pager&quot; configuration for our &quot;old-style&quot; pager component :) Sadly, pressure of work has meant that the &quot;new-style pager&quot; is still half-baked in a branch somewhere so I am seeing your patch at <A HREF="https://source.fluidproject.org/svn/incubator/batched-pager/trunk/js/batched-pager.js">https://source.fluidproject.org/svn/incubator/batched-pager/trunk/js/batched-pager.js</A> as a valuable starting point for a bit of work I am currently doing with integrating the pager into another project which requires server-side paging.
+</I>&gt;<i> The patch looks ingenious and shows a good appreciation of the planned architecture (however half-baked :P) of the &quot;old pager&quot; - one question does occur to me which is that unless I am missing something the patch doesn't seem to deal with the issue of asynchrony. The configuration options &quot;dataFunction&quot; and &quot;dataLengthFunction&quot; appear to be invoked in the patch using a synchronous style, and I guess if they issue any I/O must also do it synchronously? What does the UI show in this case, is it just blocking on the click event that is at the base of the current stack? Or could you find a way to implement these configuration functions in your integration that operated asynchronously?
+</I>&gt;<i> If you could show me a little more of how you used this patch in practice without revealing any code you're not meant to, I'd appreciate it -
+</I>&gt;<i> Cheers,
+</I>&gt;<i> Antranig.
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="006946.html">Batched Pager
+</A></li>
+	<LI>Next message: <A HREF="006950.html">Revisiting Dialogs
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6948">[ date ]</a>
+              <a href="thread.html#6948">[ thread ]</a>
+              <a href="subject.html#6948">[ subject ]</a>
+              <a href="author.html#6948">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

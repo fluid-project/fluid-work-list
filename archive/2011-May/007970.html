@@ -1,0 +1,89 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> UIO: asynchronous multi-templates loading issue
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20UIO%3A%20asynchronous%20multi-templates%20loading%20issue&In-Reply-To=%3CF2C77FB59A1A4840A01EF5F59B1826E20A3EF41912%40ocadmail.ocad.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007971.html">
+   <LINK REL="Next"  HREF="007973.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>UIO: asynchronous multi-templates loading issue</H1>
+    <B>Li, Cindy</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20UIO%3A%20asynchronous%20multi-templates%20loading%20issue&In-Reply-To=%3CF2C77FB59A1A4840A01EF5F59B1826E20A3EF41912%40ocadmail.ocad.ca%3E"
+       TITLE="UIO: asynchronous multi-templates loading issue">cli at ocad.ca
+       </A><BR>
+    <I>Mon May 30 20:28:34 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007971.html">New Uploader server for QA testing
+</A></li>
+        <LI>Next message: <A HREF="007973.html">[infusion] FLUID-3953: Revert throughout the framework to the	use of $(el).prop(&quot;id&quot; (#57)
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7970">[ date ]</a>
+              <a href="thread.html#7970">[ thread ]</a>
+              <a href="subject.html#7970">[ subject ]</a>
+              <a href="author.html#7970">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Antranig, 
+
+Seeking your advice...
+
+Github branch: <A HREF="https://github.com/cindyli/infusion/tree/FLUID-4234">https://github.com/cindyli/infusion/tree/FLUID-4234</A>
+
+As you know, the UI Options controls template has been split into 4 templates: the top parent template that has DIVs for title, button, preview and 3 placeholder DIVs for 3 sub-templates that each corresponds to one section of controls. The 4 templates map to 4 components: top template maps to view component &quot;fluid.uiOptions&quot; and 3 sub-templates map to 3 sub renderer components of &quot;fluid.uiOptions&quot; - &quot;textControls&quot;, &quot;layoutControls&quot;, &quot;linksControls&quot;.
+
+A problem was since detected by tests (src/webapp/tests/component-tests/uiOptions/html/UIOptions-test.html) due to the asynchronous template loading. The errors in the type below were reported at calling refreshView() in each renderer components:
+
+* Error during rendering - component with id textSize which has a queued decorator was not found in the output markup
+etc.
+
+With Yura's help, we implemented the idea of URL expander that Yura has been using in CSpace to resolve the similar issue. As I understand, the purpose of URL expander is to inform framework the correct location of all the templates at the instantiation of fluid.UIOptions to make the use of fetchResources option &quot;amalgamateClasses&quot; possible. The code in detail:
+
+<A HREF="https://github.com/cindyli/infusion/blob/FLUID-4234/src/webapp/components/uiOptions/js/UIOptions.js#L384">https://github.com/cindyli/infusion/blob/FLUID-4234/src/webapp/components/uiOptions/js/UIOptions.js#L384</A>
+<A HREF="https://github.com/cindyli/infusion/blob/FLUID-4234/src/webapp/components/uiOptions/js/UIOptions.js#L174-213">https://github.com/cindyli/infusion/blob/FLUID-4234/src/webapp/components/uiOptions/js/UIOptions.js#L174-213</A>
+
+This implementation did solve the issue, however, it has a flaw that the implementers now have to specify the template location via urlExpander. The &quot;resources&quot; defaults are no longer usable. What I meant in code:
+
+<A HREF="https://github.com/cindyli/infusion/blob/FLUID-4234/src/webapp/tests/component-tests/uiOptions/js/UIOptionsTests.js#L82-89">https://github.com/cindyli/infusion/blob/FLUID-4234/src/webapp/tests/component-tests/uiOptions/js/UIOptionsTests.js#L82-89</A>
+
+Michelle and I were talking about this and feel this flaw is unacceptable. Do you have an idea how to tackle this flaw or any new solution?
+
+Next, I will be trying with Yura's another suggestion that is to re-construct each renderer component a view component with a sub-renderer component and call fetchResource() in the parent view component. I am in doubt if this would help with the asynchronous loading since right now refreshView() is already called in the callback function of fetchResource(), even though in the renderer component itself.
+
+Thanks. And many thanks to Yura who has been super helpful during my struggling with UI Options. :)
+
+Cindy
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007971.html">New Uploader server for QA testing
+</A></li>
+	<LI>Next message: <A HREF="007973.html">[infusion] FLUID-3953: Revert throughout the framework to the	use of $(el).prop(&quot;id&quot; (#57)
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7970">[ date ]</a>
+              <a href="thread.html#7970">[ thread ]</a>
+              <a href="subject.html#7970">[ subject ]</a>
+              <a href="author.html#7970">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

@@ -1,0 +1,178 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Icon font building
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Icon%20font%20building&In-Reply-To=%3CCAE9TW9BHNMiQne0Qg3kpQFo8pu4T_Z_j1BG19ny5Yb8fZFN1Bg%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="010605.html">
+   <LINK REL="Next"  HREF="010607.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Icon font building</H1>
+    <B>Tony Atkins</B> 
+    <A HREF="mailto:fluid-work%40lists.idrc.ocad.ca?Subject=Re:%20Re%3A%20Icon%20font%20building&In-Reply-To=%3CCAE9TW9BHNMiQne0Qg3kpQFo8pu4T_Z_j1BG19ny5Yb8fZFN1Bg%40mail.gmail.com%3E"
+       TITLE="Icon font building">tony at raisingthefloor.org
+       </A><BR>
+    <I>Fri Jan 26 08:37:55 UTC 2018</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="010605.html">Icon font building
+</A></li>
+        <LI>Next message: <A HREF="010607.html">Icon font building
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10606">[ date ]</a>
+              <a href="thread.html#10606">[ thread ]</a>
+              <a href="subject.html#10606">[ subject ]</a>
+              <a href="author.html#10606">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Thanks for the writeup, Justin.
+
+I think the obvious solution here is to use our existing VM infrastructure
+to make it easy to build the font regardless of the host platform.  There
+are fontforge packages for Linux, we just need to have a Vagrant VM that
+installs fontforge as part of its setup steps.  I'd suggest using the Linux
+VM because it's more amenable to using vagrant ssh commands as part of npm
+script definitions.  We could add a vagrant:buildFont script or the like
+that runs the build within the VM.   Just like coverage reports and other
+artefacts created from within the VM, the final icon font would be
+available from the host machine at the end of the build process.
+
+I can't imagine us writing a tool to verify whether an icon looks
+reasonable or not, so manual intervention is still required whatever we
+do.  To assist in the review, we could create a page that displays all
+icons, ideally with something like the UIOptions component so we can test
+high contrast.  I would imagine that whomever is running the build would
+review this, and then we have a decision about how to publish it.
+
+To me, it makes sense to move the icon font to a small repo (or small part
+of a monorepo) and then manually publish a versioned release of the icon
+font.  As we don't want to get in the business of managing constant
+releases, I'd imagine us making use of fluid-publish, and creating dev
+releases to test with work in progress.
+
+I understand this might be a bit of a reach, I could also see us setting up
+additional commands that run against the linux VM we use to test infusion
+itself and leaving it in the main repo.  In that scenario, the font can be
+updated by any commit, and the version is simply pinned to whichever dev or
+standard release other packages pull in.
+
+Happy to discuss here or in a future meeting, if we agreed that the VM
+approach is worth doing somewhere, and then define &quot;somewhere&quot;, I'd imagine
+this being a pretty easy thing to set up.
+
+Cheers,
+
+
+Tony
+
+
+
+On 25 January 2018 at 20:35, Justin Obara &lt;<A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">obara.justin at gmail.com</A>&gt; wrote:
+
+&gt;<i> Recently we&#8217;ve been working on a couple of tasks to add new preferences to
+</I>&gt;<i> the prefs framework: letter-spacing (FLUID-6204
+</I>&gt;<i> &lt;<A HREF="https://issues.fluidproject.org/browse/FLUID-6204">https://issues.fluidproject.org/browse/FLUID-6204</A>&gt;) and syllabification (
+</I>&gt;<i> FLUID-6240 &lt;<A HREF="https://issues.fluidproject.org/browse/FLUID-6240">https://issues.fluidproject.org/browse/FLUID-6240</A>&gt;). For both
+</I>&gt;<i> of these new preferences we&#8217;ll need to provide a new icon for the adjuster.
+</I>&gt;<i>
+</I>&gt;<i> Icons for the preferences framework are added using an icon font. The
+</I>&gt;<i> current icon font was pre-generated with the required icons included.
+</I>&gt;<i> However, we found that it was hard to maintain when new icons are needed.
+</I>&gt;<i> To that end, work was done to implement a repository of icons (
+</I>&gt;<i> Infusion-Icons &lt;<A HREF="https://github.com/fluid-project/infusion-icons">https://github.com/fluid-project/infusion-icons</A>&gt;) from
+</I>&gt;<i> which we could run a build step to generate the icon font. (see:
+</I>&gt;<i> FLUID-5555 &lt;<A HREF="https://issues.fluidproject.org/browse/FLUID-5555">https://issues.fluidproject.org/browse/FLUID-5555</A>&gt;).
+</I>&gt;<i>
+</I>&gt;<i> As part of my recent work, I&#8217;ve been looking at incorporating a build step
+</I>&gt;<i> in Infusion to generate the icon fonts using icons from the Infusion-Icons
+</I>&gt;<i> repo. We&#8217;re taking this opportunity to update and unify the icons as well,
+</I>&gt;<i> and along the way have learned a lot about how icons should be constructed.
+</I>&gt;<i> (see: Standard workflow in maintaining and creating icon fonts
+</I>&gt;<i> &lt;<A HREF="https://wiki.fluidproject.org/display/fluid/Standard+workflow+in+maintaining+and+creating+icon+fonts">https://wiki.fluidproject.org/display/fluid/Standard+workflow+in+maintaining+and+creating+icon+fonts</A>&gt;
+</I>&gt;<i>  and Infusion Icons Visual Style Guide
+</I>&gt;<i> &lt;<A HREF="https://wiki.fluidproject.org/display/fluid/Infusion+Icons+Visual+Style+Guide">https://wiki.fluidproject.org/display/fluid/Infusion+Icons+Visual+Style+Guide</A>&gt;).
+</I>&gt;<i> However, it seems that the build system we were hoping for lacks the
+</I>&gt;<i> robustness required for it to be a build step in Infusion.
+</I>&gt;<i>
+</I>&gt;<i> The original hope and expectation was to use grunt-webfont
+</I>&gt;<i> &lt;<A HREF="https://github.com/sapegin/grunt-webfont">https://github.com/sapegin/grunt-webfont</A>&gt; and it&#8217;s node engine based off
+</I>&gt;<i> of svgicons2svgfont &lt;<A HREF="https://github.com/nfroidure/svgicons2svgfont">https://github.com/nfroidure/svgicons2svgfont</A>&gt; to
+</I>&gt;<i> generate the icon font. With much research and trial and error we have yet
+</I>&gt;<i> to be able to produce an acceptable icon font, in particular when complex
+</I>&gt;<i> glyphs are required some of the glyphs become distorted and jumbled. See
+</I>&gt;<i> &#8220;icon output.png&#8221; attached for an example of a distorted icon. To
+</I>&gt;<i> experiment with this directly you can run the attached &#8220;size.svg&#8221; through
+</I>&gt;<i> <A HREF="http://nfroidure.github.io/svgiconfont/">http://nfroidure.github.io/svgiconfont/</A> with &#8220;Font height&#8221; set to 512.
+</I>&gt;<i>
+</I>&gt;<i> Fortunately grunt-webfont provides the option to use an alternative
+</I>&gt;<i> engine, fontforge &lt;<A HREF="https://fontforge.github.io/en-US/">https://fontforge.github.io/en-US/</A>&gt;  In experimenting
+</I>&gt;<i> with our new icon set, I&#8217;ve found that fontforge actually produces a proper
+</I>&gt;<i> icon font. However, there is a trade off. Although fontforge is available
+</I>&gt;<i> for macOS, Linux, and Windows, it is a manual process to install it because
+</I>&gt;<i> it isn&#8217;t an NPM module. Unless there is a straightforward way to install
+</I>&gt;<i> the platform specific versions of fontforge as part of the &quot;npm install&quot;
+</I>&gt;<i> for Infusion, I don&#8217;t think it is safe to add font generation as a build
+</I>&gt;<i> step. It would be very unfortunate if the icons were broken in a release
+</I>&gt;<i> because the fontforge dependency was missing. (NOTE: It seems that if
+</I>&gt;<i> fontforge is missing it will fall back to using the node engine).
+</I>&gt;<i>
+</I>&gt;<i> Barring any suggestions for ensuring that fontforge is installed, I think
+</I>&gt;<i> we should continue to manually updated the icon font(s) used in Infusion.
+</I>&gt;<i> However, we should start generating the font using the Infusion-Icons repo
+</I>&gt;<i> and grunt-webfont with the fontforge engine. We may also want to commit a codepoints
+</I>&gt;<i> file &lt;<A HREF="https://github.com/sapegin/grunt-webfont#codepointsfile">https://github.com/sapegin/grunt-webfont#codepointsfile</A>&gt; to the
+</I>&gt;<i> Infusion repo alongside the generated font to help keep track of which
+</I>&gt;<i> icons are included and what codepoint refers to them. I believe this will
+</I>&gt;<i> help make the icon fonts easier to generate, consistent and stable. It&#8217;s
+</I>&gt;<i> not quite as convenient as having it part of the Infusion build, but it
+</I>&gt;<i> should mean that the icons are always valid.
+</I>&gt;<i>
+</I>&gt;<i> Let us know what you think.
+</I>&gt;<i>
+</I>&gt;<i> Thanks
+</I>&gt;<i> Justin
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">fluid-work at lists.idrc.ocad.ca</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180126/8d35999e/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20180126/8d35999e/attachment.html</A>&gt;
+</PRE>
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="010605.html">Icon font building
+</A></li>
+	<LI>Next message: <A HREF="010607.html">Icon font building
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#10606">[ date ]</a>
+              <a href="thread.html#10606">[ thread ]</a>
+              <a href="subject.html#10606">[ subject ]</a>
+              <a href="author.html#10606">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

@@ -1,0 +1,1565 @@
+From agill at ocadu.ca  Thu Nov  2 23:33:31 2017
+From: agill at ocadu.ca (Gill, Avtar)
+Date: Thu, 2 Nov 2017 23:33:31 +0000
+Subject: Automate the testing of Infusion PRs
+Message-ID: <5D00946B-EC55-432D-8050-79442A5A17D5@ocadu.ca>
+
+Hi all,
+
+I did some Infusion CI related work yesterday and today and logged some notes here:
+
+https://issues.fluidproject.org/browse/FLUID-6220
+
+Please add your two or more cents if you have time.
+
+Thanks,
+
+Avtar
+
+From tony at raisingthefloor.org  Mon Nov  6 13:03:13 2017
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Mon, 6 Nov 2017 14:03:13 +0100
+Subject: Current best practices for representing text edits in a screen
+ reader?...
+In-Reply-To: <CAE9TW9C4=aNoou12k+yh8wM=DogpNV5f8eNXPw2K-avzQz4SGg@mail.gmail.com>
+References: <CAE9TW9C-B-zQqCBOPYbCYoAc4PEJDx00Q-E1zDd4vw2j0R0Hjg@mail.gmail.com>
+ <133bcd42-9163-2a55-6828-3bfd29c37163@alum.mit.edu>
+ <CAE9TW9BJAMbhzuQR7cUtDq63NL+gLZ6qOAZ1QruE1E4+wwd6yQ@mail.gmail.com>
+ <47989cb7-c4fb-4f76-38e1-73a3649180db@alum.mit.edu>
+ <CAE9TW9D6-nNh=6cC8yo=uQ08MK4v_cPJEwYkTugCaR-3nCqsew@mail.gmail.com>
+ <255b40f9-150d-433f-9b60-c0f7cfc40bc7@alum.mit.edu>
+ <CAE9TW9Dn1NAm1kgOLWk+2X-9wCAfvW5BddpkvKEP4CV2QT9ohA@mail.gmail.com>
+ <CAE9TW9C4=aNoou12k+yh8wM=DogpNV5f8eNXPw2K-avzQz4SGg@mail.gmail.com>
+Message-ID: <CAE9TW9Bx=0PFKDOPac-966P9OUqByJZn8Pon72seXtZp8GuL0A@mail.gmail.com>
+
+Hi, All.
+
+I got a little further in testing my approach, this week with screen
+readers and webmail clients like GMail.  Unfortunately my previous approach
+doesn't work, as many clients strip "position" CSS information from emails:
+
+https://www.campaignmonitor.com/css/positioning-display/position/
+
+For now I am moving on to another approach I thought of, which is to use
+labels.  Most combinations of screen reader and browser result in the the
+label being read instead of the content, so I would label a leading and
+trailing plus/minus sign.  Any other ideas very welcome.
+
+Cheers,
+
+
+
+Tony
+
+On 26 October 2017 at 12:57, Tony Atkins <tony at raisingthefloor.org> wrote:
+
+> Hi, All.
+>
+> I finally upgraded my OS over lunch just to see if it changed anything.
+> Firefox is still exactly the same.  Previously, the label behaviour was to
+> read the label instead of the associated text, everything but Firefox now
+> supports what I was hoping for, which is to read the (extra) information
+> from the label, and then the labelled text.  Given that this does not work
+> with NVDA, it's not really anything we can use versus the clipped but
+> visible text approach.
+>
+> Cheers,
+>
+>
+> Tony
+>
+> On 26 October 2017 at 11:29, Tony Atkins <tony at raisingthefloor.org> wrote:
+>
+>> Hi, Joseph:
+>>
+>> I think I'll call it "clownfishing"... ;)
+>>
+>> So, to help myself understand where the limitations were coming in, I
+>> prepared this demo of a range of techniques:
+>>
+>> http://the-t-in-rtf.github.io/diff-demo/oh-firefox-sake.html
+>>
+>> I ran through this with VoiceOver (VO) on the Mac and NVDA on Windows.
+>> The results were hugely varied, so I prepared a chart:
+>>
+>>
+>> *Chrome:VO*
+>>
+>> *FF:VO*
+>>
+>> *Opera:VO*
+>>
+>> *Safari:VO*
+>>
+>> *FF:NVDA*
+>>
+>> *Chrome:NVDA*
+>>
+>> *IE11:NVDA*
+>>
+>> *Edge:NVDA*
+>>
+>> *del and ins tags*
+>>
+>> *N*
+>>
+>> *N*
+>>
+>> *N*
+>>
+>> *N*
+>>
+>> *N*
+>>
+>> *N*
+>>
+>> *Y*
+>>
+>> *N*
+>>
+>> *CSS :before and :after content*
+>>
+>> *Y*
+>>
+>> *N*
+>>
+>> *Y*
+>>
+>> *Y*
+>>
+>> *Y*
+>>
+>> *Y*
+>>
+>> *N*
+>>
+>> *Y*
+>>
+>> *hidden + aria-hidden=false*
+>>
+>> *N*
+>>
+>> *N*
+>>
+>> *N*
+>>
+>> *Y*
+>>
+>> *N*
+>>
+>> *N*
+>>
+>> *N*
+>>
+>> *N*
+>>
+>> *display:none + aria-hidden=false*
+>>
+>> *N*
+>>
+>> *N*
+>>
+>> *N*
+>>
+>> *Y*
+>>
+>> *N*
+>>
+>> *N*
+>>
+>> *N*
+>>
+>> *N*
+>>
+>> *aria-label*
+>>
+>> *N*
+>>
+>> *N*
+>>
+>> *N*
+>>
+>> *N*
+>>
+>> *N*
+>>
+>> *N*
+>>
+>> *N*
+>>
+>> *N*
+>>
+>> *0-clipping reader-only text using CSS*
+>>
+>> *Y*
+>>
+>> *Y*
+>>
+>> *Y*
+>>
+>> *Y*
+>>
+>> *Y*
+>>
+>> *Y*
+>>
+>> *Y*
+>>
+>> *Y*
+>>
+>> Although IE11 support is IMO more of a "nice to have" at this point,
+>> support for FireFox is a bit more to give up, and at least in El Capitan (I
+>> know, shush), it doesn't work.  Can someone running Sierra or High Sierra
+>> confirm whether the results are any better with Firefox and a newer version
+>> of VoiceOver?  I'd also love to hear from someone familiar with JAWS or
+>> Orca about how the page works for them.
+>>
+>> The good news is that I do have at least one approach that works in all
+>> tested screen readers and browsers.  A small problem is that IE 11 does
+>> actually announce that content inside of del and ins tags has been deleted
+>> or inserted.  I've also read that JAWS has a "proofreading" mode with
+>> similar announcements, although I don't see that in their current
+>> documentation.  Again, input from JAWS users would be helpful there.
+>>
+>> In summary, at the moment I have a technique that works everywhere I've
+>> tested, but there is risk of a small percentage of users getting double
+>> announcements.  Any ideas to improve on what I have so far are welcome.
+>>
+>> Thanks,
+>>
+>>
+>> Tony
+>>
+>> On 25 October 2017 at 20:06, Joseph Scheuhammer <clown at alum.mit.edu>
+>> wrote:
+>>
+>>> On 2017-10-25 11:25 AM, Tony Atkins wrote:
+>>> > When I sent this to the list, I was specifically hoping to hear from
+>>> > you, and you haven't disappointed... ;)
+>>>
+>>> So ... I've been fished, huh?  :-)
+>>>
+>>> --
+>>> ;;;;joseph.
+>>>
+>>> 'Call me hobophobic, but I don't think two vagrants should be allowed to
+>>> marry.'
+>>>                                - J. Tiedrich -
+>>>
+>>>
+>>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20171106/2db59820/attachment.html>
+
+From tony at raisingthefloor.org  Mon Nov  6 15:55:24 2017
+From: tony at raisingthefloor.org (Tony Atkins)
+Date: Mon, 6 Nov 2017 16:55:24 +0100
+Subject: Current best practices for representing text edits in a screen
+ reader?...
+In-Reply-To: <CAE9TW9Bx=0PFKDOPac-966P9OUqByJZn8Pon72seXtZp8GuL0A@mail.gmail.com>
+References: <CAE9TW9C-B-zQqCBOPYbCYoAc4PEJDx00Q-E1zDd4vw2j0R0Hjg@mail.gmail.com>
+ <133bcd42-9163-2a55-6828-3bfd29c37163@alum.mit.edu>
+ <CAE9TW9BJAMbhzuQR7cUtDq63NL+gLZ6qOAZ1QruE1E4+wwd6yQ@mail.gmail.com>
+ <47989cb7-c4fb-4f76-38e1-73a3649180db@alum.mit.edu>
+ <CAE9TW9D6-nNh=6cC8yo=uQ08MK4v_cPJEwYkTugCaR-3nCqsew@mail.gmail.com>
+ <255b40f9-150d-433f-9b60-c0f7cfc40bc7@alum.mit.edu>
+ <CAE9TW9Dn1NAm1kgOLWk+2X-9wCAfvW5BddpkvKEP4CV2QT9ohA@mail.gmail.com>
+ <CAE9TW9C4=aNoou12k+yh8wM=DogpNV5f8eNXPw2K-avzQz4SGg@mail.gmail.com>
+ <CAE9TW9Bx=0PFKDOPac-966P9OUqByJZn8Pon72seXtZp8GuL0A@mail.gmail.com>
+Message-ID: <CAE9TW9Cp4M+K4-0a1Or0H1aV_vxxycgeZBK-+4CgeoTiGmxkpQ@mail.gmail.com>
+
+Hi, All:
+
+So, I tried a bunch more things.  Here is an updated chart of what did and
+didn't work:
+
+
+*Chrome:VO*
+
+*FF:VO*
+
+*Opera:VO*
+
+*Safari:VO*
+
+*FF:NVDA*
+
+*Chrome:NVDA*
+
+*IE11:NVDA*
+
+*Edge:NVDA*
+
+*Gmail*
+
+*del and ins tags*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*Y*
+
+*N*
+
+*N*
+
+*CSS :before and :after content*
+
+*Y*
+
+*N*
+
+*Y*
+
+*Y*
+
+*Y*
+
+*Y*
+
+*N*
+
+*Y*
+
+*N*
+
+*hidden + aria-hidden=false*
+
+*N*
+
+*N*
+
+*N*
+
+*Y*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*display:none + aria-hidden=false*
+
+*N*
+
+*N*
+
+*N*
+
+*Y*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*aria-label*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*0-clipping reader-only text using CSS*
+
+*Y*
+
+*Y*
+
+*Y*
+
+*Y*
+
+*Y*
+
+*Y*
+
+*Y*
+
+*Y*
+
+*N*
+
+*0pixel image with Alt Tags (* reads ?image? as well).*
+
+*Y**
+
+*Y**
+
+*Y**
+
+*Y**
+
+*N*
+
+*Y**
+
+*Y**
+
+*Y**
+
+*Y**
+
+*0 pixel, ARIA labels (* reads ?image?)*
+
+*Y**
+
+*Y**
+
+*Y**
+
+*Y**
+
+*N*
+
+*Y**
+
+*Y**
+
+*Y**
+
+*Y**
+
+*?title? attribute*
+
+*Y*
+
+*N*
+
+*Y*
+
+*Y*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*?speech? media*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*?about? attribute*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*aria labels, img*
+
+*Y*
+
+*N*
+
+*Y**
+
+*Y**
+
+*N*
+
+*Y*
+
+*Y*
+
+*N*
+
+*N*
+
+*aria labels, button*
+
+*Y*
+
+*Y*
+
+*Y**
+
+*Y*
+
+*N*
+
+*Y*
+
+*Y*
+
+*N*
+
+*N*
+
+*aria labels, span*
+
+*N*
+
+*N*
+
+*N*
+
+*Y**
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*aria labels, div*
+
+*N*
+
+*N*
+
+*N*
+
+*Y**
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*aria descriptions, img*
+
+*Y*
+
+*N*
+
+*Y*
+
+*Y*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*aria descriptions, button*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*aria descriptions, span*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*arial descriptions, div*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+*N*
+
+
+I've updated my demo harness
+<http://the-t-in-rtf.github.io/diff-demo/oh-firefox-sake.html> if you'd
+like to try it yourself or are trying to figure out what a particular named
+approach I've referred to above means.
+
+Unfortunately, Firefox and Gmail are the limiting factors, and there is no
+single approach that works with both on both platforms.  At this point I'm
+deciding between:
+
+   1. Use styles to clip the screen-reader-only text to zero pixels.  This
+   works in all browsers by itself, but the styles are stripped by Gmail,
+   which makes it visible as raw text.
+   2. Use a 0-pixel image with an "alt" or "aria-labelledby" attribute
+   (This doesn't work with FF+NVDA).
+   3. Pronounce leading and trailing characters like "plus" for adds and
+   "minus" for deletions.
+   4. Add visible parenthetical text before and after edits, as in "This is
+   the [begin delete]best[end delete] [begin insert]most recent[end insert]
+   approach I've tried".
+
+My best thought at the moment is to use the previous "clipped" approach
+(#1), but to write the announcements as editorial comments (#4) so that
+they display reasonably in GMail.
+
+Any other ideas or refinements are greatly appreciated.
+
+Thanks,
+
+
+Tony
+
+On 6 November 2017 at 14:03, Tony Atkins <tony at raisingthefloor.org> wrote:
+
+> Hi, All.
+>
+> I got a little further in testing my approach, this week with screen
+> readers and webmail clients like GMail.  Unfortunately my previous approach
+> doesn't work, as many clients strip "position" CSS information from emails:
+>
+> https://www.campaignmonitor.com/css/positioning-display/position/
+>
+> For now I am moving on to another approach I thought of, which is to use
+> labels.  Most combinations of screen reader and browser result in the the
+> label being read instead of the content, so I would label a leading and
+> trailing plus/minus sign.  Any other ideas very welcome.
+>
+> Cheers,
+>
+>
+>
+> Tony
+>
+> On 26 October 2017 at 12:57, Tony Atkins <tony at raisingthefloor.org> wrote:
+>
+>> Hi, All.
+>>
+>> I finally upgraded my OS over lunch just to see if it changed anything.
+>> Firefox is still exactly the same.  Previously, the label behaviour was to
+>> read the label instead of the associated text, everything but Firefox now
+>> supports what I was hoping for, which is to read the (extra) information
+>> from the label, and then the labelled text.  Given that this does not work
+>> with NVDA, it's not really anything we can use versus the clipped but
+>> visible text approach.
+>>
+>> Cheers,
+>>
+>>
+>> Tony
+>>
+>> On 26 October 2017 at 11:29, Tony Atkins <tony at raisingthefloor.org>
+>> wrote:
+>>
+>>> Hi, Joseph:
+>>>
+>>> I think I'll call it "clownfishing"... ;)
+>>>
+>>> So, to help myself understand where the limitations were coming in, I
+>>> prepared this demo of a range of techniques:
+>>>
+>>> http://the-t-in-rtf.github.io/diff-demo/oh-firefox-sake.html
+>>>
+>>> I ran through this with VoiceOver (VO) on the Mac and NVDA on Windows.
+>>> The results were hugely varied, so I prepared a chart:
+>>>
+>>>
+>>> *Chrome:VO*
+>>>
+>>> *FF:VO*
+>>>
+>>> *Opera:VO*
+>>>
+>>> *Safari:VO*
+>>>
+>>> *FF:NVDA*
+>>>
+>>> *Chrome:NVDA*
+>>>
+>>> *IE11:NVDA*
+>>>
+>>> *Edge:NVDA*
+>>>
+>>> *del and ins tags*
+>>>
+>>> *N*
+>>>
+>>> *N*
+>>>
+>>> *N*
+>>>
+>>> *N*
+>>>
+>>> *N*
+>>>
+>>> *N*
+>>>
+>>> *Y*
+>>>
+>>> *N*
+>>>
+>>> *CSS :before and :after content*
+>>>
+>>> *Y*
+>>>
+>>> *N*
+>>>
+>>> *Y*
+>>>
+>>> *Y*
+>>>
+>>> *Y*
+>>>
+>>> *Y*
+>>>
+>>> *N*
+>>>
+>>> *Y*
+>>>
+>>> *hidden + aria-hidden=false*
+>>>
+>>> *N*
+>>>
+>>> *N*
+>>>
+>>> *N*
+>>>
+>>> *Y*
+>>>
+>>> *N*
+>>>
+>>> *N*
+>>>
+>>> *N*
+>>>
+>>> *N*
+>>>
+>>> *display:none + aria-hidden=false*
+>>>
+>>> *N*
+>>>
+>>> *N*
+>>>
+>>> *N*
+>>>
+>>> *Y*
+>>>
+>>> *N*
+>>>
+>>> *N*
+>>>
+>>> *N*
+>>>
+>>> *N*
+>>>
+>>> *aria-label*
+>>>
+>>> *N*
+>>>
+>>> *N*
+>>>
+>>> *N*
+>>>
+>>> *N*
+>>>
+>>> *N*
+>>>
+>>> *N*
+>>>
+>>> *N*
+>>>
+>>> *N*
+>>>
+>>> *0-clipping reader-only text using CSS*
+>>>
+>>> *Y*
+>>>
+>>> *Y*
+>>>
+>>> *Y*
+>>>
+>>> *Y*
+>>>
+>>> *Y*
+>>>
+>>> *Y*
+>>>
+>>> *Y*
+>>>
+>>> *Y*
+>>>
+>>> Although IE11 support is IMO more of a "nice to have" at this point,
+>>> support for FireFox is a bit more to give up, and at least in El Capitan (I
+>>> know, shush), it doesn't work.  Can someone running Sierra or High Sierra
+>>> confirm whether the results are any better with Firefox and a newer version
+>>> of VoiceOver?  I'd also love to hear from someone familiar with JAWS or
+>>> Orca about how the page works for them.
+>>>
+>>> The good news is that I do have at least one approach that works in all
+>>> tested screen readers and browsers.  A small problem is that IE 11 does
+>>> actually announce that content inside of del and ins tags has been deleted
+>>> or inserted.  I've also read that JAWS has a "proofreading" mode with
+>>> similar announcements, although I don't see that in their current
+>>> documentation.  Again, input from JAWS users would be helpful there.
+>>>
+>>> In summary, at the moment I have a technique that works everywhere I've
+>>> tested, but there is risk of a small percentage of users getting double
+>>> announcements.  Any ideas to improve on what I have so far are welcome.
+>>>
+>>> Thanks,
+>>>
+>>>
+>>> Tony
+>>>
+>>> On 25 October 2017 at 20:06, Joseph Scheuhammer <clown at alum.mit.edu>
+>>> wrote:
+>>>
+>>>> On 2017-10-25 11:25 AM, Tony Atkins wrote:
+>>>> > When I sent this to the list, I was specifically hoping to hear from
+>>>> > you, and you haven't disappointed... ;)
+>>>>
+>>>> So ... I've been fished, huh?  :-)
+>>>>
+>>>> --
+>>>> ;;;;joseph.
+>>>>
+>>>> 'Call me hobophobic, but I don't think two vagrants should be allowed
+>>>> to marry.'
+>>>>                                - J. Tiedrich -
+>>>>
+>>>>
+>>>
+>>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20171106/c02de94a/attachment.html>
+
+From jhung at ocadu.ca  Mon Nov  6 19:16:51 2017
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 6 Nov 2017 19:16:51 +0000
+Subject: Community design crit - Nov. 7, personal data projects and MyL3
+Message-ID: <YQBPR0101MB16847D177A80F9174627B475D4500@YQBPR0101MB1684.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+
+For the design crit Tuesday November 7th, we will be talking about personal data tracking and our personal data projects. Insights from this will help inform ideas for the My Lifelong Learning project.
+
+The meeting will be from 10:00am to 11:00am ET and will be hosted in the Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto, and online in the Fluid-Standup Vidyo room.
+
+To join us online, visit the fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> Vidyo web conference room.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+- Jon.
+
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20171106/8403efdc/attachment.html>
+
+From obara.justin at gmail.com  Mon Nov  6 20:26:06 2017
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 6 Nov 2017 12:26:06 -0800
+Subject: Community Meeting ( Nov 8 ): Biodiversity Research and Climate
+ Monitoring on Galiano Island, BC
+Message-ID: <CAG0oyY+d+F7Vo3=Hci0HGaceVYKYPUrtaC_JnbPG2MM06W7i2A@mail.gmail.com>
+
+At this week?s Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( Nov 08,
+2018 ) Andrew Simon will be talking to us about Biodiversity Research and
+Climate Monitoring on Galiano Island, BC. *Please note that this meeting
+will be held at a special time ( 1 - 2:30pm ET )*.
+
+Meeting Notes
+<https://wiki.fluidproject.org/display/fluid/Community+Meeting+Notes+%28Nov+8%2C+2017%29+-+Biodiversity+Research+and+Climate+Monitoring+on+Galiano+Island%2C+BC>
+
+Description:
+
+At this meeting we will be discussing community engagement and citizen
+science in the context of biodiversity  research and local climate
+monitoring on Galiano Island, BC, Canada.
+
+
+Time:
+
+*1:00 - 2:30pm ET*
+
+
+Location:
+
+Locally: IDRC Office <http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup
+<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo
+video conference
+
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20171106/7d35dab9/attachment.html>
+
+From gtirloni at ocadu.ca  Wed Nov  8 19:06:06 2017
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Wed, 8 Nov 2017 19:06:06 +0000
+Subject: Planned outage: IDRC firewall update - 2017-11-09 09:00 ET (Tomorrow)
+Message-ID: <YTOPR0101MB12892DF08983C17725A7A24BA6560@YTOPR0101MB1289.CANPRD01.PROD.OUTLOOK.COM>
+
+START: 2017-11-09 09:30 ET
+
+
+EXPECTED DURATION: 30-60 minutes
+
+
+REASON FOR OUTAGE: Firewall security updates
+
+
+AFFECTED SERVICES: Network connectivity will be impacted and ALL
+services hosted at the IDRC datacenter will be unavailable for the
+duration of this maintenance.
+
+
+CONTACT INFORMATION: Please join #fluid-work on irc.freenode.net or
+reply to this e-mail with any concerns.
+
+From gtirloni at ocadu.ca  Thu Nov  9 14:28:03 2017
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Thu, 9 Nov 2017 14:28:03 +0000
+Subject: Planned outage: IDRC firewall update - 2017-11-09 09:00 ET
+ (Tomorrow) - Completed
+References: <YTOPR0101MB12892DF08983C17725A7A24BA6560@YTOPR0101MB1289.CANPRD01.PROD.OUTLOOK.COM>
+Message-ID: <YTOPR0101MB12895BC5A5DE35ADAF749D84A6570@YTOPR0101MB1289.CANPRD01.PROD.OUTLOOK.COM>
+
+Maintenance completed.
+
+
+On 11/08/2017 05:06 PM, Tirloni, Giovanni wrote:
+> START: 2017-11-09 09:30 ET
+> 
+> 
+> EXPECTED DURATION: 30-60 minutes
+> 
+> 
+> REASON FOR OUTAGE: Firewall security updates
+> 
+> 
+> AFFECTED SERVICES: Network connectivity will be impacted and ALL
+> services hosted at the IDRC datacenter will be unavailable for the
+> duration of this maintenance.
+> 
+> 
+> CONTACT INFORMATION: Please join #fluid-work on irc.freenode.net or
+> reply to this e-mail with any concerns.
+> 
+
+From obara.justin at gmail.com  Mon Nov 13 12:43:49 2017
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 13 Nov 2017 07:43:49 -0500
+Subject: Community Meeting ( Nov 15 ): Captivating Places: The impact of
+ inclusive design on inclusive place attachment
+Message-ID: <CAG0oyYLVfbeu1DN_5v3DN_M45Xyfbhxjq4-eczeOaifn=q1bgg@mail.gmail.com>
+
+At this week?s Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( Nov 15,
+2017 ) Parinaz Mizban will be presenting on the impact of inclusive design
+on inclusive place attachment.
+
+Meeting Notes
+<https://wiki.fluidproject.org/display/fluid/Community+Meeting+Notes+%28Nov+15%2C+2017%29+-+The+impact+of+inclusive+design+on+inclusive+place+attachment>
+
+Description:
+
+The intent of my research is the development of new theoretical concepts
+for inclusive design. This research focuses on exploratory ?empathic
+observation? and attempts to find the perception for a needed paradigm
+shift. Non-physical factors in architectural space are proposed as a key
+affordance for amplifies the strength of designs for a sensory and soulful
+spatial design. The movement begins from the real world toward sensory
+relationships and then to the perception of continuity of senses in
+creating thought, mentality, spirit. The next step of this movement leads
+to moving to poeticism in order to create something beyond the senses. That
+is a world of imagination, dreams. Finally, this movement returns to the
+real world to provide the architectural pattern to expand inclusive design
+and has a captivating place.
+
+
+Time:
+
+2:30 - 4:00pm ET
+
+
+Location:
+
+Locally: IDRC Office <http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup
+<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo
+video conference
+
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20171113/0350c446/attachment.html>
+
+From jhung at ocadu.ca  Mon Nov 13 20:44:45 2017
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 13 Nov 2017 20:44:45 +0000
+Subject: Community Design Crit - Nov 14 Cancelled.
+Message-ID: <YQBPR0101MB1684D37CF9424E2EBF42BF70D42B0@YQBPR0101MB1684.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+
+Currently there isn't a topic scheduled for tomorrow's design crit, so there will not be a community design crit for Tuesday November 14.
+
+
+If anyone has a design they would like to share in the future please let me know.
+
+
+Thanks!
+
+
+- Jon.
+
+
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20171113/77fe25c7/attachment.html>
+
+From gtirloni at ocadu.ca  Wed Nov 15 19:54:36 2017
+From: gtirloni at ocadu.ca (Tirloni, Giovanni)
+Date: Wed, 15 Nov 2017 19:54:36 +0000
+Subject: New Fedora 27 box
+Message-ID: <YTOPR0101MB128900E037BDCFFB3CA6AE15A6290@YTOPR0101MB1289.CANPRD01.PROD.OUTLOOK.COM>
+
+Fedora 27 was released yesterday (https://fedoramagazine.org/announcing-fedora-27) and we have a new Vagrant box for it.
+
+   https://app.vagrantup.com/inclusivedesign/boxes/fedora27
+
+It comes with GNOME 3.26, Firefox 57, Chrome 62 and Docker pre-configured.
+
+To use the new box in an existing project:
+1. Edit your Vagrantfile (Update this line:  config.vm.box = "inclusivedesign/fedora27")
+2. vagrant destroy -f
+3. vagrant up
+
+To remove old boxes:
+1. vagrant box remove inclusivedesign/fedora26
+2. vagrant box prune
+
+From obara.justin at gmail.com  Fri Nov 17 13:13:08 2017
+From: obara.justin at gmail.com (Justin Obara)
+Date: Fri, 17 Nov 2017 08:13:08 -0500
+Subject: Proposals to cleanup fluid-project GitHub repositories
+Message-ID: <CAG0oyYL0NxLTmaPx3Y5Dcg6BCCoYLmmRri2wq3CiWiA1YP1h-A@mail.gmail.com>
+
+GitHub recently added the feature to archive repositories
+<https://github.com/blog/2460-archiving-repositories>  This effectively
+makes them read-only and flags them as archived. For fluid-project repos
+<https://github.com/fluid-project>  this will be a way for us to
+distinguish our current projects from ones which are no longer active. Note
+that archived repos can still be forked and worked on elsewhere, and they
+can be unarchived if work picks up again in the future.
+
+I think that this will be a good opportunity for us to do some cleanup in
+our GitHub space. Please see the two proposals below.
+
+Thanks
+Justin
+
+Proposal #1:
+==========
+
+I propose that we mark the following repos as *archived*, update their
+README and description to indicate this, close their open issues (GitHub
+Issues and JIRA) and mothball their open PRs:
+
+
+   - FestivalTextToSpeechService
+   <https://github.com/fluid-project/FestivalTextToSpeechService>
+   - jshint <https://github.com/fluid-project/jshint>
+   - videoPlayer <https://github.com/fluid-project/videoPlayer>
+   - sonification-design
+   <https://github.com/fluid-project/sonification-design>
+   - EPUB <https://github.com/fluid-project/EPUB>
+   - metadata <https://github.com/fluid-project/metadata>
+   - builder <https://github.com/fluid-project/builder>
+   - image-gallery <https://github.com/fluid-project/image-gallery>
+   - Captionator <https://github.com/fluid-project/Captionator>
+   - studios.fluidproject.org
+   <https://github.com/fluid-project/studios.fluidproject.org>
+   - uio-gpii-integration
+   <https://github.com/fluid-project/uio-gpii-integration>
+   - old-kettle <https://github.com/fluid-project/old-kettle>
+   - JSCSSP <https://github.com/fluid-project/JSCSSP>
+   - build-scripts <https://github.com/fluid-project/build-scripts>
+   - misc <https://github.com/fluid-project/misc>
+   - xhr <https://github.com/fluid-project/xhr>
+   - contributionSample
+   <https://github.com/fluid-project/contributionSample>
+   - documentation <https://github.com/fluid-project/documentation>
+   - engage <https://github.com/fluid-project/engage>
+   - osdpl <https://github.com/fluid-project/osdpl>
+   - websites <https://github.com/fluid-project/websites>
+   - workshops <https://github.com/fluid-project/workshops>
+
+
+Proposal #2:
+==========
+
+Additional proposal is to *remove* the following repos:
+
+   - data-dashboard <https://github.com/fluid-project/data-dashboard> ( the
+   code is in fluid-lab/data-dashboard
+   <https://github.com/fluid-lab/data-dashboard>, but there is a PR
+   <https://github.com/fluid-project/data-dashboard/pull/1> in the
+   fluid-project repo)
+   - security-design <https://github.com/fluid-project/security-design> (looks
+   like it was never used)
+   - prefsEditors <https://github.com/fluid-project/prefsEditors> (this is
+   a fork from GPII/prefsEditors <https://github.com/GPII/prefsEditors>,
+   but not sure where the exploration tool
+   <https://build.fluidproject.org/prefsEditors/demos/explorationTool/> is
+   built from)
+   - epubReader <https://github.com/fluid-project/epubReader> (this was a
+   GSoC project and should be moved to fluid-lab
+   <https://github.com/fluid-lab>)
+   - www.floeproject.org
+   <https://github.com/fluid-project/www.floeproject.org> (looks like it
+   was never used and the floe site is done under the floeproject.org repo
+   <https://github.com/fluid-project/floeproject.org>)
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20171117/4614a2df/attachment.html>
+
+From aharnum at ocadu.ca  Mon Nov 20 12:12:56 2017
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Mon, 20 Nov 2017 12:12:56 +0000
+Subject: Proposals to cleanup fluid-project GitHub repositories
+In-Reply-To: <CAG0oyYL0NxLTmaPx3Y5Dcg6BCCoYLmmRri2wq3CiWiA1YP1h-A@mail.gmail.com>
+References: <CAG0oyYL0NxLTmaPx3Y5Dcg6BCCoYLmmRri2wq3CiWiA1YP1h-A@mail.gmail.com>
+Message-ID: <D00D925F-4264-4A1B-8733-C96B17ED6B0A@ocadu.ca>
+
++1 to both proposals, thanks for looking at this Justin ? reducing the amount of repos will make the fluid-project org easier to navigate for everyone.
+
+From: fluid-work <fluid-work-bounces at lists.idrc.ocad.ca> on behalf of Justin Obara <obara.justin at gmail.com>
+Date: Friday, November 17, 2017 at 8:13 AM
+To: Fluid Work <fluid-work at fluidproject.org>
+Subject: Proposals to cleanup fluid-project GitHub repositories
+
+
+GitHub recently added the feature to archive repositories<https://github.com/blog/2460-archiving-repositories>  This effectively makes them read-only and flags them as archived. For fluid-project repos<https://github.com/fluid-project>  this will be a way for us to distinguish our current projects from ones which are no longer active. Note that archived repos can still be forked and worked on elsewhere, and they can be unarchived if work picks up again in the future.
+
+I think that this will be a good opportunity for us to do some cleanup in our GitHub space. Please see the two proposals below.
+
+Thanks
+Justin
+
+Proposal #1:
+==========
+
+I propose that we mark the following repos as archived, update their README and description to indicate this, close their open issues (GitHub Issues and JIRA) and mothball their open PRs:
+
+
+  *   FestivalTextToSpeechService<https://github.com/fluid-project/FestivalTextToSpeechService>
+  *   jshint<https://github.com/fluid-project/jshint>
+  *   videoPlayer<https://github.com/fluid-project/videoPlayer>
+  *   sonification-design<https://github.com/fluid-project/sonification-design>
+  *   EPUB<https://github.com/fluid-project/EPUB>
+  *   metadata<https://github.com/fluid-project/metadata>
+  *   builder<https://github.com/fluid-project/builder>
+  *   image-gallery<https://github.com/fluid-project/image-gallery>
+  *   Captionator<https://github.com/fluid-project/Captionator>
+  *   studios.fluidproject.org<https://github.com/fluid-project/studios.fluidproject.org>
+  *   uio-gpii-integration<https://github.com/fluid-project/uio-gpii-integration>
+  *   old-kettle<https://github.com/fluid-project/old-kettle>
+  *   JSCSSP<https://github.com/fluid-project/JSCSSP>
+  *   build-scripts<https://github.com/fluid-project/build-scripts>
+  *   misc<https://github.com/fluid-project/misc>
+  *   xhr<https://github.com/fluid-project/xhr>
+  *   contributionSample<https://github.com/fluid-project/contributionSample>
+  *   documentation<https://github.com/fluid-project/documentation>
+  *   engage<https://github.com/fluid-project/engage>
+  *   osdpl<https://github.com/fluid-project/osdpl>
+  *   websites<https://github.com/fluid-project/websites>
+  *   workshops<https://github.com/fluid-project/workshops>
+
+Proposal #2:
+==========
+
+Additional proposal is to remove the following repos:
+
+  *   data-dashboard<https://github.com/fluid-project/data-dashboard> ( the code is in fluid-lab/data-dashboard<https://github.com/fluid-lab/data-dashboard>, but there is a PR<https://github.com/fluid-project/data-dashboard/pull/1> in the fluid-project repo)
+  *   security-design<https://github.com/fluid-project/security-design> (looks like it was never used)
+  *   prefsEditors<https://github.com/fluid-project/prefsEditors> (this is a fork from GPII/prefsEditors<https://github.com/GPII/prefsEditors>, but not sure where the exploration tool<https://build.fluidproject.org/prefsEditors/demos/explorationTool/> is built from)
+  *   epubReader<https://github.com/fluid-project/epubReader> (this was a GSoC project and should be moved to fluid-lab<https://github.com/fluid-lab>)
+  *   www.floeproject.org<https://github.com/fluid-project/www.floeproject.org> (looks like it was never used and the floe site is done under the floeproject.org repo<https://github.com/fluid-project/floeproject.org>)
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20171120/7b8ad339/attachment.html>
+
+From obara.justin at gmail.com  Mon Nov 20 13:53:08 2017
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 20 Nov 2017 08:53:08 -0500
+Subject: Community Meeting ( Nov 22 ): The Israeli equal rights for people
+ with disabilities law, its background and regulations
+Message-ID: <CAG0oyYK3P=ej6WmAHXJ3mb4jAx_8nr3wtrmQgmmczJ6zWCGvMg@mail.gmail.com>
+
+At this week?s Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( Nov 22,
+2017 ) Zvia Admon will be talking about the Israeli equal rights for people
+with disabilities law, its background and regulations.
+
+Meeting Notes
+<https://wiki.fluidproject.org/display/fluid/Community+Meeting+Notes+%28Nov+22%2C+2017%29+-+The+israeli+equal+rights+for+people+with+disabilities+law%2C+its+background+and+regulations>
+
+Description:
+
+The presentation will start with the historical background for the law and
+how it was a paradigmatic shift from previous paternalistic laws. We will
+exams the main chapters of the law and the accessibility regulations
+enacted through the law, and will touch on accessibility standards and
+their relation to the regulations.
+
+
+Time:
+
+2:30 - 4:00pm ET
+
+
+Location:
+
+Locally: IDRC Office <http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup
+<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo
+video conference
+
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20171120/05cd1af1/attachment.html>
+
+From jhung at ocadu.ca  Mon Nov 20 20:42:50 2017
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 20 Nov 2017 20:42:50 +0000
+Subject: Community Design Crit - Nov. 21 Faraday's Law keyboard interaction
+Message-ID: <YQBPR0101MB1684108BDD4434CE0EAC858FD4220@YQBPR0101MB1684.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+For the design crit Tuesday November 21st, we will be talking about early designs for keyboard / switch interaction for the Faraday's Law PhET sim.
+
+Here is a link to the design sketch on the Fluid Wiki<https://wiki.fluidproject.org/display/fluid/PhET+Faraday%27s+Law+Keyboard+Interaction+Sketch>.
+
+The meeting will be from 10:00am to 11:00am ET and will be hosted in the Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto, and online in the Fluid-Standup Vidyo room.
+
+To join us online, visit the fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> Vidyo web conference room.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+- Jon.
+
+
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20171120/4b9de05b/attachment.html>
+
+From michelled33 at gmail.com  Thu Nov 23 20:13:47 2017
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Thu, 23 Nov 2017 15:13:47 -0500
+Subject: Proposals to cleanup fluid-project GitHub repositories
+In-Reply-To: <CAG0oyYL0NxLTmaPx3Y5Dcg6BCCoYLmmRri2wq3CiWiA1YP1h-A@mail.gmail.com>
+References: <CAG0oyYL0NxLTmaPx3Y5Dcg6BCCoYLmmRri2wq3CiWiA1YP1h-A@mail.gmail.com>
+Message-ID: <DD9DFDF7-982C-41EC-B67B-6DF8C2E38884@gmail.com>
+
+I really like the idea of archiving projects that we don?t expect to get back to which I think is the majority of your list.
+
+I would rather us not archive repos that we do expect to work on again. In your list, I think these fall into this category:
+
+https://github.com/fluid-project/sonification-design <https://github.com/fluid-project/sonification-design>
+https://github.com/fluid-project/EPUB <https://github.com/fluid-project/EPUB>
+https://github.com/fluid-project/metadata <https://github.com/fluid-project/metadata>
+
+Michelle
+
+> On Nov 17, 2017, at 8:13 AM, Justin Obara <obara.justin at gmail.com> wrote:
+> 
+> 
+> GitHub recently added the feature to archive repositories <https://github.com/blog/2460-archiving-repositories>  This effectively makes them read-only and flags them as archived. For fluid-project repos <https://github.com/fluid-project>  this will be a way for us to distinguish our current projects from ones which are no longer active. Note that archived repos can still be forked and worked on elsewhere, and they can be unarchived if work picks up again in the future. 
+> 
+> I think that this will be a good opportunity for us to do some cleanup in our GitHub space. Please see the two proposals below.
+> 
+> Thanks
+> Justin
+> 
+> Proposal #1:
+> ==========
+> 
+> I propose that we mark the following repos as archived, update their README and description to indicate this, close their open issues (GitHub Issues and JIRA) and mothball their open PRs:
+> 
+> FestivalTextToSpeechService <https://github.com/fluid-project/FestivalTextToSpeechService>
+> jshint <https://github.com/fluid-project/jshint>
+> videoPlayer <https://github.com/fluid-project/videoPlayer>
+> sonification-design <https://github.com/fluid-project/sonification-design>
+> EPUB <https://github.com/fluid-project/EPUB>
+> metadata <https://github.com/fluid-project/metadata>
+> builder <https://github.com/fluid-project/builder>
+> image-gallery <https://github.com/fluid-project/image-gallery>
+> Captionator <https://github.com/fluid-project/Captionator>
+> studios.fluidproject.org <https://github.com/fluid-project/studios.fluidproject.org>
+> uio-gpii-integration <https://github.com/fluid-project/uio-gpii-integration>
+> old-kettle <https://github.com/fluid-project/old-kettle>
+> JSCSSP <https://github.com/fluid-project/JSCSSP>
+> build-scripts <https://github.com/fluid-project/build-scripts>
+> misc <https://github.com/fluid-project/misc>
+> xhr <https://github.com/fluid-project/xhr>
+> contributionSample <https://github.com/fluid-project/contributionSample>
+> documentation <https://github.com/fluid-project/documentation>
+> engage <https://github.com/fluid-project/engage>
+> osdpl <https://github.com/fluid-project/osdpl>
+> websites <https://github.com/fluid-project/websites>
+> workshops <https://github.com/fluid-project/workshops>
+> 
+> Proposal #2:
+> ==========
+> 
+> Additional proposal is to remove the following repos:
+> data-dashboard <https://github.com/fluid-project/data-dashboard> ( the code is in fluid-lab/data-dashboard <https://github.com/fluid-lab/data-dashboard>, but there is a PR <https://github.com/fluid-project/data-dashboard/pull/1> in the fluid-project repo)
+> security-design <https://github.com/fluid-project/security-design> (looks like it was never used)
+> prefsEditors <https://github.com/fluid-project/prefsEditors> (this is a fork from GPII/prefsEditors <https://github.com/GPII/prefsEditors>, but not sure where the exploration tool <https://build.fluidproject.org/prefsEditors/demos/explorationTool/> is built from)
+> epubReader <https://github.com/fluid-project/epubReader> (this was a GSoC project and should be moved to fluid-lab <https://github.com/fluid-lab>)
+> www.floeproject.org <https://github.com/fluid-project/www.floeproject.org> (looks like it was never used and the floe site is done under the floeproject.org repo <https://github.com/fluid-project/floeproject.org>)
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at lists.idrc.ocad.ca
+> To unsubscribe, change settings or access archives,
+> see https://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20171123/f3a0d6ef/attachment.html>
+
+From obara.justin at gmail.com  Mon Nov 27 19:28:44 2017
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 27 Nov 2017 11:28:44 -0800
+Subject: Community Meeting ( Nov 29 ): Creative Commons Canada
+Message-ID: <CAG0oyY+_4hwMxL3c+j-ecsm9POyo=gv5jwnj8G6+bamjeh0Zmw@mail.gmail.com>
+
+At this week?s Community Meeting
+<https://wiki.fluidproject.org/display/fluid/Community+workshops> ( Nov 29,
+2017 ) Kelsey Merkley will be leading a discussion about Creative Commons
+Canada.
+
+Meeting Notes
+<https://wiki.fluidproject.org/display/fluid/Community+Meeting+Notes+%28Nov+29%2C+2017%29+-+Creative+Commons+Canada>
+
+Description:
+
+Come join us for a community meeting to discuss the new Creative Commons
+Global Community, how to join CC Canada and a licence refresh. An
+opportunity to hear case studies from IDRC and challenges and opportunities
+faced using CC Licences and your projects. Finally a discussion on
+reframing OER as an opportunity to support student mental health in Ontario.
+
+
+Time:
+
+2:30 - 4:00pm ET
+
+
+Location:
+
+Locally: IDRC Office <http://idrc.ocadu.ca/about-the-idrc/contact-us>
+Remotely: fluid_standup
+<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI>
+Vidyo
+video conference
+
+
+Thanks
+Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20171127/d0de4c91/attachment.html>
+
+From jhung at ocadu.ca  Mon Nov 27 19:44:23 2017
+From: jhung at ocadu.ca (Hung, Jonathan)
+Date: Mon, 27 Nov 2017 19:44:23 +0000
+Subject: Community Design Crit - Nov. 28 Learning Differences article review
+Message-ID: <YQBPR0101MB1684F3C98792D342723B9BBDD4250@YQBPR0101MB1684.CANPRD01.PROD.OUTLOOK.COM>
+
+Hi everyone,
+
+For the design crit Tuesday November 28th, we will be reviewing the Learning Differences entry for the Inclusive Learning Design Handbook. A link to the draft document can be found here: Learning Differences Google Doc<https://docs.google.com/document/d/1X8V1yLR3Qga_LENFW8KZd3b-93ibNEKXQDQiWcWfaDk/edit?usp=sharing>.
+
+To help with a productive discussion, please review the document prior to the meeting.
+
+The meeting will be from 10:00am to 11:00am ET and will be hosted in the Collaboration room at 205 Richmond Street West (IDRC offices) in Toronto, and online in the Fluid-Standup Vidyo room.
+
+To join us online, visit the fluid_standup<https://conf.inclusivedesign.ca/flex.html?roomdirect.html&key=xemU59x8DtnO41eCMtCpCioWaRI> Vidyo web conference room.
+
+For more information on the Community design crits, please visit the Design Crit wiki page<https://wiki.fluidproject.org/x/HQC_B>.
+
+Thanks!
+
+- Jon.
+
+
+
+---
+Jonathan Hung, Inclusive Designer
+Email: jhung at ocadu.ca
+OCAD University
+Inclusive Design Research Centre
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20171127/021a3812/attachment.html>
+
+From aharnum at ocadu.ca  Thu Nov 30 14:03:27 2017
+From: aharnum at ocadu.ca (Harnum, Alan)
+Date: Thu, 30 Nov 2017 14:03:27 +0000
+Subject: Mozilla's open-source speech recognition
+Message-ID: <958E5101-7E2C-4724-8C7A-94FBBAB83BC7@ocadu.ca>
+
+Interesting news on this front:
+
+https://blog.mozilla.org/blog/2017/11/29/announcing-the-initial-release-of-mozillas-open-source-speech-recognition-model-and-voice-dataset/
+
+Node is one of the initial supported bindings: https://github.com/mozilla/DeepSpeech#using-the-nodejs-package
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20171130/18f17c88/attachment.html>
+

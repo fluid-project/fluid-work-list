@@ -1,0 +1,172 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Authoring summit -- September 2008
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Authoring%20summit%20--%20September%202008&In-Reply-To=%3C1217810258.48964f5217b61%40mail.caret.cam.ac.uk%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="002395.html">
+   <LINK REL="Next"  HREF="002400.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Authoring summit -- September 2008</H1>
+    <B>antranig at caret.cam.ac.uk</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Authoring%20summit%20--%20September%202008&In-Reply-To=%3C1217810258.48964f5217b61%40mail.caret.cam.ac.uk%3E"
+       TITLE="Authoring summit -- September 2008">antranig at caret.cam.ac.uk
+       </A><BR>
+    <I>Mon Aug  4 00:37:38 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="002395.html">Fluid Infusion 0.4 Retrospective
+</A></li>
+        <LI>Next message: <A HREF="002400.html">Authoring summit -- September 2008
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2399">[ date ]</a>
+              <a href="thread.html#2399">[ thread ]</a>
+              <a href="subject.html#2399">[ subject ]</a>
+              <a href="author.html#2399">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Quoting Joshua Ryan &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">josh at asu.edu</A>&gt;:
+
+&gt;<i> Opening links in a new tab/window is much much easier to implement and
+</I>&gt;<i> would probably be acceptable to most users, but then your users could
+</I>&gt;<i> end up with a bunch of tabs open at the end of a lesson and have a
+</I>&gt;<i> hard time figuring out where they are and/or should be.
+</I>&gt;<i>
+</I>&gt;<i> The furthest I got was similar to Aaron's second example. I was simply
+</I>&gt;<i> using the jquery get method to load all the content in to a div and
+</I>&gt;<i> then in the callback going through and altering the links in the
+</I>&gt;<i> content to call my portalize method (as the last thing in their
+</I>&gt;<i> onclick) which just cleared out the div and repeated the cycle and
+</I>&gt;<i> resized the iframe. That approach worked great for links that return
+</I>&gt;<i> only simple html content, but loading things like message center got
+</I>&gt;<i> very messy and that's about where I got side tracked. The issue with
+</I>&gt;<i> loading the right css and js, especially after the user views a few
+</I>&gt;<i> pages down seems like it would get pretty tricky and would require
+</I>&gt;<i> some substantial garbage collection to avoid css brought in for page B
+</I>&gt;<i> being applied to page C and js conflicts. Seems like a solvable
+</I>&gt;<i> problem, but one that will require some significant work and may be
+</I>&gt;<i> prone to occasional issues. The other option is to simplify the
+</I>&gt;<i> problem and require all things that want to be rendered this way to
+</I>&gt;<i> follow some rules about what they can have... but that could be lame.
+</I>
+Not so much lame, as awesome :)
+
+Yes, there will be a little more work required than what is done in
+the RSFAjaxAHAH sample that Aaron put together, but this is the basic
+workflow that we want. Stripping out the head/body material with a
+bunch of regexps and re-injecting them into the global &lt;head&gt; in a
+traceable way is what we are after - this has also been demonstrated
+in outline to be possible (the injection part) in the Camtools
+Widgets set and just needs to be orchestrated a bit.
+
+In terms of &quot;require all things that want to be rendered this way to
+follow some rules&quot; is exactly the set of guidelines that we are trying
+to draw up in Fluid in any case. Javascript should be properly namespaced,
+as well as being multiple-include resistant and if possible version
+tagged, as well as portal-safe in all the usual ways. We are fortunate
+in that we are starting from a &quot;safe baseline&quot; - all the things that
+we might seek to aggregate in this way are either
+
+i) EntityBroker worlds (which are almost all currently written in RSF
+and hence follow some basic rules on markup, URL semantics etc.)
+OR
+ii) Camtools-style widgets, which follow a naming layout that
+also guarantees some basic safety (namespacing has been being followed
+and afaik all use a fixed version of JQuery etc.).
+
+So we will not be struggling here to impose order on a bunch of
+random junk (e.g. JSF tool output) that could never be kicked into
+some kind of shape. Fluid is actively working on ensuring we can both
+find ways of expressing the rules that things should follow, and also
+providing a framework for following them easily - for example here is the
+page explaining strategies for versioning
+<A HREF="http://wiki.fluidproject.org/display/fluid/Versioning+the+Fluid+Framework">http://wiki.fluidproject.org/display/fluid/Versioning+the+Fluid+Framework</A>
+and here is the JIRA where multiple version resistance will be tracked
+for inclusion in the next 0.5 release for Fluid:
+<A HREF="http://issues.fluidproject.org/browse/FLUID-1078">http://issues.fluidproject.org/browse/FLUID-1078</A>
+which is a required deliverable for portalised environments like uPortal
+in any case.
+
+There is further advice for portal-safety of Javascript in section 2 of
+the following docs page:
+
+<A HREF="http://wiki.fluidproject.org/display/fluid/DHTML+Developer+Checklist">http://wiki.fluidproject.org/display/fluid/DHTML+Developer+Checklist</A>
+
+Yes, I agree that perhaps in the very short term, we might want to just
+put together a popup-based approach - either in tabs, or else perhaps
+in a dialog/thickbox style using perhaps (gasp!) a temporary frame.
+For things like message centre, this will probably be all we can ever
+do with it... until it becomes either Entitised or JSONified (possibly
+both).
+
+&gt;<i> /Josh
+</I>&gt;<i>
+</I>&gt;<i> On Sun, Aug 3, 2008 at 3:43 PM, John Norman &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">john at caret.cam.ac.uk</A>&gt; wrote:
+</I>&gt;<i> &gt; The experience in the first box is a little strange (the one you call
+</I>&gt;<i> &gt; normal behaviour :-) ). I click on an item in box 1, I go to the item
+</I>&gt;<i> &gt; in a full page (ok, but now I have lost my context), but then I click
+</I>&gt;<i> &gt; to return to the table and although it does what it says on the tin
+</I>&gt;<i> &gt; (return to table) I expected to return to the page I had come from
+</I>&gt;<i> &gt; ('cos that is what 'return' means to me).
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; The behaviour in the second box looks more interesting/useful. It
+</I>&gt;<i> &gt; would be good to have a more fully functioning demo with real items...
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; Note: I still think the Google fix is the easiest in the short term -
+</I>&gt;<i> &gt; open links in a new tab. There you just close the tab to return.
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; Thanks
+</I>&gt;<i> &gt; John
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt; On 3 Aug 2008, at 22:18, Aaron Zeckoski wrote:
+</I>&gt;<i> &gt;
+</I>&gt;<i> &gt;&gt; Here is a little example of how it might work to do the AHAH stuff.
+</I>&gt;<i> &gt;&gt; <A HREF="http://ponder.org.uk/RSFAjaxAHAH/faces/main">http://ponder.org.uk/RSFAjaxAHAH/faces/main</A>
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; It is not perfect in that this deals in html snippets and does not
+</I>&gt;<i> &gt;&gt; have to strip away the extra html elements but it is the concept that
+</I>&gt;<i> &gt;&gt; I want to demonstrate here. Conceptually we are dropping the view of
+</I>&gt;<i> &gt;&gt; some data (an entity for example) into the page and then continuing to
+</I>&gt;<i> &gt;&gt; control the navigation as if the thing were inside an iframe (when it
+</I>&gt;<i> &gt;&gt; is actually not).
+</I>&gt;<i> &gt;&gt;
+</I>&gt;<i> &gt;&gt; I think it should just be a matter of applying the right JS libraries
+</I>&gt;<i> &gt;&gt; and calls to the current stuff you have Josh.
+</I>&gt;<i> &gt;&gt; -AZ
+</I>
+
+----------------------------------------------------------------
+This message was sent using IMP, the Internet Messaging Program.
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="002395.html">Fluid Infusion 0.4 Retrospective
+</A></li>
+	<LI>Next message: <A HREF="002400.html">Authoring summit -- September 2008
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#2399">[ date ]</a>
+              <a href="thread.html#2399">[ thread ]</a>
+              <a href="subject.html#2399">[ subject ]</a>
+              <a href="author.html#2399">[ author ]</a>
+         </LI>
+       </UL>
+
+
+</body></html>

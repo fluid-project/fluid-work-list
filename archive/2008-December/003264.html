@@ -1,0 +1,234 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> VULAB-125 Resolved! - New Database Schema Outline
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20VULAB-125%20Resolved%21%20-%20New%20Database%20Schema%20Outline&In-Reply-To=%3C0A4B8A1C-B6D6-48E2-889C-8662AC1B01BE%40berkeley.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="003257.html">
+   <LINK REL="Next"  HREF="003248.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>VULAB-125 Resolved! - New Database Schema Outline</H1>
+    <B>Allison Bloodworth</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20VULAB-125%20Resolved%21%20-%20New%20Database%20Schema%20Outline&In-Reply-To=%3C0A4B8A1C-B6D6-48E2-889C-8662AC1B01BE%40berkeley.edu%3E"
+       TITLE="VULAB-125 Resolved! - New Database Schema Outline">abloodworth at berkeley.edu
+       </A><BR>
+    <I>Wed Dec 17 02:24:40 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="003257.html">VULAB-125 Resolved! - New Database Schema Outline
+</A></li>
+        <LI>Next message: <A HREF="003248.html">Bug Parade 0.6 release v16
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3264">[ date ]</a>
+              <a href="thread.html#3264">[ thread ]</a>
+              <a href="subject.html#3264">[ subject ]</a>
+              <a href="author.html#3264">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi Blake,
+
+Took a really quick look at your db schema and didn't have any  
+comments on that, but wanted to mention that in the past I've used  
+dbDesigner (<A HREF="http://www.fabforce.net/dbdesigner4/">http://www.fabforce.net/dbdesigner4/</A>) to model databases  
+and had liked this tool. I'm not sure if it would provide all the  
+details Peter suggest, but it (or it's successor--apparently it's been  
+replaced by MySQL Workbench 5.0) may be worth checking out.
+
+Cheers,
+Allison
+
+On Dec 16, 2008, at 9:00 AM, electBlake wrote:
+
+&gt;<i>
+</I>&gt;<i> On 16-Dec-08, at 12:30 AM, Peter Rowley wrote:
+</I>&gt;<i>
+</I>&gt;&gt;<i> Hi Blake and all,
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Blake and I will be discussing the schema tomorrow in Connect at  
+</I>&gt;&gt;<i> 1:30, but here are some initial comments.
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> - In projects, is author_id meant to match user_id in users?
+</I>&gt;<i>
+</I>&gt;<i> yes it is, it would probably make sense to rename that field to  
+</I>&gt;<i> user_id or something more directly related to the user_id ?
+</I>&gt;<i>
+</I>&gt;&gt;<i> - It'd be helpful to have datatypes for the fields (&quot;columns&quot; in  
+</I>&gt;&gt;<i> database-speak), like number, date, string (with max length), or  
+</I>&gt;&gt;<i> boolean and brief phrases that describe what they mean
+</I>&gt;<i>
+</I>&gt;<i> Agreed. <A HREF="http://issues.fluidproject.org/browse/VULAB-131">http://issues.fluidproject.org/browse/VULAB-131</A>
+</I>&gt;<i>
+</I>&gt;&gt;<i> - Similarly, it's important to have a brief phrase to describe the  
+</I>&gt;&gt;<i> role of each table
+</I>&gt;<i>
+</I>&gt;<i> Roger that. <A HREF="http://issues.fluidproject.org/browse/VULAB-132">http://issues.fluidproject.org/browse/VULAB-132</A>
+</I>&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> - I guess pre_survey_id and post_survey_id match survey_id in  
+</I>&gt;&gt;<i> surveys?
+</I>&gt;<i>
+</I>&gt;<i> most definitely.
+</I>&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> - What's response_limit in projects?
+</I>&gt;<i>
+</I>&gt;<i> When we were originally planning vulab we wanted to have a system  
+</I>&gt;<i> that would collect a specific amount of responses and then  
+</I>&gt;<i> automatically set itself to &quot;complete&quot;. This would be the control  
+</I>&gt;<i> variable for that, and I imagine this would be optional for now as  
+</I>&gt;<i> we will have many important matters to attend to before this  
+</I>&gt;<i> feature. I wanted to include it into the database nonetheless.
+</I>&gt;<i>
+</I>&gt;&gt;<i> - What's competestamp in projects?
+</I>&gt;<i>
+</I>&gt;<i> the date that a project status was marked as &quot;complete&quot;
+</I>&gt;<i>
+</I>&gt;&gt;<i> - What's the meaning of a row in project_access?
+</I>&gt;<i>
+</I>&gt;<i> each row grants access project. a row can be a single user, a group,  
+</I>&gt;<i> or a specific role.
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;&gt;<i> - Is longstamp in users the last login date/time, or some other?
+</I>&gt;<i>
+</I>&gt;<i> typo :) yes, it should be logstamp which would be a mysql formatted  
+</I>&gt;<i> timestamp of when the user last logged in.
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;&gt;<i> - What is client_details for?  status_codes?
+</I>&gt;<i>
+</I>&gt;<i> - client details is for the capture of the browser and client  
+</I>&gt;<i> information of the tester at the time of the survey. This table I  
+</I>&gt;<i> imagine will be fexible as we discover new types of data to collect.  
+</I>&gt;<i> (we've even discovered 2 ones from the list)
+</I>&gt;<i>
+</I>&gt;<i> - status codes are the various status' that a project can go  
+</I>&gt;<i> through. they are the stages of a project's life cycle (maybe we  
+</I>&gt;<i> want the name to reflect that rather then status?). I imagined the  
+</I>&gt;<i> status' would reflect what we have right now. draft, active,  
+</I>&gt;<i> complete. Maybe we should add a status for archived? or &quot;deleted&quot; ?
+</I>&gt;<i>
+</I>&gt;&gt;<i> - In surveys, you say you have an array of questions, but then it  
+</I>&gt;&gt;<i> looks like survey_questions is a table that has the questions in a  
+</I>&gt;&gt;<i> survey (and I think you need a survey_question_id to be a primary  
+</I>&gt;&gt;<i> key for that)
+</I>&gt;<i>
+</I>&gt;<i> yes, I should have taken that out because i DID create that  
+</I>&gt;<i> relationship table to replace that and grant me more freedom for  
+</I>&gt;<i> data stored in regards to the type of relationship.
+</I>&gt;<i>
+</I>&gt;&gt;<i> - same issues for questions with question_types
+</I>&gt;<i>
+</I>&gt;<i> ^^
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;&gt;<i> - What does video_id in responses mean?
+</I>&gt;<i>
+</I>&gt;<i> video_id is the unique session id that we use to tie a video to  
+</I>&gt;<i> rascal. Every video recording is given a session_id which is how we  
+</I>&gt;<i> can link to the .avi directly :)
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;&gt;<i> - I think we need to work through what value means in responses; in  
+</I>&gt;&gt;<i> particular, what does it mean if it's different from the  
+</I>&gt;&gt;<i> corresponding value in choices
+</I>&gt;<i>
+</I>&gt;<i> I imagined we'd have value as something flexible and generically it  
+</I>&gt;<i> won't make sense. I am designing the system to use these generic  
+</I>&gt;<i> tables and the models can parse and understand the information for  
+</I>&gt;<i> each question. (choices, and values) I can explain this more with  
+</I>&gt;<i> the sample workflow we're doing with: <A HREF="http://issues.fluidproject.org/browse/VULAB-133">http://issues.fluidproject.org/browse/VULAB-133</A>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;&gt;<i> In general, I expect that you'd find it useful to create some  
+</I>&gt;&gt;<i> sample tables for two projects, each with one survey with two  
+</I>&gt;&gt;<i> questions each with two choices (not sure what groups are, so that  
+</I>&gt;&gt;<i> would factor in) and then the experiment is run with two users.   
+</I>&gt;&gt;<i> That would help people understand some of the tables like  
+</I>&gt;&gt;<i> client_details and status_codes
+</I>&gt;<i>
+</I>&gt;<i> Now THATS a good idea :) A nice narrative to go with this would be  
+</I>&gt;<i> very useful to anyone wanting to jump onboard the VULab development  
+</I>&gt;<i> team.
+</I>&gt;<i> <A HREF="http://issues.fluidproject.org/browse/VULAB-133">http://issues.fluidproject.org/browse/VULAB-133</A>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> Some stuff to chew on
+</I>&gt;<i>
+</I>&gt;<i> with some great nutritional value :)
+</I>&gt;<i>
+</I>&gt;&gt;<i> Peter
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> On Dec 15, 2008, at 11:11 AM, electBlake wrote:
+</I>&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Hey Guys,
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Just wanted to keep you up to date with the cool happenings of  
+</I>&gt;&gt;&gt;<i> VULab Web :)
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> With the holidays coming up, I'm on a blitz to have all of the  
+</I>&gt;&gt;&gt;<i> planning documentation for this framework switch done before we  
+</I>&gt;&gt;&gt;<i> leave :)
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Here is the start: a database schema - <A HREF="http://issues.fluidproject.org/browse/VULAB-125">http://issues.fluidproject.org/browse/VULAB-125</A>
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> which refers to wiki post here: <A HREF="http://wiki.fluidproject.org/display/fluid/VULab+Database+Schema+Planning">http://wiki.fluidproject.org/display/fluid/VULab+Database+Schema+Planning</A>
+</I>&gt;&gt;&gt;<i>
+</I>&gt;&gt;&gt;<i> Comments &amp; Questions are always welcome!
+</I>&gt;&gt;&gt;<i> - Blake
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> _______________________________________________________
+</I>&gt;&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+Allison Bloodworth
+Senior User Interaction Designer
+Educational Technology Services
+University of California, Berkeley
+(415) 377-8243
+<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">abloodworth at berkeley.edu</A>
+
+
+
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="003257.html">VULAB-125 Resolved! - New Database Schema Outline
+</A></li>
+	<LI>Next message: <A HREF="003248.html">Bug Parade 0.6 release v16
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3264">[ date ]</a>
+              <a href="thread.html#3264">[ thread ]</a>
+              <a href="subject.html#3264">[ subject ]</a>
+              <a href="author.html#3264">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

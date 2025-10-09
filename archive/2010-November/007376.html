@@ -1,0 +1,80 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Keyboard-A11y Plugin demo: Screen Reader experience problems
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Keyboard-A11y%20Plugin%20demo%3A%20Screen%20Reader%20experience%20problems&In-Reply-To=%3C2F31C40A-3B73-456A-BAEF-350984B416CE%40ocad.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007378.html">
+   <LINK REL="Next"  HREF="007377.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Keyboard-A11y Plugin demo: Screen Reader experience problems</H1>
+    <B>Cheetham, Anastasia</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Keyboard-A11y%20Plugin%20demo%3A%20Screen%20Reader%20experience%20problems&In-Reply-To=%3C2F31C40A-3B73-456A-BAEF-350984B416CE%40ocad.ca%3E"
+       TITLE="Keyboard-A11y Plugin demo: Screen Reader experience problems">acheetham at ocad.ca
+       </A><BR>
+    <I>Fri Nov 26 19:55:08 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007378.html">API Changes in the Tooltip
+</A></li>
+        <LI>Next message: <A HREF="007377.html">Keyboard-A11y Plugin demo: Screen Reader experience problems
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7376">[ date ]</a>
+              <a href="thread.html#7376">[ thread ]</a>
+              <a href="subject.html#7376">[ subject ]</a>
+              <a href="author.html#7376">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>
+I've been working on improving the screen reader experience of the Keyboard Accessibility Plugin demo, and I'm running into a problem.
+
+A quick reminder: The demo shows a list of image thumbnails which can be selected for viewing in the main viewing area. There is a five-star ranking widget that can be used to rank each image. The set of thumbnails and the five-star widget have been made keyboard-accessible using the plugin.
+    <A HREF="http://build.fluidproject.org/infusion/demos/keyboard-a11y/html/keyboard.html">http://build.fluidproject.org/infusion/demos/keyboard-a11y/html/keyboard.html</A>
+
+The problem is the five-star widget. Semantically, it is a slider, but the markup I'm using (five images inside a div) does not conform to the markup that the ARIA slider role and attributes work with (a single &quot;thumb&quot; element that gets moved). As a result, while the screen readers say &quot;slider&quot; when focus gets to the widget, that's about all that happens. The changes to aria-valuenow are not spoken because focus is not on the containing element (which is where the property is set), it's on one of the stars. It might technically &quot;work&quot; to make each individual star into a slider with a fixed valuenow, but it's just wrong. I could force focus to stay on the div, but then I wouldn't really have much use for the keyboard-a11y plugin, which is the whole point of the demo.
+
+If I forego the slider and just rely on alt text on the images (i.e. &quot;one star&quot;, &quot;two stars&quot;...), the problem is there's no indication of what the currently *selected* value is. The aria-selected state could help, but that only works if it's inside certain particular aria roles, none of which are quite semantically appropriate for this widget.
+
+So I'm proposing that we simply remove the five-star widget from the demo altogether. This would make the demo quite small, but it would simplify it and avoid a whole lot of shenanigans that have nothing to do with the keyboard-a11y plugin.
+
+What do people think of the idea of removing the five-star widget from the demo? Does anyone have any other suggestions for making the screen reader experience work for the widget?
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">acheetham at ocad.ca</A>            Inclusive Design Institute
+                                        OCAD University
+
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007378.html">API Changes in the Tooltip
+</A></li>
+	<LI>Next message: <A HREF="007377.html">Keyboard-A11y Plugin demo: Screen Reader experience problems
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7376">[ date ]</a>
+              <a href="thread.html#7376">[ thread ]</a>
+              <a href="subject.html#7376">[ subject ]</a>
+              <a href="author.html#7376">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

@@ -1,0 +1,245 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Updated the Infusion Browser support chart
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Updated%20the%20Infusion%20Browser%20support%20chart&In-Reply-To=%3C7D84AEA8-BB7D-4EC3-877B-3490392F009B%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="006010.html">
+   
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Updated the Infusion Browser support chart</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Updated%20the%20Infusion%20Browser%20support%20chart&In-Reply-To=%3C7D84AEA8-BB7D-4EC3-877B-3490392F009B%40gmail.com%3E"
+       TITLE="Updated the Infusion Browser support chart">obara.justin at gmail.com
+       </A><BR>
+    <I>Thu Dec 24 15:29:57 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="006010.html">[Decapod] Christmas updates
+</A></li>
+        
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6009">[ date ]</a>
+              <a href="thread.html#6009">[ thread ]</a>
+              <a href="subject.html#6009">[ subject ]</a>
+              <a href="author.html#6009">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>I've been doing some more thinking about that a11y testing stuff that Armin brought up a while ago.  (Sorry that this is so late coming.)
+
+Maybe what we could do is to make test plans based on wcag 2.0. 
+
+I gather from being part of a conversation with Jan, the other day, that wcag 2.0 will be legislated in some manner.
+
+What I'm imaging we could do, is to indicate what level (A, AA, or AAA) each component complies with in it's base configuration, or is possible to achieve. 
+
+For example the video player is capable of display captions, but it is up to the integrator to supply them.
+
+Here are a couple critiques of wcag 2.0 (they are both from 2006 though)
+<A HREF="http://www.alistapart.com/articles/tohellwithwcag2">http://www.alistapart.com/articles/tohellwithwcag2</A>
+<A HREF="http://www.webcredible.co.uk/user-friendly-resources/web-accessibility/wcag-guidelines-20.shtml">http://www.webcredible.co.uk/user-friendly-resources/web-accessibility/wcag-guidelines-20.shtml</A>
+
+We are still faced with an issue of what AT's to test with. In looking at the builder, we found that putting the text of a button inside of a span, caused the button to only announce &quot;Button&quot; in NVDA. However, if you changed to focus mode, it did read it properly. This leads me to believe that to some degree AT's are essentially broken, or at least not fully functional at the moment. 
+
+It seems to me that wcag 2.0 will allow us to say, for example, if the aria semantics are correct, then we are compliant whether or not the AT's actually work properly. I'm not quite sure this is correct and it is a poor approach at best. However, it will prevent us from getting into a situation where we are making vain attempts at implementing concessions for a variety of AT's.
+
+So here is my suggestion.
+
+1) Make test plans based on wcag 2.0 and aim to have every component ship with defaults which are at least AA and include options which ensure integrators can achieve at least AA compliance.
+
+2) Indicate some how, which level of compliance each component meets
+
+3) At this point, assume that proper development techniques will yield AT support (with exceptions listed below)
+
+4) Continue testing keyboard a11y in A-grade browsers
+
+5) Pick a few screen reader configurations to test in. While I don't think we should herald this as we do our A-grade support. As a convenience we should indicate something like &quot;screen reader testing for release x.y.z was done using the following screen readers...&quot;
+
+
+Thanks
+Justin
+On 2009-11-03, at 8:34 PM, Armin Krauss wrote:
+
+&gt;<i> Hello,
+</I>&gt;<i> 
+</I>&gt;<i> thanks for the good discussion. I did not know that we tested with Linux and I am happy to
+</I>&gt;<i> hear. I fully understand the reason for the A-Grade browsers to have focus on a selected
+</I>&gt;<i> set of platforms. I don't want to change this considering the enormous time commitment to
+</I>&gt;<i> do the release testing.
+</I>&gt;<i> 
+</I>&gt;<i> Maybe we can create a B-Grade browser list. The purpose of this list would be to direct
+</I>&gt;<i> testing that goes beyond the core that we have to cover. This would help to give people, which
+</I>&gt;<i> want to do extra testing, some guidance of what we see as desirable.
+</I>&gt;<i> This could be Firefox on Ubuntu or in the future Opera (since it looks like Opera might drop
+</I>&gt;<i> out of Yahoo's browser listing).
+</I>&gt;<i> 
+</I>&gt;<i> Any thoughts on this &quot;alternative&quot; list? We could also give some information on screen readers
+</I>&gt;<i> we want to cover. Since we always talk about accessibility it is from my point of view important
+</I>&gt;<i> to integrate testing with tools like screen readers into our QA cycles. This might not be done for
+</I>&gt;<i> each release but on an ongoing basis. To do so we might want to create a A-Grade listing for
+</I>&gt;<i> assistance technology.
+</I>&gt;<i> 
+</I>&gt;<i> Armin 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> On Tue, Nov 3, 2009 at 16:47, Colin Clark &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">colinbdclark at gmail.com</A>&gt; wrote:
+</I>&gt;<i> On this particular issue, I'm with Justin.
+</I>&gt;<i> 
+</I>&gt;<i> The purpose of the A-Grade chart is to outline a feasible set of platforms on which we can test most thoroughly. It's not about excluding some platforms--our goal is to enable use across a wide variety of platforms and browsers. With limited QA resources, we use the A-Grade list to help us focus. But we're always happy to receive test results from users on all platforms, and we do our best to fix issues on non-A-Grade browsers where possible.
+</I>&gt;<i> 
+</I>&gt;<i> It's pretty useful to read Yahoo!'s perspective on graded browser support:
+</I>&gt;<i> 
+</I>&gt;<i> <A HREF="http://developer.yahoo.com/yui/articles/gbs/">http://developer.yahoo.com/yui/articles/gbs/</A>
+</I>&gt;<i> 
+</I>&gt;<i> As Justin says, several of our developers do use Linux on a regular basis, and Joan was kind enough to submit QA results for it. If you're interested in helping out with Linux testing, please feel very welcome and encouraged to do so. The A-Grade chart will continue to allow us to focus on a baseline of testing and support that our users can rely on for every release.
+</I>&gt;<i> 
+</I>&gt;<i> Colin
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> On 3-Nov-09, at 4:00 PM, Justin Obara wrote:
+</I>&gt;<i> 
+</I>&gt;<i> Hello,
+</I>&gt;<i> 
+</I>&gt;<i> Thanks for your keen interest in testing and how it affects all of our users.
+</I>&gt;<i> 
+</I>&gt;<i> I suppose I should start by saying that the browser support chart doesn't prevent testing on any other configuration, but is instead the base for what must be covered.
+</I>&gt;<i> 
+</I>&gt;<i> You may or may not have noticed that we did testing on linux in the last release of Infusion (1.1.2).
+</I>&gt;<i> 
+</I>&gt;<i> That being said, we have tried to stay inline with the Yahoo A-grade browser support. It provides us with a &quot;standard&quot; configuration to follow, which does allow our browser support decisions to be more transparent.
+</I>&gt;<i> 
+</I>&gt;<i> I'd be interested in knowing more about what you and others in the community think about this.
+</I>&gt;<i> 
+</I>&gt;<i> Thanks
+</I>&gt;<i> Justin
+</I>&gt;<i> 
+</I>&gt;<i> On 2009-11-03, at 3:22 PM, Alison Benjamin wrote:
+</I>&gt;<i> 
+</I>&gt;<i> I think incorporating testing with Ubuntu in our QA cycles would be a
+</I>&gt;<i> good thing and I would be happy to help.
+</I>&gt;<i> 
+</I>&gt;<i> Alison
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> On Tue, Nov 3, 2009 at 2:55 PM, Armin Krauss &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">mackrauss at googlemail.com</A>&gt; wrote:
+</I>&gt;<i> Hello Justin,
+</I>&gt;<i> 
+</I>&gt;<i> I understand that we have to concentrate on some browsers in order to be
+</I>&gt;<i> able to get
+</I>&gt;<i> our releases tested in an acceptable time. However, I would argue for adding
+</I>&gt;<i> testing
+</I>&gt;<i> on Ubuntu with the newest Firefox. This does not have a huge market share,
+</I>&gt;<i> but we
+</I>&gt;<i> could use this platform to test with the Orca screen reader as well. Testing
+</I>&gt;<i> more often
+</I>&gt;<i> with Orca, VoiceOver and Jaws would allow use to cover accessibility issues
+</I>&gt;<i> better.
+</I>&gt;<i> 
+</I>&gt;<i> Including the most popular Desktop Linux distribution with one of the most
+</I>&gt;<i> popular
+</I>&gt;<i> browsers would help us to make sure Fluid passes the regular test cycle on
+</I>&gt;<i> this
+</I>&gt;<i> platform. If you then start tests with Orca and with disabled users you do
+</I>&gt;<i> not run
+</I>&gt;<i> into errors that could have be caught during the regular test cycle.
+</I>&gt;<i> 
+</I>&gt;<i> I was planning to meet with Alison and Jamon in order to set up our laptop
+</I>&gt;<i> for dual boot
+</I>&gt;<i> and virtual machines that allow use to easily work and test on the Ubuntu
+</I>&gt;<i> platform. Maybe
+</I>&gt;<i> we could also have one instance of a Ubuntu running on a VM so that everyone
+</I>&gt;<i> has
+</I>&gt;<i> access via VNC and does not need to maintain an installation.
+</I>&gt;<i> 
+</I>&gt;<i> Any comments and thoughts are more than welcome to get a discussion started.
+</I>&gt;<i> 
+</I>&gt;<i> Armin
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> On Mon, Nov 2, 2009 at 14:09, Justin Obara &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">obara.justin at gmail.com</A>&gt; wrote:
+</I>&gt;<i> 
+</I>&gt;<i> Hello,
+</I>&gt;<i> I have just updated the browser support chart for Infusion to match
+</I>&gt;<i> Yahoo's latest A-grade browser chart.
+</I>&gt;<i> <A HREF="http://wiki.fluidproject.org/display/fluid/Browser+Support+Chart">http://wiki.fluidproject.org/display/fluid/Browser+Support+Chart</A>
+</I>&gt;<i> 
+</I>&gt;<i> Below is the list of changes posted on the YUI blog.
+</I>&gt;<i> <A HREF="http://yuiblog.com/blog/2009/10/16/gbs-update-2009q4/">http://yuiblog.com/blog/2009/10/16/gbs-update-2009q4/</A>
+</I>&gt;<i> 
+</I>&gt;<i> With this update, Mac OS 10.4 Tiger drops from the A-Grade testing matrix
+</I>&gt;<i> (replaced with Mac OS 10.6 Snow Leopard) and the testing surface is reduced
+</I>&gt;<i> to 12 browsers on 4 OS platforms (down from 14 browsers on 4 platforms).
+</I>&gt;<i> Specific changes include:
+</I>&gt;<i> 
+</I>&gt;<i> Initiated A-Grade support for Firefox 3.5.&#8224; on Mac OS 10.6.&#8224;
+</I>&gt;<i> Initiated A-Grade support for Opera 10.0.&#8224; on Windows XP
+</I>&gt;<i> Discontinued A-Grade support for Firefox 3.0.&#8224; on Mac OS 10.5.&#8224;
+</I>&gt;<i> Discontinued A-Grade support for Firefox 3.5.&#8224; on Mac OS 10.5.&#8224;
+</I>&gt;<i> Discontinued A-Grade support for Safari 3.2.&#8224; on Mac OS 10.4.&#8224;
+</I>&gt;<i> Discontinued A-Grade support for Opera 9.6.&#8224; on Windows XP
+</I>&gt;<i> 
+</I>&gt;<i> Thanks
+</I>&gt;<i> Justin
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>&gt;<i> 
+</I>&gt;<i> ---
+</I>&gt;<i> Colin Clark
+</I>&gt;<i> Technical Lead, Fluid Project
+</I>&gt;<i> <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+</I>&gt;<i> 
+</I>&gt;<i> 
+</I>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20091224/b5f4d7ab/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20091224/b5f4d7ab/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="006010.html">[Decapod] Christmas updates
+</A></li>
+	
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6009">[ date ]</a>
+              <a href="thread.html#6009">[ thread ]</a>
+              <a href="subject.html#6009">[ subject ]</a>
+              <a href="author.html#6009">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

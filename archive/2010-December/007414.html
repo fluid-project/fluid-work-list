@@ -1,0 +1,122 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> SVN revprop failure
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20SVN%20revprop%20failure&In-Reply-To=%3C4CFD7A41.60701%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="007413.html">
+   <LINK REL="Next"  HREF="007427.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>SVN revprop failure</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20SVN%20revprop%20failure&In-Reply-To=%3C4CFD7A41.60701%40colorado.edu%3E"
+       TITLE="SVN revprop failure">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Tue Dec  7 00:05:21 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="007413.html">SVN revprop failure
+</A></li>
+        <LI>Next message: <A HREF="007427.html">Commenting &quot;unsupported&quot; functions/options/etc.
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7414">[ date ]</a>
+              <a href="thread.html#7414">[ thread ]</a>
+              <a href="subject.html#7414">[ subject ]</a>
+              <a href="author.html#7414">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Thanks Jamon,
+Yes, I think that would be useful functionality. I think we have been 
+assuming for a while that we could indeed issue revprop, since I 
+remember a conversation with Colin in which he was explaining to the 
+team that it was a better solution than recomitting or deleting things. 
+In this case I missed a relevant JIRA number off a commit message which 
+I think is a common kind of problem.
+Does the hook need to do anything special? I assume it just needs to 
+make the same kinds of checks that the commit hook already does, i.e. 
+that the revised message still begins with a JIRA number or NOJIRA. Let 
+me know if I can be any help. I look forward to the big migration of 
+infrastructure :)
+Cheers,
+Antranig.
+
+On 06/12/2010 15:43, Jamon Camisso wrote:
+&gt;<i> On 12/6/2010 5:29 PM, Antranig Basman wrote:
+</I>&gt;&gt;<i> A failure which might be an area related to the one I just posted about
+</I>&gt;&gt;<i> is this failure I just got when trying to revise some revision
+</I>&gt;&gt;<i> properties in the repository -
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> &quot; svn: DAV request failed; it's possible that the repository's
+</I>&gt;&gt;<i> pre-revprop-change hook either failed or is non-existent
+</I>&gt;&gt;<i> svn: Error setting property log:
+</I>&gt;&gt;<i> Repository has not been enabled to accept revision propchanges;
+</I>&gt;&gt;<i> ask the administrator to create a pre-revprop-change hook
+</I>&gt;&gt;<i> svn: DAV request failed; it's possible that the repository's
+</I>&gt;&gt;<i> pre-revprop-change hook either failed or is non-existent
+</I>&gt;&gt;<i> svn: Error setting property log:
+</I>&gt;&gt;<i> Repository has not been enabled to accept revision propchanges;
+</I>&gt;&gt;<i> ask the administrator to create a pre-revprop-change hook&quot;
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> The command I issued was
+</I>&gt;&gt;<i>
+</I>&gt;&gt;<i> propset --revprop -r 10335--force &quot;svn:log&quot; &quot;message&quot;
+</I>&gt;<i>
+</I>&gt;<i> Hi Antranig,
+</I>&gt;<i>
+</I>&gt;<i> That error is by design. SVN requires that a pre-revprop-change hook
+</I>&gt;<i> exist in order to allow changes to past revisions, since those
+</I>&gt;<i> properties of a commit are not versioned within SVN.
+</I>&gt;<i>
+</I>&gt;<i> If you would like me to setup a script, I'm happy to work with you on
+</I>&gt;<i> one, but until such a script exists the command above will always fail.
+</I>&gt;<i>
+</I>&gt;<i> On a related note (to your previous email), I have encountered the same
+</I>&gt;<i> problem with long delays. Specifically, I discovered the slowdown when
+</I>&gt;<i> testing the post-commit script last week. I wonder if that had something
+</I>&gt;<i> to do with the post-commit emails not being sent as well.
+</I>&gt;<i>
+</I>&gt;<i> In any case, Colin, Jess and myself are working on getting ready to
+</I>&gt;<i> migrate mail and SVN onto the main virtual machine for Fluid's
+</I>&gt;<i> infrastructure. I am hoping that moving both mail and SVN there resolves
+</I>&gt;<i> the issue.
+</I>&gt;<i>
+</I>&gt;<i> Cheers, Jamon
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="007413.html">SVN revprop failure
+</A></li>
+	<LI>Next message: <A HREF="007427.html">Commenting &quot;unsupported&quot; functions/options/etc.
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#7414">[ date ]</a>
+              <a href="thread.html#7414">[ thread ]</a>
+              <a href="subject.html#7414">[ subject ]</a>
+              <a href="author.html#7414">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

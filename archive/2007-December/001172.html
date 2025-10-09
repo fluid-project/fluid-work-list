@@ -1,0 +1,147 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> [Fluid-108] Thumbnail scrolling - possible solutions?
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BFluid-108%5D%20Thumbnail%20scrolling%20-%20possible%20solutions%3F&In-Reply-To=%3C0220C033-6023-4539-9E18-23F82E50257A%40media.berkeley.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="001170.html">
+   <LINK REL="Next"  HREF="001173.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>[Fluid-108] Thumbnail scrolling - possible solutions?</H1>
+    <B>Eli Cochran</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BFluid-108%5D%20Thumbnail%20scrolling%20-%20possible%20solutions%3F&In-Reply-To=%3C0220C033-6023-4539-9E18-23F82E50257A%40media.berkeley.edu%3E"
+       TITLE="[Fluid-108] Thumbnail scrolling - possible solutions?">eli at media.berkeley.edu
+       </A><BR>
+    <I>Wed Dec 19 17:36:57 UTC 2007</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="001170.html">[Fluid-108] Thumbnail scrolling - possible solutions?
+</A></li>
+        <LI>Next message: <A HREF="001173.html">[Fluid-108] Thumbnail scrolling - possible solutions?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#1172">[ date ]</a>
+              <a href="thread.html#1172">[ thread ]</a>
+              <a href="subject.html#1172">[ subject ]</a>
+              <a href="author.html#1172">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>I was about to toss out some CSS and JS hacks but after looking at  
+what's going on here...
+
+As far as I can tell, there are no thumbnails -- these are full sized  
+images being resized on the browser. That's not cool on a number of  
+levels... mostly download performance, but I bet there's some drag  
+performance and other performance issues on the browser-side because  
+the browser is having to deal with the extra data.
+
+So... my statement is... this is an Image Gallery bug... we need to  
+generate (probably alongside Resources) real thumbnails. The  
+trickiness is that those thumbs need to be part of the data that is  
+carried around with the image in Resources... but that's not your  
+problem.
+
+- Eli
+
+On Dec 19, 2007, at 7:50 AM, Jonathan Hung wrote:
+
+&gt;<i> Hi everyone.
+</I>&gt;<i>
+</I>&gt;<i> I have been investigating the bug documented in Fluid-108 (<A HREF="http://">http://</A> 
+</I>&gt;<i> issues.fluidproject.org/browse/FLUID-108). To see this problem more  
+</I>&gt;<i> clearly, modify the Lightbox.css so that overflow is scroll (not  
+</I>&gt;<i> hidden ) in .image-inner-container
+</I>&gt;<i>
+</I>&gt;<i> .image-inner-container{
+</I>&gt;<i>   height: 100px;
+</I>&gt;<i>   width: 140px;
+</I>&gt;<i>   background-color: #eee;
+</I>&gt;<i>   overflow: scroll; /* &lt;-- changed from &quot;hidden&quot; */
+</I>&gt;<i>   margin: 0 auto 3px auto;
+</I>&gt;<i> }
+</I>&gt;<i>
+</I>&gt;<i> If you've made the above change, load Lightbox.html demo page, and  
+</I>&gt;<i> then navigate with the keyboard. You will see that the scrollbars  
+</I>&gt;<i> on the thumbnail image would shift as focus moves around (like on  
+</I>&gt;<i> &quot;Blackberry&quot;, &quot;Cherry&quot;, or &quot;Fig&quot;).
+</I>&gt;<i>
+</I>&gt;<i> It would appear that this problem occurs when the thumbnails  
+</I>&gt;<i> supplied to the Lightbox are not the proper size (or proportion?).  
+</I>&gt;<i> For thumbnail images that are either really wide or really tall,  
+</I>&gt;<i> navigating with the keyboard in Firefox would cause the thumbnail  
+</I>&gt;<i> image to scroll within its div when the outer parent div gains focus.
+</I>&gt;<i>
+</I>&gt;<i> There are a couple ways we can fix this.
+</I>&gt;<i>
+</I>&gt;<i> 1. Use Javascript to force the browser not to shift the thumbnail  
+</I>&gt;<i> when focused.
+</I>&gt;<i> 2. Use Javascript to resize the thumbnails to fit the div properly  
+</I>&gt;<i> (140x100px)
+</I>&gt;<i> 3. See if there is a CSS solution
+</I>&gt;<i> 4. Have the server generate thumbnails that fit into 140x100px (by  
+</I>&gt;<i> either cropping or proportionally scaling the longest side ?)
+</I>&gt;<i> 5. other?
+</I>&gt;<i>
+</I>&gt;<i> The Javascript solutions are not desirable as this would severely  
+</I>&gt;<i> degrade performance especially on a large image gallery. Personally  
+</I>&gt;<i> I would prefer solution #4 as it would reduce the memory  
+</I>&gt;<i> requirements on the client by having smaller thumbnail images  
+</I>&gt;<i> (perhaps it would solve some of the &quot;slow dragging&quot; bugs too?).
+</I>&gt;<i>
+</I>&gt;<i> Anyone else would like to comment on how best to fix this bug?
+</I>&gt;<i>
+</I>&gt;<i> - Jonathan.
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> -- 
+</I>&gt;<i> Jonathan Hung / <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">jonathan.hung at utoronto.ca</A>
+</I>&gt;<i> University of Toronto - ATRC
+</I>&gt;<i> Tel: (416) 946-3002
+</I>&gt;<i> _______________________________________________
+</I>&gt;<i> fluid-work mailing list
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+. . . . . . . . . . .  .  .   .    .      .         .              .     
+                  .
+
+Eli Cochran
+user interaction developer
+ETS, UC Berkeley
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20071219/933c8290/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20071219/933c8290/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="001170.html">[Fluid-108] Thumbnail scrolling - possible solutions?
+</A></li>
+	<LI>Next message: <A HREF="001173.html">[Fluid-108] Thumbnail scrolling - possible solutions?
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#1172">[ date ]</a>
+              <a href="thread.html#1172">[ thread ]</a>
+              <a href="subject.html#1172">[ subject ]</a>
+              <a href="author.html#1172">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

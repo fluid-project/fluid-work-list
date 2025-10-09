@@ -1,0 +1,161 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> [Decapod] Capture demo, JIRA gardening, next steps
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BDecapod%5D%20Capture%20demo%2C%20JIRA%20gardening%2C%20next%20steps&In-Reply-To=%3Cd52268ae1001110848w6b17faf3q902d0ba925b8c23f%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="006077.html">
+   <LINK REL="Next"  HREF="006100.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>[Decapod] Capture demo, JIRA gardening, next steps</H1>
+    <B>Boyan Sheytanov</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20%5BDecapod%5D%20Capture%20demo%2C%20JIRA%20gardening%2C%20next%20steps&In-Reply-To=%3Cd52268ae1001110848w6b17faf3q902d0ba925b8c23f%40mail.gmail.com%3E"
+       TITLE="[Decapod] Capture demo, JIRA gardening, next steps">boyan.sheytanov at asteasolutions.com
+       </A><BR>
+    <I>Mon Jan 11 16:48:13 UTC 2010</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="006077.html">[Decapod] Capture demo, JIRA gardening, next steps
+</A></li>
+        <LI>Next message: <A HREF="006100.html">[Decapod] Capture demo, JIRA gardening, next steps
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6083">[ date ]</a>
+              <a href="thread.html#6083">[ thread ]</a>
+              <a href="subject.html#6083">[ subject ]</a>
+              <a href="author.html#6083">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi there!
+
+I took a look at the issues Michelle wrote about and resolved some of them
+(not commited yet). See my comments inline and replies to Jonathan and Colin
+afterwards.
+
+2010/1/8 Michelle D'Souza &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">michelle.dsouza at utoronto.ca</A>&gt;
+
+&gt;<i> Thanks for putting this together Boyan. To answer your questions - yes,
+</I>&gt;<i> JIRAs need to be filed for the move from scratchpad to incubator as well as
+</I>&gt;<i> for the build server work.
+</I>&gt;<i>
+</I>
+OK, I will file JIRAs for these two issues.
+
+
+&gt;<i>
+</I>&gt;<i> Here are a few things to think about that came out of the code tour you
+</I>&gt;<i> gave yesterday - nothing major.  I'll likely send some more along tomorrow.
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> line 89
+</I>&gt;<i> Using 'find' to get the delete button out of the DOM implies an API
+</I>&gt;<i> restriction on the selector a user gives for 'deleteButton'. The selector
+</I>&gt;<i> will need to work relative to the containing item. If this is something that
+</I>&gt;<i> we really want to do, then we should document the API clearly however, we
+</I>&gt;<i> should consider whether we want to put this constraint on users of the
+</I>&gt;<i> component. One example of how someone may change their use of the component
+</I>&gt;<i> where this implementation would not work is if they moved the delete link
+</I>&gt;<i> out of the item and instead had a single delete button. If this were a core
+</I>&gt;<i> Infusion component then I would say we must change it, however, with decapod
+</I>&gt;<i> components we have a little more space to limit flexibility in the use of
+</I>&gt;<i> the components.
+</I>&gt;<i>
+</I>
+I see your point - I should probably change that (I tried it today and it
+lead to some strange behaviour, will look at it again soon).
+
+
+&gt;<i>
+</I>&gt;<i> line 171
+</I>&gt;<i> Putting the markup for the delete button in the javascript file constrains
+</I>&gt;<i> users to this particular markup. It also negates the configurability of the
+</I>&gt;<i> selector for the delete button since it is in essence hard coded in this
+</I>&gt;<i> markup snippet. An alternative is to include the markup for the delete
+</I>&gt;<i> button hidden in the template and use show and hide as required. This will
+</I>&gt;<i> also get rid of the need to recreate the delete button every time an item
+</I>&gt;<i> gets focus.
+</I>&gt;<i>
+</I>
+Already did this, a much better solution.
+
+
+&gt;<i>
+</I>&gt;<i> line 243
+</I>&gt;<i> The URL on this line should be parameterized so that it's easy to
+</I>&gt;<i> configure.
+</I>&gt;<i>
+</I>
+It's not the only place we have an URL or path to a file. I'm considering
+extracting these to a JSON config file but haven't worked on its structure
+yet. We might want to store project settings there as well (book title,
+stage of processing, model, etc...) but I need some time to think about it.
+We might also discuss it at some of our next meetings.
+
+
+&gt;<i>
+</I>&gt;<i> line 308
+</I>&gt;<i> I'm curious about the 'flc-imageReorderer' selectors inside capture. It
+</I>&gt;<i> feels to me that these are part of the capture component not the image
+</I>&gt;<i> reorderer. The image reorderer should define its own selectors in its
+</I>&gt;<i> component code. Perhaps I'm misunderstanding this.
+</I>&gt;<i>
+</I>
+Well, these are actually wrongly named capture selectors. I renamed them.
+
+
+&gt;<i>
+</I>&gt;<i> I hope this is helpful and I'd like to hear your thoughts.
+</I>&gt;<i>
+</I>&gt;<i> Michelle
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i>
+</I>Jon, the answer to your question is that the instance running on my machine
+is a live build - any changes I make to the code while developing (including
+some that break it) are instantly reflected. Also, some downtime might be
+expected. Thanks for the JIRA gardening, it's easier to stay on track when
+things are not bogged with old issues.
+
+Colin, here's a list of Python packages I needed to install on my Debian
+machine before I could run the server: cherrypy3, numpy, matplotlib. I'm
+running python 2.5.2. You need to start the server in the directory where
+the dserver.py file is (paths are configured relative to that folder). When
+you deploy the application, you might want to set the serverOn option to
+true. Can't think of anything else that is needed.
+
+Greetings, Boyan
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20100111/bbd09ce9/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20100111/bbd09ce9/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="006077.html">[Decapod] Capture demo, JIRA gardening, next steps
+</A></li>
+	<LI>Next message: <A HREF="006100.html">[Decapod] Capture demo, JIRA gardening, next steps
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#6083">[ date ]</a>
+              <a href="thread.html#6083">[ thread ]</a>
+              <a href="subject.html#6083">[ subject ]</a>
+              <a href="author.html#6083">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

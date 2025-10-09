@@ -1,0 +1,107 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> UI Options and !important
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20UI%20Options%20and%20%21important&In-Reply-To=%3C4338CBA9-0C7E-4C05-B24D-04A6D528B1D1%40ocad.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="008037.html">
+   <LINK REL="Next"  HREF="008039.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>UI Options and !important</H1>
+    <B>Clark, Colin</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20UI%20Options%20and%20%21important&In-Reply-To=%3C4338CBA9-0C7E-4C05-B24D-04A6D528B1D1%40ocad.ca%3E"
+       TITLE="UI Options and !important">cclark at ocad.ca
+       </A><BR>
+    <I>Mon Jul  4 22:48:48 UTC 2011</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="008037.html">UI Options and !important
+</A></li>
+        <LI>Next message: <A HREF="008039.html">UI Options and !important
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8038">[ date ]</a>
+              <a href="thread.html#8038">[ thread ]</a>
+              <a href="subject.html#8038">[ subject ]</a>
+              <a href="author.html#8038">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>A quick update on this work...
+
+On 2011-07-04, at 5:17 PM, Colin Clark wrote:
+&gt;<i> 
+</I>&gt;<i> Here are our next steps:
+</I>&gt;<i> 
+</I>&gt;<i> 1. Determine the list of declarations that require !important to be added to them. 
+</I>
+I've gone through each of the FSS stylesheets on an !important hunt. Here's what I found:
+
+fss-text.css adds !important to the following properties:
+	font-size
+	line-height
+	font-family
+	color
+	background-color
+	background-image
+
+the theme files add !important to these properties:
+	td border
+	background-color
+	background
+	color
+	
+However, not every reference to these properties was made !important. Are we safe to add !important to any occurrence of these properties, or do we need to scope them only to certain selectors? If so, it'll involve a bit more work in our code, but not a lot.
+
+Heidi and Justin, we need you to look into this ASAP and make a recommendation.
+
+&gt;<i> 2. Implement the code to read, parse, prioritize and serialize the stylesheet inside a browser (so we have access to good developer tools like Firebug).  We'll parameterize the strategy we use to read and write CSS so that it will be easy to port this code to our Ant-driven JavaScript build system. 
+</I>&gt;<i> 4. Write unit tests for the code that can be run in the browser.
+</I>
+I've pushed a rough working sketch into Michelle's fork. Unfortunately any code that runs as part of our build system (using Rhino) can't use jQuery or the framework (due to the lack of a DOM), so this is pretty old-fashioned looking code, but it's working and should provide a decent base for refinement.
+
+<A HREF="https://github.com/michelled/infusion/commit/465bf9a163ab60d4aefc2ae38f8d6877c7a49e7c">https://github.com/michelled/infusion/commit/465bf9a163ab60d4aefc2ae38f8d6877c7a49e7c</A>
+
+Colin
+
+---
+Colin Clark
+Lead Software Architect,
+Inclusive Design Research Centre, OCAD University
+<A HREF="http://inclusivedesign.ca">http://inclusivedesign.ca</A>
+
+</PRE>
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="008037.html">UI Options and !important
+</A></li>
+	<LI>Next message: <A HREF="008039.html">UI Options and !important
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#8038">[ date ]</a>
+              <a href="thread.html#8038">[ thread ]</a>
+              <a href="subject.html#8038">[ subject ]</a>
+              <a href="author.html#8038">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

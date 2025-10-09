@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> UIO Strategy meeting recap
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20UIO%20Strategy%20meeting%20recap&In-Reply-To=%3C9BDDB9CD-7989-4FF7-A810-D4B833066914%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009104.html">
+   <LINK REL="Next"  HREF="009106.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>UIO Strategy meeting recap</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20UIO%20Strategy%20meeting%20recap&In-Reply-To=%3C9BDDB9CD-7989-4FF7-A810-D4B833066914%40gmail.com%3E"
+       TITLE="UIO Strategy meeting recap">obara.justin at gmail.com
+       </A><BR>
+    <I>Tue Jun 11 14:18:26 EDT 2013</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009104.html">Proposal for Model Transformations - rename use of &quot;expander&quot; to	&quot;transform&quot;
+</A></li>
+        <LI>Next message: <A HREF="009106.html">UIO Strategy meeting recap
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9105">[ date ]</a>
+              <a href="thread.html#9105">[ thread ]</a>
+              <a href="subject.html#9105">[ subject ]</a>
+              <a href="author.html#9105">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Today several of the UI Options developers met to talk about the UIO API and how to best implement it. A new focus for UIO will be configuration through a schema. You can see more info about the schema and new API as they shape up on the wiki.
+
+<A HREF="http://wiki.fluidproject.org/display/fluid/Schema+for+UIO+preferences">http://wiki.fluidproject.org/display/fluid/Schema+for+UIO+preferences</A>
+<A HREF="http://wiki.fluidproject.org/display/fluid/Proposal+-+New+UIO+API">http://wiki.fluidproject.org/display/fluid/Proposal+-+New+UIO+API</A>
+
+I'll try to summarize the gist of the conversation. For those present please feel free to correct any mistakes or add anything that was omitted, and everyone please feel free to bring up any other questions or comments. 
+
+First of all, any implementation of UI Options and/or UI Enhancer should expect a schema to be provided. The schema will likely be a subset of or derived from the one held by the GPII server. It will describe the settings themselves (e.g. default value, max, min, etc.). These will also be handled through grades. Meaning that a UIO implementation would be made up of grades for the schema, settingsPanel, and enactors. Every setting should have it's own grade, and we'll package up a &quot;one-stop&quot; grade for easy implementation.
+
+When an enactor or settings panel attempts to look up its model value, if there isn't one present, it will use the default value from the schema. This will be facilitated through the strategy configuration of fluid.get in the &quot;model relay&quot;. The &quot;model relay&quot; will be used to keep all of the models for the settings panels, enactors, and store in sync. The settings panel config for things like max/min will also be sourced from the schema but will be configured directly. The settings panels themselves will still have default values for these in their options, but when configured in UIO it will be directed to pull the values from the schema through IoC configuration.
+
+Immediate Work
+
+move min/max out of the settings panels' models, into standard options
+write a starter schema ( for the settings in our starter grades )
+update the &quot;model relay&quot; to be &quot;schema aware&quot;. To source defaults from the schema.
+source the values for max, min, and etc. from the schema when panels are configured in UIO
+
+Future Work 
+
+provide a &quot;schema&quot; for component level configuration of the settings panels
+strings, template locations, etc.
+improve the model relay to handle transforming values to different formats
+
+Thanks
+Justin
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20130611/5c28eed7/attachment.html">http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20130611/5c28eed7/attachment.html</A>&gt;
+</PRE>
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009104.html">Proposal for Model Transformations - rename use of &quot;expander&quot; to	&quot;transform&quot;
+</A></li>
+	<LI>Next message: <A HREF="009106.html">UIO Strategy meeting recap
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9105">[ date ]</a>
+              <a href="thread.html#9105">[ thread ]</a>
+              <a href="subject.html#9105">[ subject ]</a>
+              <a href="author.html#9105">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

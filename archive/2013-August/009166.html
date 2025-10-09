@@ -1,0 +1,255 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Combining complex panels in the preferences framework
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Combining%20complex%20panels%20in%20the%20preferences%20framework&In-Reply-To=%3CB90932D1-B308-4060-B310-8D186D3AA157%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009165.html">
+   <LINK REL="Next"  HREF="009167.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Combining complex panels in the preferences framework</H1>
+    <B>Justin Obara</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Combining%20complex%20panels%20in%20the%20preferences%20framework&In-Reply-To=%3CB90932D1-B308-4060-B310-8D186D3AA157%40gmail.com%3E"
+       TITLE="Combining complex panels in the preferences framework">obara.justin at gmail.com
+       </A><BR>
+    <I>Wed Aug 28 16:35:09 EDT 2013</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009165.html">Kettle and the Last Thread-Local
+</A></li>
+        <LI>Next message: <A HREF="009167.html">community meeting - IoC and Preference Framework Documentation Sprint
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9166">[ date ]</a>
+              <a href="thread.html#9166">[ thread ]</a>
+              <a href="subject.html#9166">[ subject ]</a>
+              <a href="author.html#9166">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>I was talking to Alexander about ways to modularize a panel that contained multiple adjusters/preferences. We don't have a lot of examples currently of this case with the exception of linksControls which combines links and inputsLarger preferences. Today I tried to tackle this and see how we could break it apart, for modularity, and bring them back together to be used in a single panel.
+
+    /*
+        original
+     */
+
+    fluid.defaults(&quot;fluid.uiOptions.panels.linksControls&quot;, {
+        gradeNames: [&quot;fluid.uiOptions.panels&quot;, &quot;autoInit&quot;],
+        preferenceMap: {
+            &quot;fluid.uiOptions.emphasizeLinks&quot;: {
+                &quot;model.links&quot;: &quot;default&quot;
+            },
+            &quot;fluid.uiOptions.inputsLarger&quot;: {
+                &quot;model.inputsLarger&quot;: &quot;default&quot;
+            }
+        },
+        selectors: {
+            links: &quot;.flc-uiOptions-links&quot;,
+            inputsLarger: &quot;.flc-uiOptions-inputs-larger&quot;,
+            label: &quot;.flc-uiOptions-links-label&quot;,
+            linksChoiceLabel: &quot;.flc-uiOptions-links-choice-label&quot;,
+            inputsChoiceLabel: &quot;.flc-uiOptions-links-inputs-choice-label&quot;
+        },
+        protoTree: {
+            label: {messagekey: &quot;linksLabel&quot;},
+            linksChoiceLabel: {messagekey: &quot;linksChoiceLabel&quot;},
+            inputsChoiceLabel: {messagekey: &quot;inputsChoiceLabel&quot;},
+            links: &quot;${links}&quot;,
+            inputsLarger: &quot;${inputsLarger}&quot;
+        }
+    });
+
+
+The two options I could think of would be to 1) have each preference as a separate panel and use grade merging to combine them and 2) use a set of subcomponents. I'll give examples of these below. Any thoughts on which of these options seems more appropriate and if there is a better alternative?
+
+     /*
+        Grade merging
+     */
+
+
+    fluid.defaults(&quot;fluid.uiOptions.panels.links&quot;, {
+        gradeNames: [&quot;fluid.uiOptions.panels&quot;, &quot;autoInit&quot;],
+        preferenceMap: {
+            &quot;fluid.uiOptions.emphasizeLinks&quot;: {
+                &quot;model.value&quot;: &quot;default&quot;
+            }
+        },
+        selectors: {
+            links: &quot;.flc-uiOptions-links&quot;,
+            linksChoiceLabel: &quot;.flc-uiOptions-links-choice-label&quot;
+        },
+        protoTree: {
+            linksChoiceLabel: {messagekey: &quot;linksChoiceLabel&quot;},
+            links: &quot;${links}&quot;
+        }
+    });
+
+    fluid.defaults(&quot;fluid.uiOptions.panels.inputsLarger&quot;, {
+        gradeNames: [&quot;fluid.uiOptions.panels&quot;, &quot;autoInit&quot;],
+        preferenceMap: {
+            &quot;fluid.uiOptions.inputsLarger&quot;: {
+                &quot;model.value&quot;: &quot;default&quot;
+            }
+        },
+        selectors: {
+            inputsLarger: &quot;.flc-uiOptions-inputs-larger&quot;,
+            inputsChoiceLabel: &quot;.flc-uiOptions-links-inputs-choice-label&quot;
+        },
+        protoTree: {
+            inputsChoiceLabel: {messagekey: &quot;inputsChoiceLabel&quot;},
+            inputsLarger: &quot;${inputsLarger}&quot;
+        }
+    });
+
+    fluid.defaults(&quot;fluid.uiOptions.panels.linksControls&quot;, {
+        gradeNames: [&quot;fluid.uiOptions.panels&quot;, &quot;fluid.uiOptions.panels.links&quot;, &quot;fluid.uiOptions.panels.inputsLarger&quot;, &quot;autoInit&quot;],
+        selectors: {
+            label: &quot;.flc-uiOptions-links-label&quot;
+        },
+        protoTree: {
+            label: {messagekey: &quot;linksLabel&quot;},
+            linksChoiceLabel: {messagekey: &quot;linksChoiceLabel&quot;},
+            inputsChoiceLabel: {messagekey: &quot;inputsChoiceLabel&quot;},
+            links: &quot;${links}&quot;,
+            inputsLarger: &quot;${inputsLarger}&quot;
+        }
+    });
+
+
+With the grade merging we run into issues around the model values. Each individual grade would have to have a unique model or else all of the preferences will share the same one. Which, in most cases, would be undesirable. There are two places where this would be an issue:  preferenceMap and protoTree. We seem to always have to override the protoTree when merging grades, so this is less of an issue in terms of the model. However, the preferenceMaps do merge. We could override them in the new grade, &quot;fluid.uiOptions.panels.linksControls&quot; in this case. Another issue, as mentioned, the protoTree seems to always need to be set in the new grade, which is a bit of a hassle to have to manually combine them all.
+
+     /*
+        Subcomponents option
+      */
+
+    fluid.defaults(&quot;fluid.checkbox&quot;, {
+        gradeNames: [&quot;fluid.rendererComponent&quot;, &quot;autoInit&quot;],
+        strings: {},
+        selectors: {
+            input: &quot;.flc-checkbox-input&quot;,
+            label: &quot;.flc-checkbox-label&quot;
+        },
+        protoTree: {
+            input: &quot;${value}&quot;,
+            label: {messagekey: &quot;label&quot;}
+        }
+    });
+
+    fluid.defaults(&quot;fluid.uiOptions.panels.linksControls&quot;, {
+        gradeNames: [&quot;fluid.uiOptions.panels&quot;, &quot;autoInit&quot;],
+        preferenceMap: {
+            &quot;fluid.uiOptions.emphasizeLinks&quot;: {
+                &quot;model.links&quot;: &quot;default&quot;
+            },
+            &quot;fluid.uiOptions.inputsLarger&quot;: {
+                &quot;model.inputsLarger&quot;: &quot;default&quot;
+            }
+        },
+        selectors: {
+            links: &quot;.flc-uiOptions-links&quot;,
+            inputsLarger: &quot;.flc-uiOptions-inputs-larger&quot;,
+            label: &quot;.flc-uiOptions-links-label&quot;,
+            linksChoiceLabel: &quot;.flc-uiOptions-links-choice-label&quot;,
+            inputsChoiceLabel: &quot;.flc-uiOptions-links-inputs-choice-label&quot;
+        },
+        selectorsToIgnore: [&quot;links&quot;, &quot;inputsLarger&quot;, &quot;linksChoiceLabel&quot;, &quot;inputsChoiceLabel&quot;],
+        components: {
+            links: {
+                type: &quot;fluid.checkbox&quot;,
+                createOnEvent: &quot;afterRender&quot;,
+                container: &quot;{that}.container&quot;,
+                options: {
+                    gradesNames: [&quot;fluid.uiOptions.modelRelay&quot;],
+                    selectors: {
+                        input: &quot;{linksControls}.options.selectors.links&quot;,
+                        label: &quot;{linksControls}.options.selectors.linksChoiceLabel&quot;
+                    },
+                    protoTree: {
+                        input: &quot;${value}&quot;,
+                        label: {messagekey: &quot;linksChoiceLabel&quot;}
+                    },
+                    mergePolicy: {
+                        sourceApplier: &quot;nomerge&quot;
+                    },
+                    sourceApplier: &quot;{linksControls}.applier&quot;,
+                    parentBundle: &quot;{linksControls}.options.parentBundle&quot;,
+                    rules: {
+                        &quot;links&quot;: &quot;value&quot;
+                    },
+                    listeners: {
+                        &quot;{linksControls}.events.afterRender&quot;: &quot;{that}.refreshView&quot;
+                    },
+                    renderOnInit: true
+                }
+            },
+            inputsLarger: {
+                type: &quot;fluid.checkbox&quot;,
+                container: &quot;{that}.container&quot;,
+                createOnEvent: &quot;afterRender&quot;,
+                options: {
+                    gradesNames: [&quot;fluid.uiOptions.modelRelay&quot;],
+                    selectors: {
+                        input: &quot;{linksControls}.options.selectors.inputsLarger&quot;,
+                        label: &quot;{linksControls}.options.selectors.inputsChoiceLabel&quot;
+                    },
+                    protoTree: {
+                        input: &quot;${value}&quot;,
+                        label: {messagekey: &quot;inputsChoiceLabel&quot;}
+                    },
+                    mergePolicy: {
+                        sourceApplier: &quot;nomerge&quot;
+                    },
+                    sourceApplier: &quot;{linksControls}.applier&quot;,
+                    parentBundle: &quot;{linksControls}.options.parentBundle&quot;,
+                    rules: {
+                        &quot;inputsLarger&quot;: &quot;value&quot;
+                    },
+                    listeners: {
+                        &quot;{linksControls}.events.afterRender&quot;: &quot;{that}.refreshView&quot;
+                    }
+                }
+            }
+        },
+        protoTree: {
+            label: {messagekey: &quot;linksLabel&quot;}
+        }
+    });
+
+
+When using subcomponents, it really seems like a lot of work to get the configuration right. Most of this stems from the need to set up a modelRelay between the subComponents and parent. NOTE: I didn't actually get this one working properly. 
+
+Thanks
+Justin
+
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009165.html">Kettle and the Last Thread-Local
+</A></li>
+	<LI>Next message: <A HREF="009167.html">community meeting - IoC and Preference Framework Documentation Sprint
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9166">[ date ]</a>
+              <a href="thread.html#9166">[ thread ]</a>
+              <a href="subject.html#9166">[ subject ]</a>
+              <a href="author.html#9166">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

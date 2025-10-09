@@ -1,0 +1,170 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Picking Time
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Picking%20Time&In-Reply-To=%3C2F81DD3C-04D4-4DE4-BA25-2B0257CF46CD%40utoronto.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="003071.html">
+   <LINK REL="Next"  HREF="003075.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Picking Time</H1>
+    <B>Erin Yu</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Picking%20Time&In-Reply-To=%3C2F81DD3C-04D4-4DE4-BA25-2B0257CF46CD%40utoronto.ca%3E"
+       TITLE="Picking Time">erin.yu at utoronto.ca
+       </A><BR>
+    <I>Tue Nov 11 23:10:08 UTC 2008</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="003071.html">Picking Time
+</A></li>
+        <LI>Next message: <A HREF="003075.html">Picking Time
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3072">[ date ]</a>
+              <a href="thread.html#3072">[ thread ]</a>
+              <a href="subject.html#3072">[ subject ]</a>
+              <a href="author.html#3072">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi,
+
+Here's a portion of the date and time picker storyboard Allison and I  
+have worked on.
+
+<A HREF="http://wiki.fluidproject.org/display/fluid/Date+Picker+Storyboard+-+Selecting+Opening+Date+and+Time">http://wiki.fluidproject.org/display/fluid/Date+Picker+Storyboard+-+Selecting+Opening+Date+and+Time</A>
+
+Our time picker design is a bit different - once the time field is  
+clicked, all possible options are displayed at once and the user  
+clicks on the hour, minutes, and am/pm to select the time they want.  
+It does require more clicks than the jQuery timepickr (two additional  
+clicks at most), but does not restrict the movement of the mouse as  
+they do as Colin pointed out.
+
+Would be interesting to see what people think. :)
+Erin
+
+
+
+On 11-Nov-08, at 5:42 PM, Colin Clark wrote:
+
+&gt;<i> Hi all,
+</I>&gt;<i>
+</I>&gt;<i> On 11-Nov-08, at 1:14 PM, Eli Cochran wrote:
+</I>&gt;&gt;<i> To the point about accessibility. While the current implementation  
+</I>&gt;&gt;<i> is not accessible, with addition of some arrow key handlers this  
+</I>&gt;&gt;<i> would be very accessible.
+</I>&gt;<i>
+</I>&gt;<i> I guess the real answer to this question depends on how you define  
+</I>&gt;<i> &quot;accessible.&quot; Just adding arrow key handlers won't necessarily make  
+</I>&gt;<i> the user interface more accessible in itself. It's a pretty dynamic  
+</I>&gt;<i> interface, so we'd also need to think about ways to cue users into  
+</I>&gt;<i> the changing spatial structure of the widget.
+</I>&gt;<i>
+</I>&gt;<i> In the current implementation, you can edit the time with the  
+</I>&gt;<i> keyboard by simply entering it into the form field. This basic  
+</I>&gt;<i> interaction might suffice for some keyboard-only users, but it might  
+</I>&gt;<i> be sub-optimal. I guess we'd have to do some testing to know for sure.
+</I>&gt;<i>
+</I>&gt;<i> That said, I think there's a larger problem with this particular  
+</I>&gt;<i> time picker. In my hands, it feels jerky and hard to control. I  
+</I>&gt;<i> think it requires far too much fine motor control for any user,  
+</I>&gt;<i> regardless of ability. It doesn't take Fitt's Law into account, and  
+</I>&gt;<i> the interaction suffers as a result.
+</I>&gt;<i>
+</I>&gt;<i> Put simply, bigger things are easier to it. Closer things are also  
+</I>&gt;<i> easier to hit. In this example, the targets are too small, and  
+</I>&gt;<i> there's not enough &quot;squishiness&quot; or forgiveness between cells in the  
+</I>&gt;<i> time picker. Worse yet, you can't move the mouse diagonally to  
+</I>&gt;<i> acquire targets that are farther away. This makes it much more  
+</I>&gt;<i> likely that you'll accidently hit the wrong thing and the whole UI  
+</I>&gt;<i> will shift over unintentionally.
+</I>&gt;<i>
+</I>&gt;<i> Let me try to illustrate with a little picture:
+</I>&gt;<i>
+</I>&gt;<i> &lt;TimePickerGesture-Fast.png&gt;
+</I>&gt;<i>
+</I>&gt;<i> The fastest route from my currently selected hour, 02, to the 45- 
+</I>&gt;<i> minute target is via a diagonal line. If you try this in the real  
+</I>&gt;<i> picker, you'll find that it's really easy to accidentally select 03  
+</I>&gt;<i> and have the whole thing shift over on you. Instead, you have to  
+</I>&gt;<i> carefully move down and then over to the right:
+</I>&gt;<i>
+</I>&gt;<i> &lt;TimePickerGestures-Slow.png&gt;
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> The other issue that comes to mind is that it feels a bit like  
+</I>&gt;<i> internationalization was bolted on at the end. The field itself will  
+</I>&gt;<i> display your selection in 24-hr format, but still requires you to  
+</I>&gt;<i> interact with controls that use am/pm and are 12-hour based. I  
+</I>&gt;<i> suspect that this particular control wouldn't scale nicely for  
+</I>&gt;<i> picking 24-hour times natively.
+</I>&gt;<i>
+</I>&gt;&gt;<i> On Nov 11, 2008, at 10:01 AM, Allison Bloodworth wrote:
+</I>&gt;&gt;&gt;<i> This time picker could definitely serve as inspiration for any  
+</I>&gt;&gt;&gt;<i> redesigns. I found a place to play with it: <A HREF="http://haineault.com/media/examples/jquery-utils/demo/ui-timepickr.html">http://haineault.com/media/examples/jquery-utils/demo/ui-timepickr.html</A> 
+</I>&gt;&gt;&gt;<i>  and am wondering if folks on the list see any accessibility  
+</I>&gt;&gt;&gt;<i> issues with the design in general before we consider doing  
+</I>&gt;&gt;&gt;<i> something like this? For instance, since there there isn't a  
+</I>&gt;&gt;&gt;<i> moment that the two is selected before moving on to the 15 and  
+</I>&gt;&gt;&gt;<i> then the &quot;am&quot; (e.g. they are all selected after the user rolls  
+</I>&gt;&gt;&gt;<i> over everything) I wasn't sure if it would be difficult for a  
+</I>&gt;&gt;&gt;<i> screen reader to process. Perhaps it's supposed to work  
+</I>&gt;&gt;&gt;<i> differently with the keyboard, but neither Erin nor I could figure  
+</I>&gt;&gt;&gt;<i> out how to use it with the keyboard. I
+</I>&gt;<i>
+</I>&gt;<i> It's hard to tell, but I think your link may be out of date,  
+</I>&gt;<i> Allison. Here's the link to a working demo that was included in the  
+</I>&gt;<i> blog post Eli sent along initially:
+</I>&gt;<i>
+</I>&gt;<i> <A HREF="http://haineault.com/media/jquery/ui-timepickr/page/">http://haineault.com/media/jquery/ui-timepickr/page/</A>
+</I>&gt;<i>
+</I>&gt;<i> I think there's a lot to be said about this interaction, and it's a  
+</I>&gt;<i> novel concept. It was fascinating to play around with, but to me, it  
+</I>&gt;<i> just feels awkward in the end.
+</I>&gt;<i>
+</I>&gt;<i> Colin
+</I>&gt;<i>
+</I>&gt;<i> ---
+</I>&gt;<i> Colin Clark
+</I>&gt;<i> Technical Lead, Fluid Project
+</I>&gt;<i> Adaptive Technology Resource Centre, University of Toronto
+</I>&gt;<i> <A HREF="http://fluidproject.org">http://fluidproject.org</A>
+</I>&gt;<i>
+</I>&gt;<i> _______________________________________________________
+</I>&gt;<i> fluid-work mailing list - <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">fluid-work at fluidproject.org</A>
+</I>&gt;<i> To unsubscribe, change settings or access archives,
+</I>&gt;<i> see <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">http://fluidproject.org/mailman/listinfo/fluid-work</A>
+</I>
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="003071.html">Picking Time
+</A></li>
+	<LI>Next message: <A HREF="003075.html">Picking Time
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3072">[ date ]</a>
+              <a href="thread.html#3072">[ thread ]</a>
+              <a href="subject.html#3072">[ subject ]</a>
+              <a href="author.html#3072">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

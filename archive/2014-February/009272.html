@@ -1,0 +1,140 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Query on use of Fluid Pager
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Query%20on%20use%20of%20Fluid%20Pager&In-Reply-To=%3C52F4391C.20206%40colorado.edu%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="009271.html">
+   <LINK REL="Next"  HREF="009273.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Query on use of Fluid Pager</H1>
+    <B>Antranig Basman</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Query%20on%20use%20of%20Fluid%20Pager&In-Reply-To=%3C52F4391C.20206%40colorado.edu%3E"
+       TITLE="Query on use of Fluid Pager">antranig.basman at colorado.edu
+       </A><BR>
+    <I>Thu Feb  6 20:38:36 EST 2014</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="009271.html">Sitecues
+</A></li>
+        <LI>Next message: <A HREF="009273.html">Final kick in the nuts re. focus - keyboard-a11y plugin
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9272">[ date ]</a>
+              <a href="thread.html#9272">[ thread ]</a>
+              <a href="subject.html#9272">[ subject ]</a>
+              <a href="author.html#9272">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi there James - sorry noone was about this afternoon in the #fluid-tech IRC channel to deal with your query 
+re the Fluid Pager component which has been logged here: <A HREF="https://botbot.me/freenode/fluid-tech/">https://botbot.me/freenode/fluid-tech/</A>
+Firstly I'd like to apologise for this API change which is a needless annoyance. Thanks for supplying so 
+many details of your problems which are very helpful in coming up with workarounds and solutions.
+
+In terms of the Fluid Pager specifically, unfortunately we have been less careful in preserving details of 
+its API than with some of our other components since this component never achieved &quot;Production&quot; status. It 
+is listed as in &quot;Preview&quot; status on our API pages but I believe this is a mistake since &quot;Sneak Peek&quot; would 
+have been more appropriate given the resources we've been able to devote to it.
+
+Firstly in terms of a very quick workaround I can suggest adjusting the construction site at 
+<A HREF="https://github.com/Jasig/uPortal/blob/master/uportal-war/src/main/webapp/media/skins/common/javascript/uportal/up-layout-gallery.js#L260">https://github.com/Jasig/uPortal/blob/master/uportal-war/src/main/webapp/media/skins/common/javascript/uportal/up-layout-gallery.js#L260</A> 
+to read
+
+that.state.pager.events.onModelChange.addListener(function (newModel, oldModel) {
+     that.dragManager.initDragAndDrop(newModel, oldModel, that.state.pager);
+     });
+
+This is the most &quot;quick and dirty&quot; scheme for adjusting for the change in this listener signature.
+
+In terms of a Fluid best practice, we recommend that all new code is written using the declarative syntax 
+described in our IoC documentation. In particular, newer versions of the framework supply a facility called 
+&quot;event boiling&quot; of which you can see an example here - 
+<A HREF="http://wiki.fluidproject.org/display/docs/Use+events+declaratively">http://wiki.fluidproject.org/display/docs/Use+events+declaratively</A> - it should properly be described on this 
+page <A HREF="http://wiki.fluidproject.org/display/docs/Event+injection+and+boiling">http://wiki.fluidproject.org/display/docs/Event+injection+and+boiling</A> but sadly it has not yet been 
+updated. I'll do this tonight.
+
+Using this scheme you would replace the need to write manual event handling code and would instead supply 
+extra configuration as part of &quot;pagerOptions&quot; on line 228 - for example, at line 231 you would write the 
+following:
+
+     listeners: {
+         onModelChange: {
+             func: that.dragManager.initDragAndDrop,
+             args: [&quot;{arguments}.0&quot;, &quot;{arguments}.1&quot;, &quot;{that}&quot;]
+             }
+         }
+
+Note that this is still not quite a full &quot;best practice&quot; because of the manual reference to a function 
+handle as referred to in &quot;func&quot;. If fully modernised, all of the code in the giant closure starting at line 
+106 up.AjaxLayoutPortletListView would be moved into configuration listed in the fluid.defaults blocks at 
+lines 101 and 267, which would then enable an IoC reference to the dragManager under 
+&quot;{dragManager}.initDragAndDrop&quot; under the &quot;func&quot; entry above.
+
+Moving over to this declarative style can be left for a while, but in the immediate term you'll need some 
+other changes to successfully upgrade this code - at the least, you will need to change the type name on 
+line 259 from &quot;fluid.pager&quot; to &quot;fluid.pagedTable&quot; since this component has been refactored into separate 
+pager and table components for a better separation of responsibilities.
+
+Although we're committed to maintaining the component APIs themselves compatible in their current form, 
+there are changes to the Infusion framework itself that will break the up-layout-gallery.js usage when 
+Infusion 2.0 arrives (not expected in less than a year from now). In particular low-level component APIs 
+such as fluid.initView on line 110 and fluid initSubcomponent on line 113 will be withdrawn in favour of 
+moving all of this material into the fluid.defaults on line 101. By this time we will have very much better 
+documentation to support people in this migration, and we hope you will stay in touch in any case since we 
+are always happy to help you over the bumps.
+
+As an example of this new style (which can be used now) the drag manager and the listener binding on lines 
+113 117 could be moved into the defaults at line 269 as follows:
+     components: {
+         dragManager: {
+             type: &quot;up.LayoutDraggableManager&quot;,
+             container: &quot;{that}.container&quot;,
+             options: {
+                 listeners: {
+                     onDropTarget: {
+                         func: &quot;{that}.state.drag.overall.events.onPortletDrag.fire&quot;,
+                         args: [&quot;{that}.state.drag.data&quot;, &quot;{arguments}.0&quot;, &quot;{arguments}.1&quot;]
+                         }
+                     }
+                  etc.
+
+This is just an illustration and the style of configuration existing in this file will remain valid for a 
+good while. Please don't hesitate to get back in touch with any further questions since I imagine you will 
+run into a few other API issues updating to Infusion 1.5 especially in the area of the pager. Do post to 
+fluid-work mailing list in case noone seems to be around in IRC.
+
+Cheers,
+A
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="009271.html">Sitecues
+</A></li>
+	<LI>Next message: <A HREF="009273.html">Final kick in the nuts re. focus - keyboard-a11y plugin
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#9272">[ date ]</a>
+              <a href="thread.html#9272">[ thread ]</a>
+              <a href="subject.html#9272">[ subject ]</a>
+              <a href="author.html#9272">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

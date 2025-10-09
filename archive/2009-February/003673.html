@@ -1,0 +1,391 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> Fwd: Accessibility: 'DATE accessibility' at groups.drupal.org
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Fwd%3A%20Accessibility%3A%20%27DATE%20accessibility%27%20at%20groups.drupal.org&In-Reply-To=%3C9C170AEB-78C6-4CF8-A002-518EAA72B6E5%40zufelt.ca%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="003672.html">
+   <LINK REL="Next"  HREF="003675.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>Fwd: Accessibility: 'DATE accessibility' at groups.drupal.org</H1>
+    <B>E.J. Zufelt</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20Fwd%3A%20Accessibility%3A%20%27DATE%20accessibility%27%20at%20groups.drupal.org&In-Reply-To=%3C9C170AEB-78C6-4CF8-A002-518EAA72B6E5%40zufelt.ca%3E"
+       TITLE="Fwd: Accessibility: 'DATE accessibility' at groups.drupal.org">everett at zufelt.ca
+       </A><BR>
+    <I>Fri Feb 13 06:01:24 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="003672.html">FLUID-2008 patch
+</A></li>
+        <LI>Next message: <A HREF="003675.html">Testing help needed for the 0.8 release
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3673">[ date ]</a>
+              <a href="thread.html#3673">[ thread ]</a>
+              <a href="subject.html#3673">[ subject ]</a>
+              <a href="author.html#3673">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Good evening,
+
+This message from the Drupal Accessibility group may be of interest to  
+people working on the date picker.
+
+HTH,
+Everett
+
+
+
+Begin forwarded message:
+
+&gt;<i> From: wdmartin &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">NO-REPLY at groups.drupal.org</A>&gt;
+</I>&gt;<i> Date: February 13, 2009 1:30:17 AM AST
+</I>&gt;<i> To: <A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">everett at zufelt.ca</A>
+</I>&gt;<i> Subject: Accessibility: 'DATE accessibility' at groups.drupal.org
+</I>&gt;<i> Reply-To: wdmartin &lt;<A HREF="http://fluidproject.org/mailman/listinfo/fluid-work">NO-REPLY at groups.drupal.org</A>&gt;
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> wdmartin has posted a Discussion at <A HREF="http://groups.drupal.org/node/">http://groups.drupal.org/node/</A> 
+</I>&gt;<i> 19118
+</I>&gt;<i>
+</I>&gt;<i> DATE accessibility
+</I>&gt;<i> ---------------
+</I>&gt;<i> Getting Drupal to emit screen-reader friendly dates is a pain in the  
+</I>&gt;<i> butt.  It can, however, be done.  Here's a detailed account of my  
+</I>&gt;<i> efforts on that score, complete with tests in two screen readers  
+</I>&gt;<i> (including MP3s for your listening pleasure), some analysis, and a  
+</I>&gt;<i> detailed walk through of customizing the code for a DATE element.
+</I>&gt;<i> Let's look at an example.  Here's the PHP for a  fairly standard  
+</I>&gt;<i> date input in Drupal's Forms API, from a project I've been working on:
+</I>&gt;<i> &lt;?php  $form['td']['rush']['rush-date'] = array(    '#type' =&gt;  
+</I>&gt;<i> 'date',    '#title' =&gt; t('Needed by'),    '#required' =&gt; false,     
+</I>&gt;<i> '#default_value' =&gt; array(      'day' =&gt; format_date(time(),  
+</I>&gt;<i> 'custom', 'j'),      'month' =&gt; format_date(time(), 'custom',  
+</I>&gt;<i> 'n'),      'year' =&gt; format_date(time(), 'custom', 'Y'),    ),  );?&gt;
+</I>&gt;<i> Drupal 6.9 renders that with the following HTML (reformatted and  
+</I>&gt;<i> abbreviated for legibility):
+</I>&gt;<i>   Needed by:                     1        2        3         
+</I>&gt;<i> [...]        31                            Jan        [...]         
+</I>&gt;<i> Dec                            1900        1901        1902         
+</I>&gt;<i> [...]        2050            I've put together a bare bones test  
+</I>&gt;<i> case. Here are some samples of how it's read by two screen readers:
+</I>&gt;<i>
+</I>&gt;<i> FireVox
+</I>&gt;<i> NVDA
+</I>&gt;<i>
+</I>&gt;<i> As the demographics of screen reader use make clear, the most common  
+</I>&gt;<i> screen reader out there is JAWS from Freedom Scientific.  However, I  
+</I>&gt;<i> do not have a purchased copy handy at this time, and the evaluation  
+</I>&gt;<i> version of JAWS does not permit its use in testing code.  Therefore  
+</I>&gt;<i> I will not be testing with it.
+</I>&gt;<i> There are some differences in how FireVox and NVDA read the sample.   
+</I>&gt;<i> You'll note that FireVox silently omits the &quot;Needed by&quot; label.  The  
+</I>&gt;<i> reason for that is in the code:
+</I>&gt;<i>   Needed by: The FOR attribute of this label associates it with the  
+</I>&gt;<i> input in the document which has the ID &quot;edit-rush-date&quot;.   
+</I>&gt;<i> Unfortunately, there is no such input in the document.  I asked  
+</I>&gt;<i> Charles Chen, the developer of FireVox, about this a while back.  In  
+</I>&gt;<i> essence, he explained that he'd decided a LABEL element with no  
+</I>&gt;<i> associated form element shouldn't be read at all, because it would  
+</I>&gt;<i> erroneously lead the listener to believe that the form has more  
+</I>&gt;<i> inputs than it actually does.
+</I>&gt;<i> NVDA treats it differently -- it goes ahead and reads the orphaned  
+</I>&gt;<i> label.  Both NVDA and FireVox are affected by the other problem,  
+</I>&gt;<i> which is that the three individual inputs comprising the date picker  
+</I>&gt;<i> lack labels.  In the FireVox sample, you'll hear that it reads the  
+</I>&gt;<i> actual date pickers as:
+</I>&gt;<i>
+</I>&gt;<i> Select box: One
+</I>&gt;<i> Select box: Jan
+</I>&gt;<i> Select box: Nineteen hundred
+</I>&gt;<i>
+</I>&gt;<i> And NVDA reads it as:
+</I>&gt;<i>
+</I>&gt;<i> Needed By
+</I>&gt;<i> Combo box, collapsed submenu: One
+</I>&gt;<i> Combo box, collapsed submenu: Jan
+</I>&gt;<i> Combo box, collapsed submenu: Nineteen hundred
+</I>&gt;<i>
+</I>&gt;<i> In both cases it's not clear from the audible description what the  
+</I>&gt;<i> select boxes are actually for.  FireVox's omission of the label  
+</I>&gt;<i> makes it even less clear in that screen reader than in NVDA, but  
+</I>&gt;<i> neither one is very obvious.  It would help somewhat to have a more  
+</I>&gt;<i> recent year as the default value, of course, which didn't occur to  
+</I>&gt;<i> me till after I'd begun testing.
+</I>&gt;<i> But even then, the screen reader user is left to infer the purpose  
+</I>&gt;<i> of the form controls based on the types of information stored in  
+</I>&gt;<i> them -- a one or two-digit integer for the day, an abbreviated month  
+</I>&gt;<i> name for the month, and a four digit integer for the year.  The  
+</I>&gt;<i> order of the fields may get in the way of its understandability as  
+</I>&gt;<i> well, depending on your cultural background.  An American screen  
+</I>&gt;<i> reader user would probably expect dates inputs to be ordered Month- 
+</I>&gt;<i> Day-Year, while a British screen reader user would expect Day-Month- 
+</I>&gt;<i> Year.  In the absence of explicit labels for all three parts of the  
+</I>&gt;<i> date, blind visitors are left to guess, and the cultural difference  
+</I>&gt;<i> in date order just make it harder.
+</I>&gt;<i> The root of the problem is one of hierarchy.  A date picker like  
+</I>&gt;<i> this one is supposed to yield just one form value -- the date -- but  
+</I>&gt;<i> consists of three discrete form inputs for the day, month, and  
+</I>&gt;<i> year.  The discrete form inputs each require a label.  That part is  
+</I>&gt;<i> easy, like this:
+</I>&gt;<i>   Needed by:             Day:               1        2         
+</I>&gt;<i> 3        [...]        31                    Month:                
+</I>&gt;<i> Jan        [...]        Dec                    Year:                
+</I>&gt;<i> 1900        1901        1902        [...]        2050            The  
+</I>&gt;<i> labels can be hidden easily enough with CSS -- .container-inline  
+</I>&gt;<i> label { position: absolute; left: -999em; } would do it, though it  
+</I>&gt;<i> would be preferable to add a more specific class to the HTML like  
+</I>&gt;<i> class=&quot;form-item-date&quot; to avoid applying the rule to other contexts.  
+</I>&gt;<i> Adding explicit labels this way makes it a lot easier to interpret  
+</I>&gt;<i> the purpose of the form controls, as you can hear:
+</I>&gt;<i>
+</I>&gt;<i> FireVox
+</I>&gt;<i> NVDA
+</I>&gt;<i>
+</I>&gt;<i> But in order to be fully intelligible, the group as a whole needs a  
+</I>&gt;<i> label too, and that label needs to be associated with all three form  
+</I>&gt;<i> elements.  It is possible to write code containing multiple labels  
+</I>&gt;<i> for a single form input:
+</I>&gt;<i>   Needed by:   Day:               1        [...]        31      And,  
+</I>&gt;<i> in fact, this is fully conformant with the HTML 4.01 standard, which  
+</I>&gt;<i> says that &quot;More than one LABEL may be associated with the same  
+</I>&gt;<i> control by creating multiple references via the for  
+</I>&gt;<i> attribute.&quot;[ref]  The XHTML standard does not alter that.
+</I>&gt;<i> However, screen reader support for multiple labels is variable.   
+</I>&gt;<i> Given the above code, FireVox will speak both labels, but NVDA will  
+</I>&gt;<i> only speak the first one.
+</I>&gt;<i> Even if screen readers all supported multiple labels perfectly,  
+</I>&gt;<i> though using multiple labels wouldn't solve the problem.  The HTML  
+</I>&gt;<i> specification requires that each label be associated with exactly  
+</I>&gt;<i> one form control.  The FOR attribute takes an ID, not a class.  So  
+</I>&gt;<i> in order to label each of the three select boxes, we would need  
+</I>&gt;<i> three copies of the &quot;Needed By&quot; label, one for each of the three  
+</I>&gt;<i> form elements:
+</I>&gt;<i>   Needed by:   Needed by:   Needed by:   Day:               1         
+</I>&gt;<i> [...]        31              [...]
+</I>&gt;<i> That's obviously a bad solution, partly because it bloats the code,  
+</I>&gt;<i> but also because it requires us to hide two of those duplicate  
+</I>&gt;<i> labels from sighted visitors, which bloats the code even further.   
+</I>&gt;<i> Great.
+</I>&gt;<i> The natural HTML elements to use in this situation are FIELDSET and  
+</I>&gt;<i> LEGEND elements.  They were explicitly designed to group related  
+</I>&gt;<i> sets of form controls together and to provide a label for the whole  
+</I>&gt;<i> group in a screen-reader friendly way.  Something like this works  
+</I>&gt;<i> nicely:
+</I>&gt;<i>   Needed By:  Day:                 1        [...]         
+</I>&gt;<i> 31            Month:               Jan        [...]         
+</I>&gt;<i> Dec            Year:               1900        1901         
+</I>&gt;<i> [...]        2050        This is fully intelligible in both screen  
+</I>&gt;<i> readers:
+</I>&gt;<i>
+</I>&gt;<i> FireVox
+</I>&gt;<i> NVDA
+</I>&gt;<i>
+</I>&gt;<i> The next thing to take care of is its appearance.  The default  
+</I>&gt;<i> styling for a FIELDSET/LEGEND combo is much too visually complex for  
+</I>&gt;<i> just a date picker.  Fortunately, it's not terribly difficult to  
+</I>&gt;<i> make it look just like most other Drupal form items -- a bold label  
+</I>&gt;<i> one line above the input.  You can see a test case, using this CSS:
+</I>&gt;<i> /* Remove the visual apparatus of the fieldset. /  .form-date  
+</I>&gt;<i> {    border: 0;    margin: 0;    padding: 0;    background:  
+</I>&gt;<i> none;  }  / Hide the labels for the individual elements from sighted  
+</I>&gt;<i> visitors. /  .form-date label {    position: absolute;    left:  
+</I>&gt;<i> -999em;  }  / Hide the labels for the individual elements from  
+</I>&gt;<i> sighted visitors. /  .form-date legend { font-weight: bold; }   /  
+</I>&gt;<i> Add a little extra space between the legend and the parts, for  
+</I>&gt;<i> legibility. */  .form-date .inline-container { margin-top: 5px; }
+</I>&gt;<i> That renders acceptably in all four major browsers (screenshots).   
+</I>&gt;<i> All that's left is to make Drupal emit the correct HTML and CSS to  
+</I>&gt;<i> achieve this effect.  Now, from here on in I'm going to assume that  
+</I>&gt;<i> you're developing a module, because that's what I'm doing.  Some of  
+</I>&gt;<i> this can be replicated on the theme layer; other bits of it can't as  
+</I>&gt;<i> far as I know.  I'll indicate which is which.
+</I>&gt;<i> First up, let's get some labels in place for the individual elements  
+</I>&gt;<i> in the date.  The Drupal function responsible for that is  
+</I>&gt;<i> expand_date(), which takes the array of values provided in the  
+</I>&gt;<i> #default_value index of the form array that defines the structure of  
+</I>&gt;<i> the form.  All it really does is automatically create SELECT  
+</I>&gt;<i> elements in Drupal's Forms API notation.  To make it spit out an  
+</I>&gt;<i> appropriately formatted label, we'll need to override that function.
+</I>&gt;<i> The first step is to make a copy of the stock expand_date() function  
+</I>&gt;<i> into your module and rename it.  My module is named ds_ticket, so  
+</I>&gt;<i> the function will be ds_ticket_expand_date().  It actually only  
+</I>&gt;<i> needs a single line added to make it produce the labels -- I've  
+</I>&gt;<i> marked that with a comment below.  Thus:
+</I>&gt;<i> &lt;?phpfunction ds_ticket_expand_date($element) {  // Default to  
+</I>&gt;<i> current date  if (empty($element['#value'])) {    $element['#value']  
+</I>&gt;<i> = array('day' =&gt; format_date(time(), 'custom',  
+</I>&gt;<i> 'j'),                            'month' =&gt; format_date(time(),  
+</I>&gt;<i> 'custom', 'n'),                            'year' =&gt;  
+</I>&gt;<i> format_date(time(), 'custom', 'Y'));  }  $element['#tree'] =  
+</I>&gt;<i> TRUE;  // Determine the order of day, month, year in the site's  
+</I>&gt;<i> chosen date format.  $format = variable_get('date_format_short', 'm/ 
+</I>&gt;<i> d/Y - H:i');  $sort = array();  $sort['day'] = max(strpos($format,  
+</I>&gt;<i> 'd'), strpos($format, 'j'));  $sort['month'] = max(strpos($format,  
+</I>&gt;<i> 'm'), strpos($format, 'M'));  $sort['year'] = strpos($format, 'Y');   
+</I>&gt;<i> asort($sort);  $order = array_keys($sort);  // Output multi-selector  
+</I>&gt;<i> for date.  foreach ($order as $type) {    switch ($type) {      case  
+</I>&gt;<i> 'day':        $options = drupal_map_assoc(range(1, 31));        bre
+</I>&gt;<i> ak;      case 'month':        $options = drupal_map_assoc(range(1,  
+</I>&gt;<i> 12), 'map_month');        break;      case 'year':        $options =  
+</I>&gt;<i> drupal_map_assoc(range(1900, 2050));        break;    }    $parents  
+</I>&gt;<i> = $element['#parents'];    $parents[] = $type;    $element[$type] =  
+</I>&gt;<i> array(      '#type' =&gt; 'select',      '#title' =&gt; t($type), // &lt;---  
+</I>&gt;<i> Add a label for each one.      '#value' =&gt; $element['#value'] 
+</I>&gt;<i> [$type],      '#attributes' =&gt; $element['#attributes'],       
+</I>&gt;<i> '#options' =&gt; $options,    );  }  return $element;}?&gt;
+</I>&gt;<i> Once that's in place, we'll modify the original definition of the  
+</I>&gt;<i> form field to call our version of expand_date() instead of the stock  
+</I>&gt;<i> one.  Here's that form field definition again:
+</I>&gt;<i> &lt;?php  $form['td']['rush']['rush-date'] = array(    '#type' =&gt;  
+</I>&gt;<i> 'date',    '#title' =&gt; t('Needed by'),    '#required' =&gt; false,     
+</I>&gt;<i> '#default_value' =&gt; array(      'Day' =&gt; format_date(time(),  
+</I>&gt;<i> 'custom', 'j'),      'Month' =&gt; format_date(time(), 'custom',  
+</I>&gt;<i> 'n'),      'Year' =&gt; format_date(time(), 'custom', 'Y'),    ),     
+</I>&gt;<i> '#process' =&gt; array('ds_ticket_expand_date'), //  &lt;----- Make it use  
+</I>&gt;<i> our custome function.  );?&gt;
+</I>&gt;<i> Save the .module file, upload, and voila -- labels on all the  
+</I>&gt;<i> individual dates.  I don't know if you could accomplish the same  
+</I>&gt;<i> thing from a theme's template.php; I've never tried.  If it's  
+</I>&gt;<i> possible, it would probably require using hook_form_alter().
+</I>&gt;<i> Next up, we need to re-write the theming to make it generate the  
+</I>&gt;<i> fieldset and legend code.  The stock theming is handled by  
+</I>&gt;<i> theme_date().  We'll need to override that with a custom function.   
+</I>&gt;<i> The first step is to register a custom theming function using  
+</I>&gt;<i> hook_theme().  Like this:
+</I>&gt;<i> &lt;?php/** * Implementation of hook_theme(); * Lists the theme  
+</I>&gt;<i> functions and templates used by the module, along with their  
+</I>&gt;<i> arguments (where applicable). */function ds_ticket_theme()  
+</I>&gt;<i> {  $themes = array();    // Theme functions for the form.    
+</I>&gt;<i> $themes['ds_ticket_date'] = array('arguments' =&gt; array()); return  
+</I>&gt;<i> $themes;}?&gt;
+</I>&gt;<i> In this case, it's just a function, not a template file, and we  
+</I>&gt;<i> don't need to pass any unusual arguments to the new function.  The  
+</I>&gt;<i> new function itself must have the same name as the index in  
+</I>&gt;<i> hook_theme (here that's 'ds_ticket_date'), only with 'theme_' on the  
+</I>&gt;<i> front, so the full name of the function is 'theme_ds_ticket_date'.   
+</I>&gt;<i> If you're working from a template rather than a module, you can  
+</I>&gt;<i> override the stock theme_date() simply by creating a function in  
+</I>&gt;<i> your template.php file named either 'phptemplate_theme_date()' or  
+</I>&gt;<i> 'YourThemeNameHere_theme_date()'.  You may need to clear the Drupal  
+</I>&gt;<i> cache in order to make it recognize your new function, which can be  
+</I>&gt;<i> done by going to Administer --&gt; Site Configuration --&gt; Performance  
+</I>&gt;<i> and clicking the &quot;Clear Cached Data&quot; button.  If you're going to be  
+</I>&gt;<i> doing that a lot, though, you'll probably want to install the Devel  
+</I>&gt;<i> module, which adds a new block to your site with a very handy &quot;Empty  
+</I>&gt;<i> Cache&quot; link.
+</I>&gt;<i> In my module, I created the new function by copying and pasting the  
+</I>&gt;<i> stock function in and changing the function name, like this:
+</I>&gt;<i> &lt;?phpfunction theme_ds_ticket_date($element) {  return  
+</I>&gt;<i> theme('form_element', $element, ''. $element['#children'] .'');}?&gt;
+</I>&gt;<i> As you can see, it's a really basic function.  And, as yet, it's not  
+</I>&gt;<i> actually doing anything.  We've created the new theme function, and  
+</I>&gt;<i> registered its existence with Drupal, but we haven't specified that  
+</I>&gt;<i> the form element should use it yet.  That's done by adding a #theme  
+</I>&gt;<i> index, thus:
+</I>&gt;<i> &lt;?php  $form['td']['rush']['rush-date'] = array(    '#type' =&gt;  
+</I>&gt;<i> 'date',    '#title' =&gt; t('Needed by'),    '#required' =&gt; false,     
+</I>&gt;<i> '#default_value' =&gt; array(      'Day' =&gt; format_date(time(),  
+</I>&gt;<i> 'custom', 'j'),      'Month' =&gt; format_date(time(), 'custom',  
+</I>&gt;<i> 'n'),      'Year' =&gt; format_date(time(), 'custom', 'Y'),    ),     
+</I>&gt;<i> '#process' =&gt; array('ds_ticket_expand_date'),    '#theme' =&gt;  
+</I>&gt;<i> array('ds_ticket_date'), // &lt;--- Make it use our custom theme  
+</I>&gt;<i> function  );?&gt;
+</I>&gt;<i> Now it should finally use our theme function.  Let's make it produce  
+</I>&gt;<i> a fieldset instead of the usual code.
+</I>&gt;<i> &lt;?php function theme_ds_ticket_date($element) {  $title =  
+</I>&gt;<i> $element['#title'];  $fieldset = '';  $fieldset .= &quot;$title&quot;;   
+</I>&gt;<i> $fieldset .= '';  // Build the day, month, and year select boxes.   
+</I>&gt;<i> $children = element_children($element);  foreach($children as $c) 
+</I>&gt;<i> { $fieldset .= drupal_render($element[$c]); }  $fieldset .= '';   
+</I>&gt;<i> $fieldset .= '';  return $fieldset;}?&gt;
+</I>&gt;<i> This seems pretty straightforward, but it took a while to work out.   
+</I>&gt;<i> In the stock theme_date() function, it just threw the element at  
+</I>&gt;<i> theme() and passed it a value of $element['#children'] -- but when I  
+</I>&gt;<i> examined that in my own version, it didn't exist.  I believe  
+</I>&gt;<i> theme_date() actually gets called twice (or more) in the process of  
+</I>&gt;<i> building a date, but I'm not certain.  Because Drupal relies so  
+</I>&gt;<i> heavily on calling functions through call_user_func(), the execution  
+</I>&gt;<i> flow can be rather opaque.
+</I>&gt;<i> Anyway, I studied drupal_render() a bit.  Since  
+</I>&gt;<i> $element['#children'] didn't exist, I built it myself using  
+</I>&gt;<i> element_children() to retrieve the children, and drupal_render() to  
+</I>&gt;<i> render them as normal.
+</I>&gt;<i> Another problem I ran into was that Drupal invariably wrapped the  
+</I>&gt;<i> whole fieldset in another DIV containing a malformed LABEL.  It was  
+</I>&gt;<i> apparently calling theme_date() again after my own theme function  
+</I>&gt;<i> ran, and adding an extraneous wrapped.  I still don't know why it  
+</I>&gt;<i> was doing this, or the proper way of making it stop.  What  
+</I>&gt;<i> eventually fixed it for me was manually marking the form element as  
+</I>&gt;<i> &quot;printed&quot; in the initial form definition, thus:
+</I>&gt;<i> &lt;?php  $form['td']['rush']['rush-date'] = array(    '#type' =&gt;  
+</I>&gt;<i> 'date',    '#title' =&gt; t('Needed by'),    '#required' =&gt; false,     
+</I>&gt;<i> '#default_value' =&gt; array(      'Day' =&gt; format_date(time(),  
+</I>&gt;<i> 'custom', 'j'),      'Month' =&gt; format_date(time(), 'custom',  
+</I>&gt;<i> 'n'),      'Year' =&gt; format_date(time(), 'custom', 'Y'),    ),     
+</I>&gt;<i> '#value' =&gt; array(      'day' =&gt; format_date(time(), 'custom',  
+</I>&gt;<i> 'j'),      'month' =&gt; format_date(time(), 'custom', 'n'),       
+</I>&gt;<i> 'year' =&gt; format_date(time(), 'custom', 'Y'),    ),    '#process' =&gt;  
+</I>&gt;<i> array('ds_ticket_expand_date'),    '#theme' =&gt;  
+</I>&gt;<i> array('ds_ticket_date'),    '#printed' =&gt; true, // &lt;--- Make it quit  
+</I>&gt;<i> calling theme_date() needlessly.  );?&gt;
+</I>&gt;<i> And as you probably noticed, I also added a default value (today).   
+</I>&gt;<i> With that whipped into shape, there's nothing left to do but add the  
+</I>&gt;<i> CSS.  I had to explicitly add some space at the bottom of the form  
+</I>&gt;<i> element immediately above the date, because the LEGEND element in  
+</I>&gt;<i> the date was too close to its predecessor for easy legibility, and  
+</I>&gt;<i> adding margins or padding to the top of the fieldset did not help.   
+</I>&gt;<i> (LEGEND element are notoriously difficult to style -- they just  
+</I>&gt;<i> don't cooperate with a lot of ordinary style rules).
+</I>&gt;<i> And all of this fuss because the W3C didn't see fit to give us a  
+</I>&gt;<i> standard  or  back when they were last working on HTML, which would  
+</I>&gt;<i> have been a better way to do it.  That way the browser vendors could  
+</I>&gt;<i> have worried about it once, and then we poor long-suffering web  
+</I>&gt;<i> developers wouldn't have to.  I wonder how many hours of time have  
+</I>&gt;<i> been spent worrying about date/time inputs in forms?  Probably a  
+</I>&gt;<i> lot.  And now we're getting fancy JavaScript datepicker widgets  
+</I>&gt;<i> which are even more difficult to do in an accessible fashion.
+</I>&gt;<i> I hope this helps someone, as I've just spent nearly 8 hours working  
+</I>&gt;<i> out the code and documenting everything.
+</I>&gt;<i>
+</I>&gt;<i>
+</I>&gt;<i> --
+</I>&gt;<i> This is an automatic message from groups.drupal.org
+</I>&gt;<i> To manage your subscriptions, browse to <A HREF="http://groups.drupal.org/user/30025/notifications">http://groups.drupal.org/user/30025/notifications</A>
+</I>&gt;<i> You can unsubscribe at <A HREF="http://groups.drupal.org/notifications/unsubscribe/11954?signature=ef5aa61c1faefbd68c150e7574ab29b6">http://groups.drupal.org/notifications/unsubscribe/11954?signature=ef5aa61c1faefbd68c150e7574ab29b6</A>
+</I>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: &lt;<A HREF="http://fluidproject.org/pipermail/fluid-work/attachments/20090213/69e42aa6/attachment.html">http://fluidproject.org/pipermail/fluid-work/attachments/20090213/69e42aa6/attachment.html</A>&gt;
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="003672.html">FLUID-2008 patch
+</A></li>
+	<LI>Next message: <A HREF="003675.html">Testing help needed for the 0.8 release
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#3673">[ date ]</a>
+              <a href="thread.html#3673">[ thread ]</a>
+              <a href="subject.html#3673">[ subject ]</a>
+              <a href="author.html#3673">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

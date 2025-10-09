@@ -1,0 +1,811 @@
+From antranig.basman at colorado.edu  Mon May  7 12:26:14 2012
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Mon, 07 May 2012 06:26:14 -0600
+Subject: transformations
+In-Reply-To: <FEBB9CF1-1918-4F73-B1C0-41BEA18696A6@ocadu.ca>
+References: <FEBB9CF1-1918-4F73-B1C0-41BEA18696A6@ocadu.ca>
+Message-ID: <4FA7BF66.3070406@colorado.edu>
+
+Hi Anastasia, thanks for this report. The issue wasn't related to "outputPath" but was actually a bug in the 
+valueMapper implementation which didn't accept options right-hand-sides which were literal values. I've 
+pushed a fix and test case to my branch FLUID-4695 as well as additional implementation and tests for 
+dealing with the case you mentioned of a target model structure which is non-default through containing 
+array types - do try it out and let me know what further problems you run into.
+
+Cheers,
+A.
+
+
+On 04/05/2012 11:43, Cheetham, Anastasia wrote:
+>
+> Hi, Antranig,
+>
+> I've been trying to update the AfASettingsStore to use the new code you have for model transformations. I'm having trouble with the valueMapper you've written; perhaps I don't know how to specify rules to do the transformation want.
+>
+> I need to transform (through valueMapping) the following (dot notation used for brevity):
+>
+>    display.screenEnhancement.fontFace: {
+>      genericFontFace: "serif",
+>      fontName: ["Times New Roman"]
+>    }
+>
+> into
+>
+>    textFont: "times"
+>
+> So "serif" produces "times", "sans serif" produces "aria", etc.
+>
+> I'm trying to use the new valueMapper with this rule:
+>
+>      "textFont": {
+>          "expander": {
+>              "type": "fluid.model.transform.valueMapper",
+>              "inputPath": "display.screenEnhancement.fontFace.genericFontFace",
+>              "_comment": "TODO: For now, this ignores the actual 'fontName' setting",
+>              "options": {
+>                  "serif": "times",
+>                  "sans serif": "verdana",
+>                  "monospaced": "default",
+>                  "fantasy": "default",
+>                  "cursive": "default"
+>              }
+>          }
+>      }
+>
+> but I apparently need an "outputPath." The problem is that the output path I want is the key to the rule: "textFont." It's at the root of the output model, so I can't use the "parent" as the key, afaik.
+>
+> Am I doing something wrong?
+>
+> Just for reference, I've pasted in a "full" version of the UIO settings and the associated AfA settings we need to transform between, at the end of this email. I'm probably going to run into more problems as I continue to work on this :-)
+>
+>
+
+
+From acheetham at ocadu.ca  Mon May  7 21:29:41 2012
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Mon, 7 May 2012 21:29:41 +0000
+Subject: transformations
+In-Reply-To: <4FA7BF66.3070406@colorado.edu>
+References: <FEBB9CF1-1918-4F73-B1C0-41BEA18696A6@ocadu.ca>
+ <4FA7BF66.3070406@colorado.edu>
+Message-ID: <9D82649C-0A5E-49AE-AE6F-509F0BB757AB@ocadu.ca>
+
+
+On 2012-05-07, at 8:26 AM, Antranig Basman wrote:
+
+> do try it out and let me know what further problems you run into.
+
+
+Hi, Antranig,
+
+Thanks for your changes. Cindy and I spent some time today updating the AfAStore to use the new model transformation code. She pushed the work to her branch:
+
+	https://github.com/cindyli/infusion/tree/FLUID-1653
+
+Almost everything is working now, but we did encounter a few problems :
+
+1) The requirement for a default value for the valueMapper: In a situation where the source model doesn't even mention a given setting, the transformation seems to want to use the 'defaultInputValue' to set a default output value. What we want is for "no input" to produce "no output." For example, if the UIO settings don't mention a text font at all, we don't want to have to choose some default font family to put in the AfA settings; we want to leave it out.
+
+2) When your branch is merged with master (without any of our changes), we're getting an error when we run the non-fat-panel tests (FullNoPreviewUIOptions-test.html and FullPreviewUIOptions-test.html). The error doesn't happen with the fat panel tests, but we are getting the same problem in our branch with the fat panel (which has both master and your branch).
+
+3) fluid.model.transformWithRules() used to accept an array of rulesets. This doesn't seem to work anymore; we're not sure if that was intentional. We're able to cumulatively apply rule sets ourselves, so it's not that big a deal if the framework doesn't do it directly.
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: signature.asc
+Type: application/pgp-signature
+Size: 495 bytes
+Desc: Message signed with OpenPGP using GPGMail
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120507/4b40f4b1/attachment.pgp>
+
+From antranig.basman at colorado.edu  Tue May  8 07:25:00 2012
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Tue, 08 May 2012 01:25:00 -0600
+Subject: transformations in FLUID-4695
+In-Reply-To: <9D82649C-0A5E-49AE-AE6F-509F0BB757AB@ocadu.ca>
+References: <FEBB9CF1-1918-4F73-B1C0-41BEA18696A6@ocadu.ca>
+ <4FA7BF66.3070406@colorado.edu>
+ <9D82649C-0A5E-49AE-AE6F-509F0BB757AB@ocadu.ca>
+Message-ID: <4FA8CA4C.5020807@colorado.edu>
+
+Thanks for these reports, Anastasia - I've fixed these issues in my branch FLUID-4695, some notes inline.
+
+On 07/05/2012 15:29, Cheetham, Anastasia wrote:
+>
+> On 2012-05-07, at 8:26 AM, Antranig Basman wrote:
+>
+>> do try it out and let me know what further problems you run into.
+>
+>
+> Hi, Antranig,
+>
+> Thanks for your changes. Cindy and I spent some time today updating the AfAStore to use the new model transformation code. She pushed the work to her branch:
+>
+> 	https://github.com/cindyli/infusion/tree/FLUID-1653
+>
+> Almost everything is working now, but we did encounter a few problems :
+>
+> 1) The requirement for a default value for the valueMapper: In a situation where the source model doesn't even mention a given setting, the transformation seems to want to use the 'defaultInputValue' to set a default output value. What we want is for "no input" to produce "no output." For example, if the UIO settings don't mention a text font at all, we don't want to have to choose some default font family to put in the AfA settings; we want to leave it out.
+
+This is now resolved through special support for valueMapper options members named "undefinedInputValue" and 
+"undefinedOutputValue". These have the effects that it would be possible to have, were it legal to write the 
+elements
+inputValue: undefined     and
+outpuValue: undefined
+
+Note that the "undefined" value is special since it is not a legal member of a JSON structure for 
+interchange, whilst "null" is. So to ensure that our model transformation rules can always be encoded as 
+valid JSON even whilst expressing rules for matching the "undefined" value, we require special support of 
+this form. Note that the effect of "undefinedInputValue" can be had in the short form by using a key of 
+"undefined" - however, much like "falsy" checks in JavaScript, this shouldn't be used in cases where there 
+is any possibility of conflict with the actual string value named "undefined" - for a real world instance of 
+this kind of problem see the following posting about an "employee named Null"
+
+http://stackoverflow.com/questions/4456438/how-can-i-pass-the-string-null-through-wsdl-soap-from-as3-to-coldfusion-web
+
+Even worse than a "wooden leg named Smith". In general the "long form" of the options (that is, options as a 
+list, with inputValue as a value rather than as a key, like so
+
+             options: [ {
+                     inputValue: true,
+                     outputPath: "trueCATT"
+                 }, {
+                     inputValue: false,
+                     outputPath: "falseCATT"
+                 }
+              ]
+
+) are recommended where there is any possibility of confusion. These, for example, definitely only match the 
+boolean values true and false and not their string equivalents. There are now a variety of tests written in 
+both styles.
+
+
+> 2) When your branch is merged with master (without any of our changes), we're getting an error when we run the non-fat-panel tests (FullNoPreviewUIOptions-test.html and FullPreviewUIOptions-test.html). The error doesn't happen with the fat panel tests, but we are getting the same problem in our branch with the fat panel (which has both master and your branch).
+
+Thanks for catching this - this is a side-effect of the change which revealed
+http://issues.fluidproject.org/browse/FLUID-4706 - I decided to just fix this in the framework now, so that 
+from now on, "noexpand" simply means "noexpand" and not also "nomerge", which is the expectation that all 
+the flavours of UIOptions had, through different causes. This change of meaning shouldn't affect any other 
+framework code but may impact some uses in CSpace.
+
+> 3) fluid.model.transformWithRules() used to accept an array of rulesets. This doesn't seem to work anymore; we're not sure if that was intentional. We're able to cumulatively apply rule sets ourselves, so it's not that big a deal if the framework doesn't do it directly.
+
+This was deliberate, since with model transformation going into the core framework, the control over the 
+exact workload of transformation needs to be more fine-grained. However, I added back in a dedicated 
+function named fluid.model.transform.sequence which has the effect of the former call.
+
+
+Let me know how you get on with these changes tomorrow,
+A.
+
+From johnny at abledaccess.com  Thu May 10 16:41:56 2012
+From: johnny at abledaccess.com (Johnny Taylor)
+Date: Thu, 10 May 2012 12:41:56 -0400
+Subject: IE 7 and :focus styles
+Message-ID: <F934ECB5-F69D-4F77-AD4D-70F134FC7759@abledaccess.com>
+
+Hey,
+
+I'm hopefully wrapping up development on the responsive version of the studios.fluidproject.org very soon. We're nearly there. And in my struggles with IE we've come across an interesting dilemma. In IE 7 there is no support for either the :focus pseudo class or the outline property <http://www.quirksmode.org/css/contents.html>. Thereby making any custom styles (read: undeniable indication that's what it represents) for keyboard users very tricky. There are default styles attributed to keyboard actions, but they are woefully underwhelming. And short of additional Javascript, for which I'm hardly qualified to implement, I'd be open to any advice or help for this problem. Cos it is a problem. Thanks.
+
+Johnny
+
+johnny at abledaccess.com
+http://abledaccess.com
+? And the solution is inclusion
+
+
+
+
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120510/03a03582/attachment.html>
+
+From obara.justin at gmail.com  Mon May 14 12:37:25 2012
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 14 May 2012 08:37:25 -0400
+Subject: ARIA issues in JAWS 13
+Message-ID: <27883AF1-827C-492C-A8B8-3FCDF361BE35@gmail.com>
+
+Recently a thread was started on the Free Aria list about some issues that JAWS 13 has with ARIA. Most of the issues are around the dialog role, aria menus, aria tabs, and the status role. You can see the full details on the Free Aria google group.
+
+http://groups.google.com/group/free-aria/browse_thread/thread/cd2d03c93c4cd135
+
+Thanks
+Justin
+
+From ed at jasig.org  Tue May 15 00:15:52 2012
+From: ed at jasig.org (Patty Gertz)
+Date: Mon, 14 May 2012 20:15:52 -0400
+Subject: Hurry - you don't want to miss early registration!
+Message-ID: <017b01cd322f$e3f246d0$abd6d470$@jasig.org>
+
+2012 JASIG SAKAI JOINT CONFERENCE
+
+REGISTER NOW!  <http://bit.ly/jasigsakai2012> http://bit.ly/jasigsakai2012
+
+Westin Peachtree Plaza, Atlanta, GA
+
+June 10-15, 2012
+
+Dear Colleagues,
+
+Tomorrow, Tuesday, May 15th, is the deadline for Early Registration rates
+for the 2012 Jasig Sakai joint conference, as well as early bird rates at
+the Westin Peachtree Plaza in Atlanta!  Don't miss out on the savings when
+you plan to attend this year's event.  Why are we so excited about this
+year's conference?  First, it's a two-fer -- two conferences for the price
+of one.  Next, we have a robust and diverse program that represents the
+wisdom, hard work, and enthusiasm over 130 speakers representing more than
+60 organizations from around the globe. Finally, in addition to the great
+sessions on the products and projects you'd normally expect, you'll also
+enjoy sessions on hot topics like learning analytics, identity management,
+lecture capture, and more.
+
+Try out uMobile for yourself with our conference app.
+
+Consider new approaches to having your institution consider and evaluate
+open source solutions.
+
+Meet with others in the Identity Management space.
+
+Some of the products/projects featured: Sakai CLE/OAE, OSP, 2-3-98,
+Bedework, CAS, uPortal, uMobile, Grouper, BigBlueButton, Kaltura,
+Matterhorn, MediaCAST, iRubric, and more!
+
+.         Full Program: http://bit.ly/jasigsakai12program
+
+.         Visual Program: http://bit.ly/jasigsakai12matrix
+
+If you haven't done so already, I encourage you to take advantage of the
+early bird registration. The deadline is tomorrow, Tuesday, May 15!
+
+.         Conference Registration: http://bit.ly/jasigsakai2012
+
+.         Hotel Registration: http://bit.ly/jasigsakaihotel2012
+
+June 10: Pre-conference workshops
+June 11-14: Main conference
+June 14-15: Post-conference project collaboration
+
+I hope to see you in Atlanta in June!
+
+Sincerely,
+
+The Conference Planning and Program Committees
+http://bit.ly/jasigsakai2012
+
+ 
+
+ 
+
+ 
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120514/53efc5a7/attachment.html>
+
+From cclark at ocadu.ca  Tue May 15 13:56:51 2012
+From: cclark at ocadu.ca (Clark, Colin)
+Date: Tue, 15 May 2012 13:56:51 +0000
+Subject: Fwd: [cloud4all] REMOTE PARTICIPATION at WSIS sessions on
+ Technology and Disability
+References: <MDAEMON-F201205151524.AA2438902pd80003477726@e-fti.net>
+Message-ID: <B8A4844E-592C-415E-87AF-B288B3262A68@ocadu.ca>
+
+If you're interested in joining the WSIS conference remotely, where Kasper, Gregg, and Jutta are presenting the GPII personalization software and Floe, here are the details.
+
+Colin
+
+Begin forwarded message:
+
+From: Gregg Vanderheiden <gv at trace.wisc.edu<mailto:gv at trace.wisc.edu>>
+Subject: [cloud4all] CORRECTION FOR ROMOTE PARTICIPATION at WSIS sessions on Technology and Disability
+Date: 15 May, 2012 9:24:33 AM EDT
+To: cloud4all List Member <cloud4all at cloud4all.info<mailto:cloud4all at cloud4all.info>>
+Reply-To: <gv at trace.wisc.edu<mailto:gv at trace.wisc.edu>>
+
+I am sorry but the information I gave you for remote participation was for LAST YEAR
+
+for this year' Remote Participation
+Just go to  http://groups.itu.int/wsis-forum2012/Agenda/RemoteParticipationRooms.aspx
+and enter the proper room number
+at the bottom of the page
+
+
+
+To join us for the Ribbon Cutting Ceremony for Raising the Floor  -- and the Cloud4all Announcement
+please sign in to Room V
+on THURSDAY  before  10:15  Central European Time
+
+About 10:30 we will make the announcements and will ask all participants in RRt/Cloud4all/GPII to turn on their webcams if they have one -- so that everyone here can see all those who are part of this.
+
+Hope to see you
+
+Greggg
+
+
+
+
+
+
+Here are all the technology and disability sessions on Wed and Thursday
+
+1) session on Wednesday at 11:00 - 12:45  titled
+Literacy, Digital literacy, and Disability Barriers and Solutions to ICT use in developing Countries     (Raising the Floor - International) Room VI
+ - (we will be collection information on ICT and barriers -- and how GPII can help - and what GPII cannot do but also needs doing)
+ -  (the work on the EasySudanFarmer interface will be shown first here briefly)
+
+
+2) session on Wednesday 11:00 - 12:45 titled
+Open Educational Resources (OER)  and Practices (in partnership with UNESCO and other OER partners) Room IV
+ - (we will be presenting FLOE and other education related GPII projects during this session).
+(yep - this is right on top of the one above.  It was on top of #3 and we asked them to move it -  and.....     Murphy rules )
+
+
+3) session on Thursday at 9:00 - 10:45
+ICT and Disability    (CTO with the ICT4D Collective, and the University of Michigan, ITU, G3ICT, OCAD University, Daisy Consortium and Global Public Inclusive Infrastructure initiative) Room V
+- Broad look at ICT and disability - toward setting agendas.  Info from two sessions above will be brought forward to this session.
+
+
+3a)  Thursday  at 10:15  (sign on time for 10:30 appearance on screen)
+at the END of the THURSDAY "ICT and Disability"  session (around 10:30) - we will be doing our "Virtual Ribbon Cutting of the Raising the Floor Consortium", and announcement of the CLOUD4All Project  in Europe.
+  -  It will be followed by a reception during the coffee break.  We invite you to send an email to WSIS at raisingthefloor.org<mailto:WSIS at raisingthefloor.org> so that we can link you into the celebration in a special way.  Everyone participating in the consortium is invited to link in and be part of the Ribbon Cutting by being projected as a group on the front screen of the room
+
+
+4) Session on Thursday   11:00 - 12:45
+Role of telecentre.org<http://telecentre.org/> and Sudan telecentres in community development (Telecentre.org/<http://Telecentre.org/> Sudan Telecentre)  Room V
+- (the work on the EasySudanFarmer interface will be shown again here briefly)
+
+
+In addition - Raising the Floor and Cloud4all will have a booth at WSIS all week.
+
+
+Again   ALL   WSIS Forums sessions offer an opportunity for remote participation
+
+Go to the Agenda to find the session you want
+http://groups.itu.int/wsis-forum2012/Agenda/DraftAgenda.aspx
+
+then go to this link and select the room number and press  "go"
+http://groups.itu.int/wsis-forum2012/Agenda/RemoteParticipationRooms.aspx
+
+it will launch adobe connect and drop you right into the room.
+
+(there is a sign on the FIRST time you use it -- but only the first)
+
+
+
+Gregg  and Jutta
+--------------------------------------------------------
+
+Co-Directors, Raising the Floor - International
+http://Raisingthefloor.org<http://Raisingthefloor.org/>   ---   http://GPII.net<http://GPII.net/>
+
+
+---
+Colin Clark
+Lead Software Architect,
+Inclusive Design Research Centre, OCAD University
+http://inclusivedesign.ca
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120515/ea753f4f/attachment.html>
+
+From jobara at ocadu.ca  Tue May 15 20:18:56 2012
+From: jobara at ocadu.ca (Obara, Justin)
+Date: Tue, 15 May 2012 20:18:56 +0000
+Subject: Update on community meetings
+Message-ID: <751E43A2-0265-4792-B01A-8B9FE9997FDF@ocadu.ca>
+
+We've been quite busy, heads down focused on tasks at hand, coupled with many people taking vacation; which has resulted in many cancelled community meetings. We're not quite ready to pick the meetings back up full time but have put out a schedule for several upcoming meetings.
+
+http://wiki.fluidproject.org/display/fluid/Community+workshops
+
+We'll start with Cindy and Yura talking about the GPII demo tomorrow. After this, we'll have a break from the meetings before they pick up again in June. 
+
+Sorry for the inconvenience, and as always let me know if there is anything you'd like to hear or talk about at an upcoming community meeting.
+
+Thanks
+Justin
+
+From obara.justin at gmail.com  Wed May 16 13:22:18 2012
+From: obara.justin at gmail.com (Justin Obara)
+Date: Wed, 16 May 2012 09:22:18 -0400
+Subject: git site and documentation updated
+Message-ID: <F1310546-62BB-4C33-80F4-0AB293D59ACE@gmail.com>
+
+The main website for git ( http://git-scm.com/ ) has been updated recently. Not only does it have a nice new design and new logo, but it also comes with a revamp to their documentation page ( http://git-scm.com/documentation ). 
+
+The first change was to consolidate the community book and the pro-git book. Both were largely written/maintained by Scott Chacon. The pro-git book is freely avaialble online, and linked to from the documentation page. Additionally there is a series of webcasts about git, which should be great for quickly becoming familiar with git and version control in general. 
+
+- Justin
+
+From asteig at gmail.com  Fri May 18 05:18:53 2012
+From: asteig at gmail.com (Amanda Steigerwalt)
+Date: Thu, 17 May 2012 22:18:53 -0700
+Subject: Google Summer of Code Introduction
+Message-ID: <CAOdsd_UZCtacOB-ZzcpaC2+0bEfEEd+ed+oP8B=koyapSuRJmQ@mail.gmail.com>
+
+Hello,
+
+I wanted to introduce myself to the group. My name is Amanda Steigerwalt
+and I am participating in Google Summer of Code this year with the Fluid
+Project. I am a senior at PennState University majoring in Information
+Sciences and Technology with a focus on Digital Art.
+
+I will be working with Justin Obara and Jonathan Hung on an expansion of
+the HTML5 Image editor created last summer by Pulkit Goyal. Some of the
+features I will be adding include contrast correction and rotation.
+
+In order to get familiar with some of the information on the Fluid wiki I
+created a storyboard for a sudoku game. You can view it here:
+http://amanda.pro/gsoc/storyboard/ It'd love any feedback you might have on
+the design.
+
+My goal for the summer, along with successfully completing my project, is
+to learn as much about accessibility and Javascript as possible. I'd also
+like to work towards being a productive member of your open source
+community. I welcome any feedback from the group that would help me reach
+those goals.
+
+I'll be spending a significant amount of time in the IRC channel beginning
+next week when the official code period of the summer kicks off and I look
+forward to getting to know the community more as time goes on.
+
+Thanks,
+Amanda
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120517/74902f7a/attachment.html>
+
+From obara.justin at gmail.com  Tue May 22 14:18:11 2012
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 22 May 2012 10:18:11 -0400
+Subject: github for windows
+Message-ID: <27B136ED-B95B-4B47-998B-2BF15B54B7FC@gmail.com>
+
+github has come out with another git gui client, this time for windows. I've used github for mac and it's been the best git gui I've tried so far. Although I still tend to use the command line, if you're on windows and looking for a gui you can check this one out.
+
+https://github.com/blog/1127-github-for-windows
+
+Thanks
+Justin
+
+From obara.justin at gmail.com  Tue May 22 19:45:15 2012
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 22 May 2012 15:45:15 -0400
+Subject: Google Summer of Code Introduction
+In-Reply-To: <CAOdsd_UZCtacOB-ZzcpaC2+0bEfEEd+ed+oP8B=koyapSuRJmQ@mail.gmail.com>
+References: <CAOdsd_UZCtacOB-ZzcpaC2+0bEfEEd+ed+oP8B=koyapSuRJmQ@mail.gmail.com>
+Message-ID: <F01FF181-D3EC-4BB9-B58C-8CEE8FEA3FFD@gmail.com>
+
+Hello Amanda,
+
+Welcome to the community. I look forward to working with you on your GSoC project, and I think you'll fit in well here. 
+
+I took a look over your sudoku game. It looks good, and you covered the whole workflow. I appreciate that you even thought to include difficulty settings. I think that's a detail that could easily have been overlooked for this task. 
+
+The crossing out of the invalid numbers is an interesting issue. For general application design you'd probably want to disable, hide, or remove invalid inputs so the user wouldn't accidentally use them. However, in this case, because it's a game and you don't want to make it too easy, the rules can be different.
+
+In terms of keyboard accessibility you have a good start. Often the tab key is used to jump around a page, but you want to be careful not to over use. For example, imagine that the sudoku game is on a page with other content, and you wanted to navigate to something after it. It would be a rather long trip to tab through all the blocks in the 9 x 9 grid. You might want to take a look at the dhtml style guide. There isn't anything that quite matches exactly to your use case, but it should give ideas.
+
+http://dev.aol.com/dhtml_style_guide
+
+As a general approach you may want to just tab to the game itself and tap enter to place yourself into the grid. You could then use the arrow keys to go through all the blocks or possibly through the large 3 x 3 grid and use enter again to get at the individual blocks. 
+
+Hope that helps, and let me know if you'd like some more clarification or just want to talk through any of this.
+Justin
+
+On 2012-05-18, at 1:18 AM, Amanda Steigerwalt wrote:
+
+> Hello,
+> 
+> I wanted to introduce myself to the group. My name is Amanda Steigerwalt and I am participating in Google Summer of Code this year with the Fluid Project. I am a senior at PennState University majoring in Information Sciences and Technology with a focus on Digital Art. 
+> 
+> I will be working with Justin Obara and Jonathan Hung on an expansion of the HTML5 Image editor created last summer by Pulkit Goyal. Some of the features I will be adding include contrast correction and rotation.
+> 
+> In order to get familiar with some of the information on the Fluid wiki I created a storyboard for a sudoku game. You can view it here: http://amanda.pro/gsoc/storyboard/ It'd love any feedback you might have on the design.
+> 
+> My goal for the summer, along with successfully completing my project, is to learn as much about accessibility and Javascript as possible. I'd also like to work towards being a productive member of your open source community. I welcome any feedback from the group that would help me reach those goals.
+> 
+> I'll be spending a significant amount of time in the IRC channel beginning next week when the official code period of the summer kicks off and I look forward to getting to know the community more as time goes on.
+> 
+> Thanks,
+> Amanda 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120522/2c93bbdb/attachment.html>
+
+From obara.justin at gmail.com  Fri May 25 13:15:09 2012
+From: obara.justin at gmail.com (Justin Obara)
+Date: Fri, 25 May 2012 09:15:09 -0400
+Subject: time for an infusion release?
+Message-ID: <0DBABEEE-AB52-4A8A-9D24-5E81AB1FD4D2@gmail.com>
+
+Yesterday I had the opportunity to speak with some developers who are using UI Options. They were quite happy with it for the most part, but did mention an issue they were having with line-height. While we do have a fix for this in our repo, we haven't made it available in a release yet. 
+
+About a month ago I posed the question of whether or not we should do a 1.4.1 maintenance release which included the line-height fix for UIEnhancer. Colin also thought that it might be good to include Antranig's jQuery related upgrades as well. 
+
+see: http://old.nabble.com/line-height-in-UIEnhancer%3A-%27em%27-vs-unitless-to33722373.html
+
+I think we have a few options. We could do a maintenance release that includes both of these. We could do two separate maintenance releases, one for each fix. Another option would be to plan for a 1.5 release. Since the jQuery upgrades would likely trigger a full round of testing, adding this to a full release might save time.
+
+My preference would be to do a quick maintenance release for the line-height fix and move the rest to a full 1.5 release. However, for a 1.5 release we'd need to determine both when it should come out and what exactly should be included. 
+
+Any thoughts?
+
+Thanks
+Justin
+
+
+
+From jess at jessmitchell.com  Fri May 25 13:25:03 2012
+From: jess at jessmitchell.com (Jess Mitchell)
+Date: Fri, 25 May 2012 09:25:03 -0400
+Subject: time for an infusion release?
+In-Reply-To: <0DBABEEE-AB52-4A8A-9D24-5E81AB1FD4D2@gmail.com>
+References: <0DBABEEE-AB52-4A8A-9D24-5E81AB1FD4D2@gmail.com>
+Message-ID: <326B1231-18AC-424D-9AC6-1D8DC2EFC60B@jessmitchell.com>
+
+Would we have to do the same amount of testing for a quick maintenance release as a full release?
+
+Jess
+
+
+On May 25, 2012, at 9:15 AM, Justin Obara wrote:
+
+> Yesterday I had the opportunity to speak with some developers who are using UI Options. They were quite happy with it for the most part, but did mention an issue they were having with line-height. While we do have a fix for this in our repo, we haven't made it available in a release yet. 
+> 
+> About a month ago I posed the question of whether or not we should do a 1.4.1 maintenance release which included the line-height fix for UIEnhancer. Colin also thought that it might be good to include Antranig's jQuery related upgrades as well. 
+> 
+> see: http://old.nabble.com/line-height-in-UIEnhancer%3A-%27em%27-vs-unitless-to33722373.html
+> 
+> I think we have a few options. We could do a maintenance release that includes both of these. We could do two separate maintenance releases, one for each fix. Another option would be to plan for a 1.5 release. Since the jQuery upgrades would likely trigger a full round of testing, adding this to a full release might save time.
+> 
+> My preference would be to do a quick maintenance release for the line-height fix and move the rest to a full 1.5 release. However, for a 1.5 release we'd need to determine both when it should come out and what exactly should be included. 
+> 
+> Any thoughts?
+> 
+> Thanks
+> Justin
+> 
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+~~~~~~~~~~~~~~~~~~~~~~
+Jess Mitchell
+Ann Arbor, MI USA (GMT - 5:00)
+Senior Manager, Research & Development
+jess at jessmitchell.com
+/ c / 919.599.5378
+jabber: jessmitchell at gmail.com
+skype: jesshmitchell
+http://idrc.ocad.ca/
+http://inclusivedesign.ca/
+http://fluidproject.org
+~~~~~~~~~~~~~~~~~~~~~~
+
+
+From obara.justin at gmail.com  Fri May 25 13:33:17 2012
+From: obara.justin at gmail.com (Justin Obara)
+Date: Fri, 25 May 2012 09:33:17 -0400
+Subject: time for an infusion release?
+In-Reply-To: <326B1231-18AC-424D-9AC6-1D8DC2EFC60B@jessmitchell.com>
+References: <0DBABEEE-AB52-4A8A-9D24-5E81AB1FD4D2@gmail.com>
+ <326B1231-18AC-424D-9AC6-1D8DC2EFC60B@jessmitchell.com>
+Message-ID: <FE546865-C1E1-401E-989B-8DC7B3ABF8BB@gmail.com>
+
+Hi Jess,
+
+That would depend on what goes into it. If we just have the line-height fix or something else that is relatively isolated from the rest of the code base, then the testing can also be equally limited. However, if we were to jQuery or change any of the framework code, these will require a full retest, since they touch everything.
+
+Thanks
+Justin
+
+On 2012-05-25, at 9:25 AM, Jess Mitchell wrote:
+
+> Would we have to do the same amount of testing for a quick maintenance release as a full release?
+> 
+> Jess
+> 
+> 
+> On May 25, 2012, at 9:15 AM, Justin Obara wrote:
+> 
+>> Yesterday I had the opportunity to speak with some developers who are using UI Options. They were quite happy with it for the most part, but did mention an issue they were having with line-height. While we do have a fix for this in our repo, we haven't made it available in a release yet. 
+>> 
+>> About a month ago I posed the question of whether or not we should do a 1.4.1 maintenance release which included the line-height fix for UIEnhancer. Colin also thought that it might be good to include Antranig's jQuery related upgrades as well. 
+>> 
+>> see: http://old.nabble.com/line-height-in-UIEnhancer%3A-%27em%27-vs-unitless-to33722373.html
+>> 
+>> I think we have a few options. We could do a maintenance release that includes both of these. We could do two separate maintenance releases, one for each fix. Another option would be to plan for a 1.5 release. Since the jQuery upgrades would likely trigger a full round of testing, adding this to a full release might save time.
+>> 
+>> My preference would be to do a quick maintenance release for the line-height fix and move the rest to a full 1.5 release. However, for a 1.5 release we'd need to determine both when it should come out and what exactly should be included. 
+>> 
+>> Any thoughts?
+>> 
+>> Thanks
+>> Justin
+>> 
+>> 
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at fluidproject.org
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+> 
+> ~~~~~~~~~~~~~~~~~~~~~~
+> Jess Mitchell
+> Ann Arbor, MI USA (GMT - 5:00)
+> Senior Manager, Research & Development
+> jess at jessmitchell.com
+> / c / 919.599.5378
+> jabber: jessmitchell at gmail.com
+> skype: jesshmitchell
+> http://idrc.ocad.ca/
+> http://inclusivedesign.ca/
+> http://fluidproject.org
+> ~~~~~~~~~~~~~~~~~~~~~~
+> 
+
+
+From johnny at abledaccess.com  Fri May 25 14:32:17 2012
+From: johnny at abledaccess.com (Johnny Taylor)
+Date: Fri, 25 May 2012 10:32:17 -0400
+Subject: time for an infusion release?
+In-Reply-To: <FE546865-C1E1-401E-989B-8DC7B3ABF8BB@gmail.com>
+References: <0DBABEEE-AB52-4A8A-9D24-5E81AB1FD4D2@gmail.com>
+ <326B1231-18AC-424D-9AC6-1D8DC2EFC60B@jessmitchell.com>
+ <FE546865-C1E1-401E-989B-8DC7B3ABF8BB@gmail.com>
+Message-ID: <77A49902-C300-4AB1-8B25-C3FFFE186709@abledaccess.com>
+
+Justin,
+
+Might you  detail the line-height issue? I'm curious. But only when you can. Thanks.
+
+Johnny
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120525/377c2858/attachment.html>
+
+From obara.justin at gmail.com  Fri May 25 14:42:46 2012
+From: obara.justin at gmail.com (Justin Obara)
+Date: Fri, 25 May 2012 10:42:46 -0400
+Subject: time for an infusion release?
+In-Reply-To: <77A49902-C300-4AB1-8B25-C3FFFE186709@abledaccess.com>
+References: <0DBABEEE-AB52-4A8A-9D24-5E81AB1FD4D2@gmail.com>
+ <326B1231-18AC-424D-9AC6-1D8DC2EFC60B@jessmitchell.com>
+ <FE546865-C1E1-401E-989B-8DC7B3ABF8BB@gmail.com>
+ <77A49902-C300-4AB1-8B25-C3FFFE186709@abledaccess.com>
+Message-ID: <BA6C09F2-073F-43AD-8368-C144C29207BD@gmail.com>
+
+Hi Johnny,
+
+In a nutshell we had be setting the line height on the body element with an "em" value when we shouldn't have been using a value at all. This was causing large fonts to have too little line-spacing. An implementer would then need to set the line-height directly, which would in turn break that element from working with UIO.
+
+Full detail can be seen in jira.
+http://issues.fluidproject.org/browse/FLUID-4703
+
+Thanks
+Justin
+
+On 2012-05-25, at 10:32 AM, Johnny Taylor wrote:
+
+> Justin,
+> 
+> Might you  detail the line-height issue? I'm curious. But only when you can. Thanks.
+> 
+> Johnny
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120525/06c2c7da/attachment.html>
+
+From johnny at abledaccess.com  Fri May 25 19:23:27 2012
+From: johnny at abledaccess.com (Johnny Taylor)
+Date: Fri, 25 May 2012 15:23:27 -0400
+Subject: time for an infusion release?
+In-Reply-To: <BA6C09F2-073F-43AD-8368-C144C29207BD@gmail.com>
+References: <0DBABEEE-AB52-4A8A-9D24-5E81AB1FD4D2@gmail.com>
+ <326B1231-18AC-424D-9AC6-1D8DC2EFC60B@jessmitchell.com>
+ <FE546865-C1E1-401E-989B-8DC7B3ABF8BB@gmail.com>
+ <77A49902-C300-4AB1-8B25-C3FFFE186709@abledaccess.com>
+ <BA6C09F2-073F-43AD-8368-C144C29207BD@gmail.com>
+Message-ID: <DAA47928-19DF-4A70-A762-64AD240A597A@abledaccess.com>
+
+Justin,
+
+Interesting stuff. Thanks. I couldn't remember how I set my blog up <http://abledaccess> and seeing how I had and issue using rem before <http://abledaccess.com/blog/issue-using-rem/> I was curious how this all played out. And I found some curious behaviour.
+
+ I set all my font settings via the html element. Given my issues using rem I thought I'd better try some stuff (to insure everything still functions properly) just to see what happens. Now by no means am I finished but 2 interesting things so far;
+
+1. You can't exceed or declare any less than a 100% font-size, when setting font-size in your style sheet, on the body element? Which is most likely documented somewhere, but I don't recall reading it anywhere, not that I've read much on UIO before this. Not that this behaviour is necessarily undesirable but you are free to do whatever you want on the html element (up to, and including, 260%, it seemed silly to exceed that). And what is most interesting is everything still works (testing still pending).
+
+2. And I use Georgia as my base font. And I noticed this before, when I switch to "Times New Roman" nothing happens. I figured it might be a result of my using the html element for all the font goodness, but no deal. Is this supposed to happen? Does "Times New Roman" have to match exactly for it to work? Or should any Times font suffice? Before I crack off I should really check if I even have "Times New Roman" installed on my machine. Oops, too late.
+
+That's it, for now.
+
+Johnny
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120525/422790eb/attachment.html>
+
+From obara.justin at gmail.com  Mon May 28 16:30:23 2012
+From: obara.justin at gmail.com (Justin Obara)
+Date: Mon, 28 May 2012 12:30:23 -0400
+Subject: time for an infusion release?
+In-Reply-To: <DAA47928-19DF-4A70-A762-64AD240A597A@abledaccess.com>
+References: <0DBABEEE-AB52-4A8A-9D24-5E81AB1FD4D2@gmail.com>
+ <326B1231-18AC-424D-9AC6-1D8DC2EFC60B@jessmitchell.com>
+ <FE546865-C1E1-401E-989B-8DC7B3ABF8BB@gmail.com>
+ <77A49902-C300-4AB1-8B25-C3FFFE186709@abledaccess.com>
+ <BA6C09F2-073F-43AD-8368-C144C29207BD@gmail.com>
+ <DAA47928-19DF-4A70-A762-64AD240A597A@abledaccess.com>
+Message-ID: <DE9830F8-DB18-4100-BFA1-10F59AC51B35@gmail.com>
+
+Hi Johnny,
+
+I don't know all the details of the implementation of UIO at this point. So someone else may be better to answer, but I'll give the first pass a shot.
+
+First off, which version of Infusion are you using; 1.4 or some pre-release version straight from the git repo? As for the font not changing, that's somewhat expected. UIO will actually pick from a selection of fonts, depending on what's available on your system. The default will be to use Georgia for Times New Roman.
+
+https://github.com/fluid-project/infusion/blob/master/src/webapp/framework/fss/css/fss-text.css#L106
+
+Hope that clears things up a bit. I really appreciate that you continue to experiment with and surface issue for UIO. It's really helpful.
+
+Thanks
+Justin
+
+
+On 2012-05-25, at 3:23 PM, Johnny Taylor wrote:
+
+> Justin,
+> 
+> Interesting stuff. Thanks. I couldn't remember how I set my blog up <http://abledaccess> and seeing how I had and issue using rem before <http://abledaccess.com/blog/issue-using-rem/> I was curious how this all played out. And I found some curious behaviour.
+> 
+>  I set all my font settings via the html element. Given my issues using rem I thought I'd better try some stuff (to insure everything still functions properly) just to see what happens. Now by no means am I finished but 2 interesting things so far;
+> 
+> 1. You can't exceed or declare any less than a 100% font-size, when setting font-size in your style sheet, on the body element? Which is most likely documented somewhere, but I don't recall reading it anywhere, not that I've read much on UIO before this. Not that this behaviour is necessarily undesirable but you are free to do whatever you want on the html element (up to, and including, 260%, it seemed silly to exceed that). And what is most interesting is everything still works (testing still pending).
+> 
+> 2. And I use Georgia as my base font. And I noticed this before, when I switch to "Times New Roman" nothing happens. I figured it might be a result of my using the html element for all the font goodness, but no deal. Is this supposed to happen? Does "Times New Roman" have to match exactly for it to work? Or should any Times font suffice? Before I crack off I should really check if I even have "Times New Roman" installed on my machine. Oops, too late.
+> 
+> That's it, for now.
+> 
+> Johnny
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120528/76be9de9/attachment.html>
+
+From johnny at abledaccess.com  Mon May 28 23:01:15 2012
+From: johnny at abledaccess.com (Johnny Taylor)
+Date: Mon, 28 May 2012 19:01:15 -0400
+Subject: Fluid Studios and IE7
+Message-ID: <6A5CC60B-8736-43D2-821F-F83689D9436D@abledaccess.com>
+
+Hi all,
+
+Well it's no secret I've been working (very slowly) on the mobile first incarnation of Fluid Studios. It has been an incredible learning experience. But the last little (not that a month is little) has been spent fixing errors with IE. So much  fun. Honestly, it has been fun. Truth be told I think my effort has been successful. It, the full design, has translated rather nicely to IE7 and 8, given each browser's lack of support for media queries. Blah, blah, blah. I digress. Especially considering I've rocked the list concerning this very issue.
+
+But I was chatting up Justin today about the issues surrounding keyboard accessibility and showing which landmark is focused. Or "activated," in the context of IE7. But Justin urged me to email the list and pose a query. The question is how important is figuring out a solution for focus styling the UIO button in IE7? That said, I think it just might be important enough to actually write some Javascript. Only because it's for UIO and accessibility of all sorts is the key, right? What do you think?
+
+Johnny
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120528/80e70f33/attachment.html>
+

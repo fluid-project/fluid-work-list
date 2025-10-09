@@ -1,0 +1,90 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> FLUID-2652
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-2652&In-Reply-To=%3Cfa55c07a0908271851r6cff99eye4ab65c7d75ea021%40mail.gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="005139.html">
+   <LINK REL="Next"  HREF="005136.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>FLUID-2652</H1>
+    <B>Alison Benjamin</B> 
+    <A HREF="mailto:fluid-work%40fluidproject.org?Subject=Re%3A%20FLUID-2652&In-Reply-To=%3Cfa55c07a0908271851r6cff99eye4ab65c7d75ea021%40mail.gmail.com%3E"
+       TITLE="FLUID-2652">radiocontrolled at gmail.com
+       </A><BR>
+    <I>Fri Aug 28 01:51:26 UTC 2009</I>
+    <P><UL>
+        <LI>Previous message: <A HREF="005139.html">load testing for customBuild
+</A></li>
+        <LI>Next message: <A HREF="005136.html">Great blackberry news
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5132">[ date ]</a>
+              <a href="thread.html#5132">[ thread ]</a>
+              <a href="subject.html#5132">[ subject ]</a>
+              <a href="author.html#5132">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Hi,
+
+Here is a patch that enhances the Undo subcomponent for Inline Edit
+and will hopefully improve UX for screen reader users. It is a
+sub-issue of Fluid-2652: During user testing of Inline Edit, JAWS
+users didn't notice the presence of &quot;undo&quot; and &quot;redo&quot; features after
+they'd saved edits. You can access undo/redo by keyboard navigation,
+but this means that the user will only discover undo or redo if they
+are tabbing around. ARIA seemed like a good fit for addressing this
+problem.
+
+In this patch, in the undo subcomponent's options, the renderer (the
+function that renders the markup for the undo controls) gets the ARIA
+live region properties of aria-live = polite and aria-relevant=all.
+I've tested this with NVDA &amp; JAWS 10 &amp; FF3.
+
+In the Quickstart inline edit demo &amp; bspace Sakai inline edit demo
+where this options default is changed (the undo/redo links are images
+instead of text), I made sure the markup had these ARIA values as
+well. Unfortunately, unlike NVDA, JAWS didn't seem to announce
+additions of images like it does with text even though there are alt &amp;
+title tags. I tried a number of tactics (label for, aria-labelledby)
+which also didn't work. In the end, hiding the undo/redo links
+offscreen finally made this work with JAWS.
+
+<A HREF="http://issues.fluidproject.org/secure/attachment/10721/FLUID-2652.txt">http://issues.fluidproject.org/secure/attachment/10721/FLUID-2652.txt</A>
+
+Thanks,
+Alison
+
+</PRE>
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message: <A HREF="005139.html">load testing for customBuild
+</A></li>
+	<LI>Next message: <A HREF="005136.html">Great blackberry news
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#5132">[ date ]</a>
+              <a href="thread.html#5132">[ thread ]</a>
+              <a href="subject.html#5132">[ subject ]</a>
+              <a href="author.html#5132">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="http://fluidproject.org/mailman/listinfo/fluid-work">More information about the fluid-work
+mailing list</a><br>
+</body></html>

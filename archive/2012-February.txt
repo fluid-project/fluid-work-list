@@ -1,0 +1,3654 @@
+From acheetham at ocadu.ca  Wed Feb  1 22:34:38 2012
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Wed, 1 Feb 2012 22:34:38 +0000
+Subject: Question about guard listeners
+Message-ID: <ABFB59E5-9FF2-4F27-84B9-EE1DD3BA196C@ocadu.ca>
+
+
+Hey, Antranig,
+
+Thanks for the toggleButton review this afternoon - it's great to get feedback.
+
+I'm currently working on refactoring the captions model as we discussed in the channel last night, and I have a question about guard listeners.
+
+Guard listeners receive an applier object, but it isn't a full applier: it's a "bareApplier" with only the change request functions. Why is it not the full applier, e.g. including the model?
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+
+From antranig.basman at colorado.edu  Thu Feb  2 07:06:35 2012
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Thu, 02 Feb 2012 00:06:35 -0700
+Subject: [videoPlayer] Fluid 4559 - Re-wiring the timeupdate event to
+ control the timing for the updates on time progress and captions (#13)
+In-Reply-To: <fluid-project/videoPlayer/pull/13/c3761137@github.com>
+References: <fluid-project/videoPlayer/pull/13@github.com>
+ <fluid-project/videoPlayer/pull/13/c3761137@github.com>
+Message-ID: <4F2A35FB.1080106@colorado.edu>
+
+Thanks cindyli - this implementation is looking very close. Only some minor comments:
+
+js/VideoPlayer_intervalEventsConductor.js:
+
+i) The finalInit function at line 63 is redundant, the standard model grade automatically creates an applier 
+(you will need to add the model grade!)
+
+tests/js/VideoPlayerIntervalEventsConductorTests.js
+
+ii) The unit tests for this component should not use the HTML5 media element (which will probably not run on 
+IE8 etc.) - this aspect is already taken care of by the integration tests for this component. This test case 
+should use a synthetic, test-driven driver for the conductor as we discussed.
+
+iii) l87, 110: "success" and "error" are probably misleading names for these test cases since they are not 
+really testing any failure of the component - rather they are testing the change and non-change of the 
+interval.
+
+js/VideoPlayer_captionLoader.js
+
+iv) Thanks for the improved commenting and returned public implementation for "convertToMilli". Where do 
+such timestamps come from? Is it from one of the standard subtitle file formats? If so, this should be 
+documented, and the conversion function parameterised in the component rather than hardcoded in the impl at 
+lines 77 etc.
+
+
+Component is looking pretty good now!
+Cheers,
+A
+
+
+On 01/02/2012 09:00, Cindy Qi Li wrote:
+> @amb26 @colinbdclark : This pull request is ready again for the review. Thanks.
+>
+> ---
+> Reply to this email directly or view it on GitHub:
+> https://github.com/fluid-project/videoPlayer/pull/13#issuecomment-3761137
+
+
+From acheetham at ocadu.ca  Thu Feb  2 15:44:04 2012
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Thu, 2 Feb 2012 15:44:04 +0000
+Subject: Interactions for VideoPlayer captions button and menu
+Message-ID: <34A001EF-DCDE-4CFE-ABB0-F1B2FDA9060A@ocadu.ca>
+
+
+I met with James this morning to go over the desired interactions for the VideoPlayer captions button and menu. Here is a summary of our discussion.
+
+Mouse interactions
+------------------
+
+There will be a hover style for the CC button that will override any other styling that might be on the CC button.
+
+When the user clicks on the CC button
+- the menu will show
+- the visual styling of the button will change to reflect the fact that the menu is visible
+  - the "menu is visible" style is not the same as the hover style
+
+The menu will hide when any one of the following happens:
+- the user clicks on the CC button again
+- the user clicks on a language in the menu
+- the user clicks elsewhere in the interface
+
+The currently selected item in the menu will have  its own style. The menu items will have a hover style different than the 'currently selected' style.
+
+The styling of the CC button will change to reflect whether or not a caption is currently selected. The "captions are on" style is different than the "menu is currently showing" style.
+
+
+Keyboard interactions
+---------------------
+
+There will be a focus style for the CC button that will be different than the hover style.
+
+Tabbing to the CC button will focus it but not show the menu. Enter or space will show the menu.
+
+Once the menu is showing, arrow keys will move 'focus' within the menu items. This action alone will NOT actually 'activate' an item in the menu.
+
+Items selected with the arrow keys will be styled differently than the currently active selection. James is still deciding whether or not this style will be different than the hover style.
+
+While the menu is showing, enter or space will hide the menu. If the arrow keys had been used to change the selection, the new selection will be activated with the enter or space.
+
+If the user has used the arrow keys to select something but NOT yet pressed enter or space, tabbing away from the CC button will hide the menu WITHOUT activating the selected menu item.
+
+
+Implications for implementation
+-------------------------------
+
+This is sounding more and more like a drop-down (especially the mouse interactions), with a few differences, including:
+
+- by default, the appearance of the collapsed drop-down is the currently selected item (we want the CC button)
+- by default, pressing enter does not show the drop-down, as we'd like to have happen
+- by default, hovering does not leave behind any styling on the most-recently-selected item, which we want
+
+I imagine that some of these are easily overcome, and I suspect our implementation will be much simpler if we can use a drop-down. I'll investigate the specifics of what's involved in addressing the differences, including possible jQuery plugins.
+
+
+Please weigh in with any thoughts or suggestions!
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+
+From acheetham at ocadu.ca  Thu Feb  2 16:46:18 2012
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Thu, 2 Feb 2012 16:46:18 +0000
+Subject: Interactions for VideoPlayer captions button and menu
+In-Reply-To: <34A001EF-DCDE-4CFE-ABB0-F1B2FDA9060A@ocadu.ca>
+References: <34A001EF-DCDE-4CFE-ABB0-F1B2FDA9060A@ocadu.ca>
+Message-ID: <341456A0-01B7-421A-AB8F-43E2A62A2C5B@ocadu.ca>
+
+
+On 2012-02-02, at 10:44 AM, Cheetham, Anastasia wrote:
+
+> This is sounding more and more like a drop-down (especially the mouse interactions), with a few differences, including:
+
+
+At stand-up today, James mentioned that the drop-down will be come much more rich in functionality in the future, expanding beyond the role of selecting between choices. That sounds like a menu implemented using an html list might be more forward-thinking than an html <select>.
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+
+From cli at ocadu.ca  Thu Feb  2 18:47:48 2012
+From: cli at ocadu.ca (Li, Cindy)
+Date: Thu, 2 Feb 2012 18:47:48 +0000
+Subject: [videoPlayer] Fluid 4559 - Re-wiring the timeupdate event to
+ control the timing for the updates on time progress and captions (#13)
+In-Reply-To: <4F2A35FB.1080106@colorado.edu>
+References: <fluid-project/videoPlayer/pull/13@github.com>
+ <fluid-project/videoPlayer/pull/13/c3761137@github.com>
+ <4F2A35FB.1080106@colorado.edu>
+Message-ID: <24A42B2D-3C0E-4934-BB4E-8D4C6DEDD6A0@ocad.ca>
+
+Hi Antranig,
+
+> js/VideoPlayer_captionLoader.js
+> 
+> iv) Thanks for the improved commenting and returned public implementation for "convertToMilli". Where do such timestamps come from? Is it from one of the standard subtitle file formats? If so, this should be documented, and the conversion function parameterised in the component rather than hardcoded in the impl at lines 77 etc.
+
+Can you elaborate on "the conversion function parameterised in the component rather than hardcoded in the impl"? Do you mean defining the conversion function as an invoker?
+
+Thanks.
+
+Cindy
+
+From michelled33 at gmail.com  Fri Feb  3 22:55:15 2012
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Fri, 3 Feb 2012 17:55:15 -0500
+Subject: Universal Subtitles Accessibility Review
+Message-ID: <633A1410-C8D6-4643-A85E-8E811E0F2FCB@gmail.com>
+
+Hi James and Tona,
+
+I've put my notes from the accessibility review onto the wiki:
+http://wiki.fluidproject.org/display/fluid/Universal+Subtitles+Accessibility+Review+%28January+2012%29
+
+Let's meet next week to gather all our notes together.
+
+Have a good weekend!
+
+Michelle
+
+------------------------------------------------------------------------
+Michelle D'Souza
+Senior Inclusive Developer
+Inclusive Design Research Centre, OCAD University
+
+
+
+
+
+From colinbdclark at gmail.com  Fri Feb  3 23:04:11 2012
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Fri, 3 Feb 2012 18:04:11 -0500
+Subject: Universal Subtitles Accessibility Review
+In-Reply-To: <633A1410-C8D6-4643-A85E-8E811E0F2FCB@gmail.com>
+References: <633A1410-C8D6-4643-A85E-8E811E0F2FCB@gmail.com>
+Message-ID: <8CA8DE92-93A7-4B8D-BFE4-B65EA03AAEEB@gmail.com>
+
+This review looks awesome. One question, after reading the notes: what type of video were you captioning? A YouTube video, or from Vimeo, or in H.264/WebM player? I'm thinking it's worth making note of that, and also trying a few different formats to see how they compare. I'm guessing the video player being used will have an impact on the overall experience. For example, your note about the video being a focus trap in Firefox makes me think you were probably testing with a Flash-based player of some kind, since this is an inherent problem with Flash on non-IE browsers.
+
+It sounds to me like several of your observations could be pretty straightforward to fix. Is now a good time to start working Dean, Craig and others to get some patches in?
+
+Colin
+
+
+On 2012-02-03, at 5:55 PM, Michelle D'Souza wrote:
+
+> Hi James and Tona,
+> 
+> I've put my notes from the accessibility review onto the wiki:
+> http://wiki.fluidproject.org/display/fluid/Universal+Subtitles+Accessibility+Review+%28January+2012%29
+> 
+> Let's meet next week to gather all our notes together.
+> 
+> Have a good weekend!
+> 
+> Michelle
+> 
+> ------------------------------------------------------------------------
+> Michelle D'Souza
+> Senior Inclusive Developer
+> Inclusive Design Research Centre, OCAD University
+> 
+> 
+> 
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+http://fluidproject.org
+
+
+From antranig.basman at colorado.edu  Mon Feb  6 11:26:51 2012
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Mon, 06 Feb 2012 04:26:51 -0700
+Subject: [videoPlayer] Fluid 4559 - Re-wiring the timeupdate event to
+ control the timing for the updates on time progress and captions (#13)
+In-Reply-To: <24A42B2D-3C0E-4934-BB4E-8D4C6DEDD6A0@ocad.ca>
+References: <fluid-project/videoPlayer/pull/13@github.com>
+ <fluid-project/videoPlayer/pull/13/c3761137@github.com>
+ <4F2A35FB.1080106@colorado.edu>
+ <24A42B2D-3C0E-4934-BB4E-8D4C6DEDD6A0@ocad.ca>
+Message-ID: <4F2FB8FB.3000702@colorado.edu>
+
+Yes, an invoker tends to be the way we mostly do things like this, even if they aren't an amazingly elegant 
+solution. More heavyweight kinds of parameterisation might be a small component - or more lightweight ones 
+as some kind of event, if the semantics are suitable (in one part of the framework, the ARIA labeller, we 
+now have a single example of a "unicast event" but this is mainly to avoid a dependence on the IoC framework 
+in this low-level component).
+
+"Answers on a postcard" are still requested for a better solution than the invokers we have now... perhaps 
+the best substantial improvement there might be in the medium term is just to have a less bulky syntax than 
+the one we have now.
+
+For example, the following invoker
+
+                 basicInvoker1: {
+                     funcName: "test.componentWithInvoker.basicInvoker1",
+                     args: ["{test.componentWithInvoker}.options.someField"]
+                 },
+
+might one day be written in a much more compact notation as
+
+      basicInvoker1: "test.componentWithInvoker.basicInvoker1({test.componentWithInvoker}.options.someField)"
+
+This would actually be pretty straightforward change to the framework, if we thought that their bulkiness 
+were the biggest problem with invokers.
+
+this kind of thing ultimately points to the value of ceasing to code directly in JavaScript at all, but 
+instead in a "translated dialect" that compiles down to JavaScript (in the same mechanism as CoffeeScript) 
+where these kinds of specially encoded strings that we see inside IoC blocks are a proper syntactic part of 
+the language that can be checked in the IDE/editor.
+
+The other thing that can be said against invokers is that they are quite expensive to invoke - probably at 
+least 100x slower than a traditional function call and at least 10x slower than firing an event. This isn't 
+a problem in most applications, where one typically expects an invoker to be executed just once for each 
+event serviced from a user action, but would be a really unacceptable penalty in a function called in some 
+inner loop. Part of this is a simple "quality of implementation" issue, and another part of it is perhaps 
+being able to have some special syntax which could mark whether the IoC resolution of an invoker is "static" 
+and not expected to change after the first time it is executed. In this way, if we knew that the LOCATION of 
+the arguments to an invoker didn't change, we could speed it up to roughly the speed of an event - and if we 
+knew that in addition the VALUE of the arguments didn't change, we could speed it up to a normal function call.
+
+Sorry for this longwinded answer.... but this was partially to set the scene for the particular question, 
+"Why might one not use an invoker for convertToMillis"? Given this is a function that might be called onload 
+of a captions file for every line in it, this might indeed be a case where the performance characteristics 
+of today's invokers might be inadequate. It's best just to watch such issues and see if they emerge in 
+practice, but I just wanted to set the scene for thinking about "what kind of parameterisation should I use" 
+type questions in today's framework....
+
+
+On 02/02/2012 11:47, Li, Cindy wrote:
+> Hi Antranig,
+>
+>> js/VideoPlayer_captionLoader.js
+>>
+>> iv) Thanks for the improved commenting and returned public implementation for "convertToMilli". Where do such timestamps come from? Is it from one of the standard subtitle file formats? If so, this should be documented, and the conversion function parameterised in the component rather than hardcoded in the impl at lines 77 etc.
+>
+> Can you elaborate on "the conversion function parameterised in the component rather than hardcoded in the impl"? Do you mean defining the conversion function as an invoker?
+>
+> Thanks.
+>
+> Cindy
+
+
+From tonamonjo at gmail.com  Mon Feb  6 11:46:28 2012
+From: tonamonjo at gmail.com (tona monjo)
+Date: Mon, 6 Feb 2012 12:46:28 +0100
+Subject: Universal Subtitles Accessibility Review
+In-Reply-To: <633A1410-C8D6-4643-A85E-8E811E0F2FCB@gmail.com>
+References: <633A1410-C8D6-4643-A85E-8E811E0F2FCB@gmail.com>
+Message-ID: <CALdR=Q1u-mv5H31Xf3Gh5APs-SdT7+CrWoqy4D35Z9JxY1AEZw@mail.gmail.com>
+
+Hi Michelle,
+
+Thanks for uploading your notes! Let's talk when works best for you and
+James (what about Tuesday your 10am, for instance?).
+
+Tona
+
+
+
+On Fri, Feb 3, 2012 at 11:55 PM, Michelle D'Souza <michelled33 at gmail.com>wrote:
+
+> Hi James and Tona,
+>
+> I've put my notes from the accessibility review onto the wiki:
+>
+> http://wiki.fluidproject.org/display/fluid/Universal+Subtitles+Accessibility+Review+%28January+2012%29
+>
+> Let's meet next week to gather all our notes together.
+>
+> Have a good weekend!
+>
+> Michelle
+>
+> ------------------------------------------------------------------------
+> Michelle D'Souza
+> Senior Inclusive Developer
+> Inclusive Design Research Centre, OCAD University
+>
+>
+>
+>
+>
+
+
+-- 
+Tona Monjo
+LATENT, User Experience Design
+http://www.latent-design.com
+T (+34) 654 402 387
+Skype: tona.monjo
+Twitter: tona_monjo
+Blog: http://blogs.elpunt.cat/tonamonjo/
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120206/a1047309/attachment.html>
+
+From jobara at ocadu.ca  Mon Feb  6 16:18:49 2012
+From: jobara at ocadu.ca (Obara, Justin)
+Date: Mon, 6 Feb 2012 16:18:49 +0000
+Subject: HTML5 / CSS3 workshop cancelled for today
+Message-ID: <EE39AF14-E6F9-42FC-9170-5612AAB0FA6C@ocadu.ca>
+
+Hello,
+
+It seems like a lot of people who normally would attend the HTML5 and CSS3 workshop are away today. 
+Rather than have the meeting with only a few people, and having the rest try to catch up next week, we'll cancel this weeks meeting. 
+Next week should be back to the regular schedule though.
+
+See you then.
+Justin
+
+From cclark at ocadu.ca  Mon Feb  6 18:45:18 2012
+From: cclark at ocadu.ca (Clark, Colin)
+Date: Mon, 6 Feb 2012 18:45:18 +0000
+Subject: GPII architecture and development mailing list
+Message-ID: <2D2B75E5-B186-4A33-9B2D-59E5F20B558B@ocadu.ca>
+
+Hi all,
+
+Many of you have heard of the Global Public Inclusive Infrastructure, an effort to build open, personalized accessibility infrastructure for the web, desktop, and mobile. You can read more about the project here:
+
+http://gpii.net/
+
+Much of the overall architecture and development work is being coordinated under the umbrella of the Fluid community. We've got an excellent architecture steering committee consisting of accessibility experts from industry and open source, and we've put together a small development team to help out with the Cloud4all project in Europe. You'll see quite a few familiar Fluidic faces on this dev team, including Yura, Antranig, Kasper, and Steve Githens. We're very much interested in new contributors, too!
+
+To keep traffic on fluid-work low, we've set up a new GPII-focused architecture and development mailing list:
+
+http://lists.gpii.net/cgi-bin/mailman/listinfo/architecture
+
+If you're interested in following or contributing to the GPII, you'll want to sign up for this mailing list. If you've worked on past IDRC personalization projects such as Web4All or TILE, I imagine you'll be especially interested in following along and sharing your experience.
+
+Colin
+
+---
+Colin Clark
+Lead Software Architect,
+Inclusive Design Research Centre, OCAD University
+http://inclusivedesign.ca
+
+
+From cli at ocadu.ca  Mon Feb  6 21:42:23 2012
+From: cli at ocadu.ca (Li, Cindy)
+Date: Mon, 6 Feb 2012 21:42:23 +0000
+Subject: [videoPlayer] Fluid 4559 - Re-wiring the timeupdate event to
+ control the timing for the updates on time progress and captions (#13)
+In-Reply-To: <4F2FB8FB.3000702@colorado.edu>
+References: <fluid-project/videoPlayer/pull/13@github.com>
+ <fluid-project/videoPlayer/pull/13/c3761137@github.com>
+ <4F2A35FB.1080106@colorado.edu>
+ <24A42B2D-3C0E-4934-BB4E-8D4C6DEDD6A0@ocad.ca>, <4F2FB8FB.3000702@colorado.edu>
+Message-ID: <6AE137E66B581F4EB62A6F3029DA7AAF0397415D@ocadmail-maildb.ocad.ca>
+
+Hi Antranig,
+
+Thanks for taking the time to share the thoughts and explain in such a detail.
+
+Your suggestions have been applied. The pull request for this branch is ready for another round of review,
+
+https://github.com/fluid-project/videoPlayer/pull/13
+
+Cheers!
+
+Cindy
+________________________________________
+From: Antranig Basman [antranig.basman at colorado.edu]
+Sent: 06 February 2012 06:26
+To: Li, Cindy
+Cc: Fluid Work
+Subject: Re: [videoPlayer] Fluid 4559 - Re-wiring the timeupdate event to control the timing for the updates on time progress and captions (#13)
+
+Yes, an invoker tends to be the way we mostly do things like this, even if they aren't an amazingly elegant
+solution. More heavyweight kinds of parameterisation might be a small component - or more lightweight ones
+as some kind of event, if the semantics are suitable (in one part of the framework, the ARIA labeller, we
+now have a single example of a "unicast event" but this is mainly to avoid a dependence on the IoC framework
+in this low-level component).
+
+"Answers on a postcard" are still requested for a better solution than the invokers we have now... perhaps
+the best substantial improvement there might be in the medium term is just to have a less bulky syntax than
+the one we have now.
+
+For example, the following invoker
+
+                 basicInvoker1: {
+                     funcName: "test.componentWithInvoker.basicInvoker1",
+                     args: ["{test.componentWithInvoker}.options.someField"]
+                 },
+
+might one day be written in a much more compact notation as
+
+      basicInvoker1: "test.componentWithInvoker.basicInvoker1({test.componentWithInvoker}.options.someField)"
+
+This would actually be pretty straightforward change to the framework, if we thought that their bulkiness
+were the biggest problem with invokers.
+
+this kind of thing ultimately points to the value of ceasing to code directly in JavaScript at all, but
+instead in a "translated dialect" that compiles down to JavaScript (in the same mechanism as CoffeeScript)
+where these kinds of specially encoded strings that we see inside IoC blocks are a proper syntactic part of
+the language that can be checked in the IDE/editor.
+
+The other thing that can be said against invokers is that they are quite expensive to invoke - probably at
+least 100x slower than a traditional function call and at least 10x slower than firing an event. This isn't
+a problem in most applications, where one typically expects an invoker to be executed just once for each
+event serviced from a user action, but would be a really unacceptable penalty in a function called in some
+inner loop. Part of this is a simple "quality of implementation" issue, and another part of it is perhaps
+being able to have some special syntax which could mark whether the IoC resolution of an invoker is "static"
+and not expected to change after the first time it is executed. In this way, if we knew that the LOCATION of
+the arguments to an invoker didn't change, we could speed it up to roughly the speed of an event - and if we
+knew that in addition the VALUE of the arguments didn't change, we could speed it up to a normal function call.
+
+Sorry for this longwinded answer.... but this was partially to set the scene for the particular question,
+"Why might one not use an invoker for convertToMillis"? Given this is a function that might be called onload
+of a captions file for every line in it, this might indeed be a case where the performance characteristics
+of today's invokers might be inadequate. It's best just to watch such issues and see if they emerge in
+practice, but I just wanted to set the scene for thinking about "what kind of parameterisation should I use"
+type questions in today's framework....
+
+
+On 02/02/2012 11:47, Li, Cindy wrote:
+> Hi Antranig,
+>
+>> js/VideoPlayer_captionLoader.js
+>>
+>> iv) Thanks for the improved commenting and returned public implementation for "convertToMilli". Where do such timestamps come from? Is it from one of the standard subtitle file formats? If so, this should be documented, and the conversion function parameterised in the component rather than hardcoded in the impl at lines 77 etc.
+>
+> Can you elaborate on "the conversion function parameterised in the component rather than hardcoded in the impl"? Do you mean defining the conversion function as an invoker?
+>
+> Thanks.
+>
+> Cindy
+
+
+From johnny at abledaccess.com  Tue Feb  7 18:57:02 2012
+From: johnny at abledaccess.com (Johnny Taylor)
+Date: Tue, 7 Feb 2012 13:57:02 -0500
+Subject: Fl-fix...
+Message-ID: <A96E7032-D6ED-495D-9A48-6286949BCF59@abledaccess.com>
+
+Hey,
+
+Interesting issue. Since early yesterday morning I've been experiencing am odd behaviour, but wasn't to concerned, as I thought it would be a quick fix, so I went about some other stuff, hoping to come back to it after I finished my thought. A mistake! It was a few hours before I had a chance to come back to iit. And the fix didn't work. And I'd forgotten the specifics of what led me to the problem in the first place. Blah, blah, blah. 
+
+Anyway I couldn't figure out why half of a set of icons was disappearing. Long, long, long story short, the class fl-fix was the issue. It worked insofar as it contained it's descendants, but I was also using negative margins to extend the bottom of the icons below the bottom of they're container. 
+
+Michelle encouraged me to email the list. And I haven't had two seconds to inspect the fl-fix class itself, but Michelle and I thought it'd be of value to let the community know, in case anyone else gets stumped for a day.
+
+Johnny
+
+johnny at abledaccess.com
+http://abledaccess.com
+? And the solution is inclusion
+
+
+
+
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120207/b704f1c0/attachment.html>
+
+From obara.justin at gmail.com  Tue Feb  7 19:13:15 2012
+From: obara.justin at gmail.com (Justin Obara)
+Date: Tue, 7 Feb 2012 14:13:15 -0500
+Subject: Fl-fix...
+In-Reply-To: <A96E7032-D6ED-495D-9A48-6286949BCF59@abledaccess.com>
+References: <A96E7032-D6ED-495D-9A48-6286949BCF59@abledaccess.com>
+Message-ID: <BA48AAA6-263D-4DCF-A4CE-6A34CD8F04AD@gmail.com>
+
+Hi Johnny,
+
+That is interesting. In Infusion 1.4 we added a second clearfix option called fl-clearfix. You may want to give that a try to see if it fixes this problem
+The two options do have slightly different affects, as you can see by running through the demo http://fluidproject.org/releases/1.4/demos/fss/clearfix/html/clearfix.html
+
+Let us know if that helps.
+
+Thanks
+Justin
+
+On 2012-02-07, at 1:57 PM, Johnny Taylor wrote:
+
+> Hey,
+> 
+> Interesting issue. Since early yesterday morning I've been experiencing am odd behaviour, but wasn't to concerned, as I thought it would be a quick fix, so I went about some other stuff, hoping to come back to it after I finished my thought. A mistake! It was a few hours before I had a chance to come back to iit. And the fix didn't work. And I'd forgotten the specifics of what led me to the problem in the first place. Blah, blah, blah. 
+> 
+> Anyway I couldn't figure out why half of a set of icons was disappearing. Long, long, long story short, the class fl-fix was the issue. It worked insofar as it contained it's descendants, but I was also using negative margins to extend the bottom of the icons below the bottom of they're container. 
+> 
+> Michelle encouraged me to email the list. And I haven't had two seconds to inspect the fl-fix class itself, but Michelle and I thought it'd be of value to let the community know, in case anyone else gets stumped for a day.
+> 
+> Johnny
+> 
+> johnny at abledaccess.com
+> http://abledaccess.com
+> ? And the solution is inclusion
+> 
+> 
+> 
+> 
+> 
+> 
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120207/564c2bbc/attachment.html>
+
+From jyoon at ocadu.ca  Tue Feb  7 21:20:37 2012
+From: jyoon at ocadu.ca (James W. Yoon)
+Date: Tue, 7 Feb 2012 16:20:37 -0500
+Subject: Fluid's helping with Universal Subtitles!
+In-Reply-To: <CAOcoXny4yNjaYUBJqurMW13++_rg3T_R5f4Q45_mskxGhXy97Q@mail.gmail.com>
+References: <916B7D30-7E64-4BD8-A5C9-BB1B50C5440A@ocadu.ca>
+ <CAOcoXnyX3XKquGCHzy_j6g+yNYhMqgpReawqXP_UmaRPMZ00NA@mail.gmail.com>
+ <9C8178DB-E130-4FA4-8026-1AB3397EE9AB@ocad.ca>
+ <CAOcoXny4yNjaYUBJqurMW13++_rg3T_R5f4Q45_mskxGhXy97Q@mail.gmail.com>
+Message-ID: <ADDFE83F-0B34-4270-9EFE-F71EC31C59FA@ocadu.ca>
+
+Hi Dean,
+
+We're just about done our overall review. We've done both an accessibility walkthrough and user testing with about a dozen users in two different countries (Canada and Spain), including some with motor challenges, vision impairment, or blindness.
+
+Would you have time early next week to chat about the results? Monday (February 13), Tuesday (February 14), or Wednesday (February 15) before noon Eastern would work for Michelle, Tona, and me.
+
+Best,
+James
+
+On 2012-01-17, at 9:14 PM, Dean Jansen wrote:
+
+> Hi Michelle,
+> 
+> Very exciting! 
+> 
+> And yes, a broader discussion with some of our product team, once the review is complete, sounds great.
+> 
+> Best,
+> Dean
+> 
+> 
+> 
+> On Tue, Jan 17, 2012 at 6:39 PM, D'Souza, Michelle <mdsouza at ocadu.ca> wrote:
+> Hi Dean,
+> 
+> I'm also excited about this partnership - I've wanted to work on this since Nicholas came by and chatted with us last year. :)
+> 
+> We've started with some background work like getting familiar with what Universal Subtitles is and how the current interactions work. James and Tona have done some user testing and are working on consolidating their notes and findings. It should be interesting to go through what they've found. I expect to do an accessibility review by the end of the week which will hopefully lead to some simple fixes and improvements. 
+> 
+> Once we've gathered our findings it would be really great to meet with the larger team to talk it all through. 
+> 
+> Michelle
+> 
+>  
+> ------------------------------------------------------------------------
+> Michelle D'Souza
+> Senior Inclusive Developer
+> Inclusive Design Research Centre, OCAD University
+> 
+> 
+> 
+> On 2011-12-22, at 4:59 PM, Dean Jansen wrote:
+> 
+>> Hey Colin, 
+>> 
+>> Thanks for helping to organize this project; I'm really excited that our orgs will be working together!
+>> 
+>> Maybe in January, when things kick off, we can do an introductory thread to Craig (product director), Arthur (lead dev), and the rest of the team. Just let me know when you guys would like to do that. In the mean time, enjoy the holidays and have a great new year.
+>> 
+>> Best,
+>> Dean
+>> 
+>> 
+>> 
+>> On Thu, Dec 22, 2011 at 12:23 PM, Clark, Colin <cclark at ocadu.ca> wrote:
+>> Hey everyone,
+>> 
+>> I had a nice chat this afternoon with Dean Jansen from the Participatory Culture Foundation about how Fluid can help out with the accessibility of Universal Subtitles (http://www.universalsubtitles.org/). As part of our Floe roadmap, we're keen to be both users of and contributors to Universal Subtitles, so this seems like a great way to engage with them.
+>> 
+>> To start, James and Tona have been working on some usability testing ideas for Universal Subtitles in our wiki:
+>> 
+>> http://wiki.fluidproject.org/display/fluid/Universal+Subtitles+user+testing+protocol
+>> 
+>> In the new year, we're planning to recruit some users (including those with disabilities) to try out Universal Subtitles and share their experiences. This will give us a "big picture" view of how we can help contribute to its usability and accessibility. On the other side, I've volunteered Michelle (eek!) to help coordinate some technical-level accessibility UX Walkthroughs of Universal Subtitles, testing both in a keyboard-only situation as well as with some assistive technologies. From there, we'll work closely with the Universal Subtitles community to triage the issues and submit some patches to help make improvements.
+>> 
+>> In terms of timelines, we're hoping to get started with some of the testing during the second week in January, once we've settled in after the holiday break. PCF has offered to have a developer help us with triaging and bug fixing towards the end of January.
+>> 
+>> If anyone is interested in lending a hand by helping with accessibility testing or participating in James and Tona's user testing, please don't hesitate to get involved--we'd love to have you!
+>> 
+>> Have a great holiday,
+>> 
+>> Colin
+>> 
+>> ---
+>> Colin Clark
+>> Lead Software Architect,
+>> Inclusive Design Research Centre, OCAD University
+>> http://inclusivedesign.ca
+>> 
+>> 
+> 
+> 
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120207/be4299f0/attachment.html>
+
+From obara.justin at gmail.com  Wed Feb  8 13:13:48 2012
+From: obara.justin at gmail.com (Justin Obara)
+Date: Wed, 8 Feb 2012 08:13:48 -0500
+Subject: Some Fluid sites are down
+Message-ID: <5DB7D217-7CD6-4BFE-B35B-3F73946F94E7@gmail.com>
+
+We are having a bit of technical difficulty with some of our servers. We will have them up as soon as possible. Sorry for the inconvenience.
+
+The affected sites include:
+
+build.fluidproject.org
+builder.fluidproject.org
+swarm.fluidproject.org
+wiki.fluidproject.org
+issues.fluidproject.org
+rsf.fluidproject.org
+source.fluidproject.org
+
+dev.floeproject.org
+floeproject.org
+www.floeproject.org
+accessibility.floeproject.org
+handbook.floeproject.org
+dev.handbook.floeproject.org
+
+fluidengage.org
+www.fluidengage.org
+
+wiki.gpii.net
+
+- Justin
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120208/29f042f1/attachment.html>
+
+From jyoon at ocadu.ca  Wed Feb  8 15:02:25 2012
+From: jyoon at ocadu.ca (James W. Yoon)
+Date: Wed, 8 Feb 2012 10:02:25 -0500
+Subject: Fluid's helping with Universal Subtitles!
+In-Reply-To: <CAOcoXnxogbsvw5Lhe3nip0xziY1=bQ_4JZADgpRx0-A=Y_f=6g@mail.gmail.com>
+References: <916B7D30-7E64-4BD8-A5C9-BB1B50C5440A@ocadu.ca>
+ <CAOcoXnyX3XKquGCHzy_j6g+yNYhMqgpReawqXP_UmaRPMZ00NA@mail.gmail.com>
+ <9C8178DB-E130-4FA4-8026-1AB3397EE9AB@ocad.ca>
+ <CAOcoXny4yNjaYUBJqurMW13++_rg3T_R5f4Q45_mskxGhXy97Q@mail.gmail.com>
+ <ADDFE83F-0B34-4270-9EFE-F71EC31C59FA@ocadu.ca>
+ <CAOcoXnxogbsvw5Lhe3nip0xziY1=bQ_4JZADgpRx0-A=Y_f=6g@mail.gmail.com>
+Message-ID: <A76B23C2-6D14-4E2D-A4E5-FEB641D19025@ocadu.ca>
+
+Works for us. Talk to you next week!
+
+Best,
+James
+
+On 2012-02-08, at 9:49 AM, Dean Jansen wrote:
+
+> Hi James,
+> 
+> That's awesome news... really looking forward to hearing how things went!
+> 
+> Shall we plan to chat at 11am ET on Wed the 15th?
+> 
+> Best,
+> Dean
+> 
+> 
+> On Tue, Feb 7, 2012 at 4:20 PM, James W. Yoon <jyoon at ocadu.ca> wrote:
+> Hi Dean,
+> 
+> We're just about done our overall review. We've done both an accessibility walkthrough and user testing with about a dozen users in two different countries (Canada and Spain), including some with motor challenges, vision impairment, or blindness.
+> 
+> Would you have time early next week to chat about the results? Monday (February 13), Tuesday (February 14), or Wednesday (February 15) before noon Eastern would work for Michelle, Tona, and me.
+> 
+> Best,
+> James
+> 
+> On 2012-01-17, at 9:14 PM, Dean Jansen wrote:
+> 
+>> Hi Michelle,
+>> 
+>> Very exciting! 
+>> 
+>> And yes, a broader discussion with some of our product team, once the review is complete, sounds great.
+>> 
+>> Best,
+>> Dean
+>> 
+>> 
+>> 
+>> On Tue, Jan 17, 2012 at 6:39 PM, D'Souza, Michelle <mdsouza at ocadu.ca> wrote:
+>> Hi Dean,
+>> 
+>> I'm also excited about this partnership - I've wanted to work on this since Nicholas came by and chatted with us last year. :)
+>> 
+>> We've started with some background work like getting familiar with what Universal Subtitles is and how the current interactions work. James and Tona have done some user testing and are working on consolidating their notes and findings. It should be interesting to go through what they've found. I expect to do an accessibility review by the end of the week which will hopefully lead to some simple fixes and improvements. 
+>> 
+>> Once we've gathered our findings it would be really great to meet with the larger team to talk it all through. 
+>> 
+>> Michelle
+>> 
+>>  
+>> ------------------------------------------------------------------------
+>> Michelle D'Souza
+>> Senior Inclusive Developer
+>> Inclusive Design Research Centre, OCAD University
+>> 
+>> 
+>> 
+>> On 2011-12-22, at 4:59 PM, Dean Jansen wrote:
+>> 
+>>> Hey Colin, 
+>>> 
+>>> Thanks for helping to organize this project; I'm really excited that our orgs will be working together!
+>>> 
+>>> Maybe in January, when things kick off, we can do an introductory thread to Craig (product director), Arthur (lead dev), and the rest of the team. Just let me know when you guys would like to do that. In the mean time, enjoy the holidays and have a great new year.
+>>> 
+>>> Best,
+>>> Dean
+>>> 
+>>> 
+>>> 
+>>> On Thu, Dec 22, 2011 at 12:23 PM, Clark, Colin <cclark at ocadu.ca> wrote:
+>>> Hey everyone,
+>>> 
+>>> I had a nice chat this afternoon with Dean Jansen from the Participatory Culture Foundation about how Fluid can help out with the accessibility of Universal Subtitles (http://www.universalsubtitles.org/). As part of our Floe roadmap, we're keen to be both users of and contributors to Universal Subtitles, so this seems like a great way to engage with them.
+>>> 
+>>> To start, James and Tona have been working on some usability testing ideas for Universal Subtitles in our wiki:
+>>> 
+>>> http://wiki.fluidproject.org/display/fluid/Universal+Subtitles+user+testing+protocol
+>>> 
+>>> In the new year, we're planning to recruit some users (including those with disabilities) to try out Universal Subtitles and share their experiences. This will give us a "big picture" view of how we can help contribute to its usability and accessibility. On the other side, I've volunteered Michelle (eek!) to help coordinate some technical-level accessibility UX Walkthroughs of Universal Subtitles, testing both in a keyboard-only situation as well as with some assistive technologies. From there, we'll work closely with the Universal Subtitles community to triage the issues and submit some patches to help make improvements.
+>>> 
+>>> In terms of timelines, we're hoping to get started with some of the testing during the second week in January, once we've settled in after the holiday break. PCF has offered to have a developer help us with triaging and bug fixing towards the end of January.
+>>> 
+>>> If anyone is interested in lending a hand by helping with accessibility testing or participating in James and Tona's user testing, please don't hesitate to get involved--we'd love to have you!
+>>> 
+>>> Have a great holiday,
+>>> 
+>>> Colin
+>>> 
+>>> ---
+>>> Colin Clark
+>>> Lead Software Architect,
+>>> Inclusive Design Research Centre, OCAD University
+>>> http://inclusivedesign.ca
+>>> 
+>>> 
+>> 
+>> 
+> 
+> 
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120208/d1b8542a/attachment.html>
+
+From antranig.basman at colorado.edu  Thu Feb  9 11:35:01 2012
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Thu, 09 Feb 2012 04:35:01 -0700
+Subject: [videoPlayer] Fluid 4559 - Re-wiring the timeupdate event to
+ control the timing for the updates on time progress and captions (#13)
+In-Reply-To: <6AE137E66B581F4EB62A6F3029DA7AAF0397415D@ocadmail-maildb.ocad.ca>
+References: <fluid-project/videoPlayer/pull/13@github.com>
+ <fluid-project/videoPlayer/pull/13/c3761137@github.com>
+ <4F2A35FB.1080106@colorado.edu>
+ <24A42B2D-3C0E-4934-BB4E-8D4C6DEDD6A0@ocad.ca>,
+ <4F2FB8FB.3000702@colorado.edu>
+ <6AE137E66B581F4EB62A6F3029DA7AAF0397415D@ocadmail-maildb.ocad.ca>
+Message-ID: <4F33AF65.7050005@colorado.edu>
+
+Thanks, cindy - looking very good now, and the remaining comments are very minor -
+
+js/VideoPlayer_captionLoader.js line 42
+              args: ["@0"]
+
+This style of referring to arguments in IoC configuration is deprecated and will be removed in a coming 
+version of the framework. Please use "{arguments}.0" instead
+
+Thanks for the comment on this impl which refers readers to the WebVTT or json format - could we have a link 
+which explicitly directs the reader to the standard in question where the definition of this time format 
+appears (I hope!) - which is the "json format"?
+
+js/VideoPlayer_intervalEventsConductor.js line 87
+        for (var intervalId in intervalList) {
+
+I believe that intervalList is an array (as described in the component comments) and so this form of 
+iteration is not one that we encourage. Should our JIRA come back up, you can read discussion on this kind 
+of issue at http://issues.fluidproject.org/browse/FLUID-4028
+
+I encourage a replacement of this search for the interval with an idiomatic use of the fluid.find function, 
+which guarantees to iterate safely over whatever kind of container the user has supplied.
+
+VideoPlayerIntervalEventsConductorTests.js
+
+Good work on removing all references to the HTML5 driver from this file. I am puzzled about why and how the 
+interval Ids become converted to strings, e.g. "0" rather than the numerical indexes that they doubtless are 
+in the interval list. I can't easily see where in the implementation of either the component or the test 
+cases this occurs.... this shouldn't happen as far as I can see. Can you discover where it happens and 
+explain it? (And preferably, make it go away : P)
+
+
+
+On 06/02/2012 14:42, Li, Cindy wrote:
+> Hi Antranig,
+>
+> Thanks for taking the time to share the thoughts and explain in such a detail.
+>
+> Your suggestions have been applied. The pull request for this branch is ready for another round of review,
+>
+> https://github.com/fluid-project/videoPlayer/pull/13
+>
+> Cheers!
+>
+> Cindy
+>
+
+From cli at ocadu.ca  Thu Feb  9 19:04:47 2012
+From: cli at ocadu.ca (Li, Cindy)
+Date: Thu, 9 Feb 2012 19:04:47 +0000
+Subject: [videoPlayer] Fluid 4559 - Re-wiring the timeupdate event to
+ control the timing for the updates on time progress and captions (#13)
+In-Reply-To: <4F33AF65.7050005@colorado.edu>
+References: <fluid-project/videoPlayer/pull/13@github.com>
+ <fluid-project/videoPlayer/pull/13/c3761137@github.com>
+ <4F2A35FB.1080106@colorado.edu>
+ <24A42B2D-3C0E-4934-BB4E-8D4C6DEDD6A0@ocad.ca>, <4F2FB8FB.3000702@colorado.edu>
+ <6AE137E66B581F4EB62A6F3029DA7AAF0397415D@ocadmail-maildb.ocad.ca>
+ <4F33AF65.7050005@colorado.edu>
+Message-ID: <33E01F04-D667-4C2C-8B67-EC01A1132336@ocad.ca>
+
+Hi Antranig, thanks for the comments. All has been done and your further review please. More comments inline.
+
+> Thanks for the comment on this impl which refers readers to the WebVTT or json format - could we have a link which explicitly directs the reader to the standard in question where the definition of this time format appears (I hope!) - which is the "json format"?
+
+The caption file in json that is currently used in the video player is made up by ourselves, which doesn't have any published standard for the users to follow. However, the timestamp part is fortunately WebVTT format compatible. I have added the link that points to there. Thanks for mentioning about the standard, while reading it, I noticed the hour portion ("hh:") is actually optional rather than mandatory. This finding has been implemented in the function.
+
+BTW, the self-digested json caption file will soon be replaced by the captionator and its supported WebVTT file format.
+
+> Good work on removing all references to the HTML5 driver from this file. I am puzzled about why and how the interval Ids become converted to strings, e.g. "0" rather than the numerical indexes that they doubtless are in the interval list. I can't easily see where in the implementation of either the component or the test cases this occurs.... this shouldn't happen as far as I can see. Can you discover where it happens and explain it? (And preferably, make it go away : P)
+
+Yes, the stringly liked interval Ids have been fixed with fluid.find. :)
+
+> 
+> 
+> On 06/02/2012 14:42, Li, Cindy wrote:
+>> Hi Antranig,
+>> 
+>> Thanks for taking the time to share the thoughts and explain in such a detail.
+>> 
+>> Your suggestions have been applied. The pull request for this branch is ready for another round of review,
+>> 
+>> https://github.com/fluid-project/videoPlayer/pull/13
+>> 
+>> Cheers!
+>> 
+>> Cindy
+>> 
+
+
+From michelled33 at gmail.com  Mon Feb 13 22:08:40 2012
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Mon, 13 Feb 2012 17:08:40 -0500
+Subject: Nomination for Commit Access: Yura Zenevich
+Message-ID: <45A237F5-30C9-421D-90C1-82EDDBAB7805@gmail.com>
+
+Hi everyone,
+
+I'd like to nominate Yura for commit access. Yura has been working on Collection Space for almost two years.  In that time, Yura has become the main UI developer on the project and is now mentoring other developers working on Collection Space. You can take a look at his Collection Space work here: https://github.com/yzen/ui
+
+Yura has a very good grasp of the IoC framework of Infusion and has been assisting many people in the community in using the framework. He recently gave a workshop to the Collection Space community on the UI layer: https://github.com/yzen/CSPACE-UI-Workshop. I personally think the tests that Yura wrote for the workshop are great examples of building Infusion components and should be added to our main documentation: https://github.com/yzen/CSPACE-UI-Workshop/blob/master/test.js
+
+The process for granting commit access is documented on the wiki: http://wiki.fluidproject.org/x/vBEa  The next step is a private vote on the committers list with a follow up e-mail on this list. 
+
+Thanks,
+
+Michelle
+
+
+
+------------------------------------------------------------------------
+Michelle D'Souza
+Senior Inclusive Developer
+Inclusive Design Research Centre, OCAD University
+
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120213/8bc609e4/attachment.html>
+
+From acheetham at ocadu.ca  Wed Feb 15 16:56:58 2012
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Wed, 15 Feb 2012 16:56:58 +0000
+Subject: Clicking button doesn't cause focus on Mac?
+Message-ID: <84406719-BECA-4D97-8FBA-BE99A51996D9@ocadu.ca>
+
+
+I'm observing a strange problem I'm hoping someone might be able to shed some light on.
+
+- On a Mac, when the mouse is used to click on an HTML button, the button does not get focus. I've observed this in Firefox, Safari and Chrome.
+
+- On Windows, the button *does* get focus.
+
+
+I've created a very simple test file that illustrates this using our DebugFocus utility:
+    https://github.com/acheetham/infusion/tree/focusBlurTest
+
+The file is in the manual-tests folder:
+    https://github.com/acheetham/infusion/blob/focusBlurTest/src/webapp/tests/manual-tests/html/focusBlurTest.html
+
+If you view the console while tabbing and clicking about the various elements on this page, you'll see that on a Mac, clicking on one of the buttons will blur any other element that has focus, but will not cause a focus event on the button.
+
+Does anyone have any idea why this might be happening?
+
+
+NOTE: I've noticed that the DebugFocus utility does not log= the focus and blur events in Chrome or Safari (regardless of platform). I haven't yet figured out why - any ideas?
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+
+From anovak at ocadu.ca  Wed Feb 15 21:29:10 2012
+From: anovak at ocadu.ca (Novak, Alexey)
+Date: Wed, 15 Feb 2012 21:29:10 +0000
+Subject: videoPlayer tests
+Message-ID: <D3A6F348-EC77-4A4D-A307-ECD29DB04DE3@ocadu.ca>
+
+Hi there,
+
+So I did my first round of tests for the videoPlayer and its integration into Mammals.html demo page. I'm pretty sure that some of my feedback could by subjective and might even conflict with the ideas presented in the wireframes by James and Joanna. That is why any feedback or comments on any of my points would be more than welcome.
+
+Used Cindy's branch for testing:
+https://github.com/cindyli/videoPlayer/tree/FLUID-4587-4546
+
+Did 2 set of tests: First is videoPlayer page itself and then the page where videoPlayer is integrated into Mammals page.
+Important that most of the first round remarks are applicable to the Mammals page as well.
+
+Browser used for testing: Firefox 10.0.1
+
+
+
+videoPlayer -> /demos/VideoPlayer.html
+
+
+  1.  videoPlayer starts maximized an then resizes itself to the normal sizes. The effect is more visible if the FireBug is on.  Is this how it's suppose to be?
+  2.  Alt Label "Mute" is being displayed below the sound slider which makes it very hard to read when you hover over Mute/Unmute button.
+  3.  Clicking Mute/Unmute button will leave sound slider in the videoPlayer control panel. Is this how it's suppose to be?
+  4.  UIO. If you set text size to the max it will shift some of the  elements in the control panel to be on a separate line. I assumed that the expected effect suppose to change the videoPlayer sizes but also would keep its structure and form. Is this how it's suppose to be?
+  5.  UIO. Weird case. If you set text size to the max it will increase font size as well as videoPlayer control button sizes. Now refresh the page, text will stay resized while buttons will be small.
+  6.  UIO. When you set a Text Size to the max as well as Spacing to the max you will see how caption area will be overlapped with time slider. Presumably should be solved by using captionator?
+  7.  Whenever you have captions on the screen (play or pause does not matter). Changing caption language will remove a caption panel from the videoPlayer. Presumably should be solved by using captionator?
+  8.  UIO. Weird case. The issue which is an agglomeration of the issues listed above. videoPlayer looks very confusing and hard to use if you set everything to the max Text Size, Line Spacing and Make Inputs Larger.
+  9.  UIO.  In the top bar. Emphasize links tells in the description: Makes links larger, bold, and underlined. But it increases the size of the sliding box in the time and sound slider. Is this how it's suppose to be?
+  10. Caption area is not clickable through. Is this how it's suppose to be? Presumably should be solved by using captionator?
+  11. videoPlayer shows a captions control panel right in between the other video control buttons when you click on Captions button instead of showing a panel popup or a separate clearly distinctive div panel. This action also sets caption button on top of all other control buttons? pretty interesting UI changes.
+  12. Very minor comment - do we need to show the alt for captions even when we clicked the button? (youtube example does not do it). I presumed that user aware of what he/she clicks on the screen and reads first. Otherwise you need to move mouse away from the captions button so that Alt would not hover over the controls area blocking the appeared panel. All alts are left aligned with button but not centred relative to the buttons?
+  13. The whole dom expansion of the elements tend to expand to the bottom relative to the elements which causes interactions (e.g. When you hover over sound button a sound slider will appear at the bottom expanding . A new captions menu will also extend video controls shifting all other controls lower relative to their initial positioning). Does it make more sense to modify dom modifications so that new elements appear above the videoPlayer or expansion goes from bottom to the top. (again I bring youtube example since it is very convenient to watch video and modify its settings without seeing too many modifications to the DOM of the page and without additional scrolling respectively). As a good example would be: Make videoPlayer fullscreen, then you are forced to scroll down a browser window every single time you want to adjust volume since the volume slider will expand the video component at the bottom. Furthermore you have to keep your mouse close to the appeared slider otherwise the panel will go away which forces to use mouse wheel only.
+
+mammals demo -> /demos/Mammals.html
+
+
+  1.  Weird case. If you set UIO options on the videoPlayer page and then navigate away to the Mammals page all UIO options will be applied EVEN to the top UIO panel itself. You can observe the same behaviour if you navigate away from Mammals page to videoPlayer. Is this how it's suppose to be?
+  2.  The first video on the page does not work. It does not show video current time as well as total time of the video. If you click play/pause multiple time you will make video current time appear there.
+  3.  Almost the same as #2 one. If you click maximize/minimize multiple times you will see an interesting effect. The videoPlayer container will shrink to 0 size positioning all controls in one vertical line.
+  4.  The caption controllers modify caption settings only for the second video on the screen.
+  5.  When you maximize videos they will be shifted far to the right.
+  6.  Some captions are on top of the video which completely blocks UI interactions with the video if you set Text and Line spacing to the max. Related to the remark #10 and #6 of the videoPlayer tests.
+  7.  Very minor comment - every video is inside of some black container. Is this how it's suppose to be?
+
+
+This is it for now. I got this list by spending a bit of time in the morning, but might spend a bit more time later today to get some more remarks.
+As I mentioned any feedback or comments are welcome.
+
+Don't get me wrong, I just want to improve things rather than to show that something is wrong.
+
+
+Thanks,
+Alex
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120215/8cbabb65/attachment.html>
+
+From antranig.basman at colorado.edu  Thu Feb 16 07:42:28 2012
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Thu, 16 Feb 2012 00:42:28 -0700
+Subject: Captionator
+Message-ID: <4F3CB364.4040000@colorado.edu>
+
+Unfortunately we didn't get round to our architecture chat re. the captionator in the last couple of days... 
+shamefully for open source morals, michelled and I had a private chat yesterday in which we considered that 
+returning the  captions.sources option to being an array to match video.sources was a sound idea, especially 
+bearing in mind that the authoritative representation of the caption language is now present as the 
+"srcland" property inside the structure.
+That change being done I'm happy we can push, but thought we should have a final check for any objections 
+since it is a significant API change to the component. This would let us simplify the implementation 
+moderately.
+
+For reference, a sample defaults structure appears at
+
+https://github.com/xOZx/videoPlayer/blob/FLUID-4554/demos/VideoPlayer.html
+
+I have a suggestion that both "video" and "captions" structures (except for "currentTrack", etc.) be moved 
+out of the model area of this component's options to top level, since they are "not ordinarily modifiable" 
+during the lifetime of the component. Actually, this may be an error in the current implementation since 
+this seems to be the position that parts of the implementation are expecting to find the captions - e.g. 
+
+
+var captions = that.options.captions || {};
+
+Antranig
+
+From michelled33 at gmail.com  Thu Feb 16 15:24:05 2012
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Thu, 16 Feb 2012 10:24:05 -0500
+Subject: videoPlayer tests
+In-Reply-To: <D3A6F348-EC77-4A4D-A307-ECD29DB04DE3@ocadu.ca>
+References: <D3A6F348-EC77-4A4D-A307-ECD29DB04DE3@ocadu.ca>
+Message-ID: <158FFFC4-E981-4BCD-AACE-95642B383088@gmail.com>
+
+Thanks for doing this Alex - it's a big help. Can you create a JIRA for the first issue since we know it's not going to fixed by any of the outstanding branches at the moment and start to tackle it? 
+
+Thanks!
+
+Michelle
+
+
+------------------------------------------------------------------------
+Michelle D'Souza
+Senior Inclusive Developer
+Inclusive Design Research Centre, OCAD University
+
+
+
+
+On 2012-02-15, at 4:29 PM, Novak, Alexey wrote:
+
+> Hi there,
+> 
+> So I did my first round of tests for the videoPlayer and its integration into Mammals.html demo page. I'm pretty sure that some of my feedback could by subjective and might even conflict with the ideas presented in the wireframes by James and Joanna. That is why any feedback or comments on any of my points would be more than welcome.
+> 
+> Used Cindy's branch for testing:
+> https://github.com/cindyli/videoPlayer/tree/FLUID-4587-4546
+> 
+> Did 2 set of tests: First is videoPlayer page itself and then the page where videoPlayer is integrated into Mammals page. 
+> Important that most of the first round remarks are applicable to the Mammals page as well.
+> 
+> Browser used for testing: Firefox 10.0.1
+> 
+> 
+> 
+> videoPlayer -> /demos/VideoPlayer.html
+> 
+> videoPlayer starts maximized an then resizes itself to the normal sizes. The effect is more visible if the FireBug is on.  Is this how it's suppose to be?
+> Alt Label "Mute" is being displayed below the sound slider which makes it very hard to read when you hover over Mute/Unmute button.
+> Clicking Mute/Unmute button will leave sound slider in the videoPlayer control panel. Is this how it's suppose to be?
+> UIO. If you set text size to the max it will shift some of the  elements in the control panel to be on a separate line. I assumed that the expected effect suppose to change the videoPlayer sizes but also would keep its structure and form. Is this how it's suppose to be?
+> UIO. Weird case. If you set text size to the max it will increase font size as well as videoPlayer control button sizes. Now refresh the page, text will stay resized while buttons will be small.
+> UIO. When you set a Text Size to the max as well as Spacing to the max you will see how caption area will be overlapped with time slider. Presumably should be solved by using captionator?
+> Whenever you have captions on the screen (play or pause does not matter). Changing caption language will remove a caption panel from the videoPlayer. Presumably should be solved by using captionator?
+> UIO. Weird case. The issue which is an agglomeration of the issues listed above. videoPlayer looks very confusing and hard to use if you set everything to the max Text Size, Line Spacing and Make Inputs Larger.
+> UIO.  In the top bar. Emphasize links tells in the description: Makes links larger, bold, and underlined. But it increases the size of the sliding box in the time and sound slider. Is this how it's suppose to be?
+> Caption area is not clickable through. Is this how it's suppose to be? Presumably should be solved by using captionator?
+> videoPlayer shows a captions control panel right in between the other video control buttons when you click on Captions button instead of showing a panel popup or a separate clearly distinctive div panel. This action also sets caption button on top of all other control buttons? pretty interesting UI changes.
+> Very minor comment - do we need to show the alt for captions even when we clicked the button? (youtube example does not do it). I presumed that user aware of what he/she clicks on the screen and reads first. Otherwise you need to move mouse away from the captions button so that Alt would not hover over the controls area blocking the appeared panel. All alts are left aligned with button but not centred relative to the buttons?
+> The whole dom expansion of the elements tend to expand to the bottom relative to the elements which causes interactions (e.g. When you hover over sound button a sound slider will appear at the bottom expanding . A new captions menu will also extend video controls shifting all other controls lower relative to their initial positioning). Does it make more sense to modify dom modifications so that new elements appear above the videoPlayer or expansion goes from bottom to the top. (again I bring youtube example since it is very convenient to watch video and modify its settings without seeing too many modifications to the DOM of the page and without additional scrolling respectively). As a good example would be: Make videoPlayer fullscreen, then you are forced to scroll down a browser window every single time you want to adjust volume since the volume slider will expand the video component at the bottom. Furthermore you have to keep your mouse close to the appeared slider otherwise the panel will go away which forces to use mouse wheel only.
+> 
+> mammals demo -> /demos/Mammals.html
+> 
+> Weird case. If you set UIO options on the videoPlayer page and then navigate away to the Mammals page all UIO options will be applied EVEN to the top UIO panel itself. You can observe the same behaviour if you navigate away from Mammals page to videoPlayer. Is this how it's suppose to be?
+> The first video on the page does not work. It does not show video current time as well as total time of the video. If you click play/pause multiple time you will make video current time appear there. 
+> Almost the same as #2 one. If you click maximize/minimize multiple times you will see an interesting effect. The videoPlayer container will shrink to 0 size positioning all controls in one vertical line.
+> The caption controllers modify caption settings only for the second video on the screen.
+> When you maximize videos they will be shifted far to the right.
+> Some captions are on top of the video which completely blocks UI interactions with the video if you set Text and Line spacing to the max. Related to the remark #10 and #6 of the videoPlayer tests.
+> Very minor comment - every video is inside of some black container. Is this how it's suppose to be?
+> 
+> 
+> This is it for now. I got this list by spending a bit of time in the morning, but might spend a bit more time later today to get some more remarks.
+> As I mentioned any feedback or comments are welcome.
+> 
+> Don't get me wrong, I just want to improve things rather than to show that something is wrong.
+> 
+> 
+> Thanks,
+> Alex
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120216/0c9b78e0/attachment.html>
+
+From anovak at ocadu.ca  Thu Feb 16 15:35:59 2012
+From: anovak at ocadu.ca (Novak, Alexey)
+Date: Thu, 16 Feb 2012 15:35:59 +0000
+Subject: videoPlayer tests
+In-Reply-To: <158FFFC4-E981-4BCD-AACE-95642B383088@gmail.com>
+References: <D3A6F348-EC77-4A4D-A307-ECD29DB04DE3@ocadu.ca>
+ <158FFFC4-E981-4BCD-AACE-95642B383088@gmail.com>
+Message-ID: <0D51506F-2AE7-4F24-8D5C-24AA997318AF@ocadu.ca>
+
+
+I created a separate JIRA ticket for this issue and will take a look into it as soon as possible:
+http://issues.fluidproject.org/browse/FLUID-4605
+
+To be honest I'm not sure where we should keep the list of issues need to be fixed. Wanted to put it to http://wiki.fluidproject.org/display/fluid/Floe+Iteration+Plan
+but not quite convinced that it is the place for this. Maybe we would have a separate videoPlayer wiki page where we could have a list of JIRA tickets of our interest and keep/use the page for the future videoPlayer development as well.
+
+Thanks,
+Alex
+
+On 2012-02-16, at 10:24 AM, Michelle D'Souza wrote:
+
+Thanks for doing this Alex - it's a big help. Can you create a JIRA for the first issue since we know it's not going to fixed by any of the outstanding branches at the moment and start to tackle it?
+
+Thanks!
+
+Michelle
+
+
+------------------------------------------------------------------------
+Michelle D'Souza
+Senior Inclusive Developer
+Inclusive Design Research Centre, OCAD University
+
+
+
+
+On 2012-02-15, at 4:29 PM, Novak, Alexey wrote:
+
+Hi there,
+
+So I did my first round of tests for the videoPlayer and its integration into Mammals.html demo page. I'm pretty sure that some of my feedback could by subjective and might even conflict with the ideas presented in the wireframes by James and Joanna. That is why any feedback or comments on any of my points would be more than welcome.
+
+Used Cindy's branch for testing:
+https://github.com/cindyli/videoPlayer/tree/FLUID-4587-4546
+
+Did 2 set of tests: First is videoPlayer page itself and then the page where videoPlayer is integrated into Mammals page.
+Important that most of the first round remarks are applicable to the Mammals page as well.
+
+Browser used for testing: Firefox 10.0.1
+
+
+
+videoPlayer -> /demos/VideoPlayer.html
+
+
+  1.  videoPlayer starts maximized an then resizes itself to the normal sizes. The effect is more visible if the FireBug is on.  Is this how it's suppose to be?
+  2.  Alt Label "Mute" is being displayed below the sound slider which makes it very hard to read when you hover over Mute/Unmute button.
+  3.  Clicking Mute/Unmute button will leave sound slider in the videoPlayer control panel. Is this how it's suppose to be?
+  4.  UIO. If you set text size to the max it will shift some of the  elements in the control panel to be on a separate line. I assumed that the expected effect suppose to change the videoPlayer sizes but also would keep its structure and form. Is this how it's suppose to be?
+  5.  UIO. Weird case. If you set text size to the max it will increase font size as well as videoPlayer control button sizes. Now refresh the page, text will stay resized while buttons will be small.
+  6.  UIO. When you set a Text Size to the max as well as Spacing to the max you will see how caption area will be overlapped with time slider. Presumably should be solved by using captionator?
+  7.  Whenever you have captions on the screen (play or pause does not matter). Changing caption language will remove a caption panel from the videoPlayer. Presumably should be solved by using captionator?
+  8.  UIO. Weird case. The issue which is an agglomeration of the issues listed above. videoPlayer looks very confusing and hard to use if you set everything to the max Text Size, Line Spacing and Make Inputs Larger.
+  9.  UIO.  In the top bar. Emphasize links tells in the description: Makes links larger, bold, and underlined. But it increases the size of the sliding box in the time and sound slider. Is this how it's suppose to be?
+  10. Caption area is not clickable through. Is this how it's suppose to be? Presumably should be solved by using captionator?
+  11. videoPlayer shows a captions control panel right in between the other video control buttons when you click on Captions button instead of showing a panel popup or a separate clearly distinctive div panel. This action also sets caption button on top of all other control buttons? pretty interesting UI changes.
+  12. Very minor comment - do we need to show the alt for captions even when we clicked the button? (youtube example does not do it). I presumed that user aware of what he/she clicks on the screen and reads first. Otherwise you need to move mouse away from the captions button so that Alt would not hover over the controls area blocking the appeared panel. All alts are left aligned with button but not centred relative to the buttons?
+  13. The whole dom expansion of the elements tend to expand to the bottom relative to the elements which causes interactions (e.g. When you hover over sound button a sound slider will appear at the bottom expanding . A new captions menu will also extend video controls shifting all other controls lower relative to their initial positioning). Does it make more sense to modify dom modifications so that new elements appear above the videoPlayer or expansion goes from bottom to the top. (again I bring youtube example since it is very convenient to watch video and modify its settings without seeing too many modifications to the DOM of the page and without additional scrolling respectively). As a good example would be: Make videoPlayer fullscreen, then you are forced to scroll down a browser window every single time you want to adjust volume since the volume slider will expand the video component at the bottom. Furthermore you have to keep your mouse close to the appeared slider otherwise the panel will go away which forces to use mouse wheel only.
+
+mammals demo -> /demos/Mammals.html
+
+
+  1.  Weird case. If you set UIO options on the videoPlayer page and then navigate away to the Mammals page all UIO options will be applied EVEN to the top UIO panel itself. You can observe the same behaviour if you navigate away from Mammals page to videoPlayer. Is this how it's suppose to be?
+  2.  The first video on the page does not work. It does not show video current time as well as total time of the video. If you click play/pause multiple time you will make video current time appear there.
+  3.  Almost the same as #2 one. If you click maximize/minimize multiple times you will see an interesting effect. The videoPlayer container will shrink to 0 size positioning all controls in one vertical line.
+  4.  The caption controllers modify caption settings only for the second video on the screen.
+  5.  When you maximize videos they will be shifted far to the right.
+  6.  Some captions are on top of the video which completely blocks UI interactions with the video if you set Text and Line spacing to the max. Related to the remark #10 and #6 of the videoPlayer tests.
+  7.  Very minor comment - every video is inside of some black container. Is this how it's suppose to be?
+
+
+This is it for now. I got this list by spending a bit of time in the morning, but might spend a bit more time later today to get some more remarks.
+As I mentioned any feedback or comments are welcome.
+
+Don't get me wrong, I just want to improve things rather than to show that something is wrong.
+
+
+Thanks,
+Alex
+_______________________________________________________
+fluid-work mailing list - fluid-work at fluidproject.org<mailto:fluid-work at fluidproject.org>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120216/81dde5ba/attachment.html>
+
+From michelled33 at gmail.com  Thu Feb 16 15:37:26 2012
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Thu, 16 Feb 2012 10:37:26 -0500
+Subject: videoPlayer tests
+In-Reply-To: <0D51506F-2AE7-4F24-8D5C-24AA997318AF@ocadu.ca>
+References: <D3A6F348-EC77-4A4D-A307-ECD29DB04DE3@ocadu.ca>
+ <158FFFC4-E981-4BCD-AACE-95642B383088@gmail.com>
+ <0D51506F-2AE7-4F24-8D5C-24AA997318AF@ocadu.ca>
+Message-ID: <17C44A36-E43A-4D44-B76E-F283CC6CCC5B@gmail.com>
+
+That's the right place for it but the page need to be updated. I'll do that today. 
+
+Thanks Alex!
+
+Michelle
+
+
+
+
+On 2012-02-16, at 10:35 AM, Novak, Alexey wrote:
+
+> 
+> I created a separate JIRA ticket for this issue and will take a look into it as soon as possible:
+> http://issues.fluidproject.org/browse/FLUID-4605
+> 
+> To be honest I'm not sure where we should keep the list of issues need to be fixed. Wanted to put it to http://wiki.fluidproject.org/display/fluid/Floe+Iteration+Plan
+> but not quite convinced that it is the place for this. Maybe we would have a separate videoPlayer wiki page where we could have a list of JIRA tickets of our interest and keep/use the page for the future videoPlayer development as well.
+> 
+> Thanks,
+> Alex
+> 
+> On 2012-02-16, at 10:24 AM, Michelle D'Souza wrote:
+> 
+>> Thanks for doing this Alex - it's a big help. Can you create a JIRA for the first issue since we know it's not going to fixed by any of the outstanding branches at the moment and start to tackle it? 
+>> 
+>> Thanks!
+>> 
+>> Michelle
+>> 
+>> 
+>> ------------------------------------------------------------------------
+>> Michelle D'Souza
+>> Senior Inclusive Developer
+>> Inclusive Design Research Centre, OCAD University
+>> 
+>> 
+>> 
+>> 
+>> On 2012-02-15, at 4:29 PM, Novak, Alexey wrote:
+>> 
+>>> Hi there,
+>>> 
+>>> So I did my first round of tests for the videoPlayer and its integration into Mammals.html demo page. I'm pretty sure that some of my feedback could by subjective and might even conflict with the ideas presented in the wireframes by James and Joanna. That is why any feedback or comments on any of my points would be more than welcome.
+>>> 
+>>> Used Cindy's branch for testing:
+>>> https://github.com/cindyli/videoPlayer/tree/FLUID-4587-4546
+>>> 
+>>> Did 2 set of tests: First is videoPlayer page itself and then the page where videoPlayer is integrated into Mammals page. 
+>>> Important that most of the first round remarks are applicable to the Mammals page as well.
+>>> 
+>>> Browser used for testing: Firefox 10.0.1
+>>> 
+>>> 
+>>> 
+>>> videoPlayer -> /demos/VideoPlayer.html
+>>> 
+>>> videoPlayer starts maximized an then resizes itself to the normal sizes. The effect is more visible if the FireBug is on.  Is this how it's suppose to be?
+>>> Alt Label "Mute" is being displayed below the sound slider which makes it very hard to read when you hover over Mute/Unmute button.
+>>> Clicking Mute/Unmute button will leave sound slider in the videoPlayer control panel. Is this how it's suppose to be?
+>>> UIO. If you set text size to the max it will shift some of the  elements in the control panel to be on a separate line. I assumed that the expected effect suppose to change the videoPlayer sizes but also would keep its structure and form. Is this how it's suppose to be?
+>>> UIO. Weird case. If you set text size to the max it will increase font size as well as videoPlayer control button sizes. Now refresh the page, text will stay resized while buttons will be small.
+>>> UIO. When you set a Text Size to the max as well as Spacing to the max you will see how caption area will be overlapped with time slider. Presumably should be solved by using captionator?
+>>> Whenever you have captions on the screen (play or pause does not matter). Changing caption language will remove a caption panel from the videoPlayer. Presumably should be solved by using captionator?
+>>> UIO. Weird case. The issue which is an agglomeration of the issues listed above. videoPlayer looks very confusing and hard to use if you set everything to the max Text Size, Line Spacing and Make Inputs Larger.
+>>> UIO.  In the top bar. Emphasize links tells in the description: Makes links larger, bold, and underlined. But it increases the size of the sliding box in the time and sound slider. Is this how it's suppose to be?
+>>> Caption area is not clickable through. Is this how it's suppose to be? Presumably should be solved by using captionator?
+>>> videoPlayer shows a captions control panel right in between the other video control buttons when you click on Captions button instead of showing a panel popup or a separate clearly distinctive div panel. This action also sets caption button on top of all other control buttons? pretty interesting UI changes.
+>>> Very minor comment - do we need to show the alt for captions even when we clicked the button? (youtube example does not do it). I presumed that user aware of what he/she clicks on the screen and reads first. Otherwise you need to move mouse away from the captions button so that Alt would not hover over the controls area blocking the appeared panel. All alts are left aligned with button but not centred relative to the buttons?
+>>> The whole dom expansion of the elements tend to expand to the bottom relative to the elements which causes interactions (e.g. When you hover over sound button a sound slider will appear at the bottom expanding . A new captions menu will also extend video controls shifting all other controls lower relative to their initial positioning). Does it make more sense to modify dom modifications so that new elements appear above the videoPlayer or expansion goes from bottom to the top. (again I bring youtube example since it is very convenient to watch video and modify its settings without seeing too many modifications to the DOM of the page and without additional scrolling respectively). As a good example would be: Make videoPlayer fullscreen, then you are forced to scroll down a browser window every single time you want to adjust volume since the volume slider will expand the video component at the bottom. Furthermore you have to keep your mouse close to the appeared slider otherwise the panel will go away which forces to use mouse wheel only.
+>>> 
+>>> mammals demo -> /demos/Mammals.html
+>>> 
+>>> Weird case. If you set UIO options on the videoPlayer page and then navigate away to the Mammals page all UIO options will be applied EVEN to the top UIO panel itself. You can observe the same behaviour if you navigate away from Mammals page to videoPlayer. Is this how it's suppose to be?
+>>> The first video on the page does not work. It does not show video current time as well as total time of the video. If you click play/pause multiple time you will make video current time appear there. 
+>>> Almost the same as #2 one. If you click maximize/minimize multiple times you will see an interesting effect. The videoPlayer container will shrink to 0 size positioning all controls in one vertical line.
+>>> The caption controllers modify caption settings only for the second video on the screen.
+>>> When you maximize videos they will be shifted far to the right.
+>>> Some captions are on top of the video which completely blocks UI interactions with the video if you set Text and Line spacing to the max. Related to the remark #10 and #6 of the videoPlayer tests.
+>>> Very minor comment - every video is inside of some black container. Is this how it's suppose to be?
+>>> 
+>>> 
+>>> This is it for now. I got this list by spending a bit of time in the morning, but might spend a bit more time later today to get some more remarks.
+>>> As I mentioned any feedback or comments are welcome.
+>>> 
+>>> Don't get me wrong, I just want to improve things rather than to show that something is wrong.
+>>> 
+>>> 
+>>> Thanks,
+>>> Alex
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at fluidproject.org
+>>> To unsubscribe, change settings or access archives,
+>>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>> 
+> 
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120216/52a136a9/attachment.html>
+
+From anovak at ocadu.ca  Thu Feb 16 15:52:00 2012
+From: anovak at ocadu.ca (Novak, Alexey)
+Date: Thu, 16 Feb 2012 15:52:00 +0000
+Subject: Captionator
+In-Reply-To: <4F3CB364.4040000@colorado.edu>
+References: <4F3CB364.4040000@colorado.edu>
+Message-ID: <D26D4130-97F8-4A30-8717-3AB6B0659B1D@ocadu.ca>
+
+I'm a little bit confused here...
+It is pretty interesting how the topic of making captions an array instead of hash got diverged into complete uispec change for the videoPlayer :)  But from what you are saying it sound reasonable that neither sources not captions should be modified during the lifetime of the component.
+
+Here is my understanding of how videoPlayer uispec should look like. Correct me If I'm wrong since I might not get ALL the ideas of what exactly should be changed.
+
+
+var vp = fluid.videoPlayer(".videoPlayer", {
+	video: {
+		sources: [
+			{
+                                src: "ReorganizeFuture.mp4",
+                                type: "video/mp4"
+                        },
+                        {
+                                src: "ReorganizeFuture.webm",
+                                type: "video/webm"
+                        },
+                        {
+                                src: "http://www.youtube.com/v/_VxQEPw1x9E&hl=en&fs=1",
+                                type: "youtube"
+                       }
+		],
+		captions: [
+			{
+                                src: "ReorganizeFuture.en.vtt",
+                                type: "text/vtt",
+                                srclang: "en",
+                                label: "English Subtitles",
+                                kind: "subtitles"
+                        },
+                        {
+                                src: "ReorganizeFuture.fr.vtt",
+                                type: "text/vtt",
+                                srclang: "fr",
+                                label: "French Subtitles",
+                                kind: "subtitles"
+                        }
+		],
+		model : {
+			currentTrack: 0
+		}	        
+        }
+});
+
+
+So this is my understanding of the proposed changes to the uispec where any other component would be able listening only to the changes of the currentTrack only.
+
+
+Alex
+
+
+
+On 2012-02-16, at 2:42 AM, Antranig Basman wrote:
+
+> Unfortunately we didn't get round to our architecture chat re. the captionator in the last couple of days... shamefully for open source morals, michelled and I had a private chat yesterday in which we considered that returning the  captions.sources option to being an array to match video.sources was a sound idea, especially bearing in mind that the authoritative representation of the caption language is now present as the "srcland" property inside the structure.
+> That change being done I'm happy we can push, but thought we should have a final check for any objections since it is a significant API change to the component. This would let us simplify the implementation moderately.
+> 
+> For reference, a sample defaults structure appears at
+> 
+> https://github.com/xOZx/videoPlayer/blob/FLUID-4554/demos/VideoPlayer.html
+> 
+> I have a suggestion that both "video" and "captions" structures (except for "currentTrack", etc.) be moved out of the model area of this component's options to top level, since they are "not ordinarily modifiable" during the lifetime of the component. Actually, this may be an error in the current implementation since this seems to be the position that parts of the implementation are expecting to find the captions - e.g. 
+> 
+> var captions = that.options.captions || {};
+> 
+> Antranig
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From colinbdclark at gmail.com  Thu Feb 16 15:53:22 2012
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Thu, 16 Feb 2012 10:53:22 -0500
+Subject: Captionator
+In-Reply-To: <D26D4130-97F8-4A30-8717-3AB6B0659B1D@ocadu.ca>
+References: <4F3CB364.4040000@colorado.edu>
+ <D26D4130-97F8-4A30-8717-3AB6B0659B1D@ocadu.ca>
+Message-ID: <F2F3A911-C973-4BC1-AF55-9847936A330A@gmail.com>
+
+This looks pretty sensible to me.
+
+Colin
+
+On 2012-02-16, at 10:52 AM, Novak, Alexey wrote:
+
+> I'm a little bit confused here...
+> It is pretty interesting how the topic of making captions an array instead of hash got diverged into complete uispec change for the videoPlayer :)  But from what you are saying it sound reasonable that neither sources not captions should be modified during the lifetime of the component.
+> 
+> Here is my understanding of how videoPlayer uispec should look like. Correct me If I'm wrong since I might not get ALL the ideas of what exactly should be changed.
+> 
+> 
+> var vp = fluid.videoPlayer(".videoPlayer", {
+> 	video: {
+> 		sources: [
+> 			{
+>                                src: "ReorganizeFuture.mp4",
+>                                type: "video/mp4"
+>                        },
+>                        {
+>                                src: "ReorganizeFuture.webm",
+>                                type: "video/webm"
+>                        },
+>                        {
+>                                src: "http://www.youtube.com/v/_VxQEPw1x9E&hl=en&fs=1",
+>                                type: "youtube"
+>                       }
+> 		],
+> 		captions: [
+> 			{
+>                                src: "ReorganizeFuture.en.vtt",
+>                                type: "text/vtt",
+>                                srclang: "en",
+>                                label: "English Subtitles",
+>                                kind: "subtitles"
+>                        },
+>                        {
+>                                src: "ReorganizeFuture.fr.vtt",
+>                                type: "text/vtt",
+>                                srclang: "fr",
+>                                label: "French Subtitles",
+>                                kind: "subtitles"
+>                        }
+> 		],
+> 		model : {
+> 			currentTrack: 0
+> 		}	        
+>        }
+> });
+> 
+> 
+> So this is my understanding of the proposed changes to the uispec where any other component would be able listening only to the changes of the currentTrack only.
+> 
+> 
+> Alex
+> 
+> 
+> 
+> On 2012-02-16, at 2:42 AM, Antranig Basman wrote:
+> 
+>> Unfortunately we didn't get round to our architecture chat re. the captionator in the last couple of days... shamefully for open source morals, michelled and I had a private chat yesterday in which we considered that returning the  captions.sources option to being an array to match video.sources was a sound idea, especially bearing in mind that the authoritative representation of the caption language is now present as the "srcland" property inside the structure.
+>> That change being done I'm happy we can push, but thought we should have a final check for any objections since it is a significant API change to the component. This would let us simplify the implementation moderately.
+>> 
+>> For reference, a sample defaults structure appears at
+>> 
+>> https://github.com/xOZx/videoPlayer/blob/FLUID-4554/demos/VideoPlayer.html
+>> 
+>> I have a suggestion that both "video" and "captions" structures (except for "currentTrack", etc.) be moved out of the model area of this component's options to top level, since they are "not ordinarily modifiable" during the lifetime of the component. Actually, this may be an error in the current implementation since this seems to be the position that parts of the implementation are expecting to find the captions - e.g. 
+>> 
+>> var captions = that.options.captions || {};
+>> 
+>> Antranig
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at fluidproject.org
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+http://fluidproject.org
+
+
+From anovak at ocadu.ca  Thu Feb 16 17:08:02 2012
+From: anovak at ocadu.ca (Novak, Alexey)
+Date: Thu, 16 Feb 2012 17:08:02 +0000
+Subject: Captionator
+In-Reply-To: <F2F3A911-C973-4BC1-AF55-9847936A330A@gmail.com>
+References: <4F3CB364.4040000@colorado.edu>
+ <D26D4130-97F8-4A30-8717-3AB6B0659B1D@ocadu.ca>
+ <F2F3A911-C973-4BC1-AF55-9847936A330A@gmail.com>
+Message-ID: <6307BA52-8F4A-496D-BD75-95B108A30848@ocadu.ca>
+
+Ooops. I was looking into my previous email and found an issue with closing "}" since model ended up under videoPlayer.video specification. Furthermore I realized that we could possibly have 2 different uispec based on the placement of the captions tag in the videoPlayer?.
+
+Fixed my initial email:
+var vp = fluid.videoPlayer(".videoPlayer", {
+video: {
+sources: [
+{
+                              src: "ReorganizeFuture.mp4",
+                              type: "video/mp4"
+                      },
+                      {
+                              src: "ReorganizeFuture.webm",
+                              type: "video/webm"
+                      },
+                      {
+                              src: "http://www.youtube.com/v/_VxQEPw1x9E&hl=en&fs=1",
+                              type: "youtube"
+                     }
+],
+captions: [
+{
+                              src: "ReorganizeFuture.en.vtt",
+                              type: "text/vtt",
+                              srclang: "en",
+                              label: "English Subtitles",
+                              kind: "subtitles"
+                      },
+                      {
+                              src: "ReorganizeFuture.fr.vtt",
+                              type: "text/vtt",
+                              srclang: "fr",
+                              label: "French Subtitles",
+                              kind: "subtitles"
+                      }
+]
+},
+model : {
+currentTrack: 0
+}
+});
+
+OR:
+
+var vp = fluid.videoPlayer(".videoPlayer", {
+video: {
+sources: [
+{
+                              src: "ReorganizeFuture.mp4",
+                              type: "video/mp4"
+                      },
+                      {
+                              src: "ReorganizeFuture.webm",
+                              type: "video/webm"
+                      },
+                      {
+                              src: "http://www.youtube.com/v/_VxQEPw1x9E&hl=en&fs=1",
+                              type: "youtube"
+                     }
+]
+},
+captions: [
+{
+                             src: "ReorganizeFuture.en.vtt",
+                              type: "text/vtt",
+                              srclang: "en",
+                              label: "English Subtitles",
+                              kind: "subtitles"
+                },
+                {
+                              src: "ReorganizeFuture.fr.vtt",
+                              type: "text/vtt",
+                              srclang: "fr",
+                              label: "French Subtitles",
+                              kind: "subtitles"
+                }
+],
+model : {
+currentTrack: 0
+}
+});
+
+basically the difference is location of captions part since it could be inside of the video or on the same level. Currently in the code we have captions on the same level as video tag #2 example.
+
+Alex
+
+On 2012-02-16, at 10:53 AM, Colin Clark wrote:
+
+This looks pretty sensible to me.
+
+Colin
+
+On 2012-02-16, at 10:52 AM, Novak, Alexey wrote:
+
+I'm a little bit confused here...
+It is pretty interesting how the topic of making captions an array instead of hash got diverged into complete uispec change for the videoPlayer :)  But from what you are saying it sound reasonable that neither sources not captions should be modified during the lifetime of the component.
+
+Here is my understanding of how videoPlayer uispec should look like. Correct me If I'm wrong since I might not get ALL the ideas of what exactly should be changed.
+
+
+var vp = fluid.videoPlayer(".videoPlayer", {
+video: {
+sources: [
+{
+                              src: "ReorganizeFuture.mp4",
+                              type: "video/mp4"
+                      },
+                      {
+                              src: "ReorganizeFuture.webm",
+                              type: "video/webm"
+                      },
+                      {
+                              src: "http://www.youtube.com/v/_VxQEPw1x9E&hl=en&fs=1",
+                              type: "youtube"
+                     }
+],
+captions: [
+{
+                              src: "ReorganizeFuture.en.vtt",
+                              type: "text/vtt",
+                              srclang: "en",
+                              label: "English Subtitles",
+                              kind: "subtitles"
+                      },
+                      {
+                              src: "ReorganizeFuture.fr.vtt",
+                              type: "text/vtt",
+                              srclang: "fr",
+                              label: "French Subtitles",
+                              kind: "subtitles"
+                      }
+],
+model : {
+currentTrack: 0
+}
+      }
+});
+
+
+So this is my understanding of the proposed changes to the uispec where any other component would be able listening only to the changes of the currentTrack only.
+
+
+Alex
+
+
+
+On 2012-02-16, at 2:42 AM, Antranig Basman wrote:
+
+Unfortunately we didn't get round to our architecture chat re. the captionator in the last couple of days... shamefully for open source morals, michelled and I had a private chat yesterday in which we considered that returning the  captions.sources option to being an array to match video.sources was a sound idea, especially bearing in mind that the authoritative representation of the caption language is now present as the "srcland" property inside the structure.
+That change being done I'm happy we can push, but thought we should have a final check for any objections since it is a significant API change to the component. This would let us simplify the implementation moderately.
+
+For reference, a sample defaults structure appears at
+
+https://github.com/xOZx/videoPlayer/blob/FLUID-4554/demos/VideoPlayer.html
+
+I have a suggestion that both "video" and "captions" structures (except for "currentTrack", etc.) be moved out of the model area of this component's options to top level, since they are "not ordinarily modifiable" during the lifetime of the component. Actually, this may be an error in the current implementation since this seems to be the position that parts of the implementation are expecting to find the captions - e.g.
+
+var captions = that.options.captions || {};
+
+Antranig
+_______________________________________________________
+fluid-work mailing list - fluid-work at fluidproject.org<mailto:fluid-work at fluidproject.org>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at fluidproject.org<mailto:fluid-work at fluidproject.org>
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+http://fluidproject.org
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120216/937a8d8c/attachment.html>
+
+From acheetham at ocadu.ca  Thu Feb 16 21:03:52 2012
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Thu, 16 Feb 2012 21:03:52 +0000
+Subject: Captionator
+In-Reply-To: <4F3CB364.4040000@colorado.edu>
+References: <4F3CB364.4040000@colorado.edu>
+Message-ID: <30B76D9B-3910-4686-860C-97ED2CB7D1BA@ocadu.ca>
+
+
+On 2012-02-16, at 2:42 AM, Antranig Basman wrote:
+
+> I have a suggestion that both "video" and "captions" structures (except for "currentTrack", etc.) be moved out of the model area of this component's options to top level, since they are "not ordinarily modifiable" during the lifetime of the component.
+
+This makes a lot of sense to me.
+
+> That change being done I'm happy we can push, but thought we should have a final check for any objections since it is a significant API change to the component
+
+This is a pretty wide-reaching change. Might it be wise to do it under its own JIRA?
+
+> we considered that returning the  captions.sources option to being an array to match video.sources was a sound idea
+
+I think that converting the list of captions into an array makes sense (I've done so in my refactoring of the captions menu code), but I just want to double-check my understanding of how this works: The array of captions doesn't actually "match" the array of videos, right? There isn't any correlation between the list of videos and the list of captions: You could have a single video with several captions, or several video sources, but only one caption. And we'll also have transcripts, audio descriptions, etc. I'm just checking that there's not something I'm missing?
+
+So assuming I'm understanding correctly, we're proposing that the Video Player accept two new options: an array of video source objects and an array of caption specification. The model will be reduced to mostly what's currently in a "states" object plus some of what was in the captions part of the model.
+
+For example:
+
+    var vp = fluid.videoPlayer(".videoPlayer", {
+        videos: [{
+            src: "ReorganizeFuture.mp4",
+            type: "video/mp4"
+        },
+        {
+            src: "ReorganizeFuture.webm",
+            type: "video/webm"
+    
+        }],
+        captions: [{
+            src: "ReorganizeFuture.en.vtt",
+            type: "text/vtt",
+            srclang: "en",
+            label: "English Subtitles",
+            kind: "subtitles"
+        },
+        {
+            src: "ReorganizeFuture.fr.vtt",
+            type: "text/vtt",
+            srclang: "fr",
+            label: "French Subtitles",
+            kind: "subtitles"
+        }],
+        model: {
+            currentTrack: 0  // 0-based index into captions array
+            fullscreen: true,
+            volume: 60
+        },
+        controls: "custom",
+        etc...
+    });
+
+Does this look like what people are thinking?
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+
+From acheetham at ocadu.ca  Thu Feb 16 21:07:40 2012
+From: acheetham at ocadu.ca (Cheetham, Anastasia)
+Date: Thu, 16 Feb 2012 21:07:40 +0000
+Subject: Captionator
+In-Reply-To: <30B76D9B-3910-4686-860C-97ED2CB7D1BA@ocadu.ca>
+References: <4F3CB364.4040000@colorado.edu>
+ <30B76D9B-3910-4686-860C-97ED2CB7D1BA@ocadu.ca>
+Message-ID: <8DD457E8-E81F-4FA4-A59C-1CEC48D1A48E@ocadu.ca>
+
+
+On 2012-02-16, at 4:03 PM, Cheetham, Anastasia wrote:
+
+> For example:
+
+
+Based on the discussion ongoing in the channel, I revise my example to:
+
+    var vp = fluid.videoPlayer(".videoPlayer", {
+        video: 
+            sources: [{
+                src: "ReorganizeFuture.mp4",
+                type: "video/mp4"
+            },
+            {
+                src: "ReorganizeFuture.webm",
+                type: "video/webm"
+        
+            }],
+            captions: [{
+                src: "ReorganizeFuture.en.vtt",
+                type: "text/vtt",
+                srclang: "en",
+                label: "English Subtitles",
+                kind: "subtitles"
+            },
+            {
+                src: "ReorganizeFuture.fr.vtt",
+                type: "text/vtt",
+                srclang: "fr",
+                label: "French Subtitles",
+                kind: "subtitles"
+            }]
+        },
+        model: {
+            currentCaption: 0  // 0-based index into captions array
+            fullscreen: true,
+            volume: 60
+        },
+        controls: "custom",
+        etc...
+    });
+
+-- 
+Anastasia Cheetham     Inclusive Design Research Centre
+acheetham at ocadu.ca           Inclusive Design Institute
+                                        OCAD University
+
+
+From anovak at ocadu.ca  Fri Feb 17 14:00:02 2012
+From: anovak at ocadu.ca (Novak, Alexey)
+Date: Fri, 17 Feb 2012 14:00:02 +0000
+Subject: videoPlayer tests
+In-Reply-To: <D3A6F348-EC77-4A4D-A307-ECD29DB04DE3@ocadu.ca>
+References: <D3A6F348-EC77-4A4D-A307-ECD29DB04DE3@ocadu.ca>
+Message-ID: <B4CF0FC9-7298-44C1-877E-C305465E6CB6@ocadu.ca>
+
+Few more remarks:
+
+
+  1.  If you set big text size with wide line spacing and captions are too long then you can observe that captions go way beyond and out of the videoPlayer container. Presumably should be solved with captionator?
+  2.  The first video in the Mammals page does not work but we still see video controllers. Is this how it's suppose to be? I've also noticed that we render controls first and only then we render a container with the video itself. Maybe we should do the other way around since in some cases when browser is slowish you can see an effect of controls appearing in a vertical line layout and then showing properly with the video container.
+  3.  Captionator issue. I've noticed that captionator does not trigger on maximize/minimize button. As the result you can see that position of the caption cue is not on the right place until another even is been triggered which would be caught by the captionator.
+
+
+On 2012-02-15, at 4:29 PM, Alexey Novak wrote:
+
+Hi there,
+
+So I did my first round of tests for the videoPlayer and its integration into Mammals.html demo page. I'm pretty sure that some of my feedback could by subjective and might even conflict with the ideas presented in the wireframes by James and Joanna. That is why any feedback or comments on any of my points would be more than welcome.
+
+Used Cindy's branch for testing:
+https://github.com/cindyli/videoPlayer/tree/FLUID-4587-4546
+
+Did 2 set of tests: First is videoPlayer page itself and then the page where videoPlayer is integrated into Mammals page.
+Important that most of the first round remarks are applicable to the Mammals page as well.
+
+Browser used for testing: Firefox 10.0.1
+
+
+
+videoPlayer -> /demos/VideoPlayer.html
+
+
+  1.  videoPlayer starts maximized an then resizes itself to the normal sizes. The effect is more visible if the FireBug is on.  Is this how it's suppose to be?
+  2.  Alt Label "Mute" is being displayed below the sound slider which makes it very hard to read when you hover over Mute/Unmute button.
+  3.  Clicking Mute/Unmute button will leave sound slider in the videoPlayer control panel. Is this how it's suppose to be?
+  4.  UIO. If you set text size to the max it will shift some of the  elements in the control panel to be on a separate line. I assumed that the expected effect suppose to change the videoPlayer sizes but also would keep its structure and form. Is this how it's suppose to be?
+  5.  UIO. Weird case. If you set text size to the max it will increase font size as well as videoPlayer control button sizes. Now refresh the page, text will stay resized while buttons will be small.
+  6.  UIO. When you set a Text Size to the max as well as Spacing to the max you will see how caption area will be overlapped with time slider. Presumably should be solved by using captionator?
+  7.  Whenever you have captions on the screen (play or pause does not matter). Changing caption language will remove a caption panel from the videoPlayer. Presumably should be solved by using captionator?
+  8.  UIO. Weird case. The issue which is an agglomeration of the issues listed above. videoPlayer looks very confusing and hard to use if you set everything to the max Text Size, Line Spacing and Make Inputs Larger.
+  9.  UIO.  In the top bar. Emphasize links tells in the description: Makes links larger, bold, and underlined. But it increases the size of the sliding box in the time and sound slider. Is this how it's suppose to be?
+  10. Caption area is not clickable through. Is this how it's suppose to be? Presumably should be solved by using captionator?
+  11. videoPlayer shows a captions control panel right in between the other video control buttons when you click on Captions button instead of showing a panel popup or a separate clearly distinctive div panel. This action also sets caption button on top of all other control buttons? pretty interesting UI changes.
+  12. Very minor comment - do we need to show the alt for captions even when we clicked the button? (youtube example does not do it). I presumed that user aware of what he/she clicks on the screen and reads first. Otherwise you need to move mouse away from the captions button so that Alt would not hover over the controls area blocking the appeared panel. All alts are left aligned with button but not centred relative to the buttons?
+  13. The whole dom expansion of the elements tend to expand to the bottom relative to the elements which causes interactions (e.g. When you hover over sound button a sound slider will appear at the bottom expanding . A new captions menu will also extend video controls shifting all other controls lower relative to their initial positioning). Does it make more sense to modify dom modifications so that new elements appear above the videoPlayer or expansion goes from bottom to the top. (again I bring youtube example since it is very convenient to watch video and modify its settings without seeing too many modifications to the DOM of the page and without additional scrolling respectively). As a good example would be: Make videoPlayer fullscreen, then you are forced to scroll down a browser window every single time you want to adjust volume since the volume slider will expand the video component at the bottom. Furthermore you have to keep your mouse close to the appeared slider otherwise the panel will go away which forces to use mouse wheel only.
+
+mammals demo -> /demos/Mammals.html
+
+
+  1.  Weird case. If you set UIO options on the videoPlayer page and then navigate away to the Mammals page all UIO options will be applied EVEN to the top UIO panel itself. You can observe the same behaviour if you navigate away from Mammals page to videoPlayer. Is this how it's suppose to be?
+  2.  The first video on the page does not work. It does not show video current time as well as total time of the video. If you click play/pause multiple time you will make video current time appear there.
+  3.  Almost the same as #2 one. If you click maximize/minimize multiple times you will see an interesting effect. The videoPlayer container will shrink to 0 size positioning all controls in one vertical line.
+  4.  The caption controllers modify caption settings only for the second video on the screen.
+  5.  When you maximize videos they will be shifted far to the right.
+  6.  Some captions are on top of the video which completely blocks UI interactions with the video if you set Text and Line spacing to the max. Related to the remark #10 and #6 of the videoPlayer tests.
+  7.  Very minor comment - every video is inside of some black container. Is this how it's suppose to be?
+
+
+This is it for now. I got this list by spending a bit of time in the morning, but might spend a bit more time later today to get some more remarks.
+As I mentioned any feedback or comments are welcome.
+
+Don't get me wrong, I just want to improve things rather than to show that something is wrong.
+
+
+Thanks,
+Alex
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120217/41165bec/attachment.html>
+
+From michelled33 at gmail.com  Fri Feb 17 21:13:48 2012
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Fri, 17 Feb 2012 16:13:48 -0500
+Subject: videoPlayer tests
+In-Reply-To: <D3A6F348-EC77-4A4D-A307-ECD29DB04DE3@ocadu.ca>
+References: <D3A6F348-EC77-4A4D-A307-ECD29DB04DE3@ocadu.ca>
+Message-ID: <79A2C2F9-4908-47D8-9E62-7CD372CE2CAF@gmail.com>
+
+Hi Alex,
+
+I've had a little more time to look at your notes in depth. My comments are inline below.
+
+Thanks again!
+
+Michelle
+
+
+
+> 
+> videoPlayer -> /demos/VideoPlayer.html
+> 
+> videoPlayer starts maximized an then resizes itself to the normal sizes. The effect is more visible if the FireBug is on.  Is this how it's suppose to be?
+
+As you know, since you opened the FLUID-4605 issue, this is a bug that would be good to fix. 
+
+
+> Alt Label "Mute" is being displayed below the sound slider which makes it very hard to read when you hover over Mute/Unmute button.
+
+This should be handled by the high fidelity changes in FLUID-4556.
+
+> Clicking Mute/Unmute button will leave sound slider in the videoPlayer control panel. Is this how it's suppose to be?
+
+This has changed in the FLUID-4556 branch.
+
+> UIO. If you set text size to the max it will shift some of the  elements in the control panel to be on a separate line. I assumed that the expected effect suppose to change the videoPlayer sizes but also would keep its structure and form. Is this how it's suppose to be?
+
+I created FLUID-4611 to handle this issue.
+ 
+> UIO. Weird case. If you set text size to the max it will increase font size as well as videoPlayer control button sizes. Now refresh the page, text will stay resized while buttons will be small.
+
+This is fixed in the FLUID-4556 branch.
+
+> UIO. When you set a Text Size to the max as well as Spacing to the max you will see how caption area will be overlapped with time slider. Presumably should be solved by using captionator?
+
+> Whenever you have captions on the screen (play or pause does not matter). Changing caption language will remove a caption panel from the videoPlayer. Presumably should be solved by using captionator?
+
+Let's wait until the captionator branch is done to see whether these are still bugs.
+
+> UIO. Weird case. The issue which is an agglomeration of the issues listed above. videoPlayer looks very confusing and hard to use if you set everything to the max Text Size, Line Spacing and Make Inputs Larger.
+
+Could you open a JIRA with a screen shot of this?
+
+> UIO.  In the top bar. Emphasize links tells in the description: Makes links larger, bold, and underlined. But it increases the size of the sliding box in the time and sound slider. Is this how it's suppose to be?
+
+I'm not quite understanding what you are seeing here, can you open a JIRA with a screen shot?
+
+> Caption area is not clickable through. Is this how it's suppose to be? Presumably should be solved by using captionator?
+> videoPlayer shows a captions control panel right in between the other video control buttons when you click on Captions button instead of showing a panel popup or a separate clearly distinctive div panel. This action also sets caption button on top of all other control buttons? pretty interesting UI changes.
+
+Let's wait until the captionator branch is done and see whether these are still bugs.
+
+> Very minor comment - do we need to show the alt for captions even when we clicked the button? (youtube example does not do it). I presumed that user aware of what he/she clicks on the screen and reads first. Otherwise you need to move mouse away from the captions button so that Alt would not hover over the controls area blocking the appeared panel. All alts are left aligned with button but not centred relative to the buttons?
+
+I think we should show the tooltip, but we should probably fade it after some period of time. Perhaps we can get an opinion from a designer. 
+
+> The whole dom expansion of the elements tend to expand to the bottom relative to the elements which causes interactions (e.g. When you hover over sound button a sound slider will appear at the bottom expanding . A new captions menu will also extend video controls shifting all other controls lower relative to their initial positioning). Does it make more sense to modify dom modifications so that new elements appear above the videoPlayer or expansion goes from bottom to the top. (again I bring youtube example since it is very convenient to watch video and modify its settings without seeing too many modifications to the DOM of the page and without additional scrolling respectively). As a good example would be: Make videoPlayer fullscreen, then you are forced to scroll down a browser window every single time you want to adjust volume since the volume slider will expand the video component at the bottom. Furthermore you have to keep your mouse close to the appeared slider otherwise the panel will go away which forces to use mouse wheel only.
+> 
+
+This has changed in the FLUID-4556 branch.
+
+
+> mammals demo -> /demos/Mammals.html
+> 
+> Weird case. If you set UIO options on the videoPlayer page and then navigate away to the Mammals page all UIO options will be applied EVEN to the top UIO panel itself. You can observe the same behaviour if you navigate away from Mammals page to videoPlayer. Is this how it's suppose to be?
+
+Yes, this is as designed. 
+
+> The first video on the page does not work. It does not show video current time as well as total time of the video. If you click play/pause multiple time you will make video current time appear there. 
+
+This has been fixed in the FLUID-4587 branch. 
+
+> Almost the same as #2 one. If you click maximize/minimize multiple times you will see an interesting effect. The videoPlayer container will shrink to 0 size positioning all controls in one vertical line.
+> The caption controllers modify caption settings only for the second video on the screen.
+
+This should be handled in the FLUID-4589 branch. 
+
+> When you maximize videos they will be shifted far to the right.
+
+Full screen is behaving really badly. We should either pull that button out or fix this behaviour. FLUID-4570
+
+> Some captions are on top of the video which completely blocks UI interactions with the video if you set Text and Line spacing to the max. Related to the remark #10 and #6 of the videoPlayer tests.
+
+Let's check this again once the FLUID-4556 branch goes in.
+
+> Very minor comment - every video is inside of some black container. Is this how it's suppose to be?
+
+This has been changed in the FLUID-4587 branch. 
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120217/20fefbc1/attachment.html>
+
+From antranig.basman at colorado.edu  Sat Feb 18 09:06:58 2012
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Sat, 18 Feb 2012 02:06:58 -0700
+Subject: More options from Couch....
+Message-ID: <4F3F6A32.90000@colorado.edu>
+
+In view of our discussions last month about persistence solutions leading from CouchDB (particularly, the 
+different strategy by CouchBase) I discovered just now another direction from there, namely "bigcouch" 
+referred to in this post:
+
+http://dieswaytoofast.blogspot.com/2012/02/migrating-from-couchdb-to.html
+
+https://github.com/cloudant/bigcouch
+
+"Clusters behave according to concepts outlined in Amazon's Dynamo paper, namely that each BigCouch node can 
+accept requests, data is placed on partitions based on a consistent hashing algorithm, and quorum protocols 
+are used for read/write operations."
+
+Personally, this route sounds more attractive to me, since it seems likely to preserve more of CouchDB's 
+core virtues (REST API, master-to-master replication) whilst addressing its stability and deployment issues. 
+But who knows! This terrain changes every week or so :)
+
+Antranig
+
+From johnny at abledaccess.com  Tue Feb 21 18:52:20 2012
+From: johnny at abledaccess.com (Johnny Taylor)
+Date: Tue, 21 Feb 2012 13:52:20 -0500
+Subject: =?windows-1252?Q?Fluid_Studios_and_its_Responsiveness=85?=
+Message-ID: <CFBBCDB2-B65E-4DEE-ADAD-FEE5F77929E9@abledaccess.com>
+
+What a trip!  
+
+Since the first few days of January I've been working on making Fluid Studios WordPress theme Responsive -- so the site "fits-in" the browser window no matter its size. Long story short, I'm nearing completion. There are still a few minor issues outstanding, certain elements display inconsistently under the uio colour themes, but they're relatively minor tweaks I'll get to in the next few days. I thought I'd write my experiences down before I either get distracted or forget.
+
+First thing I had rather significant issues with was my original approach. I labelled it "Mobile first with a twist" <http://abledaccess.com/blog/mobile-first-with-a-twist/> (which I still need to amend). Turns out I was over thinking it (surprize!). And a forced break from the internet, via a burned out router, made me see the error in my ways. In an effort to avoid issues in IE8 and below, and specifically the fact IE8 and below doesn't support media queries, I was creating other needless issues for myself. I went making  things difficult for myself again and didn't have to. 
+
+For the record the Mobile First approach really has a ton of merit. Working from smallest to biggest really makes a ton of sense. But it was the "with a twist" bit that drove me up a wall. I, hopefully, circumvented the media query issues in IE7 & 8 by including respond.js in a custom build of Modernizr. Testing pending, of course. I also avoided using overtly fancy CSS to, again hopefully, allow for it to play nice in IE. I truly have no idea how it looks in IE though, fingers crossed.
+
+Another issue I had was with button placement. I'll try to avoid overtly rehashing the reasons for my query, but as you can see in Joanna's mock-up's <http://wiki.fluidproject.org/display/fluid/Studios+Designs> there are two different spots where a user can activate the uiOptions panel depending on the size of the browser window. And with both Colin's and Justin's help I was able to set a second "dummy," or "proxy," button that activates the panel when the viewport size is narrow enough to constitute it appearing below the Studios logo. That simplified everything. Thank you again Colin and Justin for the much needed help. It functions much more fluidly, but consistently, in terms of predictability at least.
+
+The new Responsive Fluid Studios WordPress Theme is nearly ready. A long, long time in coming.
+
+ https://github.com/abledaccess/studios.fluidproject.org/tree/STUDIO-45/wp-content/themes/fluid-studios
+
+Next on the list is tackling uiOptions fat panel to make it responsive, too...
+
+Johnny
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120221/321c1a0d/attachment.html>
+
+From michelled33 at gmail.com  Wed Feb 22 15:28:41 2012
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Wed, 22 Feb 2012 10:28:41 -0500
+Subject: Community meeting today
+Message-ID: <BC08A24F-7AB1-426A-8A29-716D56DFD3DA@gmail.com>
+
+Hi everyone, 
+
+Let's talk about Floe and the upcoming demo at today's community meeting. The meeting is at 2:30 eastern - I'll drop a link to the meeting into the irc channel before we start. 
+
+Michelle
+
+
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120222/a2a48ce6/attachment.html>
+
+From obara.justin at gmail.com  Thu Feb 23 18:14:53 2012
+From: obara.justin at gmail.com (Justin Obara)
+Date: Thu, 23 Feb 2012 13:14:53 -0500
+Subject: New Fluid Committer: Yura Zenevich
+In-Reply-To: <45A237F5-30C9-421D-90C1-82EDDBAB7805@gmail.com>
+References: <45A237F5-30C9-421D-90C1-82EDDBAB7805@gmail.com>
+Message-ID: <83A77C6B-DD3D-429B-A333-0940240EEACA@gmail.com>
+
+ I'm pleased to welcome Yura Zenevich as the latest Fluid committer. He's been active and contributing in the Fluid community for quite some time now, and we look forward to all that he has to offer as a committer. 
+
+I've updated our list of Committers to reflect these changes.
+http://wiki.fluidproject.org/display/fluid/List+of+Current+Fluid+Committers
+
+Thanks
+Justin
+
+On 2012-02-13, at 5:08 PM, Michelle D'Souza wrote:
+
+> Hi everyone,
+> 
+> I'd like to nominate Yura for commit access. Yura has been working on Collection Space for almost two years.  In that time, Yura has become the main UI developer on the project and is now mentoring other developers working on Collection Space. You can take a look at his Collection Space work here: https://github.com/yzen/ui
+> 
+> Yura has a very good grasp of the IoC framework of Infusion and has been assisting many people in the community in using the framework. He recently gave a workshop to the Collection Space community on the UI layer: https://github.com/yzen/CSPACE-UI-Workshop. I personally think the tests that Yura wrote for the workshop are great examples of building Infusion components and should be added to our main documentation: https://github.com/yzen/CSPACE-UI-Workshop/blob/master/test.js
+> 
+> The process for granting commit access is documented on the wiki: http://wiki.fluidproject.org/x/vBEa  The next step is a private vote on the committers list with a follow up e-mail on this list. 
+> 
+> Thanks,
+> 
+> Michelle
+> 
+> 
+> 
+> ------------------------------------------------------------------------
+> Michelle D'Souza
+> Senior Inclusive Developer
+> Inclusive Design Research Centre, OCAD University
+> 
+> 
+> 
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120223/541a1589/attachment.html>
+
+From cclark at ocadu.ca  Fri Feb 24 02:02:26 2012
+From: cclark at ocadu.ca (Clark, Colin)
+Date: Fri, 24 Feb 2012 02:02:26 +0000
+Subject: VideoPlayer styling update (day 1)
+Message-ID: <957CE78A-58A5-4CAE-B4CB-FAAA2EA58718@ocadu.ca>
+
+Hey Video Player team,
+
+Today was not my best day. Styling the Video Player proved a lot more complex than I had hoped (developers are so optimistic!). After struggling with the various half-finished styling branches that were floating out there I gave up and started from scratch with small, incremental steps. Here's a quick update of where I left it for tonight:
+
+* the buttons in the controller are positioned as seen in the hifi mockups
+* the controller is now floating over the video and is semi-transparent
+* the scrubber takes up (almost) the full width of the video. I'll need to do a lot more styling to the UI Slider tomorrow
+
+The biggest issue at the moment is that the scrubber is now hovering over the caption area. Does anyone know if Captionator can be told where to position its captions? A bottom offset or something would be very useful.
+
+This work is currently in my own fork, but I'd like to merge it into the demo branch as soon as we've figured out how to move the captions around.
+
+https://github.com/colinbdclark/videoPlayer/tree/FLUID-4596
+
+Tomorrow, I will:
+
+1. style the buttons so that they look identical to the mockups. 
+2. try to change the UI Slider into the scrubber we've always wanted
+3. add hover handlers for showing and hiding the controller
+4. start to wrangle the issue of the menu buttons (captions, transcripts) and the volume button
+
+Favours I need:
+
+1. Can someone look into positioning Captionator's captions in a sane way?
+2. Joanna, can you slice up the images for all the buttons for me, if you haven't already had a chance to do so? Or if you're super-busy, fire me a layered PS document and I can do it. Up to you.
+3. I really love good, working unit tests...
+
+Colin
+
+---
+Colin Clark
+Lead Software Architect,
+Inclusive Design Research Centre, OCAD University
+http://inclusivedesign.ca
+
+
+From anovak at ocadu.ca  Fri Feb 24 13:33:10 2012
+From: anovak at ocadu.ca (Novak, Alexey)
+Date: Fri, 24 Feb 2012 13:33:10 +0000
+Subject: VideoPlayer styling update (day 1)
+In-Reply-To: <957CE78A-58A5-4CAE-B4CB-FAAA2EA58718@ocadu.ca>
+References: <957CE78A-58A5-4CAE-B4CB-FAAA2EA58718@ocadu.ca>
+Message-ID: <DA54EC6A-4A3D-467B-8A54-4D8299A7826C@ocadu.ca>
+
+Sounds like someone had an extremely productive day yesterday. This is lots of work done in one day, Colin!
+
+I think we can take a look into caption positioning later today since their positioning is calculated dynamically based on how many rows of text should be displayed on the screen. I'm pretty sure that we will be able to place them whenever we want but most likely through the modifications of the captionator.js file.
+
+Will take care of the tests in the uber branch right now, will keep you posted.
+
+Thanks,
+Alex
+
+On 2012-02-23, at 9:02 PM, Clark, Colin wrote:
+
+> Hey Video Player team,
+> 
+> Today was not my best day. Styling the Video Player proved a lot more complex than I had hoped (developers are so optimistic!). After struggling with the various half-finished styling branches that were floating out there I gave up and started from scratch with small, incremental steps. Here's a quick update of where I left it for tonight:
+> 
+> * the buttons in the controller are positioned as seen in the hifi mockups
+> * the controller is now floating over the video and is semi-transparent
+> * the scrubber takes up (almost) the full width of the video. I'll need to do a lot more styling to the UI Slider tomorrow
+> 
+> The biggest issue at the moment is that the scrubber is now hovering over the caption area. Does anyone know if Captionator can be told where to position its captions? A bottom offset or something would be very useful.
+> 
+> This work is currently in my own fork, but I'd like to merge it into the demo branch as soon as we've figured out how to move the captions around.
+> 
+> https://github.com/colinbdclark/videoPlayer/tree/FLUID-4596
+> 
+> Tomorrow, I will:
+> 
+> 1. style the buttons so that they look identical to the mockups. 
+> 2. try to change the UI Slider into the scrubber we've always wanted
+> 3. add hover handlers for showing and hiding the controller
+> 4. start to wrangle the issue of the menu buttons (captions, transcripts) and the volume button
+> 
+> Favours I need:
+> 
+> 1. Can someone look into positioning Captionator's captions in a sane way?
+> 2. Joanna, can you slice up the images for all the buttons for me, if you haven't already had a chance to do so? Or if you're super-busy, fire me a layered PS document and I can do it. Up to you.
+> 3. I really love good, working unit tests...
+> 
+> Colin
+> 
+> ---
+> Colin Clark
+> Lead Software Architect,
+> Inclusive Design Research Centre, OCAD University
+> http://inclusivedesign.ca
+> 
+
+
+From michelled33 at gmail.com  Fri Feb 24 14:48:04 2012
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Fri, 24 Feb 2012 09:48:04 -0500
+Subject: VideoPlayer styling update (day 1)
+In-Reply-To: <957CE78A-58A5-4CAE-B4CB-FAAA2EA58718@ocadu.ca>
+References: <957CE78A-58A5-4CAE-B4CB-FAAA2EA58718@ocadu.ca>
+Message-ID: <F79AE6F6-BB8D-4166-980E-8D78745D1607@gmail.com>
+
+
+Hi Colin,
+
+Thanks for all the work and the update. 
+
+Alex and I are looking at the placement of captions. Captionator has an option called 'controlHeight' which takes a number of pixels and will display the captions above this. We will modify the code to place the captions above the controls and push your branch to the demo branch. This is not a long term solution since we actually require the placement to change depending on settings in UIO. 
+
+Michelle
+
+
+
+
+
+
+On 2012-02-23, at 9:02 PM, Clark, Colin wrote:
+
+> Hey Video Player team,
+> 
+> Today was not my best day. Styling the Video Player proved a lot more complex than I had hoped (developers are so optimistic!). After struggling with the various half-finished styling branches that were floating out there I gave up and started from scratch with small, incremental steps. Here's a quick update of where I left it for tonight:
+> 
+> * the buttons in the controller are positioned as seen in the hifi mockups
+> * the controller is now floating over the video and is semi-transparent
+> * the scrubber takes up (almost) the full width of the video. I'll need to do a lot more styling to the UI Slider tomorrow
+> 
+> The biggest issue at the moment is that the scrubber is now hovering over the caption area. Does anyone know if Captionator can be told where to position its captions? A bottom offset or something would be very useful.
+> 
+> This work is currently in my own fork, but I'd like to merge it into the demo branch as soon as we've figured out how to move the captions around.
+> 
+> https://github.com/colinbdclark/videoPlayer/tree/FLUID-4596
+> 
+> Tomorrow, I will:
+> 
+> 1. style the buttons so that they look identical to the mockups. 
+> 2. try to change the UI Slider into the scrubber we've always wanted
+> 3. add hover handlers for showing and hiding the controller
+> 4. start to wrangle the issue of the menu buttons (captions, transcripts) and the volume button
+> 
+> Favours I need:
+> 
+> 1. Can someone look into positioning Captionator's captions in a sane way?
+> 2. Joanna, can you slice up the images for all the buttons for me, if you haven't already had a chance to do so? Or if you're super-busy, fire me a layered PS document and I can do it. Up to you.
+> 3. I really love good, working unit tests...
+> 
+> Colin
+> 
+> ---
+> Colin Clark
+> Lead Software Architect,
+> Inclusive Design Research Centre, OCAD University
+> http://inclusivedesign.ca
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120224/33743b58/attachment.html>
+
+From cclark at ocadu.ca  Sat Feb 25 19:54:33 2012
+From: cclark at ocadu.ca (Clark, Colin)
+Date: Sat, 25 Feb 2012 19:54:33 +0000
+Subject: Styling update and a captions bug
+Message-ID: <D2AD290E-90B4-49F8-A3E0-0990FCE5FFA9@ocadu.ca>
+
+Hey,
+
+A quick update on my styling work. I've made two more commits with tweaks and improvements, and I'm wondering if someone could cast a quick eye over them. Here's what in them:
+
+1. I added Joanna's button images and rollovers. They're the larger-sized images (so they will scale up nicely), but I don't yet have them actually doing so.
+2. Fixed a number of styling quirks in the Mammals demo by adding the jQuery UI lightness theme temporarily.
+3. Move the time display (elapsed/total) into the jQuery UI slider handle and styled it almost how it should look
+4. Added a hot linear gradient to the scrubber range (complete with all four vendor prefixed tested all modern browsers)
+
+As a result of #4, I did some cross-browser testing of the Video Player and noticed that in Safari, the captions are displayed way below the video. Some quirk of absolute positioning?
+
+Colin
+
+---
+Colin Clark
+Lead Software Architect,
+Inclusive Design Research Centre, OCAD University
+http://inclusivedesign.ca
+
+
+From michelled33 at gmail.com  Sat Feb 25 22:26:28 2012
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Sat, 25 Feb 2012 17:26:28 -0500
+Subject: Styling update and a captions bug
+In-Reply-To: <D2AD290E-90B4-49F8-A3E0-0990FCE5FFA9@ocadu.ca>
+References: <D2AD290E-90B4-49F8-A3E0-0990FCE5FFA9@ocadu.ca>
+Message-ID: <11F91635-D830-4260-A20A-78C3730E31AA@gmail.com>
+
+These changes look good to me Colin. I think you should push them to demo.
+
+Michelle
+
+
+On 2012-02-25, at 2:54 PM, Clark, Colin wrote:
+
+> Hey,
+> 
+> A quick update on my styling work. I've made two more commits with tweaks and improvements, and I'm wondering if someone could cast a quick eye over them. Here's what in them:
+> 
+> 1. I added Joanna's button images and rollovers. They're the larger-sized images (so they will scale up nicely), but I don't yet have them actually doing so.
+> 2. Fixed a number of styling quirks in the Mammals demo by adding the jQuery UI lightness theme temporarily.
+> 3. Move the time display (elapsed/total) into the jQuery UI slider handle and styled it almost how it should look
+> 4. Added a hot linear gradient to the scrubber range (complete with all four vendor prefixed tested all modern browsers)
+> 
+> As a result of #4, I did some cross-browser testing of the Video Player and noticed that in Safari, the captions are displayed way below the video. Some quirk of absolute positioning?
+> 
+> Colin
+> 
+> ---
+> Colin Clark
+> Lead Software Architect,
+> Inclusive Design Research Centre, OCAD University
+> http://inclusivedesign.ca
+> 
+
+------------------------------------------------------
+Michelle D'Souza
+Inclusive Software Developer Researcher
+Inclusive Design Research Centre
+
+
+From michelled33 at gmail.com  Sun Feb 26 17:04:40 2012
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Sun, 26 Feb 2012 12:04:40 -0500
+Subject: Hiding and showing the controllers 
+Message-ID: <FE67DA95-1F4F-484F-AA24-7AF913CDBDF1@gmail.com>
+
+Hi,
+
+I've just pushed a branch to my repo which hides and shows the controllers on mouse over.  https://github.com/michelled/videoPlayer/tree/FLUID-4619
+
+There are a couple bugs in this interaction right now that aren't trivial to fix. 
+
+1) The captions don't slide with the controllers - instead they jump up and down. I think the best solution to this is to change the way the styling on the captions is done. This is actually quite a bit of work and probably involves forking Captionator.  
+
+2) When navigating with the keyboard, the controllers show when the video gets focus but they don't hide after tabbing away from the video player. The issue here is that when the video loses focus, it's because the first controller gets focus. At this point we obviously don't want to hide the controllers. What I need to know when the next thing after the video player gets focus. Perhaps this is a case for deadMansBlur? 
+
+I'm not sure if this branch is currently an improvement of the demo branch. Could someone please review the interaction and let me know what you think?
+
+Thanks,
+
+Michelle
+
+
+
+From michelled33 at gmail.com  Sun Feb 26 17:28:36 2012
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Sun, 26 Feb 2012 12:28:36 -0500
+Subject: Styling update and a captions bug
+In-Reply-To: <D2AD290E-90B4-49F8-A3E0-0990FCE5FFA9@ocadu.ca>
+References: <D2AD290E-90B4-49F8-A3E0-0990FCE5FFA9@ocadu.ca>
+Message-ID: <B9AC85B8-F2C8-4522-9106-D1E517C240C0@gmail.com>
+
+Hi Colin,
+
+You may already know this and are working on it, but just in case I thought I'd mention that I noticed an issue with line space and the time display. If you set line spacing to its maximum setting, the time display is no longer visible - instead we just see a black box. 
+
+Michelle
+
+
+
+From anovak at ocadu.ca  Sun Feb 26 17:36:46 2012
+From: anovak at ocadu.ca (Novak, Alexey)
+Date: Sun, 26 Feb 2012 17:36:46 +0000
+Subject: Hiding and showing the controllers 
+In-Reply-To: <FE67DA95-1F4F-484F-AA24-7AF913CDBDF1@gmail.com>
+References: <FE67DA95-1F4F-484F-AA24-7AF913CDBDF1@gmail.com>
+Message-ID: <274B2B8DBD53A4479C7590D8A411CC7D7ECBAB@ocadmail-maildb.ocad.ca>
+
+It looks pretty decent to be honest even with captions jumping up and down... although, sad to mention, that positioning is not stable. Couple of times I managed to make captions appear right beneath the controller bar.
+Also all labels are shown beneath the controller bar as well, maybe it is the time to use z-index for the alts?
+If we are going to use this branch maybe we need to position captions a little bit higher so that when you use UIO captions do not overlap with the controller bar.
+
+Ugh.. captionator positioning is a real pain.
+The creator finally contacted me, wondering if he could make changes in his code to use em instead of points or fix the positioning somehow :S
+
+Alex
+
+
+
+________________________________________
+From: fluid-work-bounces at fluidproject.org [fluid-work-bounces at fluidproject.org] on behalf of Michelle D'Souza [michelled33 at gmail.com]
+Sent: Sunday, February 26, 2012 12:04 PM
+To: Fluid Work
+Subject: Hiding and showing the controllers
+
+Hi,
+
+I've just pushed a branch to my repo which hides and shows the controllers on mouse over.  https://github.com/michelled/videoPlayer/tree/FLUID-4619
+
+There are a couple bugs in this interaction right now that aren't trivial to fix.
+
+1) The captions don't slide with the controllers - instead they jump up and down. I think the best solution to this is to change the way the styling on the captions is done. This is actually quite a bit of work and probably involves forking Captionator.
+
+2) When navigating with the keyboard, the controllers show when the video gets focus but they don't hide after tabbing away from the video player. The issue here is that when the video loses focus, it's because the first controller gets focus. At this point we obviously don't want to hide the controllers. What I need to know when the next thing after the video player gets focus. Perhaps this is a case for deadMansBlur?
+
+I'm not sure if this branch is currently an improvement of the demo branch. Could someone please review the interaction and let me know what you think?
+
+Thanks,
+
+Michelle
+
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at fluidproject.org
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+From michelled33 at gmail.com  Sun Feb 26 18:06:26 2012
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Sun, 26 Feb 2012 13:06:26 -0500
+Subject: French translations for captions
+Message-ID: <9FE54916-EE2E-4DB3-97B7-084757E54503@gmail.com>
+
+Hi Alex,
+
+Charly corrected the french translations for the captions files in the demo. We have since changed to web vtt  format and renamed the json files so they can be used as transcripts. This change made applying his corrections difficult. I've pushed a branch to my repo containing the properly translated files. 
+
+https://github.com/michelled/videoPlayer/tree/FLUID-4616
+
+Could you fix the captions and transcripts using these files?
+
+Thanks!
+
+Michelle
+
+
+
+From anovak at ocadu.ca  Sun Feb 26 18:13:59 2012
+From: anovak at ocadu.ca (Novak, Alexey)
+Date: Sun, 26 Feb 2012 18:13:59 +0000
+Subject: French translations for captions
+In-Reply-To: <9FE54916-EE2E-4DB3-97B7-084757E54503@gmail.com>
+References: <9FE54916-EE2E-4DB3-97B7-084757E54503@gmail.com>
+Message-ID: <324y2vjl8l04a8smfcomitas.1330280035439@email.android.com>
+
+Sure! I will update files and push them today.
+
+Alex
+
+Michelle D'Souza <michelled33 at gmail.com> wrote:
+
+
+Hi Alex,
+
+Charly corrected the french translations for the captions files in the demo. We have since changed to web vtt  format and renamed the json files so they can be used as transcripts. This change made applying his corrections difficult. I've pushed a branch to my repo containing the properly translated files.
+
+https://github.com/michelled/videoPlayer/tree/FLUID-4616
+
+Could you fix the captions and transcripts using these files?
+
+Thanks!
+
+Michelle
+
+
+
+From anovak at ocadu.ca  Sun Feb 26 18:41:57 2012
+From: anovak at ocadu.ca (Novak, Alexey)
+Date: Sun, 26 Feb 2012 18:41:57 +0000
+Subject: Hiding and showing the controllers 
+In-Reply-To: <274B2B8DBD53A4479C7590D8A411CC7D7ECBAB@ocadmail-maildb.ocad.ca>
+References: <FE67DA95-1F4F-484F-AA24-7AF913CDBDF1@gmail.com>,
+ <274B2B8DBD53A4479C7590D8A411CC7D7ECBAB@ocadmail-maildb.ocad.ca>
+Message-ID: <274B2B8DBD53A4479C7590D8A411CC7D7ECC20@ocadmail-maildb.ocad.ca>
+
+Hi there,
+
+Thanks to your changes Michelle, good work. I managed to modify your code to make controller bar to slide nicely with captions :)
+Branch is available here:
+https://github.com/xOZx/videoPlayer/tree/FLUID-4616-experimental
+
+Basically, placed both controller bar and caption area into one div, as you Michelle mentioned. Plus remembered exactly what CSS styling I applied on Friday to make caption area and controller area to be in a div one on top another.
+
+Had to change captionator.js code and change CSS styles. Let me know what do you think.
+It is an experimental branch so I did not put comments into captionator and more since want to know your opinion first.
+
+Alex
+
+
+________________________________________
+From: fluid-work-bounces at fluidproject.org [fluid-work-bounces at fluidproject.org] on behalf of Novak, Alexey [anovak at ocadu.ca]
+Sent: Sunday, February 26, 2012 12:36 PM
+To: Michelle D'Souza; Fluid Work
+Subject: RE: Hiding and showing the controllers
+
+It looks pretty decent to be honest even with captions jumping up and down... although, sad to mention, that positioning is not stable. Couple of times I managed to make captions appear right beneath the controller bar.
+Also all labels are shown beneath the controller bar as well, maybe it is the time to use z-index for the alts?
+If we are going to use this branch maybe we need to position captions a little bit higher so that when you use UIO captions do not overlap with the controller bar.
+
+Ugh.. captionator positioning is a real pain.
+The creator finally contacted me, wondering if he could make changes in his code to use em instead of points or fix the positioning somehow :S
+
+Alex
+
+
+
+________________________________________
+From: fluid-work-bounces at fluidproject.org [fluid-work-bounces at fluidproject.org] on behalf of Michelle D'Souza [michelled33 at gmail.com]
+Sent: Sunday, February 26, 2012 12:04 PM
+To: Fluid Work
+Subject: Hiding and showing the controllers
+
+Hi,
+
+I've just pushed a branch to my repo which hides and shows the controllers on mouse over.  https://github.com/michelled/videoPlayer/tree/FLUID-4619
+
+There are a couple bugs in this interaction right now that aren't trivial to fix.
+
+1) The captions don't slide with the controllers - instead they jump up and down. I think the best solution to this is to change the way the styling on the captions is done. This is actually quite a bit of work and probably involves forking Captionator.
+
+2) When navigating with the keyboard, the controllers show when the video gets focus but they don't hide after tabbing away from the video player. The issue here is that when the video loses focus, it's because the first controller gets focus. At this point we obviously don't want to hide the controllers. What I need to know when the next thing after the video player gets focus. Perhaps this is a case for deadMansBlur?
+
+I'm not sure if this branch is currently an improvement of the demo branch. Could someone please review the interaction and let me know what you think?
+
+Thanks,
+
+Michelle
+
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at fluidproject.org
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+_______________________________________________________
+fluid-work mailing list - fluid-work at fluidproject.org
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+From cclark at ocadu.ca  Sun Feb 26 18:45:58 2012
+From: cclark at ocadu.ca (Clark, Colin)
+Date: Sun, 26 Feb 2012 18:45:58 +0000
+Subject: Styling update and a captions bug
+In-Reply-To: <B9AC85B8-F2C8-4522-9106-D1E517C240C0@gmail.com>
+References: <D2AD290E-90B4-49F8-A3E0-0990FCE5FFA9@ocadu.ca>
+ <B9AC85B8-F2C8-4522-9106-D1E517C240C0@gmail.com>
+Message-ID: <BDC58F58-BD47-44FE-996A-E4B5011C5FB3@ocadu.ca>
+
+What browser did you use? I can't quite reproduce--I definitely see the text float awkwardly low, but it never disappears. Let's add it to our small stack of responsiveness-related tasks for Monday.
+
+Colin
+
+On 2012-02-26, at 12:28 PM, Michelle D'Souza wrote:
+
+> Hi Colin,
+> 
+> You may already know this and are working on it, but just in case I thought I'd mention that I noticed an issue with line space and the time display. If you set line spacing to its maximum setting, the time display is no longer visible - instead we just see a black box. 
+> 
+> Michelle
+> 
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+---
+Colin Clark
+Lead Software Architect,
+Inclusive Design Research Centre, OCAD University
+http://inclusivedesign.ca
+
+
+From michelled33 at gmail.com  Sun Feb 26 19:23:03 2012
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Sun, 26 Feb 2012 14:23:03 -0500
+Subject: Styling update and a captions bug
+In-Reply-To: <BDC58F58-BD47-44FE-996A-E4B5011C5FB3@ocadu.ca>
+References: <D2AD290E-90B4-49F8-A3E0-0990FCE5FFA9@ocadu.ca>
+ <B9AC85B8-F2C8-4522-9106-D1E517C240C0@gmail.com>
+ <BDC58F58-BD47-44FE-996A-E4B5011C5FB3@ocadu.ca>
+Message-ID: <03DC48AC-2ED9-438E-9F9D-101EEF86C60B@gmail.com>
+
+I was using FF 9. I've upgraded to 10 now and I see what you describe. Tackling it tomorrow makes sense to me.
+
+Michelle
+
+
+On 2012-02-26, at 1:45 PM, Clark, Colin wrote:
+
+> What browser did you use? I can't quite reproduce--I definitely see the text float awkwardly low, but it never disappears. Let's add it to our small stack of responsiveness-related tasks for Monday.
+> 
+> Colin
+> 
+> On 2012-02-26, at 12:28 PM, Michelle D'Souza wrote:
+> 
+>> Hi Colin,
+>> 
+>> You may already know this and are working on it, but just in case I thought I'd mention that I noticed an issue with line space and the time display. If you set line spacing to its maximum setting, the time display is no longer visible - instead we just see a black box. 
+>> 
+>> Michelle
+>> 
+>> 
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at fluidproject.org
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+> 
+> ---
+> Colin Clark
+> Lead Software Architect,
+> Inclusive Design Research Centre, OCAD University
+> http://inclusivedesign.ca
+> 
+
+
+
+From michelled33 at gmail.com  Sun Feb 26 19:39:56 2012
+From: michelled33 at gmail.com (Michelle D'Souza)
+Date: Sun, 26 Feb 2012 14:39:56 -0500
+Subject: Hiding and showing the controllers
+In-Reply-To: <274B2B8DBD53A4479C7590D8A411CC7D7ECC20@ocadmail-maildb.ocad.ca>
+References: <FE67DA95-1F4F-484F-AA24-7AF913CDBDF1@gmail.com>,
+ <274B2B8DBD53A4479C7590D8A411CC7D7ECBAB@ocadmail-maildb.ocad.ca>
+ <274B2B8DBD53A4479C7590D8A411CC7D7ECC20@ocadmail-maildb.ocad.ca>
+Message-ID: <295908C0-019A-480C-942D-F836314789ED@gmail.com>
+
+This looks a lot better Alex!  I think it should go into the demo. Do you want to put in the appropriate comments, particularly for the captionator hacks, and push this to demo?
+
+Michelle
+
+
+On 2012-02-26, at 1:41 PM, Novak, Alexey wrote:
+
+> Hi there,
+> 
+> Thanks to your changes Michelle, good work. I managed to modify your code to make controller bar to slide nicely with captions :)
+> Branch is available here:
+> https://github.com/xOZx/videoPlayer/tree/FLUID-4616-experimental
+> 
+> Basically, placed both controller bar and caption area into one div, as you Michelle mentioned. Plus remembered exactly what CSS styling I applied on Friday to make caption area and controller area to be in a div one on top another.
+> 
+> Had to change captionator.js code and change CSS styles. Let me know what do you think.
+> It is an experimental branch so I did not put comments into captionator and more since want to know your opinion first.
+> 
+> Alex
+> 
+> 
+> ________________________________________
+> From: fluid-work-bounces at fluidproject.org [fluid-work-bounces at fluidproject.org] on behalf of Novak, Alexey [anovak at ocadu.ca]
+> Sent: Sunday, February 26, 2012 12:36 PM
+> To: Michelle D'Souza; Fluid Work
+> Subject: RE: Hiding and showing the controllers
+> 
+> It looks pretty decent to be honest even with captions jumping up and down... although, sad to mention, that positioning is not stable. Couple of times I managed to make captions appear right beneath the controller bar.
+> Also all labels are shown beneath the controller bar as well, maybe it is the time to use z-index for the alts?
+> If we are going to use this branch maybe we need to position captions a little bit higher so that when you use UIO captions do not overlap with the controller bar.
+> 
+> Ugh.. captionator positioning is a real pain.
+> The creator finally contacted me, wondering if he could make changes in his code to use em instead of points or fix the positioning somehow :S
+> 
+> Alex
+> 
+> 
+> 
+> ________________________________________
+> From: fluid-work-bounces at fluidproject.org [fluid-work-bounces at fluidproject.org] on behalf of Michelle D'Souza [michelled33 at gmail.com]
+> Sent: Sunday, February 26, 2012 12:04 PM
+> To: Fluid Work
+> Subject: Hiding and showing the controllers
+> 
+> Hi,
+> 
+> I've just pushed a branch to my repo which hides and shows the controllers on mouse over.  https://github.com/michelled/videoPlayer/tree/FLUID-4619
+> 
+> There are a couple bugs in this interaction right now that aren't trivial to fix.
+> 
+> 1) The captions don't slide with the controllers - instead they jump up and down. I think the best solution to this is to change the way the styling on the captions is done. This is actually quite a bit of work and probably involves forking Captionator.
+> 
+> 2) When navigating with the keyboard, the controllers show when the video gets focus but they don't hide after tabbing away from the video player. The issue here is that when the video loses focus, it's because the first controller gets focus. At this point we obviously don't want to hide the controllers. What I need to know when the next thing after the video player gets focus. Perhaps this is a case for deadMansBlur?
+> 
+> I'm not sure if this branch is currently an improvement of the demo branch. Could someone please review the interaction and let me know what you think?
+> 
+> Thanks,
+> 
+> Michelle
+> 
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+
+From cclark at ocadu.ca  Sun Feb 26 20:11:10 2012
+From: cclark at ocadu.ca (Clark, Colin)
+Date: Sun, 26 Feb 2012 20:11:10 +0000
+Subject: Styling update and a captions bug
+In-Reply-To: <03DC48AC-2ED9-438E-9F9D-101EEF86C60B@gmail.com>
+References: <D2AD290E-90B4-49F8-A3E0-0990FCE5FFA9@ocadu.ca>
+ <B9AC85B8-F2C8-4522-9106-D1E517C240C0@gmail.com>
+ <BDC58F58-BD47-44FE-996A-E4B5011C5FB3@ocadu.ca>
+ <03DC48AC-2ED9-438E-9F9D-101EEF86C60B@gmail.com>
+Message-ID: <B343C859-91DA-4770-B6CF-A2EDA547EB17@ocadu.ca>
+
+Here's a workaround:
+
+https://github.com/colinbdclark/videoPlayer/commits/FLUID-4596
+
+It's an interesting responsiveness issue. Since line height doesn't change the surrounding context of an element--containers don't get larger--it's difficult to get the layout to flow properly. This workaround styles the background of the text element itself to look like the handle, causing it to expand with the size of the text. The downside, of course, is that the whole handle now drifts lower as the line height is increased, but it at least preserves the readability of the text.
+
+This will become a problem again when I get the little wedge styled on the bottom of the scrubber handle.
+
+Colin
+
+On 2012-02-26, at 2:23 PM, Michelle D'Souza wrote:
+
+> I was using FF 9. I've upgraded to 10 now and I see what you describe. Tackling it tomorrow makes sense to me.
+> 
+> Michelle
+> 
+> 
+> On 2012-02-26, at 1:45 PM, Clark, Colin wrote:
+> 
+>> What browser did you use? I can't quite reproduce--I definitely see the text float awkwardly low, but it never disappears. Let's add it to our small stack of responsiveness-related tasks for Monday.
+>> 
+>> Colin
+>> 
+>> On 2012-02-26, at 12:28 PM, Michelle D'Souza wrote:
+>> 
+>>> Hi Colin,
+>>> 
+>>> You may already know this and are working on it, but just in case I thought I'd mention that I noticed an issue with line space and the time display. If you set line spacing to its maximum setting, the time display is no longer visible - instead we just see a black box. 
+>>> 
+>>> Michelle
+>>> 
+>>> 
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at fluidproject.org
+>>> To unsubscribe, change settings or access archives,
+>>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>> 
+>> ---
+>> Colin Clark
+>> Lead Software Architect,
+>> Inclusive Design Research Centre, OCAD University
+>> http://inclusivedesign.ca
+>> 
+> 
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+---
+Colin Clark
+Lead Software Architect,
+Inclusive Design Research Centre, OCAD University
+http://inclusivedesign.ca
+
+
+From colinbdclark at gmail.com  Sun Feb 26 20:18:03 2012
+From: colinbdclark at gmail.com (Colin Clark)
+Date: Sun, 26 Feb 2012 15:18:03 -0500
+Subject: Hiding and showing the controllers
+In-Reply-To: <FE67DA95-1F4F-484F-AA24-7AF913CDBDF1@gmail.com>
+References: <FE67DA95-1F4F-484F-AA24-7AF913CDBDF1@gmail.com>
+Message-ID: <A4A6F95F-39B3-4E62-8E22-95E11323C91D@gmail.com>
+
+I'll review your branch this afternoon.
+
+In terms of #2, Anastasia's FLUID-4556 branch may have this functionality in place if you can get the code working. At least for reference, it's here:
+
+https://github.com/acheetham/videoPlayer/tree/FLUID-4556-high-fidelity
+
+Colin
+
+On 2012-02-26, at 12:04 PM, Michelle D'Souza wrote:
+
+> Hi,
+> 
+> I've just pushed a branch to my repo which hides and shows the controllers on mouse over.  https://github.com/michelled/videoPlayer/tree/FLUID-4619
+> 
+> There are a couple bugs in this interaction right now that aren't trivial to fix. 
+> 
+> 1) The captions don't slide with the controllers - instead they jump up and down. I think the best solution to this is to change the way the styling on the captions is done. This is actually quite a bit of work and probably involves forking Captionator.  
+> 
+> 2) When navigating with the keyboard, the controllers show when the video gets focus but they don't hide after tabbing away from the video player. The issue here is that when the video loses focus, it's because the first controller gets focus. At this point we obviously don't want to hide the controllers. What I need to know when the next thing after the video player gets focus. Perhaps this is a case for deadMansBlur? 
+> 
+> I'm not sure if this branch is currently an improvement of the demo branch. Could someone please review the interaction and let me know what you think?
+> 
+> Thanks,
+> 
+> Michelle
+> 
+> 
+
+---
+Colin Clark
+Technical Lead, Fluid Project
+http://fluidproject.org
+
+
+From anovak at ocadu.ca  Sun Feb 26 20:52:17 2012
+From: anovak at ocadu.ca (Novak, Alexey)
+Date: Sun, 26 Feb 2012 20:52:17 +0000
+Subject: Hiding and showing the controllers
+In-Reply-To: <295908C0-019A-480C-942D-F836314789ED@gmail.com>
+References: <FE67DA95-1F4F-484F-AA24-7AF913CDBDF1@gmail.com>,
+ <274B2B8DBD53A4479C7590D8A411CC7D7ECBAB@ocadmail-maildb.ocad.ca>
+ <274B2B8DBD53A4479C7590D8A411CC7D7ECC20@ocadmail-maildb.ocad.ca>,
+ <295908C0-019A-480C-942D-F836314789ED@gmail.com>
+Message-ID: <d1c9x64ksgjoaybmg51u44yr.1330287544840@email.android.com>
+
+For sure. Going to take care of french translations and this styling once get home since I had to leave. Will make code and comments proper.
+
+Alex
+
+Michelle D'Souza <michelled33 at gmail.com> wrote:
+
+
+This looks a lot better Alex!  I think it should go into the demo. Do you want to put in the appropriate comments, particularly for the captionator hacks, and push this to demo?
+
+Michelle
+
+
+On 2012-02-26, at 1:41 PM, Novak, Alexey wrote:
+
+> Hi there,
+>
+> Thanks to your changes Michelle, good work. I managed to modify your code to make controller bar to slide nicely with captions :)
+> Branch is available here:
+> https://github.com/xOZx/videoPlayer/tree/FLUID-4616-experimental
+>
+> Basically, placed both controller bar and caption area into one div, as you Michelle mentioned. Plus remembered exactly what CSS styling I applied on Friday to make caption area and controller area to be in a div one on top another.
+>
+> Had to change captionator.js code and change CSS styles. Let me know what do you think.
+> It is an experimental branch so I did not put comments into captionator and more since want to know your opinion first.
+>
+> Alex
+>
+>
+> ________________________________________
+> From: fluid-work-bounces at fluidproject.org [fluid-work-bounces at fluidproject.org] on behalf of Novak, Alexey [anovak at ocadu.ca]
+> Sent: Sunday, February 26, 2012 12:36 PM
+> To: Michelle D'Souza; Fluid Work
+> Subject: RE: Hiding and showing the controllers
+>
+> It looks pretty decent to be honest even with captions jumping up and down... although, sad to mention, that positioning is not stable. Couple of times I managed to make captions appear right beneath the controller bar.
+> Also all labels are shown beneath the controller bar as well, maybe it is the time to use z-index for the alts?
+> If we are going to use this branch maybe we need to position captions a little bit higher so that when you use UIO captions do not overlap with the controller bar.
+>
+> Ugh.. captionator positioning is a real pain.
+> The creator finally contacted me, wondering if he could make changes in his code to use em instead of points or fix the positioning somehow :S
+>
+> Alex
+>
+>
+>
+> ________________________________________
+> From: fluid-work-bounces at fluidproject.org [fluid-work-bounces at fluidproject.org] on behalf of Michelle D'Souza [michelled33 at gmail.com]
+> Sent: Sunday, February 26, 2012 12:04 PM
+> To: Fluid Work
+> Subject: Hiding and showing the controllers
+>
+> Hi,
+>
+> I've just pushed a branch to my repo which hides and shows the controllers on mouse over.  https://github.com/michelled/videoPlayer/tree/FLUID-4619
+>
+> There are a couple bugs in this interaction right now that aren't trivial to fix.
+>
+> 1) The captions don't slide with the controllers - instead they jump up and down. I think the best solution to this is to change the way the styling on the captions is done. This is actually quite a bit of work and probably involves forking Captionator.
+>
+> 2) When navigating with the keyboard, the controllers show when the video gets focus but they don't hide after tabbing away from the video player. The issue here is that when the video loses focus, it's because the first controller gets focus. At this point we obviously don't want to hide the controllers. What I need to know when the next thing after the video player gets focus. Perhaps this is a case for deadMansBlur?
+>
+> I'm not sure if this branch is currently an improvement of the demo branch. Could someone please review the interaction and let me know what you think?
+>
+> Thanks,
+>
+> Michelle
+>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+
+From anovak at ocadu.ca  Mon Feb 27 00:51:32 2012
+From: anovak at ocadu.ca (Novak, Alexey)
+Date: Mon, 27 Feb 2012 00:51:32 +0000
+Subject: Hiding and showing the controllers
+In-Reply-To: <d1c9x64ksgjoaybmg51u44yr.1330287544840@email.android.com>
+References: <FE67DA95-1F4F-484F-AA24-7AF913CDBDF1@gmail.com>,
+ <274B2B8DBD53A4479C7590D8A411CC7D7ECBAB@ocadmail-maildb.ocad.ca>
+ <274B2B8DBD53A4479C7590D8A411CC7D7ECC20@ocadmail-maildb.ocad.ca>,
+ <295908C0-019A-480C-942D-F836314789ED@gmail.com>,
+ <d1c9x64ksgjoaybmg51u44yr.1330287544840@email.android.com>
+Message-ID: <274B2B8DBD53A4479C7590D8A411CC7D7ECCEF@ocadmail-maildb.ocad.ca>
+
+I have generated new .vtt files and almost ready to merge my changed into demo from my branch
+https://github.com/xOZx/videoPlayer/tree/FLUID-4616
+
+But I noticed that format of the JSON files have changed a bit. Instead of a key word "caption" a new keyword "transcript" been used. Not sure if it is what we want so I better wait with this merge.
+
+Thanks,
+Alex
+________________________________________
+From: fluid-work-bounces at fluidproject.org [fluid-work-bounces at fluidproject.org] on behalf of Novak, Alexey [anovak at ocadu.ca]
+Sent: Sunday, February 26, 2012 3:52 PM
+To: Michelle D'Souza
+Cc: Fluid Work
+Subject: Re: Hiding and showing the controllers
+
+For sure. Going to take care of french translations and this styling once get home since I had to leave. Will make code and comments proper.
+
+Alex
+
+Michelle D'Souza <michelled33 at gmail.com> wrote:
+
+
+This looks a lot better Alex!  I think it should go into the demo. Do you want to put in the appropriate comments, particularly for the captionator hacks, and push this to demo?
+
+Michelle
+
+
+On 2012-02-26, at 1:41 PM, Novak, Alexey wrote:
+
+> Hi there,
+>
+> Thanks to your changes Michelle, good work. I managed to modify your code to make controller bar to slide nicely with captions :)
+> Branch is available here:
+> https://github.com/xOZx/videoPlayer/tree/FLUID-4616-experimental
+>
+> Basically, placed both controller bar and caption area into one div, as you Michelle mentioned. Plus remembered exactly what CSS styling I applied on Friday to make caption area and controller area to be in a div one on top another.
+>
+> Had to change captionator.js code and change CSS styles. Let me know what do you think.
+> It is an experimental branch so I did not put comments into captionator and more since want to know your opinion first.
+>
+> Alex
+>
+>
+> ________________________________________
+> From: fluid-work-bounces at fluidproject.org [fluid-work-bounces at fluidproject.org] on behalf of Novak, Alexey [anovak at ocadu.ca]
+> Sent: Sunday, February 26, 2012 12:36 PM
+> To: Michelle D'Souza; Fluid Work
+> Subject: RE: Hiding and showing the controllers
+>
+> It looks pretty decent to be honest even with captions jumping up and down... although, sad to mention, that positioning is not stable. Couple of times I managed to make captions appear right beneath the controller bar.
+> Also all labels are shown beneath the controller bar as well, maybe it is the time to use z-index for the alts?
+> If we are going to use this branch maybe we need to position captions a little bit higher so that when you use UIO captions do not overlap with the controller bar.
+>
+> Ugh.. captionator positioning is a real pain.
+> The creator finally contacted me, wondering if he could make changes in his code to use em instead of points or fix the positioning somehow :S
+>
+> Alex
+>
+>
+>
+> ________________________________________
+> From: fluid-work-bounces at fluidproject.org [fluid-work-bounces at fluidproject.org] on behalf of Michelle D'Souza [michelled33 at gmail.com]
+> Sent: Sunday, February 26, 2012 12:04 PM
+> To: Fluid Work
+> Subject: Hiding and showing the controllers
+>
+> Hi,
+>
+> I've just pushed a branch to my repo which hides and shows the controllers on mouse over.  https://github.com/michelled/videoPlayer/tree/FLUID-4619
+>
+> There are a couple bugs in this interaction right now that aren't trivial to fix.
+>
+> 1) The captions don't slide with the controllers - instead they jump up and down. I think the best solution to this is to change the way the styling on the captions is done. This is actually quite a bit of work and probably involves forking Captionator.
+>
+> 2) When navigating with the keyboard, the controllers show when the video gets focus but they don't hide after tabbing away from the video player. The issue here is that when the video loses focus, it's because the first controller gets focus. At this point we obviously don't want to hide the controllers. What I need to know when the next thing after the video player gets focus. Perhaps this is a case for deadMansBlur?
+>
+> I'm not sure if this branch is currently an improvement of the demo branch. Could someone please review the interaction and let me know what you think?
+>
+> Thanks,
+>
+> Michelle
+>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at fluidproject.org
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+From anovak at ocadu.ca  Mon Feb 27 01:35:26 2012
+From: anovak at ocadu.ca (Novak, Alexey)
+Date: Mon, 27 Feb 2012 01:35:26 +0000
+Subject: Hiding and showing the controllers
+In-Reply-To: <274B2B8DBD53A4479C7590D8A411CC7D7ECCEF@ocadmail-maildb.ocad.ca>
+References: <FE67DA95-1F4F-484F-AA24-7AF913CDBDF1@gmail.com>,
+ <274B2B8DBD53A4479C7590D8A411CC7D7ECBAB@ocadmail-maildb.ocad.ca>
+ <274B2B8DBD53A4479C7590D8A411CC7D7ECC20@ocadmail-maildb.ocad.ca>,
+ <295908C0-019A-480C-942D-F836314789ED@gmail.com>,
+ <d1c9x64ksgjoaybmg51u44yr.1330287544840@email.android.com>,
+ <274B2B8DBD53A4479C7590D8A411CC7D7ECCEF@ocadmail-maildb.ocad.ca>
+Message-ID: <274B2B8DBD53A4479C7590D8A411CC7D7ECD09@ocadmail-maildb.ocad.ca>
+
+I've put my code changes to make captions slide up and down smoothly when controller bar appears/disappears respectively.
+Cleaned up the code and put comments.
+
+It is in the branch https://github.com/xOZx/videoPlayer/tree/FLUID-4619
+
+Can someone review my code changes before I push them into demo branch.
+
+Thanks,
+Alex
+
+________________________________________
+From: fluid-work-bounces at fluidproject.org [fluid-work-bounces at fluidproject.org] on behalf of Novak, Alexey [anovak at ocadu.ca]
+Sent: Sunday, February 26, 2012 7:51 PM
+To: Michelle D'Souza
+Cc: Fluid Work
+Subject: RE: Hiding and showing the controllers
+
+I have generated new .vtt files and almost ready to merge my changed into demo from my branch
+https://github.com/xOZx/videoPlayer/tree/FLUID-4616
+
+But I noticed that format of the JSON files have changed a bit. Instead of a key word "caption" a new keyword "transcript" been used. Not sure if it is what we want so I better wait with this merge.
+
+Thanks,
+Alex
+________________________________________
+From: fluid-work-bounces at fluidproject.org [fluid-work-bounces at fluidproject.org] on behalf of Novak, Alexey [anovak at ocadu.ca]
+Sent: Sunday, February 26, 2012 3:52 PM
+To: Michelle D'Souza
+Cc: Fluid Work
+Subject: Re: Hiding and showing the controllers
+
+For sure. Going to take care of french translations and this styling once get home since I had to leave. Will make code and comments proper.
+
+Alex
+
+Michelle D'Souza <michelled33 at gmail.com> wrote:
+
+
+This looks a lot better Alex!  I think it should go into the demo. Do you want to put in the appropriate comments, particularly for the captionator hacks, and push this to demo?
+
+Michelle
+
+
+On 2012-02-26, at 1:41 PM, Novak, Alexey wrote:
+
+> Hi there,
+>
+> Thanks to your changes Michelle, good work. I managed to modify your code to make controller bar to slide nicely with captions :)
+> Branch is available here:
+> https://github.com/xOZx/videoPlayer/tree/FLUID-4616-experimental
+>
+> Basically, placed both controller bar and caption area into one div, as you Michelle mentioned. Plus remembered exactly what CSS styling I applied on Friday to make caption area and controller area to be in a div one on top another.
+>
+> Had to change captionator.js code and change CSS styles. Let me know what do you think.
+> It is an experimental branch so I did not put comments into captionator and more since want to know your opinion first.
+>
+> Alex
+>
+>
+> ________________________________________
+> From: fluid-work-bounces at fluidproject.org [fluid-work-bounces at fluidproject.org] on behalf of Novak, Alexey [anovak at ocadu.ca]
+> Sent: Sunday, February 26, 2012 12:36 PM
+> To: Michelle D'Souza; Fluid Work
+> Subject: RE: Hiding and showing the controllers
+>
+> It looks pretty decent to be honest even with captions jumping up and down... although, sad to mention, that positioning is not stable. Couple of times I managed to make captions appear right beneath the controller bar.
+> Also all labels are shown beneath the controller bar as well, maybe it is the time to use z-index for the alts?
+> If we are going to use this branch maybe we need to position captions a little bit higher so that when you use UIO captions do not overlap with the controller bar.
+>
+> Ugh.. captionator positioning is a real pain.
+> The creator finally contacted me, wondering if he could make changes in his code to use em instead of points or fix the positioning somehow :S
+>
+> Alex
+>
+>
+>
+> ________________________________________
+> From: fluid-work-bounces at fluidproject.org [fluid-work-bounces at fluidproject.org] on behalf of Michelle D'Souza [michelled33 at gmail.com]
+> Sent: Sunday, February 26, 2012 12:04 PM
+> To: Fluid Work
+> Subject: Hiding and showing the controllers
+>
+> Hi,
+>
+> I've just pushed a branch to my repo which hides and shows the controllers on mouse over.  https://github.com/michelled/videoPlayer/tree/FLUID-4619
+>
+> There are a couple bugs in this interaction right now that aren't trivial to fix.
+>
+> 1) The captions don't slide with the controllers - instead they jump up and down. I think the best solution to this is to change the way the styling on the captions is done. This is actually quite a bit of work and probably involves forking Captionator.
+>
+> 2) When navigating with the keyboard, the controllers show when the video gets focus but they don't hide after tabbing away from the video player. The issue here is that when the video loses focus, it's because the first controller gets focus. At this point we obviously don't want to hide the controllers. What I need to know when the next thing after the video player gets focus. Perhaps this is a case for deadMansBlur?
+>
+> I'm not sure if this branch is currently an improvement of the demo branch. Could someone please review the interaction and let me know what you think?
+>
+> Thanks,
+>
+> Michelle
+>
+>
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+_______________________________________________________
+fluid-work mailing list - fluid-work at fluidproject.org
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+_______________________________________________________
+fluid-work mailing list - fluid-work at fluidproject.org
+To unsubscribe, change settings or access archives,
+see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+From antranig.basman at colorado.edu  Mon Feb 27 08:55:35 2012
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Mon, 27 Feb 2012 01:55:35 -0700
+Subject: Media panel work
+Message-ID: <4F4B4507.4010104@colorado.edu>
+
+I've pushed to michelled's FLUID-4607 branch of infusion some work for the media panel for UIOptions. This 
+takes care of all the work purely on the UIOptions side - that is, the work not specific to integrating with 
+the Mammals demo. There has been:
+
+Fully linked up media panel with UIOptions model.
+
+Added language setting to panel.
+
+Refactored fluid slider control so that slider portion is fully operational standing alone, taking care of 
+its own ARIA settings.
+
+Some reorganisation of options structure so that slider options are surfaced out to top level of UIOptions.
+
+Fix to UIEnhancer (Store) so that unknown options are merged in rather than appearing as empty until reset.
+
+Broken out some media panel-specific stying into its own CSS file preparing for one day factoring this off 
+completely.
+
+Added some new styling classes to aid consistency of layout across the other panels.
+
+
+The UI for the language setting differs slightly from that in the wireframes, since I thought it would be 
+more straightforward to have one default language setting for captions and transcripts, even though both are 
+independently selectable in the player. We can fix up this decision later when we revisit the design.
+
+https://github.com/michelled/infusion/tree/FLUID-4607
+
+
+I'll tackle the demo integration and options broadcasting work tomorrow (Monday)
+
+Antranig
+
+From cli at ocadu.ca  Mon Feb 27 14:26:24 2012
+From: cli at ocadu.ca (Li, Cindy)
+Date: Mon, 27 Feb 2012 14:26:24 +0000
+Subject: Hiding and showing the controllers
+In-Reply-To: <274B2B8DBD53A4479C7590D8A411CC7D7ECCEF@ocadmail-maildb.ocad.ca>
+References: <FE67DA95-1F4F-484F-AA24-7AF913CDBDF1@gmail.com>,
+ <274B2B8DBD53A4479C7590D8A411CC7D7ECBAB@ocadmail-maildb.ocad.ca>
+ <274B2B8DBD53A4479C7590D8A411CC7D7ECC20@ocadmail-maildb.ocad.ca>,
+ <295908C0-019A-480C-942D-F836314789ED@gmail.com>,
+ <d1c9x64ksgjoaybmg51u44yr.1330287544840@email.android.com>
+ <274B2B8DBD53A4479C7590D8A411CC7D7ECCEF@ocadmail-maildb.ocad.ca>
+Message-ID: <4AE4214E-B4CA-4DD4-82A7-FC3986941D5F@ocad.ca>
+
+The json file with "caption" keywords are no longer in use with the integration of captionator. The file in the same format however has been used for transcript. That's why all the "caption" appearances are replaced by "transcript", which includes:
+
+1. "caption" is replaced by "transcript"
+2. "captionCollection" is replaced by "transcriptCollection"
+3. The json file name is in the format of "ReorganizeFuture.transcripts.fr.json"
+
+I'm not sure if it was the caption or transcript json files that you eventually re-generated. Let me know if it was the caption files, I can easily convert them into the transcript format.
+
+Thanks
+
+Cindy
+ 
+On 2012-02-26, at 7:51 PM, Novak, Alexey wrote:
+
+> I have generated new .vtt files and almost ready to merge my changed into demo from my branch
+> https://github.com/xOZx/videoPlayer/tree/FLUID-4616
+> 
+> But I noticed that format of the JSON files have changed a bit. Instead of a key word "caption" a new keyword "transcript" been used. Not sure if it is what we want so I better wait with this merge.
+> 
+> Thanks,
+> Alex
+> ________________________________________
+> From: fluid-work-bounces at fluidproject.org [fluid-work-bounces at fluidproject.org] on behalf of Novak, Alexey [anovak at ocadu.ca]
+> Sent: Sunday, February 26, 2012 3:52 PM
+> To: Michelle D'Souza
+> Cc: Fluid Work
+> Subject: Re: Hiding and showing the controllers
+> 
+> For sure. Going to take care of french translations and this styling once get home since I had to leave. Will make code and comments proper.
+> 
+> Alex
+> 
+> Michelle D'Souza <michelled33 at gmail.com> wrote:
+> 
+> 
+> This looks a lot better Alex!  I think it should go into the demo. Do you want to put in the appropriate comments, particularly for the captionator hacks, and push this to demo?
+> 
+> Michelle
+> 
+> 
+> On 2012-02-26, at 1:41 PM, Novak, Alexey wrote:
+> 
+>> Hi there,
+>> 
+>> Thanks to your changes Michelle, good work. I managed to modify your code to make controller bar to slide nicely with captions :)
+>> Branch is available here:
+>> https://github.com/xOZx/videoPlayer/tree/FLUID-4616-experimental
+>> 
+>> Basically, placed both controller bar and caption area into one div, as you Michelle mentioned. Plus remembered exactly what CSS styling I applied on Friday to make caption area and controller area to be in a div one on top another.
+>> 
+>> Had to change captionator.js code and change CSS styles. Let me know what do you think.
+>> It is an experimental branch so I did not put comments into captionator and more since want to know your opinion first.
+>> 
+>> Alex
+>> 
+>> 
+>> ________________________________________
+>> From: fluid-work-bounces at fluidproject.org [fluid-work-bounces at fluidproject.org] on behalf of Novak, Alexey [anovak at ocadu.ca]
+>> Sent: Sunday, February 26, 2012 12:36 PM
+>> To: Michelle D'Souza; Fluid Work
+>> Subject: RE: Hiding and showing the controllers
+>> 
+>> It looks pretty decent to be honest even with captions jumping up and down... although, sad to mention, that positioning is not stable. Couple of times I managed to make captions appear right beneath the controller bar.
+>> Also all labels are shown beneath the controller bar as well, maybe it is the time to use z-index for the alts?
+>> If we are going to use this branch maybe we need to position captions a little bit higher so that when you use UIO captions do not overlap with the controller bar.
+>> 
+>> Ugh.. captionator positioning is a real pain.
+>> The creator finally contacted me, wondering if he could make changes in his code to use em instead of points or fix the positioning somehow :S
+>> 
+>> Alex
+>> 
+>> 
+>> 
+>> ________________________________________
+>> From: fluid-work-bounces at fluidproject.org [fluid-work-bounces at fluidproject.org] on behalf of Michelle D'Souza [michelled33 at gmail.com]
+>> Sent: Sunday, February 26, 2012 12:04 PM
+>> To: Fluid Work
+>> Subject: Hiding and showing the controllers
+>> 
+>> Hi,
+>> 
+>> I've just pushed a branch to my repo which hides and shows the controllers on mouse over.  https://github.com/michelled/videoPlayer/tree/FLUID-4619
+>> 
+>> There are a couple bugs in this interaction right now that aren't trivial to fix.
+>> 
+>> 1) The captions don't slide with the controllers - instead they jump up and down. I think the best solution to this is to change the way the styling on the captions is done. This is actually quite a bit of work and probably involves forking Captionator.
+>> 
+>> 2) When navigating with the keyboard, the controllers show when the video gets focus but they don't hide after tabbing away from the video player. The issue here is that when the video loses focus, it's because the first controller gets focus. At this point we obviously don't want to hide the controllers. What I need to know when the next thing after the video player gets focus. Perhaps this is a case for deadMansBlur?
+>> 
+>> I'm not sure if this branch is currently an improvement of the demo branch. Could someone please review the interaction and let me know what you think?
+>> 
+>> Thanks,
+>> 
+>> Michelle
+>> 
+>> 
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at fluidproject.org
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at fluidproject.org
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+> 
+> 
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+> _______________________________________________________
+> fluid-work mailing list - fluid-work at fluidproject.org
+> To unsubscribe, change settings or access archives,
+> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+
+
+From anovak at ocadu.ca  Mon Feb 27 15:09:08 2012
+From: anovak at ocadu.ca (Novak, Alexey)
+Date: Mon, 27 Feb 2012 15:09:08 +0000
+Subject: Hiding and showing the controllers
+In-Reply-To: <4AE4214E-B4CA-4DD4-82A7-FC3986941D5F@ocad.ca>
+References: <FE67DA95-1F4F-484F-AA24-7AF913CDBDF1@gmail.com>,
+ <274B2B8DBD53A4479C7590D8A411CC7D7ECBAB@ocadmail-maildb.ocad.ca>
+ <274B2B8DBD53A4479C7590D8A411CC7D7ECC20@ocadmail-maildb.ocad.ca>,
+ <295908C0-019A-480C-942D-F836314789ED@gmail.com>,
+ <d1c9x64ksgjoaybmg51u44yr.1330287544840@email.android.com>
+ <274B2B8DBD53A4479C7590D8A411CC7D7ECCEF@ocadmail-maildb.ocad.ca>
+ <4AE4214E-B4CA-4DD4-82A7-FC3986941D5F@ocad.ca>
+Message-ID: <D4828BA2-674C-4BCD-A243-94184E346DAB@ocadu.ca>
+
+Basically the last commit change files in michelled/FLUID-4616 were used for .vtt conversion.
+Those files are:
+
+Mammals.fr.json
+PolarMammalAdaptations.fr.json
+PolarMammals.fr.json
+
+there is no "transcripts" in the name convention although I can see that translations were changed though.
+It sounds that everything is OK and I can push new vtt files into the demo branch.
+
+Thanks,
+Alex
+
+On 2012-02-27, at 9:26 AM, Li, Cindy wrote:
+
+> The json file with "caption" keywords are no longer in use with the integration of captionator. The file in the same format however has been used for transcript. That's why all the "caption" appearances are replaced by "transcript", which includes:
+> 
+> 1. "caption" is replaced by "transcript"
+> 2. "captionCollection" is replaced by "transcriptCollection"
+> 3. The json file name is in the format of "ReorganizeFuture.transcripts.fr.json"
+> 
+> I'm not sure if it was the caption or transcript json files that you eventually re-generated. Let me know if it was the caption files, I can easily convert them into the transcript format.
+> 
+> Thanks
+> 
+> Cindy
+> 
+> On 2012-02-26, at 7:51 PM, Novak, Alexey wrote:
+> 
+>> I have generated new .vtt files and almost ready to merge my changed into demo from my branch
+>> https://github.com/xOZx/videoPlayer/tree/FLUID-4616
+>> 
+>> But I noticed that format of the JSON files have changed a bit. Instead of a key word "caption" a new keyword "transcript" been used. Not sure if it is what we want so I better wait with this merge.
+>> 
+>> Thanks,
+>> Alex
+>> ________________________________________
+>> From: fluid-work-bounces at fluidproject.org [fluid-work-bounces at fluidproject.org] on behalf of Novak, Alexey [anovak at ocadu.ca]
+>> Sent: Sunday, February 26, 2012 3:52 PM
+>> To: Michelle D'Souza
+>> Cc: Fluid Work
+>> Subject: Re: Hiding and showing the controllers
+>> 
+>> For sure. Going to take care of french translations and this styling once get home since I had to leave. Will make code and comments proper.
+>> 
+>> Alex
+>> 
+>> Michelle D'Souza <michelled33 at gmail.com> wrote:
+>> 
+>> 
+>> This looks a lot better Alex!  I think it should go into the demo. Do you want to put in the appropriate comments, particularly for the captionator hacks, and push this to demo?
+>> 
+>> Michelle
+>> 
+>> 
+>> On 2012-02-26, at 1:41 PM, Novak, Alexey wrote:
+>> 
+>>> Hi there,
+>>> 
+>>> Thanks to your changes Michelle, good work. I managed to modify your code to make controller bar to slide nicely with captions :)
+>>> Branch is available here:
+>>> https://github.com/xOZx/videoPlayer/tree/FLUID-4616-experimental
+>>> 
+>>> Basically, placed both controller bar and caption area into one div, as you Michelle mentioned. Plus remembered exactly what CSS styling I applied on Friday to make caption area and controller area to be in a div one on top another.
+>>> 
+>>> Had to change captionator.js code and change CSS styles. Let me know what do you think.
+>>> It is an experimental branch so I did not put comments into captionator and more since want to know your opinion first.
+>>> 
+>>> Alex
+>>> 
+>>> 
+>>> ________________________________________
+>>> From: fluid-work-bounces at fluidproject.org [fluid-work-bounces at fluidproject.org] on behalf of Novak, Alexey [anovak at ocadu.ca]
+>>> Sent: Sunday, February 26, 2012 12:36 PM
+>>> To: Michelle D'Souza; Fluid Work
+>>> Subject: RE: Hiding and showing the controllers
+>>> 
+>>> It looks pretty decent to be honest even with captions jumping up and down... although, sad to mention, that positioning is not stable. Couple of times I managed to make captions appear right beneath the controller bar.
+>>> Also all labels are shown beneath the controller bar as well, maybe it is the time to use z-index for the alts?
+>>> If we are going to use this branch maybe we need to position captions a little bit higher so that when you use UIO captions do not overlap with the controller bar.
+>>> 
+>>> Ugh.. captionator positioning is a real pain.
+>>> The creator finally contacted me, wondering if he could make changes in his code to use em instead of points or fix the positioning somehow :S
+>>> 
+>>> Alex
+>>> 
+>>> 
+>>> 
+>>> ________________________________________
+>>> From: fluid-work-bounces at fluidproject.org [fluid-work-bounces at fluidproject.org] on behalf of Michelle D'Souza [michelled33 at gmail.com]
+>>> Sent: Sunday, February 26, 2012 12:04 PM
+>>> To: Fluid Work
+>>> Subject: Hiding and showing the controllers
+>>> 
+>>> Hi,
+>>> 
+>>> I've just pushed a branch to my repo which hides and shows the controllers on mouse over.  https://github.com/michelled/videoPlayer/tree/FLUID-4619
+>>> 
+>>> There are a couple bugs in this interaction right now that aren't trivial to fix.
+>>> 
+>>> 1) The captions don't slide with the controllers - instead they jump up and down. I think the best solution to this is to change the way the styling on the captions is done. This is actually quite a bit of work and probably involves forking Captionator.
+>>> 
+>>> 2) When navigating with the keyboard, the controllers show when the video gets focus but they don't hide after tabbing away from the video player. The issue here is that when the video loses focus, it's because the first controller gets focus. At this point we obviously don't want to hide the controllers. What I need to know when the next thing after the video player gets focus. Perhaps this is a case for deadMansBlur?
+>>> 
+>>> I'm not sure if this branch is currently an improvement of the demo branch. Could someone please review the interaction and let me know what you think?
+>>> 
+>>> Thanks,
+>>> 
+>>> Michelle
+>>> 
+>>> 
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at fluidproject.org
+>>> To unsubscribe, change settings or access archives,
+>>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>>> _______________________________________________________
+>>> fluid-work mailing list - fluid-work at fluidproject.org
+>>> To unsubscribe, change settings or access archives,
+>>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>> 
+>> 
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at fluidproject.org
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+>> _______________________________________________________
+>> fluid-work mailing list - fluid-work at fluidproject.org
+>> To unsubscribe, change settings or access archives,
+>> see http://lists.idrc.ocad.ca/mailman/listinfo/fluid-work
+> 
+
+
+From anovak at ocadu.ca  Mon Feb 27 22:10:52 2012
+From: anovak at ocadu.ca (Novak, Alexey)
+Date: Mon, 27 Feb 2012 22:10:52 +0000
+Subject: "extra" functionality in the fullscreen function
+Message-ID: <4CC1D7AD-F174-4C13-A42B-D8A1B65E3696@ocadu.ca>
+
+Hi there,
+
+I was trying to apply CSS styling as well as change the videoPlayer HTML markup. Since transcripts should obviously go inside into the flc-videoPlayer-video-controller-area which should eliminate any dynamic css height changes and more.
+But this problem is much more complex as I thought since it requires so many CSS changes in every div which is almost like playing Jenga when everything just collapses with one single tiny change.
+
+But I was thinking that we still can move out all that extra styling code from the fullscreen function away which will also allow us to remove fullscreen function call from the finalInit in the videoPlayer.
+
+You can see my changes here and let me know what you think:
+https://github.com/xOZx/videoPlayer/compare/michelled:demo...FLUID-4570
+
+I put the styling functions into video.bind("loadedmetadata", function () {
+There were initial set for the transcript height. Plus it should eliminate a chance that we are time dependent since at that point we suppose to have all measures based on the loaded video.
+
+In the meantime, I will try an attempt of the markup change?
+
+Let me know what you think. Thanks,
+Alex
+
+From antranig.basman at colorado.edu  Tue Feb 28 11:50:22 2012
+From: antranig.basman at colorado.edu (Antranig Basman)
+Date: Tue, 28 Feb 2012 04:50:22 -0700
+Subject: Media panel integration
+Message-ID: <4F4CBF7E.2040207@colorado.edu>
+
+This encountered rather more snags than expected but has been got to the point where at least basic 
+functionality such as broadcasting checkbox changes for transcripts and captions is demonstrated working, 
+but I have decided to pass out now after getting to that point.
+The integration work has demonstrated two rather fundamental framework bugs -
+
+i) Error in the path matching algorithm used in the change applier for determining whether to notify 
+listeners, (fluid.pathUtil.matchPath)
+ii) Error in the algorithm for restoring IoC instantiators when servicing an event 
+(fluid.event.resolveEvent) - this causes a failure when dispatching an event from a component created by one 
+instantiation (UIOptions) to another (VideoPlayer).
+
+Right now I have worked around these issues by "hot patching" them in the MyInfusion.js file, reflecting the 
+current state of haste... I think things are looking good enough that we can expect to have the integration 
+working properly tomorrow afternoon but clearly there will be a huge mess to sweep up afterwards, since 
+these changes affect fundamental aspects of the framework that may cause significant failures in other 
+applications.
+Anyone who is interested can look in my videoPlayer branch at "demo-integration-sketch" but you probably 
+don't really want to, other than the basic demonstration of relay, things are pretty broken.
+
+More tomorrow,
+Antranig
+
+From cli at ocadu.ca  Tue Feb 28 14:26:45 2012
+From: cli at ocadu.ca (Li, Cindy)
+Date: Tue, 28 Feb 2012 14:26:45 +0000
+Subject: "extra" functionality in the fullscreen function
+In-Reply-To: <4CC1D7AD-F174-4C13-A42B-D8A1B65E3696@ocadu.ca>
+References: <4CC1D7AD-F174-4C13-A42B-D8A1B65E3696@ocadu.ca>
+Message-ID: <66F12398-BE59-444D-BAE1-C816E1BEC8E2@ocad.ca>
+
+Hi Alex,
+
+Thanks for trying around. My comments inline:
+
+> I was trying to apply CSS styling as well as change the videoPlayer HTML markup. Since transcripts should obviously go inside into the flc-videoPlayer-video-controller-area which should eliminate any dynamic css height changes and more.
+> But this problem is much more complex as I thought since it requires so many CSS changes in every div which is almost like playing Jenga when everything just collapses with one single tiny change.
+
+I'm not convinced that "transcripts should obviously go inside into the flc-videoPlayer-video-controller-area" since the controller area is programmatically controlled to have the same width as video-area, where the transcript-area should be excluded. 
+
+> I put the styling functions into video.bind("loadedmetadata", function () {
+> There were initial set for the transcript height. Plus it should eliminate a chance that we are time dependent since at that point we suppose to have all measures based on the loaded video.
+
+"loadedmetadata" event seems a good place for resizing as this event fires once for each movie that loads. 
+
+One suggestion is to define a resize method like "fluid.videoPlayer.resize" and register it as an invoker so other functions/events can call it when resizing is needed.
+
+Thanks.
+
+Cindy
+
+From cclark at ocadu.ca  Wed Feb 29 00:13:39 2012
+From: cclark at ocadu.ca (Clark, Colin)
+Date: Wed, 29 Feb 2012 00:13:39 +0000
+Subject: High contrast buttons
+Message-ID: <3CA8F4F2-D5F1-4C3F-8A74-A758D7A5029A@ocadu.ca>
+
+Hey,
+
+I've pushed up the new high contrast button styles for the Video Player. They're looking pretty good, but will need a bit of styling tweaks. Can someone pick this work up for me while I'm on the plane tomorrow? Should be a pretty quick process to review, tweak, and push my changes to the demo branch.
+
+https://github.com/colinbdclark/videoPlayer/commit/58556bfafc744da7a5615908d15f2acb45270282
+
+Colin
+
+---
+Colin Clark
+Lead Software Architect,
+Inclusive Design Research Centre, OCAD University
+http://inclusivedesign.ca
+
+
+From jvass at ocadu.ca  Wed Feb 29 18:10:38 2012
+From: jvass at ocadu.ca (Vass, Joanna)
+Date: Wed, 29 Feb 2012 18:10:38 +0000
+Subject: large text size and captions issue
+Message-ID: <1EA1FBB13DDA7548842BED241CE82D6B8B4BB1@ocadmail-maildb.ocad.ca>
+
+After stand-up today we discussed the issue of how increasing the text size and line spacing of the video player makes the captions go beyond the container. The solution was either to have the video player enlarge as text size increases or have the default video size larger.
+We decided not to have the video player enlarge with the text size because other issues could arise depending on the environment that the video player is placed in. James gave the example of the video player used in a small side column; if the video player is enlarged it will effect surrounding content. For the demo we decided to enlarge the video size to accommodate large captions. In other situations with a small video and a user that requires large captions, the user would be able to enter full screen mode in order to view both the captions and the video.
+
+
+Joanna
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.idrc.ocad.ca/pipermail/fluid-work/attachments/20120229/0d09d732/attachment.html>
+
